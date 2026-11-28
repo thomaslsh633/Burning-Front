@@ -12,6 +12,8 @@ Newest first. One entry per finished task: done / next / blocked.
   readability), 3-tier value budget, theatre palettes, side vs faction colours, redundant state encoding, bake rig,
   24 vehicle directions, budgets, UI / type / touch, validation gate. SPEC §8–9 updated.
 - **Next:** D3-3 HUD (applies §3.1 shapes, §2.4 side colours, §6.4 phone zoom).
+- **Revised (user):** units at true scale — every squad member drawn, vehicles at blueprint dimensions (§4.2); new §11
+  seamless hex terrain (world-space painting, edge-midpoint roads / streams, honeycomb hiding, terraces).
 
 ## 2026-11-28 (D3-2 renderer)
 - **Done:** greybox view moved to `presentation/render` (`createRenderer`), terrain pass cached offscreen (redrawn when map

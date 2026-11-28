@@ -193,7 +193,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 ## 9. Visual direction
 - Name "Burning Front" (v210). Battlefields of several eras and places, not only the Ardennes 1944: game-wide UI (lobby, title) names no single setting; place and date belong to each map's briefing (v211).
 - Art direction (2026-11-28): `docs/art-direction.md` — stylized authenticity (CoH3 mood, Into the Breach readability):
-  readability wins over historical accuracy; ground low contrast, cover medium, units highest; sides by plates (blue side
+  readability wins over historical accuracy (by light, value, colour and markings; models stay true to scale: every squad
+  member drawn, vehicles at blueprint dimensions); ground low contrast, cover medium, units highest; sides by plates (blue side
   steel blue, red side rust, neutral bone), factions by uniform, silhouette and mark; gunmetal + navy UI; illustrated 2D
   icons on NATO map-symbol shapes.
 - No flags or antennas drawn on vehicles (v181, v183).

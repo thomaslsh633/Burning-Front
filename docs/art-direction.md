@@ -11,10 +11,11 @@ designer tunes later go in `data/art/` (created with the first art, D7) and this
 
 > Real camouflage exists to hide soldiers and tanks. Our art exists to **reveal** them.
 
-- When historical accuracy and instant identification conflict, **readability wins, without exception**.
-- Environments and equipment carry the period: materials, vehicles, uniforms, buildings of 1940–45. Interactive things
-  (units, cover, objectives) are simplified, slightly exaggerated in proportion and separated by value and colour
-  temperature from the ground they stand on.
+- When historical accuracy and instant identification conflict, **readability wins, without exception** — won by light,
+  value, colour and markings, never by changing a model's shape or size.
+- Environments and equipment carry the period: materials, vehicles, uniforms, buildings of 1940–45, every soldier drawn
+  and every vehicle at its real dimensions (§4.2). Interactive things (units, cover, objectives) are separated by value,
+  colour temperature, rim light and team plates from the ground they stand on.
 - The test for every screen: **on a 6-inch phone in landscape, a player reads the whole battlefield in 2 seconds** —
   where my units are, where the enemy is, where cover is, what can act.
 
@@ -22,7 +23,7 @@ designer tunes later go in `data/art/` (created with the first art, D7) and this
 
 | Variable | Decision | Consequence |
 | --- | --- | --- |
-| Camera and scale | **Hex wargame at squad scale**: quarter view, map turned 45°, seen from 35° above the ground (SPEC §9); the map turns in 60° steps, zoom ×0.5–3. One unit (squad, gun, vehicle) per hex. Maps 32×24 (target), up to 48×48. | Units are read as tokens first, models second: strong silhouette and base, little surface detail. Size range of units is compressed (§4.2). |
+| Camera and scale | **Hex wargame at squad scale**: quarter view, map turned 45°, seen from 35° above the ground (SPEC §9); the map turns in 60° steps, zoom ×0.5–3. One unit (squad, gun, vehicle) per hex; a hex is 7 m across (`data/balance/scale.json`). Maps 32×24 (target), up to 48×48. | **True scale** (§4.2): every squad member is drawn, vehicles are built to their real dimensions. At the default phone zoom a soldier is about 12 dp tall, so identification at a glance comes from the team plate, the banner's class symbol and value separation (§2, §3.3); the models carry authenticity and reward zooming in. |
 | Pipeline | **2.5D**: vehicles, guns and buildings are 3D meshes written in code (legacy TankBaker way), baked at run time into sprites with one light rig; infantry from the legacy soldier rig, baked to frames; terrain procedural + CC0 textures; drawn with Canvas 2D (D3-2; PixiJS only if a phone misses 60 fps). | No run-time shaders: "master shader" means **one bake rig** (§5.1). Rim light, internal gradient and contact shadows are baked, not computed per frame. |
 | Mood / era reference (one) | **Company of Heroes 3** — materials, uniforms, vehicle proportions, the Mediterranean light. Reference only: no CoH3 or Burning Bridges assets, ever (dev-plan §6). | Artists may not pull in a second mood reference (no Band of Brothers grading, no Valkyria watercolour). |
 | Readability reference (one) | **Into the Breach** — tile-anchored telegraphs, one clear shape per state, a calm board during planning. | Every state and intent is a shape on a tile or a unit base, never a floating label. |
@@ -147,20 +148,29 @@ Overlay strokes: 2 px at zoom 1, scaled with zoom, never below 1.5 device-indepe
   - a **contact shadow**: an ellipse under the unit in the theatre shadow tint at 35–45 % opacity, darkest at the centre.
 - A 1 px dark edge (L* ≤ 20, 60 % opacity) is allowed on the lower silhouette only, to cut a desert unit from sand.
 
-### 4.2 Proportion and size range
+### 4.2 True scale: every soldier, real vehicles (2026-11-28)
 
-- Size range compressed for a one-unit-per-hex board: the largest vehicle (Tiger, Churchill) is at most **1.6×** the length
-  of the smallest vehicle (jeep, Kettenkrad); a vehicle's long axis is 0.8–1.1 hex; an infantry squad fits 0.8 hex.
-- Infantry figures are drawn at heroic scale (1.3× against vehicles) and squads show **3 figures** whatever the squad size;
-  losses show on the HP bar, not by removing figures below 3 (one figure per living member only for teams of 1–2).
-- Exaggerate what tells classes apart: gun barrel length (+20 %), turret size (+15 %), MG on tripod, mortar tube, AT gun
-  shield. Remove what does not: rivets, tools, stowage, antennas.
+- **One scale for everything:** 1 hex = 7 m across the flats. Soldiers, guns, vehicles and buildings are all drawn at that
+  scale; nothing is enlarged or shrunk for readability (readability comes from §2, §3 and §4.1 instead).
+- **Every squad member is drawn.** A squad shows one figure per living member (a 6-man rifle squad shows 6 soldiers, a
+  4-man MG team its crew and the gun); a member who dies disappears (and becomes a casualty figure for the death
+  animation, §5.5). Each figure uses its member's entity (`members[].ebps`): weapon, helmet, uniform of that model.
+- **Formation inside the hex:** figures stand in a formation by class (rifle squads: loose wedge; MG / mortar teams
+  around the weapon; AT gun crews behind the shield), spaced 1–1.5 m, turned to the unit's facing, kept inside the hex.
+  Positions are fixed per member slot (seeded by unit id), so figures do not jitter between frames.
+- **Vehicles and guns are realistic models scaled to their blueprints:** length (hull and with gun), width and height
+  from published technical data, recorded per model with its source (`data/art/models/<model id>.json`, with the first
+  models in D7). Examples at 7 m per hex: Willys jeep 3.3 m ≈ 0.47 hex; Sherman 5.8 m ≈ 0.84 hex; Tiger I 6.3 m hull,
+  8.5 m with gun ≈ 1.2 hex. A vehicle longer than a hex overhangs into neighbours; depth sorting (§5.4) keeps it right.
+- Geometry follows the blueprint; small surface detail (rivets, tools, stowage) is modelled only where it is still visible
+  at zoom ×3. No flags or antennas (SPEC §9).
 
-### 4.3 Class silhouettes must differ at 25 % scale
+### 4.3 Class identification
 
 Rifle squad, MG team, mortar, AT gun, howitzer, light vehicle / half-track, light tank, medium tank, heavy tank, tank
-destroyer, truck, emplacement, building: each class has one distinctive shape (barrel, tripod, tube, shield, turret
-height). Checked by the gate (§9).
+destroyer, truck, emplacement, building. At the default phone zoom the **model** must show its class (gun barrel, tripod,
+tube, shield, turret height, member count); at any smaller scale the **banner's class symbol** (§6.2) carries it.
+Checked by the gate (§9).
 
 ## 5. Technical budgets
 
@@ -190,11 +200,11 @@ height). Checked by the gate (§9).
   at most 0.25 hex long, never onto the next hex's unit.
 - Shadow opacity ≤ 45 %, tinted; building shadows may cross hexes but stay ≤ 30 % so units under them still pass §2.1.
 
-### 5.4 Terrain
+### 5.4 Terrain (summary; full rules in §11)
 
-- Terrain tiles: low-frequency noise only (Poly Haven / Kenney CC0 + procedural), one hue family per theatre.
-- The terrain layer is cached and drawn once (D3-2); anything that animates (water, smoke) is a separate overlay pass.
-- Elevation is shown by lifted hexes and their front faces (30–45 L* darker than the top), never by texture alone.
+- No per-hex terrain tiles: the ground is painted as continuous world-space layers into the cached terrain canvas (D3-2).
+- No grid lines baked into the terrain; the grid is a separate, toggleable overlay.
+- Depth: everything (terrain faces, props, units, overhanging vehicles) drawn back to front by projected depth.
 
 ### 5.5 Animation and VFX
 
@@ -273,7 +283,7 @@ before it is merged; the result goes in the pull request.
 | # | Check | How | Pass |
 | --- | --- | --- | --- |
 | 1 | **Greyscale value** | the asset over every theatre's ground swatches (§2.3), desaturated | unit mean ≥ 20 L* from ground, or rim + contact shadow clearly visible |
-| 2 | **Silhouette at 25 %** | the class line-up (§4.3) at 25 % scale, filled black | every class named correctly by someone who did not make it |
+| 2 | **Class read** | the class line-up (§4.3) at the default phone zoom (models), and at 25 % (banners), filled black | every class named correctly by someone who did not make it |
 | 3 | **Colour-blind** | deuteranopia and protanopia (and tritanopia) simulation of a full board screenshot | sides, overlays and states all distinguishable |
 | 4 | **Outdoor brightness** | a real phone at 50 % brightness, daylight | the 2-second read (§0) still works |
 
@@ -287,3 +297,83 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
 - Greybox team colours (#4a8fd8 / #d85a4a) move to the side colours of §2.4 in the same change.
 - dev-plan §6: vehicles bake 24 directions, not 32 (§5.2).
 - Phone default zoom so a hex is ≥ 48 dp (§6.4), D3-3.
+- Units are discs today: squads become one figure per member and vehicles true-scale models with the first art (D7).
+- The terrain cache fills each hex flat and strokes a dark outline per hex: it moves to world-space painting with the grid
+  as an overlay (§11) before the first terrain art.
+
+## 11. Seamless hex terrain (2026-11-28)
+
+Two problems: geometry (hexes meet with no gaps or broken lines) and camouflage (the honeycomb must not show; the map
+reads as geography). Sources: Red Blob Games (grid math), E. Heath Robinson / TerraTiles (modular midpoint rules), Catlike
+Coding Hex Map (blend regions, perturbation, terraces), Mikkelsen 2022 (anti-repetition), Adam C. Younis (iso workflow).
+
+### 11.1 Grid spec and seams
+
+- **Pointy-top hexes, odd-row offset** (logic and maps): hex centre in world units `x = √3·s·(c + (r & 1)/2)`, `y = 1.5·s·r`,
+  s = hex radius; a hex is 7 m across the flats. The view projects world → screen with **one affine transform** (map yaw
+  45° + 60° steps, vertical × sin 35°, SPEC §9).
+- **No per-hex sprites, so no integer snapping**: because the view rotates and squashes, square tile sprites could not
+  meet on pixel boundaries at all yaws. Instead the ground is painted in world space through the same transform into the
+  cached terrain layer; textures run continuously across hex borders and the grid has no pixels of its own.
+- **No anti-aliasing seams**: two adjacent filled polygons leave a hairline where their anti-aliased edges meet. Ground is
+  painted per ground type as **one merged region** (all hexes of that ground), not hex by hex; where per-hex fills are
+  unavoidable they bleed 1 px past the edge.
+- **No outlines baked into terrain.** The tactical grid is a separate overlay: off or faint (≤ 15 % opacity) during
+  planning, stronger while placing (deploy, build); interaction tiles (§3.1) draw on top.
+- **Draw order**: back to front by projected depth of the hex centre; a raised hex's cliff faces before the tops in front of
+  it; props and units after the ground of their row. Checked at every yaw (6) and at zoom ×0.5, ×1, ×3.
+
+### 11.2 Linear features through hexes (roads, tracks, streams, trenches)
+
+Roads and water are per-hex grounds and trenches are per-hex objects (`data/rules/terrain.json`); the renderer derives
+their drawing from each hex and its neighbours:
+
+1. **Edge-midpoint rule**: a feature enters and leaves a hex at the exact midpoint of each edge it shares with a
+   neighbour of the same feature. Inside the hex it may meander (seeded by the hex key: same map, same drawing).
+2. **Fixed border widths** at the midpoint, as a share of the edge length: track 10 %, road 20 %, cobbled street 25 %,
+   trench 15 %, stream (shallow water) 30 %; deep water fills its hexes with a perturbed bank. A feature may narrow or
+   widen inside the hex and returns to its width at the midpoint.
+3. **Topologies**: straight (180°), gentle curve (120°), sharp curve (60°) come out of one curve through the midpoints;
+   three or more connections meet at a junction near the centre; a dead end runs to the centre and fades. Bridges and
+   fords (road over water) are authored models.
+4. **Rotational neutrality**: the map turns in 60° steps, so terrain carries no directional cue: no flow arrows,
+   symmetric ripples and ruts, no baked light. Light and shadow (§5.3) are applied in screen space when the terrain cache
+   is built for the current yaw.
+5. Edge obstacles (walls, hedges, fences, sandbags, wire) are free polylines already (map-design §2 B): drawn as splines
+   in world space, never tied to hex borders.
+6. Road and stream edges use a smoothstep falloff (opaque core 0.7–1.0, fade 0.4–0.7, nothing below 0.4), not a soft
+   linear fade.
+
+### 11.3 Hiding the honeycomb
+
+- **Plain borders**: ground textures are the low-frequency, low-contrast version of their material (§2.1 T1).
+- **No focal detail in the ground**: rocks, craters, shrubs, flowers, rubble and trees are props placed on top (from the
+  hex's object, positions seeded by the hex key, 1–5 instances jittered inside the hex), never part of a ground texture.
+  Forests are clusters of tree props whose canopies overlap the neighbouring hexes slightly.
+- **Anti-repetition**: tileable CC0 textures have a period of at least 6 hexes, and a macro noise tint (±5 L*, about
+  10-hex scale) runs over the whole ground, so the same texture never visibly restarts.
+- **Biome borders**: where two grounds meet, the border is perturbed with 2D noise (at most 0.2 hex radius from the true
+  edge, never past the hex centre, so each hex still reads as its rules' ground) and blended over a narrow band
+  (≤ 15 % of the hex radius) with a smoothstep. Authored hard edges only where the design needs them (cliffs, paved
+  roads, seawalls).
+- **Buffer biomes**: incompatible grounds are not neighbours: deep water → shallow water → plains / field → desert or snow.
+  A map check (later, with the map tools) warns about direct contacts.
+
+### 11.4 Elevation
+
+- **Terraces** (decided): each elevation level is a flat terrace raised by its height; between levels a cliff face in the
+  theatre's earth / rock material, 30–45 L* darker than the top, with a noise-perturbed upper lip. This is what the
+  renderer draws today (lifted hexes with faces), now with perturbed lips and real material.
+- Authored contour slopes (a ramp between levels) only where a map marks them; not before the map tools need them.
+- **Logic and art stay apart**: walkability, elevation, cover and sight are per hex in `data/maps` and `logic/terrain`;
+  taps resolve to the nearest hex centre through the inverse projection, never to the drawn art.
+
+### 11.5 Production checklist
+
+1. **Grid spec**: pointy-top, odd-r, 7 m (above), world-space painting through the view transform.
+2. **Planning matrix per theatre**: 3–5 ground textures (base, worn, wet / dry variant), road / track / stream widths,
+   prop sets (rocks, craters, shrubs, 3 tree species, rubble, wrecks), cliff material, one bridge and one ford model.
+3. **Seam test**: the `test32` map in the greybox, screenshots at every yaw and at zoom ×0.5 / ×1 / ×3; the art check tool
+   (§9) samples pixels along hex borders and fails on any seam line or gap.
+4. **Final art**: interiors free, midpoints, widths, rotational neutrality and bleed locked.
+5. **Dressing layer**: props, craters, buildings and tactical overlays as separate layers over the seamless ground.
