@@ -2,7 +2,7 @@
 // shapes, not text. Layout (user spec): veterancy stars on top with a row of round status icons above them; the class
 // icon in the centre; men left at the top-left, weapon set up / packed at the top-right, cover at the bottom-left, fired /
 // overwatch / retreating at the bottom-right; move points left at the bottom; extra weapons (kits) just below. The HP bar
-// is one continuous line in the faction colour (colours.js). The body is a 3:5 shield with a pointed bottom, no outlines,
+// is one continuous line in the faction colour (colours.js). The body is a 3:4 shield with a pointed bottom, no outlines,
 // dark parts slightly see-through. bannerModel reads state (no rules decided here); drawBanner only draws.
 import { maxAmmo } from '../../logic/combat/index.js';
 import { hexCover } from '../../logic/vision/index.js';
@@ -94,7 +94,7 @@ function icon(ctx, key, x, y, size, colour) {
   ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 24, size / 24);
   ctx.fillStyle = colour; ctx.fill(path(key), 'evenodd'); ctx.restore();
 }
-function disc(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = DARK; ctx.fill(); }
+function disc(ctx, x, y, r, fill = DARK) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); }
 function badge(ctx, key, x, y, r, colour) { disc(ctx, x, y, r); icon(ctx, key, x, y, r * 1.35, colour); }
 function text(ctx, n, x, y, px, colour) {
   ctx.fillStyle = colour; ctx.font = `800 ${px}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), x, y);
@@ -105,7 +105,7 @@ function text(ctx, n, x, y, px, colour) {
  * shield and HP line only (art direction §3.3 declutter).
  */
 export function drawBanner(ctx, m, x, y, s, zoom = 1) {
-  const w = s * 0.78, h = w * 5 / 3, hw = w / 2, top = y - h, tip = h * 0.3;   // 3:5, the same point for every unit
+  const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = h * 0.3;   // 3:4, the same point for every unit
   ctx.save();
   ctx.globalAlpha = m.dim ? 0.7 : 1;
   ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
@@ -113,12 +113,12 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.36, w * 0.78, '#FFFFFF');
+  icon(ctx, m.icon, x, top + h * 0.35, w * 0.62, '#FFFFFF');
   if (zoom >= 0.8) {
-    if (m.move != null) text(ctx, m.move, x, top + h * 0.69, s * 0.42, m.move > 0 ? '#9FE09F' : '#8A9096');
+    if (m.move != null) text(ctx, m.move, x, top + h * 0.7, s * 0.336, m.move > 0 ? '#9FE09F' : '#8A9096');
     const r = s * 0.2, low = y - tip;
     // corners: men (top-left), weapon set up / packed (top-right), cover (bottom-left), action (bottom-right)
-    if (m.men != null) { disc(ctx, x - hw, top, r); text(ctx, m.men, x - hw, top + r * 0.05, r * 1.3, '#F2F2EE'); }
+    if (m.men != null) { disc(ctx, x - hw, top, r, '#F2F2EE'); text(ctx, m.men, x - hw, top + r * 0.05, r * 1.3, '#111418'); }   // men: black on white
     if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + hw, top, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
     if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - hw, low, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
     if (m.action) badge(ctx, ACTION[m.action][0], x + hw, low, r, ACTION[m.action][1]);

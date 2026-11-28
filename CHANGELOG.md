@@ -4,7 +4,8 @@ Gameplay history before v209 lives in the section headers of the source files (`
 New entries go on top, one short block per delivered version.
 
 ## rewrite — shield banners, faction colours (2026-11-28)
-- Banners are a 3:5 shield with a pointed bottom, no outlines, slightly see-through; bigger move numbers and status icons.
+- Banners are a 3:4 shield with a pointed bottom, no outlines, slightly see-through; bigger status icons; men alive in
+  black on a white circle.
 - Each of the four factions has its own colour (US blue, Germany red, Afrika Korps sand, Britain olive), changeable at
   any time; a mirror match falls back to blue / red. The top bar follows the same colours.
 
