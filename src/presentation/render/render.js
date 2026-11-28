@@ -3,40 +3,16 @@
 // changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
 // corner chevrons, area orange hatch), fog of war, structures' owners, points, the move path with pips, the sight line,
-// units (enemies the side cannot see are not drawn) with banners (HP segments, status marks, rank; decluttered by zoom)
+// units (enemies the side cannot see are not drawn) with banners (banner.js: styles A shield, B plate, C medallion)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isSmoked } from '../../logic/terrain/index.js';
 import { fromKey } from '../../logic/hex/index.js';
-import { maxAmmo } from '../../logic/combat/index.js';
+import { bannerModel, drawBanner } from './banner.js';
 
-const TEAM = { blue: '#3F86D1', red: '#C8553D' },   // art direction §2.4 side colours
-  KIND = { squad: 'S', team_weapon: 'W', vehicle: 'V', structure: 'B' };
+const TEAM = { blue: '#3F86D1', red: '#C8553D' };   // art direction §2.4 side colours
 const ROOT3 = Math.sqrt(3);
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
 const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: ['⌂', '#F2F2EE'], trench: ['◐', '#F2F2EE'], negative: ['✖', '#FF8A65'] };
-
-/**
- * A unit's banner above its token (art direction §3.3): an HP bar with one segment per member (no numbers, SPEC §8); from
- * zoom 0.8 up to three status marks (morale, ammo, reload / overwatch, inside / passengers); from zoom 1.5 rank chevrons.
- */
-function banner(ctx, u, x, y, data, zoom, aboard) {
-  const size = 22 * zoom, w = size * 1.3, h = Math.max(3, size * 0.16), n = u.members.length, gap = n > 1 ? 1 : 0, seg = (w - gap * (n - 1)) / n;
-  ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(x - w / 2 - 1, y - 1, w + 2, h + 2);
-  u.members.forEach((m, i) => {
-    const max = data.units.ebps[m.ebps]?.hp ?? m.hp, f = max ? m.hp / max : 0;
-    ctx.fillStyle = f > 0.5 ? '#7fd07f' : f > 0.25 ? '#F2C94C' : '#ff6a4a'; ctx.fillRect(x - w / 2 + i * (seg + gap), y, seg * f, h);
-  });
-  if (zoom < 0.8) return;
-  const ammoMax = maxAmmo(u, data), marks = [
-    { SUPPRESSED: '▾', PINNED: '▾▾', RETREATING: '◀' }[u.fsm.morale],
-    u.ammo === 0 && ammoMax ? '○' : ammoMax && u.ammo <= ammoMax * data.balance.ammo.low_ammo_share ? '◔' : null,
-    u.timers.reload > 0 ? '↻' : u.fsm.action === 'OVERWATCH' ? '👁' : null,
-    u.container ? '⌂' : aboard ? `+${aboard}` : null,
-  ].filter(Boolean).slice(0, 3);
-  ctx.font = `bold ${size * 0.42}px sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = '#F2F2EE';
-  if (marks.length) ctx.fillText(marks.join(' '), x, y - size * 0.12);
-  if (zoom >= 1.5 && u.rank > 0) { ctx.fillStyle = '#E8C547'; ctx.fillText('^'.repeat(u.rank), x + w / 2 + size * 0.35, y + h); }
-}
 
 /**
  * Quarter view (2026-11-28): the map turned `yaw` degrees and seen from `pitch` degrees above the ground, so ground depth
@@ -44,7 +20,7 @@ function banner(ctx, u, x, y, data, zoom, aboard) {
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
  * terrain is drawn every frame. → { size, centre(h, elev?), toHex(x, y), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerStyle = 'A' } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null;
@@ -201,8 +177,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const a = (Math.PI / 3) * u.facing, w = world(u.pos), tip = project(w.x + size * 0.9 * Math.cos(a), w.y + size * 0.9 * Math.sin(a), elevAt(u.pos));
         ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
         ctx.textAlign = 'center';
-        if (zoom >= 0.8) { ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.55}px sans-serif`; ctx.fillText(KIND[u.kind] ?? '?', x, y + size * 0.2); }
-        banner(ctx, u, x, y - size * 0.95, data, zoom, Object.values(state.units).filter(p => p.container === u.id).length);
+        drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, size * 1.05, bannerStyle, zoom);
         if (icons[u.id]) {   // board / supply badge above the token
           ctx.beginPath(); ctx.arc(x + size * 0.55, y - size * 0.75, size * 0.32, 0, 2 * Math.PI); ctx.fillStyle = '#4aa8ff'; ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.4}px sans-serif`; ctx.fillText(icons[u.id] === 'supply' ? 'S' : 'B', x + size * 0.55, y - size * 0.62);

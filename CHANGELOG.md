@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — CoH3-style unit banners, three styles to choose from (2026-11-28)
+- One continuous health line per unit (no per-man segments).
+- Banner layout: status circles and veterancy stars on top, class icon in the middle, men / set-up / cover / action badges
+  in the corners, move points left below, kit weapons under the banner.
+- Three looks to compare: shield (A, default), plate (B), medallion (C); pick with `game.html?banner=A|B|C`.
+
 ## rewrite — map UI: fog, banners, path, sight line, cover (2026-11-28)
 - Fog of war: hexes your side cannot see are tinted and enemy units there are hidden.
 - Units carry a health bar with one segment per man and small status marks instead of numbers.

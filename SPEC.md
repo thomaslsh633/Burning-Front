@@ -198,8 +198,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn
   start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
-- Map UI (2026-11-28, D3-3d): unit banners show an HP bar with one segment per member, up to three status marks (morale,
-  ammo, reload / overwatch, inside / passengers) from zoom 0.8 and rank chevrons from zoom 1.5; fog of war tints hexes the
+- Map UI (2026-11-28, D3-3d): unit banners (CoH3 style) show one continuous HP line for the whole unit; round status icons
+  along the top (pinned / suppressed, reload, concealed, damaged, ammo, building), veterancy stars under them, the class icon
+  in the middle, men alive top-left, team weapon set up / packed top-right, cover bottom-left, fired / overwatch / retreating
+  bottom-right, move points left at the bottom (own units), kit weapons just below; below zoom 0.8 only the body and HP
+  line. Three styles for now (A shield, B plate, C medallion; `?banner=`), one to be kept; fog of war tints hexes the
   side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover
   the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
   obscured, cross blocked).

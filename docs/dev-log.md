@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (D3-3d banners)
+- **Done:** `presentation/render/banner.js` (bannerModel from state + drawBanner, vector class / status icons as Path2D),
+  styles A shield / B plate / C medallion behind `?banner=`; HP is one continuous line. Frame time test32 p95 1.1 ms, 4.0 ms
+  at CPU ×4. Transport passenger count and the "inside" mark were dropped from the banner (not in the new layout).
+- **Next:** user picks a style (remove the other two); then D3-3e.
+
 ## 2026-11-28 (D3 start, D3-1 services)
 - **Done:** D3 split into 6 tasks (dev-plan §5). D3-1: services clock, storage, save (version, migration, slots), i18n.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.

@@ -23,5 +23,5 @@ export async function bootGame(doc, root = '.') {
   redraw();
   const own = Object.values(store.getState().units).find(u => u.team === store.getState().match.side);
   if (own) board.centreOn(own.pos);   // start looking at the side's own units
-  return { store, controller, data, drawMap: board.draw };
+  return { store, controller, data, drawMap: board.draw, centreOn: board.centreOn };
 }

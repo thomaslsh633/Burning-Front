@@ -35,7 +35,7 @@ export function mountBoard(doc, canvas, store, data, getController) {
       const c = getController(), cam = c.ui().camera;
       if (cam !== camera) {
         camera = cam;
-        view = createRenderer(22 * cam.zoom, { yaw: cam.yaw, makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
+        view = createRenderer(22 * cam.zoom, { yaw: cam.yaw, bannerStyle: new URLSearchParams(doc.location.search).get('banner') ?? 'A', makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
         Object.assign(canvas, (({ w, h }) => ({ width: w, height: h }))(view.fit(state.map.cols, state.map.rows)));
       }
       view.draw(ctx, store.getState(), c.ui(), data, c.highlights());
