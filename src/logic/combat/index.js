@@ -3,3 +3,4 @@ export { band, armorFace, penChance, splashFactor, targetMods, hitChance, wholeD
 export { firingWeapons, weaponReach } from './weapons.js';
 export { canAttack, volleyModel, previewAttack, resolveAttack, canAttackFeature, resolveFeatureAttack } from './attack.js';
 export { setMembers, addUpgrade } from './members.js';
+export { isSupplier, suppliesOf, maxAmmo, validateResupply, resupply, restockAtHq } from './supply.js';

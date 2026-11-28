@@ -80,15 +80,16 @@ test('production: tap an own tier building, pick a unit, tap a free hex beside i
   ctl.onIntent({ type: 'tapHex', ...H(3, 2) });
   const made = Object.values(store.getState().units).find(u => u.sbps === 'riflemen_us');
   assert.deepEqual(made?.pos, H(3, 2));
-  assert.equal(ctl.ui().placing, null);
+  assert.equal(ctl.ui().mode, null);
 });
 
 test('conversions: listed for the selected unit; a doctrine one is shown locked', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_30cal_us', pos: H(6, 6) }]);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
   ctl.onIntent({ type: 'tapHex', ...H(6, 6) });
-  assert.deepEqual(ctl.actions().map(a => [a.id, a.disabled]), [['convert:hmg_50cal_us', true]]);
-  assert.match(ctl.actions()[0].label, /needs_doctrine/);
+  const conv = ctl.actions().filter(a => a.id.startsWith('convert:'));
+  assert.deepEqual(conv.map(a => [a.id, a.disabled]), [['convert:hmg_50cal_us', true]]);
+  assert.match(conv[0].label, /needs_doctrine/);
 });
 
 test('upgrades: listed for the selected unit, locked without the unlock', () => {
@@ -132,6 +133,7 @@ test('abilities: listed with cost and why one is locked; pick one, tap the hex',
   assert.ok(ctl.actions().find(a => a.id === 'skill:grenade_assault_grenadier_ger').disabled, 'needs research');
   ctl.onIntent({ type: 'tapButton', id: 'skill:grenade_m24_stick_grenadier_ger' });
   ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
   assert.equal(store.getState().units.u1.cooldowns.grenade_m24_stick_grenadier_ger, 3);
 });
 
@@ -152,4 +154,64 @@ test('doctrine: with nothing selected the side is offered its battlegroups once'
   ctl.onIntent({ type: 'tapButton', id: 'doctrine:airborne' });
   assert.equal(store.getState().teams.blue.doctrine, 'airborne');
   assert.deepEqual(ctl.actions(), []);
+});
+
+test('phases: select shows move tiles; an attack or skill hides them and shows its targets, then the area; an empty tap goes back', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(2, 5), stance: 'EMPLACED' }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 5) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  assert.equal(ctl.highlights().move.length, 0, 'an emplaced mortar does not move');
+  ctl.onIntent({ type: 'tapButton', id: 'skill:barrage_81mm_mortar_us' });
+  let h = ctl.highlights();
+  assert.ok(h.target.includes('8,5') && !h.target.includes('3,5'), 'castable range: 3–12 hexes');
+  assert.deepEqual([h.move, h.aoe], [[], []]);
+  ctl.onIntent({ type: 'tapHex', ...H(8, 5) });
+  assert.deepEqual(ctl.highlights().aoe, ['8,5'], 'the area: spread 0, the aimed hex');
+  ctl.onIntent({ type: 'tapHex', ...H(8, 5) });
+  assert.ok(store.getState().units.u1.cooldowns.barrage_81mm_mortar_us, 'cast');
+
+  const { state: s2, data: d2 } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(4, 5) }]);
+  const st2 = createStore(s2, d2, { rngFrom: s => createRng({ state: s }) }), c2 = createController({ store: st2, data: d2 });
+  c2.onIntent({ type: 'tapHex', ...H(2, 5) });
+  assert.ok(c2.highlights().move.length > 0);
+  c2.onIntent({ type: 'tapButton', id: 'attack' });
+  assert.deepEqual([c2.highlights().move, c2.highlights().target], [[], ['4,5']]);
+  c2.onIntent({ type: 'tapHex', ...H(2, 8) });
+  assert.equal(c2.ui().mode, null, 'an empty hex cancels the attack');
+  assert.ok(c2.highlights().move.length > 0);
+});
+
+test('deploy and disembark tiles are blue; a transport marks adjacent units B, a supply truck S; a tap boards or resupplies', () => {
+  const map = { production: [{ id: 'bx', type: 't1', team: 'blue', hexes: ['1,1'] }] };
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'halftrack_us', pos: H(5, 5) }, { team: 'blue', sbps: 'riflemen_us', pos: H(6, 5) },
+    { team: 'blue', sbps: 'truck_4x4_us', pos: H(8, 8) }, { team: 'blue', sbps: 'riflemen_us', pos: H(9, 8) }], map);
+  const state = { ...s0, units: { ...s0.units, u4: { ...s0.units.u4, ammo: 2 } } };
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(1, 1) });
+  ctl.onIntent({ type: 'tapButton', id: 'produce:riflemen_us' });
+  assert.ok(ctl.highlights().blue.includes('2,1') && !ctl.highlights().blue.includes('5,5'), 'deploy: free hexes beside the building');
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });   // not a blue hex: refused, mode ends
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  assert.deepEqual(ctl.highlights().icons, [{ unit: 'u2', icon: 'board' }]);
+  ctl.onIntent({ type: 'tapHex', ...H(6, 5) });
+  assert.equal(store.getState().units.u2.container, 'u1', 'the transport boards the marked unit');
+  ctl.onIntent({ type: 'tapButton', id: 'end' });
+  ctl.onIntent({ type: 'tapButton', id: 'end' });   // the passenger's next turn: move points to get out
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  ctl.onIntent({ type: 'tapButton', id: 'exit:u2' });
+  assert.ok(ctl.highlights().blue.includes('5,6') && !ctl.highlights().blue.includes('5,5'));
+  ctl.onIntent({ type: 'tapHex', ...H(5, 6) });
+  assert.deepEqual(store.getState().units.u2.pos, H(5, 6));
+  ctl.onIntent({ type: 'tapHex', ...H(8, 8) });
+  assert.deepEqual(ctl.highlights().icons, [{ unit: 'u4', icon: 'supply' }], 'short of ammo: S before B');
+  ctl.onIntent({ type: 'tapHex', ...H(9, 8) });
+  assert.equal(store.getState().units.u4.ammo, data.units.sbps.riflemen_us.supply.ammo);
+});
+
+test('boarding by tapping: a selected squad taps its own transport', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(4, 5) }, { team: 'blue', sbps: 'halftrack_us', pos: H(5, 5) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(4, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  assert.equal(store.getState().units.u1.container, 'u2');
 });

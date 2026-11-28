@@ -12,7 +12,7 @@ export const UNIT_FIELD_OWNERS = {
   'timers.build': 'build', cooldowns: 'skills',
   'fsm.visibility': 'vision', 'timers.revealedUntil': 'vision',
   pos: 'movement', facing: 'movement', turretFacing: 'movement',
-  members: 'combat', ammo: 'combat', upgrades: 'combat',
+  members: 'combat', ammo: 'combat', supplies: 'combat', upgrades: 'combat',
 };
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);

@@ -4,7 +4,8 @@
     "by_kind",
     "by_role",
     "by_indirect_class",
-    "low_ammo_share"
+    "low_ammo_share",
+    "supply"
   ],
   "additionalProperties": false,
   "properties": {
@@ -39,6 +40,36 @@
       "type": "number",
       "minimum": 0,
       "maximum": 1
+    },
+    "supply": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "vocab": "role"
+        },
+        "not_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vehicle_ammo": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "not_tags",
+        "stock",
+        "vehicle_ammo"
+      ]
     }
   }
 }

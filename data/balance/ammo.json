@@ -1,5 +1,5 @@
 {
-  "about": "Per-unit ammunition (SPEC \u00a710: unit ammo kept, unit fuel removed). Capacity by unit kind, overridden by role or indirect class; one shot volley / one shell uses ammo.per_shot (default 1). CoH3 has no ammo, so these are Burning Front values (decision G; raised \u00d71.5 on 2026-11-28 after the G-4 time-to-kill report).",
+  "about": "Per-unit ammunition (SPEC §10: unit ammo kept, unit fuel removed). Capacity by unit kind, overridden by role or indirect class; one shot volley / one shell uses ammo.per_shot (default 1). CoH3 has no ammo, so these are Burning Front values (decision G; raised ×1.5 on 2026-11-28 after the G-4 time-to-kill report). supply (2026-11-28, v127 values): a supply vehicle (a vehicle of that role without those tags) carries `stock` supplies; one supply refills an adjacent own squad or team weapon to full ammo, a vehicle or structure by vehicle_ammo; next to its own HQ at its own turn start it restocks.",
   "by_kind": {
     "squad": 30,
     "team_weapon": 18,
@@ -18,5 +18,13 @@
     "heavy": 12,
     "rocket": 9
   },
-  "low_ammo_share": 0.25
+  "low_ammo_share": 0.25,
+  "supply": {
+    "role": "logistics",
+    "not_tags": [
+      "healer"
+    ],
+    "stock": 20,
+    "vehicle_ammo": 4
+  }
 }

@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — interaction phases, resupply (2026-11-28)
+- Move tiles only while moving; attacks and skills show their targets, then the area; deploy and disembark tiles are blue.
+- Board by tapping the transport, or tap a unit marked B next to a selected transport; supply trucks resupply units marked S.
+
 ## rewrite — smoke (2026-11-28)
 - Smoke grenades, mortar smoke and vehicle smoke dischargers block sight for 2 turns.
 

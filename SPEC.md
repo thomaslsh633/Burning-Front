@@ -171,6 +171,18 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Tile colours: green = move (selected path a little darker, blinking), red = attack range (smoke and grenades too), yellow = buff / heal only,
   blue = deploy / unload / drop / spawn (v30, v31, v32, v175; skill colours: `SKRGB` in `0300_17b_v30.js`).
 - Two-tap actions: first tap previews (path + move cost, or skill result), a second tap on the same hex executes, anywhere else cancels (v30, v175).
+- Interaction phases (2026-11-28): selecting a unit shows its move tiles only; preparing anything else (attack, skill,
+  deploy, disembark) hides them and shows that step's tiles; an empty tap goes back to moving. Attack: red outlines on the
+  targets. Skill (incl. mortars and artillery that attack only by skill): red outlines on the castable range (or targets);
+  the first tap on one shows the area in orange (where the shells may land, or the smoke), a second tap casts. Deploy
+  (production, building, paradrop) and disembark (a unit inside, or a passenger picked from its transport): blue outlines
+  on the valid hexes, one tap places. Boarding: a selected unit taps its own transport (or a building to garrison), or a
+  selected transport marks adjacent own units that can board with a B icon and blue outline; a tap boards that unit.
+  Resupply: a selected supply vehicle marks adjacent own units short of ammo with an S icon (before B); a tap resupplies.
+- Resupply (2026-11-28, v127 values, `data/balance/ammo.json` supply): supply vehicles are logistics vehicles that are not
+  medics (trucks, Kettenkrad, Weasel); each carries 20 supplies. One supply fills an adjacent own squad or team weapon to
+  full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn
+  start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
 - No instructional text on the map or in prompts ("tap again to …", landing labels) (v31, v188).
 - Angular UI: border-radius ≤ 2 px; frame order cream edge > matte grey shade > blue-grey plate; unit card, tray buttons and combat previews use the same plate (v204).

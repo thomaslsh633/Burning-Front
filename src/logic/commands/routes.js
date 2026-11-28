@@ -138,6 +138,12 @@ export const ROUTES = {
       return { state: born.state, events: [ev('UnitProduced', { unit: born.id, team: c.side, sbps: c.sbps, building: c.building })] };
     },
   },
+  /** { unit (supply vehicle), target }: one supply refills an adjacent own unit's ammo; no action spent. */
+  Resupply: {
+    unit: true,
+    validate: (s, c, d) => combat.validateResupply(s, c, d),
+    apply: (s, c, d) => combat.resupply(s, c, d),
+  },
   /** { side, doctrine }: pick the side's doctrine (a CoH3 battlegroup), once per match, free. */
   ChooseDoctrine: {
     validate: (s, c, d) => economy.validateDoctrine(s, c, d),

@@ -28,7 +28,7 @@ export async function bootGreybox(doc, root = '.') {
       camera = cam; view = createView(22 * cam.zoom, { yaw: cam.yaw });
       Object.assign(canvas, (({ w, h }) => ({ width: w, height: h }))(view.fit(state.map.cols, state.map.rows)));
     }
-    view.draw(ctx, store.getState(), controller.ui(), data);
+    view.draw(ctx, store.getState(), controller.ui(), data, controller.highlights());
     const box = doc.getElementById('actions');
     box.replaceChildren(...controller.actions().map(a => Object.assign(doc.createElement('button'), {
       textContent: a.label, disabled: !!a.disabled, onclick: () => controller.onIntent({ type: 'tapButton', id: a.id }) })));

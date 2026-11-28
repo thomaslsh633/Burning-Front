@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (interaction phases, resupply)
+- **Done:** controller `ui.mode` + `highlights()`; greybox draws move (green), blue, target (red), area (orange) tiles and
+  B / S icons; boarding by tap, passenger exit tiles. Resupply (combat/supply.js, `Resupply` route, HQ restock,
+  ammo.json supply); autoplay resupplies. `window.greybox` handle for browser checks. 329 tests.
+
 ## 2026-11-28 (production rebuild, smoke)
 - **Done:** tier buildings rebuild (terrain.json rebuild rules: 200 MP / 20 fuel, 2 turns; T3 300 / 60, 3 turns), greybox
   and autoplay rebuild. Smoke: 48 CoH3 smoke abilities (`ability.json` group smoke), `terrain` smoke overlay, sight blocked

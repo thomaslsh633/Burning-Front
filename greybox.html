@@ -34,7 +34,8 @@
 </div>
 <script type="module">
   import { bootGreybox } from './src/app/greybox.js';
-  bootGreybox(document).catch(e => { document.getElementById('debug').textContent = `error: ${e.message}`; });
+  // window.greybox: the store and controller, for testing
+  bootGreybox(document).then(g => { window.greybox = g; }).catch(e => { document.getElementById('debug').textContent = `error: ${e.message}`; });
 </script>
 </body>
 </html>

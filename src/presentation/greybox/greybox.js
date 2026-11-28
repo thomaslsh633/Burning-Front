@@ -1,8 +1,8 @@
 // Greybox view (dev plan G-2, G-3): Canvas 2D, no art, quarter view (45° turn, camera 35° above the ground). Hexes in grey steps by terrain, units as team-coloured discs with a
-// kind letter and their HP, points as rings in the owner's colour; the selected unit's reachable hexes and the preview.
+// kind letter and their HP, points as rings in the owner's colour; the controller's highlights (move: green, deploy / board /
+// exit / supply: blue, targets: red outline, area: orange) and icons over units (B board, S supply), and the preview.
 // debugText: the selected unit's state axes, budget, weapons and the attack preview. Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isSmoked } from '../../logic/terrain/index.js';
-import { reachable } from '../../logic/movement/index.js';
 import { firingWeapons } from '../../logic/combat/index.js';
 import { fromKey } from '../../logic/hex/index.js';
 
@@ -12,7 +12,7 @@ const ROOT3 = Math.sqrt(3);
 /**
  * Quarter view (2026-11-28): the map turned `yaw` degrees and seen from `pitch` degrees above the ground, so ground depth
  * shrinks to sin(pitch); hexes rise by their elevation. size: hex radius in px.
- * → { size, centre(h, elev?), toHex(x, y), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data) }
+ * → { size, centre(h, elev?), toHex(x, y), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
 export function createView(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6 } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
@@ -49,10 +49,10 @@ export function createView(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.
       }
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
-    draw(ctx, state, ui, data) {
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [] }) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-      const sel = state.units[ui.selected], reach = sel ? reachable(state, data, sel.id) : new Map();
+      const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
       const hexes = [];
       for (let r = 0; r < state.map.rows; r++) for (let c = 0; c < state.map.cols; c++) hexes.push({ c, r });
       const depth = h => centre(h).y;
@@ -71,7 +71,11 @@ export function createView(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.
         hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${g},${g},${g + 4})`; ctx.fill();
         if (isSmoked(state, { c, r })) { ctx.fillStyle = 'rgba(225,225,225,0.55)'; ctx.fill(); }   // smoke
         ctx.strokeStyle = '#2b2e31'; ctx.lineWidth = 1; ctx.stroke();
-        if (reach.get(`${c},${r}`)?.stop && (c !== sel.pos.c || r !== sel.pos.r)) { hexPath(ctx, { c, r }, size * 0.8); ctx.strokeStyle = '#7fd07f'; ctx.stroke(); }
+        const k = `${c},${r}`;
+        if (tiles.aoe.has(k)) { hexPath(ctx, { c, r }); ctx.fillStyle = 'rgba(255,140,60,0.4)'; ctx.fill(); }
+        for (const [set, colour] of [['move', '#7fd07f'], ['blue', '#4aa8ff'], ['target', '#ff6a4a']]) {
+          if (tiles[set].has(k)) { hexPath(ctx, { c, r }, size * 0.8); ctx.lineWidth = 2; ctx.strokeStyle = colour; ctx.stroke(); }
+        }
       }
       for (const [id, st] of Object.entries(mapOf(state, data).structures)) {
         if (!st.team || isCollapsed(state, id)) continue;
@@ -97,6 +101,10 @@ export function createView(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.
         ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `bold ${size * 0.55}px sans-serif`; ctx.fillText(KIND[u.kind] ?? '?', x, y + size * 0.2);
         const aboard = Object.values(state.units).filter(p => p.container === u.id).length;   // passengers ride inside, drawn as a count
+        if (icons[u.id]) {   // board / supply badge above the token
+          ctx.beginPath(); ctx.arc(x + size * 0.55, y - size * 0.75, size * 0.32, 0, 2 * Math.PI); ctx.fillStyle = '#4aa8ff'; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.4}px sans-serif`; ctx.fillText(icons[u.id] === 'supply' ? 'S' : 'B', x + size * 0.55, y - size * 0.62);
+        }
         ctx.font = `${size * 0.42}px sans-serif`; ctx.fillText(`${u.members.reduce((n, m) => n + m.hp, 0)}${u.container ? ' ⌂' : ''}${aboard ? ` +${aboard}` : ''}`, x, y - size * 0.7);
       }
       if (ui.preview?.cmd?.type === 'Move') { hexPath(ctx, ui.preview.cmd.to, size * 0.8); ctx.lineWidth = 3; ctx.strokeStyle = '#b8ffb8'; ctx.stroke(); }
@@ -113,7 +121,8 @@ export function debugText(state, ui, data) {
     if (v.research?.length) L.push(`  researching: ${v.research.map(r => `${r.id} (${r.left} turns)`).join(', ')}`);
   }
   if (ui.message) L.push(`! ${ui.message}`);
-  if (ui.building) L.push('', `building ${ui.building}${ui.placing ? ` · placing ${ui.placing}` : ''}`);
+  if (ui.building) L.push('', `building ${ui.building}`);
+  if (ui.mode) L.push('', `mode ${ui.mode.kind}${ui.mode.sbps ? ` ${ui.mode.sbps}` : ''}${ui.mode.ability ? ` ${ui.mode.ability}` : ''}${ui.mode.at ? ` at ${ui.mode.at.c},${ui.mode.at.r}` : ''}`);
   const u = state.units[ui.selected];
   if (u) {
     L.push('', `${u.id} ${u.sbps} (${u.kind}) at ${u.pos.c},${u.pos.r} facing ${u.facing}${u.container ? ` · inside ${u.container}` : ''}`,
