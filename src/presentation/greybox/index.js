@@ -1,2 +1,2 @@
-// presentation/greybox public API: the art-free view (greybox.js).
-export { createView, debugText } from './greybox.js';
+// presentation/greybox public API: the debug panel text (greybox.js); the map view is presentation/render.
+export { debugText } from './greybox.js';

@@ -8,10 +8,10 @@
 - passes: terrainPass (cached offscreen), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
 - frame composition order
 
-## Public API (planned, exported from `index.js`)
-- `createRenderer(canvas, assets)`
-- `draw(state, ui, viewModel)`
-- `invalidate(layer)`
+## Public API (exported from `index.js`)
+- `createRenderer(size, { yaw, pitch, makeCanvas })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done
+  (D3-2, Canvas 2D; the terrain pass is cached offscreen and redrawn only when the map or camera changes). Sprites, banners,
+  HP bars and effects come with art (D7); PixiJS only if a phone misses 60 fps (`node tools/greybox/fps.js`).
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

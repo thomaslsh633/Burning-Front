@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — D3 start: services, renderer (2026-11-28)
+- Saves, settings storage, text lookup and a clock for animations are in place.
+- The map renderer caches the terrain: a 32 × 24 test map draws in about 2 ms per frame (12.5 ms with the CPU slowed 4×).
+
 ## rewrite — interaction phases, resupply (2026-11-28)
 - Move tiles only while moving; attacks and skills show their targets, then the area; deploy and disembark tiles are blue.
 - Board by tapping the transport, or tap a unit marked B next to a selected transport; supply trucks resupply units marked S.

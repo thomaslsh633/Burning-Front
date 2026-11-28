@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createController } from '../../src/presentation/controller/index.js';
-import { debugText, createView } from '../../src/presentation/greybox/index.js';
+import { debugText } from '../../src/presentation/greybox/index.js';
+import { createRenderer as createView } from '../../src/presentation/render/index.js';
 import { createStore } from '../../src/logic/store/index.js';
 import { createRng } from '../../src/services/rng/index.js';
 import { testMatch } from '../helpers/match.js';

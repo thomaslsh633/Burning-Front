@@ -7,6 +7,13 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (D3-2 renderer)
+- **Done:** greybox view moved to `presentation/render` (`createRenderer`), terrain pass cached offscreen (redrawn when map
+  changes or camera changes), overlays / units per frame; greybox keeps `debugText`. `data/maps/test32` (32×24, mirrored,
+  12 units a side). `tools/greybox/fps.js` → `reports/greybox/fps.md`: mean 2.0 ms, p95 3.4 ms; CPU ×4: mean 7.5, p95 12.5
+  ms (under 16.7). Canvas 2D kept; PixiJS not needed so far (the real phone still decides, D3-6).
+- **Next:** D3-3 HUD.
+
 ## 2026-11-28 (interaction phases, resupply)
 - **Done:** controller `ui.mode` + `highlights()`; greybox draws move (green), blue, target (red), area (orange) tiles and
   B / S icons; boarding by tap, passenger exit tiles. Resupply (combat/supply.js, `Resupply` route, HQ restock,

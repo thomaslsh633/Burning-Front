@@ -1,4 +1,4 @@
-// Greybox boot (dev plan G-2): fetches the game data, starts a 1v1 on a map and wires input → controller → store → view.
+// Greybox boot (dev plan G-2; D3 uses the same wiring until game.html, D3-5): fetches the game data, starts a 1v1 on a map and wires input → controller → store → view.
 // Wiring only, no rules. URL options: ?map=greybox&blue=american&red=german&mode=capture&seed=1&unlock=all (testing: every
 // research / doctrine unlock held)
 import { gameFiles, assembleGameData } from '../services/data/index.js';
@@ -7,7 +7,8 @@ import { createStore } from '../logic/store/index.js';
 import { createMatch } from '../logic/state/index.js';
 import { createController } from '../presentation/controller/index.js';
 import { attach } from '../presentation/input/index.js';
-import { createView, debugText } from '../presentation/greybox/index.js';
+import { debugText } from '../presentation/greybox/index.js';
+import { createRenderer } from '../presentation/render/index.js';
 
 export async function bootGreybox(doc, root = '.') {
   const q = new URLSearchParams(doc.location.search), opt = k => q.get(k);
@@ -22,13 +23,14 @@ export async function bootGreybox(doc, root = '.') {
 
   const canvas = doc.getElementById('map'), ctx = canvas.getContext('2d');
   let view, camera;
+  const drawMap = () => view.draw(ctx, store.getState(), controller.ui(), data, controller.highlights());
   const redraw = () => {
     const cam = controller.ui().camera;
     if (cam !== camera) {   // a new camera (turn / zoom): a new projection and canvas size
-      camera = cam; view = createView(22 * cam.zoom, { yaw: cam.yaw });
+      camera = cam; view = createRenderer(22 * cam.zoom, { yaw: cam.yaw, makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
       Object.assign(canvas, (({ w, h }) => ({ width: w, height: h }))(view.fit(state.map.cols, state.map.rows)));
     }
-    view.draw(ctx, store.getState(), controller.ui(), data, controller.highlights());
+    drawMap();
     const box = doc.getElementById('actions');
     box.replaceChildren(...controller.actions().map(a => Object.assign(doc.createElement('button'), {
       textContent: a.label, disabled: !!a.disabled, onclick: () => controller.onIntent({ type: 'tapButton', id: a.id }) })));
@@ -40,5 +42,5 @@ export async function bootGreybox(doc, root = '.') {
   for (const b of doc.querySelectorAll('[data-button]')) b.addEventListener('click', () => controller.onIntent({ type: 'tapButton', id: b.dataset.button }));
   controller.onIntent({ type: 'tapButton', id: 'end' });   // StartMatch
   redraw();
-  return { store, controller, data };
+  return { store, controller, data, drawMap };   // drawMap: one map frame (tools/greybox/fps.js)
 }
