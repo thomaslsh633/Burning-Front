@@ -117,7 +117,7 @@ function text(ctx, n, x, y, px, colour) {
  * shield and HP line only (art direction §3.3 declutter).
  */
 export function drawBanner(ctx, m, x, y, s, zoom = 1) {
-  const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw * Math.tan(Math.PI / 12);   // 3:4, a 150° point (sides 75° off vertical), the same point for every unit
+  const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw * Math.tan((25 * Math.PI) / 180);   // 3:4, a 130° point (sides 65° off vertical), the same point for every unit
   ctx.save();
   ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
   ctx.fillStyle = BODY; ctx.fill();

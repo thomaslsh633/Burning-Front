@@ -198,7 +198,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn
   start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
-- Map UI (2026-11-28, D3-3d): unit banners (CoH3 style: a 3:4 shield with a 150° point at the bottom, no outlines, dark parts
+- Map UI (2026-11-28, D3-3d): unit banners (CoH3 style: a 3:4 shield with a 130° point at the bottom, no outlines, dark parts
   slightly see-through; everything on it opaque; set-up, cover and action as larger outlined icons
   outside the shield, no circles) show one continuous HP line for the whole unit in the faction colour; round status icons
   along the top (concealed, damaged, ammo, building), veterancy stars under them, the class icon
