@@ -129,13 +129,13 @@ export const ROUTES = {
     validate: (s, c, d) => lifecycle.validateClearWreck(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'ClearWreck'),
     apply: (s, c, d) => chain(s, [x => terrain.clearWreck(x, d, c.hex), x => turn.spend(x, c.unit, { action: 1 })]),
   },
-  /** { side, building, sbps, hex }: the new unit stands beside the building and acts from the next own turn. */
+  /** { side, building, sbps, hex }: the new unit stands beside the building and acts at once (fresh budget, 2026-11-28). */
   Produce: {
     validate: (s, c, d) => economy.validateProduce(s, c, d),
     apply(s, c, d) {
       const paid = economy.pay(s, c.side, economy.priceOf(c.sbps, d));
-      const born = spawnUnit(paid.state, { team: c.side, sbps: c.sbps, pos: c.hex }, d);
-      return { state: born.state, events: [ev('UnitProduced', { unit: born.id, team: c.side, sbps: c.sbps, building: c.building })] };
+      const born = spawnUnit(paid.state, { team: c.side, sbps: c.sbps, pos: c.hex }, d), ready = turn.refreshUnit(born.state, born.id, d);
+      return { state: ready.state, events: [ev('UnitProduced', { unit: born.id, team: c.side, sbps: c.sbps, building: c.building }), ...ready.events] };
     },
   },
   /** { unit (supply vehicle), target }: one supply refills an adjacent own unit's ammo; no action spent. */

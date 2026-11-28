@@ -254,6 +254,8 @@ test('D3-3e: undo takes back a move; back steps out mode → selection; rotate t
   const yaw = ctl.ui().camera.yaw;
   ctl.onIntent({ type: 'rotate', step: 1 });
   assert.equal(ctl.ui().camera.yaw, (yaw + 60) % 360);
+  ctl.onIntent({ type: 'rotate', deg: -12.5 });
+  assert.equal(ctl.ui().camera.yaw, (yaw + 60 - 12.5 + 360) % 360, 'a twist turns by its own angle');
 });
 
 test('D3-3e: a long press shows a unit or a hex without selecting; the next tap only closes it', () => {

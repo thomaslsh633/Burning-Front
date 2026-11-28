@@ -135,8 +135,7 @@ Overlay strokes: 2 px at zoom 1, scaled with zoom, never below 1.5 device-indepe
 
 - On the map a unit shows only: team plate (base), a CoH3-style banner (class icon, one continuous HP line, corner badges,
   status circles, stars; layout in SPEC §8 "Map UI", code `src/presentation/render/banner.js`), the selection ring. Numbers are not on the map by default (SPEC §8: HP preview as a black fading section, no numbers).
-- Banners declutter with zoom: below ×0.8 only plate + HP bar; ×0.8–1.5 add class symbol and status marks; above ×1.5
-  add rank chevrons. Banners never overlap: a banner that would overlap shifts up one row; the selected unit's banner
+- Banners keep one size and every mark at every zoom (2026-11-28, user; replaces the zoom declutter). Banners never overlap: a banner that would overlap shifts up one row; the selected unit's banner
   is always on top.
 - No instructional text on the map (SPEC §8).
 

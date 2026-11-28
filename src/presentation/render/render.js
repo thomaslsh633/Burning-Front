@@ -10,7 +10,7 @@ import { fromKey } from '../../logic/hex/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { teamColour } from './colours.js';
 
-const ROOT3 = Math.sqrt(3);
+const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
 const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: ['⌂', '#F2F2EE'], trench: ['◐', '#F2F2EE'], negative: ['✖', '#FF8A65'] };
 
@@ -18,9 +18,11 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * Quarter view (2026-11-28): the map turned `yaw` degrees and seen from `pitch` degrees above the ground, so ground depth
  * shrinks to sin(pitch); hexes rise by their elevation. size: hex radius in px.
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
- * terrain is drawn every frame. → { size, centre(h, elev?), toHex(x, y), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
+ * terrain is drawn every frame. bannerPx: the banners' size in px, the same at every zoom. cull() → { x, y, w, h } | null:
+ * the part of the canvas on screen; terrain outside it is skipped (the board passes it while the camera glides).
+ * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null;
@@ -36,9 +38,17 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     corners(h, s, elev).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     ctx.closePath();
   };
-  /** Terrain pass: every hex back to front, raised faces first. */
-  function drawTerrain(ctx, state, data, hexes, depth) {
-    for (const { c, r } of [...hexes].sort((a, b) => depth(a) - depth(b))) {
+  /** The fogged hexes as one path and one fill. */
+  function fogFill(ctx, keys) {
+    ctx.beginPath();
+    for (const k of keys) { const h = fromKey(k); corners(h, size, elevAt(h)).forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y)); ctx.closePath(); }
+    ctx.fill();
+  }
+  /** Terrain pass: every hex back to front, raised faces first. fog: a Set of fogged keys tinted into the top colour (the
+   *  same blend as the fog layer) when there is no fog layer. */
+  function drawTerrain(ctx, state, data, hexes, depth, fog = null) {
+    const box = cull?.(), m = 2 * size, seen = h => { const p = centre(h); return p.x > box.x - m && p.x < box.x + box.w + m && p.y > box.y - m && p.y < box.y + box.h + m; };
+    for (const { c, r } of [...(box ? hexes.filter(seen) : hexes)].sort((a, b) => depth(a) - depth(b))) {
       const t = hexAt(state, data, { c, r });
       const cost = t.feature?.cost?.infantry ?? t.ground.cost.infantry, cover = t.feature?.cover;
       const g = t.oob ? 30 : cost == null ? 55 : t.featureKind === 'structure' ? 75 : cover === 'heavy' ? 105 : cover === 'light' ? 125 : 145;
@@ -50,20 +60,27 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           ctx.beginPath(); ctx.moveTo(top[i].x, top[i].y); ctx.lineTo(top[j].x, top[j].y); ctx.lineTo(base[j].x, base[j].y); ctx.lineTo(base[i].x, base[i].y); ctx.closePath(); ctx.fill();
         }
       }
-      hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${g},${g},${g + 4})`; ctx.fill();
+      const tint = (v, f) => (fog?.has(`${c},${r}`) ? Math.round(v * (1 - FOG[3]) + f * FOG[3]) : v);
+      hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${tint(g, FOG[0])},${tint(g, FOG[1])},${tint(g + 4, FOG[2])})`; ctx.fill();
       ctx.strokeStyle = '#2b2e31'; ctx.lineWidth = 1; ctx.stroke();
     }
   }
   return {
     size, centre,
+    /** Canvas point → ground point in hex radii (elevation 0), the same at every turn and zoom; fromGround maps it back. */
+    toGround(x, y) { const X = x - off.x, Y = (y - off.y) / squash; return { u: (X * cy + Y * sy) / size, v: (Y * cy - X * sy) / size }; },
+    fromGround(p) { return project(p.u * size, p.v * size); },
     fit(cols, rows, maxElev = 2) {
       dims = { cols, rows };
       off = { x: 0, y: 0 };
-      const pts = [];
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) pts.push(...corners({ c, r }), ...corners({ c, r }, size, maxElev));
-      const minX = Math.min(...pts.map(p => p.x)), minY = Math.min(...pts.map(p => p.y)) - size, pad = size;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c += r === 0 || r === rows - 1 ? 1 : cols - 1) {   // the rim holds the extremes
+        for (const p of [...corners({ c, r }), ...corners({ c, r }, size, maxElev)]) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+      }
+      const pad = size;
+      minY -= size;
       off = { x: pad - minX, y: pad - minY };
-      return { w: Math.ceil(Math.max(...pts.map(p => p.x)) - minX + 2 * pad), h: Math.ceil(Math.max(...pts.map(p => p.y)) - minY + 2 * pad) };
+      return { w: Math.ceil(maxX - minX + 2 * pad), h: Math.ceil(maxY - minY + 2 * pad) };
     },
     toHex(x, y) {   // nearest projected centre (maps are small); elevation as last drawn
       let best = null;
@@ -81,7 +98,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (let r = 0; r < state.map.rows; r++) for (let c = 0; c < state.map.cols; c++) hexes.push({ c, r });
       const depth = h => centre(h).y;
       const changes = state.map.changes, stamp = [changes.hexes, changes.segments, changes.structures, state.map.id];
-      if (!makeCanvas) drawTerrain(ctx, state, data, hexes, depth);
+      if (!makeCanvas) drawTerrain(ctx, state, data, hexes, depth, new Set(hl.fog));
       else {
         if (!cache || cache.stamp.some((x, i) => x !== stamp[i]) || cache.canvas.width !== ctx.canvas.width || cache.canvas.height !== ctx.canvas.height) {
           const canvas = cache?.canvas.width === ctx.canvas.width && cache.canvas.height === ctx.canvas.height ? cache.canvas : makeCanvas(ctx.canvas.width, ctx.canvas.height);
@@ -97,13 +114,12 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         if (isSmoked(state, h)) { hexPath(ctx, h); ctx.fillStyle = 'rgba(225,225,225,0.55)'; ctx.fill(); }
       }
       if (hl.fog.length) {   // fog of war: cool, desaturated; its own cached layer, redrawn when the fogged set changes
-        if (!makeCanvas) for (const k of hl.fog) { hexPath(ctx, fromKey(k)); ctx.fillStyle = 'rgba(28,36,54,0.38)'; ctx.fill(); }
-        else {
+        if (makeCanvas) {
           if (fogCache?.ref !== hl.fog || fogCache.canvas.width !== ctx.canvas.width || fogCache.canvas.height !== ctx.canvas.height) {
             const canvas = fogCache?.canvas.width === ctx.canvas.width && fogCache.canvas.height === ctx.canvas.height ? fogCache.canvas : makeCanvas(ctx.canvas.width, ctx.canvas.height);
             const c2 = canvas.getContext('2d');
-            c2.clearRect(0, 0, canvas.width, canvas.height); c2.fillStyle = 'rgba(28,36,54,0.38)';
-            for (const k of hl.fog) { hexPath(c2, fromKey(k)); c2.fill(); }
+            c2.clearRect(0, 0, canvas.width, canvas.height); c2.fillStyle = `rgba(${FOG.join(',')})`;
+            fogFill(c2, hl.fog);
             fogCache = { canvas, ref: hl.fog };
           }
           ctx.drawImage(fogCache.canvas, 0, 0);
@@ -165,7 +181,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           ctx.beginPath(); ctx.moveTo(m.x - r, m.y - r); ctx.lineTo(m.x + r, m.y + r); ctx.moveTo(m.x + r, m.y - r); ctx.lineTo(m.x - r, m.y + r); ctx.strokeStyle = '#ff6a4a'; ctx.lineWidth = 3; ctx.stroke();
         }
       }
-      const hidden = new Set(hl.hidden), zoom = size / 22;   // banner declutter by zoom (art direction §3.3)
+      const hidden = new Set(hl.hidden);
       const units = Object.values(state.units).filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id)).sort((a, b) => depth(a.pos) - depth(b.pos));
       for (const u of units) {
         const ground = centre(u.pos, elevAt(u.pos)), x = ground.x, y = ground.y - size * 0.45;   // upright token standing on its hex
@@ -177,7 +193,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const a = (Math.PI / 3) * u.facing, w = world(u.pos), tip = project(w.x + size * 0.9 * Math.cos(a), w.y + size * 0.9 * Math.sin(a), elevAt(u.pos));
         ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
         ctx.textAlign = 'center';
-        drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, size * 1.05, zoom);
+        drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, bannerPx);
         if (icons[u.id]) {   // board / supply badge above the token
           ctx.beginPath(); ctx.arc(x + size * 0.55, y - size * 0.75, size * 0.32, 0, 2 * Math.PI); ctx.fillStyle = '#4aa8ff'; ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.4}px sans-serif`; ctx.fillText(icons[u.id] === 'supply' ? 'S' : 'B', x + size * 0.55, y - size * 0.62);

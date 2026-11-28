@@ -24,11 +24,14 @@ test('a quick press is a tap; a held press is a long press and no tap', async ()
   assert.deepEqual(intents, [{ type: 'longPress', c: 2, r: 3 }]);
 });
 
-test('two fingers twisting past the step turn the map once per step', () => {
+test('two fingers twisting turn the map by the twist angle, continuously', () => {
   const { on, intents, ev } = fake();
   on.pointerdown(ev(1, 50, 50)); on.pointerdown(ev(2, 80, 50));
-  on.pointermove(ev(2, 50 + 30 * Math.cos(0.7), 50 + 30 * Math.sin(0.7)));   // ≈ 40°
-  assert.deepEqual(intents.filter(i => i.type === 'rotate'), [{ type: 'rotate', step: 1 }]);
+  on.pointermove(ev(2, 50 + 30 * Math.cos(0.2), 50 + 30 * Math.sin(0.2)));   // ≈ 11.5°
+  on.pointermove(ev(2, 50 + 30 * Math.cos(0.7), 50 + 30 * Math.sin(0.7)));   // ≈ 40° in all
+  const turns = intents.filter(i => i.type === 'rotate');
+  assert.equal(turns.length, 2);
+  assert.ok(Math.abs(turns.reduce((n, i) => n + i.deg, 0) - 40.1) < 0.2);
   on.pointerup(ev(2, 0, 0, 'pointerup')); on.pointerup(ev(1, 0, 0, 'pointerup'));
   assert.ok(!intents.some(i => i.type === 'tapHex'), 'lifting after a twist is not a tap');
 });

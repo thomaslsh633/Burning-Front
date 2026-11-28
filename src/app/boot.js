@@ -23,24 +23,41 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
 }
 
 /**
- * The map canvas: a renderer per camera (a turn or zoom makes a new projection and canvas size), input attached.
+ * The map canvas: a renderer per camera (a turn or zoom makes a new projection and canvas size), input attached. The shown
+ * camera eases toward the controller's one frame by frame (2026-11-28: turning and zooming glide, not jump), keeping the
+ * ground point in the middle of the screen where it was.
  * getController: the controller (made after the board, because its onUiChange redraws the board). → { draw(), centreOn(hex) }
  */
 export function mountBoard(doc, canvas, store, data, getController) {
-  const ctx = canvas.getContext('2d'), state = store.getState();
-  let view = null, camera = null;
+  const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
+  let view = null, shown = null, frame = 0;
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => getController().onIntent(intent));
+  const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
+  /** gliding: draw terrain straight onto the canvas, only the part on screen (a terrain cache costs more than it saves then). */
+  function rebuild(cam, gliding) {
+    const box = canvas.parentElement, k = scale();
+    const mid = view?.toGround((box.scrollLeft + box.clientWidth / 2) / k, (box.scrollTop + box.clientHeight / 2) / k);
+    const cull = () => { const s = scale(); return { x: box.scrollLeft / s, y: box.scrollTop / s, w: box.clientWidth / s, h: box.clientHeight / s }; };
+    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull } : { yaw: cam.yaw, makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
+    const { w, h } = view.fit(state.map.cols, state.map.rows);
+    // a resized canvas makes its next frame slow: while gliding it only grows; it takes its exact size once settled
+    if (!gliding || w > canvas.width || h > canvas.height) Object.assign(canvas, gliding ? { width: Math.max(w, canvas.width), height: Math.max(h, canvas.height) } : { width: w, height: h });
+    if (mid) { const p = view.fromGround(mid), k2 = scale(); box.scrollTo(p.x * k2 - box.clientWidth / 2, p.y * k2 - box.clientHeight / 2); }
+  }
+  function draw() {
+    const c = getController(), want = c.ui().camera;
+    if (!shown) rebuild(shown = { ...want });
+    else if (shown.yaw !== want.yaw || shown.zoom !== want.zoom) {
+      const dYaw = ((want.yaw - shown.yaw + 540) % 360) - 180, dZoom = Math.log(want.zoom / shown.zoom);
+      const done = Math.abs(dYaw) < 0.5 && Math.abs(dZoom) < 0.005;
+      rebuild(shown = done ? { ...want } : { yaw: (shown.yaw + dYaw * EASE + 360) % 360, zoom: shown.zoom * Math.exp(dZoom * EASE) }, !done);
+      if (!done && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });
+    }
+    view.draw(ctx, store.getState(), c.ui(), data, c.highlights());
+    canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
+  }
   return {
-    draw() {
-      const c = getController(), cam = c.ui().camera;
-      if (cam !== camera) {
-        camera = cam;
-        view = createRenderer(22 * cam.zoom, { yaw: cam.yaw, makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
-        Object.assign(canvas, (({ w, h }) => ({ width: w, height: h }))(view.fit(state.map.cols, state.map.rows)));
-      }
-      view.draw(ctx, store.getState(), c.ui(), data, c.highlights());
-      canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
-    },
+    draw,
     /** Scroll the board so the hex is in the middle of the screen (canvas pixels → CSS pixels). */
     centreOn(h) {
       const p = view.centre(h), box = canvas.parentElement, k = canvas.getBoundingClientRect().width / canvas.width;

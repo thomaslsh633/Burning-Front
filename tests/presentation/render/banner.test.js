@@ -43,7 +43,7 @@ test('banners draw without throwing', () => {
   const calls = [];
   const ctx = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...a) => { calls.push(k); return { addColorStop() {} }; }), set: (o, k, v) => ((o[k] = v), true) });
   globalThis.Path2D ??= class {};
-  for (const u of Object.values(state.units)) drawBanner(ctx, bannerModel(u, state, data, true), 50, 50, 28, 1);
+  for (const u of Object.values(state.units)) drawBanner(ctx, bannerModel(u, state, data, true), 50, 50, 28);
   assert.ok(calls.includes('fill'));
 });
 

@@ -79,7 +79,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Support Center, T2B Motor Pool, T3 Tank Depot · Wehrmacht T1 Infanterie Kompanie, T2A Support Armory, T2B Mechanized
   Kompanie, T3 Panzer Armory · DAK T1 Infanterie Support, T2 Mechanized Kompanie, T3A Heavy Weapon Kompanie, T3B Panzer
   Kompanie · British T1 Barracks, T2 Motor Platoon, T3 Armoured Platoon. The unit is paid at once, stands on a free hex
-  beside the building and acts from the next own turn. Population cap 300 per side (sum of squad pop).
+  beside the building and can act in the turn it is produced (2026-11-28, user). Population cap 300 per side (sum of squad pop).
 - Paradrop (2026-11-28): squads a CoH3 paradrop call-in flies in (paratroopers, Fallschirmjäger, Folgore, commandos, the
   airborne HMG / 57 mm / pack howitzer; trait `paradrop`) are produced like the rest but land on any free hex of the map
   they can stand on (CoH3 `can_target_in_fow`), not beside the building.
@@ -210,8 +210,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   along the top (concealed, damaged, ammo, building), veterancy stars under them, the class icon
   in the middle, men alive top-left (black on a white circle ringed in black), a set-up team weapon as a circle in the top row, cover bottom-left (one shield: green heavy / trench / garrison, yellow light, red negative, none without cover), the most urgent engagement state bottom-right
   (retreating > pinned > suppressed > reloading > fired > overwatch; CoH3 signs: suppressed a yellow and pinned a red
-  inverted triangle with an exclamation mark, retreating a red down arrow with a white one), move points left at the bottom (own units), kit weapons below the banner, outside it; below zoom 0.8 only the body and HP
-  line. Each faction has its own colour, changeable at any time (`presentation/render/colours.js`); when both sides
+  inverted triangle with an exclamation mark, retreating a red down arrow with a white one), move points left at the bottom (own units), kit weapons below the banner, outside it; a banner keeps its size and every mark at every zoom (2026-11-28, user). Each faction has its own colour, changeable at any time (`presentation/render/colours.js`); when both sides
   share a colour they fall back to blue / red; fog of war tints hexes the
   side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover
   the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
@@ -231,8 +230,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - No flags or antennas drawn on vehicles (v181, v183).
 - Camera (2026-11-28): quarter view — the map turned 45° and seen from 35° above the ground (ground depth × sin 35°); raised
   hexes drawn lifted by their elevation; units upright. The greybox uses it now (`presentation/greybox` createView yaw /
-  pitch); the real renderer (D3) follows it. The angle stays fixed; the map turns in 60° steps and zooms (×0.5–3, buttons,
-  mouse wheel, two-finger pinch); one finger scrolls the board (2026-11-28).
+  pitch); the real renderer (D3) follows it. The angle stays fixed; the map turns (buttons / Q E 60°, a two-finger twist by its own angle) and zooms (×0.5–3,
+  buttons, mouse wheel, two-finger pinch), both gliding smoothly with the screen middle kept on the same ground point;
+  one finger scrolls the board (2026-11-28).
 
 ## 10. Decided, not in the code yet
 Confirmed 2026-11-25 (rewrite):

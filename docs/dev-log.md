@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (banners, production, smooth camera)
+- **Done:** banners one size at every zoom (renderer `bannerPx`, no declutter); Produce refreshes the new unit's budget
+  (SPEC §3 changed: acts at once); board eases the shown camera toward the controller's (yaw and zoom), keeping the
+  screen middle on the same ground point (renderer toGround / fromGround); twist and pinch continuous; while gliding the
+  terrain is drawn on screen only, fog tinted into it, and the canvas only grows. Glide: 60 fps unthrottled; ~30 fps at
+  CPU ×4 in headless software raster (phone GPU untested). 355 tests.
+
 ## 2026-11-28 (D3-3e flow)
 - **Done:** controller intents longPress (ui.inspect), back, rotate, tapButton undo, canUndo(); input long press (450 ms),
   twist, contextmenu off, attachKeys; HUD combat preview panel (ui/preview.js), undo button, inspect card (enemy expanded

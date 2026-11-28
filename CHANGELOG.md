@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — fixed-size banners, units act when produced, smooth camera (2026-11-28)
+- Banners keep their size and every mark when the map is zoomed out.
+- A unit produced this turn can move and act at once.
+- Turning and zooming the map glide smoothly; a two-finger twist turns the map by any angle; the screen keeps looking
+  at the same spot.
+
 ## rewrite — battle flow: combat preview, undo, long press, back, keys (2026-11-28)
 - Previewing an attack shows a panel at the top: shooter → target, expected loss, kills, suppression, range and cover.
 - Undo button (↶) takes back moves; Esc / Android back steps out of the current mode, then deselects.

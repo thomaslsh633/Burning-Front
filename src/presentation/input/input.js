@@ -1,10 +1,10 @@
 // Raw pointer and key events → intents: tap → tapHex, one-finger / mouse drag → dragHex (each new hex under the pointer; the
 // turn stage uses it — the page sets touch-action none then, otherwise a touch drag scrolls), a press held still for
-// LONG_MS → longPress (and no tap), mouse wheel and two-finger pinch → zoom, two-finger twist → rotate (one 60° step per
-// TWIST_DEG). Keys (attachKeys): docs/ui-ux-plan.md §5.3. Panning is the page's own scrolling (the canvas sits in a scroll
+// LONG_MS → longPress (and no tap), mouse wheel and two-finger pinch → zoom (continuous), two-finger twist → rotate by the
+// twist's own angle (continuous). Keys (attachKeys): docs/ui-ux-plan.md §5.3. Panning is the page's own scrolling (the canvas sits in a scroll
 // box). toHex(x, y) → { c, r } | null is the view's pixel-to-hex mapping; the input never decides what an intent means.
 
-const LONG_MS = 450, STILL_PX = 10, TWIST_DEG = 35;
+const LONG_MS = 450, STILL_PX = 10, TWIST_DEG = 1, PINCH = 1.01;
 
 /** canvas: the element; toHex: view mapping; onIntent(intent). Returns a detach function. */
 export function attach(canvas, toHex, onIntent) {
@@ -36,9 +36,9 @@ export function attach(canvas, toHex, onIntent) {
     }
     if (pinch && down.size === 2) {
       const f = dist() / pinch.d0;
-      if (Math.abs(Math.log(f / pinch.sent)) > Math.log(1.15)) { onIntent({ type: 'zoom', factor: f / pinch.sent }); pinch.sent = f; }
+      if (Math.abs(Math.log(f / pinch.sent)) > Math.log(PINCH)) { onIntent({ type: 'zoom', factor: f / pinch.sent }); pinch.sent = f; }
       const turn = ((angle() - pinch.a0 + 540) % 360) - 180;
-      if (Math.abs(turn) >= TWIST_DEG) { onIntent({ type: 'rotate', step: Math.sign(turn) }); pinch.a0 = angle(); }
+      if (Math.abs(turn) >= TWIST_DEG) { onIntent({ type: 'rotate', deg: turn }); pinch.a0 = angle(); }
     }
   };
   const onUp = e => {
@@ -51,7 +51,7 @@ export function attach(canvas, toHex, onIntent) {
     const h = hexOf(e);
     if (h) onIntent({ type: 'tapHex', c: h.c, r: h.r });
   };
-  const onWheel = e => { e.preventDefault(); onIntent({ type: 'zoom', factor: e.deltaY < 0 ? 1.15 : 1 / 1.15 }); };
+  const onWheel = e => { e.preventDefault(); onIntent({ type: 'zoom', factor: Math.exp(-e.deltaY * 0.0015) }); };   // trackpads send small steps
   const onMenu = e => e.preventDefault();   // a long press opens the inspect card, not the browser menu
   const events = { pointerdown: onDown, pointermove: onMove, pointerup: onUp, pointercancel: onUp, wheel: onWheel, contextmenu: onMenu };
   for (const [k, f] of Object.entries(events)) canvas.addEventListener(k, f, k === 'wheel' ? { passive: false } : undefined);

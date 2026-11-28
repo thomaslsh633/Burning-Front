@@ -113,10 +113,10 @@ function text(ctx, n, x, y, px, colour) {
 }
 
 /**
- * Draw a banner standing on (x, y) (its point; the banner floats above the unit). s: banner size in px. Below zoom 0.8 the
- * shield and HP line only (art direction §3.3 declutter).
+ * Draw a banner standing on (x, y) (its point; the banner floats above the unit). s: banner size in px — the renderer
+ * passes the same size at every zoom, so a banner keeps its size, shape and every mark (2026-11-28, user).
  */
-export function drawBanner(ctx, m, x, y, s, zoom = 1) {
+export function drawBanner(ctx, m, x, y, s) {
   const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw * Math.tan((25 * Math.PI) / 180);   // 3:4, a 130° point (sides 65° off vertical), the same point for every unit
   ctx.save();
   ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
@@ -125,23 +125,21 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   ctx.fillStyle = TRACK; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
   icon(ctx, m.icon, x, top + (bar + h - s * 0.2) / 2, w * 0.9, m.dim ? '#8A9096' : '#FFFFFF');   // centred between the HP line and the move number; spent / being built: grey
-  if (zoom >= 0.8) {
-    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.75;   // the men circle sits out to the side, its ring touching the shield
-    if (m.move != null) text(ctx, m.move, x, y - num * 0.45, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
-    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; the cover icon overlaps the shield edge so it joins it
-    // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
-    if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
-    // cover (bottom-left), action (bottom-right, nearer the middle): bigger icons with no circle, outlined
-    if (COVER[m.cover]) icon(ctx, COVER[m.cover][0], x - side, low, big, COVER[m.cover][1], true);
-    if (SIGN[m.action]) sign(ctx, SIGN[m.action], x + hw + big * 0.05, low, big);
-    else if (m.action) icon(ctx, ACTION[m.action][0], x + hw + big * 0.05, low, big, ACTION[m.action][1], true);
-    // kits: gun marks below the banner, outside it (outlined: they stand on the ground)
-    for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.2, s * 0.32, '#E8DFC4', true);
-    // stars above the shield, the status circles above them
-    let sy = top - s * 0.16;
-    if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, sy, s * 0.24, '#E8C547'); sy -= s * 0.2; }
-    const status = [...(['set', 'setting'].includes(m.deploy) ? [m.deploy] : []), ...m.status], sr = s * 0.225, n = Math.min(status.length, 4);   // a set-up weapon joins the top row
-    status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
-  }
+  const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.75;   // the men circle sits out to the side, its ring touching the shield
+  if (m.move != null) text(ctx, m.move, x, y - num * 0.45, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
+  const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; the cover icon overlaps the shield edge so it joins it
+  // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
+  if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
+  // cover (bottom-left), action (bottom-right, nearer the middle): bigger icons with no circle, outlined
+  if (COVER[m.cover]) icon(ctx, COVER[m.cover][0], x - side, low, big, COVER[m.cover][1], true);
+  if (SIGN[m.action]) sign(ctx, SIGN[m.action], x + hw + big * 0.05, low, big);
+  else if (m.action) icon(ctx, ACTION[m.action][0], x + hw + big * 0.05, low, big, ACTION[m.action][1], true);
+  // kits: gun marks below the banner, outside it (outlined: they stand on the ground)
+  for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.2, s * 0.32, '#E8DFC4', true);
+  // stars above the shield, the status circles above them
+  let sy = top - s * 0.16;
+  if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, sy, s * 0.24, '#E8C547'); sy -= s * 0.2; }
+  const status = [...(['set', 'setting'].includes(m.deploy) ? [m.deploy] : []), ...m.status], sr = s * 0.225, n = Math.min(status.length, 4);   // a set-up weapon joins the top row
+  status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
   ctx.restore();
 }

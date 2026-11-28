@@ -30,7 +30,7 @@ const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
 
 /** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), canUndo(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
 export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
-  // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns in 60° steps, zoom scales the hexes
+  // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns freely (buttons / keys 60°, a twist by its angle; the board eases toward it), zoom scales the hexes
   // cardOpen: the unit card expanded (kept across selections); sheet: a top-bar sheet ('income' | 'vp') or null
   // pick: the tray tile picked by a first tap (its detail shows); trayCat: the secondary tray open (a category), or null
   // inspect: a long press's subject shown in the card without selecting it ({ unit } or { hex }); the next tap closes it
@@ -329,7 +329,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       if (intent.type === 'tapHex') return tapHex(intent);
       if (intent.type === 'longPress') return inspect(intent);
       if (intent.type === 'back') return back();
-      if (intent.type === 'rotate') return tapButton(intent.step < 0 ? 'rotateLeft' : 'rotateRight');
+      if (intent.type === 'rotate') return set({ camera: { ...ui.camera, yaw: (((ui.camera.yaw + (intent.deg ?? 60 * intent.step)) % 360) + 360) % 360 } });
       if (intent.type === 'zoom') return zoom(intent.factor);
       if (intent.type === 'tapButton') return tapButton(intent.id);
       if (intent.type === 'pickButton') return pickButton(intent.id);

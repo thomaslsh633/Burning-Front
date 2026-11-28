@@ -244,15 +244,16 @@ test('reload: a weapon firing every 2 turns skips the next own turn and cannot c
   assert.equal(next.units.u1.timers.reload, 0, 'ready again two own turns after firing');
 });
 
-test('Produce: paid, placed beside the building, acts from the next own turn', () => {
+test('Produce: paid, placed beside the building, acts in the same turn', () => {
   const map = { production: [{ id: 'bx', type: 't1', team: 'blue', hexes: ['2,2'] }] };
   const { state, data } = testMatch([], map);
   const r = run(state, data, { type: 'Produce', side: 'blue', building: 'bx', sbps: 'riflemen_us', hex: H(3, 2) });
   const id = r.events[0].unit, u = r.state.units[id];
-  assert.deepEqual([u.team, u.pos, u.fsm.action], ['blue', H(3, 2), 'EXHAUSTED']);
+  assert.deepEqual([u.team, u.pos, u.fsm.action], ['blue', H(3, 2), 'IDLE']);
+  assert.ok(u.budget.move > 0 && u.budget.action === 1, 'a fresh budget at once');
   assert.equal(r.state.teams.blue.resources.manpower, 600 - 270);
-  const next = endTurn(endTurn(r.state, data).state, data);
-  assert.equal(next.state.units[id].fsm.action, 'IDLE');
+  const moved = run(r.state, data, { type: 'Move', side: 'blue', unit: id, to: H(4, 2) });
+  assert.deepEqual(moved.state.units[id].pos, H(4, 2), 'it moves in the turn it was produced');
 });
 
 test('turn start: capture tick, then income for the side to move', () => {

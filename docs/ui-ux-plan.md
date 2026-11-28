@@ -91,7 +91,7 @@ Battle ─▶ Pause menu: resume · save · load · settings · briefing · batt
 | Element | Rule |
 | --- | --- |
 | Unit | true-scale models (art direction §4.2) on a side-colour plate; selection ring |
-| Banner | CoH3 style: class icon, one continuous HP line, corner badges, status circles, stars (SPEC §8 "Map UI"); declutters by zoom |
+| Banner | CoH3 style: class icon, one continuous HP line, corner badges, status circles, stars (SPEC §8 "Map UI"); the same size at every zoom |
 | Overlays | move / target / area / blue tiles with their shapes (art direction §3.1), one step at a time |
 | Path preview | line along the path, destination ring, move cost as pips, not numbers |
 | Cover preview | while choosing a move destination: shield icons (half / full / house) on the destination's covered edges against the nearest seen enemies (map-design §2) |
