@@ -113,19 +113,20 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.35, w * 0.62, '#FFFFFF');
+  icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, '#FFFFFF');
   if (zoom >= 0.8) {
-    if (m.move != null) text(ctx, m.move, x, top + h * 0.7, s * 0.336, m.move > 0 ? '#9FE09F' : '#8A9096');
-    const r = s * 0.2, low = y - tip;
+    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.4;   // corner badges sit a little outside the shield, still touching it
+    if (m.move != null) text(ctx, m.move, x, top + h * 0.74, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
+    const upper = top + bar + r * 1.05;   // below the HP line
     // corners: men (top-left), weapon set up / packed (top-right), cover (bottom-left), action (bottom-right)
-    if (m.men != null) { disc(ctx, x - hw, top, r, '#F2F2EE'); text(ctx, m.men, x - hw, top + r * 0.05, r * 1.3, '#111418'); }   // men: black on white
-    if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + hw, top, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
-    if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - hw, low, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
-    if (m.action) badge(ctx, ACTION[m.action][0], x + hw, low, r, ACTION[m.action][1]);
+    if (m.men != null) { disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }   // men: black on white
+    if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + out, upper, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
+    if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - out, low, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
+    if (m.action) badge(ctx, ACTION[m.action][0], x + out, low, r, ACTION[m.action][1]);
     // kits: small gun marks just below the point
     for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.14, s * 0.26, '#E8DFC4');
     // stars above the shield, the status circles above them
-    let sy = top - r - s * 0.06;
+    let sy = top - s * 0.16;
     if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, sy, s * 0.24, '#E8C547'); sy -= s * 0.2; }
     const sr = s * 0.225, n = Math.min(m.status.length, 4);
     m.status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
