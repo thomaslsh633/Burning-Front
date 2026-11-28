@@ -6,8 +6,8 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Done:** shield 3:4, class icon smaller to fit, move number at 80 %, men alive black on a white circle. Bottom point 120°. Move number at the men-count size, bigger class icon, top corner badges below the HP line, corner badges shifted
   outward (still touching the shield). Men circle ringed in black; set-up / cover / action icons larger, outside the shield,
   no circle, black outline; HP track, circles and ring opaque (only the shield body is see-through); spent units grey icon. Side icons overlap the shield edge;
-  men circle further out; cover is one shield coloured green heavy / yellow light / red negative, none without cover. Kit marks larger, under the move
-  number; top-right set-up icon removed (set up / setting up joins the status row, packed shows nothing); action icon nearer the middle.
+  men circle further out; cover is one shield coloured green heavy / yellow light / red negative, none without cover. Kit marks larger, below the banner
+  (outside); top-right set-up icon removed (set up / setting up joins the status row, packed shows nothing); action icon nearer the middle.
 
 ## 2026-11-28 (D3-3d banners: shield kept)
 - **Done:** user picked the shield; plate / medallion and `?banner=` removed. Shield 3:5, one pointed bottom, no outlines,
