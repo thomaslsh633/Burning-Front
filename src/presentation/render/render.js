@@ -6,7 +6,8 @@
 import { hexAt, mapOf, isCollapsed, isSmoked } from '../../logic/terrain/index.js';
 import { fromKey } from '../../logic/hex/index.js';
 
-const TEAM = { blue: '#4a8fd8', red: '#d85a4a' }, KIND = { squad: 'S', team_weapon: 'W', vehicle: 'V', structure: 'B' };
+const TEAM = { blue: '#3F86D1', red: '#C8553D' },   // art direction §2.4 side colours
+  KIND = { squad: 'S', team_weapon: 'W', vehicle: 'V', structure: 'B' };
 const ROOT3 = Math.sqrt(3);
 
 /**
@@ -102,7 +103,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const defs = Object.fromEntries(mapOf(state, data).points.map(p => [p.id, p]));
       for (const p of state.points) {
         const h = fromKey(defs[p.id].hex);
-        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? TEAM[p.owner] : '#d8d8a0'; ctx.stroke();
+        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? TEAM[p.owner] : '#E6D8A8'; ctx.stroke();   // neutral: bone
         const { x, y } = centre(h, elevAt(h));
         ctx.fillStyle = '#e8e8c0'; ctx.font = `${size * 0.5}px sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(defs[p.id].kind === 'vp' ? '★' : defs[p.id].kind[0].toUpperCase(), x, y - size * 0.3);

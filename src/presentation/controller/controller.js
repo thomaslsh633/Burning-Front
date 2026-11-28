@@ -24,10 +24,10 @@ const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retr
 const occupant = (s, h) => unitAt(s, h) ?? Object.values(s.units).find(u => u.fsm.location === 'GARRISONED' && u.pos.c === h.c && u.pos.r === h.r);
 const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
 
-/** { store, data, onUiChange(ui) } → { ui(), actions(), highlights(), onIntent(intent) } */
-export function createController({ store, data, onUiChange = () => {} }) {
+/** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
+export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
   // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns in 60° steps, zoom scales the hexes
-  let ui = { selected: null, building: null, mode: null, preview: null, message: null, camera: { yaw: 45, zoom: 1 } };
+  let ui = { selected: null, building: null, mode: null, preview: null, message: null, camera: { yaw: 45, zoom: startZoom } };
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
@@ -120,6 +120,11 @@ export function createController({ store, data, onUiChange = () => {} }) {
     if (id === 'rotateLeft' || id === 'rotateRight') return set({ camera: { ...ui.camera, yaw: (ui.camera.yaw + (id === 'rotateLeft' ? -60 : 60) + 360) % 360 } });
     if (id === 'zoomIn' || id === 'zoomOut') return zoom(id === 'zoomIn' ? 1.25 : 0.8);
     if (id === 'end') { set({ selected: null, building: null }); return send(s.match.side == null ? { type: 'StartMatch', side: null } : { type: 'EndTurn', side }); }
+    if (id === 'next') {   // the next own unit (after the selected one) that can still act
+      const ready = Object.values(s.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED');
+      const next = ready[(ready.findIndex(u => u.id === ui.selected) + 1) % (ready.length || 1)];
+      return next ? set({ selected: next.id, building: null, mode: null, preview: null, message: null }) : undefined;
+    }
     if (BUTTONS[id] && ui.selected) return send({ type: BUTTONS[id], side, unit: ui.selected });
     if (id === 'attack' && ui.selected) return set({ mode: { kind: 'attack' }, preview: null, message: 'Attack: tap a red target' });
     if (id.startsWith('produce:') && ui.building) {

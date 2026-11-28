@@ -1,4 +1,5 @@
-// Serves the repository for the greybox (no dependencies): node tools/greybox/serve.js [port] → http://localhost:8080/greybox.html
+// Serves the repository for the greybox and the game page (no dependencies): node tools/greybox/serve.js [port] →
+// http://localhost:8080/greybox.html, http://localhost:8080/game.html
 // Listens on every interface, so a phone on the same network can open http://<this computer's IP>:<port>/greybox.html.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 
 export function createServer() {
   return http.createServer((req, res) => {

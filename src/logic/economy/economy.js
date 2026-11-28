@@ -34,10 +34,15 @@ export function upkeep(state, data, team) {
   return { manpower: Math.round(manpower), fuel: Math.round(fuel) };
 }
 
+/** Income after upkeep per resource, as the next own turn start pays it (shown in the HUD). */
+export function netIncome(state, data, team) {
+  const gross = grossIncome(state, data, team), up = upkeep(state, data, team), floor = data.balance.economy.upkeep.min_net_share;
+  return { ...gross, manpower: Math.max(Math.round(gross.manpower * floor), gross.manpower - up.manpower), fuel: gross.fuel - up.fuel };
+}
+
 /** Own turn start: income in, upkeep out; net manpower never below min_net_share of gross; no resource below 0. */
 export function collectIncome(state, data, team) {
-  const gross = grossIncome(state, data, team), up = upkeep(state, data, team), floor = data.balance.economy.upkeep.min_net_share;
-  const net = { ...gross, manpower: Math.max(Math.round(gross.manpower * floor), gross.manpower - up.manpower), fuel: gross.fuel - up.fuel };
+  const gross = grossIncome(state, data, team), up = upkeep(state, data, team), net = netIncome(state, data, team);
   const have = state.teams[team].resources;
   const resources = Object.fromEntries(RESOURCES.map(r => [r, Math.max(0, (have[r] ?? 0) + net[r])]));
   return { state: { ...state, teams: { ...state.teams, [team]: { ...state.teams[team], resources } } },

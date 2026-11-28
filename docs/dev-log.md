@@ -7,6 +7,13 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (D3-3a HUD shell)
+- **Done:** `presentation/ui` (hudModel + mountHud, hud.css tokens), `game.html` + `src/app/game.js`, shared
+  `src/app/boot.js` (startMatch, mountBoard with centreOn) for both pages, `economy.netIncome`, controller `next` and start
+  zoom (phones: hex 48 dp), side colours in the renderer, ui.* text (en / ko), serve.js serves CSS. Checked in headless
+  Chromium as iPhone 13 landscape / portrait. 335 tests.
+- **Next:** D3-3b top bar details and the expanded unit card / building panel.
+
 ## 2026-11-28 (UI / UX plan)
 - **Done:** `docs/ui-ux-plan.md`: principles, screen map, battle layout (dp), unit card / tray / building panel, UI modes,
   gestures and keys, feedback, text, errors, onboarding, settings, accessibility, usability tests, D3-3a–e task split,

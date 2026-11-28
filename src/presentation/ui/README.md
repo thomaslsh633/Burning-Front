@@ -8,9 +8,11 @@
 - screens: lobby, setup, briefing, turn curtain, AAR, settings
 - theme tokens (CSS variables)
 
-## Public API (planned, exported from `index.js`)
-- `mount(root, { onIntent })`
-- `update(state, ui, data, i18n)`
+## Public API (exported from `index.js`)
+- `hudModel(state, ui, data, t, actions)` → `{ top, card, tray, toast, next }` (plain data, tested in Node) and
+  `mountHud(root, { onIntent, t })` → `{ update(model) }` (DOM, textContent only) — D3-3a shell done: top bar (turn, side,
+  resources with net income, VP), unit card (name, members, HP), tray (the controller's actions as text, until D3-3c),
+  Next unit (count) and End turn, toast; theme tokens in `hud.css`; portrait shows a rotate screen. Page: `game.html`.
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — game page and HUD shell (2026-11-28)
+- `game.html`: the 32 × 24 test map under a battle HUD — turn, resources with income, VP, unit card, Next unit, End turn —
+  in Korean or English; phones start zoomed so a hex is a comfortable tap; portrait asks to turn the phone.
+
 ## rewrite — D3 start: services, renderer (2026-11-28)
 - Saves, settings storage, text lookup and a clock for animations are in place.
 - The map renderer caches the terrain: a 32 × 24 test map draws in about 2 ms per frame (12.5 ms with the CPU slowed 4×).
