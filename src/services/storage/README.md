@@ -6,12 +6,8 @@
 - namespaced keys
 - quota and error handling
 
-## Public API (planned, exported from `index.js`)
-- `createStorage(namespace)`
-- `get`
-- `set`
-- `remove`
-- `keys`
+## Public API (exported from `index.js`)
+- `createStorage(namespace, backend?)` → `{ get(key, fallback), set, remove, keys }` — done (D3-1); never throws
 
 ## May import
 - `services/*` only (other systems through their `index.js`)

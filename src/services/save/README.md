@@ -7,10 +7,8 @@
 - migration of older saves
 - autosave slots, legacy `coh1944.*` keys
 
-## Public API (planned, exported from `index.js`)
-- `serialize(state) → string`
-- `deserialize(string) → state`
-- `migrate(old) → current`
+## Public API (exported from `index.js`)
+- `SAVE_VERSION`, `serialize(state, meta)`, `deserialize(text)`, `migrate(save)`, `createSaves(storage)` (slots) — done (D3-1); v214 `coh1944.*` saves are not read
 
 ## May import
 - `services/*` only (other systems through their `index.js`)

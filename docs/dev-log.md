@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (D3 start, D3-1 services)
+- **Done:** D3 split into 6 tasks (dev-plan §5). D3-1: services clock, storage, save (version, migration, slots), i18n.
+  334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
+- **Next:** D3-2 renderer.
+
 ## 2026-11-28 (interaction phases, resupply)
 - **Done:** controller `ui.mode` + `highlights()`; greybox draws move (green), blue, target (red), area (orange) tiles and
   B / S icons; boarding by tap, passenger exit tiles. Resupply (combat/supply.js, `Resupply` route, HQ restock,
