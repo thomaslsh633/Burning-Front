@@ -7,6 +7,12 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (art direction)
+- **Done:** `docs/art-direction.md` (art bible): locked camera / pipeline / references (CoH3 mood, Into the Breach
+  readability), 3-tier value budget, theatre palettes, side vs faction colours, redundant state encoding, bake rig,
+  24 vehicle directions, budgets, UI / type / touch, validation gate. SPEC §8–9 updated.
+- **Next:** D3-3 HUD (applies §3.1 shapes, §2.4 side colours, §6.4 phone zoom).
+
 ## 2026-11-28 (D3-2 renderer)
 - **Done:** greybox view moved to `presentation/render` (`createRenderer`), terrain pass cached offscreen (redrawn when map
   changes or camera changes), overlays / units per frame; greybox keeps `debugText`. `data/maps/test32` (32×24, mirrored,

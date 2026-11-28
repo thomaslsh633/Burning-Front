@@ -169,7 +169,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 8. UI conventions
 - Tile colours: green = move (selected path a little darker, blinking), red = attack range (smoke and grenades too), yellow = buff / heal only,
-  blue = deploy / unload / drop / spawn (v30, v31, v32, v175; skill colours: `SKRGB` in `0300_17b_v30.js`).
+  blue = deploy / unload / drop / spawn (v30, v31, v32, v175; skill colours: `SKRGB` in `0300_17b_v30.js`). Each also has a shape
+  (2026-11-28, art direction §3.1): move thin solid, targets corner chevrons, area diagonal hatch, blue dashed; no state by colour alone.
 - Two-tap actions: first tap previews (path + move cost, or skill result), a second tap on the same hex executes, anywhere else cancels (v30, v175).
 - Interaction phases (2026-11-28): selecting a unit shows its move tiles only; preparing anything else (attack, skill,
   deploy, disembark) hides them and shows that step's tiles; an empty tap goes back to moving. Attack: red outlines on the
@@ -191,7 +192,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 9. Visual direction
 - Name "Burning Front" (v210). Battlefields of several eras and places, not only the Ardennes 1944: game-wide UI (lobby, title) names no single setting; place and date belong to each map's briefing (v211).
-- Realistic CoH3 / Burning Bridges look; gunmetal + navy UI; factions by US flag vs red-background iron cross; illustrated 2D icons.
+- Art direction (2026-11-28): `docs/art-direction.md` — stylized authenticity (CoH3 mood, Into the Breach readability):
+  readability wins over historical accuracy; ground low contrast, cover medium, units highest; sides by plates (blue side
+  steel blue, red side rust, neutral bone), factions by uniform, silhouette and mark; gunmetal + navy UI; illustrated 2D
+  icons on NATO map-symbol shapes.
 - No flags or antennas drawn on vehicles (v181, v183).
 - Camera (2026-11-28): quarter view — the map turned 45° and seen from 35° above the ground (ground depth × sin 35°); raised
   hexes drawn lifted by their elevation; units upright. The greybox uses it now (`presentation/greybox` createView yaw /

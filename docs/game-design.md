@@ -269,7 +269,7 @@ The campaign needs an AI; today there is none (SPEC §2). Two layers, both in `l
 - **Accessibility:** red and green tiles are hard to tell apart for colour-blind players; add a second cue
   (pattern or border) and a colour-blind palette. Reduce-motion and fast-animation settings. Text size setting.
 
-## 14. Art and audio direction [Proposed, extends SPEC §9]
+## 14. Art and audio direction [Proposed, extends SPEC §9; art: decided in `docs/art-direction.md`]
 
 - **Look:** realistic, muted, isometric; baked 3D vehicle sprites (TankBaker) and illustrated 2D icons; each theatre
   has its own palette (desert ochre, Italian stone, Normandy green, Ardennes snow-grey).
