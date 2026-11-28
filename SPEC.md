@@ -180,6 +180,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   on the valid hexes, one tap places. Boarding: a selected unit taps its own transport (or a building to garrison), or a
   selected transport marks adjacent own units that can board with a B icon and blue outline; a tap boards that unit.
   Resupply: a selected supply vehicle marks adjacent own units short of ammo with an S icon (before B); a tap resupplies.
+- Firing arc (2026-11-28): a selected unit whose weapon has an arc under 360° (AT guns, hull guns; infantry rifles have
+  CoH3's 180°) shows it as a thin yellow solid line out to that weapon's range, from the hull or turret facing.
+- Tray (2026-11-28, docs/ui-ux-plan.md §4.4): direct orders and abilities in the primary tray; Weapons, Construction,
+  Rotate, Set up / rotate (heavy weapons), Production and Research behind a category button; units described by role,
+  strength against infantry and armour and best range, not every weapon number.
 - Resupply (2026-11-28, v127 values, `data/balance/ammo.json` supply): supply vehicles are logistics vehicles that are not
   medics (trucks, Kettenkrad, Weasel); each carries 20 supplies. One supply fills an adjacent own squad or team weapon to
   full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn

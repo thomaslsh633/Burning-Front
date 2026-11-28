@@ -5,7 +5,7 @@
   --plate: #2E3A46; --plate-shade: #4A4F55; --plate-edge: #E8DFC4; --ink: #F2F2EE; --ink-dim: #B8BEC4;
   --gunmetal: #23272B; --navy: #1B2433; --toast: #3A2E1E;
   --touch: 48px; --end: 64px; --tile: 60px; --bar: 40px; --radius: 2px; --gap: 8px;
-  --g-act: #5BBF6A; --g-mun: #4FC3D9; --g-wpn: #8FA3B8; --g-bld: #E0A040; --g-rec: #C9B27A; --g-res: #A98BD9;   /* tray groups (legacy v214) */
+  --g-act: #5BBF6A; --g-mun: #4FC3D9; --g-wpn: #8FA3B8; --g-bld: #E0A040; --g-rec: #C9B27A; --g-res: #A98BD9; --g-tgl: #9B7FD1;   /* tray groups (legacy v214) */
   --res: #F2C94C; --pick: #F2C94C; --plate-sel: #3A3424; --warn: #FF8A65;
   --font: 'Noto Sans KR', system-ui, sans-serif; --font-num: 'Barlow Condensed', 'Noto Sans KR', system-ui, sans-serif;
 }
@@ -34,7 +34,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .row .k { color: var(--ink-dim); } .row.num .v, .row.num .k { font: 600 15px var(--font-num); }
 .row.locked { opacity: .55; }
 .head { margin: 8px 0 2px; font-weight: 700; color: var(--plate-edge); border-bottom: 1px solid var(--plate-shade); }
-.weapon { font: 500 13px var(--font-num); color: var(--ink); padding: 2px 0; }
+.hud-card .line { font: 600 14px var(--font); padding: 1px 0; }
 .btn-text { background: none; border: 0; color: inherit; font: inherit; padding: 0 4px; min-height: var(--bar); display: flex; gap: 14px; align-items: center; }
 .hud-sheet { position: absolute; top: calc(env(safe-area-inset-top) + var(--bar) + var(--gap)); left: 50%; transform: translateX(-50%);
   min-width: 260px; max-height: 60vh; overflow: auto; padding: 8px 12px; z-index: 2; }   /* over the card */
@@ -54,6 +54,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .tile.lack { opacity: .5; } .tile.locked { opacity: .55; } .tile.sel { border-color: var(--pick); background: var(--plate-sel); opacity: 1; }
 .tile.g-act { border-bottom-color: var(--g-act); } .tile.g-mun { border-bottom-color: var(--g-mun); } .tile.g-wpn { border-bottom-color: var(--g-wpn); }
 .tile.g-bld { border-bottom-color: var(--g-bld); } .tile.g-rec { border-bottom-color: var(--g-rec); } .tile.g-res { border-bottom-color: var(--g-res); }
+.tile.g-tgl { border-bottom-color: var(--g-tgl); } .tile.g-cat { border-bottom-color: var(--plate-edge); background: var(--navy); }
 .tile-sep { flex: 0 0 1px; margin: 6px 2px; background: var(--plate-shade); }
 .hud-detail { position: absolute; right: calc(env(safe-area-inset-right) + var(--end) + 2 * var(--gap)); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   width: min(300px, 40vw); padding: 6px 10px; }

@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — two-level tray, unit summaries, firing arcs (2026-11-28)
+- Attack and abilities sit in the main tray; Weapons, Construction, Rotate, Set up / rotate, Production and Research open
+  their own tray from one button.
+- Units are described by role, strength against infantry and armour and best range instead of every number.
+- A selected unit with a limited firing arc shows it as a thin yellow line.
+
 ## rewrite — tile tray (2026-11-28)
 - One tray of square tiles, as in v214, holds a unit's orders, abilities, weapon kits, conversions and builds, and a
   building's production and research: icon, cost, cooldown or turns, a lock when it needs an unlock. Tap once to see what

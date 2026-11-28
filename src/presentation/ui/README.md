@@ -16,10 +16,11 @@
 - `unitCardModel`, `buildingModel`, `sheetModel`, `nameOf` (card.js) — D3-3b done: collapsed / expanded unit card (enemy
   card hides budget, ammo, cooldowns), building card (name, research under way), top-bar sheets (income sources, upkeep,
   net; points and tickets).
-- `trayModel`, `itemName` (tray.js) — D3-3c done: one tile tray as in legacy v214 for every order, ability, kit,
-  conversion, build, production and research (groups act / mun / wpn / bld / rec / res with a coloured bottom edge, cost
-  badge, cooldown / turns / pop line, lock or dim when refused); two-tap: the first tap picks a tile and shows its detail
-  above the tray (a targeted one shows its tiles at once), the second does it. Glyph icons until the SVG set (D7).
+- `trayModel`, `itemName` (tray.js) — D3-3c done: one tile tray as in legacy v214 in two levels: direct orders and
+  abilities in the primary tray, categories (weapons, build, rotate, emplace, production, research) behind a button with a
+  back tile; groups with a coloured bottom edge, cost badge, cooldown / turns line, lock or dim when refused; two-tap
+  (rotation tiles one tap). Glyph icons until the SVG set (D7).
+- `unitSummary`, `summaryLines` (summary.js): a unit as role, vs infantry, vs armour, best range (card and tray detail).
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

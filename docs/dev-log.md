@@ -7,6 +7,13 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (two-level tray, summaries, arcs)
+- **Done (user request):** tray in two levels (controller items carry `cat`, `ui.trayCat`, category / back tiles; rotation
+  tiles send Turn in one tap, arrows turned to the screen); no count lines on tiles; `presentation/ui/summary.js` (role,
+  vs infantry / armour ratings, best range band) replaces weapon tables in the card and tray detail; firing-arc highlight
+  (controller `highlights().arc`, renderer yellow outline). 340 tests.
+- **Found:** infantry rifles carry CoH3's 180° arc and the rules apply it, so squads show an arc too.
+
 ## 2026-11-28 (D3-3c tile tray)
 - **Done:** studied the v214 tray (screenshots of the built game; `0280_16_ui-panels-hud.js` tileOf, `0240_12` build menu):
   one strip of 60 px tiles, groups with separators and coloured bottom edges, cost badge, two-tap with a preview.

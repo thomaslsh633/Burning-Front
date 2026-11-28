@@ -10,7 +10,7 @@
 // Rules are asked of logic (reachable, previewAttack, validate), never computed here.
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
-import { previewAttack } from '../../logic/combat/index.js';
+import { previewAttack, firingWeapons } from '../../logic/combat/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { unitAt } from '../../logic/state/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock } from '../../logic/economy/index.js';
@@ -29,8 +29,8 @@ const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
 export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
   // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns in 60° steps, zoom scales the hexes
   // cardOpen: the unit card expanded (kept across selections); sheet: a top-bar sheet ('income' | 'vp') or null
-  // pick: the tray tile picked by a first tap (its detail shows)
-  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, camera: { yaw: 45, zoom: startZoom } };
+  // pick: the tray tile picked by a first tap (its detail shows); trayCat: the secondary tray open (a category), or null
+  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, trayCat: null, camera: { yaw: 45, zoom: startZoom } };
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
@@ -67,7 +67,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     }
     if (mc) return send(mc);
     const building = producers(s, data).find(b => b.team === side && b.hexes.includes(`${c},${r}`));
-    if (building) return set({ selected: null, building: building.id, mode: null, preview: null, message: null, pick: null });
+    if (building) return set({ selected: null, building: building.id, mode: null, preview: null, message: null, pick: null, trayCat: null });
     if (sel && !sel.container) {   // the selected unit taps its transport or a building: in it goes
       const st = Object.entries(mapOf(s, data).structures).find(([, x]) => x.hexes.includes(`${c},${r}`))?.[0];
       const into = here && here.id !== sel.id && here.team === side ? { type: 'Board', side, unit: sel.id, vehicle: here.id } : st ? { type: 'Garrison', side, unit: sel.id, building: st } : null;
@@ -75,7 +75,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       const icon = here && here.id !== sel.id && here.team === side && iconFor(s, sel, here);
       if (icon) return send(icon.cmd);
     }
-    if (here && here.team === side) return set({ selected: here.id, building: null, mode: null, preview: null, message: null, pick: null });
+    if (here && here.team === side) return set({ selected: here.id, building: null, mode: null, preview: null, message: null, pick: null, trayCat: null });
     if (!sel) return set({ preview: null, mode: null });
     if (sel.container && !here) return send({ type: 'Exit', side, unit: sel.id, hex });   // inside: a tap on a blue tile gets out there
     if (here) {
@@ -91,10 +91,13 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return set(error ? { preview: null, message: null } : { preview: { cmd, cost: reachable(s, data, sel.id).get(`${c},${r}`)?.cost }, message: null });
   }
 
-  /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }] } (one mode at a time). */
+  /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc } (one mode at a time).
+   * arc: the selected unit's firing arc when a weapon has one under 360° — { pos, facing, deg, range } (the longest-ranged such weapon). */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
-    const out = { move: [], blue: [], target: [], aoe: [], icons: [] }, keys = list => list.map(key);
+    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null }, keys = list => list.map(key);
+    const arced = sel ? firingWeapons(sel, data).filter(w => (w.weapon.attack?.arc_deg ?? 360) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
+    if (arced) out.arc = { pos: sel.pos, facing: arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arced.weapon.attack.arc_deg, range: arced.weapon.attack.range_hex.max };
     if (m?.kind === 'place' || m?.kind === 'exit') out.blue = keys(hexes(s).filter(h => ok(s, modeCommand(s, h))));
     else if (m?.kind === 'skill') {
       const ab = data.units.ability[m.ability];
@@ -128,7 +131,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id === 'next') {   // the next own unit (after the selected one) that can still act
       const ready = Object.values(s.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED');
       const next = ready[(ready.findIndex(u => u.id === ui.selected) + 1) % (ready.length || 1)];
-      return next ? set({ selected: next.id, building: null, mode: null, preview: null, message: null, pick: null }) : undefined;
+      return next ? set({ selected: next.id, building: null, mode: null, preview: null, message: null, pick: null, trayCat: null }) : undefined;
     }
     if (BUTTONS[id] && ui.selected) return send({ type: BUTTONS[id], side, unit: ui.selected });
     if (id === 'attack' && ui.selected) return set({ mode: { kind: 'attack' }, preview: null, message: null });
@@ -141,6 +144,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id.startsWith('exit:') && ui.selected) return set({ mode: { kind: 'exit', unit: id.slice(5) }, message: null });
     if (id.startsWith('skill:') && ui.selected && data.units.ability[id.slice(6)].target === 'self') return send({ type: 'UseSkill', side, unit: ui.selected, ability: id.slice(6) });
     if (id.startsWith('skill:') && ui.selected) return set({ mode: { kind: 'skill', ability: id.slice(6), at: null }, preview: null, message: null });
+    if (id.startsWith('turn:') && ui.selected) return send({ type: 'Turn', side, unit: ui.selected, facing: Number(id.slice(5)) });
     if (id.startsWith('rebuild:') && ui.selected) return send({ type: 'Rebuild', side, unit: ui.selected, structure: id.slice(8) });
     if (id.startsWith('work:') && ui.selected) return send({ type: 'Build', side, unit: ui.selected, site: id.slice(5) });
     if (id.startsWith('convert:') && ui.selected) return send({ type: 'Convert', side, unit: ui.selected, to: id.slice(8) });
@@ -154,7 +158,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
    * The tray's items for the current selection (docs/ui-ux-plan.md §4.4; legacy v214 tile tray): what the selected unit can
    * order, what the selected building produces and researches, or (nothing selected) the doctrines. Each item:
    * { id (the tapButton id), group: act | tgl | mun | wpn | bld | rec | res, kind (icon), ref: { type, id } (name lookup),
-   *   cost?, sub?: { cooldown | turns | pop | left }, why (reason code or null), targeted (picks a hex / unit next), locked,
+   *   cat? (the secondary tray it sits in: build, weapons, rotate, emplace, production, research; none: the primary tray),
+   *   cost?, sub?: { cooldown | turns | left }, why (reason code or null), targeted (picks a hex / unit next), instant (one tap), locked,
    *   label and disabled (the greybox's text buttons) }. Logic decides every why; this only lists.
    */
   function actions() {
@@ -169,15 +174,15 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       const lists = f?.buildings[f.slots[b.type]] ?? {}, cap = data.balance.economy.population_cap, pop = population(s, data, team);
       const produce = offers(s, data, b.id).map(id => {
         const cost = priceOf(id, data), unitPop = data.units.sbps[id].pop ?? 0;
-        return item(`produce:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id }, { cost, sub: { pop: unitPop }, targeted: true,
+        return item(`produce:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id }, { cat: 'production', cost, targeted: true,
           why: !canAfford(s, team, cost) ? 'cannot_afford' : pop + unitPop > cap ? 'population_cap' : null });
       });
       const locked = [...(lists.research ?? []).map(id => [id, 'needs_research']), ...(lists.doctrine ?? []).map(id => [id, 'needs_doctrine'])]
         .filter(([id]) => data.units.sbps[id] && !hasUnlock(s, team, id))
-        .map(([id, reason]) => item(`locked:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id }, { cost: priceOf(id, data), why: reason, locked: true }));
+        .map(([id, reason]) => item(`locked:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id }, { cat: 'production', cost: priceOf(id, data), why: reason, locked: true }));
       const research = researchOffers(s, data, b.id).map(id => {
         const r = researchOf(s, data, b.id, id);
-        return item(`research:${id}`, 'res', 'research', { type: r.unlocks === 'unit' ? 'unit' : 'upgrade', id }, { cost: r.cost, sub: { turns: r.turns },
+        return item(`research:${id}`, 'res', 'research', { type: r.unlocks === 'unit' ? 'unit' : 'upgrade', id }, { cat: 'research', cost: r.cost, sub: { turns: r.turns },
           why: why({ type: 'Research', building: b.id, research: id }) });
       });
       return [...produce, ...locked, ...research];
@@ -185,11 +190,14 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     const u = s.units[ui.selected];
     // nothing selected: the side picks its doctrine once (CoH3 battlegroups)
     if (!u) return side && !s.teams[side].doctrine ? Object.entries(doctrinesOf(s, data, side))
-      .map(([id, bg]) => item(`doctrine:${id}`, 'act', 'doctrine', { type: 'doctrine', id }, { sub: { units: bg.units.length } })) : [];
+      .map(([id]) => item(`doctrine:${id}`, 'act', 'doctrine', { type: 'doctrine', id })) : [];
     if (u.team !== side) return [];
     const order = (id, type, kind, x = {}) => item(id, 'act', kind, { type: 'action', id }, { why: why({ type, unit: u.id, ...x.cmd }), ...x });
     const act = [order('attack', 'Attack', 'attack', { targeted: true, why: u.budget.action > 0 ? null : 'no_action_left' })];
-    if (u.kind === 'team_weapon') act.push(u.fsm.stance === 'MOBILE' ? order('emplace', 'Emplace', 'emplace') : order('pack', 'Pack', 'pack'));
+    // heavy weapons: set up / pack and rotation in one category; vehicles: rotation (each facing a tile, one tap)
+    const turnCat = u.kind === 'team_weapon' ? 'emplace' : u.kind === 'vehicle' ? 'rotate' : null;
+    if (u.kind === 'team_weapon') act.push(u.fsm.stance === 'MOBILE' ? order('emplace', 'Emplace', 'emplace', { cat: 'emplace' }) : order('pack', 'Pack', 'pack', { cat: 'emplace' }));
+    if (turnCat) for (let f = 0; f < 6; f++) act.push(item(`turn:${f}`, 'tgl', 'turn', { type: 'action', id: 'turn' }, { cat: turnCat, facing: f, instant: true, why: why({ type: 'Turn', unit: u.id, facing: f }) }));
     if (overwatchWeapon(u, data)) act.push(order('hold', 'Hold', 'hold'));
     if (['squad', 'team_weapon'].includes(u.kind)) act.push(order('retreat', 'Retreat', 'retreat'));
     // go inside: every building or own transport the logic would let this unit enter now
@@ -210,19 +218,21 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     });
     const wpn = [
       ...(data.units.sbps[u.sbps].upgrades?.list || []).map(id => item(`upgrade:${id}`, 'wpn', 'upgrade', { type: 'upgrade', id },
-        { cost: data.units.upgrade[id]?.cost, why: why({ type: 'Upgrade', unit: u.id, upgrade: id }) })),
+        { cat: 'weapons', cost: data.units.upgrade[id]?.cost, why: why({ type: 'Upgrade', unit: u.id, upgrade: id }) })),
       ...data.rules.conversions.conversions.filter(c => c.from === u.sbps).map(c => item(`convert:${c.to}`, 'wpn', 'convert', { type: 'unit', id: c.to },
-        { cost: c.cost, why: why({ type: 'Convert', unit: u.id, to: c.to }) })),
+        { cat: 'weapons', cost: c.cost, why: why({ type: 'Convert', unit: u.id, to: c.to }) })),
     ];
-    const bld = buildable(u, data).map(id => item(`build:${id}`, 'bld', 'structure', { type: 'unit', id }, { cost: priceOf(id, data), sub: { turns: data.units.sbps[id].build_turns ?? 1 }, targeted: true }));
+    const bld = buildable(u, data).map(id => item(`build:${id}`, 'bld', 'structure', { type: 'unit', id }, { cat: 'build', cost: priceOf(id, data), sub: { turns: data.units.sbps[id].build_turns ?? 1 }, targeted: true }));
     return [...act, ...mun, ...wpn, ...bld];
   }
 
   /** A tray tile tapped (two-tap, legacy v214): the first tap picks it (its detail shows; a targeted one shows its tiles at once),
    * a second tap on a picked untargeted one does it. A locked or refused tile only shows its detail. */
   function pickButton(id) {
+    if (id.startsWith('cat:')) return set({ trayCat: id === 'cat:back' ? null : id.slice(4), pick: null, mode: null, preview: null });
     const a = actions().find(x => x.id === id);
     if (!a) return undefined;
+    if (a.instant) return a.why ? set({ pick: id }) : tapButton(id);
     if (ui.pick === id && !a.targeted && !a.why) return tapButton(id);
     set({ pick: id, message: null });
     return a.targeted && !a.why ? tapButton(id) : undefined;

@@ -30,17 +30,17 @@ test('HUD model: top bar with resources and net income, the selected unit card, 
   assert.ok(hudModel(store.getState(), ctl.ui(), data, t, ctl.actions()).toast, 'a refusal becomes the toast');
 });
 
-test('unit card: collapsed core state; expanded weapons, armour, rank; an enemy card hides budget and ammo', async () => {
+test('unit card: collapsed core state; expanded a short summary and rank; an enemy card hides budget and ammo', async () => {
   const { unitCardModel } = await import('../../../src/presentation/ui/index.js');
   const { state, data } = testMatch([{ team: 'blue', sbps: 'sherman_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 5) }]);
   const own = unitCardModel(state, { selected: 'u1' }, data, t);
   assert.deepEqual([own.open, own.move > 0, own.action, typeof own.ammo, own.weapons], [false, true, 1, 'string', undefined]);
   const open = unitCardModel(state, { selected: 'u1', cardOpen: true }, data, t);
-  assert.ok(open.weapons.length > 0 && open.weapons[0].range.includes('–'));
-  assert.match(open.armour, /^\d+ \/ \d+ \/ \d+$/, 'front / side / rear');
+  assert.equal(open.summary.length, 4, 'role, vs infantry, vs armour, best range — not every weapon number');
+  assert.equal(open.weapons, undefined);
   assert.deepEqual([open.rank, open.xp, typeof open.xpNext], [0, 0, 'number']);
   const enemy = unitCardModel(state, { selected: 'u2', cardOpen: true }, data, t);
-  assert.deepEqual([enemy.move, enemy.ammo, enemy.cooldowns, enemy.armour], [undefined, undefined, undefined, null]);
+  assert.deepEqual([enemy.move, enemy.ammo, enemy.cooldowns], [undefined, undefined, undefined]);
 });
 
 test('tray: a building\'s units (cost, why not), locked research / doctrine units and research, grouped; the picked tile\'s detail', async () => {
@@ -49,11 +49,18 @@ test('tray: a building\'s units (cost, why not), locked research / doctrine unit
   const state = { ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, resources: { manpower: 200, munition: 0, fuel: 20 } } } };
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
   ctl.onIntent({ type: 'tapHex', ...H(2, 2) });
+  const top = trayModel(ctl.ui(), data, t, ctl.actions());
+  assert.deepEqual(top.groups.flat().map(x => x.id), ['cat:production', 'cat:research'], 'a building: two category buttons');
+  ctl.onIntent({ type: 'pickButton', id: 'cat:production' });
   const tray = trayModel(ctl.ui(), data, t, ctl.actions());
-  assert.deepEqual(tray.groups.map(g => g[0].group), ['rec', 'res'], 'production, then research');
-  const rifle = tray.groups[0].find(x => x.id === 'produce:riflemen_us');
-  assert.deepEqual([rifle.why, rifle.badge, rifle.icon], ['cannot_afford', '270ui.res_short.manpower', '👥']);
-  assert.ok(tray.groups[0].some(x => x.locked && x.id.startsWith('locked:')), 'doctrine / research units shown locked');
+  assert.equal(tray.groups[0][0].id, 'cat:back', 'a secondary tray starts with back');
+  const rifle = tray.groups.flat().find(x => x.id === 'produce:riflemen_us');
+  assert.deepEqual([rifle.why, rifle.badge, rifle.icon, rifle.sub], ['cannot_afford', '270ui.res_short.manpower', '👥', ''], 'no population count on the tile');
+  assert.ok(tray.groups.flat().some(x => x.locked && x.id.startsWith('locked:')), 'doctrine / research units shown locked');
+  ctl.onIntent({ type: 'pickButton', id: 'produce:riflemen_us' });
+  assert.equal(trayModel(ctl.ui(), data, t, ctl.actions()).detail.lines.length, 4, 'a unit in the detail: the short summary');
+  ctl.onIntent({ type: 'pickButton', id: 'cat:back' });
+  ctl.onIntent({ type: 'pickButton', id: 'cat:research' });
   ctl.onIntent({ type: 'pickButton', id: 'research:grenade_riflemen_us' });
   const d = trayModel(ctl.ui(), data, t, ctl.actions()).detail;
   assert.ok(d.cost.includes('100') && d.lines.length, 'detail: cost and turns');
@@ -84,4 +91,29 @@ test('sheets: income sources add up to the net with upkeep; VP lists points and 
   assert.deepEqual(inc.rows.map(r => r.label), ['ui.point.hq', 'ui.sheet.upkeep', 'ui.sheet.net']);
   const vp = sheetModel(state, { sheet: 'vp' }, data, t);
   assert.deepEqual(vp.rows.map(r => r.value), ['ui.point.neutral', `${state.teams.blue.tickets} : ${state.teams.red.tickets}`]);
+});
+
+test('unit tray: attack and abilities in the primary tray; weapons, construction, set up / rotate behind buttons; rotation is one tap; the arc', async () => {
+  const { trayModel, unitSummary } = await import('../../../src/presentation/ui/index.js');
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(2, 5) }, { team: 'blue', sbps: 'at_gun_57mm_us', pos: H(5, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(4, 3) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  const ids = trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().map(x => x.id);
+  assert.ok(ids.includes('attack') && ids.includes('skill:satchel_charge_engineers_us'), 'direct');
+  assert.deepEqual(ids.filter(i => i.startsWith('cat:')), ['cat:weapons', 'cat:build']);
+  assert.ok(!ids.some(i => i.startsWith('build:') || i.startsWith('upgrade:')), 'nested');
+  assert.equal(ctl.highlights().arc.deg, 180, 'infantry rifles have a 180° arc in the data (CoH3 tracking), and the rules apply it');
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  assert.deepEqual(trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().filter(x => x.id.startsWith('cat:')).map(x => x.id), ['cat:emplace'], 'a heavy weapon: set up and rotation together');
+  const arc = ctl.highlights().arc;
+  assert.ok(arc && arc.deg < 360 && arc.range > 0, 'an AT gun shows its firing arc');
+  ctl.onIntent({ type: 'pickButton', id: 'cat:emplace' });
+  const turns = trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().filter(x => x.id.startsWith('turn:'));
+  assert.equal(turns.length, 6);
+  assert.ok(turns.every(x => typeof x.rotate === 'number'));
+  ctl.onIntent({ type: 'pickButton', id: 'turn:3' });
+  assert.equal(store.getState().units.u2.facing, 3, 'one tap turns it');
+  const rif = unitSummary('riflemen_us', data), at = unitSummary('at_gun_57mm_us', data);
+  assert.deepEqual([rif.role, rif.infantry, rif.armour], ['anti_infantry', 'strong', 'none']);
+  assert.deepEqual([at.role, at.armour], ['anti_tank', 'strong']);
 });

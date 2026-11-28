@@ -1,16 +1,17 @@
 // Unit card, building card and top-bar sheets (D3-3b, docs/ui-ux-plan.md §4.1, §4.3) as plain data for the HUD.
 // Collapsed card: name, members, HP, morale, cover, and for own units move / action left and ammo. Expanded (ui.cardOpen):
-// rank and XP, weapons by band, armour, sight, suppression, criticals, upgrades, passengers, ability cooldowns. An enemy
-// card hides what the side cannot know (budget, ammo, cooldowns). Rules and numbers come from logic; text from i18n.
-import { firingWeapons, maxAmmo } from '../../logic/combat/index.js';
-import { sightRange, hexCover } from '../../logic/vision/index.js';
+// a short summary (role, vs infantry / armour, best range; summary.js), rank and XP, criticals, upgrades, passengers,
+// ability cooldowns — not every weapon number (2026-11-28). An enemy card hides what the side cannot know (budget, ammo,
+// cooldowns). Rules and numbers come from logic; text from i18n.
+import { maxAmmo } from '../../logic/combat/index.js';
+import { hexCover } from '../../logic/vision/index.js';
+import { unitSummary, summaryLines } from './summary.js';
 import { passengers } from '../../logic/transport/index.js';
 import { producers, incomeSources, upkeep, netIncome } from '../../logic/economy/index.js';
 
 /** Text for a key, or the id made readable when the key has no text yet. */
 export const nameOf = (t, key, id) => { const s = t(key); return s === key ? id.replace(/_/g, ' ') : s; };
 const unitName = (t, sbps) => nameOf(t, `unit.${sbps}.name`, sbps);
-const band = b => `${b.near}/${b.mid}/${b.far}`;
 
 /** The selected unit's card, or null. */
 export function unitCardModel(state, ui, data, t) {
@@ -22,17 +23,8 @@ export function unitCardModel(state, ui, data, t) {
     morale: t(`ui.morale.${u.fsm.morale.toLowerCase()}`), cover: t(`ui.cover.${hexCover(state, data, u.pos)}`), open: !!ui.cardOpen,
     ...(own ? { move: u.budget.move, action: u.budget.action, ammo: `${u.ammo}/${maxAmmo(u, data)}` } : {}) };
   if (!card.open) return card;
-  const seen = new Map();
-  for (const w of firingWeapons(u, data).filter(x => x.weapon.attack)) {
-    const a = w.weapon.attack, row = seen.get(w.id) ?? { name: nameOf(t, `weapon.${w.id}.name`, w.id), count: 0,
-      range: `${a.range_hex.min ?? 0}–${a.range_hex.max}`, shots: band(a.shots_per_turn), damage: band(a.damage_per_shot),
-      pen: `${w.weapon.penetration.near}/${w.weapon.penetration.far}`, acc: band(a.accuracy) };
-    seen.set(w.id, { ...row, count: row.count + 1 });
-  }
-  const armor = data.units.ebps[u.members[0]?.ebps]?.armor, vet = data.units.veterancy[def.veterancy?.set];
-  const armoured = armor && Object.values(armor).some(v => v > 1);   // infantry carry 1 / 1 / 1: no armour to show
-  return { ...card, weapons: [...seen.values()], armour: armoured ? `${armor.front} / ${armor.side} / ${armor.rear}` : null,
-    rank: u.rank, xp: u.xp, xpNext: vet?.xp[u.rank] ?? null, sight: sightRange(u, state, data), suppression: u.suppression,
+  const vet = data.units.veterancy[def.veterancy?.set];
+  return { ...card, summary: summaryLines(unitSummary(u.sbps, data), t), rank: u.rank, xp: u.xp, xpNext: vet?.xp[u.rank] ?? null,
     criticals: u.criticals.map(c => t(`crit.${c}`)), upgrades: u.upgrades.map(id => nameOf(t, `upgrade.${id}.name`, id)),
     inside: passengers(state, u.id).map(p => unitName(t, p.sbps)),
     ...(own ? { cooldowns: Object.entries(u.cooldowns).map(([id, n]) => ({ name: nameOf(t, `ability.${id}.name`, id), turns: n })) } : {}) };
