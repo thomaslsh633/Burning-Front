@@ -79,6 +79,9 @@ Side colour and faction identity are two different jobs:
   - red side: **rust #C8553D**, warm family;
   - neutral (uncaptured points, civilians, map gimmicks): **bone #E6D8A8**, outside both families.
   Blue / orange-red is the colour-blind-safe axis; it stays distinct under deuteranopia and protanopia.
+  Update 2026-11-28 (user): each faction picks its own colour (`src/presentation/render/colours.js`, changeable at any
+  time; defaults US #3F86D1, Germany #C8553D, Afrikakorps #D9A23A, British #7FA04E). When both sides would show the same
+  colour they fall back to the blue / rust pair above. Not every faction pair is colour-blind safe (sand against olive).
   No neon glow, no full-sprite tint: the side colour lives on plates, rings and markings only.
 - **Faction identity** (US, Wehrmacht, Afrikakorps, British) is carried by uniform and vehicle colour, helmet and hull
   silhouette and the faction mark (US star, Balkenkreuz, roundel) on the banner:

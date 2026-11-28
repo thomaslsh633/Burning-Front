@@ -3,13 +3,13 @@
 // changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
 // corner chevrons, area orange hatch), fog of war, structures' owners, points, the move path with pips, the sight line,
-// units (enemies the side cannot see are not drawn) with banners (banner.js: styles A shield, B plate, C medallion)
+// units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isSmoked } from '../../logic/terrain/index.js';
 import { fromKey } from '../../logic/hex/index.js';
 import { bannerModel, drawBanner } from './banner.js';
+import { teamColour } from './colours.js';
 
-const TEAM = { blue: '#3F86D1', red: '#C8553D' };   // art direction §2.4 side colours
 const ROOT3 = Math.sqrt(3);
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
 const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: ['⌂', '#F2F2EE'], trench: ['◐', '#F2F2EE'], negative: ['✖', '#FF8A65'] };
@@ -20,7 +20,7 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
  * terrain is drawn every frame. → { size, centre(h, elev?), toHex(x, y), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerStyle = 'A' } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null;
@@ -140,12 +140,12 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       }
       for (const [id, st] of Object.entries(mapOf(state, data).structures)) {
         if (!st.team || isCollapsed(state, id)) continue;
-        for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.55); ctx.fillStyle = TEAM[st.team]; ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
+        for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.55); ctx.fillStyle = teamColour(state, st.team); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
       }
       const defs = Object.fromEntries(mapOf(state, data).points.map(p => [p.id, p]));
       for (const p of state.points) {
         const h = fromKey(defs[p.id].hex);
-        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? TEAM[p.owner] : '#E6D8A8'; ctx.stroke();   // neutral: bone
+        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? teamColour(state, p.owner) : '#E6D8A8'; ctx.stroke();   // neutral: bone
         const { x, y } = centre(h, elevAt(h));
         ctx.fillStyle = '#e8e8c0'; ctx.font = `${size * 0.5}px sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(defs[p.id].kind === 'vp' ? '★' : defs[p.id].kind[0].toUpperCase(), x, y - size * 0.3);
@@ -171,13 +171,13 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const ground = centre(u.pos, elevAt(u.pos)), x = ground.x, y = ground.y - size * 0.45;   // upright token standing on its hex
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
         ctx.beginPath(); ctx.arc(x, y, size * 0.55, 0, 2 * Math.PI);
-        ctx.fillStyle = u.team ? TEAM[u.team] : '#888'; ctx.globalAlpha = u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = u.team ? teamColour(state, u.team) : '#888'; ctx.globalAlpha = u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1; ctx.fill(); ctx.globalAlpha = 1;
         if (u.id === ui.selected) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
         if (ui.preview?.cmd?.target === u.id) { ctx.lineWidth = 3; ctx.strokeStyle = '#ffcc33'; ctx.stroke(); }
         const a = (Math.PI / 3) * u.facing, w = world(u.pos), tip = project(w.x + size * 0.9 * Math.cos(a), w.y + size * 0.9 * Math.sin(a), elevAt(u.pos));
         ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
         ctx.textAlign = 'center';
-        drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, size * 1.05, bannerStyle, zoom);
+        drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, size * 1.05, zoom);
         if (icons[u.id]) {   // board / supply badge above the token
           ctx.beginPath(); ctx.arc(x + size * 0.55, y - size * 0.75, size * 0.32, 0, 2 * Math.PI); ctx.fillStyle = '#4aa8ff'; ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.4}px sans-serif`; ctx.fillText(icons[u.id] === 'supply' ? 'S' : 'B', x + size * 0.55, y - size * 0.62);

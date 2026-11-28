@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (D3-3d banners: shield kept)
+- **Done:** user picked the shield; plate / medallion and `?banner=` removed. Shield 3:5, one pointed bottom, no outlines,
+  dark parts at 78 % opacity, move number ×1.6, status icons ×1.5. `presentation/render/colours.js`: FACTION_COLOURS,
+  setFactionColour, teamColour (mirror-match fallback); map, banners and HUD `--side-*` use it; `window.game.setFactionColour`.
+- **Next:** D3-3e.
+
 ## 2026-11-28 (D3-3d banners)
 - **Done:** `presentation/render/banner.js` (bannerModel from state + drawBanner, vector class / status icons as Path2D),
   styles A shield / B plate / C medallion behind `?banner=`; HP is one continuous line. Frame time test32 p95 1.1 ms, 4.0 ms

@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — shield banners, faction colours (2026-11-28)
+- Banners are a 3:5 shield with a pointed bottom, no outlines, slightly see-through; bigger move numbers and status icons.
+- Each of the four factions has its own colour (US blue, Germany red, Afrika Korps sand, Britain olive), changeable at
+  any time; a mirror match falls back to blue / red. The top bar follows the same colours.
+
 ## rewrite — CoH3-style unit banners, three styles to choose from (2026-11-28)
 - One continuous health line per unit (no per-man segments).
 - Banner layout: status circles and veterancy stars on top, class icon in the middle, men / set-up / cover / action badges

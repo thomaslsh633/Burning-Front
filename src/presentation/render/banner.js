@@ -2,10 +2,11 @@
 // shapes, not text. Layout (user spec): veterancy stars on top with a row of round status icons above them; the class
 // icon in the centre; men left at the top-left, weapon set up / packed at the top-right, cover at the bottom-left, fired /
 // overwatch / retreating at the bottom-right; move points left at the bottom; extra weapons (kits) just below. The HP bar
-// is one continuous line. Three styles to choose from: A shield (legacy / CoH3), B plate, C medallion.
-// bannerModel reads state (no rules decided here); drawBanner only draws.
+// is one continuous line in the faction colour (colours.js). The body is a 3:5 shield with a pointed bottom, no outlines,
+// dark parts slightly see-through. bannerModel reads state (no rules decided here); drawBanner only draws.
 import { maxAmmo } from '../../logic/combat/index.js';
 import { hexCover } from '../../logic/vision/index.js';
+import { teamColour } from './colours.js';
 
 /** Vector icons on a 24 × 24 grid, centred on (12, 12): white fill, two values at most (art direction §6.2). */
 const ICON = {
@@ -46,7 +47,7 @@ const ICON = {
 const P = {};
 const path = k => (P[k] ??= new Path2D(ICON[k]));
 
-const TEAM = { blue: '#3F86D1', red: '#C8553D' }, NEUTRAL = '#B8BEC4';
+const DARK = 'rgba(14,18,24,0.78)';   // the dark parts: slightly see-through
 const STATUS = { reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
   ammo_low: ['ammo', '#F2C94C'], ammo_out: ['ammo', '#FF6A4A'], burning: ['fire', '#FF8A3C'], repair: ['wrench', '#9FB4C8'], damaged: ['gear', '#FF8A3C'], building: ['wrench', '#E0A040'] };
 const COVER = { light: 'shield_half', heavy: 'shield_full', garrison: 'house', trench: 'shield_half', negative: 'broken' };
@@ -64,7 +65,7 @@ function iconOf(u, data) {
 
 /**
  * What a banner shows for a unit, from state. own: the unit is the viewing side's (move points and ammo are shown only then).
- * → { team, kind: inf | sup | veh | str, icon, hp (0–1), men, rank, move, cover, action, deploy, status: [key], kits: n, dim }
+ * → { colour, kind: inf | sup | veh | str, icon, hp (0–1), men, rank, move, cover, action, deploy, status: [key], kits: n, dim }
  */
 export function bannerModel(u, state, data, own) {
   const hp = u.members.reduce((n, m) => n + m.hp, 0), hpMax = u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
@@ -77,7 +78,7 @@ export function bannerModel(u, state, data, own) {
   if (own && ammoMax) { if (u.ammo === 0) status.push('ammo_out'); else if (u.ammo <= ammoMax * data.balance.ammo.low_ammo_share) status.push('ammo_low'); }
   const kind = u.kind === 'vehicle' ? 'veh' : u.kind === 'team_weapon' ? 'sup' : u.kind === 'structure' ? 'str' : 'inf';
   return {
-    team: u.team, kind, icon: iconOf(u, data), hp: hpMax ? hp / hpMax : 0,
+    colour: teamColour(state, u.team), kind, icon: iconOf(u, data), hp: hpMax ? hp / hpMax : 0,
     men: ['inf', 'sup'].includes(kind) ? u.members.filter(m => m.hp > 0).length : null,
     rank: u.rank, move: own && u.fsm.life === 'ACTIVE' ? u.budget.move : null,
     cover: u.kind === 'vehicle' ? null : u.fsm.location === 'GARRISONED' ? 'garrison' : hexCover(state, data, u.pos),
@@ -88,95 +89,46 @@ export function bannerModel(u, state, data, own) {
   };
 }
 
-// ---- drawing helpers (s = 1 unit of banner size; icons are scaled from their 24 grid) ----
+// ---- drawing (s = banner size in px; icons are scaled from their 24 grid) ----
 function icon(ctx, key, x, y, size, colour) {
   ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 24, size / 24);
   ctx.fillStyle = colour; ctx.fill(path(key), 'evenodd'); ctx.restore();
 }
-function disc(ctx, x, y, r, fill, edge) {
-  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill();
-  if (edge) { ctx.lineWidth = Math.max(1, r * 0.18); ctx.strokeStyle = edge; ctx.stroke(); }
+function disc(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = DARK; ctx.fill(); }
+function badge(ctx, key, x, y, r, colour) { disc(ctx, x, y, r); icon(ctx, key, x, y, r * 1.35, colour); }
+function text(ctx, n, x, y, px, colour) {
+  ctx.fillStyle = colour; ctx.font = `800 ${px}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), x, y);
 }
-function badge(ctx, key, x, y, r, colour) { disc(ctx, x, y, r, 'rgba(14,18,24,0.92)', 'rgba(232,223,196,0.85)'); icon(ctx, key, x, y, r * 1.35, colour); }
-function num(ctx, n, x, y, r, colour = '#F2F2EE') {
-  disc(ctx, x, y, r, 'rgba(14,18,24,0.92)', 'rgba(232,223,196,0.85)');
-  ctx.fillStyle = colour; ctx.font = `800 ${r * 1.3}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), x, y + r * 0.05);
-}
-function hpColour(f) { return f > 0.5 ? '#7FD07F' : f > 0.25 ? '#F2C94C' : '#FF6A4A'; }
-
-/** The parts every style shares, around the body: status circles and stars on top, the four corner badges, move, kits. */
-function common(ctx, m, x, top, bottom, half, s, opts) {
-  const r = s * 0.2;
-  // corners: men (top-left), deploy (top-right), cover (bottom-left), action (bottom-right)
-  if (m.men != null) num(ctx, m.men, x - half, top + r * 0.4, r);
-  if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + half, top + r * 0.4, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
-  if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - half, bottom - r * 0.4, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
-  if (m.action) badge(ctx, ACTION[m.action][0], x + half, bottom - r * 0.4, r, ACTION[m.action][1]);
-  // move points left: a small number below the body (own units)
-  if (m.move != null && opts.move) num(ctx, m.move, x, bottom + r * 0.9, r * 0.9, m.move > 0 ? '#9FE09F' : '#8A9096');
-  // stars, then the status circles above them
-  let y = top - s * 0.18;
-  if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, y, s * 0.24, '#E8C547'); y -= s * 0.26; }
-  if (m.status.length) {
-    const sr = s * 0.15, n = Math.min(m.status.length, 4);
-    m.status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k]; const cx = x + (i - (n - 1) / 2) * sr * 2.3; disc(ctx, cx, y - sr * 0.4, sr, 'rgba(14,18,24,0.92)', col); icon(ctx, ic, cx, y - sr * 0.4, sr * 1.3, col); });
-  }
-  // kits: small gun marks just below
-  for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, bottom + r * (m.move != null && opts.move ? 2.3 : 1), s * 0.26, '#E8DFC4');
-}
-
-/** A: the shield (legacy v105 / CoH3): a dark pointed shield by kind, HP line along its top edge, move points in the tip. */
-function shield(ctx, m, x, y, s) {
-  const w = s * 1.15, h = s * 1.05, tip = h * 0.32, hw = w / 2, top = y - h, c = h * 0.12;
-  ctx.beginPath();
-  if (m.kind === 'veh' || m.kind === 'str') { ctx.moveTo(x - hw + c, top); ctx.lineTo(x + hw - c, top); ctx.lineTo(x + hw, top + c); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.lineTo(x - hw, top + c); }
-  else if (m.kind === 'sup') { ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x + hw * 0.3, y); ctx.lineTo(x - hw * 0.3, y); ctx.lineTo(x - hw, y - tip); }
-  else { ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); }
-  ctx.closePath();
-  const g = ctx.createLinearGradient(0, top, 0, y); g.addColorStop(0, '#2d343c'); g.addColorStop(1, '#151a1f');
-  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = Math.max(1, s * 0.05); ctx.strokeStyle = TEAM[m.team] ?? NEUTRAL; ctx.stroke();
-  const bar = s * 0.11;   // HP: one continuous line inside the top edge, in the side colour over a dark track
-  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(x - hw + 2, top + 2, w - 4, bar);
-  ctx.fillStyle = m.hp > 0.25 ? TEAM[m.team] ?? NEUTRAL : '#FF6A4A'; ctx.fillRect(x - hw + 2, top + 2, (w - 4) * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.48, s * 0.62, '#FFFFFF');
-  if (m.move != null) { ctx.fillStyle = m.move > 0 ? '#9FE09F' : '#8A9096'; ctx.font = `800 ${s * 0.26}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(m.move), x, y - tip * 0.55); }
-  common(ctx, m, x, top, y, hw, s, { move: false });
-}
-
-/** B: the plate: a dark square plate with a side-colour frame; the HP line runs full width under it; move below. */
-function plate(ctx, m, x, y, s) {
-  const w = s * 1.1, h = s * 0.95, hw = w / 2, top = y - h - s * 0.2;
-  ctx.fillStyle = 'rgba(16,20,26,0.94)'; ctx.fillRect(x - hw, top, w, h);
-  ctx.lineWidth = Math.max(1.5, s * 0.08); ctx.strokeStyle = TEAM[m.team] ?? NEUTRAL; ctx.strokeRect(x - hw, top, w, h);
-  icon(ctx, m.icon, x, top + h / 2, s * 0.66, '#FFFFFF');
-  const by = top + h + s * 0.06, bar = s * 0.12;
-  ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(x - hw, by, w, bar);
-  ctx.fillStyle = hpColour(m.hp); ctx.fillRect(x - hw, by, w * m.hp, bar);
-  common(ctx, m, x, top, by + bar, hw, s, { move: true });
-}
-
-/** C: the medallion: a round badge, the HP line as an arc around it in the side colour; move below. */
-function medallion(ctx, m, x, y, s) {
-  const r = s * 0.5, cy = y - r - s * 0.25;
-  disc(ctx, x, cy, r, 'rgba(16,20,26,0.94)');
-  ctx.lineWidth = s * 0.1; ctx.lineCap = 'butt';
-  ctx.beginPath(); ctx.arc(x, cy, r + s * 0.04, -Math.PI / 2, 1.5 * Math.PI); ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, cy, r + s * 0.04, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * m.hp); ctx.strokeStyle = m.hp > 0.25 ? TEAM[m.team] ?? NEUTRAL : '#FF6A4A'; ctx.stroke();
-  icon(ctx, m.icon, x, cy, s * 0.6, '#FFFFFF');
-  common(ctx, m, x, cy - r, cy + r, r * 0.95, s, { move: true });
-}
-
-export const BANNER_STYLES = { A: shield, B: plate, C: medallion };
 
 /**
- * Draw a banner standing on (x, y) (the unit's ground point; the banner floats above it). s: banner size in px. zoom
- * below 0.8: the body and HP line only (art direction §3.3 declutter).
+ * Draw a banner standing on (x, y) (its point; the banner floats above the unit). s: banner size in px. Below zoom 0.8 the
+ * shield and HP line only (art direction §3.3 declutter).
  */
-export function drawBanner(ctx, m, x, y, s, style = 'A', zoom = 1) {
+export function drawBanner(ctx, m, x, y, s, zoom = 1) {
+  const w = s * 0.78, h = w * 5 / 3, hw = w / 2, top = y - h, tip = h * 0.3;   // 3:5, the same point for every unit
   ctx.save();
   ctx.globalAlpha = m.dim ? 0.7 : 1;
-  const draw = BANNER_STYLES[style] ?? shield;
-  if (zoom < 0.8) { const lite = { ...m, men: null, deploy: null, cover: null, action: null, status: [], rank: 0, kits: 0, move: null }; draw(ctx, lite, x, y, s); }
-  else draw(ctx, m, x, y, s);
+  ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
+  ctx.fillStyle = DARK; ctx.fill();
+  const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x - hw, top, w, bar);
+  ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
+  icon(ctx, m.icon, x, top + h * 0.36, w * 0.78, '#FFFFFF');
+  if (zoom >= 0.8) {
+    if (m.move != null) text(ctx, m.move, x, top + h * 0.69, s * 0.42, m.move > 0 ? '#9FE09F' : '#8A9096');
+    const r = s * 0.2, low = y - tip;
+    // corners: men (top-left), weapon set up / packed (top-right), cover (bottom-left), action (bottom-right)
+    if (m.men != null) { disc(ctx, x - hw, top, r); text(ctx, m.men, x - hw, top + r * 0.05, r * 1.3, '#F2F2EE'); }
+    if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + hw, top, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
+    if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - hw, low, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
+    if (m.action) badge(ctx, ACTION[m.action][0], x + hw, low, r, ACTION[m.action][1]);
+    // kits: small gun marks just below the point
+    for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.14, s * 0.26, '#E8DFC4');
+    // stars above the shield, the status circles above them
+    let sy = top - r - s * 0.06;
+    if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, sy, s * 0.24, '#E8C547'); sy -= s * 0.2; }
+    const sr = s * 0.225, n = Math.min(m.status.length, 4);
+    m.status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
+  }
   ctx.restore();
 }

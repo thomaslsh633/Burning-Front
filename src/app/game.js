@@ -3,6 +3,7 @@
 import { startMatch, mountBoard, fetchJson } from './boot.js';
 import { createController } from '../presentation/controller/index.js';
 import { hudModel, mountHud } from '../presentation/ui/index.js';
+import { setFactionColour, teamColour } from '../presentation/render/index.js';
 import { createI18n } from '../services/i18n/index.js';
 
 /** Hex radius so a hex is at least 48 dp wide on touch screens (art direction §6.4): √3 · 28 ≈ 48. Renderer base radius 22. */
@@ -16,12 +17,14 @@ export async function bootGame(doc, root = '.') {
   const touch = doc.defaultView.matchMedia('(pointer: coarse)').matches;
   const board = mountBoard(doc, doc.getElementById('map'), store, data, () => controller);
   const hud = mountHud(doc.getElementById('hud'), { onIntent: i => controller.onIntent(i), t });
-  const redraw = () => { board.draw(); hud.update(hudModel(store.getState(), controller.ui(), data, t, controller.actions())); };
+  const sideColours = s => { for (const team of Object.keys(s.teams)) doc.documentElement.style.setProperty(`--side-${team}`, teamColour(s, team)); };   // HUD follows the map
+  const redraw = () => { sideColours(store.getState()); board.draw(); hud.update(hudModel(store.getState(), controller.ui(), data, t, controller.actions())); };
   const controller = createController({ store, data, onUiChange: redraw, zoom: touch ? TOUCH_ZOOM : 1 });
   store.subscribe(redraw);
   controller.onIntent({ type: 'tapButton', id: 'end' });   // StartMatch
   redraw();
   const own = Object.values(store.getState().units).find(u => u.team === store.getState().match.side);
   if (own) board.centreOn(own.pos);   // start looking at the side's own units
-  return { store, controller, data, drawMap: board.draw, centreOn: board.centreOn };
+  return { store, controller, data, drawMap: board.draw, centreOn: board.centreOn,
+    setFactionColour: (faction, colour) => { setFactionColour(faction, colour); redraw(); } };
 }
