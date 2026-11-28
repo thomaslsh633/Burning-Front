@@ -217,3 +217,20 @@ test('boarding by tapping: a selected squad taps its own transport', () => {
   ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
   assert.equal(store.getState().units.u1.container, 'u2');
 });
+
+test('map UI: fog and hidden enemies; a move preview has its path and the cover at the end; an attack preview its sight line', () => {
+  const map = { terrain: { '3,6': { object: 'forest' } } };
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(6, 5) },
+    { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], map);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  let h = ctl.highlights();
+  assert.ok(h.fog.includes('11,9') && !h.fog.includes('3,5'), 'far hexes are fogged');
+  assert.deepEqual(h.hidden, ['u3'], 'an enemy out of sight is not drawn');
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 6) });
+  h = ctl.highlights();
+  assert.deepEqual([h.path[0].key, h.path.at(-1).key], ['2,5', '3,6'], 'path from the unit to the destination');
+  assert.equal(h.cover.kind, 'light', 'the (light-cover) forest protects against the nearest seen enemy');
+  ctl.onIntent({ type: 'tapHex', ...H(6, 5) });
+  assert.deepEqual([ctl.highlights().los.from, ctl.highlights().los.to, typeof ctl.highlights().los.kind], [H(2, 5), H(6, 5), 'string']);
+});

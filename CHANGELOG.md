@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — map UI: fog, banners, path, sight line, cover (2026-11-28)
+- Fog of war: hexes your side cannot see are tinted and enemy units there are hidden.
+- Units carry a health bar with one segment per man and small status marks instead of numbers.
+- A move preview shows its path and the cover at the destination; an attack preview shows the line of sight.
+- Tiles carry shapes as well as colours: chevrons on targets, hatching on areas, dashed blue tiles.
+
 ## rewrite — firing arcs, drag to rotate, v214 ranges (2026-11-28)
 - Only MG teams (120°), anti-tank guns (60°) and fixed-turret vehicles (60°) have a firing arc; everything else fires all round,
   indirect fire always; mortars and field guns have a minimum range, short-barrelled SPGs and assault tanks (Brummbär,

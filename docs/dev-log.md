@@ -7,6 +7,12 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (D3-3d map UI)
+- **Done:** controller highlights add fog / hidden / path / los / cover (vision and reach cached per immutable state);
+  renderer: overlay shapes (art direction §3.1), fog layer (cached), banners (HP segments, marks, rank, zoom declutter),
+  path pips, sight line, cover glyph. Frame time on test32: p95 1.0 ms, 4.2 ms at CPU ×4. 343 tests.
+- **Next:** D3-3e flow (combat preview panel, undo, long-press info, gestures).
+
 ## 2026-11-28 (arc rule, drag to rotate, v214 ranges)
 - **Done (user rules):** `combat.arcOf` + balance `weapon_arcs_deg` (MG teams 120, AT teams 60, fixed vehicle guns 60, else
   360) used by weaponReach, overwatch and the highlight; turn stage (controller `turn` mode, `dragHex` intent from input,

@@ -12,6 +12,8 @@
 - `createRenderer(size, { yaw, pitch, makeCanvas })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done
   (D3-2, Canvas 2D; the terrain pass is cached offscreen and redrawn only when the map or camera changes). Sprites, banners,
   HP bars and effects come with art (D7); PixiJS only if a phone misses 60 fps (`node tools/greybox/fps.js`).
+  D3-3d: overlay shapes, fog (own cached layer), banners (HP segments, marks, rank; decluttered by zoom), path pips, sight
+  line, destination cover.
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

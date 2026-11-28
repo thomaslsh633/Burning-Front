@@ -198,6 +198,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn
   start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
+- Map UI (2026-11-28, D3-3d): unit banners show an HP bar with one segment per member, up to three status marks (morale,
+  ammo, reload / overwatch, inside / passengers) from zoom 0.8 and rank chevrons from zoom 1.5; fog of war tints hexes the
+  side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover
+  the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
+  obscured, cross blocked).
 - No instructional text on the map or in prompts ("tap again to …", landing labels) (v31, v188).
 - Angular UI: border-radius ≤ 2 px; frame order cream edge > matte grey shade > blue-grey plate; unit card, tray buttons and combat previews use the same plate (v204).
 - Turn-end button: icon only; no idle-unit popup; briefing / log reachable from the settings menu (v205).

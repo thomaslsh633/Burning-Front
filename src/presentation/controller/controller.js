@@ -18,6 +18,7 @@ import { passengers } from '../../logic/transport/index.js';
 import { buildable } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady, smokeHexes } from '../../logic/skills/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
+import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst } from '../../logic/vision/index.js';
 import { disk, inside, key, fromKey, distance, direction } from '../../logic/hex/index.js';
 
 const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', exit: 'Exit', unload: 'Unload' };
@@ -100,12 +101,50 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return set(error ? { preview: null, message: null } : { preview: { cmd, cost: reachable(s, data, sel.id).get(`${c},${r}`)?.cost }, message: null });
   }
 
-  /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc } (one mode at a time).
+  // The state is immutable: vision and reach are worked out once per state (and unit), not on every redraw.
+  let fogMemo = { state: null }, reachMemo = { state: null };
+  function fogOf(s, side) {
+    if (fogMemo.state !== s) {
+      const seen = visibleHexes(s, data, side);
+      fogMemo = { state: s, fog: hexes(s).map(key).filter(k => !seen.has(k)),
+        hidden: Object.values(s.units).filter(u => u.team && u.team !== side && !canSee(s, data, side, u, seen)).map(u => u.id) };
+    }
+    return fogMemo;
+  }
+  function reachOf(s, id) {
+    if (reachMemo.state !== s || reachMemo.id !== id) {
+      const reach = reachable(s, data, id), first = [...reach.keys()].find(k => k !== key(s.units[id].pos) && reach.get(k).stop);
+      // can it move at all now (set up, pinned, spent)? one Move check stands for every tile
+      reachMemo = { state: s, id, reach, canMove: !!first && ok(s, { type: 'Move', side: s.match.side, unit: id, to: fromKey(first) }) };
+    }
+    return reachMemo;
+  }
+
+  /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc, fog, hidden, path, los, cover }
+   * (one mode at a time). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
+   * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
+   * cover the destination gives against the nearest seen enemy.
    * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns) — { pos, facing, deg, range };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
-    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null }, keys = list => list.map(key);
+    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null }, keys = list => list.map(key);
+    if (side) {   // fog of war for the side to move (hot-seat: the curtain hides the switch, D3-4)
+      const f = fogOf(s, side);
+      out.fog = f.fog; out.hidden = f.hidden;
+    }
+    const pv = ui.preview?.cmd;
+    if (sel && pv?.type === 'Move') {
+      const reach = reachOf(s, sel.id).reach;
+      for (let k = key(pv.to); k; k = reach.get(k)?.prev) out.path.unshift({ key: k, cost: reach.get(k)?.cost ?? 0 });
+      const enemies = Object.values(s.units).filter(u => u.team && u.team !== side && !out.hidden.includes(u.id) && u.fsm.location !== 'LOADED');
+      const near = enemies.sort((a, b) => distance(a.pos, pv.to) - distance(b.pos, pv.to))[0];
+      if (near) out.cover = { hex: pv.to, kind: coverAgainst(s, data, { ...sel, pos: pv.to }, near.pos) };
+    }
+    if (sel && pv?.type === 'Attack' && s.units[pv.target]) {
+      const tgt = s.units[pv.target], line = sightLine(s, data, sel.pos, tgt.pos, eyeHeight(sel, data));
+      out.los = { from: sel.pos, to: tgt.pos, kind: line.block ? 'blocked' : line.obscured ? 'obscured' : 'clear' };
+    }
     const arced = sel ? firingWeapons(sel, data).filter(w => w.weapon.attack && arcOf(sel, w, data) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
     if (arced) out.arc = { pos: sel.pos, facing: m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arcOf(sel, arced, data), range: arced.weapon.attack.range_hex.max };
     else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2 };   // no arc: a short wedge shows the hull's new facing
@@ -120,8 +159,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     else if (sel) {
       if (sel.container) out.blue = keys(hexes(s).filter(h => ok(s, { type: 'Exit', side, unit: sel.id, hex: h })));
       else {
-        out.move = [...reachable(s, data, sel.id)].filter(([k, v]) => v.stop && k !== key(sel.pos)).map(([k]) => k);
-        if (out.move.length && !ok(s, { type: 'Move', side, unit: sel.id, to: fromKey(out.move[0]) })) out.move = [];   // cannot move now (set up, pinned, spent)
+        const r = reachOf(s, sel.id);
+        out.move = r.canMove ? [...r.reach].filter(([k, v]) => v.stop && k !== key(sel.pos)).map(([k]) => k) : [];   // cannot move now (set up, pinned, spent)
       }
       if (!sel.container) for (const u of Object.values(s.units)) {
         const i = u.id !== sel.id && u.team === side && distance(u.pos, sel.pos) <= 1 && u.fsm.location === 'ON_MAP' && iconFor(s, sel, u);
