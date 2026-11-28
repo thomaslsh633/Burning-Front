@@ -164,7 +164,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 13
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -249,7 +249,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 13
+    "range_hex": 10
    }
   }
  }

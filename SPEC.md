@@ -16,7 +16,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Engine scale: HP / damage ×0.36, penetration / armour ×0.12; every number the player sees is the raw CoH3 value (v162, v167).
 - Stats are whole numbers where the player sees them (v162).
 - Movement: infantry 3.6 m/s = 4 hexes per turn, everything else by its speed ratio; crew weapons move 4 (v162, v172).
-- Range: weapon max range / 7 m, then +1 for direct-fire weapons only; heavy-weapon teams and indirect fire keep their range (v200).
+- Range: weapon max range / 7 m, then +1 for direct-fire weapons only; heavy-weapon teams (and emplacements) and indirect fire keep their range (v200).
+  Ranges follow v214 with riflemen at 6 (2026-11-28): 57 of the 59 v214 units match; Stuart 6, Scott 9, Brummbär 6, Stummel 7 are
+  designer overrides (`data/units`); Priest and Whizbang fire their artillery by ability (ability ranges).
 - Sight: +1 for every unit (v200).
 - Range bands: near / mid / far = thirds of the range (6 → 1-2 / 3-4 / 5-6; 7 → 1-3 / 4-5 / 6-7) (v200).
   Exception: lobbed-HE vehicles (M4(105) Dozer, Brummbär, Stummel) use the near-band values over the whole range (v201).
@@ -180,10 +182,13 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   on the valid hexes, one tap places. Boarding: a selected unit taps its own transport (or a building to garrison), or a
   selected transport marks adjacent own units that can board with a B icon and blue outline; a tap boards that unit.
   Resupply: a selected supply vehicle marks adjacent own units short of ammo with an S icon (before B); a tap resupplies.
-- Firing arc (2026-11-28): a selected unit whose weapon has an arc under 360° (AT guns, hull guns; infantry rifles have
-  CoH3's 180°) shows it as a thin yellow solid line out to that weapon's range, from the hull or turret facing.
-- Tray (2026-11-28, docs/ui-ux-plan.md §4.4): direct orders and abilities in the primary tray; Weapons, Construction,
-  Rotate, Set up / rotate (heavy weapons), Production and Research behind a category button; units described by role,
+- Firing arcs (2026-11-28, `data/balance/combat.json` weapon_arcs_deg): only machine-gun teams (120°), anti-tank heavy weapon
+  teams (AT guns, 60°) and fixed-turret vehicles' guns (casemates: StuG, Jagdpanzer, Marder …, 60°) have one; every other
+  weapon fires all round (CoH3's per-weapon arcs are not used). A selected unit with an arc shows it as a thin yellow solid
+  line out to that weapon's range. Turning: the Rotate tile (heavy weapons: in Set up / rotate) opens the turn stage — drag
+  on the map to point the unit (the arc follows), then Confirm (or Cancel); vehicles pay their hull-turn cost (v188).
+- Tray (2026-11-28, docs/ui-ux-plan.md §4.4): direct orders, abilities and Rotate in the primary tray; Weapons,
+  Construction, Set up / rotate (heavy weapons), Production and Research behind a category button; units described by role,
   strength against infantry and armour and best range, not every weapon number.
 - Resupply (2026-11-28, v127 values, `data/balance/ammo.json` supply): supply vehicles are logistics vehicles that are not
   medics (trucks, Kettenkrad, Weasel); each carries 20 supplies. One supply fills an adjacent own squad or team weapon to
@@ -277,7 +282,7 @@ Confirmed 2026-11-25 (rewrite):
   mortars 1, Priest / Hummel / Wespe (and Bishop) 1, light guns 1, 105 mm / 155-class howitzers and Obice 2, Nebelwerfer
   and other rockets 2. Shells per volley = CoH3 damage rate over N turns ÷ CoH3 damage per shell, rounded up (barrages:
   CoH3 shells × N × 10 s ÷ CoH3 recharge, never more than CoH3), so a faster cadence fires fewer shells; shell damage stays
-  CoH3; accuracy × carries the rounding. Range = CoH3 metres ÷ 7 capped: mortar 12, light 14, SPG 16, rockets 16, heavy 18.
+  CoH3; accuracy × carries the rounding. Range = CoH3 metres ÷ 7 capped (v214 ranges, 2026-11-28): mortar 10, light 10, SPG 14, rockets 12, heavy 15, assault 6.
   Spread: mortars and light guns land on the aimed hex; SPGs and heavy howitzers put each shell on a random hex within 1
   (7 hexes), rockets within 2 (19 hexes); on the hex where it lands the shell rolls accuracy against the units there.
   Examples: 81 mm barrage 3 shells every turn; 105 mm barrage 2 shells every 2 turns over 7 hexes; Hummel barrage 2 shells

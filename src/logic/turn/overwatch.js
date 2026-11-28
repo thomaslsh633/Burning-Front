@@ -4,7 +4,7 @@
 import { transition } from '../fsm/index.js';
 import { putUnit, enemyOf } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { firingWeapons, weaponReach } from '../combat/index.js';
+import { firingWeapons, weaponReach, arcOf } from '../combat/index.js';
 import { unitSees } from '../vision/index.js';
 import { ACTION } from './action.js';
 
@@ -26,7 +26,7 @@ export function validateHold(state, cmd, data) {
 /** Hold: the rest of the turn is spent waiting; the arc is the weapon's around the hull facing. */
 export function hold(state, unitId, data) {
   const u = state.units[unitId], w = overwatchWeapon(u, data);
-  const overwatch = { weapon: w.id, facing: u.facing, arc_deg: w.weapon.attack.arc_deg ?? 360 };
+  const overwatch = { weapon: w.id, facing: u.facing, arc_deg: arcOf(u, w, data) };
   const t = transition(ACTION, { ...u, overwatch, budget: { ...u.budget, move: 0, action: 0 } }, 'OVERWATCH');
   return { state: putUnit(state, t.unit), events: t.events };
 }

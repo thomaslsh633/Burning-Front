@@ -1,0 +1,14 @@
+{
+ "light_artillery": {
+  "75mm_howitzer_scott_us": {
+   "attack": {
+    "range_hex": {
+     "max": 9
+    }
+   },
+   "indirect": {
+    "range_hex": 9
+   }
+  }
+ }
+}

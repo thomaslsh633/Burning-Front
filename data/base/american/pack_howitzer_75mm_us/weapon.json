@@ -44,8 +44,8 @@
      "far": 0.16
     },
     "range_hex": {
-     "min": 3,
-     "max": 14
+     "min": 2,
+     "max": 10
     },
     "shots_per_turn": {
      "near": 1,
@@ -133,8 +133,8 @@
     "class": "light",
     "usage_turns": 1,
     "spread_hex": 0,
-    "min_range_hex": 3,
-    "range_hex": 14
+    "min_range_hex": 2,
+    "range_hex": 10
    }
   }
  }

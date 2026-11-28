@@ -63,6 +63,10 @@ export function importFaction(faction, squadIds) {
   const files = { weapon: {}, ebps: {}, sbps: {}, veterancy: {}, upgrade: {}, ability: {}, fx: { weapon: {}, ebps: {}, sbps: {}, upgrade: {} } };
   const report = [];
   const put = (file, category, id, rec) => { (files[file][category] ??= {})[id] = rec; };
+  // weapons of heavy-weapon teams and emplacements: no direct-fire range bonus (v200, data/balance/scale.json)
+  const teamWeapons = new Set(squadIds.map(id => sbps.get(id)).filter(s => s && ['team_weapons', 'emplacements'].includes(s.path[0]))
+    .flatMap(s => (EXT(s.rec, 'squad_loadout_ext')?.unit_list || []).map(u => u.loadout_data.type.instance_reference))
+    .flatMap(ref => { const e = ebpsByRef.get(ref); return e?.path[0] === 'weapons' ? [weaponOfItem(ref)] : weaponIdsOf(e?.rec).map(w => w.id); }).filter(Boolean));
   const addWeapon = id => {
     if (Object.values(files.weapon).some(c => id in c)) return;
     const w = weapons.get(id);
@@ -71,7 +75,7 @@ export function importFaction(faction, squadIds) {
     let category = w.path[w.path.length - 2] ?? w.path[0];
     if (!((w.rec.weapon_bag.damage?.max ?? 0) > 0) && !['mine'].includes(category)) category = 'smoke';   // smoke launchers: no damage, fired by abilities
     if (!profiles.weapon.categories[category]) { report.push({ id, kind: 'weapon', notes: [`category ${category} has no profile; skipped`] }); return; }
-    const { record, notes } = convertWeapon(w.rec.weapon_bag, { id, category, ref: w.ref, cfg, vocab, profiles, flags });
+    const { record, notes } = convertWeapon(w.rec.weapon_bag, { id, category, ref: w.ref, cfg, vocab, profiles, flags, teamWeapon: teamWeapons.has(id) });
     put('weapon', category, id, record);
     files.fx.weapon[id] = { name: `weapon.${id}.name`, sound: { fire: record.class } };
     report.push({ id, kind: `weapon · ${category}`, notes });

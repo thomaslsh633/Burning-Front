@@ -6,7 +6,7 @@
    "radius_hex": 1,
    "range_hex": {
     "min": 2,
-    "max": 14
+    "max": 10
    },
    "cooldown_turns": 1,
    "fog": true
@@ -25,7 +25,7 @@
    },
    "range_hex": {
     "min": 2,
-    "max": 14
+    "max": 10
    },
    "spread_hex": 0,
    "cooldown_turns": 1,

@@ -1,6 +1,8 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "ui.act.turn_cancel": "취소",
+    "ui.act.turn_confirm": "회전 확정",
     "ui.role.anti_infantry": "대보병",
     "ui.role.anti_tank": "대전차",
     "ui.role.anti_light_vehicle": "대경차량",
@@ -22,12 +24,11 @@
     "ui.band.far": "원거리",
     "ui.cat.build": "건설",
     "ui.cat.weapons": "무장",
-    "ui.cat.rotate": "회전",
     "ui.cat.emplace": "거치·회전",
     "ui.cat.production": "생산",
     "ui.cat.research": "연구",
     "ui.cat.back": "뒤로",
-    "ui.act.turn": "이 방향",
+    "ui.act.turn": "회전",
     "reason.already_facing": "이미 이 방향",
     "reason.cannot_turn": "회전 불가",
     "ui.act.attack": "공격",

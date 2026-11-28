@@ -1,5 +1,5 @@
 {
-  "about": "Game scale (SPEC §1). Every conversion from CoH3 metres and seconds reads these values; no tool or rule hard-codes them.",
+  "about": "Game scale (SPEC §1). Every conversion from CoH3 metres and seconds reads these values; no tool or rule hard-codes them. Ranges (2026-11-28, v214 values, riflemen 6): direct fire = CoH3 metres ÷ metres_per_hex + direct_range_bonus_hex, except weapons of heavy-weapon teams and emplacements (direct_range_bonus_skip_team_weapons), which keep the plain conversion (v200); indirect fire is capped per class in indirect.json.",
   "metres_per_hex": 7,
   "seconds_per_turn": 10,
   "fire_window_seconds": 6,
@@ -7,7 +7,17 @@
   "infantry_move_hex": 4,
   "direct_range_bonus_hex": 1,
   "sight_bonus_hex": 1,
-  "emplace": { "setup_turns": 1, "teardown_turns": 0 },
-  "wreck": { "cover": "heavy", "blocks_vehicles": true },
-  "engine": { "hp_damage_scale": 0.36, "penetration_armor_scale": 0.12 }
+  "emplace": {
+    "setup_turns": 1,
+    "teardown_turns": 0
+  },
+  "wreck": {
+    "cover": "heavy",
+    "blocks_vehicles": true
+  },
+  "engine": {
+    "hp_damage_scale": 0.36,
+    "penetration_armor_scale": 0.12
+  },
+  "direct_range_bonus_skip_team_weapons": true
 }

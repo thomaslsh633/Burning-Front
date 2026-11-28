@@ -6,15 +6,15 @@ unload, build positions, paradrop, abilities, research, doctrine, resupply).
 
 | Blue | Red | Seed | Winner | Reason | Turns | Tickets b / r | Produced b / r | Lost b / r | Commands | Used | Refused (top) | Invariant breaks | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| american | german | 1 | red | tickets | 21 | 0 / 119 | 7 / 10 | 9 / 1 | 132 | Doctrine 1, Research 6, Paradrop 1, UseSkill 8 |  | 0 |  |
-| american | german | 2 | blue | tickets | 19 | 120 / 0 | 8 / 10 | 4 / 10 | 196 | Doctrine 1, Research 4, Garrison 1, UseSkill 6 |  | 0 |  |
-| german | british_africa | 1 | red | tickets | 26 | 0 / 92 | 12 / 10 | 12 / 2 | 201 | Doctrine 1, UseSkill 4, Research 2, Garrison 1, Build 2 |  | 0 |  |
-| german | british_africa | 2 | blue | tickets | 30 | 51 / 0 | 13 / 14 | 6 / 15 | 261 | Doctrine 1, Paradrop 1, UseSkill 15, Research 2, Resupply 17, Garrison 1, Build 4, Board 1, Unload 1 |  | 0 |  |
-| afrika_korps | american | 1 | red | tickets | 29 | 0 / 77 | 10 / 8 | 10 / 2 | 247 | Doctrine 1, Research 7, UseSkill 13, Build 5, Board 2, Unload 2, Garrison 2 |  | 0 |  |
-| afrika_korps | american | 2 | red | tickets | 24 | 0 / 104 | 9 / 8 | 9 / 0 | 210 | Doctrine 1, Research 5, UseSkill 9, Garrison 1, Resupply 15, Build 2 |  | 0 |  |
-| british | afrika_korps | 1 | blue | tickets | 19 | 120 / 0 | 6 / 6 | 0 / 8 | 146 | Doctrine 1, Build 5, UseSkill 18, Research 2, Resupply 4, Board 3, Unload 3 |  | 0 |  |
-| british | afrika_korps | 2 | blue | tickets | 21 | 120 / 0 | 7 / 8 | 1 / 7 | 145 | Doctrine 1, Research 2, UseSkill 5, Resupply 12 |  | 0 |  |
-| british_africa | german | 1 | blue | tickets | 23 | 120 / 0 | 10 / 10 | 4 / 7 | 252 | Doctrine 1, Build 7, UseSkill 5, Research 2, Board 10, Exit 1, Unload 8 |  | 0 |  |
-| british_africa | german | 2 | red | tickets | 25 | 0 / 119 | 10 / 13 | 12 / 3 | 221 | Doctrine 1, Paradrop 1, Build 2, UseSkill 4, Resupply 7, Research 2 |  | 0 |  |
-| american | british | 1 | red | tickets | 26 | 0 / 92 | 9 / 7 | 10 / 1 | 212 | Doctrine 1, Research 6, UseSkill 8, Resupply 7, Build 8, Board 18, Unload 17 |  | 0 |  |
-| american | british | 2 | blue | tickets | 22 | 120 / 0 | 7 / 7 | 8 / 6 | 166 | Doctrine 1, Research 6, UseSkill 21, Garrison 1, Resupply 4, Build 2, Board 1, Unload 1 |  | 0 |  |
+| american | german | 1 | red | tickets | 18 | 0 / 119 | 6 / 8 | 8 / 3 | 150 | Doctrine 1, Research 6, Paradrop 1, UseSkill 7, Build 2, Resupply 2 |  | 0 |  |
+| american | german | 2 | blue | tickets | 19 | 120 / 0 | 8 / 10 | 4 / 8 | 203 | Doctrine 1, Research 4, Garrison 2, UseSkill 3 |  | 0 |  |
+| german | british_africa | 1 | red | tickets | 27 | 0 / 85 | 13 / 11 | 14 / 1 | 197 | Doctrine 1, Research 2, UseSkill 9 |  | 0 |  |
+| german | british_africa | 2 | blue | tickets | 28 | 61 / 0 | 12 / 12 | 7 / 12 | 267 | Doctrine 1, Paradrop 1, UseSkill 28, Research 2, Garrison 3, Resupply 7, Build 3, Board 2, Unload 1 |  | 0 |  |
+| afrika_korps | american | 1 | blue | tickets | 19 | 120 / 0 | 7 / 7 | 3 / 6 | 161 | Doctrine 1, Research 4, UseSkill 5, Build 5, Board 1, Unload 1, Garrison 1, Resupply 1 |  | 0 |  |
+| afrika_korps | american | 2 | red | tickets | 27 | 0 / 85 | 9 / 7 | 8 / 3 | 193 | Doctrine 1, Research 9, UseSkill 12 |  | 0 |  |
+| british | afrika_korps | 1 | blue | tickets | 19 | 120 / 0 | 6 / 7 | 3 / 6 | 124 | Doctrine 1, Build 2, UseSkill 16, Research 2, Resupply 4 |  | 0 |  |
+| british | afrika_korps | 2 | blue | tickets | 19 | 120 / 0 | 6 / 8 | 2 / 8 | 132 | Doctrine 1, Research 2, UseSkill 7, Resupply 6 |  | 0 |  |
+| british_africa | german | 1 | blue | tickets | 34 | 61 / 0 | 14 / 15 | 7 / 12 | 373 | Doctrine 1, Build 6, UseSkill 11, Research 2, Board 5, Unload 4, Resupply 1, Exit 1 |  | 0 |  |
+| british_africa | german | 2 | red | tickets | 18 | 0 / 119 | 7 / 9 | 7 / 5 | 168 | Doctrine 1, Paradrop 1, Resupply 5, UseSkill 3, Research 2, Garrison 1 |  | 0 |  |
+| american | british | 1 | blue | tickets | 19 | 120 / 0 | 7 / 6 | 6 / 2 | 164 | Doctrine 1, Research 6, UseSkill 4, Resupply 10, Build 4 |  | 0 |  |
+| american | british | 2 | blue | tickets | 19 | 120 / 0 | 7 / 6 | 5 / 4 | 147 | Doctrine 1, Research 6, UseSkill 12, Garrison 2, Resupply 4 |  | 0 |  |

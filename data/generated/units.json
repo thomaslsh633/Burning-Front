@@ -3828,7 +3828,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 48,
@@ -3921,7 +3921,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -4036,7 +4036,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 12
+        "max": 11
        },
        "shots_per_turn": {
         "near": 1,
@@ -4147,7 +4147,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 69,
@@ -4239,7 +4239,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 69,
@@ -4331,7 +4331,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 74,
@@ -4586,7 +4586,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 10,
@@ -6220,7 +6220,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -6303,7 +6303,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "75mm_leig_ak": {
@@ -6349,8 +6349,8 @@
         "far": 0.18
        },
        "range_hex": {
-        "min": 3,
-        "max": 14
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -6438,8 +6438,8 @@
        "class": "light",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 14
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      },
      "75mm_barrage_leig_ak": {
@@ -6486,7 +6486,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -6575,7 +6575,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      }
     },
@@ -6624,7 +6624,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 12
        },
        "shots_per_turn": {
         "near": 3,
@@ -6705,7 +6705,7 @@
        "usage_turns": 2,
        "spread_hex": 2,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 12
       }
      },
      "105mm_howitzer_cannone_auto_ak": {
@@ -6749,8 +6749,8 @@
         "far": 0.12
        },
        "range_hex": {
-        "min": 6,
-        "max": 16
+        "min": 5,
+        "max": 15
        },
        "shots_per_turn": {
         "near": 1,
@@ -6841,8 +6841,8 @@
        "class": "heavy",
        "usage_turns": 2,
        "spread_hex": 1,
-       "min_range_hex": 6,
-       "range_hex": 16
+       "min_range_hex": 5,
+       "range_hex": 15
       }
      },
      "105mm_howitzer_cannone_barrage_ak": {
@@ -6887,7 +6887,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 3,
@@ -6979,7 +6979,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      }
     },
@@ -7031,7 +7031,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -7116,7 +7116,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      }
     },
@@ -14280,7 +14280,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 2,
-       "max": 11
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -14313,7 +14313,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -14324,7 +14324,7 @@
       "radius_hex": 2,
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "cooldown_turns": 2,
       "fog": true
@@ -14335,7 +14335,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -14523,8 +14523,8 @@
        "far": 0.05
       },
       "range_hex": {
-       "min": 4,
-       "max": 16
+       "min": 3,
+       "max": 12
       },
       "spread_hex": 2,
       "cooldown_turns": 2,
@@ -14542,7 +14542,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -14673,7 +14673,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -17308,7 +17308,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 12
+        "max": 11
        },
        "shots_per_turn": {
         "near": 1,
@@ -17416,7 +17416,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -17516,7 +17516,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 37,
@@ -17703,7 +17703,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 58,
@@ -17794,7 +17794,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 37,
@@ -17886,7 +17886,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 58,
@@ -19036,7 +19036,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 9,
@@ -21342,7 +21342,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 1,
@@ -21661,7 +21661,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 1,
@@ -23708,7 +23708,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 13
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -23792,7 +23792,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 13
+       "range_hex": 10
       }
      },
      "75mm_howitzer_halftrack_suppressing_airburst_us": {
@@ -23836,7 +23836,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 13
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -23927,7 +23927,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 13
+       "range_hex": 10
       }
      },
      "75mm_pack_howitzer_us": {
@@ -23974,8 +23974,8 @@
         "far": 0.16
        },
        "range_hex": {
-        "min": 3,
-        "max": 14
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -24063,8 +24063,8 @@
        "class": "light",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 14
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      },
      "75mm_howitzer_scott_us": {
@@ -24102,7 +24102,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 4
+        "max": 9
        },
        "shots_per_turn": {
         "near": 2,
@@ -24185,7 +24185,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 4
+       "range_hex": 9
       }
      },
      "75mm_howitzer_barrage_scott_us": {
@@ -24223,7 +24223,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -24306,7 +24306,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      },
      "75mm_howitzer_barrage_bunker_buster_scott_us": {
@@ -24345,7 +24345,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -24440,7 +24440,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      },
      "75mm_howitzer_wp_shot_scott_us": {
@@ -24475,7 +24475,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -24550,7 +24550,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       },
       "scatter": {
        "angle_deg": 0,
@@ -25438,7 +25438,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -25523,7 +25523,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_barrage_us": {
@@ -25573,7 +25573,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -25653,7 +25653,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_pit_us": {
@@ -25703,7 +25703,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -25788,7 +25788,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_pit_barrage_us": {
@@ -25838,7 +25838,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -25918,7 +25918,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_pit_timed_fuze_us": {
@@ -25965,7 +25965,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -26045,7 +26045,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_pit_delayed_fuze_us": {
@@ -26089,7 +26089,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -26173,7 +26173,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_pit_suppressing_air_burst_us": {
@@ -26219,8 +26219,8 @@
         "far": 0.2
        },
        "range_hex": {
-        "min": 3,
-        "max": 12
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -26303,8 +26303,8 @@
        "class": "mortar",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 12
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      }
     },
@@ -26344,7 +26344,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -26427,7 +26427,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_howitzer_priest_heat_us": {
@@ -26465,7 +26465,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -26548,7 +26548,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_howitzer_priest_suppressing_airburst_us": {
@@ -26586,7 +26586,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -26673,7 +26673,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_howitzer_normal_us": {
@@ -26712,7 +26712,7 @@
        },
        "range_hex": {
         "min": 5,
-        "max": 16
+        "max": 15
        },
        "shots_per_turn": {
         "near": 1,
@@ -26804,7 +26804,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 5,
-       "range_hex": 16
+       "range_hex": 15
       }
      },
      "105mm_howitzer_us": {
@@ -26844,7 +26844,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 3,
@@ -26936,7 +26936,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      }
     },
@@ -36151,7 +36151,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 13
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36169,7 +36169,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 13
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36193,7 +36193,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36210,8 +36210,8 @@
        "far": 0.36
       },
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36228,8 +36228,8 @@
        "far": 0.2
       },
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36252,8 +36252,8 @@
        "far": 0.48
       },
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36276,8 +36276,8 @@
        "far": 0.2
       },
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36443,7 +36443,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -36461,7 +36461,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -36485,7 +36485,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -36665,7 +36665,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 13
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36683,7 +36683,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 13
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -36733,7 +36733,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -36936,7 +36936,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -36946,8 +36946,8 @@
       "target": "hex",
       "radius_hex": 1,
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -36969,7 +36969,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 2,
-       "max": 13
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -40476,7 +40476,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 12
+        "max": 11
        },
        "shots_per_turn": {
         "near": 1,
@@ -40594,7 +40594,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 12
+        "max": 11
        },
        "shots_per_turn": {
         "near": 1,
@@ -40712,7 +40712,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 12
+        "max": 11
        },
        "shots_per_turn": {
         "near": 1,
@@ -40830,7 +40830,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -40938,7 +40938,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -41524,7 +41524,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 13,
@@ -45366,7 +45366,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 1,
@@ -48118,7 +48118,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 38,
@@ -48210,7 +48210,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 62,
@@ -48302,7 +48302,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 62,
@@ -48578,7 +48578,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 4,
@@ -48670,7 +48670,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "bl_5_5_airburst_howitzer_uk": {
@@ -48710,7 +48710,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 3,
@@ -48802,7 +48802,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "bl_5_5_howitzer_precision_shot_uk": {
@@ -48842,7 +48842,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 2,
@@ -48939,7 +48939,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "bl_5_5_howitzer_uk": {
@@ -48979,7 +48979,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 2,
@@ -49076,7 +49076,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "25pdr_bishop_uk": {
@@ -49120,7 +49120,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -49203,7 +49203,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      }
     },
@@ -49496,7 +49496,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 7,
@@ -49618,7 +49618,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 6,
@@ -49838,7 +49838,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -49923,7 +49923,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "4_2_inch_heavy_mortar_uk": {
@@ -49970,7 +49970,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -50055,7 +50055,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_barrage_uk": {
@@ -50105,7 +50105,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -50185,7 +50185,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "4_2_inch_heavy_mortar_airburst_uk": {
@@ -50233,7 +50233,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -50318,7 +50318,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "4_2_inch_heavy_mortar_barrage_uk": {
@@ -50365,7 +50365,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -50450,7 +50450,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "4_2_inch_heavy_mortar_incendiary_uk": {
@@ -50493,7 +50493,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -50575,7 +50575,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      }
     },
@@ -50624,8 +50624,8 @@
         "far": 0.16
        },
        "range_hex": {
-        "min": 3,
-        "max": 14
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -50713,8 +50713,8 @@
        "class": "light",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 14
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      },
      "rocket_land_mattress_africa_uk": {
@@ -50763,7 +50763,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 12
        },
        "shots_per_turn": {
         "near": 3,
@@ -50847,7 +50847,7 @@
        "usage_turns": 2,
        "spread_hex": 2,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 12
       }
      },
      "rocket_land_mattress_africa_suppression_barrage_uk": {
@@ -50896,7 +50896,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 12
        },
        "shots_per_turn": {
         "near": 3,
@@ -50984,7 +50984,7 @@
        "usage_turns": 2,
        "spread_hex": 2,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 12
       }
      },
      "75mm_pack_howitzer_barrage_us": {
@@ -51032,7 +51032,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -51121,7 +51121,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      },
      "75mm_pack_howitzer_incendiary_uk": {
@@ -51164,7 +51164,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -51250,7 +51250,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      },
      "75mm_pack_howitzer_white_phosphorus_uk": {
@@ -51287,7 +51287,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 14
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -51373,7 +51373,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 14
+       "range_hex": 10
       }
      },
      "tulip_rocket_coaxial_uk": {
@@ -62522,7 +62522,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -62540,7 +62540,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -62561,7 +62561,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -62677,7 +62677,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -62762,8 +62762,8 @@
        "far": 0.89
       },
       "range_hex": {
-       "min": 6,
-       "max": 16
+       "min": 5,
+       "max": 12
       },
       "spread_hex": 2,
       "cooldown_turns": 2,
@@ -62780,8 +62780,8 @@
        "far": 1
       },
       "range_hex": {
-       "min": 6,
-       "max": 16
+       "min": 5,
+       "max": 12
       },
       "spread_hex": 2,
       "cooldown_turns": 2,
@@ -62805,7 +62805,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62823,7 +62823,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 12
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62847,7 +62847,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 12
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62865,7 +62865,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 12
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62888,7 +62888,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62906,7 +62906,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62929,7 +62929,7 @@
       },
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -62952,8 +62952,8 @@
        "far": 0.06
       },
       "range_hex": {
-       "min": 4,
-       "max": 16
+       "min": 3,
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -63291,7 +63291,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -63302,7 +63302,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 2,
-       "max": 12
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -63313,7 +63313,7 @@
       "radius_hex": 0,
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -67720,7 +67720,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 1,
@@ -67840,7 +67840,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 8
+        "max": 7
        },
        "shots_per_turn": {
         "near": 1,
@@ -68792,7 +68792,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 8
+        "max": 7
        },
        "shots_per_turn": {
         "near": 1,
@@ -69671,7 +69671,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 11
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -69789,7 +69789,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -69894,7 +69894,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 11
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -70012,7 +70012,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -70124,7 +70124,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 10
+        "max": 9
        },
        "shots_per_turn": {
         "near": 1,
@@ -71399,7 +71399,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 5
+        "max": 6
        },
        "shots_per_turn": {
         "near": 1,
@@ -71489,7 +71489,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 0,
-       "range_hex": 5
+       "range_hex": 6
       }
      },
      "105mm_howitzer_cannone_auto_ak": {
@@ -71533,8 +71533,8 @@
         "far": 0.12
        },
        "range_hex": {
-        "min": 6,
-        "max": 16
+        "min": 5,
+        "max": 15
        },
        "shots_per_turn": {
         "near": 1,
@@ -71625,8 +71625,8 @@
        "class": "heavy",
        "usage_turns": 2,
        "spread_hex": 1,
-       "min_range_hex": 6,
-       "range_hex": 16
+       "min_range_hex": 5,
+       "range_hex": 15
       }
      },
      "105mm_howitzer_cannone_barrage_ger": {
@@ -71665,7 +71665,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 3,
@@ -71757,7 +71757,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "obice_210_howitzer_ger": {
@@ -71797,7 +71797,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 18
+        "max": 15
        },
        "shots_per_turn": {
         "near": 2,
@@ -71894,7 +71894,7 @@
        "usage_turns": 2,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 18
+       "range_hex": 15
       }
      },
      "150mm_hummel_ger": {
@@ -71938,7 +71938,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 1,
@@ -72021,7 +72021,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "150mm_nebelwerfer_ger": {
@@ -72068,7 +72068,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 12
        },
        "shots_per_turn": {
         "near": 3,
@@ -72152,7 +72152,7 @@
        "usage_turns": 2,
        "spread_hex": 2,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 12
       }
      },
      "150mm_nebelwerfer_he_ger": {
@@ -72199,7 +72199,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 12
        },
        "shots_per_turn": {
         "near": 3,
@@ -72283,7 +72283,7 @@
        "usage_turns": 2,
        "spread_hex": 2,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 12
       }
      },
      "105mm_wespe_ger": {
@@ -72327,7 +72327,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -72410,7 +72410,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_tight_scatter_sp_wespe_ger": {
@@ -72440,7 +72440,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 1,
@@ -72520,7 +72520,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_long_range_sp_wespe_ger": {
@@ -72550,7 +72550,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 1,
@@ -72630,7 +72630,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      },
      "105mm_wespe_tracking_barrage_ger": {
@@ -72671,7 +72671,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 16
+        "max": 14
        },
        "shots_per_turn": {
         "near": 2,
@@ -72754,7 +72754,7 @@
        "usage_turns": 1,
        "spread_hex": 1,
        "min_range_hex": 3,
-       "range_hex": 16
+       "range_hex": 14
       }
      }
     },
@@ -73026,7 +73026,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 23,
@@ -73674,7 +73674,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 6
+        "max": 5
        },
        "shots_per_turn": {
         "near": 12,
@@ -75085,7 +75085,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 6
+        "max": 7
        },
        "shots_per_turn": {
         "near": 2,
@@ -75170,7 +75170,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 6
+       "range_hex": 7
       }
      },
      "75mm_barrage_halftrack_stummel_ger": {
@@ -75211,7 +75211,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 13
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -75296,7 +75296,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 13
+       "range_hex": 10
       }
      },
      "75mm_leig_ger": {
@@ -75342,8 +75342,8 @@
         "far": 0.18
        },
        "range_hex": {
-        "min": 3,
-        "max": 14
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 1,
@@ -75431,8 +75431,8 @@
        "class": "light",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 14
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      }
     },
@@ -75463,7 +75463,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 90,
@@ -75554,7 +75554,7 @@
        },
        "range_hex": {
         "min": 0,
-        "max": 7
+        "max": 6
        },
        "shots_per_turn": {
         "near": 37,
@@ -75669,7 +75669,7 @@
        },
        "range_hex": {
         "min": 3,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -75754,7 +75754,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 3,
-       "range_hex": 12
+       "range_hex": 10
       }
      },
      "81mm_mortar_bunker_ger": {
@@ -75796,8 +75796,8 @@
         "far": 0.21
        },
        "range_hex": {
-        "min": 3,
-        "max": 12
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -75881,8 +75881,8 @@
        "class": "mortar",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 3,
-       "range_hex": 12
+       "min_range_hex": 2,
+       "range_hex": 10
       }
      },
      "81mm_mortar_bunker_barrage_ger": {
@@ -75925,7 +75925,7 @@
        },
        "range_hex": {
         "min": 2,
-        "max": 12
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -76005,7 +76005,7 @@
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
-       "range_hex": 12
+       "range_hex": 10
       }
      }
     },
@@ -84644,8 +84644,8 @@
        "far": 0.1
       },
       "range_hex": {
-       "min": 5,
-       "max": 18
+       "min": 4,
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -84663,7 +84663,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -84681,7 +84681,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -84767,8 +84767,8 @@
        "far": 0.33
       },
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
@@ -84934,7 +84934,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "spread_hex": 1,
       "cooldown_turns": 2,
@@ -84951,8 +84951,8 @@
        "far": 0.86
       },
       "range_hex": {
-       "min": 6,
-       "max": 16
+       "min": 5,
+       "max": 12
       },
       "spread_hex": 2,
       "cooldown_turns": 2,
@@ -84969,8 +84969,8 @@
        "far": 0.8
       },
       "range_hex": {
-       "min": 6,
-       "max": 16
+       "min": 5,
+       "max": 12
       },
       "spread_hex": 2,
       "cooldown_turns": 2,
@@ -85074,7 +85074,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -85092,7 +85092,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -85115,7 +85115,7 @@
       },
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
@@ -85207,7 +85207,7 @@
       "radius_hex": 2,
       "range_hex": {
        "min": 3,
-       "max": 18
+       "max": 15
       },
       "cooldown_turns": 2,
       "fog": true
@@ -85218,7 +85218,7 @@
       "radius_hex": 2,
       "range_hex": {
        "min": 3,
-       "max": 16
+       "max": 14
       },
       "cooldown_turns": 1,
       "fog": true
@@ -85240,7 +85240,7 @@
       "radius_hex": 0,
       "range_hex": {
        "min": 2,
-       "max": 14
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -85251,7 +85251,7 @@
       "radius_hex": 1,
       "range_hex": {
        "min": 3,
-       "max": 12
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true
@@ -85278,8 +85278,8 @@
       "target": "hex",
       "radius_hex": 1,
       "range_hex": {
-       "min": 3,
-       "max": 12
+       "min": 2,
+       "max": 10
       },
       "cooldown_turns": 1,
       "fog": true

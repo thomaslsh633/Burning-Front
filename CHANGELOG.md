@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — firing arcs, drag to rotate, v214 ranges (2026-11-28)
+- Only MG teams (120°), anti-tank guns (60°) and fixed-turret vehicles (60°) have a firing arc; everything else fires all round.
+- Rotate: drag on the map to point the unit, then confirm.
+- Weapon ranges follow the previous version (riflemen 6): heavy weapons lose the extra hex, mortars 10, artillery capped.
+
 ## rewrite — two-level tray, unit summaries, firing arcs (2026-11-28)
 - Attack and abilities sit in the main tray; Weapons, Construction, Rotate, Set up / rotate, Production and Research open
   their own tray from one button.

@@ -47,7 +47,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 12
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -132,7 +132,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 3,
-    "range_hex": 12
+    "range_hex": 10
    }
   },
   "81mm_mortar_pit_barrage_us": {
@@ -182,7 +182,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 12
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -262,7 +262,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 12
+    "range_hex": 10
    }
   },
   "81mm_mortar_pit_timed_fuze_us": {
@@ -309,7 +309,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 12
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -389,7 +389,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 12
+    "range_hex": 10
    }
   },
   "81mm_mortar_pit_delayed_fuze_us": {
@@ -433,7 +433,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 12
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -517,7 +517,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 12
+    "range_hex": 10
    }
   },
   "81mm_mortar_pit_suppressing_air_burst_us": {
@@ -563,8 +563,8 @@
      "far": 0.2
     },
     "range_hex": {
-     "min": 3,
-     "max": 12
+     "min": 2,
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -647,8 +647,8 @@
     "class": "mortar",
     "usage_turns": 1,
     "spread_hex": 0,
-    "min_range_hex": 3,
-    "range_hex": 12
+    "min_range_hex": 2,
+    "range_hex": 10
    }
   }
  }

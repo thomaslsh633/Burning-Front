@@ -65,9 +65,7 @@ export function mountHud(root, { onIntent, t }) {
   function tile(x) {
     const b = el(doc, 'button', `tile g-${x.group}${x.why ? ' lack' : ''}${x.locked ? ' locked' : ''}${x.picked ? ' sel' : ''}`,
       { onclick: () => onIntent({ type: 'pickButton', id: x.id }), ariaLabel: x.name, title: x.name });
-    const icon = el(doc, 'i', '', { textContent: x.locked ? '🔒' : x.icon });
-    if (x.rotate != null) icon.style.transform = `rotate(${x.rotate}deg)`;   // a rotation tile points where the unit would face on screen
-    b.append(icon);
+    b.append(el(doc, 'i', '', { textContent: x.locked ? '🔒' : x.icon }));
     if (x.badge) b.append(el(doc, 'b', 'tc', { textContent: x.badge }));
     b.append(el(doc, 'small', '', { textContent: x.sub || x.name }));
     return b;

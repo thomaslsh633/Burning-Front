@@ -113,6 +113,32 @@
     "feature_target_size": {
       "type": "number",
       "minimum": 0
+    },
+    "weapon_arcs_deg": {
+      "type": "object",
+      "properties": {
+        "mg_team": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 360
+        },
+        "anti_tank_team": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 360
+        },
+        "fixed_gun": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 360
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mg_team",
+        "anti_tank_team",
+        "fixed_gun"
+      ]
     }
   },
   "additionalProperties": false,
@@ -127,6 +153,7 @@
     "criticals",
     "no_fire_rules",
     "no_fire_categories",
-    "feature_target_size"
+    "feature_target_size",
+    "weapon_arcs_deg"
   ]
 }

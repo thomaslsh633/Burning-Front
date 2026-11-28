@@ -1,0 +1,14 @@
+{
+ "heavy_artillery": {
+  "150mm_brummbar_ger": {
+   "attack": {
+    "range_hex": {
+     "max": 6
+    }
+   },
+   "indirect": {
+    "range_hex": 6
+   }
+  }
+ }
+}

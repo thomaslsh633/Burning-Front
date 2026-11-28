@@ -32,7 +32,7 @@ test('hold → OVERWATCH with the weapon arc around the hull; the turn is spent;
   const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_30cal_us', pos: H(1, 1), stance: 'EMPLACED', facing: 0 }]);
   const r = hold(state, 'u1', data), u = r.state.units.u1;
   assert.equal(u.fsm.action, 'OVERWATCH');
-  assert.deepEqual(u.overwatch, { weapon: '30cal_hmg_us', facing: 0, arc_deg: 95 });
+  assert.deepEqual(u.overwatch, { weapon: '30cal_hmg_us', facing: 0, arc_deg: 120 }, 'MG teams: 120° (balance weapon_arcs_deg)');
   assert.deepEqual([u.budget.move, u.budget.action], [0, 0]);
   assert.deepEqual(checkUnit(u), []);
   assert.equal(permits(AXES, u, 'Move').ok, false);

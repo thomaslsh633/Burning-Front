@@ -32,8 +32,8 @@
     "far": 0.33
    },
    "range_hex": {
-    "min": 3,
-    "max": 12
+    "min": 2,
+    "max": 10
    },
    "spread_hex": 0,
    "cooldown_turns": 1,
@@ -199,7 +199,7 @@
    },
    "range_hex": {
     "min": 3,
-    "max": 18
+    "max": 15
    },
    "spread_hex": 1,
    "cooldown_turns": 2,
@@ -216,8 +216,8 @@
     "far": 0.86
    },
    "range_hex": {
-    "min": 6,
-    "max": 16
+    "min": 5,
+    "max": 12
    },
    "spread_hex": 2,
    "cooldown_turns": 2,
@@ -234,8 +234,8 @@
     "far": 0.8
    },
    "range_hex": {
-    "min": 6,
-    "max": 16
+    "min": 5,
+    "max": 12
    },
    "spread_hex": 2,
    "cooldown_turns": 2,
@@ -254,8 +254,8 @@
    "target": "hex",
    "radius_hex": 1,
    "range_hex": {
-    "min": 3,
-    "max": 12
+    "min": 2,
+    "max": 10
    },
    "cooldown_turns": 1,
    "fog": true

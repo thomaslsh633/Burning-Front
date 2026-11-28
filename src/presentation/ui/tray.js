@@ -1,7 +1,8 @@
 // The action tray (D3-3c, legacy v214 tile tray, docs/ui-ux-plan.md §4.4): one strip of square tiles, each with an icon, a
 // cost badge, a small line (cooldown, turns) and a lock / dim when refused. Two levels (2026-11-28): the primary tray holds
 // what a unit does directly (attack, abilities, retreat, overwatch, board / exit …) and a button per category with many
-// items — Construction, Weapons, Rotate, Set up / rotate (heavy weapons), Production, Research; a category button switches
+// items — Construction, Weapons, Set up / rotate (heavy weapons), Production, Research; Rotate opens the turn stage (drag,
+// then confirm: the tray shows only confirm and cancel); a category button switches
 // the tray to its items, with a back tile. The picked tile's detail (a unit: a short summary) shows above the tray.
 // Input: the controller's actions() items; output: plain data. Text from i18n.
 import { nameOf } from './card.js';
@@ -10,10 +11,10 @@ import { unitSummary, summaryLines } from './summary.js';
 /** shortcut: glyphs until the SVG icon set (art direction §6.2, D7). */
 const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', garrison: '🏠', board: '🚚', exit: '⬆', unload: '⬇', build: '🔨',
   doctrine: '★', research: '⚗', upgrade: '🔫', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
-  squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '➤', back: '↩' };
+  squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '⟳', confirm: '✔', cancel: '✖', back: '↩' };
 const GROUPS = ['act', 'tgl', 'mun', 'wpn', 'bld', 'rec', 'res', 'cat'];
 /** Category buttons: order and icon. */
-const CATS = { weapons: '🔫', build: '🏗', emplace: '⛺', rotate: '⟳', production: '👥', research: '⚗' };
+const CATS = { weapons: '🔫', build: '🏗', emplace: '⛺', production: '👥', research: '⚗' };
 const LOCKS = ['needs_unlock', 'needs_research', 'needs_doctrine', 'needs_rank'];
 
 /** An item's display name. */
@@ -49,16 +50,12 @@ function detailOf(item, data, t) {
   return lines;
 }
 
-/** Screen angle of a facing (world 60° steps) seen through the camera (yaw, 35° pitch, SPEC §9): the rotation tile's arrow. */
-const screenAngle = (facing, yaw) => { const a = ((facing * 60 + yaw) * Math.PI) / 180; return Math.round((Math.atan2(Math.sin(a) * Math.sin((35 * Math.PI) / 180), Math.cos(a)) * 180) / Math.PI); };
-
 /** → { groups: [[tile]], detail: { icon, name, cost, lines, why } | null, cat }. tile: { id, group, icon, name, badge, sub, why,
- * locked, picked, rotate? (degrees, the arrow of a rotation tile) }. ui.trayCat: the open category, or null (primary tray). */
+ * locked, picked }. ui.trayCat: the open category, or null (primary tray). */
 export function trayModel(ui, data, t, actions) {
   const costText = c => Object.entries(c ?? {}).filter(([, v]) => v > 0).map(([r, v]) => `${v} ${t(`ui.res.${r}`)}`).join(' · ') || t('ui.tray.free');
-  const toTile = a => ({ id: a.id, group: a.group, icon: ICON[a.kind] ?? '▣', name: a.kind === 'turn' ? t('ui.act.turn') : itemName(t, a.ref), badge: badge(t, a.cost),
-    sub: subText(t, a.sub), why: a.why, locked: a.locked || LOCKS.includes(a.why), picked: ui.pick === a.id,
-    ...(a.kind === 'turn' ? { rotate: screenAngle(a.facing, ui.camera?.yaw ?? 45) } : {}) });
+  const toTile = a => ({ id: a.id, group: a.group, icon: ICON[a.kind] ?? '▣', name: itemName(t, a.ref), badge: badge(t, a.cost),
+    sub: subText(t, a.sub), why: a.why, locked: a.locked || LOCKS.includes(a.why), picked: ui.pick === a.id });
   const cat = ui.trayCat && actions.some(a => a.cat === ui.trayCat) ? ui.trayCat : null;
   const shown = actions.filter(a => (a.cat ?? null) === cat).map(toTile);
   const extra = cat ? [{ id: 'cat:back', group: 'cat', icon: ICON.back, name: t('ui.cat.back'), badge: null, sub: '', why: null, locked: false, picked: false }]

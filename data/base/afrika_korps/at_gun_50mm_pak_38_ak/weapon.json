@@ -35,7 +35,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 10
+     "max": 9
     },
     "shots_per_turn": {
      "near": 1,

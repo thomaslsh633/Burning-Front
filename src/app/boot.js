@@ -39,6 +39,7 @@ export function mountBoard(doc, canvas, store, data, getController) {
         Object.assign(canvas, (({ w, h }) => ({ width: w, height: h }))(view.fit(state.map.cols, state.map.rows)));
       }
       view.draw(ctx, store.getState(), c.ui(), data, c.highlights());
+      canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
     },
     /** Scroll the board so the hex is in the middle of the screen (canvas pixels → CSS pixels). */
     centreOn(h) {

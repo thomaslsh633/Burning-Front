@@ -41,7 +41,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 14
     },
     "shots_per_turn": {
      "near": 2,
@@ -124,7 +124,7 @@
     "usage_turns": 1,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 14
    }
   },
   "105mm_tight_scatter_sp_wespe_ger": {
@@ -154,7 +154,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 14
     },
     "shots_per_turn": {
      "near": 1,
@@ -234,7 +234,7 @@
     "usage_turns": 1,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 14
    }
   },
   "105mm_long_range_sp_wespe_ger": {
@@ -264,7 +264,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 14
     },
     "shots_per_turn": {
      "near": 1,
@@ -344,7 +344,7 @@
     "usage_turns": 1,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 14
    }
   },
   "105mm_wespe_tracking_barrage_ger": {
@@ -385,7 +385,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 14
     },
     "shots_per_turn": {
      "near": 2,
@@ -468,7 +468,7 @@
     "usage_turns": 1,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 14
    }
   }
  }

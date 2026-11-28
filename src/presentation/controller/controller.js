@@ -10,7 +10,7 @@
 // Rules are asked of logic (reachable, previewAttack, validate), never computed here.
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
-import { previewAttack, firingWeapons } from '../../logic/combat/index.js';
+import { previewAttack, firingWeapons, arcOf } from '../../logic/combat/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { unitAt } from '../../logic/state/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock } from '../../logic/economy/index.js';
@@ -18,7 +18,7 @@ import { passengers } from '../../logic/transport/index.js';
 import { buildable } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady, smokeHexes } from '../../logic/skills/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
-import { disk, inside, key, fromKey, distance } from '../../logic/hex/index.js';
+import { disk, inside, key, fromKey, distance, direction } from '../../logic/hex/index.js';
 
 const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', exit: 'Exit', unload: 'Unload' };
 /** The unit a tap on this hex means: one standing there or garrisoned there (passengers are inside their transport). */
@@ -57,7 +57,16 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return ok(s, board) ? { icon: 'board', cmd: board } : null;
   }
 
+  /** The turn stage: a tap or drag on the map points the unit at that hex (shown by its arc; confirm turns it). */
+  function aim(hex) {
+    const sel = store.getState().units[ui.selected];
+    if (ui.mode?.kind !== 'turn' || !sel || same(hex, sel.pos)) return undefined;
+    const facing = direction(sel.pos, hex);
+    return facing === ui.mode.facing ? undefined : set({ mode: { ...ui.mode, facing } });
+  }
+
   function tapHex({ c, r }) {
+    if (ui.mode?.kind === 'turn') return aim({ c, r });
     const s = store.getState(), side = s.match.side, hex = { c, r }, here = occupant(s, hex), sel = s.units[ui.selected];
     const mc = modeCommand(s, hex);
     if (ui.mode?.kind === 'skill') {   // first tap: the area; a second tap on it casts
@@ -92,12 +101,14 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   }
 
   /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc } (one mode at a time).
-   * arc: the selected unit's firing arc when a weapon has one under 360° — { pos, facing, deg, range } (the longest-ranged such weapon). */
+   * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns) — { pos, facing, deg, range };
+ * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
     const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null }, keys = list => list.map(key);
-    const arced = sel ? firingWeapons(sel, data).filter(w => (w.weapon.attack?.arc_deg ?? 360) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
-    if (arced) out.arc = { pos: sel.pos, facing: arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arced.weapon.attack.arc_deg, range: arced.weapon.attack.range_hex.max };
+    const arced = sel ? firingWeapons(sel, data).filter(w => w.weapon.attack && arcOf(sel, w, data) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
+    if (arced) out.arc = { pos: sel.pos, facing: m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arcOf(sel, arced, data), range: arced.weapon.attack.range_hex.max };
+    else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2 };   // no arc: a short wedge shows the hull's new facing
     if (m?.kind === 'place' || m?.kind === 'exit') out.blue = keys(hexes(s).filter(h => ok(s, modeCommand(s, h))));
     else if (m?.kind === 'skill') {
       const ab = data.units.ability[m.ability];
@@ -144,7 +155,9 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id.startsWith('exit:') && ui.selected) return set({ mode: { kind: 'exit', unit: id.slice(5) }, message: null });
     if (id.startsWith('skill:') && ui.selected && data.units.ability[id.slice(6)].target === 'self') return send({ type: 'UseSkill', side, unit: ui.selected, ability: id.slice(6) });
     if (id.startsWith('skill:') && ui.selected) return set({ mode: { kind: 'skill', ability: id.slice(6), at: null }, preview: null, message: null });
-    if (id.startsWith('turn:') && ui.selected) return send({ type: 'Turn', side, unit: ui.selected, facing: Number(id.slice(5)) });
+    if (id === 'turn' && ui.selected) return set({ mode: { kind: 'turn', facing: s.units[ui.selected].facing }, preview: null, message: null });
+    if (id === 'turn:confirm' && ui.mode?.kind === 'turn') return send({ type: 'Turn', side, unit: ui.selected, facing: ui.mode.facing });
+    if (id === 'turn:cancel') return set({ mode: null, pick: null });
     if (id.startsWith('rebuild:') && ui.selected) return send({ type: 'Rebuild', side, unit: ui.selected, structure: id.slice(8) });
     if (id.startsWith('work:') && ui.selected) return send({ type: 'Build', side, unit: ui.selected, site: id.slice(5) });
     if (id.startsWith('convert:') && ui.selected) return send({ type: 'Convert', side, unit: ui.selected, to: id.slice(8) });
@@ -188,16 +201,19 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       return [...produce, ...locked, ...research];
     }
     const u = s.units[ui.selected];
+    if (u && ui.mode?.kind === 'turn') return [   // the turn stage: only confirm and cancel
+      item('turn:confirm', 'act', 'confirm', { type: 'action', id: 'turn_confirm' }, { instant: true, why: why({ type: 'Turn', unit: u.id, facing: ui.mode.facing }) }),
+      item('turn:cancel', 'act', 'cancel', { type: 'action', id: 'turn_cancel' }, { instant: true })];
     // nothing selected: the side picks its doctrine once (CoH3 battlegroups)
     if (!u) return side && !s.teams[side].doctrine ? Object.entries(doctrinesOf(s, data, side))
       .map(([id]) => item(`doctrine:${id}`, 'act', 'doctrine', { type: 'doctrine', id })) : [];
     if (u.team !== side) return [];
     const order = (id, type, kind, x = {}) => item(id, 'act', kind, { type: 'action', id }, { why: why({ type, unit: u.id, ...x.cmd }), ...x });
     const act = [order('attack', 'Attack', 'attack', { targeted: true, why: u.budget.action > 0 ? null : 'no_action_left' })];
-    // heavy weapons: set up / pack and rotation in one category; vehicles: rotation (each facing a tile, one tap)
-    const turnCat = u.kind === 'team_weapon' ? 'emplace' : u.kind === 'vehicle' ? 'rotate' : null;
+    // heavy weapons: set up / pack and rotate in one category; vehicles: rotate in the primary tray. Rotate opens the turn
+    // stage: drag on the map to point the unit, then confirm (legacy v188)
     if (u.kind === 'team_weapon') act.push(u.fsm.stance === 'MOBILE' ? order('emplace', 'Emplace', 'emplace', { cat: 'emplace' }) : order('pack', 'Pack', 'pack', { cat: 'emplace' }));
-    if (turnCat) for (let f = 0; f < 6; f++) act.push(item(`turn:${f}`, 'tgl', 'turn', { type: 'action', id: 'turn' }, { cat: turnCat, facing: f, instant: true, why: why({ type: 'Turn', unit: u.id, facing: f }) }));
+    if (['team_weapon', 'vehicle'].includes(u.kind)) act.push(item('turn', 'tgl', 'turn', { type: 'action', id: 'turn' }, { targeted: true, ...(u.kind === 'team_weapon' ? { cat: 'emplace' } : {}) }));
     if (overwatchWeapon(u, data)) act.push(order('hold', 'Hold', 'hold'));
     if (['squad', 'team_weapon'].includes(u.kind)) act.push(order('retreat', 'Retreat', 'retreat'));
     // go inside: every building or own transport the logic would let this unit enter now
@@ -251,6 +267,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       if (intent.type === 'zoom') return zoom(intent.factor);
       if (intent.type === 'tapButton') return tapButton(intent.id);
       if (intent.type === 'pickButton') return pickButton(intent.id);
+      if (intent.type === 'dragHex') return aim(intent);
       return undefined;
     },
   };

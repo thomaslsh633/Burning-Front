@@ -93,7 +93,7 @@ test('sheets: income sources add up to the net with upkeep; VP lists points and 
   assert.deepEqual(vp.rows.map(r => r.value), ['ui.point.neutral', `${state.teams.blue.tickets} : ${state.teams.red.tickets}`]);
 });
 
-test('unit tray: attack and abilities in the primary tray; weapons, construction, set up / rotate behind buttons; rotation is one tap; the arc', async () => {
+test('unit tray: attack and abilities in the primary tray; weapons, construction, set up / rotate behind buttons; drag to rotate, then confirm; the arc', async () => {
   const { trayModel, unitSummary } = await import('../../../src/presentation/ui/index.js');
   const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(2, 5) }, { team: 'blue', sbps: 'at_gun_57mm_us', pos: H(5, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(4, 3) }]);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
@@ -102,17 +102,17 @@ test('unit tray: attack and abilities in the primary tray; weapons, construction
   assert.ok(ids.includes('attack') && ids.includes('skill:satchel_charge_engineers_us'), 'direct');
   assert.deepEqual(ids.filter(i => i.startsWith('cat:')), ['cat:weapons', 'cat:build']);
   assert.ok(!ids.some(i => i.startsWith('build:') || i.startsWith('upgrade:')), 'nested');
-  assert.equal(ctl.highlights().arc.deg, 180, 'infantry rifles have a 180° arc in the data (CoH3 tracking), and the rules apply it');
+  assert.equal(ctl.highlights().arc, null, 'infantry fire all round');
   ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
   assert.deepEqual(trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().filter(x => x.id.startsWith('cat:')).map(x => x.id), ['cat:emplace'], 'a heavy weapon: set up and rotation together');
-  const arc = ctl.highlights().arc;
-  assert.ok(arc && arc.deg < 360 && arc.range > 0, 'an AT gun shows its firing arc');
+  assert.deepEqual([ctl.highlights().arc.deg, ctl.highlights().arc.facing], [60, 0], 'an AT gun shows its 60° arc');
   ctl.onIntent({ type: 'pickButton', id: 'cat:emplace' });
-  const turns = trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().filter(x => x.id.startsWith('turn:'));
-  assert.equal(turns.length, 6);
-  assert.ok(turns.every(x => typeof x.rotate === 'number'));
-  ctl.onIntent({ type: 'pickButton', id: 'turn:3' });
-  assert.equal(store.getState().units.u2.facing, 3, 'one tap turns it');
+  ctl.onIntent({ type: 'pickButton', id: 'turn' });
+  assert.deepEqual(trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().map(x => x.id), ['turn:confirm', 'turn:cancel'], 'the turn stage: confirm or cancel');
+  ctl.onIntent({ type: 'dragHex', ...H(2, 5) });   // drag toward the west
+  assert.deepEqual([ctl.ui().mode.facing, ctl.highlights().arc.facing, store.getState().units.u2.facing], [3, 3, 0], 'the arc follows; nothing turned yet');
+  ctl.onIntent({ type: 'pickButton', id: 'turn:confirm' });
+  assert.deepEqual([store.getState().units.u2.facing, ctl.ui().mode], [3, null], 'confirm turns it');
   const rif = unitSummary('riflemen_us', data), at = unitSummary('at_gun_57mm_us', data);
   assert.deepEqual([rif.role, rif.infantry, rif.armour], ['anti_infantry', 'strong', 'none']);
   assert.deepEqual([at.role, at.armour], ['anti_tank', 'strong']);

@@ -41,8 +41,8 @@
      "far": 0.12
     },
     "range_hex": {
-     "min": 6,
-     "max": 16
+     "min": 5,
+     "max": 15
     },
     "shots_per_turn": {
      "near": 1,
@@ -133,8 +133,8 @@
     "class": "heavy",
     "usage_turns": 2,
     "spread_hex": 1,
-    "min_range_hex": 6,
-    "range_hex": 16
+    "min_range_hex": 5,
+    "range_hex": 15
    }
   },
   "105mm_howitzer_cannone_barrage_ger": {
@@ -173,7 +173,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 18
+     "max": 15
     },
     "shots_per_turn": {
      "near": 3,
@@ -265,7 +265,7 @@
     "usage_turns": 2,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 18
+    "range_hex": 15
    }
   }
  }

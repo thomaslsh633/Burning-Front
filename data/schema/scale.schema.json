@@ -97,6 +97,9 @@
           "minimum": 0
         }
       }
+    },
+    "direct_range_bonus_skip_team_weapons": {
+      "type": "boolean"
     }
   }
 }

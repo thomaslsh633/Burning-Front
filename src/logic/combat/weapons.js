@@ -43,13 +43,23 @@ export function firingWeapons(unit, data) {
   return [...out, ...living.slice(i).flatMap(m => fromEntity(m.ebps))];
 }
 
+/**
+ * Firing arc of a weapon on this unit (2026-11-28, data/balance/combat.json weapon_arcs_deg): a machine-gun team 120°, an
+ * anti-tank heavy weapon team 60°, a vehicle's fixed (casemate) gun 60°; every other weapon fires all round.
+ */
+export function arcOf(unit, w, data) {
+  const a = data.balance.combat.weapon_arcs_deg, cat = w.weapon.category;
+  if (unit.kind === 'team_weapon') return cat === 'heavy_machine_gun' ? a.mg_team : cat === 'anti_tank_gun' ? a.anti_tank_team : 360;
+  return unit.kind === 'vehicle' && w.mount === 'fixed' ? a.fixed_gun : 360;
+}
+
 /** Can this weapon fire at that hex now? → reason or null. Range, minimum range, arc, line of sight, move and emplace rules. */
 export function weaponReach(state, data, unit, w, targetHex) {
   const a = w.weapon.attack, d = distance(unit.pos, targetHex);
   if (d > a.range_hex.max) return 'out_of_range';
   if (d < (a.range_hex.min ?? 0)) return 'too_close';
   const facing = w.mount === 'turret' ? unit.turretFacing : unit.facing;
-  if (unit.fsm.location !== 'GARRISONED' && !arcContains(unit.pos, facing, a.arc_deg ?? 360, targetHex)) return 'out_of_arc';   // a building's windows face every way
+  if (unit.fsm.location !== 'GARRISONED' && !arcContains(unit.pos, facing, arcOf(unit, w, data), targetHex)) return 'out_of_arc';   // a building's windows face every way
   if (unit.budget.moved && w.weapon.moving && !w.weapon.moving.can_fire) return 'cannot_fire_after_moving';
   if ((w.weapon.traits || []).includes('emplace_required') && unit.kind === 'team_weapon' && unit.fsm.stance !== 'EMPLACED') return 'must_emplace';
   const indirect = a.fire_mode === 'indirect' || (w.weapon.traits || []).includes('ignores_blockers');

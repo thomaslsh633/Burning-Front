@@ -26,7 +26,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 7
+     "max": 6
     },
     "shots_per_turn": {
      "near": 58,
@@ -296,7 +296,7 @@
     },
     "range_hex": {
      "min": 5,
-     "max": 16
+     "max": 15
     },
     "shots_per_turn": {
      "near": 1,
@@ -388,7 +388,7 @@
     "usage_turns": 2,
     "spread_hex": 1,
     "min_range_hex": 5,
-    "range_hex": 16
+    "range_hex": 15
    }
   },
   "105mm_howitzer_us": {
@@ -428,7 +428,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 18
+     "max": 15
     },
     "shots_per_turn": {
      "near": 3,
@@ -520,7 +520,7 @@
     "usage_turns": 2,
     "spread_hex": 1,
     "min_range_hex": 3,
-    "range_hex": 18
+    "range_hex": 15
    }
   }
  },
@@ -1503,7 +1503,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 6
+     "max": 5
     },
     "shots_per_turn": {
      "near": 9,
@@ -3305,7 +3305,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 10
+     "max": 9
     },
     "shots_per_turn": {
      "near": 1,

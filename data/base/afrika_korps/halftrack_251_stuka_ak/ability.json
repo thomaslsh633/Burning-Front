@@ -11,8 +11,8 @@
     "far": 0.05
    },
    "range_hex": {
-    "min": 4,
-    "max": 16
+    "min": 3,
+    "max": 12
    },
    "spread_hex": 2,
    "cooldown_turns": 2,

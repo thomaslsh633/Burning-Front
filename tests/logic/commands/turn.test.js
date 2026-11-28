@@ -65,8 +65,8 @@ test('counter fire: the attacked unit fires back once per enemy turn', () => {
   assert.ok(!types(b.events).includes('CounterFired'), 'one counter per enemy turn');
 });
 
-test('no counter fire against an attack from outside the weapon arc (flank)', () => {
-  const { state: s0, data } = testMatch([blue('riflemen_us', H(2, 5)), red('grenadier_ger', H(5, 5), { facing: 0 })]);
+test('no counter fire against an attack from outside the weapon arc (flank: an MG team faces away; infantry fire all round)', () => {
+  const { state: s0, data } = testMatch([blue('riflemen_us', H(2, 5)), red('hmg_mg42_ger', H(5, 5), { facing: 0, stance: 'EMPLACED' })]);
   const state = endTurn(endTurn(s0, data).state, data).state;
   const a = run(state, data, { type: 'Attack', side: 'blue', unit: 'u1', target: 'u2' }, 4);
   assert.ok(!types(a.events).includes('CounterFired'));

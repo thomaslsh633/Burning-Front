@@ -1,0 +1,11 @@
+{
+ "tank_gun": {
+  "37mm_stuart_uk": {
+   "attack": {
+    "range_hex": {
+     "max": 6
+    }
+   }
+  }
+ }
+}

@@ -266,7 +266,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 10
+     "max": 9
     },
     "shots_per_turn": {
      "near": 1,
@@ -488,7 +488,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 7
+     "max": 6
     },
     "shots_per_turn": {
      "near": 37,
@@ -581,7 +581,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 6
+     "max": 5
     },
     "shots_per_turn": {
      "near": 23,
@@ -838,8 +838,8 @@
      "far": 0.21
     },
     "range_hex": {
-     "min": 3,
-     "max": 12
+     "min": 2,
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -923,8 +923,8 @@
     "class": "mortar",
     "usage_turns": 1,
     "spread_hex": 0,
-    "min_range_hex": 3,
-    "range_hex": 12
+    "min_range_hex": 2,
+    "range_hex": 10
    }
   },
   "81mm_mortar_bunker_barrage_ger": {
@@ -967,7 +967,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 12
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -1047,7 +1047,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 12
+    "range_hex": 10
    }
   }
  },
@@ -1158,7 +1158,7 @@
     },
     "range_hex": {
      "min": 0,
-     "max": 6
+     "max": 5
     },
     "shots_per_turn": {
      "near": 12,
@@ -2291,7 +2291,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 12
     },
     "shots_per_turn": {
      "near": 3,
@@ -2375,7 +2375,7 @@
     "usage_turns": 2,
     "spread_hex": 2,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 12
    }
   },
   "150mm_nebelwerfer_he_ger": {
@@ -2422,7 +2422,7 @@
     },
     "range_hex": {
      "min": 3,
-     "max": 16
+     "max": 12
     },
     "shots_per_turn": {
      "near": 3,
@@ -2506,7 +2506,7 @@
     "usage_turns": 2,
     "spread_hex": 2,
     "min_range_hex": 3,
-    "range_hex": 16
+    "range_hex": 12
    }
   }
  },

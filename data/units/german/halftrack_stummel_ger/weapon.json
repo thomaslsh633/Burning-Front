@@ -1,0 +1,14 @@
+{
+ "light_artillery": {
+  "75mm_halftrack_stummel_ger": {
+   "attack": {
+    "range_hex": {
+     "max": 7
+    }
+   },
+   "indirect": {
+    "range_hex": 7
+   }
+  }
+ }
+}

@@ -156,7 +156,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 14
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -239,7 +239,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 14
+    "range_hex": 10
    }
   },
   "75mm_howitzer_barrage_bunker_buster_scott_us": {
@@ -278,7 +278,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 14
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -373,7 +373,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 14
+    "range_hex": 10
    }
   },
   "75mm_howitzer_wp_shot_scott_us": {
@@ -408,7 +408,7 @@
     },
     "range_hex": {
      "min": 2,
-     "max": 14
+     "max": 10
     },
     "shots_per_turn": {
      "near": 2,
@@ -483,7 +483,7 @@
     "usage_turns": 1,
     "spread_hex": 0,
     "min_range_hex": 2,
-    "range_hex": 14
+    "range_hex": 10
    },
    "scatter": {
     "angle_deg": 0,

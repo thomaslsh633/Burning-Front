@@ -7,6 +7,13 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (arc rule, drag to rotate, v214 ranges)
+- **Done (user rules):** `combat.arcOf` + balance `weapon_arcs_deg` (MG teams 120, AT teams 60, fixed vehicle guns 60, else
+  360) used by weaponReach, overwatch and the highlight; turn stage (controller `turn` mode, `dragHex` intent from input,
+  touch-action none while turning, confirm / cancel tiles); ranges: no +1 for heavy-weapon teams / emplacements
+  (importer, scale.json), indirect caps to v214 (mortar 10, light 10, SPG 14, rockets 12, heavy 15, assault 6), four
+  per-unit overrides → 57 of 59 v214 units match. Re-imported 4 factions; autoplay clean. 341 tests.
+
 ## 2026-11-28 (two-level tray, summaries, arcs)
 - **Done (user request):** tray in two levels (controller items carry `cat`, `ui.trayCat`, category / back tiles; rotation
   tiles send Turn in one tap, arrows turned to the screen); no count lines on tiles; `presentation/ui/summary.js` (role,

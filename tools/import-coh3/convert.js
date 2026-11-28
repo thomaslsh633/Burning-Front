@@ -33,7 +33,7 @@ export function applyProfile(record, profiles, kind, category, notes) {
   return prof.must.filter(m => !(m in record));
 }
 
-export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, flags }) {
+export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, flags, teamWeapon = false }) {
   const notes = [];
   const scale = cfg.scale;
   const fr = fireRate(bag, category, cfg, id);
@@ -56,7 +56,7 @@ export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, fl
   if (fr.rule !== 'per_use' && fr.rule !== 'ability') {
     const maxM = bag.range?.max ?? 0, minM = bag.range?.min ?? 0;
     const range = indirect && fr.range_hex != null ? { min: fr.min_range_hex, max: fr.range_hex }
-      : { min: Math.round(minM / scale.metres_per_hex), max: Math.round(maxM / scale.metres_per_hex) + scale.direct_range_bonus_hex };   // SPEC §1
+      : { min: Math.round(minM / scale.metres_per_hex), max: Math.round(maxM / scale.metres_per_hex) + (teamWeapon && scale.direct_range_bonus_skip_team_weapons ? 0 : scale.direct_range_bonus_hex) };   // SPEC §1; heavy-weapon teams no bonus (v200)
     const l = bag.tracking?.normal?.max_left ?? -180, r = bag.tracking?.normal?.max_right ?? 180;
     const vc = {};
     for (const [k, name] of Object.entries(COVER)) { const m = bag.cover_table?.[k]; if (m) { const mm = modsOf(m); if (Object.keys(mm).length) vc[name] = mm; } }

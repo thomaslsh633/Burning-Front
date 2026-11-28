@@ -115,9 +115,9 @@ Battle ─▶ Pause menu: resume · save · load · settings · briefing · batt
 - **Built (2026-11-28): a legacy-style tile tray in two levels.** The primary tray holds what a unit does directly:
   **Attack**, abilities, Overwatch, Retreat, Board / Garrison / Get out / Unload, Rebuild, Work on site. Categories with
   many items are a button that switches the tray to their items (a back tile first): **Weapons** (kits, conversions),
-  **Construction**, **Rotate** (vehicles), **Set up / rotate** (heavy weapons: set up or pack and the six facings in one
-  tray), and for a building **Production** and **Research**. Rotation tiles act on one tap, their arrows point where the
-  unit would face on screen.
+  **Construction**, **Set up / rotate** (heavy weapons: set up or pack and rotate), and for a building **Production** and
+  **Research**. **Rotate** (vehicles: primary tray) opens the turn stage: drag on the map to point the unit, its arc
+  follows, then Confirm or Cancel (the tray shows only those two).
 - Each tile: 60 px, icon (art direction §6.2) + cost badge; cooldown or turns as a small line; no counts (population,
   units) on tiles. Locked shows a lock, refused is dimmed; the first tap shows the detail above the tray (a unit as a
   short summary: role, vs infantry, vs armour, best range — not every number), the second tap acts. Disabled tiles stay
