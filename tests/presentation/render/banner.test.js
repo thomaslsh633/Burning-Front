@@ -31,10 +31,11 @@ test('banner model: one HP share for the whole unit, status and action from stat
   const m = bannerModel(state.units.rifle, state, data, true);
   assert.ok(Math.abs(m.hp - (u.members.length - 1) / u.members.length) < 1e-9);
   assert.equal(m.men, u.members.length - 1);
-  assert.deepEqual(m.status.slice(0, 2), ['pinned', 'reload']);
-  assert.equal(m.action, 'fired');
-  const r = tweak(state, 'rifle', { fsm: { ...state.units.rifle.fsm, morale: 'RETREATING' } });
-  assert.equal(bannerModel(r.units.rifle, r, data, true).action, 'retreat');
+  assert.equal(m.action, 'pinned', 'pinned outranks reloading and fired');
+  const act = patch => { const r = tweak(state, 'rifle', patch(state.units.rifle)); return bannerModel(r.units.rifle, r, data, true).action; };
+  assert.equal(act(x => ({ fsm: { ...x.fsm, morale: 'RETREATING' } })), 'retreat');
+  assert.equal(act(x => ({ fsm: { ...x.fsm, morale: 'NORMAL' } })), 'reload');
+  assert.equal(act(x => ({ fsm: { ...x.fsm, morale: 'NORMAL' }, timers: { ...x.timers, reload: 0 } })), 'fired');
 });
 
 test('banners draw without throwing', () => {

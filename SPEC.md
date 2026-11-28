@@ -201,9 +201,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Map UI (2026-11-28, D3-3d): unit banners (CoH3 style: a 3:4 shield with a 120° point at the bottom, no outlines, dark parts
   slightly see-through; everything on it opaque; set-up, cover and action as larger outlined icons
   outside the shield, no circles) show one continuous HP line for the whole unit in the faction colour; round status icons
-  along the top (pinned / suppressed, reload, concealed, damaged, ammo, building), veterancy stars under them, the class icon
-  in the middle, men alive top-left (black on a white circle ringed in black), a set-up team weapon as a circle in the top row, cover bottom-left (one shield: green heavy / trench / garrison, yellow light, red negative, none without cover), fired / overwatch / retreating
-  bottom-right, move points left at the bottom (own units), kit weapons below the banner, outside it; below zoom 0.8 only the body and HP
+  along the top (concealed, damaged, ammo, building), veterancy stars under them, the class icon
+  in the middle, men alive top-left (black on a white circle ringed in black), a set-up team weapon as a circle in the top row, cover bottom-left (one shield: green heavy / trench / garrison, yellow light, red negative, none without cover), the most urgent engagement state bottom-right
+  (retreating > pinned > suppressed > reloading > fired > overwatch), move points left at the bottom (own units), kit weapons below the banner, outside it; below zoom 0.8 only the body and HP
   line. Each faction has its own colour, changeable at any time (`presentation/render/colours.js`); when both sides
   share a colour they fall back to blue / red; fog of war tints hexes the
   side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover

@@ -47,11 +47,13 @@ const path = k => (P[k] ??= new Path2D(ICON[k]));
 
 // The shield body is slightly see-through; everything drawn on it is opaque, so no two see-through layers stack into mud.
 const BODY = 'rgba(14,18,24,0.78)', INK = '#0E1218', TRACK = '#05070A';
-const STATUS = { set: ['tripod', '#7FD07F'], setting: ['tripod', '#F2C94C'], reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
+const STATUS = { set: ['tripod', '#7FD07F'], setting: ['tripod', '#F2C94C'], stealth: ['stealth', '#8FD3B0'],
   ammo_low: ['ammo', '#F2C94C'], ammo_out: ['ammo', '#FF6A4A'], burning: ['fire', '#FF8A3C'], repair: ['wrench', '#9FB4C8'], damaged: ['gear', '#FF8A3C'], building: ['wrench', '#E0A040'] };
 // cover: one shield, its colour says how good (CoH3): green heavy, yellow light, red negative; no cover, no shield
 const COVER = { heavy: ['shield_full', '#5FD068'], trench: ['shield_full', '#5FD068'], garrison: ['house', '#5FD068'], light: ['shield_full', '#F2C94C'], negative: ['broken', '#FF5A4A'] };
-const ACTION = { fired: ['crosshair', '#FF8A65'], overwatch: ['eye', '#F2C94C'], retreat: ['retreat', '#F2F2EE'] };
+// engagement (bottom-right), the most urgent one: retreating, pinned, suppressed, reloading, fired, overwatch
+const ACTION = { retreat: ['retreat', '#F2F2EE'], pinned: ['chevron2', '#FF6A4A'], suppressed: ['chevron', '#F2C94C'], reload: ['reload', '#9FB4C8'],
+  fired: ['crosshair', '#FF8A65'], overwatch: ['eye', '#F2C94C'] };
 
 /** Which class icon a unit shows, from its squad's role and CoH3 tags. */
 function iconOf(u, data) {
@@ -71,8 +73,6 @@ export function bannerModel(u, state, data, own) {
   const hp = u.members.reduce((n, m) => n + m.hp, 0), hpMax = u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
   const ammoMax = maxAmmo(u, data), status = [];
   if (u.fsm.life === 'CONSTRUCTING') status.push('building');
-  if (u.fsm.morale === 'PINNED') status.push('pinned'); else if (u.fsm.morale === 'SUPPRESSED') status.push('suppressed');
-  if (u.timers.reload > 0) status.push('reload');
   if (u.fsm.visibility && u.fsm.visibility !== 'REVEALED') status.push('stealth');
   if (u.criticals.length) status.push('damaged');
   if (own && ammoMax) { if (u.ammo === 0) status.push('ammo_out'); else if (u.ammo <= ammoMax * data.balance.ammo.low_ammo_share) status.push('ammo_low'); }
@@ -82,7 +82,7 @@ export function bannerModel(u, state, data, own) {
     men: ['inf', 'sup'].includes(kind) ? u.members.filter(m => m.hp > 0).length : null,
     rank: u.rank, move: own && u.fsm.life === 'ACTIVE' ? u.budget.move : null,
     cover: u.kind === 'vehicle' ? null : u.fsm.location === 'GARRISONED' ? 'garrison' : hexCover(state, data, u.pos),
-    action: u.fsm.morale === 'RETREATING' ? 'retreat' : u.fsm.action === 'OVERWATCH' ? 'overwatch' : u.budget.fired ? 'fired' : null,
+    action: { RETREATING: 'retreat', PINNED: 'pinned', SUPPRESSED: 'suppressed' }[u.fsm.morale] ?? (u.timers.reload > 0 ? 'reload' : u.budget.fired ? 'fired' : u.fsm.action === 'OVERWATCH' ? 'overwatch' : null),
     deploy: u.kind === 'team_weapon' ? { EMPLACED: 'set', SETTING_UP: 'setting', PACKING_UP: 'setting' }[u.fsm.stance] ?? 'packed' : null,
     status, kits: u.upgrades.filter(id => (data.units.upgrade[id]?.effects || []).some(e => e.type === 'add_weapon')).length,
     dim: u.fsm.action === 'EXHAUSTED' || u.fsm.life === 'CONSTRUCTING',
