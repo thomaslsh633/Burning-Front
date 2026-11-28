@@ -32,7 +32,6 @@ const ICON = {
   retreat: 'M10 5 3 12l7 7v-4h10V9H10z',
   eye: 'M12 6c5 0 9 6 9 6s-4 6-9 6-9-6-9-6 4-6 9-6zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   tripod: 'M11 3h2v7l6 10h-2.5L12 13l-4.5 7H5l6-10z',
-  box: 'M4 8l8-4 8 4v9l-8 4-8-4zm8-1.8L7 8.6l5 2.4 5-2.4z',
   reload: 'M12 4a8 8 0 1 1-7.4 5h2.2A6 6 0 1 0 12 6v3L8 5l4-4z',
   stealth: 'M3 4l17 17-1.4 1.4-3.1-3.1A9.6 9.6 0 0 1 12 20c-5 0-9-6-9-6a17 17 0 0 1 3.7-4.3L1.6 5.4zM12 6c5 0 9 6 9 6a17 17 0 0 1-2.4 3.2L8.8 6.4A8.6 8.6 0 0 1 12 6z',
   wrench: 'M15 3a6 6 0 0 0-5.6 8.2L3 17.6 6.4 21l6.4-6.4A6 6 0 0 0 21 9l-3.5 3.5-3-3L18 6a6 6 0 0 0-3-3z',
@@ -48,7 +47,7 @@ const path = k => (P[k] ??= new Path2D(ICON[k]));
 
 // The shield body is slightly see-through; everything drawn on it is opaque, so no two see-through layers stack into mud.
 const BODY = 'rgba(14,18,24,0.78)', INK = '#0E1218', TRACK = '#05070A';
-const STATUS = { reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
+const STATUS = { set: ['tripod', '#7FD07F'], setting: ['tripod', '#F2C94C'], reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
   ammo_low: ['ammo', '#F2C94C'], ammo_out: ['ammo', '#FF6A4A'], burning: ['fire', '#FF8A3C'], repair: ['wrench', '#9FB4C8'], damaged: ['gear', '#FF8A3C'], building: ['wrench', '#E0A040'] };
 // cover: one shield, its colour says how good (CoH3): green heavy, yellow light, red negative; no cover, no shield
 const COVER = { heavy: ['shield_full', '#5FD068'], trench: ['shield_full', '#5FD068'], garrison: ['house', '#5FD068'], light: ['shield_full', '#F2C94C'], negative: ['broken', '#FF5A4A'] };
@@ -114,24 +113,23 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
   ctx.fillStyle = TRACK; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, m.dim ? '#8A9096' : '#FFFFFF');   // spent / being built: grey icon
+  icon(ctx, m.icon, x, top + h * 0.33, w * 0.66, m.dim ? '#8A9096' : '#FFFFFF');   // spent / being built: grey icon
   if (zoom >= 0.8) {
     const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.75;   // the men circle sits out to the side, its ring touching the shield
-    if (m.move != null) text(ctx, m.move, x, top + h * 0.74, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
-    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; side icons overlap the shield edge so they join it
+    if (m.move != null) text(ctx, m.move, x, top + h * 0.66, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
+    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; the cover icon overlaps the shield edge so it joins it
     // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
     if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
-    // weapon set up / packed (top-right), cover (bottom-left), action (bottom-right): bigger icons with no circle, outlined
-    if (m.deploy) icon(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + side, upper, big, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4', true);
+    // cover (bottom-left), action (bottom-right, nearer the middle): bigger icons with no circle, outlined
     if (COVER[m.cover]) icon(ctx, COVER[m.cover][0], x - side, low, big, COVER[m.cover][1], true);
-    if (m.action) icon(ctx, ACTION[m.action][0], x + side, low, big, ACTION[m.action][1], true);
-    // kits: small gun marks just below the point
-    for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.14, s * 0.26, '#E8DFC4');
+    if (m.action) icon(ctx, ACTION[m.action][0], x + hw + big * 0.05, low, big, ACTION[m.action][1], true);
+    // kits: gun marks just below the move number
+    for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, top + h * 0.87, s * 0.32, '#E8DFC4');
     // stars above the shield, the status circles above them
     let sy = top - s * 0.16;
     if (m.rank > 0) { for (let i = 0; i < m.rank; i++) icon(ctx, 'star', x + (i - (m.rank - 1) / 2) * s * 0.26, sy, s * 0.24, '#E8C547'); sy -= s * 0.2; }
-    const sr = s * 0.225, n = Math.min(m.status.length, 4);
-    m.status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
+    const status = [...(['set', 'setting'].includes(m.deploy) ? [m.deploy] : []), ...m.status], sr = s * 0.225, n = Math.min(status.length, 4);   // a set-up weapon joins the top row
+    status.slice(0, 4).forEach((k, i) => { const [ic, col] = STATUS[k], cx = x + (i - (n - 1) / 2) * sr * 2.2; disc(ctx, cx, sy - sr, sr); icon(ctx, ic, cx, sy - sr, sr * 1.35, col); });
   }
   ctx.restore();
 }
