@@ -14,8 +14,12 @@
   resources with net income, VP), unit card (name, members, HP), tray (the controller's actions as text, until D3-3c),
   Next unit (count) and End turn, toast; theme tokens in `hud.css`; portrait shows a rotate screen. Page: `game.html`.
 - `unitCardModel`, `buildingModel`, `sheetModel`, `nameOf` (card.js) — D3-3b done: collapsed / expanded unit card (enemy
-  card hides budget, ammo, cooldowns), building panel (produce with cost / pop / why not, locked research and doctrine
-  units, research offered and under way), top-bar sheets (income sources, upkeep, net; points and tickets).
+  card hides budget, ammo, cooldowns), building card (name, research under way), top-bar sheets (income sources, upkeep,
+  net; points and tickets).
+- `trayModel`, `itemName` (tray.js) — D3-3c done: one tile tray as in legacy v214 for every order, ability, kit,
+  conversion, build, production and research (groups act / mun / wpn / bld / rec / res with a coloured bottom edge, cost
+  badge, cooldown / turns / pop line, lock or dim when refused); two-tap: the first tap picks a tile and shows its detail
+  above the tray (a targeted one shows its tiles at once), the second does it. Glyph icons until the SVG set (D7).
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

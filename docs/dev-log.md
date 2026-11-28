@@ -7,6 +7,14 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (D3-3c tile tray)
+- **Done:** studied the v214 tray (screenshots of the built game; `0280_16_ui-panels-hud.js` tileOf, `0240_12` build menu):
+  one strip of 60 px tiles, groups with separators and coloured bottom edges, cost badge, two-tap with a preview.
+  Controller `actions()` now returns structured items (group, kind, ref, cost, sub, why, targeted, locked) and
+  `pickButton` (two-tap); `presentation/ui/tray.js` (tiles + detail); production and research moved from the building
+  card into the tray; mode hints removed (SPEC §8: no instructional text). 339 tests.
+- **Next:** D3-3d map UI (overlay shapes, banners, path pips, LOS, cover preview, fog).
+
 ## 2026-11-28 (D3-3b card, building panel, sheets)
 - **Done:** `presentation/ui/card.js` (unit card collapsed / expanded, enemy card, building panel, income / VP sheets),
   HUD drawing, controller `card` and `sheet:*` toggles, `economy.incomeSources` (grossIncome sums it), ui / reason /

@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — tile tray (2026-11-28)
+- One tray of square tiles, as in v214, holds a unit's orders, abilities, weapon kits, conversions and builds, and a
+  building's production and research: icon, cost, cooldown or turns, a lock when it needs an unlock. Tap once to see what
+  it does and costs (targets or deploy hexes show at once), tap again to do it.
+
 ## rewrite — unit card, building panel, income and VP sheets (2026-11-28)
 - Tap the unit card to see every number (weapons by range band, armour, rank, sight, suppression, upgrades, passengers).
 - Tap your building to produce and research from one panel, with costs and why something is locked.

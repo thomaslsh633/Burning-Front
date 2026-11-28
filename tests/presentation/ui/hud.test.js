@@ -43,19 +43,37 @@ test('unit card: collapsed core state; expanded weapons, armour, rank; an enemy 
   assert.deepEqual([enemy.move, enemy.ammo, enemy.cooldowns, enemy.armour], [undefined, undefined, undefined, null]);
 });
 
-test('building panel: units with cost and why not, locked research / doctrine units, research offered and under way', async () => {
-  const { buildingModel } = await import('../../../src/presentation/ui/index.js');
-  const { apply } = await import('../../../src/logic/commands/index.js');
+test('tray: a building\'s units (cost, why not), locked research / doctrine units and research, grouped; the picked tile\'s detail', async () => {
+  const { trayModel, buildingModel } = await import('../../../src/presentation/ui/index.js');
   const { state: s0, data } = testMatch([], { production: [{ id: 'bx', type: 't1', team: 'blue', hexes: ['2,2'] }] });
   const state = { ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, resources: { manpower: 200, munition: 0, fuel: 20 } } } };
-  const m = buildingModel(state, { building: 'bx' }, data, t);
-  assert.equal(m.name, 'ui.slot.t1', 'text key falls back to the key in this test');
-  const rifle = m.produce.find(p => p.id === 'riflemen_us');
-  assert.equal(rifle.why, 'reason.cannot_afford', '280 MP; the side has 200');
-  assert.ok(m.locked.some(l => l.why.startsWith('ui.building.doctrine')), 'doctrine units shown locked');
-  assert.ok(m.research.some(r => r.id === 'grenade_riflemen_us'));
-  const s1 = apply(state, { type: 'Research', side: 'blue', building: 'bx', research: 'grenade_riflemen_us' }, data, createRng(1)).state;
-  assert.equal(buildingModel(s1, { building: 'bx' }, data, t).underway.length, 1);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(2, 2) });
+  const tray = trayModel(ctl.ui(), data, t, ctl.actions());
+  assert.deepEqual(tray.groups.map(g => g[0].group), ['rec', 'res'], 'production, then research');
+  const rifle = tray.groups[0].find(x => x.id === 'produce:riflemen_us');
+  assert.deepEqual([rifle.why, rifle.badge, rifle.icon], ['cannot_afford', '270ui.res_short.manpower', '👥']);
+  assert.ok(tray.groups[0].some(x => x.locked && x.id.startsWith('locked:')), 'doctrine / research units shown locked');
+  ctl.onIntent({ type: 'pickButton', id: 'research:grenade_riflemen_us' });
+  const d = trayModel(ctl.ui(), data, t, ctl.actions()).detail;
+  assert.ok(d.cost.includes('100') && d.lines.length, 'detail: cost and turns');
+  ctl.onIntent({ type: 'pickButton', id: 'research:grenade_riflemen_us' });   // second tap: start
+  assert.equal(store.getState().teams.blue.research.length, 1);
+  assert.equal(buildingModel(store.getState(), ctl.ui(), data, t).underway.length, 1, 'the building card shows it under way');
+});
+
+test('tray two-tap: an order picks first and acts on the second tap; a targeted one shows its tiles at once', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(4, 5) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  assert.deepEqual(ctl.actions().filter(a => a.group === 'act').map(a => a.id), ['attack', 'retreat']);
+  ctl.onIntent({ type: 'pickButton', id: 'retreat' });
+  assert.deepEqual(store.getState().units.u1.pos, H(2, 5), 'first tap only picks');
+  ctl.onIntent({ type: 'pickButton', id: 'attack' });
+  assert.deepEqual([ctl.ui().mode?.kind, ctl.highlights().target], ['attack', ['4,5']], 'attack: targets at once');
+  ctl.onIntent({ type: 'pickButton', id: 'retreat' });
+  ctl.onIntent({ type: 'pickButton', id: 'retreat' });
+  assert.notDeepEqual(store.getState().units.u1.pos, H(2, 5), 'second tap: it falls back toward the rally point');
 });
 
 test('sheets: income sources add up to the net with upkeep; VP lists points and tickets', async () => {

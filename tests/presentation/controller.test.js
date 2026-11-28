@@ -143,7 +143,8 @@ test('research: a selected building lists its research with cost and turns; a ta
   const state = { ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, resources: { manpower: 600, munition: 0, fuel: 100 } } } };
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
   ctl.onIntent({ type: 'tapHex', ...H(2, 2) });
-  assert.match(ctl.actions().find(a => a.id === 'research:grenade_riflemen_us').label, /100 man 10 fue, 3 turns/);
+  const r = ctl.actions().find(a => a.id === 'research:grenade_riflemen_us');
+  assert.deepEqual([r.group, r.cost, r.sub, r.why], ['res', { manpower: 100, fuel: 10 }, { turns: 3 }, null]);
   ctl.onIntent({ type: 'tapButton', id: 'research:grenade_riflemen_us' });
   assert.match(debugText(store.getState(), ctl.ui(), data), /researching: grenade_riflemen_us \(3 turns\)/);
 });

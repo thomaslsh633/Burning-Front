@@ -1,17 +1,15 @@
-// Unit card, building panel and top-bar sheets (D3-3b, docs/ui-ux-plan.md §4.1, §4.3) as plain data for the HUD.
+// Unit card, building card and top-bar sheets (D3-3b, docs/ui-ux-plan.md §4.1, §4.3) as plain data for the HUD.
 // Collapsed card: name, members, HP, morale, cover, and for own units move / action left and ammo. Expanded (ui.cardOpen):
 // rank and XP, weapons by band, armour, sight, suppression, criticals, upgrades, passengers, ability cooldowns. An enemy
 // card hides what the side cannot know (budget, ammo, cooldowns). Rules and numbers come from logic; text from i18n.
 import { firingWeapons, maxAmmo } from '../../logic/combat/index.js';
 import { sightRange, hexCover } from '../../logic/vision/index.js';
 import { passengers } from '../../logic/transport/index.js';
-import { offers, priceOf, canAfford, population, producers, researchOffers, researchOf, validateResearch, doctrinesOf, hasUnlock,
-  incomeSources, upkeep, netIncome } from '../../logic/economy/index.js';
+import { producers, incomeSources, upkeep, netIncome } from '../../logic/economy/index.js';
 
 /** Text for a key, or the id made readable when the key has no text yet. */
 export const nameOf = (t, key, id) => { const s = t(key); return s === key ? id.replace(/_/g, ' ') : s; };
 const unitName = (t, sbps) => nameOf(t, `unit.${sbps}.name`, sbps);
-const costText = (t, cost) => Object.entries(cost).map(([r, v]) => `${v} ${t(`ui.res.${r}`)}`).join(' · ');
 const band = b => `${b.near}/${b.mid}/${b.far}`;
 
 /** The selected unit's card, or null. */
@@ -40,31 +38,13 @@ export function unitCardModel(state, ui, data, t) {
     ...(own ? { cooldowns: Object.entries(u.cooldowns).map(([id, n]) => ({ name: nameOf(t, `ability.${id}.name`, id), turns: n })) } : {}) };
 }
 
-/** The selected production building's panel: units to produce (cost, pop, why not), locked units (research / doctrine),
- * research offered (cost, turns, why not) and under way. */
+/** The selected production building's card: its name and research under way (what it produces and researches is in the tray). */
 export function buildingModel(state, ui, data, t) {
   const b = producers(state, data).find(x => x.id === ui.building);
   if (!b) return null;
-  const team = b.team, faction = state.teams[team].faction, f = data.rules.production.factions[faction], lists = f?.buildings[f.slots[b.type]] ?? {};
-  const doctrines = Object.entries(doctrinesOf(state, data, team));
-  const cap = data.balance.economy.population_cap, pop = population(state, data, team);
-  const produce = offers(state, data, b.id).map(id => {
-    const cost = priceOf(id, data), unitPop = data.units.sbps[id].pop ?? 0;
-    const why = !canAfford(state, team, cost) ? 'cannot_afford' : pop + unitPop > cap ? 'population_cap' : null;
-    return { id, name: unitName(t, id), cost: costText(t, cost), pop: t('ui.building.pop', { n: unitPop }), why: why && t(`reason.${why}`) };
-  });
-  const locked = [
-    ...(lists.research ?? []).filter(id => data.units.sbps[id] && !hasUnlock(state, team, id)).map(id => ({ name: unitName(t, id), why: t('ui.building.needs_research') })),
-    ...(lists.doctrine ?? []).filter(id => data.units.sbps[id] && !hasUnlock(state, team, id)).map(id => ({ name: unitName(t, id),
-      why: t('ui.building.doctrine', { name: doctrines.filter(([, d]) => d.units.includes(id)).map(([n]) => nameOf(t, `doctrine.${n}.name`, n)).join(', ') || '—' }) })),
-  ];
-  const research = researchOffers(state, data, b.id).map(id => {
-    const r = researchOf(state, data, b.id, id), why = validateResearch(state, { side: team, building: b.id, research: id }, data);
-    const name = r.unlocks === 'unit' ? unitName(t, id) : nameOf(t, `upgrade.${id}.name`, id);
-    return { id, name, cost: costText(t, r.cost), turns: t('ui.card.turns', { n: r.turns }), why: why && t(`reason.${why}`) };
-  });
-  const underway = (state.teams[team].research ?? []).filter(r => r.building === b.id).map(r => ({ name: nameOf(t, `upgrade.${r.id}.name`, r.id), left: t('ui.building.left', { n: r.left }) }));
-  return { kind: 'building', id: b.id, team, name: t(`ui.slot.${b.type}`), produce, locked, research, underway };
+  const underway = (state.teams[b.team].research ?? []).filter(r => r.building === b.id)
+    .map(r => ({ name: nameOf(t, data.units.sbps[r.id] ? `unit.${r.id}.name` : `upgrade.${r.id}.name`, r.id), left: t('ui.building.left', { n: r.left }) }));
+  return { kind: 'building', id: b.id, team: b.team, name: t(`ui.slot.${b.type}`), underway };
 }
 
 /** Top-bar sheets: income (sources, upkeep, net) or VP (points and owners, tickets). */
