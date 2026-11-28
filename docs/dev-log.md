@@ -8,7 +8,8 @@ Newest first. One entry per finished task: done / next / blocked.
   no circle, black outline; HP track, circles and ring opaque (only the shield body is see-through); spent units grey icon. Side icons overlap the shield edge;
   men circle further out; cover is one shield coloured green heavy / yellow light / red negative, none without cover. Kit marks larger, below the banner
   (outside); top-right set-up icon removed (set up / setting up joins the status row, packed shows nothing); action icon nearer the middle.
-  Bottom-right shows the most urgent engagement state (retreat, pinned, suppressed, reload, fired, overwatch); those left the top row.
+  Bottom-right shows the most urgent engagement state (retreat, pinned, suppressed, reload, fired, overwatch); those left the top row. Morale signs as in CoH3 (yellow / red
+  inverted triangle with "!", red down arrow with white "!").
 
 ## 2026-11-28 (D3-3d banners: shield kept)
 - **Done:** user picked the shield; plate / medallion and `?banner=` removed. Shield 3:5, one pointed bottom, no outlines,

@@ -29,14 +29,16 @@ const ICON = {
   broken: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm1 3-3 6h3l-2 6 5-8h-3l2-4z',
   fire: 'M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-1 3-3 3-3 6-1-1-2-2-2-4-2 2-3 5-3 8a6 6 0 0 0 6 6z',
   crosshair: 'M11 3h2v5h-2zm0 13h2v5h-2zM3 11h5v2H3zm13 0h5v2h-5zm-4-3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
-  retreat: 'M10 5 3 12l7 7v-4h10V9H10z',
+  // CoH3 morale signs: an inverted triangle (suppressed / pinned) and a down arrow (retreat), each with an exclamation mark
+  warn_triangle: 'M3 5h18l-9 16z',
+  warn_arrow: 'M8 2h8v10h5l-9 10-9-10h5z',
+  bang_triangle: 'M10.7 7.5h2.6l-.5 6.5h-1.6zm.1 7.8h2.4v2.3h-2.4z',
+  bang_arrow: 'M10.8 4h2.4l-.4 9h-1.6zm.1 10.4h2.2v2.2h-2.2z',
   eye: 'M12 6c5 0 9 6 9 6s-4 6-9 6-9-6-9-6 4-6 9-6zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   tripod: 'M11 3h2v7l6 10h-2.5L12 13l-4.5 7H5l6-10z',
   reload: 'M12 4a8 8 0 1 1-7.4 5h2.2A6 6 0 1 0 12 6v3L8 5l4-4z',
   stealth: 'M3 4l17 17-1.4 1.4-3.1-3.1A9.6 9.6 0 0 1 12 20c-5 0-9-6-9-6a17 17 0 0 1 3.7-4.3L1.6 5.4zM12 6c5 0 9 6 9 6a17 17 0 0 1-2.4 3.2L8.8 6.4A8.6 8.6 0 0 1 12 6z',
   wrench: 'M15 3a6 6 0 0 0-5.6 8.2L3 17.6 6.4 21l6.4-6.4A6 6 0 0 0 21 9l-3.5 3.5-3-3L18 6a6 6 0 0 0-3-3z',
-  chevron: 'M4 8l8 6 8-6v4l-8 6-8-6z',
-  chevron2: 'M4 4l8 6 8-6v4l-8 6-8-6zm0 8 8 6 8-6v4l-8 6-8-6z',
   ammo: 'M8 9h3v12H8zm5 0h3v12h-3zM8 9l1.5-5L11 9zm5 0 1.5-5L16 9z',
   gear: 'M10 2h4l.6 3 2.4 1.4 2.9-1 2 3.5-2.3 2V13l2.3 2-2 3.5-2.9-1L14.6 19l-.6 3h-4l-.6-3L7 17.5l-2.9 1-2-3.5 2.3-2V11L2.1 9l2-3.5 2.9 1L9.4 5zm2 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
   kit: 'M2 10h14l2-2h3v3h-2v2h-5l-1 4h-3l1-4H2z',
@@ -52,7 +54,8 @@ const STATUS = { set: ['tripod', '#7FD07F'], setting: ['tripod', '#F2C94C'], ste
 // cover: one shield, its colour says how good (CoH3): green heavy, yellow light, red negative; no cover, no shield
 const COVER = { heavy: ['shield_full', '#5FD068'], trench: ['shield_full', '#5FD068'], garrison: ['house', '#5FD068'], light: ['shield_full', '#F2C94C'], negative: ['broken', '#FF5A4A'] };
 // engagement (bottom-right), the most urgent one: retreating, pinned, suppressed, reloading, fired, overwatch
-const ACTION = { retreat: ['retreat', '#F2F2EE'], pinned: ['chevron2', '#FF6A4A'], suppressed: ['chevron', '#F2C94C'], reload: ['reload', '#9FB4C8'],
+const SIGN = { suppressed: ['warn_triangle', '#F2C230', INK], pinned: ['warn_triangle', '#F0542E', INK], retreat: ['warn_arrow', '#E0402E', '#FFFFFF'] };
+const ACTION = { reload: ['reload', '#9FB4C8'],
   fired: ['crosshair', '#FF8A65'], overwatch: ['eye', '#F2C94C'] };
 
 /** Which class icon a unit shows, from its squad's role and CoH3 tags. */
@@ -96,6 +99,14 @@ function icon(ctx, key, x, y, size, colour, edge = false) {
   if (edge) { ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(path(key)); }
   ctx.fillStyle = colour; ctx.fill(path(key), 'evenodd'); ctx.restore();
 }
+/** A morale sign: a coloured shape with a black rim and an exclamation mark. */
+function sign(ctx, [shape, fill, mark], x, y, size) {
+  ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 24, size / 24);
+  ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(path(shape));
+  ctx.fillStyle = fill; ctx.fill(path(shape));
+  ctx.fillStyle = mark; ctx.fill(path(shape === 'warn_arrow' ? 'bang_arrow' : 'bang_triangle'));
+  ctx.restore();
+}
 function disc(ctx, x, y, r, fill = INK) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); }
 function text(ctx, n, x, y, px, colour) {
   ctx.fillStyle = colour; ctx.font = `800 ${px}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), x, y);
@@ -122,7 +133,8 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
     if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
     // cover (bottom-left), action (bottom-right, nearer the middle): bigger icons with no circle, outlined
     if (COVER[m.cover]) icon(ctx, COVER[m.cover][0], x - side, low, big, COVER[m.cover][1], true);
-    if (m.action) icon(ctx, ACTION[m.action][0], x + hw + big * 0.05, low, big, ACTION[m.action][1], true);
+    if (SIGN[m.action]) sign(ctx, SIGN[m.action], x + hw + big * 0.05, low, big);
+    else if (m.action) icon(ctx, ACTION[m.action][0], x + hw + big * 0.05, low, big, ACTION[m.action][1], true);
     // kits: gun marks below the banner, outside it (outlined: they stand on the ground)
     for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.2, s * 0.32, '#E8DFC4', true);
     // stars above the shield, the status circles above them
