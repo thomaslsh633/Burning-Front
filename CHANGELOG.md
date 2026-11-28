@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — unit card, building panel, income and VP sheets (2026-11-28)
+- Tap the unit card to see every number (weapons by range band, armour, rank, sight, suppression, upgrades, passengers).
+- Tap your building to produce and research from one panel, with costs and why something is locked.
+- Tap the resources or the VP score for where income comes from and who holds each point.
+
 ## rewrite — game page and HUD shell (2026-11-28)
 - `game.html`: the 32 × 24 test map under a battle HUD — turn, resources with income, VP, unit card, Next unit, End turn —
   in Korean or English; phones start zoomed so a hex is a comfortable tap; portrait asks to turn the phone.

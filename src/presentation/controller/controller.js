@@ -27,7 +27,8 @@ const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
 /** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
 export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
   // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns in 60° steps, zoom scales the hexes
-  let ui = { selected: null, building: null, mode: null, preview: null, message: null, camera: { yaw: 45, zoom: startZoom } };
+  // cardOpen: the unit card expanded (kept across selections); sheet: a top-bar sheet ('income' | 'vp') or null
+  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, camera: { yaw: 45, zoom: startZoom } };
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
@@ -120,6 +121,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id === 'rotateLeft' || id === 'rotateRight') return set({ camera: { ...ui.camera, yaw: (ui.camera.yaw + (id === 'rotateLeft' ? -60 : 60) + 360) % 360 } });
     if (id === 'zoomIn' || id === 'zoomOut') return zoom(id === 'zoomIn' ? 1.25 : 0.8);
     if (id === 'end') { set({ selected: null, building: null }); return send(s.match.side == null ? { type: 'StartMatch', side: null } : { type: 'EndTurn', side }); }
+    if (id === 'card') return set({ cardOpen: !ui.cardOpen });
+    if (id.startsWith('sheet:')) return set({ sheet: ui.sheet === id.slice(6) ? null : id.slice(6) });
     if (id === 'next') {   // the next own unit (after the selected one) that can still act
       const ready = Object.values(s.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED');
       const next = ready[(ready.findIndex(u => u.id === ui.selected) + 1) % (ready.length || 1)];

@@ -11,14 +11,19 @@ const RESOURCES = ['manpower', 'munition', 'fuel'];
 /** A squad's price: { manpower?, munition?, fuel? }. */
 export const priceOf = (sbps, data) => data.units.sbps[sbps].price?.cost ?? {};
 
-/** Gross income per resource: the HQ's base (none while it is destroyed) plus the yields of owned, supplied points (VPs pay nothing). */
+/** Where income comes from: [{ source: 'hq' | point id, kind, yield: { resource: amount } }] — the HQ's base (none while it
+ * is destroyed) and each owned, supplied point (VPs pay nothing; a map may set a point's own yield). */
+export function incomeSources(state, data, team) {
+  const inc = data.balance.economy.income, supplied = suppliedPoints(state, data, team);
+  const out = hqDestroyed(state, data, team) ? [] : [{ source: 'hq', kind: 'hq', yield: inc.base }];
+  for (const p of mapOf(state, data).points) if (supplied.has(p.id)) out.push({ source: p.id, kind: p.kind, yield: p.yield ?? inc.points[p.kind] ?? {} });
+  return out;
+}
+
+/** Gross income per resource: the sum of the income sources. */
 export function grossIncome(state, data, team) {
-  const inc = data.balance.economy.income, supplied = suppliedPoints(state, data, team), hq = !hqDestroyed(state, data, team);
-  const out = Object.fromEntries(RESOURCES.map(r => [r, hq ? inc.base[r] ?? 0 : 0]));
-  for (const p of mapOf(state, data).points) {
-    if (!supplied.has(p.id)) continue;
-    for (const [r, v] of Object.entries(p.yield ?? inc.points[p.kind] ?? {})) out[r] += v;   // a map may set a point's own yield
-  }
+  const out = Object.fromEntries(RESOURCES.map(r => [r, 0]));
+  for (const s of incomeSources(state, data, team)) for (const [r, v] of Object.entries(s.yield)) out[r] += v;
   return out;
 }
 

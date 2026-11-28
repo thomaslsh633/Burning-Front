@@ -7,6 +7,13 @@ Newest first. One entry per finished task: done / next / blocked.
   334 tests. Decision: render on Canvas 2D first (no dependency); PixiJS only if the phone misses 60 fps on 32×24.
 - **Next:** D3-2 renderer.
 
+## 2026-11-28 (D3-3b card, building panel, sheets)
+- **Done:** `presentation/ui/card.js` (unit card collapsed / expanded, enemy card, building panel, income / VP sheets),
+  HUD drawing, controller `card` and `sheet:*` toggles, `economy.incomeSources` (grossIncome sums it), ui / reason /
+  crit text (en / ko). Checked on an iPhone 13 landscape viewport. 338 tests.
+- **Found:** some unit names have no Korean (and a few no English) text yet; the card shows the id made readable.
+- **Next:** D3-3c action tray (icons, costs, cooldown rings, locks, more sheet, refusal reasons).
+
 ## 2026-11-28 (D3-3a HUD shell)
 - **Done:** `presentation/ui` (hudModel + mountHud, hud.css tokens), `game.html` + `src/app/game.js`, shared
   `src/app/boot.js` (startMatch, mountBoard with centreOn) for both pages, `economy.netIncome`, controller `next` and start
