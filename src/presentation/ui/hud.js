@@ -1,15 +1,20 @@
 // Battle HUD (D3-3a–c, docs/ui-ux-plan.md §4.1): zones over the map — top bar, unit card (bottom-left), the tile tray along
-// the bottom with the picked tile's detail above it (tray.js), End turn / Next unit (bottom-right), combat preview (top centre), message toast. hudModel computes what to show as plain
+// the bottom with the picked tile's detail above it (tray.js), Undo / Next unit / End turn (bottom-right), combat preview (top centre, preview.js), message toast. hudModel computes what to show as plain
 // data (tested in Node); mountHud draws it into DOM nodes with textContent only and turns taps into tapButton intents.
 // Holds no game state; asks logic for rules (economy.netIncome) and the controller for actions.
 import { netIncome } from '../../logic/economy/index.js';
-import { unitCardModel, buildingModel, sheetModel } from './card.js';
+import { unitCardModel, buildingModel, sheetModel, terrainModel } from './card.js';
+import { previewModel } from './preview.js';
 import { trayModel } from './tray.js';
 
 const RES = ['manpower', 'munition', 'fuel'];
 
-/** → { top, card (unit card or building card), sheet, tray ({ groups, detail }), toast, next } for the current side's view. t: services/i18n t. actions: controller.actions(). */
-export function hudModel(state, ui, data, t, actions = []) {
+/**
+ * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, toast, next, undo } for the current
+ * side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
+ * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card.
+ */
+export function hudModel(state, ui, data, t, actions = [], { canUndo = false } = {}) {
   const side = state.match.side, team = side && state.teams[side], income = side ? netIncome(state, data, side) : {};
   return {
     top: {
@@ -17,10 +22,14 @@ export function hudModel(state, ui, data, t, actions = []) {
       resources: RES.map(r => ({ id: r, label: t(`ui.res.${r}`), value: team?.resources[r] ?? 0, income: income[r] ?? 0 })),
       vp: { label: t('ui.vp'), blue: state.teams.blue?.tickets ?? 0, red: state.teams.red?.tickets ?? 0 },
     },
-    card: ui.building ? buildingModel(state, ui, data, t) : unitCardModel(state, ui, data, t),
+    card: ui.inspect?.hex ? terrainModel(state, data, t, ui.inspect.hex)
+      : ui.inspect?.unit ? unitCardModel(state, { ...ui, selected: ui.inspect.unit, cardOpen: true }, data, t)
+      : ui.building ? buildingModel(state, ui, data, t) : unitCardModel(state, ui, data, t),
+    preview: previewModel(state, ui, data, t),
     sheet: sheetModel(state, ui, data, t),
     tray: trayModel(ui, data, t, actions),
     toast: ui.message ?? null,
+    undo: canUndo,
     next: side ? Object.values(state.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED').length : 0,
   };
 }
@@ -31,12 +40,13 @@ const el = (doc, tag, cls, attrs = {}) => Object.assign(doc.createElement(tag), 
 export function mountHud(root, { onIntent, t }) {
   const doc = root.ownerDocument, tap = id => () => onIntent({ type: 'tapButton', id });
   const top = el(doc, 'div', 'hud-top plate'), card = el(doc, 'div', 'hud-card plate'), tray = el(doc, 'div', 'hud-tray');
-  const detail = el(doc, 'div', 'hud-detail plate'), sheet = el(doc, 'div', 'hud-sheet plate'), corner = el(doc, 'div', 'hud-corner'), toast = el(doc, 'div', 'hud-toast plate');
+  const detail = el(doc, 'div', 'hud-detail plate'), preview = el(doc, 'div', 'hud-preview plate'), sheet = el(doc, 'div', 'hud-sheet plate'), corner = el(doc, 'div', 'hud-corner'), toast = el(doc, 'div', 'hud-toast plate');
   const rotate = el(doc, 'div', 'hud-rotate', { textContent: t('ui.rotate') });
   const next = el(doc, 'button', 'btn btn-next', { onclick: tap('next'), ariaLabel: t('ui.next_unit') });
+  const undo = el(doc, 'button', 'btn btn-undo', { onclick: tap('undo'), ariaLabel: t('ui.undo'), title: t('ui.undo'), textContent: '↶' });
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
-  corner.append(next, end);
-  root.append(top, sheet, card, detail, tray, corner, toast, rotate);
+  corner.append(undo, next, end);
+  root.append(top, preview, sheet, card, detail, tray, corner, toast, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -61,6 +71,10 @@ export function mountHud(root, { onIntent, t }) {
     return [el(doc, 'div', `card-name side-${m.team}`, { textContent: m.name }),
       ...(m.underway.length ? [head(t('ui.building.research')), ...m.underway.map(r => row(r.name, r.left, 'num'))] : [])];
   }
+  function terrainCard(m) {
+    card.onclick = null;
+    return [el(doc, 'div', 'card-name', { textContent: m.name }), ...m.rows.map(r => row(r.label, r.value, 'num'))];
+  }
   /** One tray tile: icon, cost badge, small line; dimmed when refused, a lock when it needs an unlock; a tap picks it. */
   function tile(x) {
     const b = el(doc, 'button', `tile g-${x.group}${x.why ? ' lack' : ''}${x.locked ? ' locked' : ''}${x.picked ? ' sel' : ''}`,
@@ -80,7 +94,10 @@ export function mountHud(root, { onIntent, t }) {
       if (m.sheet) { sheet.replaceChildren(head(m.sheet.title), ...m.sheet.rows.map(r => row(r.label, r.value, r.team ? `side-${r.team}` : ''))); sheet.onclick = tap(`sheet:${m.sheet.kind}`); }
       card.hidden = !m.card;
       card.classList.toggle('open', !!m.card && m.card.kind === 'unit' && m.card.open);
-      if (m.card) card.replaceChildren(...(m.card.kind === 'building' ? buildingPanel(m.card) : unitCard(m.card)));
+      if (m.card) card.replaceChildren(...(m.card.kind === 'building' ? buildingPanel(m.card) : m.card.kind === 'terrain' ? terrainCard(m.card) : unitCard(m.card)));
+      preview.hidden = !m.preview;
+      if (m.preview) preview.replaceChildren(el(doc, 'div', 'card-name', { textContent: m.preview.title }), ...m.preview.lines.map(l => el(doc, 'div', 'line', { textContent: l })));
+      undo.hidden = !m.undo;
       tray.replaceChildren(...m.tray.groups.flatMap((g, i) => [...(i ? [el(doc, 'b', 'tile-sep')] : []), ...g.map(tile)]));
       tray.hidden = !m.tray.groups.length;
       const d = m.tray.detail;

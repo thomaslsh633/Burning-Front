@@ -1,5 +1,6 @@
 // presentation/ui public API: the battle HUD (hud.js); styles in hud.css.
 export { hudModel, mountHud } from './hud.js';
-export { unitCardModel, buildingModel, sheetModel, nameOf } from './card.js';
+export { unitCardModel, buildingModel, sheetModel, terrainModel, nameOf } from './card.js';
+export { previewModel } from './preview.js';
 export { trayModel, itemName } from './tray.js';
 export { unitSummary, summaryLines } from './summary.js';

@@ -8,7 +8,7 @@
 - UI rules from SPEC §8: two-tap confirm, tap elsewhere cancels, turn tray, long-press range view
 
 ## Public API (exported from `index.js`)
-- `createController({ store, data, onUiChange })` → `{ ui(), actions(), highlights(), onIntent(intent) }` — done for the greybox;
+- `createController({ store, data, onUiChange })` → `{ ui(), actions(), highlights(), canUndo(), onIntent(intent) }` (intents: tapHex, dragHex, longPress, back, rotate, zoom, tapButton, pickButton) — done for the greybox;
   `ui.mode` (attack / skill / place / exit) and `highlights()` (move / blue / target / aoe tiles, board and supply icons) follow
   SPEC §8 interaction phases; select, two-tap
   move and attack, buttons end / emplace / pack / hold / retreat, camera (`ui.camera`: yaw in 60° steps, zoom 0.5–3, angle fixed), production (tap an own HQ / tier building → `actions()` lists its base units → tap a free hex beside it) and conversions (`actions()` for the selected unit, locked ones with the reason); one file per mode follows with the real screen (D3)

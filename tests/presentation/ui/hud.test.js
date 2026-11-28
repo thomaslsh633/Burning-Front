@@ -117,3 +117,26 @@ test('unit tray: attack and abilities in the primary tray; weapons, construction
   assert.deepEqual([rif.role, rif.infantry, rif.armour], ['anti_infantry', 'strong', 'none']);
   assert.deepEqual([at.role, at.armour], ['anti_tank', 'strong']);
 });
+
+test('D3-3e: combat preview panel, inspect cards (enemy unit, terrain), undo flag', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(5, 5), facing: 3 }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  const model = () => hudModel(store.getState(), ctl.ui(), data, t, ctl.actions(), { canUndo: ctl.canUndo() });
+  assert.equal(model().preview, null);
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
+  const p = model().preview;
+  assert.match(p.title, /^Riflemen → /);
+  assert.ok(p.loss > 0 && p.loss <= 100);
+  assert.ok(p.lines.length >= 2);
+  ctl.onIntent({ type: 'back' });
+  ctl.onIntent({ type: 'longPress', ...H(5, 5) });
+  const c = model().card;
+  assert.deepEqual([c.id, c.open, c.move, c.cooldowns], ['u2', true, undefined, undefined], 'enemy card: expanded, no budget or cooldowns');
+  ctl.onIntent({ type: 'back' });
+  ctl.onIntent({ type: 'longPress', ...H(7, 7) });
+  const terr = model().card;
+  assert.equal(terr.kind, 'terrain');
+  assert.equal(terr.rows.length, 4, 'cover, infantry and vehicle move cost, elevation (no smoke)');
+  assert.equal(model().undo, false);
+});

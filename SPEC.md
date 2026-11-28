@@ -106,7 +106,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - M3 GMC and Stummel are curved-fire support half-tracks: role anti-infantry, cover never reduces persons, minimum range 2 (v199).
 - Vehicles take no terrain cover (v140).
 - Cover vs suppression (soft targets): yellow ×0.5, hard ×0.3; garrisoned 0; indirect fire ignores cover (v145, v212).
-- Range view (long press) paints only hexes the unit can really hit: direct fire needs a clear line; mortars, howitzers and rockets fire over cover (v206).
+- Range view (v206; in the rewrite the selected unit's attack mode and arc, since a long press now opens the inspect card) paints only hexes the unit can really hit: direct fire needs a clear line; mortars, howitzers and rockets fire over cover (v206).
 - Engaged mark: set by attacking (or an attack ability), not by taking damage; cleared at the end of an own turn without an attack and by retreat (retreat flag instead) (v158).
 - Retreat: ×1.6 movement toward the rally point (HQ or a designated outpost), received accuracy ×0.5, no return fire; not after attacking this turn;
   walks on by itself each turn start until within 3 hexes of the rally point (v140); reaching it at its turn start, it may
@@ -198,6 +198,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   full ammo, or gives a vehicle or structure +4; no action is spent. A supply vehicle next to its own HQ at its own turn
   start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
+- Flow (2026-11-28, D3-3e): an attack preview shows a panel at the top centre (shooter → target, expected HP loss %,
+  expected kills when any, suppression, range band and cover); Undo (↶, above Next unit) takes back moves the store allows
+  (no reveal, never attacks); a long press (450 ms) shows a unit (own or a seen enemy, expanded, read-only) or a hex
+  (terrain, cover, infantry / vehicle move cost, elevation, smoke left) in the card without selecting, and the next tap only
+  closes it; back (Esc, Android back) steps out: card / sheet → mode → category → selection; two-finger twist turns the map
+  60°; PC keys Space end turn, Tab next, A attack, Z undo, Esc back, Q / E turn map, + / − zoom.
 - Map UI (2026-11-28, D3-3d): unit banners (CoH3 style: a 3:4 shield with a 130° point at the bottom, no outlines, dark parts
   slightly see-through; everything on it opaque; set-up, cover and action as larger outlined icons
   outside the shield, no circles) show one continuous HP line for the whole unit in the faction colour; round status icons

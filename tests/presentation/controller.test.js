@@ -234,3 +234,36 @@ test('map UI: fog and hidden enemies; a move preview has its path and the cover 
   ctl.onIntent({ type: 'tapHex', ...H(6, 5) });
   assert.deepEqual([ctl.highlights().los.from, ctl.highlights().los.to, typeof ctl.highlights().los.kind], [H(2, 5), H(6, 5), 'string']);
 });
+
+test('D3-3e: undo takes back a move; back steps out mode → selection; rotate turns the map', () => {
+  const { store, ctl } = setup();
+  assert.equal(ctl.canUndo(), false);
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 5) });
+  assert.deepEqual(store.getState().units.u1.pos, H(3, 5));
+  assert.equal(ctl.canUndo(), true);
+  ctl.onIntent({ type: 'tapButton', id: 'undo' });
+  assert.deepEqual(store.getState().units.u1.pos, H(2, 5));
+  ctl.onIntent({ type: 'tapButton', id: 'attack' });
+  assert.equal(ctl.ui().mode.kind, 'attack');
+  ctl.onIntent({ type: 'back' });
+  assert.deepEqual([ctl.ui().mode, ctl.ui().selected], [null, 'u1'], 'first back leaves the mode');
+  ctl.onIntent({ type: 'back' });
+  assert.equal(ctl.ui().selected, null, 'second back deselects');
+  const yaw = ctl.ui().camera.yaw;
+  ctl.onIntent({ type: 'rotate', step: 1 });
+  assert.equal(ctl.ui().camera.yaw, (yaw + 60) % 360);
+});
+
+test('D3-3e: a long press shows a unit or a hex without selecting; the next tap only closes it', () => {
+  const { ctl } = setup();
+  ctl.onIntent({ type: 'longPress', ...H(5, 5) });
+  assert.deepEqual([ctl.ui().inspect, ctl.ui().selected], [{ unit: 'u2' }, null], 'a seen enemy');
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  assert.deepEqual([ctl.ui().inspect, ctl.ui().selected], [null, null], 'the tap closed the card and did nothing else');
+  ctl.onIntent({ type: 'longPress', ...H(7, 7) });
+  assert.deepEqual(ctl.ui().inspect, { hex: H(7, 7) });
+  ctl.onIntent({ type: 'back' });
+  assert.equal(ctl.ui().inspect, null);
+});

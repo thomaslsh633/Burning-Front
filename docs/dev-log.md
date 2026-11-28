@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-28 (D3-3e flow)
+- **Done:** controller intents longPress (ui.inspect), back, rotate, tapButton undo, canUndo(); input long press (450 ms),
+  twist, contextmenu off, attachKeys; HUD combat preview panel (ui/preview.js), undo button, inspect card (enemy expanded
+  read-only, terrain card), terrain names in i18n; game.js keys and Android back (popstate). 353 tests.
+- **Next:** D3-4 playback (animation player, enemy-turn camera, speed / skip, turn curtain).
+
 ## 2026-11-28 (D3-3d banners: 3:4)
 - **Done:** shield 3:4, class icon smaller to fit, move number at 80 %, men alive black on a white circle. Bottom point 120°. Move number at the men-count size, bigger class icon, top corner badges below the HP line, corner badges shifted
   outward (still touching the shield). Men circle ringed in black; set-up / cover / action icons larger, outside the shield,

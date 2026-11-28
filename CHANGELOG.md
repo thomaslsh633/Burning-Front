@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — battle flow: combat preview, undo, long press, back, keys (2026-11-28)
+- Previewing an attack shows a panel at the top: shooter → target, expected loss, kills, suppression, range and cover.
+- Undo button (↶) takes back moves; Esc / Android back steps out of the current mode, then deselects.
+- Long press a unit (including a seen enemy) or a hex to see its card or the terrain without selecting it.
+- Two-finger twist turns the map; PC keys: Space, Tab, A, Z, Esc, Q / E, + / −.
+
 ## rewrite — shield banners, faction colours (2026-11-28)
 - Banners are a 3:4 shield with a pointed bottom, no outlines, slightly see-through; bigger status icons; men alive in
   black on a white circle.

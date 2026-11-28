@@ -8,6 +8,8 @@ import { hexCover } from '../../logic/vision/index.js';
 import { unitSummary, summaryLines } from './summary.js';
 import { passengers } from '../../logic/transport/index.js';
 import { producers, incomeSources, upkeep, netIncome } from '../../logic/economy/index.js';
+import { hexAt, mapOf } from '../../logic/terrain/index.js';
+import { key } from '../../logic/hex/index.js';
 
 /** Text for a key, or the id made readable when the key has no text yet. */
 export const nameOf = (t, key, id) => { const s = t(key); return s === key ? id.replace(/_/g, ' ') : s; };
@@ -28,6 +30,18 @@ export function unitCardModel(state, ui, data, t) {
     criticals: u.criticals.map(c => t(`crit.${c}`)), upgrades: u.upgrades.map(id => nameOf(t, `upgrade.${id}.name`, id)),
     inside: passengers(state, u.id).map(p => unitName(t, p.sbps)),
     ...(own ? { cooldowns: Object.entries(u.cooldowns).map(([id, n]) => ({ name: nameOf(t, `ability.${id}.name`, id), turns: n })) } : {}) };
+}
+
+/** A long-pressed hex (D3-3e): its terrain, cover, move cost for infantry and vehicles (— impassable), elevation, smoke left. */
+export function terrainModel(state, data, t, hex) {
+  const k = key(hex), h = hexAt(state, data, hex);
+  const id = { structure: 'building', wreck: `wreck_${h.featureId}` }[h.featureKind] ?? h.featureId ?? mapOf(state, data).hexes[k]?.ground ?? data.rules.terrain.default_ground;
+  const cost = (h.feature?.cost ?? h.ground.cost) || {}, smoke = (state.map.changes.smoke?.[k] ?? 0) - state.match.turn;
+  return { kind: 'terrain', name: nameOf(t, `terrain.${id}`, id), rows: [
+    { label: t('ui.card.cover'), value: t(`ui.cover.${hexCover(state, data, hex)}`) },
+    { label: t('ui.terrain.cost_inf'), value: String(cost.infantry ?? '—') }, { label: t('ui.terrain.cost_veh'), value: String(cost.vehicle ?? '—') },
+    { label: t('ui.terrain.elev'), value: String(h.elev) },
+    ...(smoke > 0 ? [{ label: t('ui.terrain.smoke'), value: t('ui.card.turns', { n: smoke }) }] : [])] };
 }
 
 /** The selected production building's card: its name and research under way (what it produces and researches is in the tray). */

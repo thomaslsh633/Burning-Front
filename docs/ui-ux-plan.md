@@ -230,7 +230,7 @@ by CSS theme tokens; it emits `tapButton` intents to the controller and holds no
 | **D3-3b** top bar + unit card ✅ | resources with income, VP meter, turn / side; collapsed and expanded card (moves the greybox debug numbers into plates); building panel |
 | **D3-3c** action tray ✅ (legacy tile tray; production and research moved into it) | buttons with icons, costs, cooldown rings, locks, "more" sheet, doctrine button; refusal toasts with `reason.*` text |
 | **D3-3d** map UI ✅ (last-known enemy ghosts and the cover on every covered edge later) | overlay shapes (chevrons, hatch, dashes), side colours, banners with declutter, path pips, LOS line, cover preview, fog tint |
-| **D3-3e** flow | combat preview panel, next unit, undo, long-press info, gestures (drag pan, twist, back) |
+| **D3-3e** flow ✅ (skill preview panel and counter-fire warning later) | combat preview panel, next unit, undo, long-press info, gestures (drag pan, twist, back) |
 | **D3-4** playback | animation player, enemy-turn camera, speed / skip, turn curtain (hot-seat) |
 | **D3-5** screens | title, main menu, skirmish setup, pause, settings, result, AAR; autosave and resume; PWA |
 | **D3-6** gate | phone match, usability check (§12 first row) |

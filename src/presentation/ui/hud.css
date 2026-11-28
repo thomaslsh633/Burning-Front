@@ -59,6 +59,10 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .hud-detail { position: absolute; right: calc(env(safe-area-inset-right) + var(--end) + 2 * var(--gap)); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   width: min(300px, 40vw); padding: 6px 10px; }
 .hud-detail .line { color: var(--ink-dim); font: 500 13px var(--font-num); } .hud-detail .why { color: var(--warn); font-weight: 700; margin-top: 2px; }
+.hud-preview { position: absolute; top: calc(env(safe-area-inset-top) + var(--bar) + var(--gap)); left: 50%; transform: translateX(-50%);
+  min-width: 240px; padding: 6px 12px; text-align: center; }
+.hud-preview .line { font: 600 14px var(--font-num); }
+.btn-undo { width: var(--tile); height: var(--tile); font-size: 26px; background: var(--plate); }
 .hud-toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   padding: 8px 12px; background: var(--toast); }
 .hud-rotate { display: none; }

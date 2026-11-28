@@ -1,0 +1,42 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { attach, attachKeys } from '../../../src/presentation/input/index.js';
+
+/** A canvas stand-in that records listeners; the view maps every pixel to hex (x / 10, y / 10). */
+function fake() {
+  const on = {};
+  const canvas = { width: 100, height: 100, addEventListener: (k, f) => (on[k] = f), removeEventListener: k => delete on[k],
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) };
+  const intents = [];
+  attach(canvas, (x, y) => ({ c: Math.floor(x / 10), r: Math.floor(y / 10) }), i => intents.push(i));
+  const ev = (id, x, y, type) => ({ pointerId: id, clientX: x, clientY: y, type, preventDefault() {} });
+  return { on, intents, ev };
+}
+
+test('a quick press is a tap; a held press is a long press and no tap', async () => {
+  const { on, intents, ev } = fake();
+  on.pointerdown(ev(1, 25, 35)); on.pointerup(ev(1, 25, 35, 'pointerup'));
+  assert.deepEqual(intents, [{ type: 'tapHex', c: 2, r: 3 }]);
+  intents.length = 0;
+  on.pointerdown(ev(1, 25, 35));
+  await new Promise(r => setTimeout(r, 500));
+  on.pointerup(ev(1, 25, 35, 'pointerup'));
+  assert.deepEqual(intents, [{ type: 'longPress', c: 2, r: 3 }]);
+});
+
+test('two fingers twisting past the step turn the map once per step', () => {
+  const { on, intents, ev } = fake();
+  on.pointerdown(ev(1, 50, 50)); on.pointerdown(ev(2, 80, 50));
+  on.pointermove(ev(2, 50 + 30 * Math.cos(0.7), 50 + 30 * Math.sin(0.7)));   // ≈ 40°
+  assert.deepEqual(intents.filter(i => i.type === 'rotate'), [{ type: 'rotate', step: 1 }]);
+  on.pointerup(ev(2, 0, 0, 'pointerup')); on.pointerup(ev(1, 0, 0, 'pointerup'));
+  assert.ok(!intents.some(i => i.type === 'tapHex'), 'lifting after a twist is not a tap');
+});
+
+test('keys map to intents; typing in a field is ignored', () => {
+  const on = {}, intents = [];
+  attachKeys({ addEventListener: (k, f) => (on[k] = f), removeEventListener() {} }, i => intents.push(i));
+  const key = (k, tag = 'BODY') => on.keydown({ key: k, target: { tagName: tag }, preventDefault() {} });
+  key('Escape'); key('Z'); key('e'); key('z', 'INPUT'); key('x');
+  assert.deepEqual(intents, [{ type: 'back' }, { type: 'tapButton', id: 'undo' }, { type: 'rotate', step: 1 }]);
+});

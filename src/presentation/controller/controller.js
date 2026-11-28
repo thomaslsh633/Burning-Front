@@ -6,7 +6,9 @@
 //   exit    blue: hexes where a passenger can get out; a tap gets it out
 // A selected unit inside (garrison or transport) shows its exit tiles instead of move tiles. A selected unit taps its own
 // transport (or a building) to go inside. A selected transport or supply vehicle marks adjacent own units with an icon
-// (board / supply); a tap on one boards or resupplies it. UiState only; game state changes go through store.dispatch.
+// (board / supply); a tap on one boards or resupplies it. D3-3e: a long press shows a unit (own or seen enemy) or a hex in
+// the card without selecting it (ui.inspect); back leaves one step (inspect / sheet → mode → category → selection);
+// undo takes back the last moves (store); rotate turns the map 60°. UiState only; game state changes go through store.dispatch.
 // Rules are asked of logic (reachable, previewAttack, validate), never computed here.
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
@@ -26,12 +28,13 @@ const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retr
 const occupant = (s, h) => unitAt(s, h) ?? Object.values(s.units).find(u => u.fsm.location === 'GARRISONED' && u.pos.c === h.c && u.pos.r === h.r);
 const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
 
-/** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
+/** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), canUndo(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
 export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
   // camera: the view angle stays fixed (SPEC §9: 35° above the ground); yaw turns in 60° steps, zoom scales the hexes
   // cardOpen: the unit card expanded (kept across selections); sheet: a top-bar sheet ('income' | 'vp') or null
   // pick: the tray tile picked by a first tap (its detail shows); trayCat: the secondary tray open (a category), or null
-  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, trayCat: null, camera: { yaw: 45, zoom: startZoom } };
+  // inspect: a long press's subject shown in the card without selecting it ({ unit } or { hex }); the next tap closes it
+  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, trayCat: null, inspect: null, camera: { yaw: 45, zoom: startZoom } };
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
@@ -171,8 +174,24 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return out;
   }
 
+  /** Long press: the unit there (own, or an enemy the side sees) or else the hex, shown in the card without selecting. */
+  function inspect({ c, r }) {
+    const s = store.getState(), side = s.match.side, here = occupant(s, { c, r });
+    const seen = here && (!side || here.team === side || !fogOf(s, side).hidden.includes(here.id));
+    return set({ inspect: seen ? { unit: here.id } : { hex: { c, r } } });
+  }
+
+  /** Back (Esc / Android back): close a sheet or the inspect card, else leave the mode, else the category, else deselect. */
+  function back() {
+    if (ui.inspect || ui.sheet) return set({ inspect: null, sheet: null });
+    if (ui.mode || ui.preview) return set({ mode: null, preview: null, message: null, pick: null });
+    if (ui.trayCat || ui.pick) return set({ trayCat: null, pick: null });
+    return ui.selected || ui.building ? set({ selected: null, building: null, message: null }) : undefined;
+  }
+
   function tapButton(id) {
     const s = store.getState(), side = s.match.side;
+    if (id === 'undo') return store.undo() ? set({ mode: null, preview: null, pick: null, message: null }) : undefined;   // moves only (store)
     if (id === 'rotateLeft' || id === 'rotateRight') return set({ camera: { ...ui.camera, yaw: (ui.camera.yaw + (id === 'rotateLeft' ? -60 : 60) + 360) % 360 } });
     if (id === 'zoomIn' || id === 'zoomOut') return zoom(id === 'zoomIn' ? 1.25 : 0.8);
     if (id === 'end') { set({ selected: null, building: null }); return send(s.match.side == null ? { type: 'StartMatch', side: null } : { type: 'EndTurn', side }); }
@@ -301,8 +320,16 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     ui: () => ui,
     actions,
     highlights,
+    canUndo: () => store.canUndo(),
     onIntent(intent) {
+      if (ui.inspect && ['tapHex', 'tapButton', 'pickButton'].includes(intent.type)) {   // a tap first closes the inspect card
+        ui = { ...ui, inspect: null };
+        if (intent.type === 'tapHex') return onUiChange(ui);
+      }
       if (intent.type === 'tapHex') return tapHex(intent);
+      if (intent.type === 'longPress') return inspect(intent);
+      if (intent.type === 'back') return back();
+      if (intent.type === 'rotate') return tapButton(intent.step < 0 ? 'rotateLeft' : 'rotateRight');
       if (intent.type === 'zoom') return zoom(intent.factor);
       if (intent.type === 'tapButton') return tapButton(intent.id);
       if (intent.type === 'pickButton') return pickButton(intent.id);
