@@ -46,6 +46,10 @@
           "max_shells": {
             "type": "integer",
             "minimum": 1
+          },
+          "no_min_range": {
+            "type": "boolean",
+            "description": "No minimum range at all (short-barrelled SPGs, assault tanks), whatever CoH3 says."
           }
         }
       }

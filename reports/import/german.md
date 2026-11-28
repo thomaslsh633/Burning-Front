@@ -439,7 +439,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 88mm_borgward_iv_ger | weapon · tank_gun | — |
 | barrage_borgward_iv_ger | ability | — |
 | 75mm_barrage_halftrack_stummel_ger | weapon · light_artillery | — |
-| barrage_halftrack_stummel_ger | ability | barrage (light): 6 CoH3 shells → 3 every 1 turns |
+| barrage_halftrack_stummel_ger | ability | barrage (assault): 6 CoH3 shells → 3 every 1 turns |
 | smoke_barrage_halftrack_stummel_ger | ability | — |
 | 150mm_hummel_ger | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
 | barrage_hummel_ger | ability | barrage (spg): 6 CoH3 shells → 2 every 1 turns |

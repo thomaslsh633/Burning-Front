@@ -5,7 +5,8 @@ New entries go on top, one short block per delivered version.
 
 ## rewrite — firing arcs, drag to rotate, v214 ranges (2026-11-28)
 - Only MG teams (120°), anti-tank guns (60°) and fixed-turret vehicles (60°) have a firing arc; everything else fires all round,
-  indirect fire always; every indirect weapon has a minimum range (the Brummbär now 2).
+  indirect fire always; mortars and field guns have a minimum range, short-barrelled SPGs and assault tanks (Brummbär,
+  Stummel, Scott) none.
 - Rotate: drag on the map to point the unit, then confirm.
 - Weapon ranges follow the previous version (riflemen 6): heavy weapons lose the extra hex, mortars 10, artillery capped.
 

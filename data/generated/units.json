@@ -12598,7 +12598,7 @@
        "set": "semovente_75_18_ak"
       },
       "supply": {
-       "ammo": 18
+       "ammo": 15
       }
      },
      "stug_iii_ak": {
@@ -23707,7 +23707,7 @@
         "far": 0.3
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -23788,10 +23788,10 @@
        "accuracy": 0.5
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       }
      },
@@ -23835,7 +23835,7 @@
         "far": 0.3
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -23923,10 +23923,10 @@
        "accuracy": 0.5
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       }
      },
@@ -24101,7 +24101,7 @@
         "far": 1
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 9
        },
        "shots_per_turn": {
@@ -24181,10 +24181,10 @@
        "accuracy": 0.5
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 9
       }
      },
@@ -24222,7 +24222,7 @@
         "far": 0.13
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -24302,10 +24302,10 @@
        "accuracy": 0.75
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       }
      },
@@ -24344,7 +24344,7 @@
         "far": 0.16
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -24436,10 +24436,10 @@
        "accuracy": 0.75
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       }
      },
@@ -24474,7 +24474,7 @@
         "far": 1
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -24546,10 +24546,10 @@
        "accuracy": 0.75
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       },
       "scatter": {
@@ -36664,7 +36664,7 @@
        "far": 0.3
       },
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 10
       },
       "spread_hex": 0,
@@ -36682,7 +36682,7 @@
        "far": 0.35
       },
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 10
       },
       "spread_hex": 0,
@@ -36708,7 +36708,7 @@
        "far": 0.22
       },
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 6
       },
       "spread_hex": 0,
@@ -36968,7 +36968,7 @@
       "target": "hex",
       "radius_hex": 1,
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 10
       },
       "cooldown_turns": 1,
@@ -71398,7 +71398,7 @@
         "far": 1
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 6
        },
        "shots_per_turn": {
@@ -71488,7 +71488,7 @@
        "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 6
       }
      },
@@ -75084,7 +75084,7 @@
         "far": 0.03
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 7
        },
        "shots_per_turn": {
@@ -75166,10 +75166,10 @@
        "accuracy": 0.5
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 7
       }
      },
@@ -75210,7 +75210,7 @@
         "far": 0.03
        },
        "range_hex": {
-        "min": 2,
+        "min": 0,
         "max": 10
        },
        "shots_per_turn": {
@@ -75292,10 +75292,10 @@
        "accuracy": 0.5
       },
       "indirect": {
-       "class": "light",
+       "class": "assault",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 2,
+       "min_range_hex": 0,
        "range_hex": 10
       }
      },
@@ -84626,7 +84626,7 @@
        "far": 0.03
       },
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 7
       },
       "spread_hex": 0,
@@ -85195,7 +85195,7 @@
       "target": "hex",
       "radius_hex": 1,
       "range_hex": {
-       "min": 2,
+       "min": 0,
        "max": 7
       },
       "cooldown_turns": 1,

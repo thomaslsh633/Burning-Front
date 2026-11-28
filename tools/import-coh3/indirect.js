@@ -22,6 +22,7 @@ export function classOf(id, cfg) {
 export const rangeHex = (metres, cls) => Math.min(Math.round((metres ?? 0) / cls.metres_per_hex), cls.range_cap_hex ?? Infinity);
 
 export function minRangeHex(minMetres, maxMetres, cls) {
+  if (cls?.no_min_range) return 0;   // short-barrelled SPGs and assault tanks (2026-11-28)
   const max = rangeHex(maxMetres, cls);
   const scaled = maxMetres > 0 ? Math.round(((minMetres ?? 0) / maxMetres) * max) : 0;
   return Math.max(scaled, cls?.min_range_floor_hex ?? 0);
