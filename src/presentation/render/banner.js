@@ -24,7 +24,6 @@ const ICON = {
   truck: 'M3 8h11v8H3zm11 3h4l3 3v2h-7zM6 17a2 2 0 1 0 4 0zm9 0a2 2 0 1 0 4 0z',
   structure: 'M3 18h18v2H3zm2-6h14l-2 6H7zm3-5h8l1 5H7z',
   // small marks (badges and status circles)
-  shield_half: 'M12 3l7 3v5c0 5-3 8-7 10zM12 5 7 7v4c0 4 2 6.5 5 8z',
   shield_full: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',
   house: 'M12 3l9 8h-3v9H6v-9H3z',
   broken: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm1 3-3 6h3l-2 6 5-8h-3l2-4z',
@@ -51,7 +50,8 @@ const path = k => (P[k] ??= new Path2D(ICON[k]));
 const BODY = 'rgba(14,18,24,0.78)', INK = '#0E1218', TRACK = '#05070A';
 const STATUS = { reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
   ammo_low: ['ammo', '#F2C94C'], ammo_out: ['ammo', '#FF6A4A'], burning: ['fire', '#FF8A3C'], repair: ['wrench', '#9FB4C8'], damaged: ['gear', '#FF8A3C'], building: ['wrench', '#E0A040'] };
-const COVER = { light: 'shield_half', heavy: 'shield_full', garrison: 'house', trench: 'shield_half', negative: 'broken' };
+// cover: one shield, its colour says how good (CoH3): green heavy, yellow light, red negative; no cover, no shield
+const COVER = { heavy: ['shield_full', '#5FD068'], trench: ['shield_full', '#5FD068'], garrison: ['house', '#5FD068'], light: ['shield_full', '#F2C94C'], negative: ['broken', '#FF5A4A'] };
 const ACTION = { fired: ['crosshair', '#FF8A65'], overwatch: ['eye', '#F2C94C'], retreat: ['retreat', '#F2F2EE'] };
 
 /** Which class icon a unit shows, from its squad's role and CoH3 tags. */
@@ -116,14 +116,14 @@ export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
   icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, m.dim ? '#8A9096' : '#FFFFFF');   // spent / being built: grey icon
   if (zoom >= 0.8) {
-    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.4;   // the men circle sits a little outside the shield, touching it
+    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.75;   // the men circle sits out to the side, its ring touching the shield
     if (m.move != null) text(ctx, m.move, x, top + h * 0.74, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
-    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.55;   // below the HP line; free icons just outside the shield
+    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; side icons overlap the shield edge so they join it
     // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
     if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
     // weapon set up / packed (top-right), cover (bottom-left), action (bottom-right): bigger icons with no circle, outlined
     if (m.deploy) icon(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + side, upper, big, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4', true);
-    if (m.cover && COVER[m.cover]) icon(ctx, COVER[m.cover], x - side, low, big, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE', true);
+    if (COVER[m.cover]) icon(ctx, COVER[m.cover][0], x - side, low, big, COVER[m.cover][1], true);
     if (m.action) icon(ctx, ACTION[m.action][0], x + side, low, big, ACTION[m.action][1], true);
     // kits: small gun marks just below the point
     for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.14, s * 0.26, '#E8DFC4');
