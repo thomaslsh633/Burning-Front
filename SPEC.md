@@ -184,7 +184,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Resupply: a selected supply vehicle marks adjacent own units short of ammo with an S icon (before B); a tap resupplies.
 - Firing arcs (2026-11-28, `data/balance/combat.json` weapon_arcs_deg): only machine-gun teams (120°), anti-tank heavy weapon
   teams (AT guns, 60°) and fixed-turret vehicles' guns (casemates: StuG, Jagdpanzer, Marder …, 60°) have one; every other
-  weapon fires all round (CoH3's per-weapon arcs are not used). A selected unit with an arc shows it as a thin yellow solid
+  weapon fires all round, and indirect fire (mortars, field guns, artillery, self-propelled guns) always does, whatever
+  carries it (CoH3's per-weapon arcs are not used). Every indirect class has a minimum range (mortars 2–3, field guns 2,
+  assault guns 2, rockets, SPGs and heavy artillery 3; `data/balance/indirect.json`). A selected unit with an arc shows it as a thin yellow solid
   line out to that weapon's range. Turning: the Rotate tile (heavy weapons: in Set up / rotate) opens the turn stage — drag
   on the map to point the unit (the arc follows), then Confirm (or Cancel); vehicles pay their hull-turn cost (v188).
 - Tray (2026-11-28, docs/ui-ux-plan.md §4.4): direct orders, abilities and Rotate in the primary tray; Weapons,

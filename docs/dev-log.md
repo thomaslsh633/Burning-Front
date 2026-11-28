@@ -13,6 +13,7 @@ Newest first. One entry per finished task: done / next / blocked.
   touch-action none while turning, confirm / cancel tiles); ranges: no +1 for heavy-weapon teams / emplacements
   (importer, scale.json), indirect caps to v214 (mortar 10, light 10, SPG 14, rockets 12, heavy 15, assault 6), four
   per-unit overrides → 57 of 59 v214 units match. Re-imported 4 factions; autoplay clean. 341 tests.
+- **Then:** indirect fire exempt from arcs (arcOf), assault class minimum range 0 → 2 (every indirect class has one). 342 tests.
 
 ## 2026-11-28 (two-level tray, summaries, arcs)
 - **Done (user request):** tray in two levels (controller items carry `cat`, `ui.trayCat`, category / back tiles; rotation

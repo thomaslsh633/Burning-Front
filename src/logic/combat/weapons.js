@@ -45,10 +45,12 @@ export function firingWeapons(unit, data) {
 
 /**
  * Firing arc of a weapon on this unit (2026-11-28, data/balance/combat.json weapon_arcs_deg): a machine-gun team 120°, an
- * anti-tank heavy weapon team 60°, a vehicle's fixed (casemate) gun 60°; every other weapon fires all round.
+ * anti-tank heavy weapon team 60°, a vehicle's fixed (casemate) gun 60°; every other weapon fires all round, and so does
+ * every indirect-fire weapon (mortars, field guns, artillery, self-propelled guns), whatever carries it.
  */
 export function arcOf(unit, w, data) {
   const a = data.balance.combat.weapon_arcs_deg, cat = w.weapon.category;
+  if (w.weapon.attack?.fire_mode === 'indirect') return 360;
   if (unit.kind === 'team_weapon') return cat === 'heavy_machine_gun' ? a.mg_team : cat === 'anti_tank_gun' ? a.anti_tank_team : 360;
   return unit.kind === 'vehicle' && w.mount === 'fixed' ? a.fixed_gun : 360;
 }
