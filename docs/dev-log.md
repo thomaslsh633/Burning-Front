@@ -3,7 +3,7 @@
 Newest first. One entry per finished task: done / next / blocked.
 
 ## 2026-11-28 (D3-3d banners: 3:4)
-- **Done:** shield 3:4, class icon smaller to fit, move number at 80 %, men alive black on a white circle.
+- **Done:** shield 3:4, class icon smaller to fit, move number at 80 %, men alive black on a white circle. Bottom point 120°.
 
 ## 2026-11-28 (D3-3d banners: shield kept)
 - **Done:** user picked the shield; plate / medallion and `?banner=` removed. Shield 3:5, one pointed bottom, no outlines,
