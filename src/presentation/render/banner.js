@@ -47,7 +47,8 @@ const ICON = {
 const P = {};
 const path = k => (P[k] ??= new Path2D(ICON[k]));
 
-const DARK = 'rgba(14,18,24,0.78)';   // the dark parts: slightly see-through
+// The shield body is slightly see-through; everything drawn on it is opaque, so no two see-through layers stack into mud.
+const BODY = 'rgba(14,18,24,0.78)', INK = '#0E1218', TRACK = '#05070A';
 const STATUS = { reload: ['reload', '#9FB4C8'], stealth: ['stealth', '#8FD3B0'], suppressed: ['chevron', '#F2C94C'], pinned: ['chevron2', '#FF6A4A'],
   ammo_low: ['ammo', '#F2C94C'], ammo_out: ['ammo', '#FF6A4A'], burning: ['fire', '#FF8A3C'], repair: ['wrench', '#9FB4C8'], damaged: ['gear', '#FF8A3C'], building: ['wrench', '#E0A040'] };
 const COVER = { light: 'shield_half', heavy: 'shield_full', garrison: 'house', trench: 'shield_half', negative: 'broken' };
@@ -90,12 +91,13 @@ export function bannerModel(u, state, data, own) {
 }
 
 // ---- drawing (s = banner size in px; icons are scaled from their 24 grid) ----
-function icon(ctx, key, x, y, size, colour) {
+/** edge: a solid black outline so an icon standing on the ground (no circle behind it) stays readable. */
+function icon(ctx, key, x, y, size, colour, edge = false) {
   ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 24, size / 24);
+  if (edge) { ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(path(key)); }
   ctx.fillStyle = colour; ctx.fill(path(key), 'evenodd'); ctx.restore();
 }
-function disc(ctx, x, y, r, fill = DARK) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); }
-function badge(ctx, key, x, y, r, colour) { disc(ctx, x, y, r); icon(ctx, key, x, y, r * 1.35, colour); }
+function disc(ctx, x, y, r, fill = INK) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill(); }
 function text(ctx, n, x, y, px, colour) {
   ctx.fillStyle = colour; ctx.font = `800 ${px}px 'Barlow Condensed', sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), x, y);
 }
@@ -107,22 +109,22 @@ function text(ctx, n, x, y, px, colour) {
 export function drawBanner(ctx, m, x, y, s, zoom = 1) {
   const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw / Math.sqrt(3);   // 3:4, a 120° point (sides 60° off vertical), the same point for every unit
   ctx.save();
-  ctx.globalAlpha = m.dim ? 0.7 : 1;
   ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
-  ctx.fillStyle = DARK; ctx.fill();
+  ctx.fillStyle = BODY; ctx.fill();
   const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
-  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x - hw, top, w, bar);
+  ctx.fillStyle = TRACK; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, '#FFFFFF');
+  icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, m.dim ? '#8A9096' : '#FFFFFF');   // spent / being built: grey icon
   if (zoom >= 0.8) {
-    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.4;   // corner badges sit a little outside the shield, still touching it
+    const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.4;   // the men circle sits a little outside the shield, touching it
     if (m.move != null) text(ctx, m.move, x, top + h * 0.74, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
-    const upper = top + bar + r * 1.05;   // below the HP line
-    // corners: men (top-left), weapon set up / packed (top-right), cover (bottom-left), action (bottom-right)
-    if (m.men != null) { disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }   // men: black on white
-    if (m.deploy) badge(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + out, upper, r, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4');
-    if (m.cover && COVER[m.cover]) badge(ctx, COVER[m.cover], x - out, low, r, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE');
-    if (m.action) badge(ctx, ACTION[m.action][0], x + out, low, r, ACTION[m.action][1]);
+    const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.55;   // below the HP line; free icons just outside the shield
+    // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
+    if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
+    // weapon set up / packed (top-right), cover (bottom-left), action (bottom-right): bigger icons with no circle, outlined
+    if (m.deploy) icon(ctx, m.deploy === 'packed' ? 'box' : 'tripod', x + side, upper, big, m.deploy === 'set' ? '#7FD07F' : m.deploy === 'setting' ? '#F2C94C' : '#B8BEC4', true);
+    if (m.cover && COVER[m.cover]) icon(ctx, COVER[m.cover], x - side, low, big, m.cover === 'negative' ? '#FF8A65' : '#F2F2EE', true);
+    if (m.action) icon(ctx, ACTION[m.action][0], x + side, low, big, ACTION[m.action][1], true);
     // kits: small gun marks just below the point
     for (let i = 0; i < m.kits; i++) icon(ctx, 'kit', x + (i - (m.kits - 1) / 2) * s * 0.3, y + s * 0.14, s * 0.26, '#E8DFC4');
     // stars above the shield, the status circles above them
