@@ -117,17 +117,17 @@ function text(ctx, n, x, y, px, colour) {
  * shield and HP line only (art direction §3.3 declutter).
  */
 export function drawBanner(ctx, m, x, y, s, zoom = 1) {
-  const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw / Math.sqrt(3);   // 3:4, a 120° point (sides 60° off vertical), the same point for every unit
+  const w = s * 0.78, h = w * 4 / 3, hw = w / 2, top = y - h, tip = hw * Math.tan(Math.PI / 12);   // 3:4, a 150° point (sides 75° off vertical), the same point for every unit
   ctx.save();
   ctx.beginPath(); ctx.moveTo(x - hw, top); ctx.lineTo(x + hw, top); ctx.lineTo(x + hw, y - tip); ctx.lineTo(x, y); ctx.lineTo(x - hw, y - tip); ctx.closePath();
   ctx.fillStyle = BODY; ctx.fill();
   const bar = s * 0.1;   // HP: one continuous line along the top, over a darker track
   ctx.fillStyle = TRACK; ctx.fillRect(x - hw, top, w, bar);
   ctx.fillStyle = m.colour; ctx.fillRect(x - hw, top, w * m.hp, bar);
-  icon(ctx, m.icon, x, top + h * 0.36, w * 0.74, m.dim ? '#8A9096' : '#FFFFFF');   // spent / being built: grey icon
+  icon(ctx, m.icon, x, top + (bar + h - s * 0.2) / 2, w * 0.9, m.dim ? '#8A9096' : '#FFFFFF');   // centred between the HP line and the move number; spent / being built: grey
   if (zoom >= 0.8) {
     const r = s * 0.2, low = y - tip, num = r * 1.3, out = hw + r * 0.75;   // the men circle sits out to the side, its ring touching the shield
-    if (m.move != null) text(ctx, m.move, x, top + h * 0.74, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
+    if (m.move != null) text(ctx, m.move, x, y - num * 0.45, num, m.move > 0 ? '#9FE09F' : '#8A9096');   // the same size as the men count
     const upper = top + bar + r * 1.05, big = s * 0.46, side = hw + big * 0.3;   // below the HP line; the cover icon overlaps the shield edge so it joins it
     // men (top-left): black on a white circle, ringed in the shield's black so it joins the banner
     if (m.men != null) { disc(ctx, x - out, upper, r * 1.2); disc(ctx, x - out, upper, r, '#F2F2EE'); text(ctx, m.men, x - out, upper + r * 0.05, num, '#111418'); }
