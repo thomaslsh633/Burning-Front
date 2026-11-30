@@ -269,3 +269,19 @@ test('D3-3e: a long press shows a unit or a hex without selecting; the next tap 
   ctl.onIntent({ type: 'back' });
   assert.equal(ctl.ui().inspect, null);
 });
+
+test('D4-3 mission deployment: the allowed units in the tray, blue tiles in the zone, a tap buys and places, End starts', async () => {
+  const { startMission } = await import('../../src/logic/mission/index.js');
+  const { gameData } = await import('../helpers/game-data.js');
+  const data = gameData(), store = createStore(startMission(data.missions.test_reach, data, 1), data, { rngFrom: s => createRng({ state: s }) });
+  const ctl = createController({ store, data });
+  assert.deepEqual(ctl.actions().map(a => a.id), data.missions.test_reach.sides.blue.allowed.map(id => `deploy:${id}`));
+  ctl.onIntent({ type: 'pickButton', id: 'deploy:riflemen_us' });
+  const blue = ctl.highlights().blue;
+  assert.ok(blue.length > 0 && blue.every(k => data.missions.test_reach.areas.west.includes(k)), 'only free zone hexes');
+  const [c, r] = blue[0].split(',').map(Number), before = Object.keys(store.getState().units).length;
+  ctl.onIntent({ type: 'tapHex', c, r });
+  assert.equal(Object.keys(store.getState().units).length, before + 1);
+  ctl.onIntent({ type: 'tapButton', id: 'end' });
+  assert.deepEqual([store.getState().mission.deploying, store.getState().match.side], [false, 'blue']);
+});

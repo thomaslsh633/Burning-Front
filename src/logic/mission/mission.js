@@ -1,13 +1,13 @@
 // Missions (D4, docs/game-design.md §6): a map, two sides (factions, budgets, placed units), named areas, objectives,
 // failure conditions and triggers, from mission data (data/missions/<id>/mission.json, compiled by compileMission).
-// Owns GameState.mission { id, objectives: { id: hidden | active | done | failed }, fired: [trigger id] }. Everything is
+// Owns GameState.mission { id, objectives: { id: hidden | active | done | failed }, fired: [trigger id], deploying }. Everything is
 // judged at each turn start (the 'mission' phase): objectives first, then triggers, then the outcome — the player side
 // wins when every primary objective is done (protect objectives only fail), and loses when one fails, at the turn limit
 // or with no units left. Stars: 1 the win, 2 every secondary objective done too, 3 also won within par turns.
 import { ev } from '../events/index.js';
 import { createMatch, spawnUnit, unitAt, enemyOf } from '../state/index.js';
 import { key, fromKey, inside, disk } from '../hex/index.js';
-import { pay } from '../economy/index.js';
+import { pay, canAfford, priceOf } from '../economy/index.js';
 import { endMatch } from '../victory/index.js';
 
 const NEEDS = { destroy: ['targets'], capture: [], escort: ['unit', 'area'], reach: ['area'], hold: ['area', 'until'], survive: ['until'], eliminate: [], protect: ['targets'] };
@@ -70,8 +70,35 @@ export function startMission(mission, data, rng) {
     ({ team, sbps: u.sbps, pos: fromKey(u.hex), facing: u.facing, stance: u.stance, ...(u.id ? { id: u.id } : {}) })));
   const teams = Object.fromEntries(Object.entries(mission.sides).map(([t, s]) => [t, { faction: s.faction, resources: { manpower: 0, munition: 0, fuel: 0, ...s.budget } }]));
   const state = createMatch({ mode: 'mission', map: { id: mission.map }, order: [mission.player, other], teams, units, rng }, data);
-  return { ...state, mission: { id: mission.id, objectives: Object.fromEntries(mission.objectives.map(o => [o.id, o.hidden ? 'hidden' : 'active'])), fired: [] } };
+  const own = mission.sides[mission.player], deploying = !!(own.allowed?.length && own.deploy);
+  return { ...state, mission: { id: mission.id, objectives: Object.fromEntries(mission.objectives.map(o => [o.id, o.hidden ? 'hidden' : 'active'])), fired: [], deploying } };
 }
+
+/** Is the mission still in its deployment phase (before the first turn)? */
+export const deploying = state => !!state.mission?.deploying;
+
+/**
+ * Deployment (D4-3, docs/game-design.md §6): before the first turn the player buys units from the mission's allowed list
+ * with the budget and places them in its deploy area. Deploy { side: null, sbps, hex } (no side moves yet).
+ */
+export function validateDeploy(state, cmd, data) {
+  if (!deploying(state)) return 'not_deploying';
+  const m = data.missions[state.mission.id], own = m.sides[m.player];
+  if (!own.allowed.includes(cmd.sbps)) return 'not_allowed';
+  if (!cmd.hex || !m.areas[own.deploy].includes(key(cmd.hex))) return 'outside_zone';
+  if (unitAt(state, cmd.hex)) return 'hex_occupied';
+  return canAfford(state, m.player, priceOf(cmd.sbps, data)) ? null : 'cannot_afford';
+}
+
+/** Pay and place the unit; it acts from the first turn. */
+export function deploy(state, cmd, data) {
+  const player = data.missions[state.mission.id].player;
+  const born = spawnUnit(pay(state, player, priceOf(cmd.sbps, data)).state, { team: player, sbps: cmd.sbps, pos: { ...cmd.hex }, facing: 0 }, data);
+  return { state: born.state, events: [ev('UnitCreated', { unit: born.id, from: null })] };
+}
+
+/** Deployment over (StartMatch): the battle begins. */
+export const endDeployment = state => ({ state: deploying(state) ? { ...state, mission: { ...state.mission, deploying: false } } : state, events: [] });
 
 const alive = (s, id) => s.units[id]?.fsm.life === 'ACTIVE';
 const active = (s, team) => Object.values(s.units).filter(u => u.team === team && u.fsm.life === 'ACTIVE');

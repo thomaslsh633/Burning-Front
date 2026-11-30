@@ -13,7 +13,7 @@ const without = (s, id) => { const units = { ...s.units }; delete units[id]; ret
 const atTurn = (s, turn) => ({ ...s, match: { ...s.match, turn } });
 
 test('compile: areas become hex lists; unknown squads, areas, units and missing fields are reported', () => {
-  const { mission: m, errors } = compileMission({ ...mission, areas: { ridge: { hex: '26,12', radius: 1 } } }, data.maps.test32, squads);
+  const { mission: m, errors } = compileMission({ ...mission, areas: { west: { hex: '5,11', radius: 2 }, ridge: { hex: '26,12', radius: 1 } } }, data.maps.test32, squads);
   assert.deepEqual(errors, []);
   assert.equal(m.areas.ridge.length, 7);
   const bad = compileMission({ ...mission, sides: { ...mission.sides, red: { faction: 'german', units: [{ sbps: 'nope_ger', hex: '99,1' }] } },
@@ -25,10 +25,10 @@ test('compile: areas become hex lists; unknown squads, areas, units and missing 
 
 test('start: mission mode, the player first, budgets as resources, named units keep their ids', () => {
   const s = startMission(mission, data, 1);
-  assert.deepEqual([s.match.mode, s.match.order, s.teams.blue.faction, s.teams.blue.resources.munition], ['mission', ['blue', 'red'], 'american', 40]);
+  assert.deepEqual([s.match.mode, s.match.order, s.teams.blue.faction, s.teams.blue.resources.manpower], ['mission', ['blue', 'red'], 'american', 600]);
   assert.equal(s.units.patrol.sbps, 'riflemen_us');
   assert.equal(s.units.screen_mg.fsm.stance, 'EMPLACED');
-  assert.deepEqual(s.mission, { id: 'test_reach', objectives: { reach_ridge: 'active', silence_mg: 'active', keep_patrol: 'active' }, fired: [] });
+  assert.deepEqual(s.mission, { id: 'test_reach', objectives: { reach_ridge: 'active', silence_mg: 'active', keep_patrol: 'active' }, fired: [], deploying: true });
 });
 
 test('reaching the ridge wins; stars for the secondary objective and par turns', () => {
@@ -66,4 +66,34 @@ test('the mission phase runs at each turn start through EndTurn', () => {
   const s0 = place(startMission(mission, data, 1), 'patrol', { c: 26, r: 12 });
   let r = apply(s0, { type: 'StartMatch', side: null }, data, createRng(1));
   assert.deepEqual(r.state.match.over, { winner: 'blue', reason: 'objectives' });
+});
+
+test('deployment: buy allowed units into the zone with the budget; undo takes one back; StartMatch ends it', async () => {
+  const { createStore } = await import('../../../src/logic/store/index.js');
+  const s0 = startMission(mission, data, 1), store = createStore(s0, data, { rngFrom: x => createRng({ state: x }) });
+  const cmd = x => ({ type: 'Deploy', side: null, sbps: 'riflemen_us', hex: { c: 4, r: 11 }, ...x });
+  assert.equal(store.dispatch(cmd({ sbps: 'sherman_us' })).error, 'not_allowed');
+  assert.equal(store.dispatch(cmd({ hex: { c: 12, r: 11 } })).error, 'outside_zone');
+  assert.equal(store.dispatch(cmd({ hex: { c: 6, r: 11 } })).error, 'hex_occupied', 'the patrol stands there');
+  const r = store.dispatch(cmd());
+  assert.equal(r.error, undefined);
+  const id = r.events[0].unit, mp = store.getState().teams.blue.resources.manpower;
+  assert.deepEqual([store.getState().units[id].team, mp < 600], ['blue', true]);
+  assertOwnsOnly('mission', s0, store.getState());
+  store.undo();
+  assert.deepEqual([store.getState().units[id], store.getState().teams.blue.resources.manpower], [undefined, 600]);
+  store.dispatch(cmd());
+  assert.equal(store.dispatch({ type: 'StartMatch', side: null }).error, undefined);
+  const s = store.getState();
+  assert.deepEqual([s.mission.deploying, s.match.side, s.units[id].budget.action], [false, 'blue', 1], 'deployed units act in the first turn');
+  assert.equal(store.dispatch(cmd({ side: 'blue', hex: { c: 4, r: 12 } })).error, 'not_deploying');
+});
+
+test('mission money: the budget, supply points and triggers; no HQ base income, no upkeep', async () => {
+  const { incomeSources, upkeep } = await import('../../../src/logic/economy/index.js');
+  const s = startMission(mission, data, 1);
+  assert.deepEqual(incomeSources(s, data, 'blue'), []);
+  assert.deepEqual(upkeep(s, data, 'blue'), { manpower: 0, fuel: 0 });
+  const owned = { ...s, points: s.points.map(p => (p.id === 'fuel_w' ? { ...p, owner: 'blue' } : p)) };
+  assert.deepEqual(incomeSources(owned, data, 'blue').map(x => x.source), ['fuel_w']);
 });

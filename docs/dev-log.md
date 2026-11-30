@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D4-3 deployment)
+- **Done:** `mission.deploying` (set when the player side has allowed + deploy), Deploy route (side null, undoable),
+  validateDeploy / deploy / endDeployment (StartMatch ends it); controller deploy tray + place mode; HUD shows the budget
+  and "Deployment"; boot `?mission=<id>`; mission mode: no HQ base income, no upkeep. test_reach has a budget, an allowed
+  list and the west zone. 371 tests.
+- **Next:** D4-4 screens (mission select, briefing, objectives panel, messages, result with stars).
+
 ## 2026-11-30 (D4-1, D4-2 missions)
 - **Done:** D4 split into 5 tasks (dev-plan §5). Mission data format + schema, `build:data` compiles and checks missions
   (`buildMissions`, `data/generated/missions/` + index), game data loads `missions` (and no longer loads the maps index as

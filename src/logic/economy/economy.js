@@ -15,7 +15,8 @@ export const priceOf = (sbps, data) => data.units.sbps[sbps].price?.cost ?? {};
  * is destroyed) and each owned, supplied point (VPs pay nothing; a map may set a point's own yield). */
 export function incomeSources(state, data, team) {
   const inc = data.balance.economy.income, supplied = suppliedPoints(state, data, team);
-  const out = hqDestroyed(state, data, team) ? [] : [{ source: 'hq', kind: 'hq', yield: inc.base }];
+  const mission = state.match.mode === 'mission';   // a mission's money: its budget, supply points, triggers (docs/game-design.md §6)
+  const out = hqDestroyed(state, data, team) || mission ? [] : [{ source: 'hq', kind: 'hq', yield: inc.base }];
   for (const p of mapOf(state, data).points) if (supplied.has(p.id)) out.push({ source: p.id, kind: p.kind, yield: p.yield ?? inc.points[p.kind] ?? {} });
   return out;
 }
@@ -31,6 +32,7 @@ export function grossIncome(state, data, team) {
 export function upkeep(state, data, team) {
   const u = data.balance.economy.upkeep;
   let manpower = 0, fuel = 0;
+  if (state.match.mode === 'mission') return { manpower, fuel };   // no upkeep on a mission budget
   for (const unit of Object.values(state.units)) {
     if (unit.team !== team || unit.fsm.life !== 'ACTIVE') continue;
     const raw = u.share_of_price * (priceOf(unit.sbps, data).manpower ?? 0), mp = Math.min(raw, u.max_manpower);

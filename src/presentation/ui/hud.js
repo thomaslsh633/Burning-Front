@@ -18,10 +18,11 @@ const RES = ['manpower', 'munition', 'fuel'];
  * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card.
  */
 export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null, pause = null, result = null, notice = null } = {}) {
-  const side = state.match.side, team = side && state.teams[side], income = side ? netIncome(state, data, side) : {};
+  const side = state.match.side, own = side ?? (state.mission?.deploying ? data.missions[state.mission.id].player : null);   // deploying: the player's budget
+  const team = own && state.teams[own], income = side ? netIncome(state, data, side) : {};
   return {
     top: {
-      turn: t('ui.turn', { n: state.match.turn }), side, sideLabel: side ? t(`ui.side.${side}`) : '',
+      turn: state.mission?.deploying ? t('ui.deployment') : t('ui.turn', { n: state.match.turn }), side, sideLabel: side ? t(`ui.side.${side}`) : '',
       resources: RES.map(r => ({ id: r, label: t(`ui.res.${r}`), value: team?.resources[r] ?? 0, income: income[r] ?? 0 })),
       vp: { label: t('ui.vp'), blue: state.teams.blue?.tickets ?? 0, red: state.teams.red?.tickets ?? 0 },
     },
@@ -99,7 +100,7 @@ export function mountHud(root, { onIntent, t }) {
     update(m) {
       const res = el(doc, 'button', 'btn-text', { onclick: tap('sheet:income') });
       res.append(...m.top.resources.map(r => el(doc, 'span', 'res', { textContent: `${r.label} ${r.value} ${r.income >= 0 ? '+' : ''}${r.income}` })));
-      top.replaceChildren(menu, el(doc, 'span', `turn side-${m.top.side}`, { textContent: `${m.top.turn} · ${m.top.sideLabel}` }), res,
+      top.replaceChildren(menu, el(doc, 'span', `turn side-${m.top.side}`, { textContent: m.top.sideLabel ? `${m.top.turn} · ${m.top.sideLabel}` : m.top.turn }), res,
         el(doc, 'button', 'btn-text vp', { onclick: tap('sheet:vp'), textContent: `${m.top.vp.label} ${m.top.vp.blue} : ${m.top.vp.red}` }));
       sheet.hidden = !m.sheet;
       if (m.sheet) { sheet.replaceChildren(head(m.sheet.title), ...m.sheet.rows.map(r => row(r.label, r.value, r.team ? `side-${r.team}` : ''))); sheet.onclick = tap(`sheet:${m.sheet.kind}`); }

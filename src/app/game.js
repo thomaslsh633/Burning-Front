@@ -96,7 +96,7 @@ export async function bootGame(doc, root = '.') {
   win.history.pushState({ battle: true }, '');   // Android / browser back: one step back in the UI, never off the page
   win.addEventListener('popstate', () => { route({ type: 'back' }); win.history.pushState({ battle: true }, ''); });
   apply(settings);
-  if (store.getState().match.side == null) controller.onIntent({ type: 'tapButton', id: 'end' });   // StartMatch (a resumed game is already under way)
+  if (store.getState().match.side == null && !store.getState().mission?.deploying) controller.onIntent({ type: 'tapButton', id: 'end' });   // StartMatch (a resumed game is already under way; a mission deploys first, then End starts it)
   redraw();
   lookAtOwn();
   return { store, controller, data, animator, route, drawMap: board.draw, centreOn: board.centreOn,

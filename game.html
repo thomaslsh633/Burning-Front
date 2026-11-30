@@ -17,7 +17,7 @@
   import { bootGame } from './src/app/game.js';
   import { bootMenu } from './src/app/menu.js';
   // a battle when the URL sets one up (?map=… or ?resume=…), otherwise the menus; window.game: the battle, for testing
-  const q = new URLSearchParams(location.search), battle = q.has('map') || q.has('resume');
+  const q = new URLSearchParams(location.search), battle = q.has('map') || q.has('resume') || q.has('mission');
   (battle ? bootGame(document) : bootMenu(document)).then(g => { window.game = g; }).catch(e => {
     const hud = document.getElementById('hud'), back = Object.assign(document.createElement('a'), { href: 'game.html', textContent: '↩' });
     hud.replaceChildren(Object.assign(document.createElement('p'), { className: 'menu-note', textContent: `error: ${e.message} ` }), back);

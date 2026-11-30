@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — mission deployment (2026-11-30)
+- A mission starts with deployment: buy units from its list with the budget and place them in the blue zone; undo takes
+  one back; End starts the battle. `game.html?mission=test_reach` opens the test mission.
+- Missions pay only from their budget, captured supply points and events: no headquarters income, no upkeep.
+
 ## rewrite — mission rules (2026-11-30)
 - Missions as data: map, sides, named areas, objectives (destroy, capture, escort, reach, hold, survive, eliminate,
   protect), failure conditions, triggers (reinforcements, messages, objective changes, resources) and three stars.

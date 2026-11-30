@@ -10,7 +10,9 @@
   "sides": {
     "blue": {
       "faction": "american",
-      "budget": { "manpower": 0, "munition": 40, "fuel": 0 },
+      "budget": { "manpower": 600, "munition": 40, "fuel": 0 },
+      "allowed": ["riflemen_us", "engineer_us", "hmg_30cal_us", "mortar_81mm_us", "bazooka_team_us"],
+      "deploy": "west",
       "units": [
         { "id": "patrol", "sbps": "riflemen_us", "hex": "6,11" },
         { "sbps": "riflemen_us", "hex": "6,9" },
@@ -26,6 +28,7 @@
     }
   },
   "areas": {
+    "west": { "hex": "5,11", "radius": 2 },
     "ridge": { "hex": "26,12", "radius": 1 }
   },
   "objectives": [

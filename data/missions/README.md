@@ -10,7 +10,7 @@ into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` 
 | `name`, `briefing` | i18n keys | text in `data/i18n/*.json` |
 | `player` | `blue` \| `red` | the side the player commands; it moves first |
 | `turn_limit`, `par_turns` | turns | lost after `turn_limit`; the third star for a win within `par_turns` |
-| `sides.<team>` | `{ faction, budget?, allowed?, deploy?, units? }` | `units`: `[{ id?, sbps, hex, facing?, stance? }]`; an `id` names a unit for objectives and triggers; `budget`, `allowed`, `deploy` (an area) are for the deployment phase (D4-3) |
+| `sides.<team>` | `{ faction, budget?, allowed?, deploy?, units? }` | `units`: `[{ id?, sbps, hex, facing?, stance? }]`; an `id` names a unit for objectives and triggers; with `allowed` and `deploy` (an area) the mission starts in deployment: the player buys allowed units with `budget` and places them in the area |
 | `areas.<id>` | `{ hexes }` or `{ hex, radius }` | used by objectives, triggers and deployment |
 | `objectives` | `[{ id, type, text, primary?, hidden?, … }]` | `destroy { targets }` · `capture { point \| area }` · `escort { unit, area }` · `reach { area, units? }` · `hold { area, until }` · `survive { until, units? }` · `eliminate` · `protect { targets }` |
 | `fail` | `[{ type: turn_limit \| all_lost }]` | a failed primary objective always loses |

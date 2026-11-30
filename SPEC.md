@@ -38,7 +38,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   triggers (when: turn N, an objective done, a unit destroyed, a team in an area, a point's owner; do: spawn units, a
   message, set an objective, give resources). All judged at each turn start (objectives, then triggers, then the outcome):
   the player wins when every primary objective is done (protect objectives only fail), loses when one fails. Stars: 1 the
-  win, 2 every secondary objective done, 3 also within the par turns.
+  win, 2 every secondary objective done, 3 also within the par turns. Deployment (D4-3): a mission whose player side has
+  `allowed` units and a `deploy` area starts in deployment — the tray lists the allowed units at their prices, a pick
+  shows the free zone hexes in blue, a tap buys and places one (undo takes it back), End starts the battle; deployed
+  units act in the first turn. Mission money is the budget, captured supply points and triggers: no HQ base income and
+  no upkeep.
 - Two players on one screen, no AI (v202).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).

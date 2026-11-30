@@ -20,6 +20,7 @@ import { passengers } from '../../logic/transport/index.js';
 import { buildable } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady, smokeHexes } from '../../logic/skills/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
+import { deploying } from '../../logic/mission/index.js';
 import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst } from '../../logic/vision/index.js';
 import { disk, inside, key, fromKey, distance, direction } from '../../logic/hex/index.js';
 
@@ -49,6 +50,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     const m = ui.mode, side = s.match.side, here = occupant(s, hex);
     if (m?.kind === 'skill') return data.units.ability[m.ability].target === 'unit' ? { type: 'UseSkill', side, unit: ui.selected, ability: m.ability, target: here?.id }
       : { type: 'UseSkill', side, unit: ui.selected, ability: m.ability, hex };
+    if (m?.kind === 'place' && m.deploy) return { type: 'Deploy', side, sbps: m.sbps, hex };   // mission deployment (side null)
     if (m?.kind === 'place') return ui.building ? { type: 'Produce', side, building: ui.building, sbps: m.sbps, hex } : { type: 'Build', side, unit: ui.selected, sbps: m.sbps, hex };
     if (m?.kind === 'exit') return { type: 'Exit', side, unit: m.unit, hex };
     return null;
@@ -209,6 +211,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     }
     if (id.startsWith('doctrine:')) return send({ type: 'ChooseDoctrine', side, doctrine: id.slice(9) });
     if (id.startsWith('research:') && ui.building) return send({ type: 'Research', side, building: ui.building, research: id.slice(9) });
+    if (id.startsWith('deploy:')) return set({ mode: { kind: 'place', sbps: id.slice(7), deploy: true }, message: null });
     if (id.startsWith('build:') && ui.selected) return set({ mode: { kind: 'place', sbps: id.slice(6) }, message: null });
     if (id.startsWith('exit:') && ui.selected) return set({ mode: { kind: 'exit', unit: id.slice(5) }, message: null });
     if (id.startsWith('skill:') && ui.selected && data.units.ability[id.slice(6)].target === 'self') return send({ type: 'UseSkill', side, unit: ui.selected, ability: id.slice(6) });
@@ -238,6 +241,11 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     const why = cmd => validate(s, { side, ...cmd }, data);
     const item = (id, group, kind, ref, x = {}) => ({ id, group, kind, ref, why: null, targeted: false, locked: false, ...x,
       label: `${ref.id}${x.cost ? ` (${costText(x.cost)})` : ''}${x.why ? ` [${x.why}]` : ''}`, disabled: !!x.why });
+    if (deploying(s) && !ui.selected) {   // mission deployment: the allowed units, bought with the budget into the zone
+      const m = data.missions[s.mission.id], team = m.player;
+      return m.sides[team].allowed.map(id => item(`deploy:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id },
+        { cost: priceOf(id, data), targeted: true, why: canAfford(s, team, priceOf(id, data)) ? null : 'cannot_afford' }));
+    }
     if (ui.building) {
       const b = producers(s, data).find(x => x.id === ui.building), team = b?.team, f = b && data.rules.production.factions[s.teams[team].faction];
       if (!b) return [];

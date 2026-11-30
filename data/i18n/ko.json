@@ -1,6 +1,7 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "ui.deployment": "배치",
     "mission.test_reach.name": "시험: 능선 도달",
     "mission.test_reach.briefing": "정찰대를 전선 너머 동쪽 능선까지 이끄십시오. 독일군 기관총이 중앙을 지키고 있습니다.",
     "mission.test_reach.obj.reach_ridge": "동쪽 능선에 도달",

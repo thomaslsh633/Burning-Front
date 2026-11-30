@@ -1,6 +1,7 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "ui.deployment": "Deployment",
     "mission.test_reach.name": "Test: Reach the Ridge",
     "mission.test_reach.briefing": "Take the patrol across the front to the eastern ridge. A German machine gun screens the middle.",
     "mission.test_reach.obj.reach_ridge": "Reach the eastern ridge",

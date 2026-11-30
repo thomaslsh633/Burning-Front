@@ -16,6 +16,7 @@ import * as economy from '../economy/index.js';
 import * as build from '../build/index.js';
 import * as transport from '../transport/index.js';
 import * as skills from '../skills/index.js';
+import * as mission from '../mission/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
 import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep, finishSite } from './steps.js';
@@ -236,9 +237,15 @@ export const ROUTES = {
   EndTurn: {
     apply: (s, c, d, rng) => chain(s, [x => endTurn(x, d, rng), x => startTurn(x, d, rng)]),
   },
-  /** The first turn: { type: 'StartMatch', side: null } (no side moves before it). */
+  /** The first turn: { type: 'StartMatch', side: null } (no side moves before it); a mission's deployment ends here. */
   StartMatch: {
     validate: s => (s.match.side == null ? null : 'already_started'),
-    apply: (s, c, d, rng) => startTurn(s, d, rng),
+    apply: (s, c, d, rng) => chain(s, [mission.endDeployment, x => startTurn(x, d, rng)]),
+  },
+  /** Mission deployment { side: null, sbps, hex }: buy an allowed unit and place it in the deploy area (undo takes it back). */
+  Deploy: {
+    undoable: true,
+    validate: (s, c, d) => mission.validateDeploy(s, c, d),
+    apply: (s, c, d) => mission.deploy(s, c, d),
   },
 };
