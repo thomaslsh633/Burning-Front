@@ -1,6 +1,18 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "mission.test_hold.name": "시험: 마을 사수",
+    "mission.test_hold.briefing": "아프리카 군단 보병이 서쪽 마을로 여러 차례 몰려옵니다. 8턴에 증원이 올 때까지 마을을 지키십시오.",
+    "mission.test_hold.obj.hold_village": "8턴까지 적을 마을에 들이지 않기",
+    "mission.test_hold.obj.silence_mg": "전방 기관총 제압",
+    "mission.test_hold.msg.wave_one": "동쪽에서 적 보병 접근!",
+    "mission.test_hold.msg.wave_two": "박격포를 동반한 2차 공격!",
+    "mission.test_escort.name": "시험: 공병 호위",
+    "mission.test_escort.briefing": "공병이 동쪽 다리에 도착해 다리를 준비해야 합니다. 공병을 지키십시오. 길은 독일군 진지 옆을 지납니다.",
+    "mission.test_escort.obj.escort_sappers": "공병을 다리까지 호위",
+    "mission.test_escort.obj.take_depot": "동쪽 보급소 점령",
+    "mission.test_escort.obj.silence_pak": "대전차포 격파",
+    "mission.test_escort.msg.ambush": "길을 겨눈 대전차포 발견!",
     "ui.menu.missions": "미션",
     "ui.mission.objectives": "목표",
     "ui.mission.optional": "(선택)",

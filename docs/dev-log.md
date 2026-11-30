@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D4-5 test missions; D4 done)
+- **Done:** missions test_hold (British, waves by trigger) and test_escort (US, hidden objective by an area trigger);
+  greybox player takes `targets` (mission goals: move toward them first, fire after); `tools/greybox/missions.js`
+  (deploy, play, passing enemy) → reports/greybox/missions.md: all three won (2★, 2★, 3★), 0 invariants, seeds 1–3;
+  test in tests/tools; game.js: a mission's enemy passes its turns (until D5), no curtain in missions. 373 tests.
+- **Next:** D5 AI (group orders from mission data, tactical scoring, AI vs AI tool).
+
 ## 2026-11-30 (D4-4 mission screens)
 - **Done:** ui/mission.js (objectiveLines, briefingModel, objectivesModel); menu Missions list + async briefing (loads
   the mission json); HUD objectives panel (foldable) and result stars + objectives; game.js toasts for MissionMessage /

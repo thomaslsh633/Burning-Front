@@ -16,4 +16,8 @@ into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` 
 | `fail` | `[{ type: turn_limit \| all_lost }]` | a failed primary objective always loses |
 | `triggers` | `[{ id, when, do }]` | when (all must hold): `turn`, `objective_done`, `destroyed`, `area` + `team`, `point` + `team`; do: `{ team, spawn: [unit] }`, `{ message }`, `{ objective, set }`, `{ team, resources }`; each fires once |
 
-Missions: `test_reach` (D4 test: reach the ridge, a secondary machine gun, a protected patrol, a reserve at turn 4).
+Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missions.md`):
+- `test_reach` — US: reach the ridge; a secondary machine gun; a protected patrol; a reserve at turn 4.
+- `test_hold` — British: keep Afrikakorps out of the village until turn 8; two waves (turns 3, 6); a secondary machine gun.
+- `test_escort` — US: bring the engineers to the bridge; a secondary supply depot; a hidden anti-tank gun revealed when
+  the column reaches the crossing.

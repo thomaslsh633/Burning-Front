@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — three test missions (2026-11-30)
+- Missions: Reach the Ridge (US), Hold the Village (British vs Afrikakorps), Escort the Engineers (US, with a hidden
+  objective that appears on the way).
+- In a mission the enemy passes its turns by itself until the AI arrives (its units still shoot back); no turn curtain.
+- `node tools/greybox/missions.js` plays all three to the end: all won.
+
 ## rewrite — mission screens (2026-11-30)
 - Main menu → Missions → a briefing with the map, the situation, objectives, budget and turn limit → Start mission.
 - In battle an objectives panel (top left) shows the turn against the limit and each objective's state; mission messages

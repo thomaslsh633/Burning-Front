@@ -1,0 +1,43 @@
+{
+  "about": "D4 test mission (hold): a British platoon holds the western village against Afrikakorps waves until turn 8.",
+  "id": "test_hold",
+  "map": "test32",
+  "name": "mission.test_hold.name",
+  "briefing": "mission.test_hold.briefing",
+  "player": "blue",
+  "turn_limit": 10,
+  "par_turns": 8,
+  "sides": {
+    "blue": {
+      "faction": "british",
+      "budget": { "manpower": 500, "munition": 30, "fuel": 0 },
+      "allowed": ["tommy_uk", "sapper_uk", "hmg_vickers_uk", "mortar_81mm_uk", "at_gun_6pdr_uk"],
+      "deploy": "rear",
+      "units": [
+        { "sbps": "tommy_uk", "hex": "12,11", "facing": 0 },
+        { "sbps": "tommy_uk", "hex": "12,13", "facing": 0 },
+        { "sbps": "hmg_vickers_uk", "hex": "13,12", "facing": 0 }
+      ]
+    },
+    "red": {
+      "faction": "afrika_korps",
+      "units": [
+        { "id": "forward_mg", "sbps": "hmg_mg34_ak", "hex": "17,12", "facing": 3, "stance": "EMPLACED" },
+        { "sbps": "panzergrenadier_ak", "hex": "18,10", "facing": 3 }
+      ]
+    }
+  },
+  "areas": {
+    "village": { "hex": "12,12", "radius": 2 },
+    "rear": { "hex": "8,12", "radius": 1 }
+  },
+  "objectives": [
+    { "id": "hold_village", "type": "hold", "area": "village", "until": 8, "primary": true, "text": "mission.test_hold.obj.hold_village" },
+    { "id": "silence_mg", "type": "destroy", "targets": ["forward_mg"], "text": "mission.test_hold.obj.silence_mg" }
+  ],
+  "fail": [{ "type": "turn_limit" }, { "type": "all_lost" }],
+  "triggers": [
+    { "id": "wave_one", "when": { "turn": 3 }, "do": [{ "team": "red", "spawn": [{ "sbps": "panzergrenadier_ak", "hex": "20,10", "facing": 3 }, { "sbps": "panzergrenadier_ak", "hex": "20,14", "facing": 3 }] }, { "message": "mission.test_hold.msg.wave_one" }] },
+    { "id": "wave_two", "when": { "turn": 6 }, "do": [{ "team": "red", "spawn": [{ "sbps": "panzergrenadier_ak", "hex": "19,12", "facing": 3 }, { "sbps": "mortar_team_ak", "hex": "22,12", "facing": 3 }] }, { "message": "mission.test_hold.msg.wave_two" }] }
+  ]
+}

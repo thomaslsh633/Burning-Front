@@ -91,7 +91,11 @@ export async function bootGame(doc, root = '.') {
     }
     if (state.match.over) { result = resultModel(state, log, t, m ?? null); saves.remove('auto'); }
     else if (state.match.side && !saves.save('auto', state, meta(state))) notice = t('ui.menu.save_failed');   // autosave after every command
-    if (typeof handover === 'string' && !state.match.over) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }
+    if (typeof handover === 'string' && !state.match.over && !m) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }   // hot-seat only
+    if (m && !state.match.over && state.match.side && state.match.side !== m.player) {
+      // shortcut: in a mission the enemy passes its turns (reactions still fire); the D5 AI plays them instead
+      clock.after(0, () => store.dispatch({ type: 'EndTurn', side: state.match.side }));
+    }
     else animator.push(named, prev);
     if (settings.reduceMotion) animator.skip();
     prev = state;

@@ -1,5 +1,17 @@
 [
  {
+  "id": "test_escort",
+  "name": "mission.test_escort.name",
+  "map": "test32",
+  "player": "blue"
+ },
+ {
+  "id": "test_hold",
+  "name": "mission.test_hold.name",
+  "map": "test32",
+  "player": "blue"
+ },
+ {
   "id": "test_reach",
   "name": "mission.test_reach.name",
   "map": "test32",

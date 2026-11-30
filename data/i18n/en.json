@@ -1,6 +1,18 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "mission.test_hold.name": "Test: Hold the Village",
+    "mission.test_hold.briefing": "Afrikakorps infantry will come at the western village in waves. Hold it until relief arrives on turn 8.",
+    "mission.test_hold.obj.hold_village": "Keep the enemy out of the village until turn 8",
+    "mission.test_hold.obj.silence_mg": "Silence the forward machine gun",
+    "mission.test_hold.msg.wave_one": "Enemy infantry advancing from the east!",
+    "mission.test_hold.msg.wave_two": "Second wave with mortar support!",
+    "mission.test_escort.name": "Test: Escort the Engineers",
+    "mission.test_escort.briefing": "The engineers must reach the eastern bridge to prepare it. Keep them alive; the road runs past German positions.",
+    "mission.test_escort.obj.escort_sappers": "Bring the engineers to the bridge",
+    "mission.test_escort.obj.take_depot": "Take the eastern supply depot",
+    "mission.test_escort.obj.silence_pak": "Knock out the anti-tank gun",
+    "mission.test_escort.msg.ambush": "Anti-tank gun spotted covering the road!",
     "ui.menu.missions": "Missions",
     "ui.mission.objectives": "Objectives",
     "ui.mission.optional": "(optional)",

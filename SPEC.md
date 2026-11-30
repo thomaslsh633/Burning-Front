@@ -45,7 +45,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   no upkeep. Screens (D4-4): main menu → Missions → briefing (map, text, objectives with secondary ones marked optional,
   budget, turn limit and par) → Start mission; in battle an objectives panel at the top left (turn n / limit, ☐ ✓ ✗ per
   visible objective; a tap folds it); trigger messages and objective changes as the toast; the result adds the stars
-  and the objectives (a protect objective kept to the end counts as done).
+  and the objectives (a protect objective kept to the end counts as done). Until the AI (D5) the enemy side of a mission
+  passes its turns by itself (its units still return fire and fire on overwatch); a mission has no turn curtain.
 - Two players on one screen, no AI (v202).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).

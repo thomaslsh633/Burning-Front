@@ -12,8 +12,11 @@ import { buildable } from '../../src/logic/build/index.js';
 import { abilitiesOf } from '../../src/logic/skills/index.js';
 import { distance, fromKey, neighbours } from '../../src/logic/hex/index.js';
 
-/** One side's turn; pick: a seeded rng for the player's own choices (not the game's). → counts of what it did */
-export function playTurn(store, data, pick, stats) {
+/**
+ * One side's turn; pick: a seeded rng for the player's own choices (not the game's). targets: hexes to head for instead of
+ * points and enemies (a mission's objective areas), or null. → false when its EndTurn was refused
+ */
+export function playTurn(store, data, pick, stats, targets = null) {
   const s0 = store.getState(), side = s0.match.side, try_ = cmd => { const r = store.dispatch(cmd); stats.commands++; if (r.error) stats.refused[r.error] = (stats.refused[r.error] ?? 0) + 1; return !r.error; };
   if (!s0.teams[side].doctrine) {   // the first turn: a doctrine at random
     const ids = Object.keys(doctrinesOf(s0, data, side));
@@ -37,8 +40,13 @@ export function playTurn(store, data, pick, stats) {
   }
   const points = mapOf(store.getState(), data).points;
   for (const id of Object.keys(store.getState().units)) {
-    const s = store.getState(), u = s.units[id];
+    let s = store.getState(), u = s.units[id];
     if (!u || u.team !== side || u.fsm.life !== 'ACTIVE' || u.fsm.action === 'EXHAUSTED') continue;
+    if (targets && u.fsm.stance === 'MOBILE' && !u.container) {   // a mission: on toward the objective first, fire afterwards
+      const goal = [...targets].sort((a, b) => distance(u.pos, a) - distance(u.pos, b))[0];
+      const best = [...reachable(s, data, id)].filter(([, v]) => v.stop).map(([k]) => fromKey(k)).sort((a, b) => distance(a, goal) - distance(b, goal))[0];
+      if (best && distance(best, goal) < distance(u.pos, goal) && try_({ type: 'Move', side, unit: id, to: best })) { s = store.getState(); u = s.units[id]; if (!u) continue; }
+    }
     const enemies = Object.values(s.units).filter(e => e.team && e.team !== side && e.fsm.life === 'ACTIVE');
     const nearEnemy = enemies.some(e => distance(e.pos, u.pos) <= 6);
     const act = (type, x) => { const ok = try_({ type, side, unit: id, ...x }); if (ok) stats.used[type] = (stats.used[type] ?? 0) + 1; return ok; };
@@ -66,7 +74,7 @@ export function playTurn(store, data, pick, stats) {
     if (u.fsm.stance !== 'MOBILE') continue;   // set up (or setting up): stays and fires
     if (u.kind === 'team_weapon' && nearEnemy && !validate(s, { type: 'Emplace', side, unit: id }, data)) { try_({ type: 'Emplace', side, unit: id }); continue; }
     const owned = new Set(s.points.filter(p => p.owner === side).map(p => p.id));
-    const goals = [...points.filter(p => !owned.has(p.id)).map(p => fromKey(p.hex)), ...enemies.map(e => e.pos)];
+    const goals = targets ?? [...points.filter(p => !owned.has(p.id)).map(p => fromKey(p.hex)), ...enemies.map(e => e.pos)];
     const goal = goals.sort((a, b) => distance(u.pos, a) - distance(u.pos, b))[0];
     if (!goal) continue;
     if (!nearEnemy && distance(u.pos, goal) > 6) { const ride = inside.find(([t, x]) => t === 'Board' && s.units[x.vehicle].kind === 'vehicle' && can(t, x)); if (ride && act(...ride)) continue; }

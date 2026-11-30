@@ -1,0 +1,165 @@
+{
+ "about": "D4 test mission (escort): bring the US engineers to the eastern bridge; a hidden anti-tank gun shows up on the way.",
+ "id": "test_escort",
+ "map": "test32",
+ "name": "mission.test_escort.name",
+ "briefing": "mission.test_escort.briefing",
+ "player": "blue",
+ "turn_limit": 14,
+ "par_turns": 10,
+ "sides": {
+  "blue": {
+   "faction": "american",
+   "budget": {
+    "manpower": 400,
+    "munition": 30,
+    "fuel": 0
+   },
+   "allowed": [
+    "riflemen_us",
+    "hmg_30cal_us",
+    "bazooka_team_us"
+   ],
+   "deploy": "start",
+   "units": [
+    {
+     "id": "sappers",
+     "sbps": "engineer_us",
+     "hex": "6,13",
+     "facing": 0
+    },
+    {
+     "sbps": "riflemen_us",
+     "hex": "6,11",
+     "facing": 0
+    }
+   ]
+  },
+  "red": {
+   "faction": "german",
+   "units": [
+    {
+     "id": "pak",
+     "sbps": "at_gun_75mm_ger",
+     "hex": "21,16",
+     "facing": 3,
+     "stance": "EMPLACED"
+    },
+    {
+     "sbps": "grenadier_ger",
+     "hex": "18,17",
+     "facing": 3
+    },
+    {
+     "sbps": "hmg_mg42_ger",
+     "hex": "16,19",
+     "facing": 2
+    }
+   ]
+  }
+ },
+ "areas": {
+  "start": [
+   "5,12",
+   "4,11",
+   "5,11",
+   "6,12",
+   "5,13",
+   "4,13",
+   "4,12",
+   "4,10",
+   "5,10",
+   "6,10",
+   "6,11",
+   "7,12",
+   "6,13",
+   "6,14",
+   "5,14",
+   "4,14",
+   "3,13",
+   "3,12",
+   "3,11"
+  ],
+  "crossing": [
+   "16,14",
+   "15,13",
+   "16,13",
+   "17,14",
+   "16,15",
+   "15,15",
+   "15,14",
+   "15,12",
+   "16,12",
+   "17,12",
+   "17,13",
+   "18,14",
+   "17,15",
+   "17,16",
+   "16,16",
+   "15,16",
+   "14,15",
+   "14,14",
+   "14,13"
+  ],
+  "bridge": [
+   "25,18",
+   "24,17",
+   "25,17",
+   "26,18",
+   "25,19",
+   "24,19",
+   "24,18"
+  ]
+ },
+ "objectives": [
+  {
+   "id": "escort_sappers",
+   "type": "escort",
+   "unit": "sappers",
+   "area": "bridge",
+   "primary": true,
+   "text": "mission.test_escort.obj.escort_sappers"
+  },
+  {
+   "id": "take_depot",
+   "type": "capture",
+   "point": "manpower_e",
+   "text": "mission.test_escort.obj.take_depot"
+  },
+  {
+   "id": "silence_pak",
+   "type": "destroy",
+   "targets": [
+    "pak"
+   ],
+   "hidden": true,
+   "text": "mission.test_escort.obj.silence_pak"
+  }
+ ],
+ "fail": [
+  {
+   "type": "turn_limit"
+  },
+  {
+   "type": "all_lost"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "ambush",
+   "when": {
+    "area": "crossing",
+    "team": "blue"
+   },
+   "do": [
+    {
+     "objective": "silence_pak",
+     "set": "active"
+    },
+    {
+     "message": "mission.test_escort.msg.ambush"
+    }
+   ]
+  }
+ ]
+}
