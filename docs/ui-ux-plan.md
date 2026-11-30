@@ -233,7 +233,7 @@ by CSS theme tokens; it emits `tapButton` intents to the controller and holds no
 | **D3-3e** flow ✅ (skill preview panel and counter-fire warning later) | combat preview panel, next unit, undo, long-press info, gestures (drag pan, twist, back) |
 | **D3-4** playback ✅ (enemy-turn replay waits for the AI; HP drop, hit-stop and sounds later) | animation player, enemy-turn camera, speed / skip, turn curtain (hot-seat) |
 | **D3-5** screens ✅ (human / AI choice, credits, export / import saves, text size and the other §10 settings later) | title, main menu, skirmish setup, pause, settings, result, AAR; autosave and resume; PWA |
-| **D3-6** gate | phone match, usability check (§12 first row) |
+| **D3-6** gate (rehearsal ✅ `tools/greybox/phone.js`; the real-phone match is the developer's, `docs/d3-gate.md`) | phone match, usability check (§12 first row) |
 
 Controller additions (logic stays untouched): `ui.card` (collapsed / expanded / unit id), `ui.sheet` (more, doctrine,
 building), long-press intents, `next unit`, `undo` (store undo).

@@ -1,6 +1,7 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "ui.faction.british_africa": "British (North Africa)",
     "ui.menu.continue": "Continue",
     "ui.menu.tap_to_start": "Tap to start",
     "ui.menu.no_storage": "Saving is off in this browser.",
