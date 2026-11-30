@@ -65,6 +65,10 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .btn-undo { width: var(--tile); height: var(--tile); font-size: 26px; background: var(--plate); }
 .hud-toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   padding: 8px 12px; background: var(--toast); }
+.hud-curtain { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 24px; background: var(--gunmetal); text-align: center; }
+.curtain-title { font: 800 34px var(--font); } .curtain-turn { font: 700 18px var(--font-num); color: var(--ink-dim); margin-bottom: 12px; }
+.hud-curtain .line { font: 600 16px var(--font); } .curtain-tap { margin-top: 18px; color: var(--ink-dim); font: 600 14px var(--font); }
 .hud-rotate { display: none; }
 @media (orientation: portrait) {   /* battle is landscape only (docs/ui-ux-plan.md §14) */
   .hud-rotate { display: flex; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 24px; text-align: center;

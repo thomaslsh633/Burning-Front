@@ -1,6 +1,15 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "ui.curtain.title": "{side} — your turn",
+    "ui.curtain.lost": "Lost: {list}",
+    "ui.curtain.killed": "Destroyed: {list}",
+    "ui.curtain.points_won": "Points taken: {n}",
+    "ui.curtain.points_lost": "Points lost: {n}",
+    "ui.curtain.quiet": "Nothing changed since your last turn.",
+    "ui.curtain.tap": "Tap to continue",
+    "ui.playback.speed": "Playback speed",
+    "ui.playback.skip": "Skip",
     "ui.terrain.cost_inf": "Infantry move",
     "ui.terrain.cost_veh": "Vehicle move",
     "terrain.plains": "Plains",

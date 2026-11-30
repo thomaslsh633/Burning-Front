@@ -140,3 +140,17 @@ test('D3-3e: combat preview panel, inspect cards (enemy unit, terrain), undo fla
   assert.equal(terr.rows.length, 4, 'cover, infantry and vehicle move cost, elevation (no smoke)');
   assert.equal(model().undo, false);
 });
+
+test('D3-4: turn curtain lists losses, kills and points since the side last ended its turn; playback hides undo / next', async () => {
+  const { curtainModel } = await import('../../../src/presentation/ui/index.js');
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }]);
+  const events = [{ type: 'UnitDestroyed', unit: 'u7', team: 'red', sbps: 'grenadier_ger' }, { type: 'UnitDestroyed', unit: 'u1', team: 'blue', sbps: 'riflemen_us' },
+    { type: 'PointCaptured', point: 'p1', team: 'red', from: null }, { type: 'PointNeutralised', point: 'p2', team: 'red', from: 'blue' }];
+  const c = curtainModel(state, 'blue', events, t);
+  assert.equal(c.turn, 'Turn 1');
+  assert.deepEqual(c.lines, [t('ui.curtain.lost', { list: 'Riflemen' }), t('ui.curtain.killed', { list: 'grenadier ger' }), t('ui.curtain.points_lost', { n: 1 })],
+    'red took a neutral point: not ours to lose; red neutralised ours: lost');
+  assert.equal(curtainModel(state, 'blue', [], t).lines.length, 1, 'a quiet turn says so');
+  const m = hudModel(state, { camera: { yaw: 45, zoom: 1 } }, data, t, [], { canUndo: true, playback: { busy: true, speed: 2 }, curtain: c });
+  assert.deepEqual([m.undo, m.playback.speed, m.curtain.side], [false, 2, 'blue']);
+});

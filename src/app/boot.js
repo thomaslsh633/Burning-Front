@@ -26,11 +26,12 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
  * The map canvas: a renderer per camera (a turn or zoom makes a new projection and canvas size), input attached. The shown
  * camera eases toward the controller's one frame by frame (2026-11-28: turning and zooming glide, not jump), keeping the
  * ground point in the middle of the screen where it was.
- * getController: the controller (made after the board, because its onUiChange redraws the board). → { draw(), centreOn(hex) }
+ * getController: the controller (made after the board, because its onUiChange redraws the board); fx: the event player's
+ * frame now (presentation/animation), or null. → { draw(), centreOn(hex), follow(hex), restore() }
  */
-export function mountBoard(doc, canvas, store, data, getController) {
+export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
-  let view = null, shown = null, frame = 0;
+  let view = null, shown = null, frame = 0, saved = null;
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => getController().onIntent(intent));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
   /** gliding: draw terrain straight onto the canvas, only the part on screen (a terrain cache costs more than it saves then). */
@@ -53,7 +54,7 @@ export function mountBoard(doc, canvas, store, data, getController) {
       rebuild(shown = done ? { ...want } : { yaw: (shown.yaw + dYaw * EASE + 360) % 360, zoom: shown.zoom * Math.exp(dZoom * EASE) }, !done);
       if (!done && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });
     }
-    view.draw(ctx, store.getState(), c.ui(), data, c.highlights());
+    view.draw(ctx, store.getState(), c.ui(), data, c.highlights(), fx());
     canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
   }
   return {
@@ -63,5 +64,14 @@ export function mountBoard(doc, canvas, store, data, getController) {
       const p = view.centre(h), box = canvas.parentElement, k = canvas.getBoundingClientRect().width / canvas.width;
       box.scrollTo(p.x * k - box.clientWidth / 2, p.y * k - box.clientHeight / 2);
     },
+    /** Event playback: bring an off-screen hex into view (smoothly), remembering where the player was looking. */
+    follow(h) {
+      const p = view.centre(h), box = canvas.parentElement, k = scale(), x = p.x * k - box.scrollLeft, y = p.y * k - box.scrollTop;
+      if (x > box.clientWidth * 0.15 && x < box.clientWidth * 0.85 && y > box.clientHeight * 0.15 && y < box.clientHeight * 0.85) return;
+      saved ??= { left: box.scrollLeft, top: box.scrollTop };
+      box.scrollTo({ left: p.x * k - box.clientWidth / 2, top: p.y * k - box.clientHeight / 2, behavior: 'smooth' });
+    },
+    /** After playback: back to where the player was looking, if the camera had to follow. */
+    restore() { if (saved) canvas.parentElement.scrollTo({ ...saved, behavior: 'smooth' }); saved = null; },
   };
 }

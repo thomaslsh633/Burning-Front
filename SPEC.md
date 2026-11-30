@@ -204,6 +204,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   (terrain, cover, infantry / vehicle move cost, elevation, smoke left) in the card without selecting, and the next tap only
   closes it; back (Esc, Android back) steps out: card / sheet → mode → category → selection; two-finger twist turns the map
   60°; PC keys Space end turn, Tab next, A attack, Z undo, Esc back, Q / E turn map, + / − zoom.
+- Playback (2026-11-30, D3-4): a command applies at once, then its events play on the map — a unit walks hex by hex,
+  a volley flies as one streak and bursts on a hit, a destroyed unit fades where it stood; meanwhile input waits except
+  camera moves, speed (1× / 2×) and skip (»); the camera glides to an off-screen event and back afterwards. Hot-seat:
+  ending a turn raises a full-screen curtain ("Red — your turn", the turn, own losses, enemy units destroyed, points
+  taken / lost since that side's last turn); a tap lifts it.
 - Map UI (2026-11-28, D3-3d): unit banners (CoH3 style: a 3:4 shield with a 130° point at the bottom, no outlines, dark parts
   slightly see-through; everything on it opaque; set-up, cover and action as larger outlined icons
   outside the shield, no circles) show one continuous HP line for the whole unit in the faction colour; round status icons

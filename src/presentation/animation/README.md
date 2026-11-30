@@ -8,11 +8,10 @@
 - one animation per event type: Turned, Moved, Fired, ShotHit, Ricochet, Damaged, ModelKilled, Exploded …
 - reduceMotion (skip to the end, same result)
 
-## Public API (planned, exported from `index.js`)
-- `createAnimator(clock)`
-- `play(events) → Promise`
-- `isBusy()`
-- `viewModel()`
+## Public API (exported from `index.js`)
+- `createAnimator()` → `{ push(events, before), step(ms), frame(), busy(), skip(), speed(n?) }` — done (D3-4): Moved
+  (hex by hex), Fired (shot from shooter to target, burst on a hit), UnitDestroyed (fades); time comes in through `step`
+- later: hit-stop, shake, sounds, per-weapon effects (art direction §5)
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

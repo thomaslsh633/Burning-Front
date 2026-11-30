@@ -90,7 +90,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       }
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
-    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null }) {
+    /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null }, fx = null) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
@@ -181,22 +182,42 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           ctx.beginPath(); ctx.moveTo(m.x - r, m.y - r); ctx.lineTo(m.x + r, m.y + r); ctx.moveTo(m.x + r, m.y - r); ctx.lineTo(m.x - r, m.y + r); ctx.strokeStyle = '#ff6a4a'; ctx.lineWidth = 3; ctx.stroke();
         }
       }
-      const hidden = new Set(hl.hidden);
-      const units = Object.values(state.units).filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id)).sort((a, b) => depth(a.pos) - depth(b.pos));
-      for (const u of units) {
-        const ground = centre(u.pos, elevAt(u.pos)), x = ground.x, y = ground.y - size * 0.45;   // upright token standing on its hex
+      const hidden = new Set(hl.hidden), fade = Object.fromEntries((fx?.ghosts ?? []).map(g => [g.unit.id, g.alpha]));
+      /** Where a unit is shown: its hex, or part way along the step the player is showing. → { ground, wx, wy, elev, facing } */
+      const place = u => {
+        const p = fx?.pos[u.id] ?? { from: u.pos, to: u.pos, k: 0 }, a = world(p.from), b = world(p.to), e0 = elevAt(p.from), e1 = elevAt(p.to);
+        const wx = a.x + (b.x - a.x) * p.k, wy = a.y + (b.y - a.y) * p.k, elev = e0 + (e1 - e0) * p.k;
+        return { ground: project(wx, wy, elev), wx, wy, elev, facing: p.facing ?? u.facing };
+      };
+      const ghostUnits = (fx?.ghosts ?? []).map(g => g.unit).filter(g => !state.units[g.id]);
+      const units = [...Object.values(state.units), ...ghostUnits].filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id))
+        .map(u => ({ u, at: place(u) })).sort((a, b) => a.at.ground.y - b.at.ground.y);
+      for (const { u, at } of units) {
+        const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
+        ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
         ctx.beginPath(); ctx.arc(x, y, size * 0.55, 0, 2 * Math.PI);
-        ctx.fillStyle = u.team ? teamColour(state, u.team) : '#888'; ctx.globalAlpha = u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = u.team ? teamColour(state, u.team) : '#888'; ctx.globalAlpha = alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1); ctx.fill(); ctx.globalAlpha = alpha;
         if (u.id === ui.selected) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
         if (ui.preview?.cmd?.target === u.id) { ctx.lineWidth = 3; ctx.strokeStyle = '#ffcc33'; ctx.stroke(); }
-        const a = (Math.PI / 3) * u.facing, w = world(u.pos), tip = project(w.x + size * 0.9 * Math.cos(a), w.y + size * 0.9 * Math.sin(a), elevAt(u.pos));
+        const a = (Math.PI / 3) * at.facing, tip = project(at.wx + size * 0.9 * Math.cos(a), at.wy + size * 0.9 * Math.sin(a), at.elev);
         ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
         ctx.textAlign = 'center';
         drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, bannerPx);
         if (icons[u.id]) {   // board / supply badge above the token
           ctx.beginPath(); ctx.arc(x + size * 0.55, y - size * 0.75, size * 0.32, 0, 2 * Math.PI); ctx.fillStyle = '#4aa8ff'; ctx.fill();
           ctx.fillStyle = '#fff'; ctx.font = `bold ${size * 0.4}px sans-serif`; ctx.fillText(icons[u.id] === 'supply' ? 'S' : 'B', x + size * 0.55, y - size * 0.62);
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (fx?.shot) {   // a shot in flight: a bright streak from the shooter to the target, a burst when it hits
+        const spot = id => units.find(x => x.u.id === id)?.at.ground ?? (state.units[id] ? centre(state.units[id].pos, elevAt(state.units[id].pos)) : null);
+        const A = spot(fx.shot.unit), B = fx.shot.target ? spot(fx.shot.target) : fx.shot.at && centre(fx.shot.at, elevAt(fx.shot.at)), k = fx.shot.k;
+        if (A && B) {
+          const lift = size * 0.45, head = { x: A.x + (B.x - A.x) * k, y: A.y - lift + (B.y - A.y) * k }, tail = Math.max(0, k - 0.25);
+          ctx.beginPath(); ctx.moveTo(A.x + (B.x - A.x) * tail, A.y - lift + (B.y - A.y) * tail); ctx.lineTo(head.x, head.y);
+          ctx.strokeStyle = '#FFE08A'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
+          if (fx.shot.hit && k > 0.8) { ctx.beginPath(); ctx.arc(B.x, B.y - lift, size * (0.2 + (k - 0.8) * 2.5), 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,170,60,0.85)'; ctx.fill(); }
         }
       }
       if (ui.preview?.cmd?.type === 'Move') { hexPath(ctx, ui.preview.cmd.to, size * 0.8); ctx.lineWidth = 3; ctx.strokeStyle = '#b8ffb8'; ctx.stroke(); }

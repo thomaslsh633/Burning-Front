@@ -2,5 +2,6 @@
 export { hudModel, mountHud } from './hud.js';
 export { unitCardModel, buildingModel, sheetModel, terrainModel, nameOf } from './card.js';
 export { previewModel } from './preview.js';
+export { curtainModel } from './curtain.js';
 export { trayModel, itemName } from './tray.js';
 export { unitSummary, summaryLines } from './summary.js';

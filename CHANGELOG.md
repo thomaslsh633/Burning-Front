@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — playback and turn curtain (2026-11-30)
+- Moves, shots and losses now play out on the map: units walk hex by hex, shots fly and burst, destroyed units fade.
+- While they play, 1× / 2× and skip buttons show; the camera follows events off screen and comes back.
+- Hot-seat: ending a turn shows a curtain for the next player with what they lost, destroyed and which points changed.
+
 ## rewrite — fixed-size banners, units act when produced, smooth camera (2026-11-28)
 - Banners keep their size and every mark when the map is zoomed out.
 - A unit produced this turn can move and act at once.

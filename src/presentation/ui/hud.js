@@ -10,11 +10,12 @@ import { trayModel } from './tray.js';
 const RES = ['manpower', 'munition', 'fuel'];
 
 /**
- * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, toast, next, undo } for the current
- * side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
+ * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, toast, next, undo, playback, curtain }
+ * for the current side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
+ * playback: { busy, speed } of the event player; curtain: curtain.js model or null (the page holds both).
  * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card.
  */
-export function hudModel(state, ui, data, t, actions = [], { canUndo = false } = {}) {
+export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null } = {}) {
   const side = state.match.side, team = side && state.teams[side], income = side ? netIncome(state, data, side) : {};
   return {
     top: {
@@ -29,7 +30,7 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false } =
     sheet: sheetModel(state, ui, data, t),
     tray: trayModel(ui, data, t, actions),
     toast: ui.message ?? null,
-    undo: canUndo,
+    undo: canUndo && !playback.busy, playback, curtain,
     next: side ? Object.values(state.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED').length : 0,
   };
 }
@@ -44,9 +45,13 @@ export function mountHud(root, { onIntent, t }) {
   const rotate = el(doc, 'div', 'hud-rotate', { textContent: t('ui.rotate') });
   const next = el(doc, 'button', 'btn btn-next', { onclick: tap('next'), ariaLabel: t('ui.next_unit') });
   const undo = el(doc, 'button', 'btn btn-undo', { onclick: tap('undo'), ariaLabel: t('ui.undo'), title: t('ui.undo'), textContent: '↶' });
+  const play = id => () => onIntent({ type: 'playback', id });   // the page's event player, not the controller
+  const speed = el(doc, 'button', 'btn btn-undo', { onclick: play('speed'), ariaLabel: t('ui.playback.speed'), title: t('ui.playback.speed') });
+  const skip = el(doc, 'button', 'btn btn-undo', { onclick: play('skip'), ariaLabel: t('ui.playback.skip'), title: t('ui.playback.skip'), textContent: '»' });
+  const curtain = el(doc, 'div', 'hud-curtain', { onclick: play('curtain') });
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
-  corner.append(undo, next, end);
-  root.append(top, preview, sheet, card, detail, tray, corner, toast, rotate);
+  corner.append(speed, skip, undo, next, end);
+  root.append(top, preview, sheet, card, detail, tray, corner, toast, curtain, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -98,6 +103,12 @@ export function mountHud(root, { onIntent, t }) {
       preview.hidden = !m.preview;
       if (m.preview) preview.replaceChildren(el(doc, 'div', 'card-name', { textContent: m.preview.title }), ...m.preview.lines.map(l => el(doc, 'div', 'line', { textContent: l })));
       undo.hidden = !m.undo;
+      speed.hidden = skip.hidden = !m.playback.busy;
+      speed.textContent = `${m.playback.speed}×`;
+      next.hidden = m.playback.busy;
+      curtain.hidden = !m.curtain;
+      if (m.curtain) curtain.replaceChildren(el(doc, 'div', `curtain-title side-${m.curtain.side}`, { textContent: m.curtain.title }), el(doc, 'div', 'curtain-turn', { textContent: m.curtain.turn }),
+        ...m.curtain.lines.map(l => el(doc, 'div', 'line', { textContent: l })), el(doc, 'div', 'curtain-tap', { textContent: m.curtain.tap }));
       tray.replaceChildren(...m.tray.groups.flatMap((g, i) => [...(i ? [el(doc, 'b', 'tile-sep')] : []), ...g.map(tile)]));
       tray.hidden = !m.tray.groups.length;
       const d = m.tray.detail;

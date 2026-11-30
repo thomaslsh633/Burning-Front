@@ -1,6 +1,15 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "ui.curtain.title": "{side} 차례",
+    "ui.curtain.lost": "잃은 부대: {list}",
+    "ui.curtain.killed": "격파: {list}",
+    "ui.curtain.points_won": "점령한 거점: {n}",
+    "ui.curtain.points_lost": "잃은 거점: {n}",
+    "ui.curtain.quiet": "지난 차례 이후 변화 없음",
+    "ui.curtain.tap": "탭하여 계속",
+    "ui.playback.speed": "재생 속도",
+    "ui.playback.skip": "건너뛰기",
     "ui.terrain.cost_inf": "보병 이동",
     "ui.terrain.cost_veh": "차량 이동",
     "terrain.plains": "평지",

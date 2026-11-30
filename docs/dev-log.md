@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D3-4 playback)
+- **Done:** `presentation/animation` createAnimator (Moved, Fired as one shot per volley, UnitDestroyed ghosts; step(ms),
+  speed, skip, focus); renderer draws its frame (interpolated units, fading ghosts, shot streak); board follow / restore;
+  game.js routes intents through a gate (input waits while playing, curtain eats taps), drives the player with
+  services/clock, collects events per side for the curtain (ui/curtain.js). 358 tests.
+- **Next:** D3-5 screens (title, menu, skirmish setup, pause, settings, result, AAR; autosave / resume; PWA).
+
 ## 2026-11-28 (banners, production, smooth camera)
 - **Done:** banners one size at every zoom (renderer `bannerPx`, no declutter); Produce refreshes the new unit's budget
   (SPEC §3 changed: acts at once); board eases the shown camera toward the controller's (yaw and zoom), keeping the
