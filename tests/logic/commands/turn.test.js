@@ -24,7 +24,7 @@ const types = events => events.map(e => e.type);
 test('phase order: hooks follow the axis order at turn start and its reverse at turn end; SPEC §2 side phases', () => {
   assert.deepEqual(UNIT_TURN_START.slice(0, AXES.length).map(h => h.axis), AXES);   // then non-axis hooks (cooldowns)
   assert.deepEqual(UNIT_TURN_END.slice(0, AXES.length).map(h => h.axis), [...AXES].reverse());
-  assert.deepEqual(SIDE_TURN_START.map(p => p.phase), ['strikes', 'status', 'capture', 'victory', 'income']);
+  assert.deepEqual(SIDE_TURN_START.map(p => p.phase), ['strikes', 'status', 'capture', 'mission', 'victory', 'income']);
 });
 
 test('StartMatch opens turn 1 for the first side: its units get a turn, the other side a counter', () => {

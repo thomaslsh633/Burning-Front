@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeKind, combineFiles, UNIT_KINDS } from '../src/services/data/index.js';
 import { compileMap } from '../src/logic/terrain/index.js';
+import { compileMission } from '../src/logic/mission/index.js';
 import { validate, loadContext } from './validate.js';
 import { checkGroupedFile } from './profiles.js';
 import { checkLinks, checkI18n } from './data-links.js';
@@ -96,6 +97,30 @@ export function buildMaps(rootDir, ctx, factions) {
   return { maps, errors, textKeys };
 }
 
+/**
+ * Every mission (data/missions/<id>/mission.json) checked against its schema, then compiled against its compiled map and the
+ * merged squads (logic/mission compileMission). → { missions: { id: compiled }, errors, textKeys }
+ */
+export function buildMissions(rootDir, ctx, maps, factions) {
+  const dir = path.join(rootDir, 'data/missions'), missions = {}, errors = [], textKeys = [];
+  if (!fs.existsSync(dir)) return { missions, errors, textKeys };
+  const squads = new Set(Object.values(factions).flatMap(f => Object.values(f.sbps || {}).flatMap(Object.keys)));
+  for (const id of subdirs(dir)) {
+    const def = readJson(path.join(dir, id, 'mission.json'));
+    if (!def) { errors.push(`data/missions/${id}: no mission.json`); continue; }
+    const bad = validate(ctx.schemas['mission.schema.json'], def, ctx).map(e => `mission ${id} ${e.path}: ${e.message}`);
+    if (def.id !== id) bad.push(`mission ${id}: id "${def.id}" must match the folder name`);
+    if (!maps[def.map]) bad.push(`mission ${id}: unknown map "${def.map}"`);
+    errors.push(...bad);
+    if (bad.length) continue;
+    const r = compileMission(def, maps[def.map], squads);
+    errors.push(...r.errors.map(e => `mission ${id}: ${e}`));
+    textKeys.push(...[def.name, def.briefing, ...def.objectives.map(o => o.text), ...(def.triggers ?? []).flatMap(t => t.do.map(d => d.message))].filter(Boolean));
+    missions[id] = r.mission;
+  }
+  return { missions, errors, textKeys };
+}
+
 /** Layers in merge order for one faction: base, designer, then each enabled mod. */
 export function layersFor(rootDir, faction, mods) {
   return [
@@ -157,10 +182,10 @@ export function buildData(rootDir = root) {
   out.layers = { mods: mods.map(m => ({ id: m.id, version: m.version })) };
   const text = mergeI18n(rootDir, mods, ctx);
   errors.push(...text.errors);
-  const maps = buildMaps(rootDir, ctx, out.factions);
-  errors.push(...maps.errors);
-  warnings.push(...checkI18n(out.factions, text.i18n, maps.textKeys).warnings);
-  return { out, i18n: text.i18n, maps: maps.maps, errors, warnings, overrides };
+  const maps = buildMaps(rootDir, ctx, out.factions), missions = buildMissions(rootDir, ctx, maps.maps, out.factions);
+  errors.push(...maps.errors, ...missions.errors);
+  warnings.push(...checkI18n(out.factions, text.i18n, [...maps.textKeys, ...missions.textKeys]).warnings);
+  return { out, i18n: text.i18n, maps: maps.maps, missions: missions.missions, errors, warnings, overrides };
 }
 
 const flatten = (o, pre = '') => Object.entries(o).flatMap(([k, v]) =>
@@ -178,15 +203,18 @@ function overridesReport(overrides) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
-  const { out, i18n, maps, errors, warnings, overrides } = buildData();
+  const { out, i18n, maps, missions, errors, warnings, overrides } = buildData();
   const outputs = { 'data/generated/units.json': JSON.stringify(out, null, 1) + '\n', 'data/generated/i18n.json': JSON.stringify(i18n, null, 1) + '\n',
     ...Object.fromEntries(Object.entries(maps).map(([id, m]) => [`data/generated/maps/${id}.json`, JSON.stringify(m) + '\n'])),
     // the map list for the skirmish setup screen
-    'data/generated/maps/index.json': JSON.stringify(Object.values(maps).map(m => ({ id: m.id, name: m.name, cols: m.cols, rows: m.rows })), null, 1) + '\n' };
+    'data/generated/maps/index.json': JSON.stringify(Object.values(maps).map(m => ({ id: m.id, name: m.name, cols: m.cols, rows: m.rows })), null, 1) + '\n',
+    ...Object.fromEntries(Object.entries(missions).map(([id, m]) => [`data/generated/missions/${id}.json`, JSON.stringify(m, null, 1) + '\n'])),
+    // the mission list for the mission select screen
+    'data/generated/missions/index.json': JSON.stringify(Object.values(missions).map(m => ({ id: m.id, name: m.name, map: m.map, player: m.player })), null, 1) + '\n' };
   for (const e of errors.slice(0, 40)) console.log(`error: ${e}`);
   if (errors.length > 40) console.log(`… ${errors.length - 40} more errors`);
   if (!check) {
-    fs.mkdirSync(path.join(root, 'data/generated/maps'), { recursive: true });
+    for (const d of ['maps', 'missions']) fs.mkdirSync(path.join(root, 'data/generated', d), { recursive: true });
     for (const [rel, json] of Object.entries(outputs)) fs.writeFileSync(path.join(root, rel), json);
     fs.writeFileSync(path.join(root, 'reports/overrides.md'), overridesReport(overrides));
     fs.writeFileSync(path.join(root, 'reports/data-links.md'), ['# Link warnings', '',
@@ -198,6 +226,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const stale = staleFiles.length > 0;
   const n = Object.values(out.factions).reduce((a, f) => a + Object.values(f.sbps).reduce((b, g) => b + Object.keys(g).length, 0), 0);
   console.log(`${errors.length || stale ? 'unit data has errors' : 'unit data ok'}: ${Object.keys(out.factions).length} factions, ${n} squads, ` +
-    `${overrides.length} overridden fields, ${Object.keys(maps).length} maps, ${warnings.length} link warnings${check ? '' : ' → data/generated/'}`);
+    `${overrides.length} overridden fields, ${Object.keys(maps).length} maps, ${Object.keys(missions).length} missions, ${warnings.length} link warnings${check ? '' : ' → data/generated/'}`);
   process.exit(errors.length || stale ? 1 : 0);
 }

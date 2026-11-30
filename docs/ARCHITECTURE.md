@@ -27,7 +27,7 @@ meshes (`presentation/models`).
 │  store ─▶ commands.apply ─▶ owning system ─▶ { state, events }               │
 │  state · events · fsm · hex · movement · vision · combat · crew · status      │
 │  lifecycle · capture · economy · build · skills · transport · turn            │
-│  victory · ai                                                                 │
+│  victory · mission · ai                                                       │
 └──────────────────────────────────────────────────────────────────────────────┘
           ▲ data and rng are passed in as arguments
 ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -149,7 +149,7 @@ src/
   app/
   presentation/  input  controller  render  models  animation  ui  audio  greybox (art-free debug view, stage G)
   logic/         state  store  commands  events  fsm  hex  terrain  movement  vision  combat  crew
-                 status  lifecycle  capture  economy  build  skills  transport  turn  victory  ai
+                 status  lifecycle  capture  economy  build  skills  transport  turn  victory  mission  ai
   services/      data  assets  save  storage  rng  clock  i18n
 data/            (above)
 mods/            load-order.json + one folder per mod (units overrides / new records, vocab words); see mods/README.md

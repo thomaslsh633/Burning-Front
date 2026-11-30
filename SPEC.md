@@ -32,6 +32,13 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   every command and drops the autosave when the match ends; the pause menu (≡ or Esc) resumes, saves, changes settings
   and quits to the menu. Settings: language, animation speed, reduce motion, each faction's colour. Installable as an
   app that plays offline (PWA).
+- Missions (2026-11-30, D4; `logic/mission`, data `data/missions/<id>/mission.json`): a map, both sides' factions, budgets
+  and placed units (named ones keep their ids), named areas, objectives (destroy, capture, escort, reach, hold, survive,
+  eliminate, protect; primary, secondary or hidden until a trigger), failure conditions (turn limit, no units left) and
+  triggers (when: turn N, an objective done, a unit destroyed, a team in an area, a point's owner; do: spawn units, a
+  message, set an objective, give resources). All judged at each turn start (objectives, then triggers, then the outcome):
+  the player wins when every primary objective is done (protect objectives only fail), loses when one fails. Stars: 1 the
+  win, 2 every secondary objective done, 3 also within the par turns.
 - Two players on one screen, no AI (v202).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).
@@ -58,7 +65,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   recommended: T1–T2 200 MP / 20 fuel over 2 turns, T3 300 MP / 60 fuel over 3 turns, back at 50 % HP).
 - Start resources, standard: 600 MP / 10 munitions / 20 fuel; the side moving second gets +40 MP / +10 munitions once (editable in setup) (v206).
   Larger test presets: fuel = 7 % of funds, munitions 60 (v206).
-- Turn-start order: strikes → status → capture tick → victory settlement → income (v59).
+- Turn-start order: strikes → status → capture tick → mission (objectives, triggers; mission mode, 2026-11-30) → victory settlement → income (v59).
 
 ## 3. Points, economy, production
 - A point is captured by holding its zone (VP radius 2, resource points radius 1) through turn-start ticks, never by stepping on a hex (v59).
@@ -388,7 +395,7 @@ Confirmed 2026-11-25 (rewrite):
 - Turn flow (D2-7, `logic/commands/phases.js`): `StartMatch` opens turn 1 for the first side; `EndTurn` runs the side's
   turn-end hooks (concealment, unused move / action lapse, engaged cleared without an attack, packed crews auto-emplace,
   served crew shock cleared, unengaged turrets swing back), then the next side's turn start (strikes → status → capture →
-  victory → income; status = setup / teardown timers, suppression decay, retreat walk or a fresh budget, and the other
+  mission → victory → income; status = setup / teardown timers, suppression decay, retreat walk or a fresh budget, and the other
   side's counter fire armed). Retreating units walk on by themselves at their turn start and spend that turn, unless they arrive.
 - Counter fire (D2-7, `data/balance/turn.json`): one per enemy turn; the attacked unit fires back at the attacker with every
   weapon that can reach it from where it stands (sight, range, arc, ammo), so an attack from outside its arc draws none.

@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { gameFiles, assembleGameData } from '../../src/services/data/index.js';
 
-/** root: repo root → { units, balance, rules, maps } (not frozen). */
+/** root: repo root → { units, balance, rules, maps, missions } (not frozen). */
 export function loadGameData(root) {
   const read = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
-  const mapDir = path.join(root, 'data/generated/maps');
-  const maps = Object.fromEntries(fs.readdirSync(mapDir).filter(f => f.endsWith('.json')).map(f => [path.basename(f, '.json'), read(`data/generated/maps/${f}`)]));
-  return assembleGameData(Object.fromEntries(gameFiles().map(f => [f, read(f)])), maps);
+  const all = dir => { const d = path.join(root, dir); return fs.existsSync(d) ? Object.fromEntries(fs.readdirSync(d).filter(f => f.endsWith('.json') && f !== 'index.json')
+    .map(f => [path.basename(f, '.json'), read(`${dir}/${f}`)])) : {}; };   // index.json lists them for the menus
+  return assembleGameData(Object.fromEntries(gameFiles().map(f => [f, read(f)])), all('data/generated/maps'), all('data/generated/missions'));
 }

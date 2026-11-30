@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — mission rules (2026-11-30)
+- Missions as data: map, sides, named areas, objectives (destroy, capture, escort, reach, hold, survive, eliminate,
+  protect), failure conditions, triggers (reinforcements, messages, objective changes, resources) and three stars.
+- First test mission `test_reach`; menus and deployment for missions come next.
+
 ## rewrite — construction finishes by itself (2026-11-30)
 - A site you place keeps building at the start of each of your turns while one of your units that can build it stays
   within 2 hexes; no order needed, and that unit keeps its action. The "keep working" tile is gone.

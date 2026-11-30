@@ -14,7 +14,8 @@ const control = (state, data, team) => {
   return state.points.filter(p => p.owner === team).reduce((s, p) => s + (w[kind[p.id]] ?? 0), 0);
 };
 
-const end = (state, winner, reason) => ({ state: { ...state, match: { ...state.match, over: { winner, reason } } }, events: [ev('MatchEnded', { winner, reason })] });
+/** End the match (match.over and MatchEnded); missions end through this too. */
+export const endMatch = (state, winner, reason) => ({ state: { ...state, match: { ...state.match, over: { winner, reason } } }, events: [ev('MatchEnded', { winner, reason })] });
 
 /** Capture mode settlement: the side behind on VPs bleeds tickets; at 0 tickets the match ends. */
 function settleCapture(state, data) {
@@ -41,7 +42,7 @@ function settleCapture(state, data) {
   const ta = s.teams[a].tickets, tb = s.teams[b].tickets;
   if (ta > 0 && tb > 0) return { state: s, events };
   const winner = ta <= 0 && tb <= 0 ? (vpCount(s, data, b) > va ? b : a) : ta <= 0 ? b : a;
-  const e = end(s, winner, 'tickets');
+  const e = endMatch(s, winner, 'tickets');
   return { state: e.state, events: [...events, ...e.events] };
 }
 
@@ -55,12 +56,12 @@ function settleAnnihilation(state, data, side) {
   const [a, b] = state.match.order, la = lost(a), lb = lost(b);
   if (la || lb) {
     const winner = la && lb ? side : la ? b : a;
-    return end(state, winner, winner === a ? lb : la);
+    return endMatch(state, winner, winner === a ? lb : la);
   }
   if (state.match.roundCap && state.match.turn > state.match.roundCap) {
     const value = t => unitsOf(state, t).filter(u => u.fsm.life === 'ACTIVE').reduce((s, u) => s + unitValue(u, data), 0);
     const va = value(a), vb = value(b);
-    return end(state, va === vb ? null : va > vb ? a : b, 'round_cap');
+    return endMatch(state, va === vb ? null : va > vb ? a : b, 'round_cap');
   }
   return { state, events: [] };
 }
@@ -68,5 +69,6 @@ function settleAnnihilation(state, data, side) {
 /** The victory phase of a side's turn start (SPEC §2 order: after the capture tick, before income). */
 export function settle(state, data, side) {
   if (state.match.over) return { state, events: [] };
+  if (state.match.mode === 'mission') return { state, events: [] };   // a mission ends by its objectives (logic/mission)
   return state.match.mode === 'capture' ? settleCapture(state, data) : settleAnnihilation(state, data, side);
 }

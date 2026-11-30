@@ -1,0 +1,137 @@
+{
+ "about": "D4 test mission (reach): a US patrol crosses the test front to the eastern ridge; a German screen holds the middle.",
+ "id": "test_reach",
+ "map": "test32",
+ "name": "mission.test_reach.name",
+ "briefing": "mission.test_reach.briefing",
+ "player": "blue",
+ "turn_limit": 12,
+ "par_turns": 8,
+ "sides": {
+  "blue": {
+   "faction": "american",
+   "budget": {
+    "manpower": 0,
+    "munition": 40,
+    "fuel": 0
+   },
+   "units": [
+    {
+     "id": "patrol",
+     "sbps": "riflemen_us",
+     "hex": "6,11"
+    },
+    {
+     "sbps": "riflemen_us",
+     "hex": "6,9"
+    },
+    {
+     "sbps": "hmg_30cal_us",
+     "hex": "7,10"
+    }
+   ]
+  },
+  "red": {
+   "faction": "german",
+   "units": [
+    {
+     "id": "screen_mg",
+     "sbps": "hmg_mg42_ger",
+     "hex": "17,11",
+     "facing": 3,
+     "stance": "EMPLACED"
+    },
+    {
+     "sbps": "grenadier_ger",
+     "hex": "18,13",
+     "facing": 3
+    }
+   ]
+  }
+ },
+ "areas": {
+  "ridge": [
+   "26,12",
+   "25,11",
+   "26,11",
+   "27,12",
+   "26,13",
+   "25,13",
+   "25,12"
+  ]
+ },
+ "objectives": [
+  {
+   "id": "reach_ridge",
+   "type": "reach",
+   "area": "ridge",
+   "primary": true,
+   "text": "mission.test_reach.obj.reach_ridge"
+  },
+  {
+   "id": "silence_mg",
+   "type": "destroy",
+   "targets": [
+    "screen_mg"
+   ],
+   "text": "mission.test_reach.obj.silence_mg"
+  },
+  {
+   "id": "keep_patrol",
+   "type": "protect",
+   "targets": [
+    "patrol"
+   ],
+   "primary": true,
+   "text": "mission.test_reach.obj.keep_patrol"
+  }
+ ],
+ "fail": [
+  {
+   "type": "turn_limit"
+  },
+  {
+   "type": "all_lost"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "reserve",
+   "when": {
+    "turn": 4
+   },
+   "do": [
+    {
+     "team": "red",
+     "spawn": [
+      {
+       "sbps": "grenadier_ger",
+       "hex": "24,12",
+       "facing": 3
+      }
+     ]
+    },
+    {
+     "message": "mission.test_reach.msg.reserve"
+    }
+   ]
+  },
+  {
+   "id": "mg_down",
+   "when": {
+    "objective_done": "silence_mg"
+   },
+   "do": [
+    {
+     "message": "mission.test_reach.msg.mg_down"
+    },
+    {
+     "team": "blue",
+     "resources": {
+      "munition": 30
+     }
+    }
+   ]
+  }
+ ]
+}

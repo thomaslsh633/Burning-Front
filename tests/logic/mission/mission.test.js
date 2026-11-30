@@ -1,0 +1,69 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { compileMission, startMission, missionTick, missionStars } from '../../../src/logic/mission/index.js';
+import { apply } from '../../../src/logic/commands/index.js';
+import { createRng } from '../../../src/services/rng/index.js';
+import { gameData } from '../../helpers/game-data.js';
+import { assertOwnsOnly } from '../../helpers/ownership.js';
+
+const data = gameData(), mission = data.missions.test_reach;
+const squads = new Set(Object.keys(data.units.sbps));
+const place = (s, id, hex) => ({ ...s, units: { ...s.units, [id]: { ...s.units[id], pos: hex } } });
+const without = (s, id) => { const units = { ...s.units }; delete units[id]; return { ...s, units }; };
+const atTurn = (s, turn) => ({ ...s, match: { ...s.match, turn } });
+
+test('compile: areas become hex lists; unknown squads, areas, units and missing fields are reported', () => {
+  const { mission: m, errors } = compileMission({ ...mission, areas: { ridge: { hex: '26,12', radius: 1 } } }, data.maps.test32, squads);
+  assert.deepEqual(errors, []);
+  assert.equal(m.areas.ridge.length, 7);
+  const bad = compileMission({ ...mission, sides: { ...mission.sides, red: { faction: 'german', units: [{ sbps: 'nope_ger', hex: '99,1' }] } },
+    objectives: [{ id: 'a', type: 'escort', area: 'nowhere', text: 'x', primary: true }, { id: 'b', type: 'destroy', targets: ['ghost'], text: 'x' }],
+    triggers: [{ id: 't', when: { area: 'ridge' }, do: [{ spawn: [{ sbps: 'grenadier_ger', hex: '1,1' }] }] }] }, data.maps.test32, squads).errors;
+  for (const e of ['unknown squad "nope_ger"', 'off the map', 'escort needs unit', 'unknown area "nowhere"', 'unknown unit "ghost"', 'area / point needs a team', 'spawn / resources need a team'])
+    assert.ok(bad.some(x => x.includes(e)), e);
+});
+
+test('start: mission mode, the player first, budgets as resources, named units keep their ids', () => {
+  const s = startMission(mission, data, 1);
+  assert.deepEqual([s.match.mode, s.match.order, s.teams.blue.faction, s.teams.blue.resources.munition], ['mission', ['blue', 'red'], 'american', 40]);
+  assert.equal(s.units.patrol.sbps, 'riflemen_us');
+  assert.equal(s.units.screen_mg.fsm.stance, 'EMPLACED');
+  assert.deepEqual(s.mission, { id: 'test_reach', objectives: { reach_ridge: 'active', silence_mg: 'active', keep_patrol: 'active' }, fired: [] });
+});
+
+test('reaching the ridge wins; stars for the secondary objective and par turns', () => {
+  const s0 = atTurn(startMission(mission, data, 1), 3), there = place(s0, 'patrol', { c: 26, r: 12 });
+  const won = missionTick(there, data);
+  assert.deepEqual(won.state.match.over, { winner: 'blue', reason: 'objectives' });
+  assert.ok(won.events.some(e => e.type === 'ObjectiveChanged' && e.objective === 'reach_ridge' && e.status === 'done'));
+  assert.equal(missionStars(won.state, mission), 2, 'the win and par turns; the machine gun still stands');
+  const all = missionTick(without(place(s0, 'patrol', { c: 26, r: 12 }), 'screen_mg'), data);
+  assert.equal(missionStars(all.state, mission), 3);
+  assertOwnsOnly('mission', there, won.state);
+});
+
+test('losing: the protected patrol gone, the turn limit, no units left', () => {
+  const s0 = startMission(mission, data, 1);
+  assert.deepEqual(missionTick(without(s0, 'patrol'), data).state.match.over, { winner: 'red', reason: 'objective_failed' });
+  assert.deepEqual(missionTick(atTurn(s0, 13), data).state.match.over, { winner: 'red', reason: 'turn_limit' });
+  assert.equal(missionStars(missionTick(atTurn(s0, 13), data).state, mission), 0);
+  assert.equal(missionTick(atTurn(s0, 12), data).state.match.over, null, 'turn 12 is still in time');
+});
+
+test('triggers: a reserve at turn 4 (spawn, message), once; a destroyed target fires a gift of munitions', () => {
+  const s0 = startMission(mission, data, 1);
+  const t4 = missionTick(atTurn(s0, 4), data);
+  const spawned = Object.values(t4.state.units).filter(u => u.team === 'red').length - Object.values(s0.units).filter(u => u.team === 'red').length;
+  assert.equal(spawned, 1);
+  assert.ok(t4.events.some(e => e.type === 'MissionMessage' && e.key === 'mission.test_reach.msg.reserve'));
+  assert.equal(missionTick(t4.state, data).events.filter(e => e.type === 'UnitCreated').length, 0, 'fired once');
+  const gift = missionTick(without(s0, 'screen_mg'), data);
+  assert.equal(gift.state.mission.objectives.silence_mg, 'done');
+  assert.equal(gift.state.teams.blue.resources.munition, 70);
+});
+
+test('the mission phase runs at each turn start through EndTurn', () => {
+  const s0 = place(startMission(mission, data, 1), 'patrol', { c: 26, r: 12 });
+  let r = apply(s0, { type: 'StartMatch', side: null }, data, createRng(1));
+  assert.deepEqual(r.state.match.over, { winner: 'blue', reason: 'objectives' });
+});

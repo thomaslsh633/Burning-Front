@@ -1,6 +1,13 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "mission.test_reach.name": "Test: Reach the Ridge",
+    "mission.test_reach.briefing": "Take the patrol across the front to the eastern ridge. A German machine gun screens the middle.",
+    "mission.test_reach.obj.reach_ridge": "Reach the eastern ridge",
+    "mission.test_reach.obj.silence_mg": "Silence the machine gun (optional)",
+    "mission.test_reach.obj.keep_patrol": "Keep the patrol alive",
+    "mission.test_reach.msg.reserve": "Enemy reserve moving up to the ridge!",
+    "mission.test_reach.msg.mg_down": "Machine gun silenced. Ammunition coming up.",
     "ui.faction.british_africa": "British (North Africa)",
     "ui.menu.continue": "Continue",
     "ui.menu.tap_to_start": "Tap to start",

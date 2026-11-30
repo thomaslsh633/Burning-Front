@@ -19,6 +19,8 @@ export const EVENT = Object.freeze(Object.fromEntries([
   'FeatureDamaged', 'FeatureDestroyed', 'StructureCollapsed', 'StructureRebuilding', 'StructureRebuilt', 'WreckPlaced', 'Crushed', 'SmokeLaid', 'Resupplied',
   // points and economy
   'PointProgress', 'PointNeutralised', 'PointCaptured', 'IncomeReceived', 'UpkeepPaid', 'TicketsLost', 'UnitProduced',
+  // missions
+  'ObjectiveChanged', 'MissionMessage',
 ].map(n => [n, n])));
 
 /** Build an event; an unknown type throws, so a typo fails its test. */

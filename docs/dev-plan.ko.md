@@ -122,7 +122,15 @@ Claude 세션 하나에 작업 하나가 원칙입니다. 작업마다 "시스�
 5. ✅ `app` + PWA: `game.html`, 매니페스트, 서비스 워커(오프라인), `dist/web` 빌드 스크립트(`npm run build:web`), GitHub Pages 배포(`.github/workflows/pages.yml`; 저장소 설정에서 Pages 원본을 GitHub Actions로 한 번 지정).
 6. ✅ 관문(2026-11-30 웹 시험 통과): 32×24 시험 지도(✅ `test32`), 프레임 측정 도구(✅ `tools/greybox/fps.js`), 휴대폰 에뮬레이션 리허설(✅ `tools/greybox/phone.js` → `reports/greybox/phone.md`), 휴대폰에서 1 대 1 승점전 한 판(사용자 확인, 점검표 `docs/d3-gate.md`).
 
-D4 이후 단계의 세부 작업은 각 단계 시작 때 같은 방식으로 나눕니다.
+**D4 미션 시스템** (2026-11-30 분할; 적 AI는 D5 — D4의 적은 차례를 넘기고 반격·경계 사격만 합니다)
+
+1. ✅ 미션 데이터: 형식(`data/missions/<id>/mission.json`, 스키마 `mission.schema.json`), `build:data`에서 참조 검사·컴파일(`data/generated/missions/`), 시험 미션 `test_reach`.
+2. ✅ `logic/mission`: 목표 8종(파괴·점령·호위·도달·사수·생존·섬멸·보호), 실패 조건(턴 제한·전멸), 트리거(턴·목표 완료·파괴·지역 진입·거점 소유 → 증원·메시지·목표 변경·자원), 별 3개, 턴 시작 `mission` 단계.
+3. 배치 단계: 예산, 허용 유닛, 배치 지역에 사서 놓기, 배치 완료 명령.
+4. 화면: 미션 선택, 브리핑(지도·목표·예산), 전투 중 목표 패널, 트리거 메시지, 미션 결과(별).
+5. 시험 미션 3개(도달·사수·호위)를 처음부터 끝까지 플레이(리허설 도구).
+
+D5 이후 단계의 세부 작업은 각 단계 시작 때 같은 방식으로 나눕니다.
 
 ## 6. 아트·사운드 제작 방식 (Claude + 무료 에셋)
 

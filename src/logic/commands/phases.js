@@ -15,6 +15,7 @@ import { distance } from '../hex/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
 import { chain, ifUnit, overwatchStep, finishSite } from './steps.js';
 import * as build from '../build/index.js';
+import * as mission from '../mission/index.js';
 
 /**
  * A retreating unit walks on toward its rally point (×1.6 move, SPEC §4); enemy overwatch may fire. Its turn is spent,
@@ -75,6 +76,7 @@ export const SIDE_TURN_START = Object.freeze([
     x => eachUnit(x, d, rng, enemyOf(x, x.match.side), [{ run: (y, dd, r, id) => turn.armCounter(y, id, dd) }]),
   ]) },
   { phase: 'capture', run: (s, d) => capture.captureTick(s, d, s.match.side) },
+  { phase: 'mission', run: (s, d) => mission.missionTick(s, d) },
   { phase: 'victory', run: (s, d) => victory.settle(s, d, s.match.side) },
   { phase: 'income', run: (s, d) => chain(s, [x => economy.collectIncome(x, d, x.match.side), x => economy.researchTick(x, d, x.match.side)]) },
 ]);

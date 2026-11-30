@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D4-1, D4-2 missions)
+- **Done:** D4 split into 5 tasks (dev-plan §5). Mission data format + schema, `build:data` compiles and checks missions
+  (`buildMissions`, `data/generated/missions/` + index), game data loads `missions` (and no longer loads the maps index as
+  a map). `logic/mission`: compileMission, startMission, missionTick (phase `mission` after capture), missionStars;
+  victory exports endMatch and leaves mission mode alone; events ObjectiveChanged, MissionMessage. Test mission
+  `test_reach`. 368 tests.
+- **Next:** D4-3 deployment phase.
+
 ## 2026-11-30 (construction fix; D3 passed)
 - **Done:** user report: buildings never finished. The work needed a manual Build { site } every turn (a tray tile named
   only after the structure). Now the site's turn start (UNIT_TURN_START life hook, `build.hasBuilder`) adds the work while

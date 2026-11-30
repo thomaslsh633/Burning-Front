@@ -14,7 +14,7 @@ const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }
 
 export function webFiles() {
   return ['game.html', 'manifest.webmanifest', 'sw.js', ...walk('icons'), ...['app', 'logic', 'presentation', 'services'].flatMap(d => walk(`src/${d}`)),
-    ...gameFiles(), 'data/generated/i18n.json', ...walk('data/generated/maps')];
+    ...gameFiles(), 'data/generated/i18n.json', ...walk('data/generated/maps'), ...walk('data/generated/missions')];
 }
 
 /** Write dist/web. → { files, bytes } */

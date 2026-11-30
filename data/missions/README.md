@@ -1,0 +1,19 @@
+# data/missions/
+
+One folder per mission: `data/missions/<id>/mission.json` (schema `data/schema/mission.schema.json`, design
+`docs/game-design.md` §6, rules `src/logic/mission`). `npm run build:data` checks every reference and compiles each mission
+into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` for the menus.
+
+| Field | Form | Notes |
+| --- | --- | --- |
+| `id`, `map` | ids | `id` = folder name; `map` a map in `data/maps` |
+| `name`, `briefing` | i18n keys | text in `data/i18n/*.json` |
+| `player` | `blue` \| `red` | the side the player commands; it moves first |
+| `turn_limit`, `par_turns` | turns | lost after `turn_limit`; the third star for a win within `par_turns` |
+| `sides.<team>` | `{ faction, budget?, allowed?, deploy?, units? }` | `units`: `[{ id?, sbps, hex, facing?, stance? }]`; an `id` names a unit for objectives and triggers; `budget`, `allowed`, `deploy` (an area) are for the deployment phase (D4-3) |
+| `areas.<id>` | `{ hexes }` or `{ hex, radius }` | used by objectives, triggers and deployment |
+| `objectives` | `[{ id, type, text, primary?, hidden?, … }]` | `destroy { targets }` · `capture { point \| area }` · `escort { unit, area }` · `reach { area, units? }` · `hold { area, until }` · `survive { until, units? }` · `eliminate` · `protect { targets }` |
+| `fail` | `[{ type: turn_limit \| all_lost }]` | a failed primary objective always loses |
+| `triggers` | `[{ id, when, do }]` | when (all must hold): `turn`, `objective_done`, `destroyed`, `area` + `team`, `point` + `team`; do: `{ team, spawn: [unit] }`, `{ message }`, `{ objective, set }`, `{ team, resources }`; each fires once |
+
+Missions: `test_reach` (D4 test: reach the ridge, a secondary machine gun, a protected patrol, a reserve at turn 4).
