@@ -6,14 +6,23 @@
 <meta name="theme-color" content="#23272B">
 <title>Burning Front</title>
 <link rel="stylesheet" href="src/presentation/ui/hud.css">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
 <div id="board"><canvas id="map"></canvas></div>
 <div id="hud"></div>
+<link rel="manifest" href="manifest.webmanifest">
 <script type="module">
   import { bootGame } from './src/app/game.js';
-  // window.game: the store and controller, for testing
-  bootGame(document).then(g => { window.game = g; }).catch(e => { document.getElementById('hud').textContent = `error: ${e.message}`; });
+  import { bootMenu } from './src/app/menu.js';
+  // a battle when the URL sets one up (?map=… or ?resume=…), otherwise the menus; window.game: the battle, for testing
+  const q = new URLSearchParams(location.search), battle = q.has('map') || q.has('resume');
+  (battle ? bootGame(document) : bootMenu(document)).then(g => { window.game = g; }).catch(e => {
+    const hud = document.getElementById('hud'), back = Object.assign(document.createElement('a'), { href: 'game.html', textContent: '↩' });
+    hud.replaceChildren(Object.assign(document.createElement('p'), { className: 'menu-note', textContent: `error: ${e.message} ` }), back);
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});   // offline play (PWA)
 </script>
 </body>
 </html>

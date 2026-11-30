@@ -1,8 +1,10 @@
 // Shared boot for the browser pages (greybox.html, game.html): fetch the game data, start a 1v1 from URL options and make
 // the store. Wiring only, no rules. URL options: ?map=…&blue=american&red=german&mode=capture&seed=1&unlock=all (testing:
-// every research / doctrine unlock held)
+// every research / doctrine unlock held), or ?resume=<slot> to continue a saved game (D3-5).
 import { gameFiles, assembleGameData } from '../services/data/index.js';
 import { createRng } from '../services/rng/index.js';
+import { createStorage } from '../services/storage/index.js';
+import { createSaves } from '../services/save/index.js';
 import { createStore } from '../logic/store/index.js';
 import { createMatch } from '../logic/state/index.js';
 import { createRenderer } from '../presentation/render/index.js';
@@ -10,14 +12,20 @@ import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 
+/** The page's storage and its save slots (services/storage, services/save). */
+export const appStorage = () => createStorage('burning_front');
+export const appSaves = () => createSaves(appStorage());
+
 /** → { data, store, opt } */
 export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const q = new URLSearchParams(doc.location.search), opt = k => q.get(k), get = fetchJson(root);
-  const map = opt('map') ?? defaultMap;
+  const saved = opt('resume') ? appSaves().load(opt('resume')) : null;
+  if (opt('resume') && !saved) throw new Error(`no saved game "${opt('resume')}"`);
+  const map = saved?.state.map.id ?? opt('map') ?? defaultMap;
   const files = Object.fromEntries(await Promise.all(gameFiles().map(async f => [f, await get(f)])));
   const data = assembleGameData(files, { [map]: await get(`data/generated/maps/${map}.json`) });
   const resources = { manpower: 600, munition: 10, fuel: 20 }, unlocks = opt('unlock') === 'all' ? ['all'] : [];
-  const state = createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1),
+  const state = saved?.state ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1),
     teams: { blue: { faction: opt('blue') ?? 'american', resources, unlocks }, red: { faction: opt('red') ?? 'german', resources, unlocks } } }, data);
   return { data, store: createStore(state, data, { rngFrom: s => createRng({ state: s }), freeze: true }), opt };
 }

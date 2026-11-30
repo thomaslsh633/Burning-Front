@@ -20,6 +20,8 @@
   abilities in the primary tray, categories (weapons, build, rotate, emplace, production, research) behind a button with a
   back tile; groups with a coloured bottom edge, cost badge, cooldown / turns line, lock or dim when refused; two-tap
   (rotation tiles one tap). Glyph icons until the SVG set (D7).
+- `previewModel` (preview.js), `curtainModel` (curtain.js), `resultModel` (result.js), `mountMenu` (menu.js),
+  `DEFAULT_SETTINGS` / `withDefaults` / `mountSettings` (settings.js) — D3-3e to D3-5
 - `unitSummary`, `summaryLines` (summary.js): a unit as role, vs infantry, vs armour, best range (card and tray detail).
 
 ## May import

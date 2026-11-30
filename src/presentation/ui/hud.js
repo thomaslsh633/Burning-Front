@@ -5,6 +5,7 @@
 import { netIncome } from '../../logic/economy/index.js';
 import { unitCardModel, buildingModel, sheetModel, terrainModel } from './card.js';
 import { previewModel } from './preview.js';
+import { mountSettings } from './settings.js';
 import { trayModel } from './tray.js';
 
 const RES = ['manpower', 'munition', 'fuel'];
@@ -12,10 +13,11 @@ const RES = ['manpower', 'munition', 'fuel'];
 /**
  * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, toast, next, undo, playback, curtain }
  * for the current side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
- * playback: { busy, speed } of the event player; curtain: curtain.js model or null (the page holds both).
+ * playback: { busy, speed } of the event player; curtain: curtain.js model or null; pause: { settings } while the pause
+ * menu is open, else null; result: result.js model once the match is over; notice: a page message for the toast.
  * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card.
  */
-export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null } = {}) {
+export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null, pause = null, result = null, notice = null } = {}) {
   const side = state.match.side, team = side && state.teams[side], income = side ? netIncome(state, data, side) : {};
   return {
     top: {
@@ -29,8 +31,8 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false, pl
     preview: previewModel(state, ui, data, t),
     sheet: sheetModel(state, ui, data, t),
     tray: trayModel(ui, data, t, actions),
-    toast: ui.message ?? null,
-    undo: canUndo && !playback.busy, playback, curtain,
+    toast: notice ?? ui.message ?? null,
+    undo: canUndo && !playback.busy, playback, curtain, pause, result,
     next: side ? Object.values(state.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED').length : 0,
   };
 }
@@ -49,9 +51,13 @@ export function mountHud(root, { onIntent, t }) {
   const speed = el(doc, 'button', 'btn btn-undo', { onclick: play('speed'), ariaLabel: t('ui.playback.speed'), title: t('ui.playback.speed') });
   const skip = el(doc, 'button', 'btn btn-undo', { onclick: play('skip'), ariaLabel: t('ui.playback.skip'), title: t('ui.playback.skip'), textContent: '»' });
   const curtain = el(doc, 'div', 'hud-curtain', { onclick: play('curtain') });
+  const page = (id, extra = {}) => () => onIntent({ type: 'page', id, ...extra });   // pause menu and result: the page's own
+  const menu = el(doc, 'button', 'btn btn-menu', { onclick: page('pause'), ariaLabel: t('ui.menu'), title: t('ui.menu'), textContent: '≡' });
+  const pause = el(doc, 'div', 'hud-curtain hud-pause'), result = el(doc, 'div', 'hud-curtain hud-result');
+  let pauseOpen = false;
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
   corner.append(speed, skip, undo, next, end);
-  root.append(top, preview, sheet, card, detail, tray, corner, toast, curtain, rotate);
+  root.append(top, preview, sheet, card, detail, tray, corner, toast, curtain, pause, result, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -93,7 +99,7 @@ export function mountHud(root, { onIntent, t }) {
     update(m) {
       const res = el(doc, 'button', 'btn-text', { onclick: tap('sheet:income') });
       res.append(...m.top.resources.map(r => el(doc, 'span', 'res', { textContent: `${r.label} ${r.value} ${r.income >= 0 ? '+' : ''}${r.income}` })));
-      top.replaceChildren(el(doc, 'span', `turn side-${m.top.side}`, { textContent: `${m.top.turn} · ${m.top.sideLabel}` }), res,
+      top.replaceChildren(menu, el(doc, 'span', `turn side-${m.top.side}`, { textContent: `${m.top.turn} · ${m.top.sideLabel}` }), res,
         el(doc, 'button', 'btn-text vp', { onclick: tap('sheet:vp'), textContent: `${m.top.vp.label} ${m.top.vp.blue} : ${m.top.vp.red}` }));
       sheet.hidden = !m.sheet;
       if (m.sheet) { sheet.replaceChildren(head(m.sheet.title), ...m.sheet.rows.map(r => row(r.label, r.value, r.team ? `side-${r.team}` : ''))); sheet.onclick = tap(`sheet:${m.sheet.kind}`); }
@@ -107,6 +113,27 @@ export function mountHud(root, { onIntent, t }) {
       speed.textContent = `${m.playback.speed}×`;
       next.hidden = m.playback.busy;
       curtain.hidden = !m.curtain;
+      pause.hidden = !m.pause;
+      if (m.pause && !pauseOpen) {   // built once per opening, so a settings form keeps its state while it is changed
+        const box = el(doc, 'div', 'set-box');
+        mountSettings(box, { t, settings: m.pause.settings, onChange: s => onIntent({ type: 'page', id: 'settings', settings: s }) });
+        const plate = el(doc, 'div', 'menu-plate plate');
+        plate.append(el(doc, 'h2', 'menu-head', { textContent: t('ui.menu') }),
+          ...[['resume', 'ui.menu.resume'], ['save', 'ui.menu.save'], ['quit', 'ui.menu.quit']].map(([id, key]) => el(doc, 'button', 'btn menu-btn', { textContent: t(key), onclick: page(id) })),
+          el(doc, 'h2', 'menu-head', { textContent: t('ui.settings') }), box);
+        pause.replaceChildren(plate);
+      }
+      pauseOpen = !!m.pause;
+      result.hidden = !m.result;
+      if (m.result) {
+        const plate = el(doc, 'div', 'menu-plate plate'), r = m.result;
+        plate.append(el(doc, 'h1', `menu-title side-${r.winner}`, { textContent: r.title }), el(doc, 'div', 'curtain-turn', { textContent: `${r.reason} · ${r.turns}` }),
+          el(doc, 'div', 'aar', {}));
+        plate.lastChild.append(...r.sides.map(x => { const d = el(doc, 'div', 'aar-side'); d.append(el(doc, 'div', `card-name side-${x.side}`, { textContent: x.label }),
+            ...[['produced', x.produced], ['lost', x.lost], ['destroyed', x.destroyed], ['points', x.points], ['mvp', x.mvp]].map(([k, v]) => row(t(`ui.result.${k}`), String(v), 'num'))); return d; }));
+        plate.append(el(doc, 'button', 'btn menu-btn', { textContent: r.back, onclick: page('quit') }));
+        result.replaceChildren(plate);
+      }
       if (m.curtain) curtain.replaceChildren(el(doc, 'div', `curtain-title side-${m.curtain.side}`, { textContent: m.curtain.title }), el(doc, 'div', 'curtain-turn', { textContent: m.curtain.turn }),
         ...m.curtain.lines.map(l => el(doc, 'div', 'line', { textContent: l })), el(doc, 'div', 'curtain-tap', { textContent: m.curtain.tap }));
       tray.replaceChildren(...m.tray.groups.flatMap((g, i) => [...(i ? [el(doc, 'b', 'tile-sep')] : []), ...g.map(tile)]));

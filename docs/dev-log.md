@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D3-5 screens)
+- **Done:** ui/menu.js (title, main, skirmish setup, load, settings), ui/settings.js (withDefaults, mountSettings),
+  ui/result.js (result + AAR); HUD pause menu (≡ / Esc) and result plate; app/menu.js bootMenu; game.html picks menu
+  or battle by URL (?map= / ?resume=); boot.js resume from a save slot; game.js autosave after every command, manual
+  save, settings applied (speed, reduce motion, colours), result on MatchEnded; maps index from build:data; PWA
+  (manifest, network-first service worker, icons). 360 tests.
+- **Next:** D3-6 gate (phone match, usability check).
+
 ## 2026-11-30 (D3-4 playback)
 - **Done:** `presentation/animation` createAnimator (Moved, Fired as one shot per volley, UnitDestroyed ghosts; step(ms),
   speed, skip, focus); renderer draws its frame (interpolated units, fading ghosts, shot streak); board follow / restore;

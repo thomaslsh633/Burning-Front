@@ -154,3 +154,23 @@ test('D3-4: turn curtain lists losses, kills and points since the side last ende
   const m = hudModel(state, { camera: { yaw: 45, zoom: 1 } }, data, t, [], { canUndo: true, playback: { busy: true, speed: 2 }, curtain: c });
   assert.deepEqual([m.undo, m.playback.speed, m.curtain.side], [false, 2, 'blue']);
 });
+
+test('D3-5: result and after-action report from the final state and the logged events', async () => {
+  const { resultModel } = await import('../../../src/presentation/ui/index.js');
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 5) }]);
+  const state = { ...s0, match: { ...s0.match, turn: 7, over: { winner: 'blue', reason: 'annihilation' } }, units: { ...s0.units, u1: { ...s0.units.u1, xp: 200, rank: 1 } } };
+  const log = [{ type: 'UnitProduced', team: 'blue' }, { type: 'UnitProduced', team: 'blue' }, { type: 'UnitDestroyed', team: 'red' }, { type: 'UnitDestroyed', team: 'blue' }];
+  const r = resultModel(state, log, t);
+  assert.deepEqual([r.winner, r.sides.map(x => [x.side, x.produced, x.lost, x.destroyed])], ['blue', [['blue', 2, 1, 1], ['red', 0, 1, 1]]]);
+  assert.match(r.sides[0].mvp, /Riflemen/);
+  assert.equal(r.sides[1].mvp, '—', 'no experience: no MVP');
+  assert.equal(resultModel({ ...state, match: { ...state.match, over: { winner: null, reason: 'round_cap' } } }, [], t).winner, null);
+});
+
+test('D3-5: stored settings are read over the defaults; damaged entries cannot break the page', async () => {
+  const { withDefaults, DEFAULT_SETTINGS } = await import('../../../src/presentation/ui/index.js');
+  assert.deepEqual(withDefaults(null), { ...DEFAULT_SETTINGS });
+  assert.deepEqual(withDefaults({ lang: 'ko', speed: 2, reduceMotion: true, colours: { british: '#112233', german: 'red', nope: '#000000' }, junk: 1 }),
+    { lang: 'ko', speed: 2, reduceMotion: true, colours: { british: '#112233' } });
+  assert.deepEqual(withDefaults({ lang: 'fr', speed: 9 }), { ...DEFAULT_SETTINGS });
+});

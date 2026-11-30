@@ -180,7 +180,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const check = process.argv.includes('--check');
   const { out, i18n, maps, errors, warnings, overrides } = buildData();
   const outputs = { 'data/generated/units.json': JSON.stringify(out, null, 1) + '\n', 'data/generated/i18n.json': JSON.stringify(i18n, null, 1) + '\n',
-    ...Object.fromEntries(Object.entries(maps).map(([id, m]) => [`data/generated/maps/${id}.json`, JSON.stringify(m) + '\n'])) };
+    ...Object.fromEntries(Object.entries(maps).map(([id, m]) => [`data/generated/maps/${id}.json`, JSON.stringify(m) + '\n'])),
+    // the map list for the skirmish setup screen
+    'data/generated/maps/index.json': JSON.stringify(Object.values(maps).map(m => ({ id: m.id, name: m.name, cols: m.cols, rows: m.rows })), null, 1) + '\n' };
   for (const e of errors.slice(0, 40)) console.log(`error: ${e}`);
   if (errors.length > 40) console.log(`… ${errors.length - 40} more errors`);
   if (!check) {

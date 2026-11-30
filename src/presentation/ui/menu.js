@@ -1,0 +1,57 @@
+// Menu screens (D3-5, docs/ui-ux-plan.md §3): Title (tap to start; Continue when an autosave exists) → Main menu
+// (Skirmish, Load, Settings; Campaign locked until D8) → Skirmish setup (map, mode, each side's faction, seed) / Load
+// (saved games with turn and sides) / Settings (settings.js). The page starts or loads a battle from what this reports.
+// DOM with textContent only; holds no game state.
+import { mountSettings } from './settings.js';
+import { nameOf } from './card.js';
+
+const FACTIONS = ['american', 'british', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'];
+
+/**
+ * root: the screen layer. maps: [{ id, name, cols, rows }]; saves: [{ slot, meta }]; storageOk: false shows that
+ * saving is off. onStart({ map, mode, blue, red, seed }), onLoad(slot), onSettings(settings). → { show(screen) }
+ */
+export function mountMenu(root, { t, maps, saves, settings, storageOk, onStart, onLoad, onSettings }) {
+  const doc = root.ownerDocument, el = (tag, cls, attrs = {}) => Object.assign(doc.createElement(tag), { className: cls }, attrs);
+  const button = (text, onclick, extra = {}) => el('button', 'btn menu-btn', { textContent: text, onclick, ...extra });
+  const savedLine = s => `${t(`ui.menu.slot.${s.slot}`)} · ${t('ui.turn', { n: s.meta.turn ?? 0 })} · ${[s.meta.blue, s.meta.red].map(f => t(`ui.faction.${f}`)).join(' vs ')}`;
+  const auto = saves.find(s => s.slot === 'auto');
+  const screens = {
+    title: () => [el('h1', 'menu-title', { textContent: 'Burning Front' }),
+      ...(auto ? [button(`${t('ui.menu.continue')} — ${savedLine(auto)}`, () => onLoad('auto'))] : []),
+      button(t('ui.menu.tap_to_start'), () => show('main')),
+      ...(storageOk ? [] : [el('p', 'menu-note', { textContent: t('ui.menu.no_storage') })])],
+    main: () => [el('h2', 'menu-head', { textContent: t('ui.menu') }),
+      button(t('ui.menu.campaign'), null, { disabled: true, title: t('ui.menu.locked') }),
+      button(t('ui.menu.skirmish'), () => show('skirmish')),
+      button(t('ui.menu.load'), () => show('load'), { disabled: !saves.length }),
+      button(t('ui.settings'), () => show('settings'))],
+    skirmish() {
+      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', seed: 1 };
+      const select = (key, options) => {
+        const s = el('select', '', { onchange: () => { pick[key] = s.value; } });
+        s.append(...options.map(([v, text]) => el('option', '', { value: v, textContent: text, selected: v === pick[key] })));
+        return s;
+      };
+      const row = (label, control) => { const r = el('label', 'set-row'); r.append(el('span', '', { textContent: label }), control); return r; };
+      const seed = el('input', '', { type: 'number', min: 1, value: pick.seed, onchange: () => { pick.seed = Math.max(1, Math.floor(Number(seed.value)) || 1); } });
+      return [el('h2', 'menu-head', { textContent: t('ui.menu.skirmish') }),
+        row(t('ui.menu.map'), select('map', maps.map(m => [m.id, nameOf(t, m.name, m.id)]))),
+        row(t('ui.menu.mode'), select('mode', MODES.map(m => [m, t(`ui.menu.mode.${m}`)]))),
+        row(t('ui.side.blue'), select('blue', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
+        row(t('ui.side.red'), select('red', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
+        row(t('ui.menu.seed'), seed),
+        button(t('ui.menu.start'), () => onStart({ ...pick })), back()];
+    },
+    load: () => [el('h2', 'menu-head', { textContent: t('ui.menu.load') }), ...saves.map(s => button(savedLine(s), () => onLoad(s.slot))), back()],
+    settings() {
+      const box = el('div', 'set-box');
+      mountSettings(box, { t, settings, onChange: s => { settings = s; onSettings(s); } });
+      return [el('h2', 'menu-head', { textContent: t('ui.settings') }), box, back()];
+    },
+  };
+  const back = () => button(t('ui.menu.back'), () => show('main'));
+  function show(screen) { const page = el('div', 'screen'), plate = el('div', 'menu-plate plate'); plate.append(...screens[screen]()); page.append(plate); root.replaceChildren(page); }
+  show('title');
+  return { show };
+}

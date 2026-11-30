@@ -5,3 +5,6 @@ export { previewModel } from './preview.js';
 export { curtainModel } from './curtain.js';
 export { trayModel, itemName } from './tray.js';
 export { unitSummary, summaryLines } from './summary.js';
+export { resultModel } from './result.js';
+export { DEFAULT_SETTINGS, withDefaults, mountSettings } from './settings.js';
+export { mountMenu } from './menu.js';

@@ -69,6 +69,16 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
   padding: 24px; background: var(--gunmetal); text-align: center; }
 .curtain-title { font: 800 34px var(--font); } .curtain-turn { font: 700 18px var(--font-num); color: var(--ink-dim); margin-bottom: 12px; }
 .hud-curtain .line { font: 600 16px var(--font); } .curtain-tap { margin-top: 18px; color: var(--ink-dim); font: 600 14px var(--font); }
+.btn-menu { min-height: var(--bar); font-size: 22px; background: none; border: 0; color: inherit; }
+/* menus (D3-5): one centred plate; buttons full width, at least a touch target high */
+.menu-plate { width: min(520px, 92vw); max-height: 92vh; overflow: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.menu-title { margin: 4px 0 8px; font: 800 30px var(--font); text-align: center; } .menu-head { margin: 4px 0; font: 700 18px var(--font); }
+.menu-btn { width: 100%; background: var(--plate-sel); } .menu-btn:disabled { opacity: .45; }
+.menu-note { color: var(--warn); text-align: center; }
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: var(--touch); }
+.set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); }
+.aar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .aar-side { padding: 4px 0; border-top: 1px solid var(--plate-shade); }
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--gunmetal); }
 .hud-rotate { display: none; }
 @media (orientation: portrait) {   /* battle is landscape only (docs/ui-ux-plan.md §14) */
   .hud-rotate { display: flex; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 24px; text-align: center;

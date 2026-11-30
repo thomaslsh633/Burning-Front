@@ -26,6 +26,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 2. Match setup and victory
 - Flow: lobby → setup → (briefing) → play → turn curtain (pass & play) or flash banner (skirmish) → AAR; autosave, also on leaving the app; move undo (v202).
+- Screens (2026-11-30, D3-5): title (Continue the autosave) → main menu (Campaign locked, Skirmish, Load, Settings) →
+  skirmish setup (map, mode, each side's faction, seed) → battle → result with the after-action report (per side: units
+  produced, lost, enemy destroyed, points held, most experienced unit; turns) → main menu. The battle autosaves after
+  every command and drops the autosave when the match ends; the pause menu (≡ or Esc) resumes, saves, changes settings
+  and quits to the menu. Settings: language, animation speed, reduce motion, each faction's colour. Installable as an
+  app that plays offline (PWA).
 - Two players on one screen, no AI (v202).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).

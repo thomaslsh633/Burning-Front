@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — menus, saves, settings, result screen, installable app (2026-11-30)
+- game.html opens on a title screen: Continue, Skirmish setup (map, mode, factions, seed), Load, Settings.
+- Battles save themselves after every move; the ≡ pause menu saves, changes settings and quits to the menu.
+- Settings: language, animation speed, reduce motion and each faction's colour, kept between visits.
+- The match ends on a result screen with a short after-action report.
+- The game can be installed as an app and plays offline.
+
 ## rewrite — playback and turn curtain (2026-11-30)
 - Moves, shots and losses now play out on the map: units walk hex by hex, shots fly and burst, destroyed units fade.
 - While they play, 1× / 2× and skip buttons show; the camera follows events off screen and comes back.
