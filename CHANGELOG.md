@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — construction finishes by itself (2026-11-30)
+- A site you place keeps building at the start of each of your turns while one of your units that can build it stays
+  within 2 hexes; no order needed, and that unit keeps its action. The "keep working" tile is gone.
+- Unit names no longer start with "!" (CoH3's mark for unfinished entries).
+
 ## rewrite — ready for the phone test (2026-11-30)
 - `npm run build:web` makes a deployable copy; a GitHub Pages workflow publishes it; offline works from the first visit.
 - British (North Africa) can be picked in skirmish setup.

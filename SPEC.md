@@ -95,8 +95,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   a footprint may not include the engineer's hex; no overlap with buildings, units, emplacements, bunkers or points (v151, v212).
 - Fortified positions (2026-11-28, `logic/build`): a squad builds the unit-structures on its CoH3 build menu (fighting
   positions, bunkers, gun pits, emplacements) with Build: paid at once, 1–2 hexes away on open ground (no unit, building or
-  point), its action. The site starts at 50 % HP, can be shot and does nothing; each later Build on it by a squad that
-  could build it is one more turn of work; after the CoH3 build turns it is finished at full HP (damage kept) and a hold
+  point), its action. The site starts at 50 % HP, can be shot and does nothing; at each of the side's turn starts it gets
+  one more turn of work while an own unit that could build it stands within 2 hexes (no command; the builder keeps its
+  action; 2026-11-30, user); after the CoH3 build turns it is finished at full HP (damage kept) and a hold
   for garrisons (a squad or a small team weapon). A site shot to nothing leaves no wreck. Walls, wire and mines: not built yet.
 - CP milestones: CP2 field fortification (build −15 %), CP5 heavy tanks. The CP3 "2 counters" research is gone; every unit counters once per turn (v212).
 - Prices: 105 mm howitzer 320 MP / 60 fuel, 150 mm sFH 18 340 / 60 (v212).

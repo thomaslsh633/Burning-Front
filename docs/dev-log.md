@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (construction fix; D3 passed)
+- **Done:** user report: buildings never finished. The work needed a manual Build { site } every turn (a tray tile named
+  only after the structure). Now the site's turn start (UNIT_TURN_START life hook, `build.hasBuilder`) adds the work while
+  a builder is within 2 hexes; Build { site } and the work tile removed; `steps.finishSite` shared. CoH3 "!" name
+  prefixes stripped (en.json, seed tool). User: the web test passed — D3 done. 362 tests.
+- **Next:** D4.
+
 ## 2026-11-30 (D3-6 gate prep)
 - **Done:** `npm run build:web` (tools/build-web.js → dist/web, service worker precaches every file), GitHub Pages
   workflow, greybox player split into tools/greybox/player.js (browser-usable), `tools/greybox/phone.js` rehearsal on an

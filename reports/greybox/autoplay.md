@@ -6,9 +6,9 @@ unload, build positions, paradrop, abilities, research, doctrine, resupply).
 
 | Blue | Red | Seed | Winner | Reason | Turns | Tickets b / r | Produced b / r | Lost b / r | Commands | Used | Refused (top) | Invariant breaks | Error |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| american | german | 1 | red | tickets | 21 | 0 / 120 | 7 / 11 | 9 / 2 | 186 | Doctrine 1, Research 6, UseSkill 10, Build 2, Resupply 7 |  | 0 |  |
+| american | german | 1 | red | tickets | 21 | 0 / 120 | 8 / 11 | 10 / 2 | 191 | Doctrine 1, Research 5, UseSkill 10, Build 1, Board 1, Resupply 5 |  | 0 |  |
 | german | british_africa | 1 | red | tickets | 18 | 0 / 117 | 9 / 7 | 10 / 1 | 137 | Doctrine 1, Paradrop 1, Research 2, Board 1, UseSkill 2, Exit 1 |  | 0 |  |
-| afrika_korps | american | 1 | red | tickets | 24 | 0 / 120 | 9 / 9 | 11 / 2 | 194 | Doctrine 1, Research 5, UseSkill 5, Resupply 9, Garrison 1, Build 3 |  | 0 |  |
-| british | afrika_korps | 1 | — | turn limit | 61 | 120 / 120 | 19 / 21 | 16 / 21 | 363 | Doctrine 1, Research 2, UseSkill 71, Build 2, Board 1, Unload 1, Resupply 1 |  | 0 |  |
-| british_africa | german | 1 | blue | tickets | 20 | 120 / 0 | 9 / 9 | 5 / 10 | 189 | Doctrine 1, Paradrop 1, UseSkill 6, Build 2, Research 2, Board 3, Exit 3 |  | 0 |  |
+| afrika_korps | american | 1 | red | tickets | 24 | 0 / 120 | 9 / 9 | 11 / 2 | 192 | Doctrine 1, Research 5, UseSkill 5, Resupply 9, Garrison 1, Build 1 |  | 0 |  |
+| british | afrika_korps | 1 | — | turn limit | 61 | 120 / 120 | 19 / 21 | 16 / 21 | 362 | Doctrine 1, Research 2, UseSkill 71, Build 1, Board 1, Unload 1, Resupply 1 |  | 0 |  |
+| british_africa | german | 1 | blue | tickets | 20 | 120 / 0 | 10 / 9 | 4 / 10 | 197 | Doctrine 1, Paradrop 1, UseSkill 8, Build 1, Research 2, Board 3, Exit 3 |  | 0 |  |
 | american | british | 1 | blue | tickets | 18 | 120 / 0 | 7 / 6 | 9 / 3 | 141 | Doctrine 1, Research 6, UseSkill 9, Resupply 2 |  | 0 |  |

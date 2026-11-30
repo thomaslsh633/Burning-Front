@@ -6,6 +6,7 @@ import * as combat from '../combat/index.js';
 import * as status from '../status/index.js';
 import * as crew from '../crew/index.js';
 import * as lifecycle from '../lifecycle/index.js';
+import * as build from '../build/index.js';
 import * as terrain from '../terrain/index.js';
 import * as transport from '../transport/index.js';
 import * as movement from '../movement/index.js';
@@ -27,6 +28,10 @@ export function chain(state, steps) {
 
 /** A step that runs only while the unit still exists (it may die in a reaction). */
 export const ifUnit = (id, step) => x => (x.units[id] ? step(x) : NONE(x));
+
+/** A site whose work is done: full HP (damage kept), then active (logic/build, combat, lifecycle). */
+export const finishSite = (state, d, id) => (build.isBuilt(state, id)
+  ? chain(state, [y => combat.setMembers(y, id, build.siteMembers(y.units[id], d, true)), y => lifecycle.finishConstruction(y, id)]) : NONE(state));
 
 /** Feature hits from combat → terrain damage; a collapsing building kills its garrison (lifecycle). */
 export const featureSteps = (hits, d) => hits.map(h => x => {

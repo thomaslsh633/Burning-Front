@@ -54,8 +54,7 @@ export function playTurn(store, data, pick, stats) {
     if (nearEnemy && passengers(s, id).length && act('Unload')) continue;
     const ruin = Object.keys(mapOf(s, data).structures).find(st => can('Rebuild', { structure: st }));   // an own destroyed building: rebuild it
     if (ruin && act('Rebuild', { structure: ruin })) continue;
-    const site = Object.values(s.units).find(x => x.team === side && x.fsm.life === 'CONSTRUCTING' && can('Build', { site: x.id }));
-    if (site && act('Build', { site: site.id })) continue;
+    if (Object.values(s.units).some(x => x.team === side && x.fsm.life === 'CONSTRUCTING' && distance(x.pos, u.pos) <= 2 && buildable(u, data).includes(x.sbps))) continue;   // stays by its site: the work goes on at turn start
     if (nearEnemy && pick.int(4) === 0) {   // dig in: a position with a hold on the build menu, 1–2 hexes away
       const kinds = buildable(u, data).filter(b => data.units.ebps[data.units.sbps[b].members[0].entity]?.hold);
       const hexes = neighbours(u.pos).flatMap(h => [h, ...neighbours(h)]);

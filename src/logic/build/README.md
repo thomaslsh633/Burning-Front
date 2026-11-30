@@ -12,7 +12,8 @@ Walls, wire and mines wait for runtime-placed lines / objects in `logic/terrain`
 
 ## Public API (exported from `index.js`)
 - `rebuildOf`, `validateRebuild`, `rebuildCost` (route `Rebuild`: pay, `terrain.rebuildStructure`, the action) — done
-- `buildable`, `validateBuild`, `startSite`, `work`, `isBuilt`, `siteMembers` (route `Build`) — done
+- `buildable`, `validateBuild`, `startSite`, `work`, `isBuilt`, `siteMembers` (route `Build`), `hasBuilder` (the site's turn
+  start in `commands/phases`: one turn of work while a builder is within 2 hexes) — done
 
 ## May import
 - `logic/*` only (other systems through their `index.js`)

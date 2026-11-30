@@ -13,7 +13,8 @@ import * as skills from '../skills/index.js';
 import * as combat from '../combat/index.js';
 import { distance } from '../hex/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { chain, ifUnit, overwatchStep } from './steps.js';
+import { chain, ifUnit, overwatchStep, finishSite } from './steps.js';
+import * as build from '../build/index.js';
 
 /**
  * A retreating unit walks on toward its rally point (×1.6 move, SPEC §4); enemy overwatch may fire. Its turn is spent,
@@ -29,9 +30,13 @@ export const retreatWalk = (s, d, rng, id, atTurnStart = false) => chain(s, [
     : turn.exhaust(x, id))),
 ]);
 
+/** A construction site's turn start (2026-11-30): one turn of work while an own unit that could build it stands within 2
+ *  hexes (it keeps its action); work done → finished. */
+const siteWork = (s, d, id) => (s.units[id].fsm.life === 'CONSTRUCTING' && build.hasBuilder(s, id, d) ? finishSite(build.work(s, id).state, d, id) : { state: s, events: [] });
+
 /** Per-unit hooks at the own turn start, in axis order (docs/unit-state.md §3). null: the axis has nothing to do yet. */
 export const UNIT_TURN_START = Object.freeze([
-  { axis: 'life', run: null },
+  { axis: 'life', run: (s, d, rng, id) => siteWork(s, d, id) },
   { axis: 'location', run: null },
   { axis: 'stance', run: (s, d, rng, id) => crew.crewTurnStart(s, id) },
   { axis: 'morale', run: (s, d, rng, id) => status.decaySuppression(s, id, d) },

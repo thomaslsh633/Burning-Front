@@ -120,7 +120,7 @@ Claude 세션 하나에 작업 하나가 원칙입니다. 작업마다 "시스�
 3. ✅ `presentation/ui`: HUD — 유닛 카드, 행동 버튼 줄(컨트롤러 `actions()`), 턴·자원·승점 막대, 메시지(i18n). 세부 a~e는 `docs/ui-ux-plan.md` §13.
 4. ✅ `presentation/animation`: 로직 이벤트(이동, 사격, 피해, 사망, 연막)를 순서대로 재생하는 플레이어. 재생 중 입력 잠금.
 5. ✅ `app` + PWA: `game.html`, 매니페스트, 서비스 워커(오프라인), `dist/web` 빌드 스크립트(`npm run build:web`), GitHub Pages 배포(`.github/workflows/pages.yml`; 저장소 설정에서 Pages 원본을 GitHub Actions로 한 번 지정).
-6. 관문: 32×24 시험 지도(✅ `test32`), 프레임 측정 도구(✅ `tools/greybox/fps.js`), 휴대폰 에뮬레이션 리허설(✅ `tools/greybox/phone.js` → `reports/greybox/phone.md`), 휴대폰에서 1 대 1 승점전 한 판(사용자 확인, 점검표 `docs/d3-gate.md`).
+6. ✅ 관문(2026-11-30 웹 시험 통과): 32×24 시험 지도(✅ `test32`), 프레임 측정 도구(✅ `tools/greybox/fps.js`), 휴대폰 에뮬레이션 리허설(✅ `tools/greybox/phone.js` → `reports/greybox/phone.md`), 휴대폰에서 1 대 1 승점전 한 판(사용자 확인, 점검표 `docs/d3-gate.md`).
 
 D4 이후 단계의 세부 작업은 각 단계 시작 때 같은 방식으로 나눕니다.
 

@@ -9,7 +9,7 @@ import { loadCoh3stats } from '../lib/coh3.js';
 import { textKeys } from '../data-links.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const clean = t => String(t ?? '').replace(/\\n/g, '\n').trim();
+const clean = t => String(t ?? '').replace(/\\n/g, '\n').trim().replace(/^!/, '');   // CoH3 marks unfinished entries with a leading !
 
 /** CoH3 English text by key, from coh3stats: squad name and brief, weapon and upgrade names (CoH3 leaves many weapons unnamed),
  * and the entity name of a one-model squad. */

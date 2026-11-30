@@ -217,7 +217,6 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id === 'turn:confirm' && ui.mode?.kind === 'turn') return send({ type: 'Turn', side, unit: ui.selected, facing: ui.mode.facing });
     if (id === 'turn:cancel') return set({ mode: null, pick: null });
     if (id.startsWith('rebuild:') && ui.selected) return send({ type: 'Rebuild', side, unit: ui.selected, structure: id.slice(8) });
-    if (id.startsWith('work:') && ui.selected) return send({ type: 'Build', side, unit: ui.selected, site: id.slice(5) });
     if (id.startsWith('convert:') && ui.selected) return send({ type: 'Convert', side, unit: ui.selected, to: id.slice(8) });
     if (id.startsWith('upgrade:') && ui.selected) return send({ type: 'Upgrade', side, unit: ui.selected, upgrade: id.slice(8) });
     if (id.startsWith('garrison:') && ui.selected) return send({ type: 'Garrison', side, unit: ui.selected, building: id.slice(9) });
@@ -282,9 +281,6 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (passengers(s, u.id).length) act.push(order('unload', 'Unload', 'unload'),
       ...passengers(s, u.id).map(p => item(`exit:${p.id}`, 'act', 'exit', { type: 'unit', id: p.sbps }, { targeted: true })));
     for (const id of Object.keys(mapOf(s, data).structures)) if (!why({ type: 'Rebuild', unit: u.id, structure: id })) act.push(item(`rebuild:${id}`, 'act', 'build', { type: 'action', id: 'rebuild' }));
-    for (const x of Object.values(s.units)) if (x.fsm.life === 'CONSTRUCTING' && !why({ type: 'Build', unit: u.id, site: x.id })) {
-      act.push(item(`work:${x.id}`, 'act', 'build', { type: 'unit', id: x.sbps }, { sub: { left: x.timers.build } }));
-    }
     const mun = abilitiesOf(u, data).map(id => {
       const ab = data.units.ability[id];
       return item(`skill:${id}`, 'mun', ab.category === 'smoke' ? 'smoke' : ab.target === 'unit' ? 'skill_unit' : 'skill', { type: 'ability', id },

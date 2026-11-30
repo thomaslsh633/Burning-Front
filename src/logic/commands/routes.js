@@ -18,7 +18,7 @@ import * as transport from '../transport/index.js';
 import * as skills from '../skills/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep } from './steps.js';
+import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep, finishSite } from './steps.js';
 import { startTurn, endTurn, retreatWalk } from './phases.js';
 
 export { MACHINES };
@@ -198,25 +198,16 @@ export const ROUTES = {
       x => (c.target ? counterFire(x, d, rng, c.target, c.unit) : { state: x, events: [] }),
     ]),
   },
-  /** { unit, sbps, hex }: place a structure site (paid); { unit, site }: one more turn of work. Built → ACTIVE at full HP. */
+  /** { unit, sbps, hex }: place a structure site (paid, the first turn of work); the rest happens at the side's turn starts. */
   Build: {
     unit: true,
     validate: (s, c, d) => build.validateBuild(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Build'),
     apply(s, c, d) {
       const u = s.units[c.unit];
-      let site = c.site, events = [];
-      if (!site) {
-        const born = spawnUnit(economy.pay(s, u.team, economy.priceOf(c.sbps, d)).state, { team: u.team, sbps: c.sbps, pos: c.hex, facing: u.facing }, d);
-        site = born.id;
-        const placed = chain(born.state, [x => lifecycle.startConstruction(x, site), x => combat.setMembers(x, site, build.siteMembers(x.units[site], d, false)),
-          x => build.startSite(x, site, d)]);
-        s = placed.state; events = [ev('UnitCreated', { unit: site, from: c.unit }), ...placed.events];
-      } else s = build.work(s, site).state;
-      const out = chain(s, [
-        x => (build.isBuilt(x, site) ? chain(x, [y => combat.setMembers(y, site, build.siteMembers(y.units[site], d, true)), y => lifecycle.finishConstruction(y, site)]) : { state: x, events: [] }),
-        x => turn.spend(x, c.unit, { action: 1 }),
-      ]);
-      return { state: out.state, events: [...events, ...out.events] };
+      const born = spawnUnit(economy.pay(s, u.team, economy.priceOf(c.sbps, d)).state, { team: u.team, sbps: c.sbps, pos: c.hex, facing: u.facing }, d), site = born.id;
+      const out = chain(born.state, [x => lifecycle.startConstruction(x, site), x => combat.setMembers(x, site, build.siteMembers(x.units[site], d, false)),
+        x => build.startSite(x, site, d), x => finishSite(x, d, site), x => turn.spend(x, c.unit, { action: 1 })]);
+      return { state: out.state, events: [ev('UnitCreated', { unit: site, from: c.unit }), ...out.events] };
     },
   },
   /** { unit, building } / { unit, vehicle }: go inside a building or an own transport / position; ends the move. */

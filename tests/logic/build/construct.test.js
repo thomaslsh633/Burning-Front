@@ -29,8 +29,9 @@ test('an engineer builds a fighting position: a half-HP site for 2 turns, then a
   assert.equal(a.state.teams.blue.resources.manpower, 500);
   assert.equal(apply(a.state, { type: 'Board', side: 'blue', unit: 'u2', vehicle: 'u4' }, data, createRng(1)).error, 'no_room_inside', 'not built yet');
   assert.equal(canAttack({ ...a.state, match: { ...a.state.match, side: 'red' } }, data, 'u3', 'u4'), null, 'a site can be shot');
-  const b = run(nextOwnTurn(a.state, data), data, { type: 'Build', side: 'blue', unit: 'u1', site: 'u4' });
-  assert.deepEqual([b.state.units.u4.fsm.life, b.state.units.u4.members[0].hp], ['ACTIVE', 640]);
+  const b = { state: nextOwnTurn(a.state, data) };
+  assert.deepEqual([b.state.units.u4.fsm.life, b.state.units.u4.members[0].hp], ['ACTIVE', 640], 'the work goes on by itself at the turn start');
+  assert.equal(b.state.units.u1.budget.action, 1, 'the builder keeps its action');
   const c = run(b.state, data, { type: 'Board', side: 'blue', unit: 'u2', vehicle: 'u4' });
   assert.equal(c.state.units.u2.container, 'u4');
   assertOwnsOnly('build', a.state, build.work(a.state, 'u4').state);
@@ -42,4 +43,14 @@ test('a site shot to nothing is gone without a wreck', () => {
   const dead = { ...a, units: { ...a.units, u2: { ...a.units.u2, members: [{ ...a.units.u2.members[0], hp: 0 }] } } };
   const { checkDeaths } = lifecycle;
   assert.equal(checkDeaths(dead, 'u2', data).state.units.u2, undefined);
+});
+
+test('a site with no builder nearby waits; work resumes when one comes back within 2 hexes', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 3) }, { team: 'red', sbps: 'grenadier_ger', pos: H(10, 9) }]);
+  const a = run(state, data, { type: 'Build', side: 'blue', unit: 'u1', sbps: 'tourelle_emplacement_us', hex: H(4, 3) }).state;
+  const left = a.units.u3.timers.build;
+  const away = { ...a, units: { ...a.units, u1: { ...a.units.u1, pos: H(8, 3) } } };
+  assert.equal(nextOwnTurn(away, data).units.u3.timers.build, left, 'nobody within 2 hexes: no work');
+  const near = nextOwnTurn(a, data);
+  assert.deepEqual([near.units.u3.fsm.life, near.units.u3.timers.build], ['CONSTRUCTING', left - 1]);
 });

@@ -37,18 +37,12 @@ export function buildable(unit, data) {
 }
 
 /**
- * Build command. New site { unit, sbps, hex }: a structure on the unit's build menu, 1–2 hexes away (never its own hex),
- * on open ground with no unit, building or capture point (SPEC §3 build range), its price in hand.
- * More work { unit, site }: an own site still under construction, 1–2 hexes away, that the unit could have built.
+ * Build command { unit, sbps, hex }: a structure on the unit's build menu, 1–2 hexes away (never its own hex), on open
+ * ground with no unit, building or capture point (SPEC §3 build range), its price in hand. Later work needs no command
+ * (hasBuilder: the site's turn start, 2026-11-30).
  */
 export function validateBuild(state, cmd, data) {
   const u = state.units[cmd.unit];
-  if (cmd.site) {
-    const site = state.units[cmd.site];
-    if (!site || site.team !== u.team || site.fsm.life !== 'CONSTRUCTING') return 'not_a_site';
-    if (!buildable(u, data).includes(site.sbps)) return 'cannot_build';
-    return distance(u.pos, site.pos) <= 2 ? null : 'too_far';
-  }
   if (!buildable(u, data).includes(cmd.sbps)) return 'cannot_build';
   const d = cmd.hex && distance(u.pos, cmd.hex);
   if (!d || d > 2) return 'too_far';
@@ -63,6 +57,13 @@ export function validateBuild(state, cmd, data) {
 export function startSite(state, siteId, data) {
   const u = state.units[siteId];
   return { state: putUnit(state, { ...u, timers: { ...u.timers, build: (data.units.sbps[u.sbps].build_turns ?? 1) - 1 } }), events: [] };
+}
+
+/** Does an own unit on the map that could build this site stand within 2 hexes of it (SPEC §3 build range)? */
+export function hasBuilder(state, siteId, data) {
+  const site = state.units[siteId];
+  return Object.values(state.units).some(u => u.team === site.team && u.id !== siteId && u.fsm.life === 'ACTIVE' && u.fsm.location === 'ON_MAP'
+    && distance(u.pos, site.pos) <= 2 && buildable(u, data).includes(site.sbps));
 }
 
 /** One more turn of work on a site. */
