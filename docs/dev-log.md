@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D3-6 gate prep)
+- **Done:** `npm run build:web` (tools/build-web.js → dist/web, service worker precaches every file), GitHub Pages
+  workflow, greybox player split into tools/greybox/player.js (browser-usable), `tools/greybox/phone.js` rehearsal on an
+  emulated Pixel 7 (CPU ×4, 4G, gzip): load 2.4 s, frame work 1.2 / 2.2 ms (median / p95), 40 turns and 758 commands
+  through the real page with 0 errors, 0 broken invariants, offline reload works; no result by turn 41 on test32 (the
+  result screen was checked in D3-5). Headless frame interval 33 ms is software compositing, not the phone. British
+  North Africa added to the setup menu and colours. 361 tests.
+- **Next:** the developer's real-phone match (`docs/d3-gate.md`); then D4.
+
 ## 2026-11-30 (D3-5 screens)
 - **Done:** ui/menu.js (title, main, skirmish setup, load, settings), ui/settings.js (withDefaults, mountSettings),
   ui/result.js (result + AAR); HUD pause menu (≡ / Esc) and result plate; app/menu.js bootMenu; game.html picks menu
