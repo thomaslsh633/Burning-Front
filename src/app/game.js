@@ -27,7 +27,7 @@ export async function bootGame(doc, root = '.') {
   const since = Object.fromEntries(Object.keys(prev.teams).map(k => [k, []]));   // events since each side's last TurnEnded
   const log = [];   // every event this session, for the after-action report (a resumed game counts from the resume)
   const apply = s => { settings = s; animator.speed(s.speed); for (const [f, c] of Object.entries(s.colours)) setFactionColour(f, c); };
-  const meta = s => ({ turn: s.match.turn, map: s.map.id, blue: s.teams.blue?.faction, red: s.teams.red?.faction, at: Date.now() });
+  const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, at: Date.now() });
   const toMenu = () => { win.location.href = `game.html${opt('lang') ? `?lang=${opt('lang')}` : ''}`; };
   // D3-5: the pause menu (≡, or Esc with nothing left to step back from), saving, settings, the result screen
   const pageIntent = i => {
@@ -39,7 +39,7 @@ export async function bootGame(doc, root = '.') {
     return redraw();
   };
   const route = i => {
-    notice = null;
+    if (!['page', 'playback', 'zoom', 'rotate'].includes(i.type)) notice = null;   // a message stays until the next game action
     if (i.type === 'page') return pageIntent(i);
     if (i.type === 'playback') {
       if (i.id === 'speed') animator.speed(animator.speed() === 1 ? 2 : 1);
@@ -84,7 +84,12 @@ export async function bootGame(doc, root = '.') {
       if (e.type === 'TurnStarted' && handover) handover = e.side;
     }
     log.push(...named);
-    if (state.match.over) { result = resultModel(state, log, t); saves.remove('auto'); }
+    const m = state.mission && data.missions[state.mission.id];
+    for (const e of named) {   // mission news as the toast: a trigger's message, an objective done, failed or new
+      if (e.type === 'MissionMessage') notice = t(e.key);
+      if (e.type === 'ObjectiveChanged' && m) notice = t(`ui.mission.objective_${e.status}`, { text: t(m.objectives.find(o => o.id === e.objective).text) });
+    }
+    if (state.match.over) { result = resultModel(state, log, t, m ?? null); saves.remove('auto'); }
     else if (state.match.side && !saves.save('auto', state, meta(state))) notice = t('ui.menu.save_failed');   // autosave after every command
     if (typeof handover === 'string' && !state.match.over) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }
     else animator.push(named, prev);

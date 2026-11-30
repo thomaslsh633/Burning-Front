@@ -42,7 +42,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   `allowed` units and a `deploy` area starts in deployment — the tray lists the allowed units at their prices, a pick
   shows the free zone hexes in blue, a tap buys and places one (undo takes it back), End starts the battle; deployed
   units act in the first turn. Mission money is the budget, captured supply points and triggers: no HQ base income and
-  no upkeep.
+  no upkeep. Screens (D4-4): main menu → Missions → briefing (map, text, objectives with secondary ones marked optional,
+  budget, turn limit and par) → Start mission; in battle an objectives panel at the top left (turn n / limit, ☐ ✓ ✗ per
+  visible objective; a tap folds it); trigger messages and objective changes as the toast; the result adds the stars
+  and the objectives (a protect objective kept to the end counts as done).
 - Two players on one screen, no AI (v202).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).

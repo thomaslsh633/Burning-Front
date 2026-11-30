@@ -174,3 +174,22 @@ test('D3-5: stored settings are read over the defaults; damaged entries cannot b
     { lang: 'ko', speed: 2, reduceMotion: true, colours: { british: '#112233' } });
   assert.deepEqual(withDefaults({ lang: 'fr', speed: 9 }), { ...DEFAULT_SETTINGS });
 });
+
+test('D4-4: briefing, the objectives panel (hidden ones stay hidden), the mission result with stars', async () => {
+  const { briefingModel, objectivesModel, resultModel } = await import('../../../src/presentation/ui/index.js');
+  const { startMission, missionTick } = await import('../../../src/logic/mission/index.js');
+  const { gameData } = await import('../../helpers/game-data.js');
+  const data = gameData(), base = data.missions.test_reach;
+  const mission = { ...base, objectives: [...base.objectives, { id: 'secret', type: 'eliminate', text: 'x.secret', hidden: true }] };
+  const d = { ...data, missions: { ...data.missions, test_reach: mission } };
+  const b = briefingModel(mission, t);
+  assert.deepEqual(b.objectives.map(o => [o.id, o.primary]), [['reach_ridge', true], ['keep_patrol', true], ['silence_mg', false]], 'primary first; hidden left out');
+  assert.ok(b.turns, 'turn limit and par shown');
+  const s0 = startMission(mission, d, 1), panel = objectivesModel(s0, d, t);
+  assert.deepEqual(panel.lines.map(o => o.mark), ['☐', '☐', '☐']);
+  assert.equal(objectivesModel({ ...s0, mission: undefined }, d, t), null);
+  const won = missionTick({ ...s0, match: { ...s0.match, turn: 3 }, units: { ...s0.units, patrol: { ...s0.units.patrol, pos: { c: 26, r: 12 } } } }, d).state;
+  const r = resultModel(won, [], t, mission);
+  assert.deepEqual([r.winner, r.stars, r.objectives[0].mark], ['blue', 2, '✓'], 'the win and par; secondary objectives still open (the hidden one counts)');
+  assert.equal(r.objectives.find(o => o.id === 'keep_patrol').mark, '✓', 'a protect objective kept to the end counts as done');
+});

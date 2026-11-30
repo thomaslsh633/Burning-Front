@@ -6,12 +6,13 @@ import { netIncome } from '../../logic/economy/index.js';
 import { unitCardModel, buildingModel, sheetModel, terrainModel } from './card.js';
 import { previewModel } from './preview.js';
 import { mountSettings } from './settings.js';
+import { objectivesModel } from './mission.js';
 import { trayModel } from './tray.js';
 
 const RES = ['manpower', 'munition', 'fuel'];
 
 /**
- * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, toast, next, undo, playback, curtain }
+ * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, objectives, toast, next, undo, playback, curtain }
  * for the current side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
  * playback: { busy, speed } of the event player; curtain: curtain.js model or null; pause: { settings } while the pause
  * menu is open, else null; result: result.js model once the match is over; notice: a page message for the toast.
@@ -30,6 +31,7 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false, pl
       : ui.inspect?.unit ? unitCardModel(state, { ...ui, selected: ui.inspect.unit, cardOpen: true }, data, t)
       : ui.building ? buildingModel(state, ui, data, t) : unitCardModel(state, ui, data, t),
     preview: previewModel(state, ui, data, t),
+    objectives: objectivesModel(state, data, t),
     sheet: sheetModel(state, ui, data, t),
     tray: trayModel(ui, data, t, actions),
     toast: notice ?? ui.message ?? null,
@@ -56,9 +58,10 @@ export function mountHud(root, { onIntent, t }) {
   const menu = el(doc, 'button', 'btn btn-menu', { onclick: page('pause'), ariaLabel: t('ui.menu'), title: t('ui.menu'), textContent: '≡' });
   const pause = el(doc, 'div', 'hud-curtain hud-pause'), result = el(doc, 'div', 'hud-curtain hud-result');
   let pauseOpen = false;
+  const goals = el(doc, 'div', 'hud-objectives plate', { onclick: () => goals.classList.toggle('closed') });   // a tap folds it to its head
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
   corner.append(speed, skip, undo, next, end);
-  root.append(top, preview, sheet, card, detail, tray, corner, toast, curtain, pause, result, rotate);
+  root.append(top, goals, preview, sheet, card, detail, tray, corner, toast, curtain, pause, result, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -114,6 +117,9 @@ export function mountHud(root, { onIntent, t }) {
       speed.textContent = `${m.playback.speed}×`;
       next.hidden = m.playback.busy;
       curtain.hidden = !m.curtain;
+      goals.hidden = !m.objectives;
+      if (m.objectives) goals.replaceChildren(el(doc, 'div', 'head', { textContent: m.objectives.head }),
+        ...m.objectives.lines.map(o => el(doc, 'div', `line goal-${o.status}${o.primary ? '' : ' optional'}`, { textContent: `${o.mark} ${o.text}` })));
       pause.hidden = !m.pause;
       if (m.pause && !pauseOpen) {   // built once per opening, so a settings form keeps its state while it is changed
         const box = el(doc, 'div', 'set-box');
@@ -129,6 +135,8 @@ export function mountHud(root, { onIntent, t }) {
       if (m.result) {
         const plate = el(doc, 'div', 'menu-plate plate'), r = m.result;
         plate.append(el(doc, 'h1', `menu-title side-${r.winner}`, { textContent: r.title }), el(doc, 'div', 'curtain-turn', { textContent: `${r.reason} · ${r.turns}` }),
+          ...(r.stars != null ? [el(doc, 'div', 'result-stars', { textContent: '★'.repeat(r.stars) + '☆'.repeat(3 - r.stars), ariaLabel: `${r.stars} / 3` }),
+            ...r.objectives.map(o => el(doc, 'div', `line goal-${o.status}`, { textContent: `${o.mark} ${o.text}` }))] : []),
           el(doc, 'div', 'aar', {}));
         plate.lastChild.append(...r.sides.map(x => { const d = el(doc, 'div', 'aar-side'); d.append(el(doc, 'div', `card-name side-${x.side}`, { textContent: x.label }),
             ...[['produced', x.produced], ['lost', x.lost], ['destroyed', x.destroyed], ['points', x.points], ['mvp', x.mvp]].map(([k, v]) => row(t(`ui.result.${k}`), String(v), 'num'))); return d; }));

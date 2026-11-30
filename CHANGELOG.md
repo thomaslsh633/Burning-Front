@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — mission screens (2026-11-30)
+- Main menu → Missions → a briefing with the map, the situation, objectives, budget and turn limit → Start mission.
+- In battle an objectives panel (top left) shows the turn against the limit and each objective's state; mission messages
+  and objective changes appear as a toast.
+- The result screen shows the stars (win, every optional objective, within par turns) and the objectives.
+
 ## rewrite — mission deployment (2026-11-30)
 - A mission starts with deployment: buy units from its list with the budget and place them in the blue zone; undo takes
   one back; End starts the battle. `game.html?mission=test_reach` opens the test mission.

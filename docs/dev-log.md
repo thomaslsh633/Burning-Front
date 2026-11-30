@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-11-30 (D4-4 mission screens)
+- **Done:** ui/mission.js (objectiveLines, briefingModel, objectivesModel); menu Missions list + async briefing (loads
+  the mission json); HUD objectives panel (foldable) and result stars + objectives; game.js toasts for MissionMessage /
+  ObjectiveChanged (a toast now stays until the next game action, not cleared by curtain or playback taps); save meta
+  names the mission. 372 tests.
+- **Next:** D4-5 three test missions (reach, hold, escort) played end to end.
+
 ## 2026-11-30 (D4-3 deployment)
 - **Done:** `mission.deploying` (set when the player side has allowed + deploy), Deploy route (side null, undoable),
   validateDeploy / deploy / endDeployment (StartMatch ends it); controller deploy tray + place mode; HUD shows the budget

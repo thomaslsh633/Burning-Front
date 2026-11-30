@@ -63,6 +63,12 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
   min-width: 240px; padding: 6px 12px; text-align: center; }
 .hud-preview .line { font: 600 14px var(--font-num); }
 .btn-undo { width: var(--tile); height: var(--tile); font-size: 26px; background: var(--plate); }
+.hud-objectives { position: absolute; left: calc(env(safe-area-inset-left) + var(--gap)); top: calc(env(safe-area-inset-top) + var(--bar) + var(--gap));
+  max-width: min(320px, 40vw); padding: 4px 10px; }
+.hud-objectives .head { margin: 2px 0; } .hud-objectives.closed .line { display: none; }
+.goal-done { color: var(--g-act, #7FD07F); } .goal-failed { color: var(--warn); text-decoration: line-through; } .optional { opacity: .8; }
+.briefing-text { font: 500 15px var(--font); margin: 4px 0 8px; }
+.result-stars { text-align: center; font-size: 34px; color: var(--res); letter-spacing: 6px; }
 .hud-toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   padding: 8px 12px; background: var(--toast); }
 .hud-curtain { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
