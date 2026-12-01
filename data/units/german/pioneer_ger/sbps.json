@@ -1,1 +1,1 @@
-{ "infantry": { "pioneer_ger": { "capture": { "rate": 0.75 } } } }
+{ "infantry": { "pioneer_ger": { "price": { "cost": { "manpower": 180 } } } } }

@@ -84013,7 +84013,7 @@
       ],
       "price": {
        "cost": {
-        "manpower": 125
+        "manpower": 180
        },
        "from": "coh3stats"
       },
@@ -84056,7 +84056,7 @@
        "blocking_force_infantry_setup_incursion_response_ger"
       ],
       "capture": {
-       "rate": 0.75
+       "rate": 1
       },
       "reinforce": {
        "cost_ratio": 0.53
