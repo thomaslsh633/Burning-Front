@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-01 (D6 balance, in progress)
+- **Done:** D6 split into 5 (dev-plan §5). Measurement: AI production by role fit, best first across buildings, capture
+  value, mixed army, √price, save for the best unit (save_ratio); AI targets squads on points; self-play mirrors and
+  damage taken / exchange. Causes found and fixed: (1) maps — the VP was a hex nearer one HQ (greybox 86 % / test32 75 %
+  for that side); centred, the first mover wins 45–48 %; `build:data` warns on unfair points; (2) production slots —
+  factions lost buildings on maps with other tier slots; slot_fallback; (3) cheapest squads decide by numbers in a turn
+  game — Pioneers 125 → 180 MP, capture capped ~0.6 per 100 MP (Scouts, Captain, Officer); `docs/balance-log.md`.
+- **Open:** faction results still swing with AI buying (Wehrmacht 97 → 81 → 53 → 100 %): the role label is a poor guide
+  (Saboteurs, Indian infantry, Archer bought as fighters trade at 0.2–0.35), while every squad's exchange per cost is
+  near 1. Decision for the user: balance on AI self-play (needs the AI to value units by simulated duels) or on duel /
+  exchange numbers per cost (AI-free).
+
 ## 2026-12-01 (D5-4, D5-5: AI against AI; D5 done)
 - **Done:** `tools/greybox/selfplay.js` (selfplayMatch, squadStats: cost-weighted win rate, damage per 100 cost; report)
   + test. First run: Afrikakorps 1/32 — the AI bought medical trucks and officers; production now buys only armed units
