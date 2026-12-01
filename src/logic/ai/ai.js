@@ -13,7 +13,7 @@ import { reachable } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf } from '../economy/index.js';
-import { unitsOf, enemyOf } from '../state/index.js';
+import { unitsOf, enemyOf, createUnit } from '../state/index.js';
 import { mapOf } from '../terrain/index.js';
 import { orderOf } from '../mission/index.js';
 import { distance, direction, fromKey, neighbours, key } from '../hex/index.js';
@@ -126,13 +126,24 @@ export function unitCommand(state, team, data, id) {
   return null;
 }
 
-/** Production: a doctrine on the first turn, then at each own building the dearest unit it can afford, beside it. */
+const armedCache = new Map();
+/** Does a squad fight (any weapon that can fire)? Trucks, ambulances and recovery vehicles do not. */
+const armed = (id, data) => {
+  if (!armedCache.has(id)) armedCache.set(id, firingWeapons(createUnit({ id: 'x', team: null, sbps: id, pos: { c: 0, r: 0 } }, data), data).length > 0);
+  return armedCache.get(id);
+};
+
+/**
+ * Production: a doctrine on the first turn, then at each own building the dearest fighting unit it can afford, beside it —
+ * but not one under save_share of the building's dearest fighting unit (it saves for a line unit instead of cheap spam).
+ */
 function* production(getState, team, data) {
   const s = getState(), ids = Object.keys(doctrinesOf(s, data, team));
   if (!s.teams[team].doctrine && ids.length) yield { type: 'ChooseDoctrine', side: team, doctrine: ids[0] };
   for (const b of producers(getState(), data).filter(x => x.team === team)) {
     const st = getState(), value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0);
-    const sbps = offers(st, data, b.id).filter(id => canAfford(st, team, priceOf(id, data))).sort((a, c) => value(c) - value(a))[0];
+    const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
+    const sbps = fighters.filter(id => canAfford(st, team, priceOf(id, data)) && value(id) >= top * data.balance.ai.save_share).sort((a, c) => value(c) - value(a))[0];
     const hex = sbps && b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: b.id, sbps, hex: h }, data));
     if (hex) yield { type: 'Produce', side: team, building: b.id, sbps, hex };
   }

@@ -2,7 +2,8 @@
 // pair on each map, a few seeds — and of every mission. Reports finishes, errors and broken invariants, how often the
 // side that moves first wins, faction results, mission results, and per squad a cost-weighted win rate (each squad
 // counts by its share of its side's spending in that match) and damage dealt per 100 cost: the D6 balance check (no squad
-// above a 60 % cost-weighted win rate). Tickets are cut to `tickets` so matches end sooner.
+// above a 60 % cost-weighted win rate). Sides start with no units on the map and build their own faction's from the
+// buildings, so faction results are not skewed by the map's placements. Tickets are cut to `tickets` so matches end sooner.
 // usage: node tools/greybox/selfplay.js [seeds=2] [maps=greybox,test32] [missionSeeds=7] → reports/greybox/selfplay.md
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +21,7 @@ export const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afr
 /** One AI-vs-AI skirmish. → { blue, red, map, seed, winner, reason, turns, ms, fielded: { team: { sbps: n } }, damage: { sbps: hp }, invariants, error } */
 export function selfplayMatch(data, { blue, red, map, seed = 1, tickets = 120, maxTurns = 60 }) {
   const resources = { manpower: 600, munition: 30, fuel: 40 };
-  const state = createMatch({ map: { id: map }, mode: 'capture', order: ['blue', 'red'], rng: seed,
+  const state = createMatch({ map: { id: map }, mode: 'capture', order: ['blue', 'red'], rng: seed, units: [],   // no placed units: each side fields only its own faction's
     teams: { blue: { faction: blue, resources, tickets }, red: { faction: red, resources, tickets } } }, data);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) });
   const fielded = { blue: {}, red: {} }, damage = {}, invariants = [], add = (team, sbps) => { fielded[team][sbps] = (fielded[team][sbps] ?? 0) + 1; };

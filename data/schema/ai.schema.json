@@ -98,6 +98,11 @@
     "hold_range": {
       "type": "integer",
       "minimum": 0
+    },
+    "save_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
     }
   },
   "additionalProperties": false,
@@ -105,6 +110,7 @@
     "attack",
     "move",
     "retreat",
-    "hold_range"
+    "hold_range",
+    "save_share"
   ]
 }
