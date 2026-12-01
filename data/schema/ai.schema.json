@@ -112,9 +112,10 @@
           "minimum": 0,
           "maximum": 1
         },
-        "capture_bonus": {
+        "capture_share": {
           "type": "number",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 1
         },
         "repeat": {
           "type": "number",
@@ -135,7 +136,7 @@
       "additionalProperties": false,
       "required": [
         "save_share",
-        "capture_bonus",
+        "capture_share",
         "repeat",
         "team_weapon_share",
         "save_ratio"

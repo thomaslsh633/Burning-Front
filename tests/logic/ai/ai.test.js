@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aiTurn, unitCommand, goalsOf } from '../../../src/logic/ai/index.js';
+import { aiTurn, unitCommand, goalsOf, goalOf } from '../../../src/logic/ai/index.js';
 import { createStore } from '../../../src/logic/store/index.js';
 import { startMission } from '../../../src/logic/mission/index.js';
+import { createMatch } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
 import { distance } from '../../../src/logic/hex/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
@@ -50,4 +51,25 @@ test('aiTurn: every command it gives is accepted, and the turn ends with EndTurn
     for (const cmd of aiTurn(store.getState, side, data)) { cmds.push(cmd); assert.equal(store.dispatch(cmd).error, undefined, `${side} ${cmd.type}`); }
     assert.equal(cmds.at(-1).type, 'EndTurn');
   }
+});
+
+test('capture mode: a unit that cannot capture heads for the seen enemy, not for the point', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'stuart_us', pos: H(8, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(4, 3), facing: 0 }],
+    { cols: 20, points: [{ id: 'p', kind: 'vp', hex: '18,8', radius: 0 }] });
+  assert.ok(!(data.units.sbps.stuart_us.capture?.rate > 0));
+  assert.deepEqual(goalOf(state, data, 'blue', state.units.u1), [H(4, 3)]);
+  assert.deepEqual(goalsOf(state, data, 'blue'), [H(18, 8)], 'a capturer would head for the point');
+});
+
+test('production buys by combat power, and capturers first in capture mode', () => {
+  const data = gameData(), resources = { manpower: 2000, munition: 300, fuel: 400 };
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
+    teams: { blue: { faction: 'american', resources }, red: { faction: 'german', resources } } }, data);
+  const store = createStore(s, data, { rngFrom: x => createRng({ state: x }) });
+  store.dispatch({ type: 'StartMatch', side: null });
+  const bought = [];
+  for (const cmd of aiTurn(store.getState, 'blue', data)) { if (cmd.type === 'Produce') bought.push(cmd.sbps); assert.equal(store.dispatch(cmd).error, undefined); }
+  assert.ok(bought.length >= 2);
+  assert.ok(data.units.sbps[bought[0]].capture?.rate > 0, `${bought[0]} captures`);
+  assert.ok(bought.every(id => data.power[id]), 'every unit bought fights');
 });

@@ -52,9 +52,19 @@ export function goalsOf(state, data, team) {
   return enemies.length ? enemies : [state.teams[enemyOf(state, team)]?.rally].filter(Boolean);
 }
 
-/** Where one unit heads: its group's order (a mission's computer side), else its team's goals. */
+const canCapture = (sbps, data) => data.units.sbps[sbps].capture?.rate > 0;
+
+/**
+ * Where one unit heads: its group's order (a mission's computer side), else its team's goals — except, in capture mode, a
+ * unit that cannot capture (most vehicles), which heads for seen enemies, else the enemy's points, else the enemy's rally.
+ */
 export function goalOf(state, data, team, u) {
   const o = orderOf(state, data, u.id);
+  if (!o && !state.mission && state.match.mode === 'capture' && !canCapture(u.sbps, data)) {
+    const enemy = enemyOf(state, team), seen = seenEnemies(state, data, team).map(e => e.pos);
+    const theirs = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).map(p => fromKey(p.hex));
+    return seen.length ? seen : theirs.length ? theirs : [state.teams[enemy]?.rally].filter(Boolean);
+  }
   if (!o) return goalsOf(state, data, team);
   if (o.order === 'hold') return null;
   const area = o.area.map(fromKey);
@@ -137,7 +147,8 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
  * fighting unit with the most combat power for its price against the enemy it sees — √(fire × life) / price, from the
  * simulated duels in data.power (data/generated/power.json; vs infantry and vs armour, mixed by the seen enemy's vehicle
  * share): by Lanchester's square law, two squads of half the price each with the same fire and life are worth one; in capture mode a
- * unit that can capture counts capture_bonus more; each copy it already has counts × repeat (a mixed army), and team
+ * unit that cannot capture is not bought while capturers are capture_share of the army or fewer (it would hold nothing);
+ * each copy it already has counts × repeat (a mixed army), and team
  * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
  * on offer, affordable or not (it saves for that one). None under
  * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
@@ -148,7 +159,8 @@ function* production(getState, team, data) {
   const value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0), used = new Set();
   for (;;) {
     const st = getState(), armour = enemyArmour(st, data, team), own = unitsOf(st, team);
-    const capture = id => (st.match.mode === 'capture' && data.units.sbps[id].capture?.rate > 0 ? 1 + p.capture_bonus : 1);
+    const capturers = own.filter(u => canCapture(u.sbps, data)).length, needCapture = st.match.mode === 'capture' && capturers <= own.length * p.capture_share;
+    const capture = id => (needCapture && !canCapture(id, data) ? 0 : 1);
     const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
