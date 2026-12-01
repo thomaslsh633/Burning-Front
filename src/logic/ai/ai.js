@@ -145,7 +145,8 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
  * but bodies on the points count too) — role fit from
  * data/balance/ai.json production.fit (vs infantry, vs armour, mixed by the seen enemy's vehicle share); in capture mode a
  * unit that can capture counts capture_bonus more; each copy it already has counts × repeat (a mixed army), and team
- * weapons × repeat once they are team_weapon_share of the army. None under
+ * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
+ * on offer, affordable or not (it saves for that one). None under
  * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
  */
 function* production(getState, team, data) {
@@ -159,16 +160,17 @@ function* production(getState, team, data) {
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
     const fit = id => { const r = data.units.sbps[id].role; return (1 - armour) * (p.fit.vs_infantry[r] ?? p.fit.other) + armour * (p.fit.vs_armour[r] ?? p.fit.other); };
-    let best = null;
+    let best = null, wanted = 0;   // wanted: the best score on offer, affordable or not
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
       const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
-        if (!canAfford(st, team, priceOf(id, data)) || value(id) < top * p.save_share) continue;
+        if (value(id) < top * p.save_share) continue;
         const score = fit(id) * Math.sqrt(value(id)) * capture(id) * repeat(id) * kindOk(id);
-        if (!best || score > best.score) best = { b, id, score };
+        wanted = Math.max(wanted, score);
+        if (canAfford(st, team, priceOf(id, data)) && (!best || score > best.score)) best = { b, id, score };
       }
     }
-    if (!best) return;
+    if (!best || best.score < wanted * p.save_ratio) return;   // it saves for the better unit instead of buying a lesser one
     used.add(best.b.id);
     const hex = best.b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));
     if (hex) yield { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex };

@@ -159,6 +159,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "save_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       },
       "additionalProperties": false,
@@ -167,7 +172,8 @@
         "fit",
         "capture_bonus",
         "repeat",
-        "team_weapon_share"
+        "team_weapon_share",
+        "save_ratio"
       ]
     }
   },
