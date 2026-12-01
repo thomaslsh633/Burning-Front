@@ -61,15 +61,18 @@ export function goalOf(state, data, team, u) {
   return o.order === 'attack' ? [...area, ...seenEnemies(state, data, team).map(e => e.pos)] : area;
 }
 
-/** The best attack: expected HP loss share × target value / 100 + kills × kill_bonus, at least min_score. */
+/**
+ * The best attack: expected HP loss share × target value / 100 + kills × kill_bonus, + point_bonus when the target stands
+ * in a capture point's zone (cheap squads holding points are what decide capture mode), at least min_score.
+ */
 function bestAttack(state, data, u, enemies) {
-  const w = data.balance.ai.attack;
+  const w = data.balance.ai.attack, zones = new Set(mapOf(state, data).points.flatMap(pt => pt.zone ?? [pt.hex]));
   let best = null;
   for (const e of enemies) {
     const cmd = { type: 'Attack', side: u.team, unit: u.id, target: e.id };
     if (validate(state, cmd, data)) continue;
     const p = previewAttack(state, data, u.id, e.id), max = e.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
-    const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus;
+    const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0);
     if (score >= w.min_score && (!best || score > best.score)) best = { cmd, score };
   }
   return best?.cmd ?? null;
@@ -138,8 +141,11 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
 
 /**
  * Production (D6-1): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
- * fighting unit (one with a weapon) whose role fits the enemy it sees best, weighted by its price — role fit from
- * data/balance/ai.json production.fit (vs infantry, vs armour, mixed by the seen enemy's vehicle share). None under
+ * fighting unit (one with a weapon) whose role fits the enemy it sees best, weighted by √price (a pricier unit is better,
+ * but bodies on the points count too) — role fit from
+ * data/balance/ai.json production.fit (vs infantry, vs armour, mixed by the seen enemy's vehicle share); in capture mode a
+ * unit that can capture counts capture_bonus more; each copy it already has counts × repeat (a mixed army), and team
+ * weapons × repeat once they are team_weapon_share of the army. None under
  * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
  */
 function* production(getState, team, data) {
@@ -147,14 +153,18 @@ function* production(getState, team, data) {
   if (!s.teams[team].doctrine && ids.length) yield { type: 'ChooseDoctrine', side: team, doctrine: ids[0] };
   const value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0), used = new Set();
   for (;;) {
-    const st = getState(), armour = enemyArmour(st, data, team);
+    const st = getState(), armour = enemyArmour(st, data, team), own = unitsOf(st, team);
+    const capture = id => (st.match.mode === 'capture' && data.units.sbps[id].capture?.rate > 0 ? 1 + p.capture_bonus : 1);
+    const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
+    const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
+    const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
     const fit = id => { const r = data.units.sbps[id].role; return (1 - armour) * (p.fit.vs_infantry[r] ?? p.fit.other) + armour * (p.fit.vs_armour[r] ?? p.fit.other); };
     let best = null;
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
       const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
         if (!canAfford(st, team, priceOf(id, data)) || value(id) < top * p.save_share) continue;
-        const score = fit(id) * value(id);
+        const score = fit(id) * Math.sqrt(value(id)) * capture(id) * repeat(id) * kindOk(id);
         if (!best || score > best.score) best = { b, id, score };
       }
     }

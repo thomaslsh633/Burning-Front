@@ -15,12 +15,17 @@
         "kill_bonus": {
           "type": "number",
           "minimum": 0
+        },
+        "point_bonus": {
+          "type": "number",
+          "minimum": 0
         }
       },
       "additionalProperties": false,
       "required": [
         "min_score",
-        "kill_bonus"
+        "kill_bonus",
+        "point_bonus"
       ]
     },
     "move": {
@@ -140,12 +145,29 @@
             "vs_armour",
             "other"
           ]
+        },
+        "capture_bonus": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repeat": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "team_weapon_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       },
       "additionalProperties": false,
       "required": [
         "save_share",
-        "fit"
+        "fit",
+        "capture_bonus",
+        "repeat",
+        "team_weapon_share"
       ]
     }
   },
