@@ -1,88 +1,375 @@
 {
-  "about": "A mission (data/missions/<id>/mission.json; docs/game-design.md §6). Checked and compiled by tools/build-data.js (logic/mission compileMission): areas become hex lists, every unit, area, point and objective reference must exist.",
+  "about": "A mission (data/missions/<id>/mission.json; docs/game-design.md §6). Checked and compiled by tools/build-data.js (logic/mission compileMission): areas become hex lists, every unit, area, point, group and objective reference must exist. groups (D5-2): the computer side's orders — hold (stay), defend { area } (go there and hold it), attack { area } (advance on it and on seen enemies); a unit joins one with `group`, a trigger changes one with { group, order, area? }.",
   "type": "object",
   "properties": {
-    "about": { "type": "string" },
-    "id": { "$ref": "types.schema.json#/$defs/Id" },
-    "map": { "$ref": "types.schema.json#/$defs/Id" },
-    "name": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
-    "briefing": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
-    "player": { "$ref": "#/$defs/Team" },
-    "turn_limit": { "type": "integer", "minimum": 1 },
-    "par_turns": { "type": "integer", "minimum": 1 },
+    "about": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "types.schema.json#/$defs/Id"
+    },
+    "map": {
+      "$ref": "types.schema.json#/$defs/Id"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]+$"
+    },
+    "briefing": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]+$"
+    },
+    "player": {
+      "$ref": "#/$defs/Team"
+    },
+    "turn_limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "par_turns": {
+      "type": "integer",
+      "minimum": 1
+    },
     "sides": {
-      "type": "object", "propertyNames": { "enum": ["blue", "red"] },
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "blue",
+          "red"
+        ]
+      },
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "faction": { "type": "string" },
-          "budget": { "$ref": "#/$defs/Resources" },
-          "allowed": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" } },
-          "deploy": { "type": "string" },
-          "units": { "type": "array", "items": { "$ref": "#/$defs/Unit" } }
+          "faction": {
+            "type": "string"
+          },
+          "budget": {
+            "$ref": "#/$defs/Resources"
+          },
+          "allowed": {
+            "type": "array",
+            "items": {
+              "$ref": "types.schema.json#/$defs/Id"
+            }
+          },
+          "deploy": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Unit"
+            }
+          }
         },
-        "additionalProperties": false, "required": ["faction"]
+        "additionalProperties": false,
+        "required": [
+          "faction"
+        ]
       }
     },
     "areas": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "properties": { "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" } }, "hex": { "$ref": "#/$defs/HexKey" }, "radius": { "type": "integer", "minimum": 0 } },
+        "properties": {
+          "hexes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/HexKey"
+            }
+          },
+          "hex": {
+            "$ref": "#/$defs/HexKey"
+          },
+          "radius": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
         "additionalProperties": false
       }
     },
-    "objectives": { "type": "array", "items": { "$ref": "#/$defs/Objective" }, "minItems": 1 },
-    "fail": { "type": "array", "items": { "type": "object", "properties": { "type": { "enum": ["turn_limit", "all_lost"] } }, "additionalProperties": false, "required": ["type"] } },
-    "triggers": { "type": "array", "items": { "$ref": "#/$defs/Trigger" } }
+    "objectives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Objective"
+      },
+      "minItems": 1
+    },
+    "fail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "turn_limit",
+              "all_lost"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ]
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Trigger"
+      }
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Order"
+      }
+    }
   },
   "additionalProperties": false,
-  "required": ["id", "map", "name", "player", "sides", "objectives"],
+  "required": [
+    "id",
+    "map",
+    "name",
+    "player",
+    "sides",
+    "objectives"
+  ],
   "$defs": {
-    "HexKey": { "type": "string", "pattern": "^[0-9]+,[0-9]+$" },
-    "Team": { "enum": ["blue", "red"] },
-    "Resources": { "type": "object", "properties": { "manpower": { "type": "integer", "minimum": 0 }, "munition": { "type": "integer", "minimum": 0 }, "fuel": { "type": "integer", "minimum": 0 } }, "additionalProperties": false },
+    "HexKey": {
+      "type": "string",
+      "pattern": "^[0-9]+,[0-9]+$"
+    },
+    "Team": {
+      "enum": [
+        "blue",
+        "red"
+      ]
+    },
+    "Resources": {
+      "type": "object",
+      "properties": {
+        "manpower": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "munition": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fuel": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
     "Unit": {
       "type": "object",
-      "properties": { "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "sbps": { "$ref": "types.schema.json#/$defs/Id" }, "hex": { "$ref": "#/$defs/HexKey" },
-        "facing": { "type": "integer", "minimum": 0, "maximum": 5 }, "stance": { "type": "string", "vocab": "state_stance" } },
-      "additionalProperties": false, "required": ["sbps", "hex"]
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "sbps": {
+          "$ref": "types.schema.json#/$defs/Id"
+        },
+        "hex": {
+          "$ref": "#/$defs/HexKey"
+        },
+        "facing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "stance": {
+          "type": "string",
+          "vocab": "state_stance"
+        },
+        "group": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "sbps",
+        "hex"
+      ]
     },
     "Objective": {
       "type": "object",
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-        "type": { "enum": ["destroy", "capture", "escort", "reach", "hold", "survive", "eliminate", "protect"] },
-        "text": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
-        "primary": { "type": "boolean" }, "hidden": { "type": "boolean" },
-        "targets": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "units": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "unit": { "type": "string" }, "area": { "type": "string" }, "point": { "type": "string" },
-        "until": { "type": "integer", "minimum": 1 }
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "destroy",
+            "capture",
+            "escort",
+            "reach",
+            "hold",
+            "survive",
+            "eliminate",
+            "protect"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.]+$"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "area": {
+          "type": "string"
+        },
+        "point": {
+          "type": "string"
+        },
+        "until": {
+          "type": "integer",
+          "minimum": 1
+        }
       },
-      "additionalProperties": false, "required": ["id", "type", "text"]
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "text"
+      ]
     },
     "Trigger": {
       "type": "object",
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
         "when": {
           "type": "object",
-          "properties": { "turn": { "type": "integer", "minimum": 1 }, "objective_done": { "type": "string" }, "destroyed": { "type": "string" },
-            "area": { "type": "string" }, "team": { "$ref": "#/$defs/Team" }, "point": { "type": "string" } },
+          "properties": {
+            "turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "objective_done": {
+              "type": "string"
+            },
+            "destroyed": {
+              "type": "string"
+            },
+            "area": {
+              "type": "string"
+            },
+            "team": {
+              "$ref": "#/$defs/Team"
+            },
+            "point": {
+              "type": "string"
+            }
+          },
           "additionalProperties": false
         },
         "do": {
-          "type": "array", "minItems": 1,
+          "type": "array",
+          "minItems": 1,
           "items": {
             "type": "object",
-            "properties": { "spawn": { "type": "array", "items": { "$ref": "#/$defs/Unit" } }, "team": { "$ref": "#/$defs/Team" }, "message": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
-              "objective": { "type": "string" }, "set": { "enum": ["active", "done", "failed"] }, "resources": { "$ref": "#/$defs/Resources" } },
+            "properties": {
+              "spawn": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Unit"
+                }
+              },
+              "team": {
+                "$ref": "#/$defs/Team"
+              },
+              "message": {
+                "type": "string",
+                "pattern": "^[a-z0-9_.]+$"
+              },
+              "objective": {
+                "type": "string"
+              },
+              "set": {
+                "enum": [
+                  "active",
+                  "done",
+                  "failed"
+                ]
+              },
+              "resources": {
+                "$ref": "#/$defs/Resources"
+              },
+              "group": {
+                "type": "string"
+              },
+              "order": {
+                "enum": [
+                  "hold",
+                  "defend",
+                  "attack"
+                ]
+              },
+              "area": {
+                "type": "string"
+              }
+            },
             "additionalProperties": false
           }
         }
       },
-      "additionalProperties": false, "required": ["id", "when", "do"]
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "when",
+        "do"
+      ]
+    },
+    "Order": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "enum": [
+            "hold",
+            "defend",
+            "attack"
+          ]
+        },
+        "area": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "order"
+      ]
     }
   }
 }

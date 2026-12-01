@@ -28,7 +28,8 @@ test('start: mission mode, the player first, budgets as resources, named units k
   assert.deepEqual([s.match.mode, s.match.order, s.teams.blue.faction, s.teams.blue.resources.manpower], ['mission', ['blue', 'red'], 'american', 600]);
   assert.equal(s.units.patrol.sbps, 'riflemen_us');
   assert.equal(s.units.screen_mg.fsm.stance, 'EMPLACED');
-  assert.deepEqual(s.mission, { id: 'test_reach', objectives: { reach_ridge: 'active', silence_mg: 'active', keep_patrol: 'active' }, fired: [], deploying: true });
+  assert.deepEqual(s.mission, { id: 'test_reach', objectives: { reach_ridge: 'active', silence_mg: 'active', keep_patrol: 'active' }, fired: [], deploying: true,
+    groups: { screen: { order: 'hold' }, reserve: { order: 'defend', area: 'ridge' } }, members: { screen_mg: 'screen', u5: 'screen' } });
 });
 
 test('reaching the ridge wins; stars for the secondary objective and par turns', () => {
@@ -96,4 +97,17 @@ test('mission money: the budget, supply points and triggers; no HQ base income, 
   assert.deepEqual(upkeep(s, data, 'blue'), { manpower: 0, fuel: 0 });
   const owned = { ...s, points: s.points.map(p => (p.id === 'fuel_w' ? { ...p, owner: 'blue' } : p)) };
   assert.deepEqual(incomeSources(owned, data, 'blue').map(x => x.source), ['fuel_w']);
+});
+
+test('group orders (D5-2): units join their group, spawned ones too; a trigger changes a group\'s order', async () => {
+  const { orderOf } = await import('../../../src/logic/mission/index.js');
+  const hold = data.missions.test_hold, s0 = startMission(hold, data, 1);
+  assert.deepEqual(orderOf(s0, data, 'forward_mg'), { order: 'defend', area: hold.areas.line });
+  assert.equal(orderOf(s0, data, 'u1'), null, 'the player\'s units have no orders');
+  const t3 = missionTick({ ...s0, match: { ...s0.match, turn: 3 } }, data).state;
+  const wave = Object.keys(t3.units).filter(id => !s0.units[id]);
+  assert.deepEqual(wave.map(id => orderOf(t3, data, id).order), ['attack', 'attack']);
+  const esc = data.missions.test_escort, e0 = startMission(esc, data, 1), guard = Object.keys(e0.mission.members).find(id => e0.mission.members[id] === 'road');
+  const there = { ...e0, units: { ...e0.units, sappers: { ...e0.units.sappers, pos: { c: 16, r: 14 } } } };
+  assert.deepEqual(orderOf(missionTick(there, data).state, data, guard), { order: 'attack', area: esc.areas.bridge });
 });

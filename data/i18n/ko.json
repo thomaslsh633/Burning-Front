@@ -1,6 +1,9 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "ui.menu.opponent": "적군 조종",
+    "ui.menu.computer": "컴퓨터",
+    "ui.menu.human": "두 번째 플레이어 (번갈아 하기)",
     "mission.test_hold.name": "시험: 마을 사수",
     "mission.test_hold.briefing": "아프리카 군단 보병이 서쪽 마을로 여러 차례 몰려옵니다. 8턴에 증원이 올 때까지 마을을 지키십시오.",
     "mission.test_hold.obj.hold_village": "8턴까지 적을 마을에 들이지 않기",

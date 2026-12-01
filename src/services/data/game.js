@@ -2,7 +2,7 @@
 // the browser fetches them (app), tools and tests read them from disk (tools/lib/game-data.js).
 import { indexUnits } from './units.js';
 
-export const BALANCE_FILES = ['scale', 'fire-rate', 'indirect', 'ammo', 'movement', 'vision', 'combat', 'status', 'crew', 'turn', 'economy', 'victory'];
+export const BALANCE_FILES = ['scale', 'fire-rate', 'indirect', 'ammo', 'movement', 'vision', 'combat', 'status', 'crew', 'turn', 'economy', 'victory', 'ai'];
 export const RULE_FILES = ['vocab', 'roster', 'weapon-flags', 'status-flags', 'terrain', 'production', 'conversions', 'research', 'doctrines'];
 
 /** Paths (relative to the repo root) of every file the game reads, besides the compiled maps. */

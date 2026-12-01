@@ -11,7 +11,7 @@ const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afrika_kor
 
 /**
  * root: the screen layer. maps: [{ id, name, cols, rows }]; missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;
- * saves: [{ slot, meta }]; storageOk: false shows that saving is off. onStart({ map, mode, blue, red, seed } | { mission }),
+ * saves: [{ slot, meta }]; storageOk: false shows that saving is off. onStart({ map, mode, blue, red, ai, seed } | { mission }),
  * onLoad(slot), onSettings(settings). → { show(screen, arg?) }
  */
 export function mountMenu(root, { t, maps, missions = [], loadMission, saves, settings, storageOk, onStart, onLoad, onSettings }) {
@@ -31,7 +31,7 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, saves, se
       button(t('ui.menu.load'), () => show('load'), { disabled: !saves.length }),
       button(t('ui.settings'), () => show('settings'))],
     skirmish() {
-      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', seed: 1 };
+      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1 };
       const select = (key, options) => {
         const s = el('select', '', { onchange: () => { pick[key] = s.value; } });
         s.append(...options.map(([v, text]) => el('option', '', { value: v, textContent: text, selected: v === pick[key] })));
@@ -44,6 +44,7 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, saves, se
         row(t('ui.menu.mode'), select('mode', MODES.map(m => [m, t(`ui.menu.mode.${m}`)]))),
         row(t('ui.side.blue'), select('blue', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
         row(t('ui.side.red'), select('red', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
+        row(t('ui.menu.opponent'), select('ai', [['red', t('ui.menu.computer')], ['', t('ui.menu.human')]])),
         row(t('ui.menu.seed'), seed),
         button(t('ui.menu.start'), () => onStart({ ...pick })), back()];
     },

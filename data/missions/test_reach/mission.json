@@ -10,35 +10,147 @@
   "sides": {
     "blue": {
       "faction": "american",
-      "budget": { "manpower": 600, "munition": 40, "fuel": 0 },
-      "allowed": ["riflemen_us", "engineer_us", "hmg_30cal_us", "mortar_81mm_us", "bazooka_team_us"],
+      "budget": {
+        "manpower": 600,
+        "munition": 40,
+        "fuel": 0
+      },
+      "allowed": [
+        "riflemen_us",
+        "engineer_us",
+        "hmg_30cal_us",
+        "mortar_81mm_us",
+        "bazooka_team_us"
+      ],
       "deploy": "west",
       "units": [
-        { "id": "patrol", "sbps": "riflemen_us", "hex": "6,11" },
-        { "sbps": "riflemen_us", "hex": "6,9" },
-        { "sbps": "hmg_30cal_us", "hex": "7,10" }
+        {
+          "id": "patrol",
+          "sbps": "riflemen_us",
+          "hex": "6,11"
+        },
+        {
+          "sbps": "riflemen_us",
+          "hex": "6,9"
+        },
+        {
+          "sbps": "hmg_30cal_us",
+          "hex": "7,10"
+        }
       ]
     },
     "red": {
       "faction": "german",
       "units": [
-        { "id": "screen_mg", "sbps": "hmg_mg42_ger", "hex": "17,11", "facing": 3, "stance": "EMPLACED" },
-        { "sbps": "grenadier_ger", "hex": "18,13", "facing": 3 }
+        {
+          "id": "screen_mg",
+          "sbps": "hmg_mg42_ger",
+          "hex": "17,11",
+          "facing": 3,
+          "stance": "EMPLACED",
+          "group": "screen"
+        },
+        {
+          "sbps": "grenadier_ger",
+          "hex": "18,13",
+          "facing": 3,
+          "group": "screen"
+        }
       ]
     }
   },
   "areas": {
-    "west": { "hex": "5,11", "radius": 2 },
-    "ridge": { "hex": "26,12", "radius": 1 }
+    "west": {
+      "hex": "5,11",
+      "radius": 2
+    },
+    "ridge": {
+      "hex": "26,12",
+      "radius": 1
+    }
   },
   "objectives": [
-    { "id": "reach_ridge", "type": "reach", "area": "ridge", "primary": true, "text": "mission.test_reach.obj.reach_ridge" },
-    { "id": "silence_mg", "type": "destroy", "targets": ["screen_mg"], "text": "mission.test_reach.obj.silence_mg" },
-    { "id": "keep_patrol", "type": "protect", "targets": ["patrol"], "primary": true, "text": "mission.test_reach.obj.keep_patrol" }
+    {
+      "id": "reach_ridge",
+      "type": "reach",
+      "area": "ridge",
+      "primary": true,
+      "text": "mission.test_reach.obj.reach_ridge"
+    },
+    {
+      "id": "silence_mg",
+      "type": "destroy",
+      "targets": [
+        "screen_mg"
+      ],
+      "text": "mission.test_reach.obj.silence_mg"
+    },
+    {
+      "id": "keep_patrol",
+      "type": "protect",
+      "targets": [
+        "patrol"
+      ],
+      "primary": true,
+      "text": "mission.test_reach.obj.keep_patrol"
+    }
   ],
-  "fail": [{ "type": "turn_limit" }, { "type": "all_lost" }],
+  "fail": [
+    {
+      "type": "turn_limit"
+    },
+    {
+      "type": "all_lost"
+    }
+  ],
   "triggers": [
-    { "id": "reserve", "when": { "turn": 4 }, "do": [{ "team": "red", "spawn": [{ "sbps": "grenadier_ger", "hex": "24,12", "facing": 3 }] }, { "message": "mission.test_reach.msg.reserve" }] },
-    { "id": "mg_down", "when": { "objective_done": "silence_mg" }, "do": [{ "message": "mission.test_reach.msg.mg_down" }, { "team": "blue", "resources": { "munition": 30 } }] }
-  ]
+    {
+      "id": "reserve",
+      "when": {
+        "turn": 4
+      },
+      "do": [
+        {
+          "team": "red",
+          "spawn": [
+            {
+              "sbps": "grenadier_ger",
+              "hex": "24,12",
+              "facing": 3,
+              "group": "reserve"
+            }
+          ]
+        },
+        {
+          "message": "mission.test_reach.msg.reserve"
+        }
+      ]
+    },
+    {
+      "id": "mg_down",
+      "when": {
+        "objective_done": "silence_mg"
+      },
+      "do": [
+        {
+          "message": "mission.test_reach.msg.mg_down"
+        },
+        {
+          "team": "blue",
+          "resources": {
+            "munition": 30
+          }
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "screen": {
+      "order": "hold"
+    },
+    "reserve": {
+      "order": "defend",
+      "area": "ridge"
+    }
+  }
 }

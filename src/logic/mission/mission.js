@@ -1,6 +1,8 @@
 // Missions (D4, docs/game-design.md §6): a map, two sides (factions, budgets, placed units), named areas, objectives,
 // failure conditions and triggers, from mission data (data/missions/<id>/mission.json, compiled by compileMission).
-// Owns GameState.mission { id, objectives: { id: hidden | active | done | failed }, fired: [trigger id], deploying }. Everything is
+// Owns GameState.mission { id, objectives: { id: hidden | active | done | failed }, fired: [trigger id], deploying,
+// groups: { id: { order: hold | defend | attack, area? } }, members: { unit id: group id } } — the computer side's orders
+// (D5-2; logic/ai reads them through orderOf). Everything is
 // judged at each turn start (the 'mission' phase): objectives first, then triggers, then the outcome — the player side
 // wins when every primary objective is done (protect objectives only fail), and loses when one fails, at the turn limit
 // or with no units left. Stars: 1 the win, 2 every secondary objective done too, 3 also won within par turns.
@@ -36,7 +38,11 @@ export function compileMission(def, map, squads) {
     for (const id of s.allowed ?? []) if (!squads.has(id)) errors.push(`allowed: unknown squad "${id}"`);
     if (s.deploy && !areas[s.deploy]) errors.push(`deploy: unknown area "${s.deploy}"`);
   }
-  const points = new Set((map.points || []).map(p => p.id)), objectives = new Set(def.objectives.map(o => o.id));
+  const points = new Set((map.points || []).map(p => p.id)), objectives = new Set(def.objectives.map(o => o.id)), groups = def.groups ?? {};
+  const order = (o, at) => { if (['defend', 'attack'].includes(o.order) && !o.area) errors.push(`${at}: ${o.order} needs an area`); if (o.area && !areas[o.area]) errors.push(`${at}: unknown area "${o.area}"`); };
+  for (const [id, g] of Object.entries(groups)) order(g, `group ${id}`);
+  const inGroup = (u, at) => { if (u.group && !groups[u.group]) errors.push(`${at}: unknown group "${u.group}"`); };
+  units.forEach((u, i) => inGroup(u, `unit ${u.id ?? i}`));
   const ref = (kind, v, where) => {
     const known = { area: areas, unit: ids, point: points, objective: objectives }[kind];
     if (v != null && !(known instanceof Set ? known.has(v) : v in known)) errors.push(`${where}: unknown ${kind} "${v}"`);
@@ -57,7 +63,8 @@ export function compileMission(def, map, squads) {
     for (const d of t.do) {
       ref('objective', d.objective, at);
       if ((d.spawn || d.resources) && !d.team) errors.push(`${at}: spawn / resources need a team`);
-      for (const u of d.spawn ?? []) { unitCheck(u, `${at} spawn`); if (u.id) errors.push(`${at}: spawned units take no id`); }
+      for (const u of d.spawn ?? []) { unitCheck(u, `${at} spawn`); inGroup(u, `${at} spawn`); if (u.id) errors.push(`${at}: spawned units take no id`); }
+      if (d.group) { if (!groups[d.group]) errors.push(`${at}: unknown group "${d.group}"`); else if (d.order) order(d, at); }
     }
   }
   return { mission: { ...def, areas }, errors };
@@ -66,12 +73,14 @@ export function compileMission(def, map, squads) {
 /** A new match for a mission: its factions, budgets as resources, placed units (named ones keep their ids), player first. */
 export function startMission(mission, data, rng) {
   const other = mission.player === 'blue' ? 'red' : 'blue';
-  const units = Object.entries(mission.sides).flatMap(([team, s]) => (s.units ?? []).map(u =>
-    ({ team, sbps: u.sbps, pos: fromKey(u.hex), facing: u.facing, stance: u.stance, ...(u.id ? { id: u.id } : {}) })));
+  const placed = Object.entries(mission.sides).flatMap(([team, s]) => (s.units ?? []).map(u => ({ team, ...u })));
+  const units = placed.map(u => ({ team: u.team, sbps: u.sbps, pos: fromKey(u.hex), facing: u.facing, stance: u.stance, ...(u.id ? { id: u.id } : {}) }));
   const teams = Object.fromEntries(Object.entries(mission.sides).map(([t, s]) => [t, { faction: s.faction, resources: { manpower: 0, munition: 0, fuel: 0, ...s.budget } }]));
   const state = createMatch({ mode: 'mission', map: { id: mission.map }, order: [mission.player, other], teams, units, rng }, data);
   const own = mission.sides[mission.player], deploying = !!(own.allowed?.length && own.deploy);
-  return { ...state, mission: { id: mission.id, objectives: Object.fromEntries(mission.objectives.map(o => [o.id, o.hidden ? 'hidden' : 'active'])), fired: [], deploying } };
+  const members = Object.fromEntries(placed.flatMap((u, i) => (u.group ? [[u.id ?? `u${i + 1}`, u.group]] : [])));   // the ids createMatch gives
+  return { ...state, mission: { id: mission.id, objectives: Object.fromEntries(mission.objectives.map(o => [o.id, o.hidden ? 'hidden' : 'active'])), fired: [], deploying,
+    groups: structuredClone(mission.groups ?? {}), members } };
 }
 
 /** Is the mission still in its deployment phase (before the first turn)? */
@@ -143,9 +152,11 @@ function fire(s, m, t, data) {
       if (!hex) continue;
       const born = spawnUnit(state, { team: d.team, sbps: u.sbps, pos: hex, facing: u.facing, stance: u.stance }, data);
       state = born.state; events.push(ev('UnitCreated', { unit: born.id, from: null }));
+      if (u.group) state = { ...state, mission: { ...state.mission, members: { ...state.mission.members, [born.id]: u.group } } };
     }
     if (d.message) events.push(ev('MissionMessage', { key: d.message }));
     if (d.objective) { const r = setObjective(state, d.objective, d.set ?? 'active'); state = r.state; events.push(...r.events); }
+    if (d.group && d.order) state = { ...state, mission: { ...state.mission, groups: { ...state.mission.groups, [d.group]: { order: d.order, ...(d.area ? { area: d.area } : {}) } } } };
     if (d.resources) state = pay(state, d.team, Object.fromEntries(Object.entries(d.resources).map(([r, v]) => [r, -v]))).state;   // a negative price: a gift
   }
   return { state, events };
@@ -170,6 +181,12 @@ export function missionTick(state, data) {
   if (!fail && !won) return { state: s, events };
   const end = endMatch(s, won ? player : enemyOf(s, player), won ? 'objectives' : fail);
   return { state: end.state, events: [...events, ...end.events] };
+}
+
+/** The order a unit follows (its group's), or null when it has none. → { order, area: [hex keys] | null } */
+export function orderOf(state, data, unitId) {
+  const g = state.mission?.groups?.[state.mission.members?.[unitId]];
+  return g ? { order: g.order, area: g.area ? data.missions[state.mission.id].areas[g.area] : null } : null;
 }
 
 /** Stars for a won mission (0 otherwise): the win, every secondary objective done, won within par turns. */

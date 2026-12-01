@@ -1,0 +1,26 @@
+{
+  "about": "Computer player weights (D5, docs/game-design.md §10; src/logic/ai). Attack: a target's score is its expected HP loss share × its value / 100 plus kill_bonus per expected kill; below min_score the unit does something else. Move: each reachable hex scores progress toward the unit's goal (per hex closer), the cover there (receivers of cover only), minus threat per seen enemy that could fire on it, plus can_fire when a seen enemy is in the unit's range from there; the unit moves when the best hex beats staying by more than min_gain. A unit a mission needs at a place (the escorted unit, a unit named in a reach objective) moves before it fires, its progress × urgent_progress. Retreat when the unit's HP share is under hp_share and it is suppressed, pinned or under fire. Overwatch (Hold) when nothing is worth attacking and a seen enemy is within hold_range.",
+  "attack": {
+    "min_score": 0.05,
+    "kill_bonus": 0.5
+  },
+  "move": {
+    "progress": 1,
+    "cover": {
+      "heavy": 3,
+      "light": 1.5,
+      "garrison": 3,
+      "trench": 3,
+      "none": 0,
+      "negative": -2
+    },
+    "threat": 1,
+    "can_fire": 2,
+    "min_gain": 0.5,
+    "urgent_progress": 3
+  },
+  "retreat": {
+    "hp_share": 0.3
+  },
+  "hold_range": 8
+}

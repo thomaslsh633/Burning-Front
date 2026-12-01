@@ -1,6 +1,7 @@
 // Shared boot for the browser pages (greybox.html, game.html): fetch the game data, start a 1v1 from URL options and make
 // the store. Wiring only, no rules. URL options: ?map=…&blue=american&red=german&mode=capture&seed=1&unlock=all (testing:
-// every research / doctrine unlock held), ?resume=<slot> to continue a saved game (D3-5), or ?mission=<id> (D4).
+// every research / doctrine unlock held), ?resume=<slot> to continue a saved game (D3-5), or ?mission=<id> (D4); &ai=red
+// (or blue, or both) lets the computer play those sides (D5; game.js).
 import { gameFiles, assembleGameData } from '../services/data/index.js';
 import { createRng } from '../services/rng/index.js';
 import { createStorage } from '../services/storage/index.js';
@@ -17,7 +18,7 @@ export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.o
 export const appStorage = () => createStorage('burning_front');
 export const appSaves = () => createSaves(appStorage());
 
-/** → { data, store, opt } */
+/** → { data, store, opt, meta (a resumed save's meta, or null) } */
 export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const q = new URLSearchParams(doc.location.search), opt = k => q.get(k), get = fetchJson(root);
   const saved = opt('resume') ? appSaves().load(opt('resume')) : null;
@@ -29,7 +30,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const resources = { manpower: 600, munition: 10, fuel: 20 }, unlocks = opt('unlock') === 'all' ? ['all'] : [];
   const state = saved?.state ?? (mission ? startMission(mission, data, Number(opt('seed') ?? 1)) : null) ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1),
     teams: { blue: { faction: opt('blue') ?? 'american', resources, unlocks }, red: { faction: opt('red') ?? 'german', resources, unlocks } } }, data);
-  return { data, store: createStore(state, data, { rngFrom: s => createRng({ state: s }), freeze: true }), opt };
+  return { data, store: createStore(state, data, { rngFrom: s => createRng({ state: s }), freeze: true }), opt, meta: saved?.meta ?? null };
 }
 
 /**

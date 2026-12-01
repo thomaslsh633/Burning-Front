@@ -10,35 +10,134 @@
   "sides": {
     "blue": {
       "faction": "american",
-      "budget": { "manpower": 400, "munition": 30, "fuel": 0 },
-      "allowed": ["riflemen_us", "hmg_30cal_us", "bazooka_team_us"],
+      "budget": {
+        "manpower": 400,
+        "munition": 30,
+        "fuel": 0
+      },
+      "allowed": [
+        "riflemen_us",
+        "hmg_30cal_us",
+        "bazooka_team_us"
+      ],
       "deploy": "start",
       "units": [
-        { "id": "sappers", "sbps": "engineer_us", "hex": "6,13", "facing": 0 },
-        { "sbps": "riflemen_us", "hex": "6,11", "facing": 0 }
+        {
+          "id": "sappers",
+          "sbps": "engineer_us",
+          "hex": "6,13",
+          "facing": 0
+        },
+        {
+          "sbps": "riflemen_us",
+          "hex": "6,11",
+          "facing": 0
+        }
       ]
     },
     "red": {
       "faction": "german",
       "units": [
-        { "id": "pak", "sbps": "at_gun_75mm_ger", "hex": "21,16", "facing": 3, "stance": "EMPLACED" },
-        { "sbps": "grenadier_ger", "hex": "18,17", "facing": 3 },
-        { "sbps": "hmg_mg42_ger", "hex": "16,19", "facing": 2 }
+        {
+          "id": "pak",
+          "sbps": "at_gun_75mm_ger",
+          "hex": "21,16",
+          "facing": 3,
+          "stance": "EMPLACED",
+          "group": "guns"
+        },
+        {
+          "sbps": "grenadier_ger",
+          "hex": "18,17",
+          "facing": 3,
+          "group": "road"
+        },
+        {
+          "sbps": "hmg_mg42_ger",
+          "hex": "16,19",
+          "facing": 2,
+          "group": "guns"
+        }
       ]
     }
   },
   "areas": {
-    "start": { "hex": "5,12", "radius": 2 },
-    "crossing": { "hex": "16,14", "radius": 2 },
-    "bridge": { "hex": "25,18", "radius": 1 }
+    "start": {
+      "hex": "5,12",
+      "radius": 2
+    },
+    "crossing": {
+      "hex": "16,14",
+      "radius": 2
+    },
+    "bridge": {
+      "hex": "25,18",
+      "radius": 1
+    }
   },
   "objectives": [
-    { "id": "escort_sappers", "type": "escort", "unit": "sappers", "area": "bridge", "primary": true, "text": "mission.test_escort.obj.escort_sappers" },
-    { "id": "take_depot", "type": "capture", "point": "manpower_e", "text": "mission.test_escort.obj.take_depot" },
-    { "id": "silence_pak", "type": "destroy", "targets": ["pak"], "hidden": true, "text": "mission.test_escort.obj.silence_pak" }
+    {
+      "id": "escort_sappers",
+      "type": "escort",
+      "unit": "sappers",
+      "area": "bridge",
+      "primary": true,
+      "text": "mission.test_escort.obj.escort_sappers"
+    },
+    {
+      "id": "take_depot",
+      "type": "capture",
+      "point": "manpower_e",
+      "text": "mission.test_escort.obj.take_depot"
+    },
+    {
+      "id": "silence_pak",
+      "type": "destroy",
+      "targets": [
+        "pak"
+      ],
+      "hidden": true,
+      "text": "mission.test_escort.obj.silence_pak"
+    }
   ],
-  "fail": [{ "type": "turn_limit" }, { "type": "all_lost" }],
+  "fail": [
+    {
+      "type": "turn_limit"
+    },
+    {
+      "type": "all_lost"
+    }
+  ],
   "triggers": [
-    { "id": "ambush", "when": { "area": "crossing", "team": "blue" }, "do": [{ "objective": "silence_pak", "set": "active" }, { "message": "mission.test_escort.msg.ambush" }] }
-  ]
+    {
+      "id": "ambush",
+      "when": {
+        "area": "crossing",
+        "team": "blue"
+      },
+      "do": [
+        {
+          "objective": "silence_pak",
+          "set": "active"
+        },
+        {
+          "message": "mission.test_escort.msg.ambush"
+        },
+        {
+          "group": "road",
+          "order": "attack",
+          "area": "bridge"
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "road": {
+      "order": "defend",
+      "area": "crossing"
+    },
+    "guns": {
+      "order": "hold"
+    }
+  }
 }

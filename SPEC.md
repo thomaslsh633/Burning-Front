@@ -45,9 +45,17 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   no upkeep. Screens (D4-4): main menu → Missions → briefing (map, text, objectives with secondary ones marked optional,
   budget, turn limit and par) → Start mission; in battle an objectives panel at the top left (turn n / limit, ☐ ✓ ✗ per
   visible objective; a tap folds it); trigger messages and objective changes as the toast; the result adds the stars
-  and the objectives (a protect objective kept to the end counts as done). Until the AI (D5) the enemy side of a mission
-  passes its turns by itself (its units still return fire and fire on overwatch); a mission has no turn curtain.
-- Two players on one screen, no AI (v202).
+  and the objectives (a protect objective kept to the end counts as done). The enemy side of a mission is the computer
+  player; a mission has no turn curtain.
+- Computer player (2026-12-01, D5; `logic/ai`, weights `data/balance/ai.json`): it sees only what its side sees; each
+  unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value, sets a
+  team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
+  enemy fire and a shot from there, or holds (overwatch); production buys the dearest affordable unit at each building.
+  Goals: capture mode the nearest point it does not own; a mission's player side its primary objectives (an escorted unit
+  moves before it fires); a mission's enemy follows its groups' orders — hold, defend an area, attack toward an area and
+  seen enemies (`groups` and `group` in mission data; triggers change orders) — and a unit with no group holds. Skirmish
+  setup chooses who plays red: the computer or a second player (hot-seat).
+- Two players on one screen (v202), or against the computer player (2026-12-01).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).
 - Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350). No turn limit, no HQ-kill or resource win (v59).

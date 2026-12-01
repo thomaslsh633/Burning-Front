@@ -1,5 +1,5 @@
 // Game page boot (D3-3a): the map under the battle HUD (presentation/ui), text from data/generated/i18n.json; event
-// playback and the hot-seat curtain (D3-4). Wiring only, no rules. URL options: see boot.js, plus ?lang=ko|en (default: the browser's language).
+// playback and the hot-seat curtain (D3-4); computer sides (D5). Wiring only, no rules. URL options: see boot.js, plus ?lang=ko|en (default: the browser's language).
 import { startMatch, mountBoard, fetchJson, appStorage, appSaves } from './boot.js';
 import { createController } from '../presentation/controller/index.js';
 import { hudModel, mountHud, curtainModel, resultModel, withDefaults } from '../presentation/ui/index.js';
@@ -8,12 +8,13 @@ import { createI18n } from '../services/i18n/index.js';
 import { attachKeys } from '../presentation/input/index.js';
 import { createAnimator } from '../presentation/animation/index.js';
 import { createClock } from '../services/clock/index.js';
+import { aiTurn } from '../logic/ai/index.js';
 
 /** Hex radius so a hex is at least 48 dp wide on touch screens (art direction §6.4): √3 · 28 ≈ 48. Renderer base radius 22. */
 const TOUCH_ZOOM = 28 / 22;
 
 export async function bootGame(doc, root = '.') {
-  const { data, store, opt } = await startMatch(doc, root, 'test32');
+  const { data, store, opt, meta: savedMeta } = await startMatch(doc, root, 'test32');
   const storage = appStorage(), saves = appSaves();
   let settings = withDefaults(storage.get('settings'));
   const lang = opt('lang') ?? settings.lang ?? (doc.defaultView.navigator.language?.startsWith('ko') ? 'ko' : 'en');
@@ -27,7 +28,7 @@ export async function bootGame(doc, root = '.') {
   const since = Object.fromEntries(Object.keys(prev.teams).map(k => [k, []]));   // events since each side's last TurnEnded
   const log = [];   // every event this session, for the after-action report (a resumed game counts from the resume)
   const apply = s => { settings = s; animator.speed(s.speed); for (const [f, c] of Object.entries(s.colours)) setFactionColour(f, c); };
-  const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, at: Date.now() });
+  const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, ai: [...ai].join(','), at: Date.now() });
   const toMenu = () => { win.location.href = `game.html${opt('lang') ? `?lang=${opt('lang')}` : ''}`; };
   // D3-5: the pause menu (≡, or Esc with nothing left to step back from), saving, settings, the result screen
   const pageIntent = i => {
@@ -38,7 +39,23 @@ export async function bootGame(doc, root = '.') {
     if (i.id === 'quit') return toMenu();
     return redraw();
   };
+  // D5: computer sides — a mission's enemy, or a skirmish side chosen in setup (?ai=red). Its commands come from logic/ai
+  // one at a time, each played out before the next, and the player's input waits meanwhile (camera and playback work).
+  const ai = new Set(store.getState().mission ? Object.keys(store.getState().teams).filter(k => k !== data.missions[store.getState().mission.id].player)
+    : (opt('ai') ?? savedMeta?.ai ?? '').split(',').filter(k => k in store.getState().teams));
+  let aiRunning = false;
+  async function runAi(side) {
+    aiRunning = true;
+    try {
+      for (const cmd of aiTurn(store.getState, side, data)) {
+        store.dispatch(cmd);
+        while (animator.busy()) await new Promise(r => clock.after(50, r));
+        if (store.getState().match.over) break;
+      }
+    } finally { aiRunning = false; redraw(); }
+  }
   const route = i => {
+    if (aiRunning && !['page', 'playback', 'zoom', 'rotate'].includes(i.type)) return undefined;   // the computer is playing
     if (!['page', 'playback', 'zoom', 'rotate'].includes(i.type)) notice = null;   // a message stays until the next game action
     if (i.type === 'page') return pageIntent(i);
     if (i.type === 'playback') {
@@ -91,15 +108,12 @@ export async function bootGame(doc, root = '.') {
     }
     if (state.match.over) { result = resultModel(state, log, t, m ?? null); saves.remove('auto'); }
     else if (state.match.side && !saves.save('auto', state, meta(state))) notice = t('ui.menu.save_failed');   // autosave after every command
-    if (typeof handover === 'string' && !state.match.over && !m) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }   // hot-seat only
-    if (m && !state.match.over && state.match.side && state.match.side !== m.player) {
-      // shortcut: in a mission the enemy passes its turns (reactions still fire); the D5 AI plays them instead
-      clock.after(0, () => store.dispatch({ type: 'EndTurn', side: state.match.side }));
-    }
+    if (typeof handover === 'string' && !state.match.over && !ai.size) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }   // hot-seat only
     else animator.push(named, prev);
     if (settings.reduceMotion) animator.skip();
     prev = state;
     redraw(); play();
+    if (ai.has(state.match.side) && !state.match.over && !aiRunning) clock.after(0, () => runAi(state.match.side));
   });
   attachKeys(doc, route);   // PC keys (docs/ui-ux-plan.md §5.3)
   win.history.pushState({ battle: true }, '');   // Android / browser back: one step back in the UI, never off the page

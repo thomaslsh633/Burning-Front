@@ -14,9 +14,10 @@ into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` 
 | `areas.<id>` | `{ hexes }` or `{ hex, radius }` | used by objectives, triggers and deployment |
 | `objectives` | `[{ id, type, text, primary?, hidden?, … }]` | `destroy { targets }` · `capture { point \| area }` · `escort { unit, area }` · `reach { area, units? }` · `hold { area, until }` · `survive { until, units? }` · `eliminate` · `protect { targets }` |
 | `fail` | `[{ type: turn_limit \| all_lost }]` | a failed primary objective always loses |
-| `triggers` | `[{ id, when, do }]` | when (all must hold): `turn`, `objective_done`, `destroyed`, `area` + `team`, `point` + `team`; do: `{ team, spawn: [unit] }`, `{ message }`, `{ objective, set }`, `{ team, resources }`; each fires once |
+| `groups.<id>` | `{ order: hold \| defend \| attack, area? }` | the computer side's orders (D5-2): hold where it stands, defend an area (go there and hold it), attack toward an area and seen enemies; a unit joins with `group` (placed or spawned); a unit with no group holds |
+| `triggers` | `[{ id, when, do }]` | when (all must hold): `turn`, `objective_done`, `destroyed`, `area` + `team`, `point` + `team`; do: `{ team, spawn: [unit] }`, `{ message }`, `{ objective, set }`, `{ team, resources }`, `{ group, order, area? }`; each fires once |
 
-Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missions.md`):
+Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missions.md`; the enemy is the computer player with group orders):
 - `test_reach` — US: reach the ridge; a secondary machine gun; a protected patrol; a reserve at turn 4.
 - `test_hold` — British: keep Afrikakorps out of the village until turn 8; two waves (turns 3, 6); a secondary machine gun.
 - `test_escort` — US: bring the engineers to the bridge; a secondary supply depot; a hidden anti-tank gun revealed when

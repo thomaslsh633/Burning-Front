@@ -1,0 +1,110 @@
+{
+  "about": "data/balance/ai.json",
+  "type": "object",
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "attack": {
+      "type": "object",
+      "properties": {
+        "min_score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kill_bonus": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "min_score",
+        "kill_bonus"
+      ]
+    },
+    "move": {
+      "type": "object",
+      "properties": {
+        "progress": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cover": {
+          "type": "object",
+          "properties": {
+            "heavy": {
+              "type": "number"
+            },
+            "light": {
+              "type": "number"
+            },
+            "garrison": {
+              "type": "number"
+            },
+            "trench": {
+              "type": "number"
+            },
+            "none": {
+              "type": "number"
+            },
+            "negative": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "threat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "can_fire": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_gain": {
+          "type": "number",
+          "minimum": 0
+        },
+        "urgent_progress": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "progress",
+        "cover",
+        "threat",
+        "can_fire",
+        "min_gain",
+        "urgent_progress"
+      ]
+    },
+    "retreat": {
+      "type": "object",
+      "properties": {
+        "hp_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "hp_share"
+      ]
+    },
+    "hold_range": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "attack",
+    "move",
+    "retreat",
+    "hold_range"
+  ]
+}

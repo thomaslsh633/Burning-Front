@@ -26,6 +26,7 @@
     "data/rules/conversions.json": "conversions.schema.json",
     "data/rules/research.json": "research.schema.json",
     "data/rules/doctrines.json": "doctrines.schema.json",
-    "data/balance/greybox.json": "greybox.schema.json"
+    "data/balance/greybox.json": "greybox.schema.json",
+    "data/balance/ai.json": "ai.schema.json"
   }
 }

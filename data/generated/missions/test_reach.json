@@ -47,12 +47,14 @@
      "sbps": "hmg_mg42_ger",
      "hex": "17,11",
      "facing": 3,
-     "stance": "EMPLACED"
+     "stance": "EMPLACED",
+     "group": "screen"
     },
     {
      "sbps": "grenadier_ger",
      "hex": "18,13",
-     "facing": 3
+     "facing": 3,
+     "group": "screen"
     }
    ]
   }
@@ -136,7 +138,8 @@
       {
        "sbps": "grenadier_ger",
        "hex": "24,12",
-       "facing": 3
+       "facing": 3,
+       "group": "reserve"
       }
      ]
     },
@@ -162,5 +165,14 @@
     }
    ]
   }
- ]
+ ],
+ "groups": {
+  "screen": {
+   "order": "hold"
+  },
+  "reserve": {
+   "order": "defend",
+   "area": "ridge"
+  }
+ }
 }

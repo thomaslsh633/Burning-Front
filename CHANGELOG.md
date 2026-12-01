@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the computer player (2026-12-01)
+- A computer opponent: it sees only what its side sees, attacks where it expects the most damage, moves for cover and
+  toward its goals, sets up machine guns and anti-tank guns, holds overwatch, retreats badly hurt units, and produces.
+- Missions: the enemy is now the computer, following group orders from the mission (hold, defend an area, attack toward
+  an area); events can change them (the Hold mission's waves attack the village; the escort's road guard gives chase).
+- Skirmish setup: red played by the computer (default) or a second player on the same phone.
+
 ## rewrite — three test missions (2026-11-30)
 - Missions: Reach the Ridge (US), Hold the Village (British vs Afrikakorps), Escort the Engineers (US, with a hidden
   objective that appears on the way).

@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-01 (D5-1 to D5-3: computer player)
+- **Done:** D5 split into 5 (dev-plan §5). `logic/ai`: aiTurn (generator: production, units front first, EndTurn),
+  unitCommand (retreat, attack by expected loss × value, team weapon turn / emplace, move by progress / cover / threat /
+  can fire, hold), goalsOf / goalOf, mustReach (escorted unit moves first); seen enemies only (vision, cached per state);
+  `data/balance/ai.json` + schema. Mission groups (schema, compile checks, mission.groups / members, spawn joins a group,
+  trigger { group, order }, orderOf). game.js: computer sides (mission enemy, skirmish `?ai=red`, kept in save meta),
+  played one command at a time with playback, input waits; fixed the D4-5 regression where a mission's turn events
+  skipped playback (animator.push was tied to the wrong if). Menu: red by computer / second player. missions.js: player
+  side greybox or AI, seeds; AI as player completes all three missions (3 seeds). AI vs AI 15 turns on test32: 0 refused
+  commands, ~0.3 s a turn. 379 tests.
+- **Next:** D5-4 AI vs AI tool (100 matches), D5-5 gate report.
+
 ## 2026-11-30 (D4-5 test missions; D4 done)
 - **Done:** missions test_hold (British, waves by trigger) and test_escort (US, hidden objective by an area trigger);
   greybox player takes `targets` (mission goals: move toward them first, fire after); `tools/greybox/missions.js`
