@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-01 (D5-4, D5-5: AI against AI; D5 done)
+- **Done:** `tools/greybox/selfplay.js` (selfplayMatch, squadStats: cost-weighted win rate, damage per 100 cost; report)
+  + test. First run: Afrikakorps 1/32 — the AI bought medical trucks and officers; production now buys only armed units
+  and nothing under `save_share` (0.5) of the building's dearest armed unit; self-play starts with no placed units.
+  Re-run (101 matches): 0 errors, 0 invariants, 37 ms per side turn; AI as the mission player 21/21; factions Wehrmacht
+  84 %, British 75 %, US 40 %, British Africa 33 %, Afrikakorps 16 %; blue (first move) 65 %; 13 squads above 60 %.
+  380 tests.
+- **Next:** D6 balance (split into tasks first): first move, faction gaps, the flagged squads, AI ability use.
+
 ## 2026-12-01 (D5-1 to D5-3: computer player)
 - **Done:** D5 split into 5 (dev-plan §5). `logic/ai`: aiTurn (generator: production, units front first, EndTurn),
   unitCommand (retreat, attack by expected loss × value, team weapon turn / emplace, move by progress / cover / threat /

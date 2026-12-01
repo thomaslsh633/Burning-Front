@@ -50,7 +50,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Computer player (2026-12-01, D5; `logic/ai`, weights `data/balance/ai.json`): it sees only what its side sees; each
   unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value, sets a
   team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
-  enemy fire and a shot from there, or holds (overwatch); production buys the dearest affordable unit at each building.
+  enemy fire and a shot from there, or holds (overwatch); production buys, at each building, the dearest fighting unit (one
+  with a weapon) it can afford, but none under half the building's dearest fighting unit (it saves instead).
   Goals: capture mode the nearest point it does not own; a mission's player side its primary objectives (an escorted unit
   moves before it fires); a mission's enemy follows its groups' orders — hold, defend an area, attack toward an area and
   seen enemies (`groups` and `group` in mission data; triggers change orders) — and a unit with no group holds. Skirmish

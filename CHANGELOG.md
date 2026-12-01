@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — AI against AI report (2026-12-01)
+- `node tools/greybox/selfplay.js` plays 101 matches computer against computer (every faction pairing on two maps, and
+  the three missions) and reports faction, first-move and per-squad results for balancing.
+- The computer now buys only fighting units and saves up for good ones (it used to buy trucks and officers).
+
 ## rewrite — the computer player (2026-12-01)
 - A computer opponent: it sees only what its side sees, attacks where it expects the most damage, moves for cover and
   toward its goals, sets up machine guns and anti-tank guns, holds overwatch, retreats badly hurt units, and produces.
