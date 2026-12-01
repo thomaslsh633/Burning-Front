@@ -13,7 +13,7 @@ import { reachable } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf } from '../economy/index.js';
-import { unitsOf, enemyOf, createUnit } from '../state/index.js';
+import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf } from '../terrain/index.js';
 import { orderOf } from '../mission/index.js';
 import { distance, direction, fromKey, neighbours, key } from '../hex/index.js';
@@ -129,21 +129,14 @@ export function unitCommand(state, team, data, id) {
   return null;
 }
 
-const armedCache = new Map();
-/** Does a squad fight (any weapon that can fire)? Trucks, ambulances and recovery vehicles do not. */
-const armed = (id, data) => {
-  if (!armedCache.has(id)) armedCache.set(id, firingWeapons(createUnit({ id: 'x', team: null, sbps: id, pos: { c: 0, r: 0 } }, data), data).length > 0);
-  return armedCache.get(id);
-};
-
 /** Share of vehicles among the enemies the team sees (0 when it sees none: it expects infantry). */
 const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, data, team); return seen.length ? seen.filter(e => e.kind === 'vehicle').length / seen.length : 0; };
 
 /**
- * Production (D6-1): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
- * fighting unit (one with a weapon) whose role fits the enemy it sees best, weighted by √price (a pricier unit is better,
- * but bodies on the points count too) — role fit from
- * data/balance/ai.json production.fit (vs infantry, vs armour, mixed by the seen enemy's vehicle share); in capture mode a
+ * Production (D6-3): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
+ * fighting unit with the most combat power for its price against the enemy it sees — √(fire × life) / price, from the
+ * simulated duels in data.power (data/generated/power.json; vs infantry and vs armour, mixed by the seen enemy's vehicle
+ * share): by Lanchester's square law, two squads of half the price each with the same fire and life are worth one; in capture mode a
  * unit that can capture counts capture_bonus more; each copy it already has counts × repeat (a mixed army), and team
  * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
  * on offer, affordable or not (it saves for that one). None under
@@ -159,13 +152,13 @@ function* production(getState, team, data) {
     const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
-    const fit = id => { const r = data.units.sbps[id].role; return (1 - armour) * (p.fit.vs_infantry[r] ?? p.fit.other) + armour * (p.fit.vs_armour[r] ?? p.fit.other); };
+    const power = id => { const { fire, life } = data.power[id], mix = x => (1 - armour) * x.infantry + armour * x.armour; return Math.sqrt(mix(fire) * mix(life)) / value(id); };
     let best = null, wanted = 0;   // wanted: the best score on offer, affordable or not
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
-      const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
+      const fighters = offers(st, data, b.id).filter(id => data.power[id]), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
         if (value(id) < top * p.save_share) continue;
-        const score = fit(id) * Math.sqrt(value(id)) * capture(id) * repeat(id) * kindOk(id);
+        const score = power(id) * capture(id) * repeat(id) * kindOk(id);
         wanted = Math.max(wanted, score);
         if (canAfford(st, team, priceOf(id, data)) && (!best || score > best.score)) best = { b, id, score };
       }

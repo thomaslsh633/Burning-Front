@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { duel, ttkTable, markdown } from '../../tools/greybox/report.js';
+import { duel, ttkTable, markdown, powerTable, armedSquads } from '../../tools/greybox/report.js';
 import { gameData } from '../helpers/game-data.js';
 
 const data = gameData();
@@ -21,4 +21,16 @@ test('table: rows per attacker and target; a role outside its range is flagged',
   assert.match(t.rows[0].flags[0], /anti_tank vs vehicle: best TTK \d+ outside 1–1/);
   assert.deepEqual(t.rows[1].flags, []);
   assert.match(markdown(t, criteria, 5), /\| `at_gun_57mm_us` \| american \| anti_tank \|/);
+});
+
+test('power: a 57 mm AT gun outguns riflemen against armour, riflemen it against infantry; a Sherman outlasts both vs infantry', () => {
+  const criteria = { targets: ['riflemen_us', 'grenadier_ger', 'sherman_us'], max_turns: 10, ranges: [] };
+  const p = powerTable(data, ttkTable(data, criteria, { seeds: 5, attackers: ['at_gun_57mm_us', 'riflemen_us', 'sherman_us'] }), { seeds: 5, maxTurns: 10 });
+  assert.ok(p.at_gun_57mm_us.fire.armour > p.riflemen_us.fire.armour);
+  assert.ok(p.riflemen_us.fire.infantry > p.at_gun_57mm_us.fire.infantry);
+  assert.ok(p.sherman_us.life.infantry > p.riflemen_us.life.infantry);
+});
+
+test('data/generated/power.json covers every armed squad (rerun tools/greybox/report.js after adding units)', () => {
+  assert.deepEqual(armedSquads(data).filter(id => !data.power[id]), []);
 });

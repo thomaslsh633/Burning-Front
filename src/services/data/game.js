@@ -6,10 +6,10 @@ export const BALANCE_FILES = ['scale', 'fire-rate', 'indirect', 'ammo', 'movemen
 export const RULE_FILES = ['vocab', 'roster', 'weapon-flags', 'status-flags', 'terrain', 'production', 'conversions', 'research', 'doctrines'];
 
 /** Paths (relative to the repo root) of every file the game reads, besides the compiled maps. */
-export const gameFiles = () => ['data/generated/units.json', ...BALANCE_FILES.map(n => `data/balance/${n}.json`), ...RULE_FILES.map(n => `data/rules/${n}.json`)];
+export const gameFiles = () => ['data/generated/units.json', 'data/generated/power.json', ...BALANCE_FILES.map(n => `data/balance/${n}.json`), ...RULE_FILES.map(n => `data/rules/${n}.json`)];
 
-/** files: { path: parsed json } (gameFiles()), maps / missions: { id: compiled } → { units, balance, rules, maps, missions } */
+/** files: { path: parsed json } (gameFiles()), maps / missions: { id: compiled } → { units, power, balance, rules, maps, missions } */
 export function assembleGameData(files, maps, missions = {}) {
   const pick = (dir, names) => Object.fromEntries(names.map(n => [n.replace('-', '_'), files[`data/${dir}/${n}.json`]]));
-  return { units: indexUnits(files['data/generated/units.json']).units, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
+  return { units: indexUnits(files['data/generated/units.json']).units, power: files['data/generated/power.json'].squads, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
 }

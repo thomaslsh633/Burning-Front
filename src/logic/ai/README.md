@@ -13,7 +13,8 @@
 - `unitCommand(state, team, data, unitId)` — one unit's best command now, or null: retreat, attack (expected HP loss ×
   value), set up a team weapon facing an enemy, move (progress, cover, threat, a shot from there), hold — done (D5-1)
 - `goalsOf(state, data, team)`, `maxRange(unit, data)` — done
-- weights: `data/balance/ai.json`; mission group orders (D5-2) and difficulty profiles come next
+- weights: `data/balance/ai.json`; production buys by combat power per price from `data.power` (`data/generated/power.json`,
+  written by `tools/greybox/report.js` from simulated duels); mission group orders (D5-2); difficulty profiles come next
 
 ## May import
 - `logic/*` only (other systems through their `index.js`)

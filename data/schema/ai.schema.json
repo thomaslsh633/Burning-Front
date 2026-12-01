@@ -112,40 +112,6 @@
           "minimum": 0,
           "maximum": 1
         },
-        "fit": {
-          "type": "object",
-          "properties": {
-            "vs_infantry": {
-              "type": "object",
-              "propertyVocab": "role",
-              "additionalProperties": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              }
-            },
-            "vs_armour": {
-              "type": "object",
-              "propertyVocab": "role",
-              "additionalProperties": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1
-              }
-            },
-            "other": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 1
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "vs_infantry",
-            "vs_armour",
-            "other"
-          ]
-        },
         "capture_bonus": {
           "type": "number",
           "minimum": 0
@@ -169,7 +135,6 @@
       "additionalProperties": false,
       "required": [
         "save_share",
-        "fit",
         "capture_bonus",
         "repeat",
         "team_weapon_share",

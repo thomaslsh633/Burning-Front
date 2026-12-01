@@ -51,8 +51,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value, sets a
   team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
   enemy fire and a shot from there, or holds (overwatch); production buys, best first across its buildings (one unit each a
-  turn), the fighting unit (one with a weapon) with the highest role fit against the enemy it sees × price, none under half
-  the building's dearest fighting unit (it saves instead).
+  turn), the fighting unit with the most combat power for its price against the enemy it sees (√(fire × life) / price from
+  simulated duels, `data/generated/power.json`, 2026-12-01 D6), none under half the building's dearest fighting unit, and
+  nothing while a clearly better unit on offer is not yet affordable (it saves instead).
   Goals: capture mode the nearest point it does not own; a mission's player side its primary objectives (an escorted unit
   moves before it fires); a mission's enemy follows its groups' orders — hold, defend an area, attack toward an area and
   seen enemies (`groups` and `group` in mission data; triggers change orders) — and a unit with no group holds. Skirmish
