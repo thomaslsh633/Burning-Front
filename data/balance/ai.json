@@ -1,5 +1,5 @@
 {
-  "about": "Computer player weights (D5, docs/game-design.md §10; src/logic/ai). Attack: a target's score is its expected HP loss share × its value / 100 plus kill_bonus per expected kill; below min_score the unit does something else. Move: each reachable hex scores progress toward the unit's goal (per hex closer), the cover there (receivers of cover only), minus threat per seen enemy that could fire on it, plus can_fire when a seen enemy is in the unit's range from there; the unit moves when the best hex beats staying by more than min_gain. A unit a mission needs at a place (the escorted unit, a unit named in a reach objective) moves before it fires, its progress × urgent_progress. Retreat when the unit's HP share is under hp_share and it is suppressed, pinned or under fire. Overwatch (Hold) when nothing is worth attacking and a seen enemy is within hold_range. Production buys only fighting units (with a weapon) and none costing under save_share of the dearest one the building offers.",
+  "about": "Computer player weights (D5, docs/game-design.md §10; src/logic/ai). Attack: a target's score is its expected HP loss share × its value / 100 plus kill_bonus per expected kill; below min_score the unit does something else. Move: each reachable hex scores progress toward the unit's goal (per hex closer), the cover there (receivers of cover only), minus threat per seen enemy that could fire on it, plus can_fire when a seen enemy is in the unit's range from there; the unit moves when the best hex beats staying by more than min_gain. A unit a mission needs at a place (the escorted unit, a unit named in a reach objective) moves before it fires, its progress × urgent_progress. Retreat when the unit's HP share is under hp_share and it is suppressed, pinned or under fire. Overwatch (Hold) when nothing is worth attacking and a seen enemy is within hold_range. Production (D6-1): best first across all own buildings (one unit each a turn), the fighting unit (with a weapon) with the highest role fit × price; fit mixes vs_infantry and vs_armour by the seen enemy's vehicle share (other: a role not listed); none costing under save_share of the dearest fighting unit the building offers.",
   "attack": {
     "min_score": 0.05,
     "kill_bonus": 0.5
@@ -23,5 +23,32 @@
     "hp_share": 0.3
   },
   "hold_range": 8,
-  "save_share": 0.5
+  "production": {
+    "save_share": 0.5,
+    "fit": {
+      "vs_infantry": {
+        "anti_infantry": 1,
+        "all_round": 0.9,
+        "suppression": 0.9,
+        "indirect": 0.8,
+        "engineer": 0.6,
+        "recon": 0.5,
+        "anti_light_vehicle": 0.5,
+        "anti_tank": 0.3,
+        "logistics": 0.3
+      },
+      "vs_armour": {
+        "anti_tank": 1,
+        "all_round": 0.8,
+        "anti_light_vehicle": 0.6,
+        "engineer": 0.4,
+        "indirect": 0.3,
+        "recon": 0.3,
+        "anti_infantry": 0.2,
+        "suppression": 0.2,
+        "logistics": 0.1
+      },
+      "other": 0.5
+    }
+  }
 }

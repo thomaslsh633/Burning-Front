@@ -79,8 +79,7 @@ export function validateConvert(state, cmd, data) {
 export function requirementsMet(state, data, team, req = {}) {
   const has = state.teams[team].unlocks ?? [];
   if (has.includes('all')) return true;   // (hasUnlock below for single ids)
-  const f = data.rules.production.factions[state.teams[team].faction];
-  const built = new Set(producers(state, data).filter(b => b.team === team).map(b => f?.slots[b.type]).filter(Boolean));
+  const built = new Set(producers(state, data).filter(b => b.team === team).map(b => slotBuilding(data, state.teams[team].faction, b.type)).filter(Boolean));
   return (req.upgrades || []).every(id => has.includes(id)) && (!req.any_upgrades?.length || req.any_upgrades.some(id => has.includes(id) || built.has(id)));
 }
 
@@ -120,10 +119,20 @@ export function producers(state, data) {
 /** Does the side hold this research / doctrine unlock? ('all': everything, for testing) */
 export const hasUnlock = (state, team, id) => { const u = state.teams[team].unlocks ?? []; return u.includes('all') || u.includes(id); };
 
+/**
+ * The faction's CoH3 building for a map slot: the slot itself, else the first of its fallbacks the faction has
+ * (production.json slot_fallback, D6-3), so every map slot gives every faction a building whatever its tier layout.
+ */
+export function slotBuilding(data, faction, type) {
+  const f = data.rules.production.factions[faction];
+  return f ? f.slots[[type, ...(data.rules.production.slot_fallback?.[type] ?? [])].find(s => f.slots[s])] ?? null : null;
+}
+
 /** The CoH3 building a production building stands for (its faction's slot), and the faction's lists. */
-function buildingOf(state, data, buildingId) {
+export function buildingOf(state, data, buildingId) {
   const b = producers(state, data).find(x => x.id === buildingId), faction = b && state.teams[b.team]?.faction, f = faction && data.rules.production.factions[faction];
-  return f ? { b, faction, coh3: f.slots[b.type], lists: f.buildings[f.slots[b.type]] ?? {} } : null;
+  const coh3 = f && slotBuilding(data, faction, b.type);
+  return f ? { b, faction, coh3, lists: f.buildings[coh3] ?? {} } : null;
 }
 
 /**

@@ -99,10 +99,54 @@
       "type": "integer",
       "minimum": 0
     },
-    "save_share": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
+    "production": {
+      "type": "object",
+      "properties": {
+        "save_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fit": {
+          "type": "object",
+          "properties": {
+            "vs_infantry": {
+              "type": "object",
+              "propertyVocab": "role",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "vs_armour": {
+              "type": "object",
+              "propertyVocab": "role",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "other": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "vs_infantry",
+            "vs_armour",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "save_share",
+        "fit"
+      ]
     }
   },
   "additionalProperties": false,
@@ -111,6 +155,6 @@
     "move",
     "retreat",
     "hold_range",
-    "save_share"
+    "production"
   ]
 }

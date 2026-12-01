@@ -15,7 +15,7 @@ import { reachable } from '../../logic/movement/index.js';
 import { previewAttack, firingWeapons, arcOf } from '../../logic/combat/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { unitAt } from '../../logic/state/index.js';
-import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock } from '../../logic/economy/index.js';
+import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock, buildingOf } from '../../logic/economy/index.js';
 import { passengers } from '../../logic/transport/index.js';
 import { buildable } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady, smokeHexes } from '../../logic/skills/index.js';
@@ -247,9 +247,9 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         { cost: priceOf(id, data), targeted: true, why: canAfford(s, team, priceOf(id, data)) ? null : 'cannot_afford' }));
     }
     if (ui.building) {
-      const b = producers(s, data).find(x => x.id === ui.building), team = b?.team, f = b && data.rules.production.factions[s.teams[team].faction];
+      const b = producers(s, data).find(x => x.id === ui.building), team = b?.team;
       if (!b) return [];
-      const lists = f?.buildings[f.slots[b.type]] ?? {}, cap = data.balance.economy.population_cap, pop = population(s, data, team);
+      const lists = buildingOf(s, data, b.id)?.lists ?? {}, cap = data.balance.economy.population_cap, pop = population(s, data, team);
       const produce = offers(s, data, b.id).map(id => {
         const cost = priceOf(id, data), unitPop = data.units.sbps[id].pop ?? 0;
         return item(`produce:${id}`, 'rec', data.units.sbps[id].kind, { type: 'unit', id }, { cat: 'production', cost, targeted: true,

@@ -98,3 +98,13 @@ test('paradrop: a squad CoH3 flies in lands on any free hex the unit can stand o
   assert.equal(economy.validateProduce(s, cmd(H(20, 2)), data), 'bad_hex', 'off the map');
   assert.equal(economy.validateProduce(s, { ...cmd(H(5, 1)), sbps: 'grenadier_ger' }, data), 'bad_hex', 'a squad that walks deploys beside the building');
 });
+
+test('slot fallback (D6-3): every map slot gives every faction a building, whatever its tier layout', async () => {
+  const { slotBuilding } = await import('../../../src/logic/economy/index.js');
+  const { gameData } = await import('../../helpers/game-data.js');
+  const data = gameData(), f = data.rules.production.factions;
+  assert.equal(slotBuilding(data, 'afrika_korps', 't3'), f.afrika_korps.slots.t3b, 'only branches: a plain t3 takes the first branch');
+  assert.equal(slotBuilding(data, 'british', 't2a'), f.british.slots.t2, 'no branches: a branch takes the plain tier');
+  assert.equal(slotBuilding(data, 'american', 't2b'), f.american.slots.t2b, 'its own slot first');
+  for (const faction of Object.keys(f)) for (const slot of ['hq', 't1', 't2', 't2a', 't2b', 't3', 't3a', 't3b']) assert.ok(slotBuilding(data, faction, slot), `${faction} ${slot}`);
+});

@@ -133,19 +133,35 @@ const armed = (id, data) => {
   return armedCache.get(id);
 };
 
+/** Share of vehicles among the enemies the team sees (0 when it sees none: it expects infantry). */
+const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, data, team); return seen.length ? seen.filter(e => e.kind === 'vehicle').length / seen.length : 0; };
+
 /**
- * Production: a doctrine on the first turn, then at each own building the dearest fighting unit it can afford, beside it —
- * but not one under save_share of the building's dearest fighting unit (it saves for a line unit instead of cheap spam).
+ * Production (D6-1): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
+ * fighting unit (one with a weapon) whose role fits the enemy it sees best, weighted by its price — role fit from
+ * data/balance/ai.json production.fit (vs infantry, vs armour, mixed by the seen enemy's vehicle share). None under
+ * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
  */
 function* production(getState, team, data) {
-  const s = getState(), ids = Object.keys(doctrinesOf(s, data, team));
+  const s = getState(), ids = Object.keys(doctrinesOf(s, data, team)), p = data.balance.ai.production;
   if (!s.teams[team].doctrine && ids.length) yield { type: 'ChooseDoctrine', side: team, doctrine: ids[0] };
-  for (const b of producers(getState(), data).filter(x => x.team === team)) {
-    const st = getState(), value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0);
-    const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
-    const sbps = fighters.filter(id => canAfford(st, team, priceOf(id, data)) && value(id) >= top * data.balance.ai.save_share).sort((a, c) => value(c) - value(a))[0];
-    const hex = sbps && b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: b.id, sbps, hex: h }, data));
-    if (hex) yield { type: 'Produce', side: team, building: b.id, sbps, hex };
+  const value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0), used = new Set();
+  for (;;) {
+    const st = getState(), armour = enemyArmour(st, data, team);
+    const fit = id => { const r = data.units.sbps[id].role; return (1 - armour) * (p.fit.vs_infantry[r] ?? p.fit.other) + armour * (p.fit.vs_armour[r] ?? p.fit.other); };
+    let best = null;
+    for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
+      const fighters = offers(st, data, b.id).filter(id => armed(id, data)), top = Math.max(0, ...fighters.map(value));
+      for (const id of fighters) {
+        if (!canAfford(st, team, priceOf(id, data)) || value(id) < top * p.save_share) continue;
+        const score = fit(id) * value(id);
+        if (!best || score > best.score) best = { b, id, score };
+      }
+    }
+    if (!best) return;
+    used.add(best.b.id);
+    const hex = best.b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));
+    if (hex) yield { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex };
   }
 }
 
