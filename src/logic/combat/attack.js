@@ -67,14 +67,17 @@ function hitOn(model, w, ebps, face) {
   return { pen, dmg, deflect: dmg * (w.weapon.deflection?.damage_ratio ?? 0) };
 }
 
-/** Expected numbers for the attack preview (the HP-bar loss): per member expected HP loss and the expected suppression. */
-export function previewAttack(state, data, attackerId, targetId) {
+/**
+ * Expected numbers for the attack preview (the HP-bar loss): per member expected HP loss and the expected suppression.
+ * use: { weapons } to preview an ability's weapon instead of the unit's own (skills.useOf).
+ */
+export function previewAttack(state, data, attackerId, targetId, use = null) {
   const att = state.units[attackerId], tgt = state.units[targetId], c = data.balance.combat;
   const face = armorFace(tgt, att.pos, c.armor_arcs_deg);
   const loss = tgt.members.map(() => 0);
   let suppression = 0;
   const weapons = [];
-  for (const w of firingWeapons(att, data)) {
+  for (const w of use?.weapons ?? firingWeapons(att, data)) {
     if (weaponReach(state, data, att, w, tgt.pos)) continue;
     const m = volleyModel(state, data, att, w, tgt);
     const living = tgt.members.map((x, i) => i).filter(i => alive(tgt.members[i]));

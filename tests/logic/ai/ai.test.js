@@ -73,3 +73,10 @@ test('production buys by combat power, and capturers first in capture mode', () 
   assert.ok(data.units.sbps[bought[0]].capture?.rate > 0, `${bought[0]} captures`);
   assert.ok(bought.every(id => data.power[id]), 'every unit bought fights');
 });
+
+test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, while it has the munitions', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'grenadier_ger', pos: H(3, 5) }, { team: 'red', sbps: 'stuart_us', pos: H(5, 5), facing: 3 }], { mode: 'annihilation' });
+  const rich = { ...state, teams: { ...state.teams, blue: { ...state.teams.blue, resources: { ...state.teams.blue.resources, munition: 100 } } } };
+  assert.deepEqual(unitCommand(rich, 'blue', data, 'u1'), { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'panzerfaust_grenadier_ger', target: 'u2' });
+  assert.notEqual(unitCommand(state, 'blue', data, 'u1')?.type, 'UseSkill', '10 munitions: no panzerfaust');
+});

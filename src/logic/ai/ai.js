@@ -15,6 +15,7 @@ import { unitValue } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf } from '../terrain/index.js';
+import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
 import { distance, direction, fromKey, neighbours, key } from '../hex/index.js';
 
@@ -72,16 +73,18 @@ export function goalOf(state, data, team, u) {
 }
 
 /**
- * The best attack: expected HP loss share × target value / 100 + kills × kill_bonus, + point_bonus when the target stands
- * in a capture point's zone (cheap squads holding points are what decide capture mode), at least min_score.
+ * The best attack, with the unit's weapons or one of its weapon abilities (grenades, anti-tank grenades, satchels; a hex
+ * ability aimed at the enemy's hex): expected HP loss share × target value / 100 + kills × kill_bonus, + point_bonus when
+ * the target stands in a capture point's zone (cheap squads holding points are what decide capture mode), at least min_score.
  */
 function bestAttack(state, data, u, enemies) {
   const w = data.balance.ai.attack, zones = new Set(mapOf(state, data).points.flatMap(pt => pt.zone ?? [pt.hex]));
+  const skills = abilitiesOf(u, data).filter(a => !isSmoke(data, a) && data.units.ability[a].target !== 'self');
   let best = null;
-  for (const e of enemies) {
-    const cmd = { type: 'Attack', side: u.team, unit: u.id, target: e.id };
+  for (const e of enemies) for (const cmd of [{ type: 'Attack', side: u.team, unit: u.id, target: e.id },
+    ...skills.map(a => ({ type: 'UseSkill', side: u.team, unit: u.id, ability: a, ...(data.units.ability[a].target === 'unit' ? { target: e.id } : { hex: e.pos }) }))]) {
     if (validate(state, cmd, data)) continue;
-    const p = previewAttack(state, data, u.id, e.id), max = e.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
+    const p = previewAttack(state, data, u.id, e.id, cmd.ability ? useOf(state, cmd, data) : null), max = e.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
     const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0);
     if (score >= w.min_score && (!best || score > best.score)) best = { cmd, score };
   }
