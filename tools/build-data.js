@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { mergeKind, combineFiles, UNIT_KINDS } from '../src/services/data/index.js';
 import { compileMap } from '../src/logic/terrain/index.js';
 import { compileMission } from '../src/logic/mission/index.js';
+import { distance, disk, fromKey } from '../src/logic/hex/index.js';
 import { validate, loadContext } from './validate.js';
 import { checkGroupedFile } from './profiles.js';
 import { checkLinks, checkI18n } from './data-links.js';
@@ -121,6 +122,21 @@ export function buildMissions(rootDir, ctx, maps, factions) {
   return { missions, errors, textKeys };
 }
 
+/**
+ * Fairness (D6-2): for each kind of capture point, the distances from each side's HQ to each point's nearest zone hex must
+ * match as sets — a point one hex nearer one side decided AI matches (greybox: 86 % for the side it favoured). → warnings
+ */
+export function pointFairness(id, def) {
+  const hq = t => (def.structures ?? []).filter(s => s.kind === 'hq' && s.team === t).flatMap(s => s.hexes).map(fromKey);
+  if (!hq('blue').length || !hq('red').length) return [];
+  const near = (p, t) => Math.min(...disk(fromKey(p.hex), p.radius ?? 0).flatMap(z => hq(t).map(h => distance(h, z))));
+  const kinds = [...new Set((def.points ?? []).map(p => p.kind))];
+  return kinds.flatMap(k => {
+    const ps = def.points.filter(p => p.kind === k), b = ps.map(p => near(p, 'blue')).sort((x, y) => x - y), r = ps.map(p => near(p, 'red')).sort((x, y) => x - y);
+    return b.join() === r.join() ? [] : [`map ${id}: ${k} points are not as near to both HQs (blue ${b.join(', ')}; red ${r.join(', ')})`];
+  });
+}
+
 /** Layers in merge order for one faction: base, designer, then each enabled mod. */
 export function layersFor(rootDir, faction, mods) {
   return [
@@ -185,6 +201,7 @@ export function buildData(rootDir = root) {
   const maps = buildMaps(rootDir, ctx, out.factions), missions = buildMissions(rootDir, ctx, maps.maps, out.factions);
   errors.push(...maps.errors, ...missions.errors);
   warnings.push(...checkI18n(out.factions, text.i18n, [...maps.textKeys, ...missions.textKeys]).warnings);
+  for (const id of Object.keys(maps.maps)) warnings.push(...pointFairness(id, readJson(path.join(rootDir, 'data/maps', id, 'map.json'))));
   return { out, i18n: text.i18n, maps: maps.maps, missions: missions.missions, errors, warnings, overrides };
 }
 
