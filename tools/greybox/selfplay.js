@@ -18,20 +18,23 @@ import { playMission } from './missions.js';
 
 export const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afrika_korps'];
 
-/** One AI-vs-AI skirmish. → { blue, red, map, seed, winner, reason, turns, ms, fielded: { team: { sbps: n } }, damage: { sbps: hp }, invariants, error } */
+/** One AI-vs-AI skirmish. → { blue, red, map, seed, winner, reason, turns, ms, fielded: { team: { sbps: n } }, damage / taken: { sbps: hp dealt / received }, invariants, error } */
 export function selfplayMatch(data, { blue, red, map, seed = 1, tickets = 120, maxTurns = 60 }) {
   const resources = { manpower: 600, munition: 30, fuel: 40 };
   const state = createMatch({ map: { id: map }, mode: 'capture', order: ['blue', 'red'], rng: seed, units: [],   // no placed units: each side fields only its own faction's
     teams: { blue: { faction: blue, resources, tickets }, red: { faction: red, resources, tickets } } }, data);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) });
-  const fielded = { blue: {}, red: {} }, damage = {}, invariants = [], add = (team, sbps) => { fielded[team][sbps] = (fielded[team][sbps] ?? 0) + 1; };
+  const fielded = { blue: {}, red: {} }, damage = {}, taken = {}, invariants = [], add = (team, sbps) => { fielded[team][sbps] = (fielded[team][sbps] ?? 0) + 1; };
   for (const u of Object.values(state.units)) if (u.team) add(u.team, u.sbps);
-  let shooter = null;   // damage goes to the squad whose Fired event came last (the events of one volley follow it)
+  let shooter = null;
+  const prevSbps = {};   // squads removed in the same command still count the damage that killed them
+  store.subscribe(s => { for (const u of Object.values(s.units)) prevSbps[u.id] = u.sbps; });   // damage goes to the squad whose Fired event came last (the events of one volley follow it)
   store.subscribe((s, events) => {
     for (const e of events) {
       if (e.type === 'UnitProduced') add(e.team, e.sbps);
       if (e.type === 'Fired') shooter = s.units[e.unit]?.sbps ?? null;
       if (e.type === 'Damaged' && shooter) damage[shooter] = (damage[shooter] ?? 0) + e.amount;
+      if (e.type === 'Damaged') { const v = s.units[e.unit]?.sbps ?? prevSbps[e.unit]; if (v) taken[v] = (taken[v] ?? 0) + e.amount; }
     }
   });
   const t0 = Date.now();
@@ -45,22 +48,27 @@ export function selfplayMatch(data, { blue, red, map, seed = 1, tickets = 120, m
   } catch (e) { error = `${e.message} @ ${e.stack.split('\n')[1]?.trim()}`; }
   const end = store.getState();
   return { blue, red, map, seed, winner: end.match.over?.winner ?? null, reason: end.match.over?.reason ?? (error ? 'error' : 'turn limit'), turns: end.match.turn,
-    ms: Date.now() - t0, fielded, damage, invariants, error };
+    ms: Date.now() - t0, fielded, damage, taken, invariants, error };
 }
 
-/** Per squad over many matches: matches fielded, cost-weighted win rate (a draw or no result counts half), damage per 100 cost. */
+/** Per squad over many matches: matches fielded, cost-weighted win rate (a draw or no result counts half), damage dealt and
+ * taken per 100 cost, and the exchange (dealt ÷ taken). */
 export function squadStats(results, data) {
   const out = {};
   for (const r of results) for (const team of ['blue', 'red']) {
     const counts = r.fielded[team], spend = id => counts[id] * unitValue({ sbps: id }, data), total = Object.keys(counts).reduce((n, id) => n + spend(id), 0);
     const score = r.winner === team ? 1 : r.winner ? 0 : 0.5;
     for (const id of Object.keys(counts)) {
-      const x = (out[id] ??= { matches: 0, weight: 0, won: 0, spent: 0, damage: 0 }), w = total ? spend(id) / total : 0;
+      const x = (out[id] ??= { matches: 0, weight: 0, won: 0, spent: 0, damage: 0, taken: 0 }), w = total ? spend(id) / total : 0;
       x.matches++; x.weight += w; x.won += w * score; x.spent += spend(id);
     }
   }
-  for (const r of results) for (const [id, hp] of Object.entries(r.damage)) if (out[id]) out[id].damage += hp;
-  return Object.fromEntries(Object.entries(out).map(([id, x]) => [id, { matches: x.matches, winRate: x.weight ? x.won / x.weight : 0, damagePer100: x.spent ? (100 * x.damage) / x.spent : 0 }]));
+  for (const r of results) {
+    for (const [id, hp] of Object.entries(r.damage)) if (out[id]) out[id].damage += hp;
+    for (const [id, hp] of Object.entries(r.taken ?? {})) if (out[id]) out[id].taken += hp;
+  }
+  return Object.fromEntries(Object.entries(out).map(([id, x]) => [id, { matches: x.matches, winRate: x.weight ? x.won / x.weight : 0,
+    damagePer100: x.spent ? (100 * x.damage) / x.spent : 0, takenPer100: x.spent ? (100 * x.taken) / x.spent : 0, exchange: x.taken ? x.damage / x.taken : 0 }]));
 }
 
 const pct = x => `${Math.round(100 * x)} %`;
@@ -85,8 +93,8 @@ export function markdown(results, missions, data, args) {
   L.push('', ...Object.entries(byMission).map(([id, rs]) => `- ${id}: the player side (AI) won ${rs.filter(r => r.winner === data.missions[id].player).length} of ${rs.length}.`));
   const stats = Object.entries(squadStats(results, data)).sort((a, b) => b[1].winRate - a[1].winRate);
   L.push('', '## Squads', '', 'Cost-weighted win rate: each squad counts by its share of its side\'s spending in a match (a draw counts half). Flagged: above 60 % in at least 5 matches (the D6 target).', '',
-    '| Squad | Matches | Cost-weighted win rate | Damage per 100 cost | |', '| --- | ---: | ---: | ---: | --- |');
-  for (const [id, x] of stats) L.push(`| ${id} | ${x.matches} | ${pct(x.winRate)} | ${x.damagePer100.toFixed(0)} | ${x.matches >= 5 && x.winRate > 0.6 ? '⚠ above 60 %' : ''} |`);
+    '| Squad | Matches | Cost-weighted win rate | Damage dealt per 100 cost | Taken per 100 cost | Exchange | |', '| --- | ---: | ---: | ---: | ---: | ---: | --- |');
+  for (const [id, x] of stats) L.push(`| ${id} | ${x.matches} | ${pct(x.winRate)} | ${x.damagePer100.toFixed(0)} | ${x.takenPer100.toFixed(0)} | ${x.exchange.toFixed(2)} | ${x.matches >= 5 && x.winRate > 0.6 ? '⚠ above 60 %' : ''} |`);
   L.push('', '## Results', '', '| Map | Blue | Red | Seed | Winner | Reason | Turns |', '| --- | --- | --- | ---: | --- | --- | ---: |');
   for (const r of results) L.push(`| ${r.map} | ${r.blue} | ${r.red} | ${r.seed} | ${r.winner ?? '—'} | ${r.reason} | ${r.turns} |`);
   if (errors.length || broken.length) L.push('', '## Problems', '', ...errors.map(r => `- error ${r.id ?? `${r.map} ${r.blue}/${r.red} #${r.seed}`}: ${r.error}`),
