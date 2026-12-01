@@ -48,7 +48,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   and the objectives (a protect objective kept to the end counts as done). The enemy side of a mission is the computer
   player; a mission has no turn curtain.
 - Computer player (2026-12-01, D5; `logic/ai`, weights `data/balance/ai.json`): it sees only what its side sees; each
-  unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value, sets a
+  unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value (with
+  its weapons or a weapon ability — grenades, anti-tank grenades, satchels — it can pay for), sets a
   team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
   enemy fire and a shot from there, or holds (overwatch); production buys, best first across its buildings (one unit each a
   turn), the fighting unit with the most combat power for its price against the enemy it sees (√(fire × life) / price from

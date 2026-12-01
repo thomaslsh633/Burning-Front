@@ -12,7 +12,7 @@ import { previewAttack, firingWeapons } from '../combat/index.js';
 import { reachable } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
-import { producers, offers, priceOf, canAfford, doctrinesOf } from '../economy/index.js';
+import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf } from '../terrain/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
@@ -153,7 +153,8 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
  * unit that cannot capture is not bought while capturers are capture_share of the army or fewer (it would hold nothing);
  * each copy it already has counts × repeat (a mixed army), and team
  * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
- * on offer, affordable or not (it saves for that one). None under
+ * on offer that it has or earns every resource for (it saves for that one; a mission without fuel income never waits for
+ * fuel); in a mission (a fixed budget and a turn limit) it does not save. None under
  * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
  */
 function* production(getState, team, data) {
@@ -161,7 +162,8 @@ function* production(getState, team, data) {
   if (!s.teams[team].doctrine && ids.length) yield { type: 'ChooseDoctrine', side: team, doctrine: ids[0] };
   const value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0), used = new Set();
   for (;;) {
-    const st = getState(), armour = enemyArmour(st, data, team), own = unitsOf(st, team);
+    const st = getState(), armour = enemyArmour(st, data, team), own = unitsOf(st, team), have = st.teams[team].resources, income = grossIncome(st, data, team);
+    const reachable = id => Object.entries(priceOf(id, data)).every(([r, v]) => (have[r] ?? 0) >= v || income[r] > 0);
     const capturers = own.filter(u => canCapture(u.sbps, data)).length, needCapture = st.match.mode === 'capture' && capturers <= own.length * p.capture_share;
     const capture = id => (needCapture && !canCapture(id, data) ? 0 : 1);
     const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
@@ -170,7 +172,7 @@ function* production(getState, team, data) {
     const power = id => { const { fire, life } = data.power[id], mix = x => (1 - armour) * x.infantry + armour * x.armour; return Math.sqrt(mix(fire) * mix(life)) / value(id); };
     let best = null, wanted = 0;   // wanted: the best score on offer, affordable or not
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
-      const fighters = offers(st, data, b.id).filter(id => data.power[id]), top = Math.max(0, ...fighters.map(value));
+      const fighters = offers(st, data, b.id).filter(id => data.power[id] && reachable(id)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
         if (value(id) < top * p.save_share) continue;
         const score = power(id) * capture(id) * repeat(id) * kindOk(id);
@@ -178,7 +180,7 @@ function* production(getState, team, data) {
         if (canAfford(st, team, priceOf(id, data)) && (!best || score > best.score)) best = { b, id, score };
       }
     }
-    if (!best || best.score < wanted * p.save_ratio) return;   // it saves for the better unit instead of buying a lesser one
+    if (!best || (!st.mission && best.score < wanted * p.save_ratio)) return;   // it saves for the better unit instead of buying a lesser one; a mission's clock does not wait
     used.add(best.b.id);
     const hex = best.b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));
     if (hex) yield { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex };
