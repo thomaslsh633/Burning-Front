@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — a smarter computer player (2026-12-01)
+- The computer buys units by how well they actually fight for their price (from simulated duels), keeps enough squads that
+  can capture points, sends vehicles after enemies instead of parking them on points, and throws grenades, anti-tank
+  grenades and satchel charges when they do more than its rifles.
+- In missions the computer spends its budget instead of saving it (it used to lose Hold the Village).
+
 ## rewrite — AI against AI report (2026-12-01)
 - `node tools/greybox/selfplay.js` plays 101 matches computer against computer (every faction pairing on two maps, and
   the three missions) and reports faction, first-move and per-squad results for balancing.

@@ -179,7 +179,7 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
 - **Lines:** every line kind is an edge kind in terrain.json; at least two points; inside the map.
 - **Fairness (2026-12-01, D6-2; a warning in `reports/data-links.md`):** for each kind of capture point, the distances
   from each side's HQ to each point's nearest zone hex match as sets. One victory point a hex nearer one HQ decided AI
-  matches (greybox: 86 % for that side; centred, the first mover won 45–47 %). On an even-width odd-r map a single centre
+  matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). On an even-width odd-r map a single centre
   point cannot be mirror-symmetric; put it on a hex as far from both HQs, measured to its nearest zone hex.
 - **Reports:** a map report (hex counts per terrain, derived edge count per line, sector graph) in `reports/maps/`.
 

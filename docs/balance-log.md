@@ -12,3 +12,22 @@ Every tuning change after the CoH3 import, with its reason and the evidence (D6,
 | Production slot fallback | `data/rules/production.json` | factions with branch-only or no-branch tiers lost buildings on maps with other slots (Afrikakorps: 3 of 6 on test32, no tank building) | every faction now gets a building in every map slot |
 | Capture rate capped at about 0.6 per 100 manpower: Scouts (US) 1.5 → 0.95, Captain (US) 1 → 0.9, Officer (British, North Africa) 1 → 0.9 (Pioneers: by price instead, next row) | `data/units/*/<squad>/sbps.json` | in the hex capture mode any squad on a point captures it, so the cheapest capturers decide matches; CoH3 offsets cheap 3-man squads in real-time fights, a turn game does not. Every other base squad is at 0.6 or below | Wehrmacht 97 % / 81 % with Pioneers (125 MP, 0.80 per 100) bought every other turn; factions ranked by their cheapest capturer |
 | Pioneers (German) 125 → 180 MP, the US Engineers' price (capture rate back to CoH3's 1.0, 0.56 per 100) | `data/units/german/pioneer_ger/sbps.json` | in a turn game every squad acts once a turn and holds a hex or a point whatever it costs, so the cheapest squad decides by numbers; the Pioneers were the cheapest engineers by far (others 180–220) and the Wehrmacht bought one every other turn. The capture cap alone did not move it (81 % → 88 %, noise) | units fielded per match: Wehrmacht 13.9, US 12.3, AK 10.8, British 9.9, British Africa 8.1 — the faction ranking |
+
+Correction (2026-12-01, later): the first-move figure in the first row (45–48 % after centring the point) does not reproduce
+at its own commit (f15a8f1): rerun there, the first mover wins 28 of 40 mirror matches (greybox 13/20, test32 15/20), and
+74 % of 38 after the AI changes below (test32 17/18). Centring the point was still right; the first move is open again.
+
+### AI buying (not unit numbers; the measure the table above depends on)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Production scores √(fire × life) / price from simulated duels (`data/generated/power.json`, `tools/greybox/report.js`) instead of role labels | `src/logic/ai` | the role label is a poor guide: Saboteurs, Indian infantry, Archer bought as fighters traded at 0.2–0.35 | units fielded per match now 7.8–8.7 for every faction (was 6.3–8.5); Wehrmacht 100 % → 33–41 % |
+| Capture mode: no non-capturer while capturers are half the army or fewer; non-capturers head for enemies | `src/logic/ai`, `ai.json` capture_share | vehicle-only armies parked on points they cannot take | 52 of 100 matches at the turn limit → 2–6 of 200 |
+| Weapon abilities (grenades, anti-tank grenades, satchels) used when they beat the unit's weapons | `src/logic/ai` | the counter to vehicles for most infantry | the US still 89 %: its and the British grenades need research the AI does not buy; the German Panzerfaust does not |
+| No saving in missions; saving only for units its income can pay for | `src/logic/ai` | save_ratio kept a mission's budget for a Dingo or a fuel unit | Hold the Village lost in 7 of 7 seeds → won in 7 of 7 |
+
+Tried and reverted: Scott main gun far accuracy 1 → 0.13 (its barrage's): the Scott's exchange did not move (7.7 → 7.9); it
+fires from mid range. Standing after these (221 matches, `reports/greybox/selfplay.md`): American 89 %, Afrikakorps 56 %,
+British 43 %, Wehrmacht 33 %, British Africa 30 %; 31 squads flagged. Outliers: indirect fire (Scott exchange 5.4, US 81 mm
+mortar 9.5: the AI never hunts artillery) and the US light vehicles (Stuart, quad half-track, Chaffee) against infantry
+whose anti-tank grenades sit behind research.

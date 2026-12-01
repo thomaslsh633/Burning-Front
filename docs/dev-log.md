@@ -9,10 +9,15 @@ Newest first. One entry per finished task: done / next / blocked.
   for that side); centred, the first mover wins 45–48 %; `build:data` warns on unfair points; (2) production slots —
   factions lost buildings on maps with other tier slots; slot_fallback; (3) cheapest squads decide by numbers in a turn
   game — Pioneers 125 → 180 MP, capture capped ~0.6 per 100 MP (Scouts, Captain, Officer); `docs/balance-log.md`.
-- **Open:** faction results still swing with AI buying (Wehrmacht 97 → 81 → 53 → 100 %): the role label is a poor guide
-  (Saboteurs, Indian infantry, Archer bought as fighters trade at 0.2–0.35), while every squad's exchange per cost is
-  near 1. Decision for the user: balance on AI self-play (needs the AI to value units by simulated duels) or on duel /
-  exchange numbers per cost (AI-free).
+- **Then:** the AI buys by simulated combat power (`data/generated/power.json` from the duel report, both directions;
+  √(fire × life) / price), capturers first in capture mode (vehicle-only armies parked on points: 52 % of matches hit the
+  turn limit), units that cannot capture hunt enemies, weapon abilities (grenades, AT grenades, satchels) in attacks; no
+  saving in missions (save_ratio had lost Hold the Village in every seed; test added). Report: 221 matches, US 89 %,
+  AK 56 %, British 43 %, Wehrmacht 33 %, British Africa 30 %, 31 squads flagged (`docs/balance-log.md`).
+- **Correction:** "first mover 45–48 %" does not reproduce at its commit (70 % of 40 mirrors there; 74 % now, test32
+  17/18). The first move is open again.
+- **Open:** first-move advantage (rule-side: tried before with the wrong baseline); indirect fire never countered by the
+  AI; US / British anti-tank grenades need research the AI does not buy; then per-squad overrides (D6-4).
 
 ## 2026-12-01 (D5-4, D5-5: AI against AI; D5 done)
 - **Done:** `tools/greybox/selfplay.js` (selfplayMatch, squadStats: cost-weighted win rate, damage per 100 cost; report)
