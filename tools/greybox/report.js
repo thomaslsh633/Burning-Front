@@ -21,11 +21,11 @@ const alive = m => m.hp > 0;
 const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
 const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
-/** Mid-band distance of a unit's longest weapon (thirds of the range), at least its minimum range. */
-export function duelDistance(unit, data) {
+/** Mid-band distance of a unit's longest weapon (thirds of the range), at least its minimum range; band 'near' / 'far': the middle of that third. */
+export function duelDistance(unit, data, band = 'mid') {
   const ws = firingWeapons(unit, data);
   const max = Math.max(...ws.map(w => w.weapon.attack.range_hex.max)), min = Math.max(0, ...ws.map(w => w.weapon.attack.range_hex.min ?? 0));
-  return Math.max(1, min, Math.ceil(max / 2));
+  return Math.max(1, min, band === 'near' ? Math.round(max / 6) : band === 'far' ? Math.round((max * 5) / 6) : Math.ceil(max / 2));
 }
 
 /** A target is down when no member lives, or a team weapon's crew is gone. */
@@ -38,13 +38,13 @@ const down = (u, data) => {
  * One duel series: attacker vs target, `seeds` runs of at most `maxTurns` own turns.
  * → { distance, turns: [turns to kill or null], pins: [turns until the target is first pinned or null], outOfAmmo }
  */
-export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20 } = {}) {
+export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid' } = {}) {
   const cols = 24;
   const map = compileMap({ meta: { id: 'duel', cols, rows: 3 } }, data.rules.terrain).map;
   const d2 = { ...data, maps: { ...data.maps, duel: map } };
   const probe = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, stance: 'EMPLACED' }] }, d2);
-  const dist = Math.min(cols - 1, duelDistance(probe.units.a, d2));
+  const dist = Math.min(cols - 1, duelDistance(probe.units.a, d2, band));
   const start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, facing: 0, stance: 'EMPLACED' },
       { id: 't', team: 'red', sbps: targetSbps, pos: { c: dist, r: 1 }, facing: 3, stance: 'EMPLACED' }] }, d2);
@@ -112,18 +112,20 @@ export function ttkTable(data, criteria, { seeds = 100, attackers } = {}) {
 }
 
 /**
- * Combat power of each squad in a TTK table, for the computer player's production: fire = reference squads' cost it
- * destroys per own turn, life = own turns the reference squads need to destroy it (each the mean over the infantry
- * references and over the armour references). A pair that kills in half the runs or fewer counts max_turns / kill rate
- * turns (at most 3 × max_turns). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
+ * Combat power of each squad, for the computer player's production: fire = reference squads' cost it destroys per own
+ * turn, life = own turns the reference squads need to destroy it (each the mean over the infantry references and over the
+ * armour references, and over the near, mid and far thirds of the shooter's range: fights happen at every range, and the
+ * mid-range duel alone overrated close-range squads, D6). A pair that kills in half the runs or fewer counts max_turns /
+ * kill rate turns (at most 3 × max_turns). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
  */
 export function powerTable(data, { targets, rows }, { seeds = 100, maxTurns = 20 } = {}) {
   const turns = c => c.median ?? maxTurns / Math.max(c.killRate, 1 / 3);
+  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band })))));
   const split = f => ({ infantry: r2(mean(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
     armour: r2(mean(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
   return Object.fromEntries(rows.map(row => [row.id, {
-    fire: split(t => unitValue({ sbps: t }, data) / turns(row.ttk[t])),
-    life: split(t => turns(cellOf(duel(data, t, row.id, { seeds, maxTurns })))),
+    fire: split(t => unitValue({ sbps: t }, data) / bands(row.id, t)),
+    life: split(t => bands(t, row.id)),
   }]));
 }
 

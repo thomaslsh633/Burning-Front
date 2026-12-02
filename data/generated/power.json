@@ -1,500 +1,500 @@
 {
- "about": "Combat power per armed squad for the computer player's production (tools/greybox/report.js 200; never hand-edited). fire: reference squads' cost destroyed per own turn; life: own turns the reference squads need to destroy it; each vs infantry and vs armour references (data/balance/greybox.json targets).",
+ "about": "Combat power per armed squad for the computer player's production (tools/greybox/report.js 100; never hand-edited). fire: reference squads' cost destroyed per own turn; life: own turns the reference squads need to destroy it; each vs infantry and vs armour references (data/balance/greybox.json targets).",
  "squads": {
   "armored_car_8_rad_ak": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 54.34,
     "armour": 15.44
    },
    "life": {
-    "infantry": 60,
-    "armour": 3.67
+    "infantry": 57.2,
+    "armour": 3.78
    }
   },
   "armored_car_8_rad_command_ak": {
    "fire": {
-    "infantry": 33,
+    "infantry": 32.02,
     "armour": 6.69
    },
    "life": {
-    "infantry": 60,
-    "armour": 3.67
+    "infantry": 57.2,
+    "armour": 3.78
    }
   },
   "elefant_tank_destroyer_ak": {
    "fire": {
-    "infantry": 64.3,
-    "armour": 151.39
+    "infantry": 40.93,
+    "armour": 134
    },
    "life": {
     "infantry": 60,
-    "armour": 59.9
+    "armour": 55.2
    }
   },
   "halftrack_250_20mm_ak": {
    "fire": {
-    "infantry": 50.71,
-    "armour": 10.78
+    "infantry": 49.11,
+    "armour": 8.75
    },
    "life": {
-    "infantry": 49.6,
-    "armour": 2.67
+    "infantry": 36.6,
+    "armour": 2.89
    }
   },
   "halftrack_250_ak": {
    "fire": {
-    "infantry": 36.82,
+    "infantry": 31.84,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8.2,
-    "armour": 2
+    "infantry": 7.4,
+    "armour": 2.22
    }
   },
   "halftrack_250_mortar_ak": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.2,
-    "armour": 1.33
+    "infantry": 5.6,
+    "armour": 1.44
    }
   },
   "halftrack_7_flak_ak": {
    "fire": {
-    "infantry": 41,
+    "infantry": 42.37,
     "armour": 12.44
    },
    "life": {
-    "infantry": 24.4,
-    "armour": 2.67
+    "infantry": 24.6,
+    "armour": 2.78
    }
   },
   "kradschutzen_motorcycle_ak": {
    "fire": {
-    "infantry": 28.15,
+    "infantry": 30.84,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.4,
+    "infantry": 3.2,
     "armour": 2
    }
   },
   "l6_40_ak": {
    "fire": {
-    "infantry": 28.7,
-    "armour": 19.94
+    "infantry": 29.3,
+    "armour": 19.19
    },
    "life": {
     "infantry": 60,
-    "armour": 2.67
+    "armour": 2.89
    }
   },
   "l6_40_flame_ak": {
    "fire": {
-    "infantry": 67.3,
+    "infantry": 65.18,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 2.67
+    "armour": 2.89
    }
   },
   "m13_40_ak": {
    "fire": {
-    "infantry": 21.39,
-    "armour": 48.58
+    "infantry": 20.92,
+    "armour": 39.71
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "m13_40_command_ak": {
    "fire": {
-    "infantry": 67.3,
-    "armour": 42.35
+    "infantry": 68.15,
+    "armour": 36.99
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "marder_iii_ak": {
    "fire": {
-    "infantry": 11.81,
-    "armour": 109.17
+    "infantry": 10.87,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 3
+    "armour": 3.22
    }
   },
   "p26_40_ak": {
    "fire": {
-    "infantry": 30.91,
-    "armour": 66.07
+    "infantry": 30.18,
+    "armour": 60.77
    },
    "life": {
     "infantry": 60,
-    "armour": 9.33
+    "armour": 13.2
    }
   },
   "panzer_ii_command_ak": {
    "fire": {
-    "infantry": 29.49,
-    "armour": 15.44
+    "infantry": 28.5,
+    "armour": 17.06
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "panzer_iii_37mm_ak": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 22.84
-   },
-   "life": {
-    "infantry": 60,
-    "armour": 6.33
-   }
-  },
-  "panzer_iii_50mm_long_ak": {
-   "fire": {
-    "infantry": 96,
-    "armour": 66.07
-   },
-   "life": {
-    "infantry": 60,
-    "armour": 7.67
-   }
-  },
-  "panzer_iii_75mm_ak": {
-   "fire": {
-    "infantry": 132,
-    "armour": 48.28
-   },
-   "life": {
-    "infantry": 60,
-    "armour": 7.67
-   }
-  },
-  "panzer_iii_flame_ak": {
-   "fire": {
-    "infantry": 91.5,
-    "armour": 6.69
+    "infantry": 77.21,
+    "armour": 23.59
    },
    "life": {
     "infantry": 60,
     "armour": 7
    }
   },
-  "panzer_iv_ak": {
+  "panzer_iii_50mm_long_ak": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 85.58
+    "infantry": 90.73,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
-    "armour": 9.33
+    "armour": 8.56
+   }
+  },
+  "panzer_iii_75mm_ak": {
+   "fire": {
+    "infantry": 116.57,
+    "armour": 30.95
+   },
+   "life": {
+    "infantry": 60,
+    "armour": 8.56
+   }
+  },
+  "panzer_iii_flame_ak": {
+   "fire": {
+    "infantry": 82.67,
+    "armour": 6.69
+   },
+   "life": {
+    "infantry": 60,
+    "armour": 7.89
+   }
+  },
+  "panzer_iv_ak": {
+   "fire": {
+    "infantry": 82.67,
+    "armour": 80.29
+   },
+   "life": {
+    "infantry": 60,
+    "armour": 13.06
    }
   },
   "panzer_iv_command_ak": {
    "fire": {
-    "infantry": 50.71,
-    "armour": 41.51
+    "infantry": 40.57,
+    "armour": 30.33
    },
    "life": {
     "infantry": 60,
-    "armour": 9.33
+    "armour": 13.06
    }
   },
   "semovente_75_18_ak": {
    "fire": {
-    "infantry": 7.67,
-    "armour": 89.56
+    "infantry": 8.51,
+    "armour": 80.06
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "stug_iii_ak": {
    "fire": {
-    "infantry": 4.4,
-    "armour": 94.33
+    "infantry": 4.65,
+    "armour": 85.54
    },
    "life": {
     "infantry": 60,
-    "armour": 11.33
+    "armour": 18.67
    }
   },
   "stug_iii_d_ak": {
    "fire": {
     "infantry": 55.2,
-    "armour": 59.21
+    "armour": 57.62
    },
    "life": {
     "infantry": 60,
-    "armour": 11.33
+    "armour": 18.67
    }
   },
   "tiger_ace_ak": {
    "fire": {
-    "infantry": 104.33,
-    "armour": 109.17
+    "infantry": 104.25,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "tiger_ace_torch": {
    "fire": {
-    "infantry": 104.33,
-    "armour": 109.17
+    "infantry": 104.25,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "tiger_ak": {
    "fire": {
-    "infantry": 104.33,
-    "armour": 109.17
+    "infantry": 104.25,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "assault_panzergrenadier_ak": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 19.14,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.8,
+    "infantry": 10.27,
     "armour": 5.33
    }
   },
   "bersaglieri_ak": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 52.64,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.6,
-    "armour": 4.67
+    "infantry": 9.13,
+    "armour": 4.56
    }
   },
   "folgore_paratroopers_ak": {
    "fire": {
-    "infantry": 86.5,
+    "infantry": 79.67,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "guastatori_ak": {
    "fire": {
-    "infantry": 55.4,
+    "infantry": 11.85,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "kriegsmarine_infantry_ak": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 50.9,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.8,
+    "infantry": 5.73,
     "armour": 4
    }
   },
   "panzergrenadier_ak": {
    "fire": {
-    "infantry": 78,
+    "infantry": 54.24,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.6,
+    "armour": 4.78
    }
   },
   "panzerjaeger_inf_ak": {
    "fire": {
-    "infantry": 41.14,
-    "armour": 50.05
+    "infantry": 33.52,
+    "armour": 49.79
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.6,
+    "armour": 3.78
    }
   },
   "panzerpioneer_ak": {
    "fire": {
-    "infantry": 41.89,
+    "infantry": 39.65,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.2,
-    "armour": 3.33
+    "infantry": 4.87,
+    "armour": 3.44
    }
   },
   "at_gun_50mm_pak_38_ak": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 101.1
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_88mm_mobile_ak": {
    "fire": {
     "infantry": 4.4,
-    "armour": 151.39
+    "armour": 134
    },
    "life": {
-    "infantry": 7,
-    "armour": 6
+    "infantry": 10.73,
+    "armour": 6.11
    }
   },
   "hmg_mg34_ak": {
    "fire": {
-    "infantry": 34.13,
+    "infantry": 17.18,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "howitzer_cannone_da_105_ak": {
    "fire": {
-    "infantry": 4.61,
+    "infantry": 4.57,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.4,
-    "armour": 3.67
+    "infantry": 5.2,
+    "armour": 3.78
    }
   },
   "leig_75mm_ak": {
    "fire": {
-    "infantry": 48,
+    "infantry": 44.42,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.53,
+    "armour": 4.11
    }
   },
   "mortar_team_ak": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "chaffee_us": {
    "fire": {
-    "infantry": 29.69,
-    "armour": 70.09
+    "infantry": 30.42,
+    "armour": 65.49
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "char_b1_us": {
    "fire": {
-    "infantry": 46.71,
-    "armour": 81.03
+    "infantry": 48.1,
+    "armour": 74.05
    },
    "life": {
     "infantry": 60,
-    "armour": 44.67
+    "armour": 42.81
    }
   },
   "greyhound_us": {
    "fire": {
-    "infantry": 20.95,
-    "armour": 16.61
+    "infantry": 19.41,
+    "armour": 16.65
    },
    "life": {
     "infantry": 60,
-    "armour": 3
+    "armour": 3.22
    }
   },
   "halftrack_75mm_us": {
    "fire": {
-    "infantry": 4.4,
-    "armour": 80.81
+    "infantry": 4.47,
+    "armour": 75.94
    },
    "life": {
-    "infantry": 24.4,
-    "armour": 2.67
+    "infantry": 24.6,
+    "armour": 2.78
    }
   },
   "halftrack_assault_us": {
    "fire": {
-    "infantry": 45.29,
+    "infantry": 44.91,
     "armour": 6.69
    },
    "life": {
-    "infantry": 23.2,
-    "armour": 3.33
+    "infantry": 23.73,
+    "armour": 3.11
    }
   },
   "halftrack_quad_us": {
    "fire": {
-    "infantry": 96,
-    "armour": 7.23
+    "infantry": 65.93,
+    "armour": 7.67
    },
    "life": {
-    "infantry": 24.4,
-    "armour": 2.67
+    "infantry": 24.6,
+    "armour": 2.78
    }
   },
   "halftrack_us": {
    "fire": {
-    "infantry": 45.29,
+    "infantry": 44.91,
     "armour": 6.69
    },
    "life": {
-    "infantry": 12.6,
+    "infantry": 13.74,
     "armour": 2.33
    }
   },
   "hellcat_us": {
    "fire": {
-    "infantry": 6.42,
+    "infantry": 6.62,
     "armour": 85.58
    },
    "life": {
     "infantry": 60,
-    "armour": 5.67
+    "armour": 5.78
    }
   },
   "pershing_us": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 151.39
+    "infantry": 91.23,
+    "armour": 143.89
    },
    "life": {
     "infantry": 60,
@@ -503,312 +503,312 @@
   },
   "priest_kangaroo_us": {
    "fire": {
-    "infantry": 45.29,
+    "infantry": 44.91,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 5.33
+    "armour": 5.56
    }
   },
   "priest_us": {
    "fire": {
-    "infantry": 45.29,
+    "infantry": 44.91,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 3.67
+    "armour": 3.78
    }
   },
   "scott_us": {
    "fire": {
-    "infantry": 96,
-    "armour": 22.44
+    "infantry": 42.52,
+    "armour": 6.78
    },
    "life": {
     "infantry": 60,
-    "armour": 3.67
+    "armour": 3.89
    }
   },
   "sherman_76mm_us": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 75.69
+    "infantry": 72.14,
+    "armour": 65.98
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "sherman_76mm_whizbang_jettisoned_us": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 75.69
+    "infantry": 72.14,
+    "armour": 65.98
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "sherman_bulldozer_us": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 11.94
+    "infantry": 87.3,
+    "armour": 12.1
    },
    "life": {
     "infantry": 60,
-    "armour": 28
+    "armour": 30.95
    }
   },
   "sherman_bulldozer_x2_us": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 11.94
+    "infantry": 87.3,
+    "armour": 12.1
    },
    "life": {
     "infantry": 60,
-    "armour": 28
+    "armour": 30.95
    }
   },
   "sherman_easy_8_us": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 75.69
+    "infantry": 72.14,
+    "armour": 65.98
    },
    "life": {
     "infantry": 60,
-    "armour": 22.76
+    "armour": 19.72
    }
   },
   "sherman_us": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 61.34
+    "infantry": 72.14,
+    "armour": 55.02
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "sherman_whizbang_jettisoned_us": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 61.34
+    "infantry": 72.14,
+    "armour": 55.02
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "sherman_whizbang_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 56,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 8.67
+    "armour": 9
    }
   },
   "stuart_blade_us": {
    "fire": {
     "infantry": 41.89,
-    "armour": 39.65
+    "armour": 31.77
    },
    "life": {
     "infantry": 60,
-    "armour": 4.33
+    "armour": 4.56
    }
   },
   "stuart_us": {
    "fire": {
     "infantry": 41.89,
-    "armour": 39.65
+    "armour": 31.77
    },
    "life": {
     "infantry": 60,
-    "armour": 4.33
+    "armour": 4.56
    }
   },
   "truck_4x4_us": {
    "fire": {
-    "infantry": 32.51,
+    "infantry": 35.03,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 2
+    "infantry": 4.93,
+    "armour": 1.78
    }
   },
   "truck_4x4_x2_us": {
    "fire": {
-    "infantry": 32.51,
+    "infantry": 35.03,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 2
+    "infantry": 4.93,
+    "armour": 1.78
    }
   },
   "artillery_observers_us": {
    "fire": {
-    "infantry": 35.85,
+    "infantry": 37.96,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 3.67
+    "infantry": 5.27,
+    "armour": 3.56
    }
   },
   "assault_engineer_us": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 16.35,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.6,
+    "armour": 4.78
    }
   },
   "bazooka_team_us": {
    "fire": {
-    "infantry": 18.08,
+    "infantry": 9.76,
     "armour": 66.07
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.6,
+    "armour": 3.78
    }
   },
   "brazilian_infantry_us": {
    "fire": {
-    "infantry": 55.4,
+    "infantry": 47.44,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.53,
+    "armour": 4.78
    }
   },
   "brazilian_lieutenant_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 62.84,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.8,
-    "armour": 5.67
+    "infantry": 10.4,
+    "armour": 5.44
    }
   },
   "captain_torch": {
    "fire": {
-    "infantry": 31.84,
+    "infantry": 15.5,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.4,
+    "infantry": 4.07,
     "armour": 3
    }
   },
   "captain_us": {
    "fire": {
-    "infantry": 31.84,
+    "infantry": 15.5,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.4,
+    "infantry": 4.07,
     "armour": 3
    }
   },
   "engineer_us": {
    "fire": {
-    "infantry": 31.84,
+    "infantry": 11.03,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.8,
+    "infantry": 5.73,
     "armour": 4
    }
   },
   "french_infantry_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 53.78,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
+    "infantry": 9.4,
     "armour": 4.67
    }
   },
   "infantry_assault_bazooka_team_us": {
    "fire": {
-    "infantry": 18.08,
+    "infantry": 9.76,
     "armour": 66.07
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.6,
+    "armour": 3.78
    }
   },
   "infantry_assault_riflemen_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 44.42,
     "armour": 6.69
    },
    "life": {
-    "infantry": 7.6,
-    "armour": 6
+    "infantry": 10.93,
+    "armour": 5.78
    }
   },
   "marksman_team_partisan": {
    "fire": {
-    "infantry": 21.56,
+    "infantry": 20.68,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2,
-    "armour": 2.33
+    "infantry": 2.27,
+    "armour": 2.11
    }
   },
   "paratrooper_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 60.84,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8.2,
-    "armour": 6
+    "infantry": 11.47,
+    "armour": 6.33
    }
   },
   "pathfinder_us": {
    "fire": {
-    "infantry": 35.85,
+    "infantry": 37.96,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 3.67
+    "infantry": 5.27,
+    "armour": 3.56
    }
   },
   "ranger_us": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 17.49,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8.6,
-    "armour": 6.67
+    "infantry": 11.8,
+    "armour": 6.56
    }
   },
   "resistance_fighters_battlegroup_partisans": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 56.65,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.6,
-    "armour": 4.67
+    "infantry": 9.13,
+    "armour": 4.56
    }
   },
   "resistance_fighters_partisan": {
@@ -817,48 +817,48 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.8,
+    "infantry": 5.73,
     "armour": 4
    }
   },
   "riflemen_us": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 44.42,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.8,
-    "armour": 5.67
+    "infantry": 10.4,
+    "armour": 5.44
    }
   },
   "saboteurs_battlegroup_partisan": {
    "fire": {
-    "infantry": 6.6,
+    "infantry": 6.71,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.6,
-    "armour": 2.67
+    "infantry": 3.07,
+    "armour": 2.78
    }
   },
   "saboteurs_partisan": {
    "fire": {
-    "infantry": 19.55,
+    "infantry": 13.14,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.6,
-    "armour": 4.67
+    "infantry": 9,
+    "armour": 4.56
    }
   },
   "scout_us": {
    "fire": {
-    "infantry": 27.01,
+    "infantry": 27.83,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3,
-    "armour": 2.67
+    "infantry": 3.73,
+    "armour": 2.89
    }
   },
   "sniper_us": {
@@ -867,38 +867,38 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 1,
-    "armour": 1.33
+    "infantry": 1.13,
+    "armour": 1.22
    }
   },
   "ssb_sniper_africa_us": {
    "fire": {
     "infantry": 25.87,
-    "armour": 18.07
+    "armour": 18.38
    },
    "life": {
-    "infantry": 1,
-    "armour": 1.33
+    "infantry": 1.13,
+    "armour": 1.22
    }
   },
   "ssf_commandos_us": {
    "fire": {
-    "infantry": 78,
+    "infantry": 65.2,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "stealth_ssf_commandos_torch": {
    "fire": {
-    "infantry": 78,
+    "infantry": 65.2,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "at_gun_3in_m5_us": {
@@ -907,114 +907,114 @@
     "armour": 109.17
    },
    "life": {
-    "infantry": 7,
-    "armour": 6
+    "infantry": 10.73,
+    "armour": 6.11
    }
   },
   "at_gun_57mm_paradrop_us": {
    "fire": {
     "infantry": 4.4,
-    "armour": 102
+    "armour": 99.05
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_57mm_us": {
    "fire": {
     "infantry": 4.4,
-    "armour": 102
+    "armour": 99.05
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "hmg_30cal_paradrop_us": {
    "fire": {
-    "infantry": 24.06,
+    "infantry": 16.42,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "hmg_30cal_us": {
    "fire": {
-    "infantry": 24.06,
+    "infantry": 16.42,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "hmg_50cal_us": {
    "fire": {
-    "infantry": 29.75,
-    "armour": 6.69
+    "infantry": 23.15,
+    "armour": 7.39
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "mortar_81mm_us": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "pack_howitzer_75mm_us": {
    "fire": {
-    "infantry": 48,
+    "infantry": 43.49,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.53,
+    "armour": 4.11
    }
   },
   "archer_africa_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.11
    }
   },
   "archer_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 4.67
+    "armour": 5
    }
   },
   "centaur_africa_uk": {
    "fire": {
-    "infantry": 57.4,
-    "armour": 17.31
+    "infantry": 56.65,
+    "armour": 18.69
    },
    "life": {
     "infantry": 60,
-    "armour": 8.33
+    "armour": 9.11
    }
   },
   "churchill_75mm_africa_uk": {
    "fire": {
-    "infantry": 64.3,
-    "armour": 66.07
+    "infantry": 62.52,
+    "armour": 59.04
    },
    "life": {
     "infantry": 60,
@@ -1023,22 +1023,22 @@
   },
   "churchill_africa_uk": {
    "fire": {
-    "infantry": 67.3,
-    "armour": 61.34
+    "infantry": 63.51,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
-    "armour": 45.33
+    "armour": 45.11
    }
   },
   "churchill_avre_africa_uk": {
    "fire": {
-    "infantry": 45.29,
+    "infantry": 39.71,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 45.33
+    "armour": 45.11
    }
   },
   "churchill_avre_uk": {
@@ -1048,63 +1048,63 @@
    },
    "life": {
     "infantry": 60,
-    "armour": 45.33
+    "armour": 45.11
    }
   },
   "churchill_black_prince_africa_uk": {
    "fire": {
-    "infantry": 96,
-    "armour": 151.39
+    "infantry": 95.02,
+    "armour": 134
    },
    "life": {
     "infantry": 60,
-    "armour": 60
+    "armour": 58.5
    }
   },
   "churchill_black_prince_uk": {
    "fire": {
-    "infantry": 96,
-    "armour": 151.39
+    "infantry": 95.02,
+    "armour": 134
    },
    "life": {
     "infantry": 60,
-    "armour": 45.33
+    "armour": 45.11
    }
   },
   "churchill_crocodile_africa_uk": {
    "fire": {
-    "infantry": 96,
-    "armour": 56.09
+    "infantry": 62.58,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
-    "armour": 59.9
+    "armour": 55.2
    }
   },
   "churchill_crocodile_uk": {
    "fire": {
-    "infantry": 96,
-    "armour": 56.09
+    "infantry": 62.58,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
-    "armour": 59.9
+    "armour": 55.2
    }
   },
   "churchill_na75_75mm_africa_uk": {
    "fire": {
-    "infantry": 96,
-    "armour": 54.61
+    "infantry": 95.02,
+    "armour": 49.09
    },
    "life": {
     "infantry": 60,
-    "armour": 45.33
+    "armour": 45.11
    }
   },
   "churchill_uk": {
    "fire": {
-    "infantry": 67.3,
-    "armour": 61.34
+    "infantry": 63.51,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
@@ -1113,8 +1113,8 @@
   },
   "command_churchill_africa_uk": {
    "fire": {
-    "infantry": 67.3,
-    "armour": 61.34
+    "infantry": 63.51,
+    "armour": 56.26
    },
    "life": {
     "infantry": 60,
@@ -1123,192 +1123,192 @@
   },
   "crusader_57mm_africa_uk": {
    "fire": {
-    "infantry": 31.84,
-    "armour": 89.56
+    "infantry": 32.05,
+    "armour": 90.96
    },
    "life": {
     "infantry": 60,
-    "armour": 5.67
+    "armour": 6
    }
   },
   "crusader_aa_africa_uk": {
    "fire": {
-    "infantry": 29.9,
-    "armour": 55.75
+    "infantry": 30.45,
+    "armour": 42.56
    },
    "life": {
     "infantry": 60,
-    "armour": 5.67
+    "armour": 6
    }
   },
   "crusader_africa_uk": {
    "fire": {
-    "infantry": 45.29,
-    "armour": 54.61
+    "infantry": 46.81,
+    "armour": 54.63
    },
    "life": {
     "infantry": 60,
-    "armour": 5.67
+    "armour": 6
    }
   },
   "cwt_15_quad_mount_africa_uk": {
    "fire": {
     "infantry": 96,
-    "armour": 19.94
+    "armour": 22.36
    },
    "life": {
-    "infantry": 12.6,
-    "armour": 2
+    "infantry": 13.74,
+    "armour": 2.22
    }
   },
   "cwt_lrdg_truck_2pdr_africa_uk": {
    "fire": {
-    "infantry": 38.25,
-    "armour": 63.36
+    "infantry": 37.88,
+    "armour": 64.87
    },
    "life": {
-    "infantry": 21.59,
-    "armour": 2.33
+    "infantry": 19.67,
+    "armour": 2.56
    }
   },
   "cwt_lrdg_truck_africa_uk_uk": {
    "fire": {
-    "infantry": 78,
+    "infantry": 81.68,
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.59,
-    "armour": 2.33
+    "infantry": 19.67,
+    "armour": 2.56
    }
   },
   "dingo_africa_uk": {
    "fire": {
-    "infantry": 39.14,
+    "infantry": 34.61,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.2,
+    "infantry": 5.73,
     "armour": 2.33
    }
   },
   "dingo_uk": {
    "fire": {
-    "infantry": 39.14,
+    "infantry": 34.61,
     "armour": 6.69
    },
    "life": {
-    "infantry": 7.2,
+    "infantry": 6.27,
     "armour": 2.33
    }
   },
   "grant_africa_uk": {
    "fire": {
-    "infantry": 39.49,
-    "armour": 109.17
+    "infantry": 44.15,
+    "armour": 102.95
    },
    "life": {
     "infantry": 60,
-    "armour": 10.67
+    "armour": 15.78
    }
   },
   "humber_africa_uk": {
    "fire": {
-    "infantry": 57.4,
-    "armour": 13.69
+    "infantry": 59.53,
+    "armour": 13.46
    },
    "life": {
-    "infantry": 50.2,
-    "armour": 2
+    "infantry": 38.47,
+    "armour": 2.22
    }
   },
   "humber_uk": {
    "fire": {
-    "infantry": 57.4,
-    "armour": 13.69
+    "infantry": 59.53,
+    "armour": 13.46
    },
    "life": {
-    "infantry": 50.2,
-    "armour": 2
+    "infantry": 38.47,
+    "armour": 2.22
    }
   },
   "marmon_herrington_africa_uk": {
    "fire": {
-    "infantry": 23.57,
+    "infantry": 14.14,
     "armour": 6.69
    },
    "life": {
-    "infantry": 23.8,
-    "armour": 2
+    "infantry": 24.2,
+    "armour": 2.22
    }
   },
   "matilda_africa_uk": {
    "fire": {
-    "infantry": 25.36,
-    "armour": 59.97
+    "infantry": 14.68,
+    "armour": 41.5
    },
    "life": {
     "infantry": 60,
-    "armour": 39.66
+    "armour": 37.42
    }
   },
   "sherman_africa_uk": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 61.34
+    "infantry": 72.14,
+    "armour": 55.02
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "sherman_firefly_africa_uk": {
    "fire": {
-    "infantry": 22.36,
-    "armour": 109.17
+    "infantry": 9.83,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 8.67
+    "armour": 12.09
    }
   },
   "sherman_uk": {
    "fire": {
-    "infantry": 75.3,
-    "armour": 61.34
+    "infantry": 72.14,
+    "armour": 55.02
    },
    "life": {
     "infantry": 60,
-    "armour": 10.33
+    "armour": 15.33
    }
   },
   "stuart_africa_uk": {
    "fire": {
     "infantry": 41.89,
-    "armour": 39.65
+    "armour": 31.77
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "stuart_uk": {
    "fire": {
     "infantry": 41.89,
-    "armour": 39.65
+    "armour": 31.77
    },
    "life": {
     "infantry": 60,
-    "armour": 4
+    "armour": 4.22
    }
   },
   "valentine_uk": {
    "fire": {
-    "infantry": 31.4,
-    "armour": 39.65
+    "infantry": 33.31,
+    "armour": 28.66
    },
    "life": {
     "infantry": 60,
-    "armour": 7.33
+    "armour": 7.89
    }
   },
   "at_gun_17pdr_mobile_africa_uk": {
@@ -1317,8 +1317,8 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 7,
-    "armour": 6
+    "infantry": 10.73,
+    "armour": 6.11
    }
   },
   "at_gun_17pdr_mobile_uk": {
@@ -1327,8 +1327,8 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_17pdr_pheasant_uk": {
@@ -1337,337 +1337,337 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 2.6,
-    "armour": 2.67
+    "infantry": 3,
+    "armour": 2.56
    }
   },
   "at_gun_2pdr_africa_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 70.09
+    "armour": 71.54
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_2pdr_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 70.09
+    "armour": 71.54
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_6pdr_africa_recrew_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 103.46
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_6pdr_africa_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 103.46
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_6pdr_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 103.46
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "bofors_towed_africa_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 6.69
+    "armour": 7.24
    },
    "life": {
-    "infantry": 4.4,
-    "armour": 3.67
+    "infantry": 5.2,
+    "armour": 3.78
    }
   },
   "bofors_towed_uk": {
    "fire": {
     "infantry": 4.4,
-    "armour": 6.69
+    "armour": 7.24
    },
    "life": {
-    "infantry": 4.4,
-    "armour": 3.67
+    "infantry": 5.2,
+    "armour": 3.78
    }
   },
   "hmg_commando_africa_uk": {
    "fire": {
-    "infantry": 34.88,
+    "infantry": 27.29,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.2,
+    "infantry": 4,
     "armour": 3
    }
   },
   "hmg_vickers_africa_recrew_uk": {
    "fire": {
-    "infantry": 29.36,
+    "infantry": 20.12,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "hmg_vickers_africa_uk": {
    "fire": {
-    "infantry": 29.36,
+    "infantry": 20.12,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "hmg_vickers_recrew_uk": {
    "fire": {
-    "infantry": 34.88,
+    "infantry": 27.29,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "hmg_vickers_uk": {
    "fire": {
-    "infantry": 34.88,
+    "infantry": 27.29,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "mortar_81mm_africa_recrew_uk": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "mortar_81mm_africa_uk": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "mortar_81mm_recrew_uk": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "mortar_81mm_uk": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "mortar_heavy_4_2_africa_uk": {
    "fire": {
-    "infantry": 55.2,
+    "infantry": 46.37,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.53,
+    "armour": 4.11
    }
   },
   "mortar_heavy_4_2_uk": {
    "fire": {
-    "infantry": 55.2,
+    "infantry": 46.37,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4,
-    "armour": 3.67
+    "infantry": 4.67,
+    "armour": 3.56
    }
   },
   "pack_howitzer_75mm_africa_uk": {
    "fire": {
-    "infantry": 48,
+    "infantry": 43.49,
     "armour": 13.02
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "pack_howitzer_75mm_uk": {
    "fire": {
-    "infantry": 48,
+    "infantry": 43.49,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.53,
+    "armour": 4.11
    }
   },
   "australian_light_infantry_africa_uk": {
    "fire": {
-    "infantry": 78,
+    "infantry": 61.98,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.6,
+    "armour": 4.78
    }
   },
   "canadian_heavy_infantry_africa_uk": {
    "fire": {
-    "infantry": 86.5,
+    "infantry": 49.11,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "commando_africa_uk": {
    "fire": {
-    "infantry": 75.3,
+    "infantry": 12.18,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "commando_lmg_africa_uk": {
    "fire": {
-    "infantry": 86.5,
+    "infantry": 83.43,
     "armour": 6.69
    },
    "life": {
-    "infantry": 5.6,
-    "armour": 4.67
+    "infantry": 9,
+    "armour": 4.56
    }
   },
   "guards_africa_uk": {
    "fire": {
-    "infantry": 86.5,
-    "armour": 66.07
+    "infantry": 29.48,
+    "armour": 65.08
    },
    "life": {
-    "infantry": 8.6,
-    "armour": 6.67
+    "infantry": 11.8,
+    "armour": 6.56
    }
   },
   "guards_uk": {
    "fire": {
-    "infantry": 64.3,
-    "armour": 66.07
+    "infantry": 27.58,
+    "armour": 65.08
    },
    "life": {
-    "infantry": 8.6,
-    "armour": 6.67
+    "infantry": 11.8,
+    "armour": 6.56
    }
   },
   "gurkhas_africa_uk": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 77.21,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8.2,
-    "armour": 6
+    "infantry": 11.47,
+    "armour": 6.33
    }
   },
   "indian_africa_uk": {
    "fire": {
-    "infantry": 14.52,
+    "infantry": 18.12,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4,
+    "infantry": 4.67,
     "armour": 3.33
    }
   },
   "officer_africa_uk": {
    "fire": {
-    "infantry": 37.85,
+    "infantry": 38.31,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.4,
+    "infantry": 4.07,
     "armour": 3
    }
   },
   "polish_lancer_africa_uk": {
    "fire": {
-    "infantry": 82.33,
-    "armour": 74.82
+    "infantry": 81.74,
+    "armour": 75.6
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.47,
+    "armour": 4.78
    }
   },
   "sapper_africa_uk": {
    "fire": {
-    "infantry": 26.43,
+    "infantry": 14.52,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.6,
+    "armour": 3.78
    }
   },
   "sapper_uk": {
    "fire": {
-    "infantry": 22.92,
+    "infantry": 11.26,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 4
+    "infantry": 5.6,
+    "armour": 3.78
    }
   },
   "sas_africa_uk": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 38.59,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.8,
+    "infantry": 5.73,
     "armour": 4
    }
   },
@@ -1677,148 +1677,148 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 1,
+    "infantry": 1.2,
     "armour": 1.33
    }
   },
   "ssb_africa_uk": {
    "fire": {
-    "infantry": 75.3,
+    "infantry": 68.76,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 3.67
+    "infantry": 4.93,
+    "armour": 3.56
    }
   },
   "ssb_sniper_africa_uk": {
    "fire": {
     "infantry": 25.87,
-    "armour": 18.07
+    "armour": 18.38
    },
    "life": {
-    "infantry": 1,
-    "armour": 1.33
+    "infantry": 1.13,
+    "armour": 1.22
    }
   },
   "tommy_africa_uk": {
    "fire": {
-    "infantry": 59.2,
+    "infantry": 59.53,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
+    "infantry": 9.4,
     "armour": 4.67
    }
   },
   "tommy_uk": {
    "fire": {
-    "infantry": 46.71,
+    "infantry": 47.22,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
+    "infantry": 9.4,
     "armour": 4.67
    }
   },
   "aa_gun_20mm_ger": {
    "fire": {
-    "infantry": 35.16,
-    "armour": 19.94
+    "infantry": 32.32,
+    "armour": 19.96
    },
    "life": {
-    "infantry": 5.8,
+    "infantry": 9.4,
     "armour": 5
    }
   },
   "at_gun_75mm_ger": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 103.46
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_88mm_pak43_ger": {
    "fire": {
     "infantry": 4.4,
-    "armour": 94.33
+    "armour": 81.19
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "at_gun_lg40_ger": {
    "fire": {
     "infantry": 4.4,
-    "armour": 61.34
+    "armour": 59.48
    },
    "life": {
-    "infantry": 5.4,
-    "armour": 4.33
+    "infantry": 8.93,
+    "armour": 4.56
    }
   },
   "hmg_mg42_ger": {
    "fire": {
-    "infantry": 36.7,
+    "infantry": 18.16,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.6,
+    "armour": 3
    }
   },
   "howitzer_cannone_da_105_ger": {
    "fire": {
-    "infantry": 4.61,
+    "infantry": 4.57,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.4,
-    "armour": 3.67
+    "infantry": 5.2,
+    "armour": 3.78
    }
   },
   "leig_75mm_ger": {
    "fire": {
-    "infantry": 51.73,
+    "infantry": 47.55,
     "armour": 13.02
    },
    "life": {
-    "infantry": 4,
-    "armour": 3.67
+    "infantry": 4.67,
+    "armour": 3.56
    }
   },
   "mortar_81mm_ger": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 68.07,
     "armour": 6.69
    },
    "life": {
-    "infantry": 2.8,
-    "armour": 2.67
+    "infantry": 3.47,
+    "armour": 2.89
    }
   },
   "armored_car_222_specialist_ger": {
    "fire": {
-    "infantry": 27.87,
+    "infantry": 28.76,
     "armour": 16.61
    },
    "life": {
-    "infantry": 22.4,
-    "armour": 2
+    "infantry": 23.13,
+    "armour": 2.22
    }
   },
   "armored_car_8_rad_ger": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 54.34,
     "armour": 15.44
    },
    "life": {
-    "infantry": 60,
-    "armour": 3.67
+    "infantry": 57.2,
+    "armour": 3.78
    }
   },
   "armored_car_ger": {
@@ -1827,18 +1827,18 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 23.2,
-    "armour": 2
+    "infantry": 23.73,
+    "armour": 2.22
    }
   },
   "brummbar_ger": {
    "fire": {
     "infantry": 132,
-    "armour": 30.73
+    "armour": 30.66
    },
    "life": {
     "infantry": 60,
-    "armour": 28.67
+    "armour": 32.81
    }
   },
   "halftrack_flame_ger": {
@@ -1847,17 +1847,17 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 37.89,
-    "armour": 3.33
+    "infantry": 30.44,
+    "armour": 3.11
    }
   },
   "halftrack_ger": {
    "fire": {
-    "infantry": 41.89,
+    "infantry": 44.75,
     "armour": 6.69
    },
    "life": {
-    "infantry": 24,
+    "infantry": 24.2,
     "armour": 2.67
    }
   },
@@ -1867,78 +1867,78 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 24,
+    "infantry": 24.2,
     "armour": 2.67
    }
   },
   "jagdpanzer_iv_sdkfz_162_ger": {
    "fire": {
-    "infantry": 4.4,
-    "armour": 94.33
+    "infantry": 4.65,
+    "armour": 82.45
    },
    "life": {
     "infantry": 60,
-    "armour": 11.33
+    "armour": 18.67
    }
   },
   "king_tiger_sdkfz_182_ger": {
    "fire": {
-    "infantry": 156,
-    "armour": 109.17
+    "infantry": 144,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 60
+    "armour": 58.5
    }
   },
   "marder_iii_ger": {
    "fire": {
-    "infantry": 7.49,
-    "armour": 109.17
+    "infantry": 7.94,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 3
+    "armour": 3.22
    }
   },
   "nashorn_ger": {
    "fire": {
     "infantry": 4.4,
-    "armour": 109.17
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 4.67
+    "armour": 5
    }
   },
   "panther_ger": {
    "fire": {
-    "infantry": 57.7,
-    "armour": 109.17
+    "infantry": 56.74,
+    "armour": 99.96
    },
    "life": {
     "infantry": 60,
-    "armour": 41.93
+    "armour": 40.74
    }
   },
   "panzer_iv_cmd_ger": {
    "fire": {
-    "infantry": 50.71,
-    "armour": 41.51
+    "infantry": 40.57,
+    "armour": 30.33
    },
    "life": {
     "infantry": 60,
-    "armour": 9.33
+    "armour": 13.06
    }
   },
   "panzer_iv_ger": {
    "fire": {
-    "infantry": 91.5,
-    "armour": 85.58
+    "infantry": 82.67,
+    "armour": 80.29
    },
    "life": {
     "infantry": 60,
-    "armour": 9.33
+    "armour": 13.06
    }
   },
   "royal_engineers_armored_car_ger": {
@@ -1947,197 +1947,197 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 23.2,
-    "armour": 2
+    "infantry": 23.73,
+    "armour": 2.22
    }
   },
   "royal_engineers_tiger_ger": {
    "fire": {
-    "infantry": 132,
-    "armour": 109.17
+    "infantry": 124.94,
+    "armour": 103.46
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "royal_engineers_wirbelwind_ger": {
    "fire": {
-    "infantry": 34,
-    "armour": 12.44
+    "infantry": 32.84,
+    "armour": 13.23
    },
    "life": {
     "infantry": 60,
-    "armour": 5.33
+    "armour": 5.56
    }
   },
   "stug_iii_d_ger": {
    "fire": {
     "infantry": 55.2,
-    "armour": 59.21
+    "armour": 57.62
    },
    "life": {
     "infantry": 60,
-    "armour": 11.33
+    "armour": 18.67
    }
   },
   "stug_iii_ger": {
    "fire": {
-    "infantry": 4.4,
-    "armour": 94.33
+    "infantry": 4.65,
+    "armour": 85.54
    },
    "life": {
     "infantry": 60,
-    "armour": 10
+    "armour": 14.89
    }
   },
   "sturmtiger_ger": {
    "fire": {
-    "infantry": 9.6,
+    "infantry": 6.64,
     "armour": 6.69
    },
    "life": {
     "infantry": 60,
-    "armour": 45.67
+    "armour": 49.14
    }
   },
   "tiger_boss_ger": {
    "fire": {
-    "infantry": 132,
-    "armour": 109.17
+    "infantry": 124.94,
+    "armour": 103.46
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "tiger_ger": {
    "fire": {
-    "infantry": 132,
-    "armour": 109.17
+    "infantry": 124.94,
+    "armour": 103.46
    },
    "life": {
     "infantry": 60,
-    "armour": 46
+    "armour": 49.62
    }
   },
   "wirbelwind_ger": {
    "fire": {
-    "infantry": 34,
-    "armour": 12.44
+    "infantry": 32.84,
+    "armour": 13.23
    },
    "life": {
     "infantry": 60,
-    "armour": 5.33
+    "armour": 5.56
    }
   },
   "assault_grenadier_ger": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 51.51,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.53,
+    "armour": 4.78
    }
   },
   "coastal_officer_ger": {
    "fire": {
-    "infantry": 41.89,
+    "infantry": 40.31,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.6,
-    "armour": 3.67
+    "infantry": 5.27,
+    "armour": 3.56
    }
   },
   "coastal_reserves_ger": {
    "fire": {
-    "infantry": 55.4,
+    "infantry": 55.99,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.53,
+    "armour": 4.78
    }
   },
   "fallschirmjagers_ger": {
    "fire": {
-    "infantry": 78,
+    "infantry": 73.53,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.33,
+    "armour": 4.56
    }
   },
   "fallschirmpioneers_ger": {
    "fire": {
-    "infantry": 57.4,
+    "infantry": 54.43,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.8,
+    "infantry": 5.73,
     "armour": 4
    }
   },
   "grenadier_ger": {
    "fire": {
-    "infantry": 50.71,
+    "infantry": 51.51,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.53,
+    "armour": 4.78
    }
   },
   "guastatori_ger": {
    "fire": {
-    "infantry": 55.4,
+    "infantry": 11.85,
     "armour": 6.69
    },
    "life": {
-    "infantry": 8,
-    "armour": 6
+    "infantry": 11.2,
+    "armour": 6.22
    }
   },
   "jaeger_ger": {
    "fire": {
-    "infantry": 78,
+    "infantry": 72.64,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6.8,
+    "infantry": 10.27,
     "armour": 5.33
    }
   },
   "panzergrenadier_ger": {
    "fire": {
-    "infantry": 96,
+    "infantry": 53.11,
     "armour": 6.69
    },
    "life": {
-    "infantry": 7.4,
-    "armour": 5.67
+    "infantry": 10.53,
+    "armour": 5.44
    }
   },
   "panzergrenadier_tankhunter_specialist_ger": {
    "fire": {
-    "infantry": 91.5,
+    "infantry": 42.62,
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.33,
+    "armour": 4.56
    }
   },
   "pioneer_ger": {
    "fire": {
-    "infantry": 15.08,
+    "infantry": 9.32,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.4,
+    "infantry": 4.07,
     "armour": 3
    }
   },
@@ -2147,8 +2147,8 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 1,
-    "armour": 1.33
+    "infantry": 1.13,
+    "armour": 1.22
    }
   },
   "stormtrooper_ger": {
@@ -2157,18 +2157,18 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 6,
-    "armour": 4.67
+    "infantry": 9.47,
+    "armour": 4.78
    }
   },
   "sturmpioneer_ger": {
    "fire": {
-    "infantry": 49.73,
+    "infantry": 51.31,
     "armour": 6.69
    },
    "life": {
-    "infantry": 4,
-    "armour": 3.67
+    "infantry": 4.73,
+    "armour": 3.44
    }
   }
  }

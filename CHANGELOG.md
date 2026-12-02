@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — fair sides (2026-12-02)
+- Both sides of a map now play exactly alike: lines of sight along a hex edge, where new units face, and the computer's
+  choices no longer favour the west side of the map (it won about three matches in four before).
+- New units face the enemy (they faced east on both sides).
+- The middle victory point of the test maps spans the two middle hexes.
+- The M8 Scott's howitzer hits as often as the Stummel's (same gun); it hit every time before.
+
 ## rewrite — a smarter computer player (2026-12-01)
 - The computer buys units by how well they actually fight for their price (from simulated duels), keeps enough squads that
   can capture points, sends vehicles after enemies instead of parking them on points, and throws grenades, anti-tank

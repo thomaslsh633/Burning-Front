@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-02 (D6: fair play)
+- **Done:** the first-move advantage was a west-side advantage (swap the turn order: the west still won 14/20; swap the
+  sides: it followed the west). Causes: sight-line ties broken by a fixed nudge, produced units facing east on both sides,
+  AI tie-breaks in compass order (spawn hex, path order, goal list order). Fixed so the game is the same on both halves
+  of a mirrored map (mirror-probe: 50/50 identical AI turns; test). Twin centre VPs. First mover now 46 % (78 mirrors).
+  Scott accuracy import bug (= Stummel). Power table over three ranges (tank hunters overrated). Escorted unit moves after
+  its escorts (the escort mission depended on a tie-break).
+- **Standing:** US 84 %, Wehrmacht 60 %, AK 53 %, British Africa 27 %, British 26 % (`docs/balance-log.md`).
+- **Open:** why the US leads (not power per cost: alike across factions; early Stuart vs Humber openings?); the importer's
+  two accuracy models for scatter weapons (mortars trade 4–9×); legacy maps skirmish / faymonville are not symmetric.
+
 ## 2026-12-01 (D6 balance, in progress)
 - **Done:** D6 split into 5 (dev-plan §5). Measurement: AI production by role fit, best first across buildings, capture
   value, mixed army, √price, save for the best unit (save_ratio); AI targets squads on points; self-play mirrors and

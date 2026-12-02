@@ -31,3 +31,17 @@ fires from mid range. Standing after these (221 matches, `reports/greybox/selfpl
 British 43 %, Wehrmacht 33 %, British Africa 30 %; 31 squads flagged. Outliers: indirect fire (Scott exchange 5.4, US 81 mm
 mortar 9.5: the AI never hunts artillery) and the US light vehicles (Stuart, quad half-track, Chaffee) against infantry
 whose anti-tank grenades sit behind research.
+
+## 2026-12-02 — D6, fair play
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| The game plays the same on both halves of a mirrored map: sight lines exactly between two hexes try both sides, corner shots take the better edge cover, new units face the enemy, AI paths try the unit's front first, AI progress counts to the nearest of all goals, spawn on the building's front side | `logic/hex`, `vision`, `movement`, `ai`, `commands` | the "first-move" advantage followed the map side, not the turn order: with red moving first the west side still won 14/20 (greybox) and 14/20 (test32) | mirrored AI turns identical in 50 probes (2 maps × 5 factions × 5 turns; a test plays one); first mover 46 % of 78 mirror matches |
+| Twin centre for the middle VP of an even-sized map (greybox 9,5 + 10,6; test32 15,11 + 16,12) | `data/maps/`, `logic/terrain` | no single hex is the middle of an even-sized map | VP zone exactly mirror-symmetric |
+| Scott main gun accuracy 1 → 0.05 / 0.04 / 0.03 (the Stummel's) | `data/units/american/scott_us/weapon.json` | import bug: CoH3 gives the Scott accuracy 0 (pure scatter), so the importer derived a chance to land on the hex (1.0); the Stummel, same CoH3 scatter, damage and blast, keeps CoH3's 0.05. Same gun, same hit chance | TTK vs riflemen 3 → 8 (the Stummel's); the importer's two accuracy models for scatter weapons stay open |
+| Power table: duels at the near, mid and far third of the shooter's range, averaged (was mid only) | `tools/greybox/report.js` | mid-range duels overrated close-range squads the AI then bought: Panzergrenadier tank hunters (MP44) rated 91.5 vs infantry, traded at 0.24 in play | tank hunters 91.5 → 42 (Grenadiers 53); Wehrmacht 38 % → 60 % |
+
+Standing (221 matches): American 84 %, Wehrmacht 60 %, Afrikakorps 53 %, British Africa 27 %, British 26 %; first mover
+61 % of 38 mirrors (78-match run: 46 %); 29 squads flagged. Every faction's best buys rate alike per cost (Stuart 159,
+Humber 177, Brummbär 171, 8-Rad 192 ‰), so the US lead comes from something the duels miss: the British AIs open with
+Humbers, which the US Stuart (turn 1) counters.
