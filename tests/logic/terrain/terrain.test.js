@@ -192,3 +192,9 @@ test('explosives hit buildings at full damage; other damage scales by penetratio
   const ap = terrain.damageStructure(state, data, 'h', { amount: 100, pen: 20, weapon: { damage_type: 'ballistic', category: 'tank_gun' } });
   assert.equal(ap.state.map.changes.structures.h.hp, 1000 - Math.round(100 * 20 / 35));
 });
+
+test("compile: a twin point (the middle of an even-sized map) takes both centres' disks as its zone", () => {
+  const { map, errors } = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, points: [{ id: 'v', kind: 'vp', hex: '1,1', twin: '2,2', radius: 0 }] }, rules);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(map.points[0].zone, ['1,1', '2,2']);
+});

@@ -256,6 +256,17 @@ test('Produce: paid, placed beside the building, acts in the same turn', () => {
   assert.deepEqual(moved.state.units[id].pos, H(4, 2), 'it moves in the turn it was produced');
 });
 
+test('Produce: a new unit faces the enemy, the same on both sides of a mirrored map', () => {
+  const map = { production: [{ id: 'bx', type: 't1', team: 'blue', hexes: ['2,2'] }, { id: 'rx', type: 't1', team: 'red', hexes: ['9,7'] }] };
+  const { state, data } = testMatch([], map);   // rallies 0,0 and 11,9: the 12 × 10 map turned 180° swaps them
+  const b = run(state, data, { type: 'Produce', side: 'blue', building: 'bx', sbps: 'riflemen_us', hex: H(3, 2) });
+  const redTurn = endTurn(b.state, data).state;
+  const r = run(redTurn, data, { type: 'Produce', side: 'red', building: 'rx', sbps: 'grenadier_ger', hex: H(8, 7) });
+  const fb = b.state.units[b.events[0].unit].facing, fr = r.state.units[r.events[0].unit].facing;
+  assert.ok([0, 1].includes(fb), `blue faces east / south-east, not ${fb}`);
+  assert.equal(fr, (fb + 3) % 6, 'red faces the opposite way');
+});
+
 test('turn start: capture tick, then income for the side to move', () => {
   const map = { points: [{ id: 'f', kind: 'fuel', hex: '5,5', radius: 1 }] };
   const { state, data } = testMatch([blue('riflemen_us', H(5, 5)), blue('riflemen_us', H(5, 4)), red('grenadier_ger', H(10, 9))], map);

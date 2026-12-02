@@ -78,6 +78,7 @@
       "items": {
         "type": "object",
         "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "kind": { "enum": ["vp", "manpower", "munition", "fuel"] }, "hex": { "$ref": "#/$defs/HexKey" },
+          "twin": { "$ref": "#/$defs/HexKey", "description": "a second centre hex: the zone is both hexes' disks (a middle point on a map with even columns and rows, where no single hex is the middle)" },
           "radius": { "type": "integer", "minimum": 0 }, "sector": { "type": "string" }, "name": { "$ref": "types.schema.json#/$defs/I18nKey" },
           "yield": { "type": "object", "propertyNames": { "enum": ["manpower", "munition", "fuel"] }, "additionalProperties": { "type": "integer", "minimum": 0 } } },
         "additionalProperties": false,

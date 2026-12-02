@@ -5,7 +5,7 @@ import { createStore } from '../../../src/logic/store/index.js';
 import { startMission } from '../../../src/logic/mission/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
-import { distance } from '../../../src/logic/hex/index.js';
+import { distance, key, fromKey } from '../../../src/logic/hex/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { gameData } from '../../helpers/game-data.js';
 
@@ -79,4 +79,27 @@ test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, wh
   const rich = { ...state, teams: { ...state.teams, blue: { ...state.teams.blue, resources: { ...state.teams.blue.resources, munition: 100 } } } };
   assert.deepEqual(unitCommand(rich, 'blue', data, 'u1'), { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'panzerfaust_grenadier_ger', target: 'u2' });
   assert.notEqual(unitCommand(state, 'blue', data, 'u1')?.type, 'UseSkill', '10 munitions: no panzerfaust');
+});
+
+test('the AI plays a mirrored position the same way on both halves of a map turned 180° (no compass tie-breaks)', () => {
+  const data = gameData(), m = data.maps.test32, resources = { manpower: 600, munition: 30, fuel: 40 };
+  const mir = h => H(m.cols - 1 - h.c, m.rows - 1 - h.r), mk = k => key(mir(fromKey(k))), sw = t => ({ blue: 'red', red: 'blue' })[t] ?? t;
+  const store = createStore(createMatch({ map: { id: 'test32' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
+    teams: { blue: { faction: 'american', resources, tickets: 120 }, red: { faction: 'american', resources, tickets: 120 } } }, data), data, { rngFrom: x => createRng({ state: x }) });
+  store.dispatch({ type: 'StartMatch', side: null });
+  while (store.getState().match.turn < 6) for (const cmd of aiTurn(store.getState, store.getState().match.side, data)) store.dispatch(cmd);
+  const s = store.getState(), isHex = v => v && typeof v === 'object' && Object.keys(v).join() === 'c,r';
+  const flip = v => (Array.isArray(v) ? v.map(flip) : isHex(v) ? mir(v) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) =>
+    [sw(k), ['team', 'owner', 'by', 'side', 'leader'].includes(k) ? sw(x) : ['facing', 'turretFacing'].includes(k) ? (x + 3) % 6 : flip(x)])) : v);
+  const twin = id => m.points.find(q => q.kind === m.points.find(p => p.id === id).kind && q.zone.includes(mk(m.points.find(p => p.id === id).hex))).id;
+  const t = { ...s, units: flip(s.units), teams: flip(s.teams), victory: flip(s.victory), match: { ...s.match, side: sw(s.match.side), order: s.match.order.map(sw) },
+    points: s.points.map(p => { const q = s.points.find(x => x.id === twin(p.id)); return { ...q, id: p.id, owner: sw(q.owner), by: sw(q.by) }; }),
+    map: { ...s.map, changes: { ...s.map.changes, hexes: Object.fromEntries(Object.entries(s.map.changes.hexes).map(([k, v]) => [mk(k), v])) } } };
+  const a = createStore(s, data, { rngFrom: x => createRng({ state: x }) }), b = createStore(t, data, { rngFrom: x => createRng({ state: x }) });
+  const asBlue = c => JSON.parse(JSON.stringify(c, (k, v) => (isHex(v) ? mir(v) : k === 'side' ? sw(v) : k === 'building' ? v.replace(/blue|red/, sw) : v)));
+  const ga = aiTurn(a.getState, s.match.side, data), gb = aiTurn(b.getState, t.match.side, data);
+  for (let x = ga.next(), y = gb.next(), i = 0; !x.done || !y.done; x = ga.next(), y = gb.next(), i++) {
+    assert.deepEqual(asBlue(y.value), x.value, `command ${i}`);
+    a.dispatch(x.value); b.dispatch(y.value);
+  }
 });

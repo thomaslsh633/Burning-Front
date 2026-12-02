@@ -161,9 +161,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       }
       const defs = Object.fromEntries(mapOf(state, data).points.map(p => [p.id, p]));
       for (const p of state.points) {
-        const h = fromKey(defs[p.id].hex);
-        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? teamColour(state, p.owner) : '#E6D8A8'; ctx.stroke();   // neutral: bone
-        const { x, y } = centre(h, elevAt(h));
+        const hs = [defs[p.id].hex, ...(defs[p.id].twin ? [defs[p.id].twin] : [])].map(fromKey), cs = hs.map(h => centre(h, elevAt(h)));
+        for (const h of hs) { hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? teamColour(state, p.owner) : '#E6D8A8'; ctx.stroke(); }   // neutral: bone
+        const x = cs.reduce((a, c) => a + c.x, 0) / cs.length, y = cs.reduce((a, c) => a + c.y, 0) / cs.length;   // a twin point: its label between the two
         ctx.fillStyle = '#e8e8c0'; ctx.font = `${size * 0.5}px sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(defs[p.id].kind === 'vp' ? '★' : defs[p.id].kind[0].toUpperCase(), x, y - size * 0.3);
       }

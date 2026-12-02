@@ -15,7 +15,7 @@ export function coverAgainst(state, data, target, from) {
   const { ground, feature } = hexAt(state, data, target.pos);
   let best = feature ? asCover(feature.cover) : asCover(ground.cover);
   if (from && !equals(from, target.pos)) {
-    const path = line(from, target.pos), edge = edgeAt(state, data, path.at(-2), target.pos)?.def;
+    const edge = edgeAt(state, data, coverEntry(state, data, from, target.pos), target.pos)?.def;
     if (edge && RANK[asCover(edge.cover)] > RANK[best]) best = asCover(edge.cover);
   }
   return best;
@@ -24,5 +24,14 @@ export function coverAgainst(state, data, target, from) {
 /** Cover of the unit's own hex, ignoring direction (concealment rule for emplaced crews). */
 export const hexCover = (state, data, h) => { const t = hexAt(state, data, h); return asCover((t.feature ?? t.ground).cover); };
 
-/** The hex the shot enters the target's hex from (its covering edge is between them). */
-export const entryHex = (from, to) => line(from, to).at(-2);
+/**
+ * The hex a shot from `from` enters hex `to` from (its covering edge is between them). A shot running exactly between two
+ * hexes enters at a corner: of the two edges there, the one with the better cover (shortcut: equal edges take the first
+ * side, which only picks the wall a miss damages).
+ */
+export function coverEntry(state, data, from, to) {
+  const a = line(from, to, 1).at(-2), b = line(from, to, -1).at(-2);
+  if (equals(a, b)) return a;
+  const rank = h => RANK[asCover(edgeAt(state, data, h, to)?.def?.cover)];
+  return rank(b) > rank(a) ? b : a;
+}

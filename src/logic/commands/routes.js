@@ -135,7 +135,7 @@ export const ROUTES = {
     validate: (s, c, d) => economy.validateProduce(s, c, d),
     apply(s, c, d) {
       const paid = economy.pay(s, c.side, economy.priceOf(c.sbps, d));
-      const born = spawnUnit(paid.state, { team: c.side, sbps: c.sbps, pos: c.hex }, d), ready = turn.refreshUnit(born.state, born.id, d);
+      const born = spawnUnit(paid.state, { team: c.side, sbps: c.sbps, pos: c.hex, facing: movement.frontFacing(s, c.side, c.hex) }, d), ready = turn.refreshUnit(born.state, born.id, d);
       return { state: ready.state, events: [ev('UnitProduced', { unit: born.id, team: c.side, sbps: c.sbps, building: c.building }), ...ready.events] };
     },
   },

@@ -9,7 +9,7 @@
 // data/balance/ai.json. It returns commands; the caller applies them (aiTurn yields one at a time on the fresh state).
 import { validate } from '../commands/index.js';
 import { previewAttack, firingWeapons } from '../combat/index.js';
-import { reachable } from '../movement/index.js';
+import { reachable, frontFacing } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome } from '../economy/index.js';
@@ -17,7 +17,7 @@ import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf } from '../terrain/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
-import { distance, direction, fromKey, neighbours, key } from '../hex/index.js';
+import { distance, direction, fromKey, neighbour, key } from '../hex/index.js';
 
 const seenCache = new WeakMap();   // state → { team: seen enemies }: a turn asks the same state many times
 /** Enemy units the team sees now (no hidden information). */
@@ -34,7 +34,9 @@ function seenEnemies(state, data, team) {
 /** The longest reach of the unit's weapons now, in hexes. */
 export const maxRange = (unit, data) => Math.max(0, ...firingWeapons(unit, data).map(w => w.weapon.attack?.range_hex?.max ?? 0));
 const hpShare = (u, data) => { const max = u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0); return max ? u.members.reduce((n, m) => n + m.hp, 0) / max : 0; };
-const nearest = (hexes, h) => hexes.reduce((best, x) => (!best || distance(x, h) < distance(best, h) ? x : best), null);
+
+/** A capture point's centre hexes (two for a twin point: the middle of an even-sized map). */
+const centres = p => [p.hex, ...(p.twin ? [p.twin] : [])].map(fromKey);
 
 /** Where the team's units head (hexes), or null to hold where they stand. */
 export function goalsOf(state, data, team) {
@@ -42,12 +44,12 @@ export function goalsOf(state, data, team) {
   if (m) {
     if (m.player !== team) return null;   // a mission's defender holds (group orders give it more, D5-2)
     const want = m.objectives.filter(o => o.primary && state.mission.objectives[o.id] === 'active');
-    const hexes = want.flatMap(o => (o.area ? m.areas[o.area].map(fromKey) : o.point ? [fromKey(mapOf(state, data).points.find(p => p.id === o.point).hex)]
+    const hexes = want.flatMap(o => (o.area ? m.areas[o.area].map(fromKey) : o.point ? centres(mapOf(state, data).points.find(p => p.id === o.point))
       : seen.filter(e => (o.targets ?? []).includes(e.id)).map(e => e.pos)));
     return hexes.length ? hexes : enemies;
   }
   if (state.match.mode === 'capture') {
-    const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner !== team).map(p => fromKey(p.hex));
+    const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner !== team).flatMap(centres);
     if (points.length) return points;
   }
   return enemies.length ? enemies : [state.teams[enemyOf(state, team)]?.rally].filter(Boolean);
@@ -63,7 +65,7 @@ export function goalOf(state, data, team, u) {
   const o = orderOf(state, data, u.id);
   if (!o && !state.mission && state.match.mode === 'capture' && !canCapture(u.sbps, data)) {
     const enemy = enemyOf(state, team), seen = seenEnemies(state, data, team).map(e => e.pos);
-    const theirs = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).map(p => fromKey(p.hex));
+    const theirs = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).flatMap(centres);
     return seen.length ? seen : theirs.length ? theirs : [state.teams[enemy]?.rally].filter(Boolean);
   }
   if (!o) return goalsOf(state, data, team);
@@ -100,9 +102,10 @@ function mustReach(state, data, team, id) {
 /** The best hex to move to, if it beats staying by min_gain. urgent: progress counts urgent_progress times (mustReach). */
 function bestMove(state, data, u, enemies, goals, urgent = false) {
   if (u.fsm.stance !== 'MOBILE' || u.container || u.budget.moved || u.budget.fired || u.budget.move <= 0) return null;
-  const w = data.balance.ai.move, goal = goals?.length ? nearest(goals, u.pos) : null, range = maxRange(u, data), cover = receivesCover(u, data);
+  const w = data.balance.ai.move, range = maxRange(u, data), cover = receivesCover(u, data);
+  const toGoal = h => Math.min(...goals.map(g => distance(h, g)));   // to the nearest goal: no tie between goals to break
   const reach = enemies.map(e => ({ pos: e.pos, range: maxRange(e, data) }));
-  const score = h => (goal ? (distance(u.pos, goal) - distance(h, goal)) * w.progress * (urgent ? w.urgent_progress : 1) : 0) + (cover ? w.cover[hexCover(state, data, h)] ?? 0 : 0)
+  const score = h => (goals?.length ? (toGoal(u.pos) - toGoal(h)) * w.progress * (urgent ? w.urgent_progress : 1) : 0) + (cover ? w.cover[hexCover(state, data, h)] ?? 0 : 0)
     - w.threat * reach.filter(e => distance(e.pos, h) <= e.range).length + (u.budget.action > 0 && enemies.some(e => distance(e.pos, h) <= range) ? w.can_fire : 0);
   const here = score(u.pos);
   let best = null;
@@ -182,7 +185,8 @@ function* production(getState, team, data) {
     }
     if (!best || (!st.mission && best.score < wanted * p.save_ratio)) return;   // it saves for the better unit instead of buying a lesser one; a mission's clock does not wait
     used.add(best.b.id);
-    const hex = best.b.hexes.flatMap(k => neighbours(fromKey(k))).find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));
+    const hex = best.b.hexes.map(fromKey).flatMap(h => [0, 1, 5, 2, 4, 3].map(k => neighbour(h, (frontFacing(st, team, h) + k) % 6)))   // the front side first
+      .find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));
     if (hex) yield { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex };
   }
 }
@@ -194,7 +198,8 @@ function* production(getState, team, data) {
 export function* aiTurn(getState, team, data) {
   yield* production(getState, team, data);
   const s = getState(), enemies = seenEnemies(s, data, team), front = u => (enemies.length ? Math.min(...enemies.map(e => distance(e.pos, u.pos))) : 0);
-  for (const u of unitsOf(s, team).sort((a, b) => front(a) - front(b))) {
+  const last = u => (mustReach(s, data, team, u.id) ? 1 : 0);   // the escorted unit moves after its escorts have engaged
+  for (const u of unitsOf(s, team).sort((a, b) => last(a) - last(b) || front(a) - front(b))) {
     for (let i = 0; i < 4; i++) {   // move, then fire, then perhaps hold: a few commands a unit at most
       const cmd = unitCommand(getState(), team, data, u.id);
       if (!cmd) break;

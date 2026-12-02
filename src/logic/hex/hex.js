@@ -45,16 +45,17 @@ function roundCube(q, r, s) {
 }
 
 /**
- * Hexes from a to b inclusive (cube interpolation). A line that runs exactly along an edge between two hexes takes
- * the same side every time (a tiny nudge), so line of sight is deterministic.
+ * Hexes from a to b inclusive (cube interpolation). A line that runs exactly between two hexes is nudged to one side
+ * (`side` 1 or -1; the nudge is not parallel to any such line). Sight and cover try both sides (D6, 2026-12-02): one
+ * fixed side favoured one half of a map turned 180°.
  */
-export function line(a, b) {
+export function line(a, b, side = 1) {
   const n = distance(a, b), x = toCube(a), y = toCube(b);
-  const e = 1e-6;
+  const e = 1e-6 * side;
   const out = [];
   for (let i = 0; i <= n; i++) {
     const t = n === 0 ? 0 : i / n;
-    out.push(fromCube(roundCube(x.q + e + (y.q - x.q) * t, x.r + e + (y.r - x.r) * t, x.s - 2 * e + (y.s - x.s) * t)));
+    out.push(fromCube(roundCube(x.q + e + (y.q - x.q) * t, x.r + 2 * e + (y.r - x.r) * t, x.s - 3 * e + (y.s - x.s) * t)));
   }
   return out;
 }

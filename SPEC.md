@@ -19,12 +19,17 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Range: weapon max range / 7 m, then +1 for direct-fire weapons only; heavy-weapon teams (and emplacements) and indirect fire keep their range (v200).
   Ranges follow v214 with riflemen at 6 (2026-11-28): 57 of the 59 v214 units match; Stuart 6, Scott 9, Brummbär 6, Stummel 7 are
   designer overrides (`data/units`); Priest and Whizbang fire their artillery by ability (ability ranges).
-- Sight: +1 for every unit (v200).
+- Sight: +1 for every unit (v200). A sight line that runs exactly between two hexes is traced on both sides and the clearer
+  one counts; a shot entering a hex at a corner gets the better of the two edges' cover (2026-12-02, D6: one fixed side
+  favoured one half of a map turned 180°).
 - Range bands: near / mid / far = thirds of the range (6 → 1-2 / 3-4 / 5-6; 7 → 1-3 / 4-5 / 6-7) (v200).
   Exception: lobbed-HE vehicles (M4(105) Dozer, Brummbär, Stummel) use the near-band values over the whole range (v201).
 - Removed units: M22 Locust (v191).
 
 ## 2. Match setup and victory
+- Fairness (2026-12-02, D6): a skirmish map is a 180° turn of itself and the rules and the computer player break every tie
+  the same way on both halves (no compass-direction tie-breaks: paths try the unit's front first, new units face the
+  enemy); `tests/logic/ai` plays a mirrored position on both halves and expects the same turn.
 - Flow: lobby → setup → (briefing) → play → turn curtain (pass & play) or flash banner (skirmish) → AAR; autosave, also on leaving the app; move undo (v202).
 - Screens (2026-11-30, D3-5): title (Continue the autosave) → main menu (Campaign locked, Skirmish, Load, Settings) →
   skirmish setup (map, mode, each side's faction, seed) → battle → result with the after-action report (per side: units
@@ -89,6 +94,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 3. Points, economy, production
 - A point is captured by holding its zone (VP radius 2, resource points radius 1) through turn-start ticks, never by stepping on a hex (v59).
+  A point in the middle of a map with even columns and rows has two centre hexes (map `twin`, mirror images): its zone is
+  both disks, so it is exactly as near both sides (2026-12-02, D6; greybox and test32 VPs).
 - Capture by squad (2026-11-28, `data/balance/economy.json`): at each of the side's own turn starts the capturing squads'
   CoH3 capture rates add up (riflemen / grenadiers 1.25; per squad, not per man); 2 points neutralise an enemy point or
   capture a neutral one; the steps enemy → neutral → own are separate (at most one step per tick, the rest is not carried
@@ -114,7 +121,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Support Center, T2B Motor Pool, T3 Tank Depot · Wehrmacht T1 Infanterie Kompanie, T2A Support Armory, T2B Mechanized
   Kompanie, T3 Panzer Armory · DAK T1 Infanterie Support, T2 Mechanized Kompanie, T3A Heavy Weapon Kompanie, T3B Panzer
   Kompanie · British T1 Barracks, T2 Motor Platoon, T3 Armoured Platoon. The unit is paid at once, stands on a free hex
-  beside the building and can act in the turn it is produced (2026-11-28, user). Population cap 300 per side (sum of squad pop).
+  beside the building and can act in the turn it is produced (2026-11-28, user); it faces the enemy's rally point (v214: each
+  side faced the other; 2026-12-02). Population cap 300 per side (sum of squad pop).
 - Paradrop (2026-11-28): squads a CoH3 paradrop call-in flies in (paratroopers, Fallschirmjäger, Folgore, commandos, the
   airborne HMG / 57 mm / pack howitzer; trait `paradrop`) are produced like the rest but land on any free hex of the map
   they can stand on (CoH3 `can_target_in_fow`), not beside the building.

@@ -180,7 +180,8 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
 - **Fairness (2026-12-01, D6-2; a warning in `reports/data-links.md`):** for each kind of capture point, the distances
   from each side's HQ to each point's nearest zone hex match as sets. One victory point a hex nearer one HQ decided AI
   matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). On an even-width odd-r map a single centre
-  point cannot be mirror-symmetric; put it on a hex as far from both HQs, measured to its nearest zone hex.
+  point cannot be mirror-symmetric: give it a `twin` centre (the mirror hex of `hex`, adjacent), so its zone is both
+  disks and exactly symmetric (2026-12-02).
 - **Reports:** a map report (hex counts per terrain, derived edge count per line, sector graph) in `reports/maps/`.
 
 ### Tools and workflow

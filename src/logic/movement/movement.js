@@ -1,7 +1,7 @@
 // Movement (SPEC §1, §4, §6): move points, reachable hexes, paths, hull turning and reverse.
 // Writes only pos, facing and turretFacing (src/logic/state/ownership.js); the move budget is the turn system's.
-import { key, fromKey, equals, neighbours, direction, turnSteps, angle, distance } from '../hex/index.js';
-import { unitAt, putUnit } from '../state/index.js';
+import { key, fromKey, equals, neighbours, neighbour, direction, turnSteps, angle, distance } from '../hex/index.js';
+import { unitAt, putUnit, enemyOf } from '../state/index.js';
 import { ev } from '../events/index.js';
 import { stepCost } from './terrain.js';
 import { crushEdge } from '../terrain/index.js';
@@ -44,9 +44,10 @@ function occupancy(state, unit, h, data) {
 /**
  * Every hex the unit can reach with `points` (default: its move budget): Map key → { cost, prev, stop }.
  * opts.reverse: vehicles only, steps behind the hull at extra cost, facing kept.
+ * Neighbours are tried front first (frontFacing), so equal choices resolve the same way on both halves of a mirrored map.
  */
 export function reachable(state, data, unitId, opts = {}) {
-  const unit = state.units[unitId], cls = moveClass(unit, data);
+  const unit = state.units[unitId], cls = moveClass(unit, data), f = unit.team ? frontFacing(state, unit.team, unit.pos) : 0;
   const points = opts.points ?? unit.budget.move;
   const rev = data.balance.movement.reverse;
   const out = new Map([[key(unit.pos), { cost: 0, prev: null, stop: true }]]);
@@ -56,7 +57,8 @@ export function reachable(state, data, unitId, opts = {}) {
     open.sort((a, b) => a.cost - b.cost);
     const { h, cost } = open.shift();
     if (cost > out.get(key(h)).cost) continue;
-    for (const n of neighbours(h)) {
+    for (let k = 0; k < 6; k++) {
+      const n = neighbour(h, (f + k) % 6);
       let c = stepCost(state, data, h, n, cls);
       if (c == null) continue;
       if (opts.reverse) { if (cls !== 'vehicle' || !behind(unit, h, n, rev.arc_deg)) continue; c += rev.extra_cost_per_hex; }
@@ -165,4 +167,13 @@ export function turretReturn(state, unitId, engaged) {
   const u = state.units[unitId];
   if (engaged || u.turretFacing === u.facing) return { state, events: [] };
   return { state: putUnit(state, { ...u, turretFacing: u.facing }), events: [ev('TurretTurned', { unit: unitId, from: u.turretFacing, to: u.facing })] };
+}
+
+/**
+ * The facing a new unit takes (produced, deployed): toward the enemy's rally point, else the map's middle hex — each side
+ * faces the other (v214: blue east, red west), the same on both sides of a mirrored map.
+ */
+export function frontFacing(state, team, pos) {
+  const rally = state.teams[enemyOf(state, team)]?.rally;
+  return direction(pos, rally ?? { c: Math.floor(state.map.cols / 2), r: Math.floor(state.map.rows / 2) });
 }

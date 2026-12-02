@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as vision from '../../../src/logic/vision/index.js';
-import { edgeKey } from '../../../src/logic/hex/index.js';
+import { edgeKey, key, fromKey } from '../../../src/logic/hex/index.js';
+import { createMatch } from '../../../src/logic/state/index.js';
+import { gameData } from '../../helpers/game-data.js';
 import { apply } from '../../../src/logic/commands/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
@@ -87,4 +89,14 @@ test('unitSees: one viewer\'s own sight range and line of sight, concealment res
   assert.equal(vision.unitSees(state, data, state.units.u1, state.units.u3), false, 'beyond sight range');
   const hidden = tweak(state, 'u2', { fsm: { ...state.units.u2.fsm, visibility: 'CONCEALED' } });
   assert.equal(vision.unitSees(hidden, data, hidden.units.u1, hidden.units.u2), vision.detectionRange(hidden, data, hidden.units.u2) >= 3);
+});
+
+test('sight is the same on both halves of a map turned 180° (a line exactly between two hexes tries both sides)', () => {
+  const data = gameData(), m = data.maps.test32, mir = h => H(m.cols - 1 - h.c, m.rows - 1 - h.r);
+  for (const p of [H(6, 9), H(10, 11), H(13, 9), H(12, 13), H(14, 10)]) {
+    const s = createMatch({ map: { id: 'test32' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'american' } },
+      units: [blue('riflemen_us', p), red('riflemen_us', mir(p))] }, data);
+    const b = [...vision.visibleHexes(s, data, 'blue')].sort(), r = [...vision.visibleHexes(s, data, 'red')].map(k => key(mir(fromKey(k)))).sort();
+    assert.deepEqual(b, r, `from ${key(p)}`);
+  }
 });

@@ -8,11 +8,21 @@ const elevOf = (state, h, data) => elevation(state, data, h);
 
 /**
  * Straight line a → b for a viewer whose eye is `eye` above its ground. The two end hexes never block; the edge the
- * viewer stands behind and the target's own entry edge are not counted. → { block, obscured }
+ * viewer stands behind and the target's own entry edge are not counted. A line running exactly between two hexes is
+ * traced on both sides and the clearer one counts (the same from either end and on both halves of a mirrored map).
+ * → { block, obscured }
  */
 export function sightLine(state, data, a, b, eye) {
-  const v = data.balance.vision, E = v.elevation_height;
-  const path = line(a, b), n = path.length - 1;
+  const path = line(a, b, 1), first = sightAlong(state, data, path, eye);
+  if (!first.block && !first.obscured) return first;
+  const other = line(a, b, -1);
+  if (other.every((h, i) => equals(h, path[i]))) return first;
+  const second = sightAlong(state, data, other, eye);
+  return second.block ? first : first.block || first.obscured && !second.obscured ? second : first;
+}
+
+function sightAlong(state, data, path, eye) {
+  const v = data.balance.vision, E = v.elevation_height, a = path[0], b = path.at(-1), n = path.length - 1;
   if (n <= 1) return { block: false, obscured: false };
   if (path.some(h => isSmoked(state, h))) return { block: true, obscured: false };   // smoke: no sight through, into or out of it
   const z0 = elevOf(state, a, data) * E + eye, z1 = elevOf(state, b, data) * E + v.target_height;

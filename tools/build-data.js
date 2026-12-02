@@ -129,7 +129,7 @@ export function buildMissions(rootDir, ctx, maps, factions) {
 export function pointFairness(id, def) {
   const hq = t => (def.structures ?? []).filter(s => s.kind === 'hq' && s.team === t).flatMap(s => s.hexes).map(fromKey);
   if (!hq('blue').length || !hq('red').length) return [];
-  const near = (p, t) => Math.min(...disk(fromKey(p.hex), p.radius ?? 0).flatMap(z => hq(t).map(h => distance(h, z))));
+  const near = (p, t) => Math.min(...[p.hex, ...(p.twin ? [p.twin] : [])].flatMap(c => disk(fromKey(c), p.radius ?? 0)).flatMap(z => hq(t).map(h => distance(h, z))));
   const kinds = [...new Set((def.points ?? []).map(p => p.kind))];
   return kinds.flatMap(k => {
     const ps = def.points.filter(p => p.kind === k), b = ps.map(p => near(p, 'blue')).sort((x, y) => x - y), r = ps.map(p => near(p, 'red')).sort((x, y) => x - y);

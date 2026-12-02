@@ -85,8 +85,9 @@ export function compileMap(def, rules) {
 
   const passable = k => isIn(k) && !structureAt[k] && !hexes[k]?.oob && rules.ground[hexes[k]?.ground ?? rules.default_ground]?.cost.infantry != null;
   const points = (def.points || []).map(p => {
-    if (!passable(p.hex)) errors.push(`point ${p.id}: hex ${p.hex} is not open ground inside the map`);
-    return { ...p, zone: disk(fromKey(p.hex), p.radius ?? 0).filter(h => inside(h, cols, rows)).map(key) };
+    const centres = [p.hex, ...(p.twin ? [p.twin] : [])];   // twin: a middle point on an even-sized map (both mirror hexes)
+    for (const c of centres) if (!passable(c)) errors.push(`point ${p.id}: hex ${c} is not open ground inside the map`);
+    return { ...p, zone: [...new Set(centres.flatMap(c => disk(fromKey(c), p.radius ?? 0).filter(h => inside(h, cols, rows)).map(key)))] };
   });
   const deploy = {};
   for (const [team, d] of Object.entries(def.deploy || {})) {

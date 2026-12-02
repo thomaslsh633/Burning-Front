@@ -3,7 +3,7 @@
 // action budget belong to status, lifecycle, vision and turn; resolveAttack returns them for the route to apply.
 import { distance, disk, inside } from '../hex/index.js';
 import { unitAt, putUnit, isOnMap } from '../state/index.js';
-import { canSee, coverAgainst, sightLine, eyeHeight, entryHex } from '../vision/index.js';
+import { canSee, coverAgainst, sightLine, eyeHeight, coverEntry } from '../vision/index.js';
 import { ev } from '../events/index.js';
 import { rankMods } from '../status/index.js';
 import { band, armorFace, penChance, splashFactor, targetMods, hitChance, wholeDamage } from './formulas.js';
@@ -179,7 +179,7 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
       }
       s = putUnit(s, v);
     }
-    if (!indirect && misses && distance(att.pos, tgt0.pos) > 1) featureHits.push({ edge: [entryHex(att.pos, tgt0.pos), { ...tgt0.pos }], amount: misses * m.damage, pen, weapon: w.weapon });
+    if (!indirect && misses && distance(att.pos, tgt0.pos) > 1) featureHits.push({ edge: [coverEntry(s, data, att.pos, tgt0.pos), { ...tgt0.pos }], amount: misses * m.damage, pen, weapon: w.weapon });
     events.push(ev('Fired', { unit: attackerId, target: targetId, ...(use?.hex ? { hex: { ...aim } } : {}), weapon: w.id, band: b, shots, hits, penetrations: pens }), ...shotEvents);
   }
   const a = s.units[attackerId], spent = Math.min(a.ammo, perShotAmmo);

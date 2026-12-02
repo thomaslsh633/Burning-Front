@@ -11,6 +11,7 @@ import { createMatch, spawnUnit, unitAt, enemyOf } from '../state/index.js';
 import { key, fromKey, inside, disk } from '../hex/index.js';
 import { pay, canAfford, priceOf } from '../economy/index.js';
 import { endMatch } from '../victory/index.js';
+import { frontFacing } from '../movement/index.js';
 
 const NEEDS = { destroy: ['targets'], capture: [], escort: ['unit', 'area'], reach: ['area'], hold: ['area', 'until'], survive: ['until'], eliminate: [], protect: ['targets'] };
 const NONE = state => ({ state, events: [] });
@@ -102,7 +103,7 @@ export function validateDeploy(state, cmd, data) {
 /** Pay and place the unit; it acts from the first turn. */
 export function deploy(state, cmd, data) {
   const player = data.missions[state.mission.id].player;
-  const born = spawnUnit(pay(state, player, priceOf(cmd.sbps, data)).state, { team: player, sbps: cmd.sbps, pos: { ...cmd.hex }, facing: 0 }, data);
+  const born = spawnUnit(pay(state, player, priceOf(cmd.sbps, data)).state, { team: player, sbps: cmd.sbps, pos: { ...cmd.hex }, facing: frontFacing(state, player, cmd.hex) }, data);
   return { state: born.state, events: [ev('UnitCreated', { unit: born.id, from: null })] };
 }
 
