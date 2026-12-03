@@ -54,9 +54,10 @@ export class Mesh {
   /**
    * The surface f = 0 of a signed distance f(x, y, z) (negative inside, metres), sampled every h in the box lo … hi
    * (naive surface nets): one vertex per crossed cell at the mean of its edge crossings, one quad per crossed grid edge;
-   * smooth normals from the field's gradient. mat(x, y, z) → the material of the face there. Figures and soft gear.
+   * smooth normals from the gradient of nf (default f: a field shifted near a seam can take the unshifted one's normals).
+   * mat(x, y, z) → the material of the face there. Figures and soft gear.
    */
-  surface(f, lo, hi, h, mat) {
+  surface(f, lo, hi, h, mat, nf = f) {
     const n = [0, 1, 2].map(a => Math.ceil((hi[a] - lo[a]) / h) + 1), st = [1, n[0], n[0] * n[1]], v = new Float32Array(n[0] * n[1] * n[2]), exact = new Uint8Array(v.length);
     const at = (i, j, k) => { const o = i + j * st[1] + k * st[2]; if (!exact[o]) { v[o] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); exact[o] = 1; } return v[o]; };
     // coarse to fine: a block whose corners all lie well beyond its half-diagonal from the surface holds none of it, so
@@ -82,7 +83,7 @@ export class Mesh {
       for (const [a, b] of E) if ((g[a] < 0) !== (g[b] < 0)) { const t = g[a] / (g[a] - g[b]); for (let x = 0; x < 3; x++) q[x] += C[a][x] + (C[b][x] - C[a][x]) * t; cnt++; }
       const p = [lo[0] + (i + q[0] / cnt) * h, lo[1] + (j + q[1] / cnt) * h, lo[2] + (k + q[2] / cnt) * h];
       id[o] = V.length; V.push(p);
-      VN.push(nrm([f(p[0] + e, p[1], p[2]) - f(p[0] - e, p[1], p[2]), f(p[0], p[1] + e, p[2]) - f(p[0], p[1] - e, p[2]), f(p[0], p[1], p[2] + e) - f(p[0], p[1], p[2] - e)]));
+      VN.push(nrm([nf(p[0] + e, p[1], p[2]) - nf(p[0] - e, p[1], p[2]), nf(p[0], p[1] + e, p[2]) - nf(p[0], p[1] - e, p[2]), nf(p[0], p[1], p[2] + e) - nf(p[0], p[1], p[2] - e)]));
     }
     for (let k = 1; k + 1 < n[2]; k++) for (let j = 1; j + 1 < n[1]; j++) for (let i = 1; i + 1 < n[0]; i++) {
       const o = i + j * st[1] + k * st[2];

@@ -30,10 +30,11 @@
     "shoulder": { "$ref": "#/$defs/Pos" },
     "bones": { "type": "object", "properties": { "thigh": { "$ref": "#/$defs/Pos" }, "shin": { "$ref": "#/$defs/Pos" }, "upper_arm": { "$ref": "#/$defs/Pos" }, "forearm": { "$ref": "#/$defs/Pos" }, "hand": { "$ref": "#/$defs/Pos" } }, "additionalProperties": false, "required": ["thigh", "shin", "upper_arm", "forearm", "hand"] },
     "voxel": { "type": "number", "minimum": 0.005, "maximum": 0.03 },
+    "detail": { "type": "object", "properties": { "at": { "$ref": "#/$defs/Vec" }, "radius": { "$ref": "#/$defs/Pos" }, "voxel": { "type": "number", "minimum": 0.002, "maximum": 0.03 } }, "additionalProperties": false, "required": ["at", "radius", "voxel"] },
     "blend": { "type": "object", "properties": { "torso": { "$ref": "#/$defs/Pos" }, "head": { "$ref": "#/$defs/Pos" }, "arm": { "$ref": "#/$defs/Pos" }, "leg": { "$ref": "#/$defs/Pos" } }, "additionalProperties": false, "required": ["torso", "head", "arm", "leg"] },
     "join": { "type": "object", "properties": { "head": { "$ref": "#/$defs/Join" }, "arm": { "$ref": "#/$defs/Join" }, "leg": { "$ref": "#/$defs/Join" } }, "additionalProperties": false, "required": ["head", "arm", "leg"] },
     "parts": { "type": "object", "properties": { "torso": { "$ref": "#/$defs/Parts" }, "head": { "$ref": "#/$defs/Parts" }, "arm": { "$ref": "#/$defs/Parts" }, "leg": { "$ref": "#/$defs/Parts" } }, "additionalProperties": false, "required": ["torso", "head", "arm", "leg"] }
   },
   "additionalProperties": false,
-  "required": ["height", "joints", "hip", "shoulder", "bones", "voxel", "blend", "join", "parts"]
+  "required": ["height", "joints", "hip", "shoulder", "bones", "voxel", "detail", "blend", "join", "parts"]
 }

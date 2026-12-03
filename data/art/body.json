@@ -1,13 +1,14 @@
 {
-  "about": "The figure every soldier is built on (D7-2b, docs/character-plan.md §2): a 1.75 m man, 7.5 heads tall, metres, model space x forward, y left, z up, standing. joints: heights of the standing skeleton; hip / shoulder: half the distance between the joints; bones: lengths. The body is one surface: muscle and bone volumes (parts) smooth-blended into each other, so shoulders, hips, neck and joints flow without seams. parts per group: an ellipsoid { at, radii } or a tapered capsule { from, to, r: [r at from, r at to] }. torso: rest-pose points [x, y, z] bent with the spine. head: points from the neck joint in the head's frame. arm / leg: on a bone (upper_arm, forearm, hand, thigh, shin): points [t (0 at the upper joint, 1 at the lower), forward, out], radii [along, forward, out]; on foot: [forward from the ankle, out, up from the sole]. mirror: also at -y (torso, head). carve: cuts a soft groove instead of adding (eye sockets). k: how softly a part blends into its group (default blend[group]); skin: bare skin, the rest is clothing. join: [k, reach] how the head, arms and legs blend into the torso around the neck, shoulder and hip joints (arms, legs and the other limbs never blend into each other). voxel: the surface's sample spacing. Shapes matched to an anatomy reference (front and side silhouettes within ~1.5 cm, 2026-12-03). Clothing comes from outfits (D7-2e); these are the volumes under it.",
+  "about": "The figure every soldier is built on (D7-2b, docs/character-plan.md §2): a 1.75 m man, 7.5 heads tall, metres, model space x forward, y left, z up, standing. joints: heights of the standing skeleton; hip / shoulder: half the distance between the joints; bones: lengths. The body is one surface: muscle and bone volumes (parts) smooth-blended into each other, so shoulders, hips, neck and joints flow without seams. parts per group: an ellipsoid { at, radii } or a tapered capsule { from, to, r: [r at from, r at to] }. torso: rest-pose points [x, y, z] bent with the spine. head: points from the neck joint in the head's frame. arm / leg: on a bone (upper_arm, forearm, hand, thigh, shin): points [t (0 at the upper joint, 1 at the lower), forward, out], radii [along, forward, out]; on foot: [forward from the ankle, out, up from the sole]. mirror: also at -y (torso, head). carve: cuts a soft groove instead of adding (eye sockets). k: how softly a part blends into its group (default blend[group]); skin: bare skin, the rest is clothing. join: [k, reach] how the head, arms and legs blend into the torso around the neck, shoulder and hip joints (arms, legs and the other limbs never blend into each other). voxel: the surface's sample spacing. detail: the face's finer sampling, a sphere { at (head frame), radius } meshed at its own voxel and laid over the body. Shapes matched to an anatomy reference (front and side silhouettes within ~1.5 cm; the head's front and side outlines and its brow, eye, nose, mouth, chin and ear lines within ~5 mm, 2026-12-03). Clothing comes from outfits (D7-2e); these are the volumes under it.",
   "height": 1.75,
   "joints": { "ankle": 0.085, "pelvis": 0.905, "shoulder": 1.42, "neck": 1.5 },
   "hip": 0.1,
   "shoulder": 0.19,
   "bones": { "thigh": 0.415, "shin": 0.41, "upper_arm": 0.3, "forearm": 0.255, "hand": 0.18 },
   "voxel": 0.015,
-  "blend": { "torso": 0.05, "head": 0.016, "arm": 0.022, "leg": 0.035 },
-  "join": { "head": [0.045, 0.12], "arm": [0.045, 0.13], "leg": [0.05, 0.16] },
+  "detail": { "at": [0.01, 0, 0.15], "radius": 0.16, "voxel": 0.004 },
+  "blend": { "torso": 0.05, "head": 0.02, "arm": 0.022, "leg": 0.035 },
+  "join": { "head": [0.035, 0.12], "arm": [0.045, 0.13], "leg": [0.05, 0.16] },
   "parts": {
     "torso": [
       { "name": "pelvis", "at": [-0.005, 0, 0.93], "radii": [0.1, 0.138, 0.115] },
@@ -21,19 +22,30 @@
       { "name": "latissimus", "at": [-0.03, 0.11, 1.28], "radii": [0.065, 0.05, 0.11], "mirror": true },
       { "name": "scapula", "at": [-0.06, 0.08, 1.35], "radii": [0.055, 0.08, 0.09], "mirror": true },
       { "name": "upper_back", "at": [-0.065, 0, 1.38], "radii": [0.06, 0.11, 0.09] },
-      { "name": "trapezius", "from": [-0.035, 0.04, 1.475], "to": [-0.015, 0.16, 1.415], "r": [0.046, 0.03], "mirror": true }
+      { "name": "trapezius", "from": [-0.035, 0.04, 1.46], "to": [-0.015, 0.16, 1.405], "r": [0.044, 0.03], "mirror": true }
     ],
     "head": [
-      { "name": "neck", "from": [-0.005, 0, -0.025], "to": [0.012, 0, 0.075], "r": [0.062, 0.056], "skin": true },
+      { "name": "neck", "from": [-0.012, 0, -0.025], "to": [0.005, 0, 0.075], "r": [0.066, 0.06], "skin": true },
       { "name": "sternocleidomastoid", "from": [-0.015, 0.045, 0.1], "to": [0.055, 0.018, -0.055], "r": [0.018, 0.014], "mirror": true, "skin": true },
-      { "name": "cranium", "at": [0.022, 0, 0.145], "radii": [0.104, 0.076, 0.108], "skin": true },
-      { "name": "jaw", "at": [0.035, 0, 0.075], "radii": [0.068, 0.066, 0.052], "skin": true },
-      { "name": "chin", "at": [0.08, 0, 0.055], "radii": [0.03, 0.04, 0.028], "skin": true },
-      { "name": "cheek", "at": [0.03, 0.042, 0.095], "radii": [0.045, 0.03, 0.045], "mirror": true, "skin": true },
-      { "name": "ear", "at": [-0.005, 0.075, 0.13], "radii": [0.022, 0.012, 0.03], "mirror": true, "k": 0.008, "skin": true },
-      { "name": "nose", "at": [0.118, 0, 0.112], "radii": [0.016, 0.012, 0.022], "k": 0.01, "skin": true },
-      { "name": "brow", "at": [0.09, 0, 0.148], "radii": [0.02, 0.055, 0.014], "skin": true },
-      { "name": "eye_socket", "at": [0.128, 0.034, 0.13], "radii": [0.02, 0.02, 0.013], "mirror": true, "carve": true, "k": 0.012 }
+      { "name": "cranium", "at": [0.012, 0, 0.16], "radii": [0.105, 0.08, 0.093], "skin": true },
+      { "name": "occiput", "at": [-0.055, 0, 0.115], "radii": [0.032, 0.06, 0.035], "skin": true, "k": 0.03 },
+      { "name": "nape", "at": [-0.04, 0.02, 0.06], "radii": [0.022, 0.03, 0.06], "mirror": true, "skin": true, "k": 0.025 },
+      { "name": "brow", "at": [0.1, 0.03, 0.157], "radii": [0.014, 0.03, 0.012], "mirror": true, "k": 0.02, "skin": true },
+      { "name": "cheekbone", "at": [0.085, 0.048, 0.13], "radii": [0.022, 0.018, 0.014], "mirror": true, "k": 0.03, "skin": true },
+      { "name": "muzzle", "at": [0.075, 0, 0.078], "radii": [0.04, 0.038, 0.035], "k": 0.035, "skin": true },
+      { "name": "jaw", "from": [0.09, 0.016, 0.04], "to": [-0.002, 0.046, 0.066], "r": [0.019, 0.014], "mirror": true, "k": 0.025, "skin": true },
+      { "name": "ramus", "from": [-0.002, 0.046, 0.066], "to": [0.004, 0.058, 0.105], "r": [0.014, 0.015], "mirror": true, "k": 0.025, "skin": true },
+      { "name": "masseter", "at": [0.04, 0.05, 0.088], "radii": [0.03, 0.015, 0.034], "mirror": true, "k": 0.025, "skin": true },
+      { "name": "chin", "at": [0.1, 0, 0.036], "radii": [0.02, 0.024, 0.022], "k": 0.02, "skin": true },
+      { "name": "nose_bridge", "from": [0.105, 0, 0.148], "to": [0.126, 0, 0.104], "r": [0.008, 0.011], "k": 0.008, "skin": true },
+      { "name": "nose_tip", "at": [0.124, 0, 0.101], "radii": [0.013, 0.012, 0.011], "k": 0.006, "skin": true },
+      { "name": "nose_wing", "at": [0.11, 0.014, 0.097], "radii": [0.011, 0.009, 0.008], "mirror": true, "k": 0.006, "skin": true },
+      { "name": "upper_lip", "at": [0.114, 0, 0.079], "radii": [0.009, 0.022, 0.007], "k": 0.01, "skin": true },
+      { "name": "lower_lip", "at": [0.111, 0, 0.066], "radii": [0.009, 0.02, 0.007], "k": 0.01, "skin": true },
+      { "name": "ear", "at": [0.005, 0.079, 0.122], "radii": [0.016, 0.011, 0.034], "mirror": true, "k": 0.006, "skin": true },
+      { "name": "eye_socket", "at": [0.127, 0.032, 0.145], "radii": [0.02, 0.018, 0.016], "mirror": true, "carve": true, "k": 0.02, "skin": true },
+      { "name": "eye", "at": [0.096, 0.031, 0.142], "radii": [0.012, 0.0125, 0.009], "mirror": true, "k": 0.005, "skin": true },
+      { "name": "mouth", "from": [0.122, 0.022, 0.073], "to": [0.122, -0.022, 0.073], "r": [0.003, 0.003], "carve": true, "k": 0.004, "skin": true }
     ],
     "arm": [
       { "name": "deltoid", "on": "upper_arm", "at": [0.2, 0.004, 0.01], "radii": [0.095, 0.058, 0.05] },

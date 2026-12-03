@@ -104,6 +104,7 @@ function bodyParts(body, pose) {
     groups: { torso: make('torso', () => torso), head: make('head', () => head), arm, leg },
     joins: [{ group: 'head', at: k.neck }, ...[0, 1].flatMap(i => [{ group: 'arm', i, at: k.shoulders[i] }, { group: 'leg', i, at: k.hips[i] }])],
     soles,
+    detail: head.pt(body.detail.at),
   };
 }
 
@@ -113,7 +114,7 @@ function bodyParts(body, pose) {
  */
 export function figure(body, pose, { body: cloth = [150, 150, 146], skin = [205, 160, 130] } = {}) {
   const M = new Mesh(), cl = M.mat(cloth, { spec: 0.04, noise: 0.6, dirt: 0.6 }), sk = M.mat(skin, { spec: 0.1, noise: 0.2, dirt: 0, recv: false });
-  const { groups, joins, soles } = bodyParts(body, pose);
+  const { groups, joins, soles, detail } = bodyParts(body, pose);
   // carve parts cut a soft groove instead (spine, eye sockets): the smooth union's mirror, a smooth subtraction
   const blend = ps => (x, y, z) => { let d = ps[0].d(x, y, z); for (let i = 1; i < ps.length; i++) { const e = ps[i].d(x, y, z); d = ps[i].carve ? -smin(-d, e, ps[i].k) : smin(d, e, ps[i].k); } return d; };
   const torso = blend(groups.torso);
@@ -133,6 +134,14 @@ export function figure(body, pose, { body: cloth = [150, 150, 146], skin = [205,
   };
   const all = [groups.torso, groups.head, ...groups.arm, ...groups.leg].flat(), m = 0.03 + 2 * body.voxel;
   const lo = [0, 1, 2].map(a => Math.min(...all.map(p => p.c[a] - p.r)) - m), hi = [0, 1, 2].map(a => Math.max(...all.map(p => p.c[a] + p.r)) + m);
-  M.surface(field, lo, hi, body.voxel, (x, y, z) => { let best = Infinity, mt = cl; for (const p of all) { if (p.carve) continue; const e = p.d(x, y, z); if (e < best) { best = e; mt = p.skin ? sk : cl; } } return mt; });
+  const mat = (x, y, z) => { let best = Infinity, mt = cl; for (const p of all) { if (p.carve) continue; const e = p.d(x, y, z); if (e < best) { best = e; mt = p.skin ? sk : cl; } } return mt; };
+  // the face needs finer samples than the body: the head sphere is meshed apart at its own spacing. The two meshes overlap
+  // across a band past the sphere and cross there: the body rises from 3 mm under the head mesh as the head mesh sinks
+  // 3 mm under the body, so each mesh's cut edge stays hidden under the other and the seam has no ledge
+  const { radius: R, voxel: hv } = body.detail, c = detail, out = (x, y, z) => Math.hypot(x - c[0], y - c[1], z - c[2]), band = 0.02, r = R + band;
+  const sink = o => 0.003 * Math.min(1, Math.max(0, (o - R) / band));
+  M.surface((x, y, z) => { const o = out(x, y, z); return Math.max(field(x, y, z) + 0.003 - sink(o), R - o); }, lo, hi, body.voxel, mat, field);
+  const hm = r + 2 * hv;
+  M.surface((x, y, z) => { const o = out(x, y, z); return Math.max(field(x, y, z) + sink(o), o - r); }, c.map(v => v - hm), c.map(v => v + hm), hv, mat, field);
   return M;
 }

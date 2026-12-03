@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7-2b face)
+- User: make a human face, compared with the reference heads' outlines and core lines. Front, side and back of our head
+  rendered at the reference's scale, outlines crossed over, feature lines (top, brow, eyes, nose base, mouth, chin, ear
+  top / bottom) drawn across both; per-row extents within ~1 px (5 mm) after: skull 1.5 cm deeper, occiput and nape
+  (the nape was 2 cm shallow), jaw angle 1 cm narrower, lower chin, lips forward, trapezius 1.5 cm lower at the neck.
+  Face parts: brow, cheekbone, masseter, muzzle, jaw, ramus, chin, nose bridge / tip / wings, lips, mouth and eye-socket
+  carves, eyes, ears. New `detail` in body.json: the head sphere meshed at 4 mm over the 1.5 cm body; across a 2 cm band
+  the two meshes sink 3 mm under each other so neither cut edge shows; `Mesh.surface(…, nf)` takes normals from the
+  unshifted field there (else a shading seam). Cost: ~1.4 s and ~51k triangles per pose (was 0.6 s).
+- Next: D7-2c pose set and weapon anchors. Blocked: nothing. Not done: the reference's neck meets the shoulders ~3 cm
+  lower in its head view than in its full-figure view; ours sits between.
+
 ## 2026-12-03 (D7-2b figure matched to an anatomy reference)
 - User: overlay the reference's outline and match it. Front and side silhouettes of the user's reference measured row by
   row against ours (same scale and pose); body.json reshaped until within ~1.5 cm (trapezius, upper thorax and back,

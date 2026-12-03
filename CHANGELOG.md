@@ -11,6 +11,9 @@ New entries go on top, one short block per delivered version.
   shoulders, hips, neck, elbows and knees flow into each other instead of meeting as separate pieces. Its front and
   side outlines follow an anatomy reference: sloped trapezius, deep chest, V-shaped back, fuller thighs and calves,
   a face with chin, brow, eye sockets and ears, and a thumb.
+- The figure has a proper face, modelled finer than the body: brow, eyes in soft sockets, cheekbones, nose, lips, jaw,
+  chin and ears. Head and face outlines, and the heights of the brow, eyes, nose, mouth, chin and ears, follow the
+  anatomy reference's heads from the front, side and back.
 
 ## rewrite — first unit art (2026-12-03)
 - Shermans and Panzer IVs appear as true-scale tank models instead of discs, in their faction's paint, with the turret

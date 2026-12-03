@@ -45,6 +45,7 @@ test('every pose: hands and feet reach their targets, one body surface standing 
     for (let i = 2; i < M.P.length; i += 3) { lo = Math.min(lo, M.P[i]); hi = Math.max(hi, M.P[i]); }
     assert.ok(lo > -0.01 && lo < 0.01, `${name}: lowest point ${lo.toFixed(3)} not on the ground`);
     if (name === 'ready') assert.ok(Math.abs(hi - body.height) < 0.03, `standing height ${hi.toFixed(3)}`);
-    assert.equal(pieces(M), 1, `${name}: the body is not one surface (head, arms and legs blend into the torso)`);
+    // two meshes: the body and the finer head mesh over it (figure: detail); each must be one piece, nothing floats off
+    assert.equal(pieces(M), 2, `${name}: the body or head is not one surface (head, arms and legs blend into the torso)`);
   }
 });
