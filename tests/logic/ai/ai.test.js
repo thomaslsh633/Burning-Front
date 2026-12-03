@@ -96,7 +96,7 @@ test('the AI plays a mirrored position the same way on both halves of a map turn
     points: s.points.map(p => { const q = s.points.find(x => x.id === twin(p.id)); return { ...q, id: p.id, owner: sw(q.owner), by: sw(q.by) }; }),
     map: { ...s.map, changes: { ...s.map.changes, hexes: Object.fromEntries(Object.entries(s.map.changes.hexes).map(([k, v]) => [mk(k), v])) } } };
   const a = createStore(s, data, { rngFrom: x => createRng({ state: x }) }), b = createStore(t, data, { rngFrom: x => createRng({ state: x }) });
-  const asBlue = c => JSON.parse(JSON.stringify(c, (k, v) => (isHex(v) ? mir(v) : k === 'side' ? sw(v) : k === 'building' ? v.replace(/blue|red/, sw) : v)));
+  const asBlue = c => JSON.parse(JSON.stringify(c, (k, v) => (isHex(v) ? mir(v) : k === 'side' ? sw(v) : k === 'building' ? v.replace(/blue|red/, sw) : k === 'facing' ? (v + 3) % 6 : v)));
   const ga = aiTurn(a.getState, s.match.side, data), gb = aiTurn(b.getState, t.match.side, data);
   for (let x = ga.next(), y = gb.next(), i = 0; !x.done || !y.done; x = ga.next(), y = gb.next(), i++) {
     assert.deepEqual(asBlue(y.value), x.value, `command ${i}`);
