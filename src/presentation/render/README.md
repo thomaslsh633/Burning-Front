@@ -13,7 +13,8 @@
   (D3-2, Canvas 2D; the terrain pass is cached offscreen and redrawn only when the map or camera changes). Sprites, banners,
   HP bars and effects come with art (D7); PixiJS only if a phone misses 60 fps (`node tools/greybox/fps.js`).
   D3-3d: overlay shapes, fog (own cached layer), banners (HP segments, marks, rank; decluttered by zoom), path pips, sight
-  line, destination cover.
+  line, destination cover. D7-1: a unit whose squad has a model (`presentation/models`, passed as `models`) is drawn
+  as its baked sprite (hull + turret), with a ground ring for selection and target; the rest stay discs.
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

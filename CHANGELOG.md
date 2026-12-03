@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — first unit art (2026-12-03)
+- Shermans and Panzer IVs appear as true-scale tank models instead of discs, in their faction's paint, with the turret
+  turned its own way; other units are still discs for now.
+
 ## rewrite — reinforcing, machine guns, second-side bonus (2026-12-03)
 - Reinforce: a squad near your HQ buys back one lost man per turn (button in the unit tray, CoH3 price).
 - In a skirmish the side moving second starts with +40 manpower and +10 munitions.

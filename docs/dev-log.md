@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7 split; D7-1 bake rig)
+- D6 paused by the user (British 74, DAK 63, US 56, Wehrmacht 7 %). D7 split into 6 (dev-plan §5).
+- D7-1: `presentation/models` — mesh primitives, tank template from blueprint sizes, the map camera's projection with Bake
+  Rig A, 24-direction hull / turret sprites cached at 32 px/m and scaled per zoom; `data/art/models.json` (M4A1 Sherman,
+  Panzer IV H; paints per faction); the renderer draws modelled squads as sprites (others stay discs). Checked in Chromium:
+  true scale (~0.84 hex Sherman), 8 directions, 4 paints, turret apart. Not yet: rim light / AO band, other templates.
+
 ## 2026-12-03 (power table: abilities, AT references; larger samples)
 - 384-match confirm run; British recrew mortar out of production; duels for the power table throw grenades / anti-tank
   grenades / Panzerfausts (vehicles no longer look unkillable to infantry); power references include AT guns.

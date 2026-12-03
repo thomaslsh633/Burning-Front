@@ -80,7 +80,7 @@ Side colour and faction identity are two different jobs:
   - neutral (uncaptured points, civilians, map gimmicks): **bone #E6D8A8**, outside both families.
   Blue / orange-red is the colour-blind-safe axis; it stays distinct under deuteranopia and protanopia.
   Update 2026-11-28 (user): each faction picks its own colour (`src/presentation/render/colours.js`, changeable at any
-  time; defaults US #3F86D1, Germany #C8553D, Afrikakorps #D9A23A, British #7FA04E, British North Africa #5E9C8F). When both sides would show the same
+  time; defaults US #3F86D1, Germany #C8553D, Afrikakorps #D9A23A, British #7FA04E; one British faction since 2026-12-03). When both sides would show the same
   colour they fall back to the blue / rust pair above. Not every faction pair is colour-blind safe (sand against olive).
   No neon glow, no full-sprite tint: the side colour lives on plates, rings and markings only.
 - **Faction identity** (US, Wehrmacht, Afrikakorps, British) is carried by uniform and vehicle colour, helmet and hull
@@ -300,6 +300,8 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
 - dev-plan §6: vehicles bake 24 directions, not 32 (§5.2).
 - Phone default zoom so a hex is ≥ 48 dp (§6.4), D3-3.
 - Units are discs today: squads become one figure per member and vehicles true-scale models with the first art (D7).
+  D7-1 (2026-12-03): the bake rig and the first models (M4A1 Sherman, Panzer IV H) are in; models live in one file,
+  `data/art/models.json` (sizes, source, squads; paints per faction), not one file per model.
 - The terrain cache fills each hex flat and strokes a dark outline per hex: it moves to world-space painting with the grid
   as an overlay (§11) before the first terrain art.
 

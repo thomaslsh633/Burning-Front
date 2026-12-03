@@ -20,9 +20,10 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
  * terrain is drawn every frame. bannerPx: the banners' size in px, the same at every zoom. cull() → { x, y, w, h } | null:
  * the part of the canvas on screen; terrain outside it is skipped (the board passes it while the camera glides).
+ * models: presentation/models createModels(); a unit whose squad has a model is drawn as it (D7-1), others as a disc.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null;
@@ -200,12 +201,21 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
         ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
-        ctx.beginPath(); ctx.arc(x, y, size * 0.55, 0, 2 * Math.PI);
-        ctx.fillStyle = u.team ? teamColour(state, u.team) : '#888'; ctx.globalAlpha = alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1); ctx.fill(); ctx.globalAlpha = alpha;
-        if (u.id === ui.selected) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
-        if (ui.preview?.cmd?.target === u.id) { ctx.lineWidth = 3; ctx.strokeStyle = '#ffcc33'; ctx.stroke(); }
-        const a = (Math.PI / 3) * at.facing, tip = project(at.wx + size * 0.9 * Math.cos(a), at.wy + size * 0.9 * Math.sin(a), at.elev);
-        ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
+        if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
+          models.draw(ctx, u, state.teams[u.team]?.faction, ground.x, ground.y, { angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
+            alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1) });
+          ctx.globalAlpha = alpha;
+          const ring = c => { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.8, size * 0.8 * squash, 0, 0, 2 * Math.PI); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); };
+          if (u.id === ui.selected) ring('#fff');
+          if (ui.preview?.cmd?.target === u.id) ring('#ffcc33');
+        } else {
+          ctx.beginPath(); ctx.arc(x, y, size * 0.55, 0, 2 * Math.PI);
+          ctx.fillStyle = u.team ? teamColour(state, u.team) : '#888'; ctx.globalAlpha = alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.55 : 1); ctx.fill(); ctx.globalAlpha = alpha;
+          if (u.id === ui.selected) { ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke(); }
+          if (ui.preview?.cmd?.target === u.id) { ctx.lineWidth = 3; ctx.strokeStyle = '#ffcc33'; ctx.stroke(); }
+          const a = (Math.PI / 3) * at.facing, tip = project(at.wx + size * 0.9 * Math.cos(a), at.wy + size * 0.9 * Math.sin(a), at.elev);
+          ctx.beginPath(); ctx.moveTo(ground.x, ground.y); ctx.lineTo(tip.x, tip.y); ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
+        }
         ctx.textAlign = 'center';
         drawBanner(ctx, bannerModel(u, state, data, u.team === state.match.side), x, y - size * 0.5, bannerPx);
         if (icons[u.id]) {   // board / supply badge above the token

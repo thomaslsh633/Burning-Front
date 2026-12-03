@@ -1,0 +1,39 @@
+{
+  "about": "data/art/models.json: unit models (D7, docs/art-direction.md §4.2; src/presentation/models).",
+  "$defs": {
+    "Rgb": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+    "Metres": { "type": "number", "exclusiveMinimum": 0 }
+  },
+  "type": "object",
+  "properties": {
+    "about": { "type": "string" },
+    "paints": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Rgb" }, "required": ["default"] },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "class": { "enum": ["tank"] },
+          "name": { "type": "string" },
+          "source": { "type": "string" },
+          "length": { "$ref": "#/$defs/Metres" },
+          "width": { "$ref": "#/$defs/Metres" },
+          "height": { "$ref": "#/$defs/Metres" },
+          "glacis": { "$ref": "#/$defs/Metres" },
+          "turret": {
+            "type": "object",
+            "properties": { "x": { "type": "number" }, "length": { "$ref": "#/$defs/Metres" }, "width": { "$ref": "#/$defs/Metres" }, "height": { "$ref": "#/$defs/Metres" }, "slope": { "type": "number", "minimum": 0 } },
+            "additionalProperties": false,
+            "required": ["length", "width", "height"]
+          },
+          "gun": { "type": "object", "properties": { "length": { "$ref": "#/$defs/Metres" }, "radius": { "$ref": "#/$defs/Metres" } }, "additionalProperties": false, "required": ["length", "radius"] },
+          "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
+        },
+        "additionalProperties": false,
+        "required": ["class", "name", "source", "length", "width", "height", "squads"]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["paints", "models"]
+}

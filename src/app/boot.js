@@ -10,6 +10,7 @@ import { createStore } from '../logic/store/index.js';
 import { createMatch } from '../logic/state/index.js';
 import { startMission } from '../logic/mission/index.js';
 import { createRenderer } from '../presentation/render/index.js';
+import { createModels } from '../presentation/models/index.js';
 import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
@@ -43,6 +44,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
 export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
+  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas);   // one sprite cache for every camera
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => getController().onIntent(intent));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
   /** gliding: draw terrain straight onto the canvas, only the part on screen (a terrain cache costs more than it saves then). */
@@ -50,7 +52,7 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     const box = canvas.parentElement, k = scale();
     const mid = view?.toGround((box.scrollLeft + box.clientWidth / 2) / k, (box.scrollTop + box.clientHeight / 2) / k);
     const cull = () => { const s = scale(); return { x: box.scrollLeft / s, y: box.scrollTop / s, w: box.clientWidth / s, h: box.clientHeight / s }; };
-    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull } : { yaw: cam.yaw, makeCanvas: (width, height) => Object.assign(doc.createElement('canvas'), { width, height }) });
+    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull, models } : { yaw: cam.yaw, makeCanvas, models });
     const { w, h } = view.fit(state.map.cols, state.map.rows);
     // a resized canvas makes its next frame slow: while gliding it only grows; it takes its exact size once settled
     if (!gliding || w > canvas.width || h > canvas.height) Object.assign(canvas, gliding ? { width: Math.max(w, canvas.width), height: Math.max(h, canvas.height) } : { width: w, height: h });

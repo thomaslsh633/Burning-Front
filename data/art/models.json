@@ -1,0 +1,36 @@
+{
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m).",
+  "paints": {
+    "american": [93, 91, 58],
+    "german": [79, 84, 89],
+    "afrika_korps": [194, 166, 113],
+    "british": [191, 166, 118],
+    "default": [110, 110, 104]
+  },
+  "models": {
+    "m4a1_sherman": {
+      "class": "tank",
+      "name": "M4A1 Sherman (75 mm)",
+      "source": "Hunnicutt, Sherman: A History of the American Medium Tank (1978): 5.84 × 2.62 × 2.74 m",
+      "length": 5.84,
+      "width": 2.62,
+      "height": 2.74,
+      "glacis": 1.1,
+      "turret": { "x": 0.25, "length": 1.9, "width": 1.75, "height": 0.85, "slope": 0.35 },
+      "gun": { "length": 1.9, "radius": 0.07 },
+      "squads": ["sherman_us", "sherman_africa_uk"]
+    },
+    "panzer_iv_h": {
+      "class": "tank",
+      "name": "Panzer IV Ausf. H",
+      "source": "Jentz and Doyle, Panzer Tracts 4-3 (2001): hull 5.89 m, 7.02 m with gun, 2.88 × 2.68 m",
+      "length": 5.89,
+      "width": 2.88,
+      "height": 2.68,
+      "glacis": 0.6,
+      "turret": { "x": 0.1, "length": 2.0, "width": 1.8, "height": 0.75, "slope": 0.3 },
+      "gun": { "length": 2.4, "radius": 0.06 },
+      "squads": ["panzer_iv_ger", "panzer_iv_ak"]
+    }
+  }
+}
