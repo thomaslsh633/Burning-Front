@@ -13,7 +13,7 @@
         "on": { "enum": ["upper_arm", "forearm", "hand", "thigh", "shin", "foot"] },
         "at": { "$ref": "#/$defs/Vec" }, "radii": { "$ref": "#/$defs/Radii" },
         "from": { "$ref": "#/$defs/Vec" }, "to": { "$ref": "#/$defs/Vec" }, "r": { "type": "array", "items": { "$ref": "#/$defs/Pos" }, "minItems": 2, "maxItems": 2 },
-        "mirror": { "type": "boolean" }, "k": { "$ref": "#/$defs/Pos" }, "skin": { "type": "boolean" }
+        "mirror": { "type": "boolean" }, "carve": { "type": "boolean" }, "k": { "$ref": "#/$defs/Pos" }, "skin": { "type": "boolean" }
       },
       "additionalProperties": false,
       "required": ["name"],

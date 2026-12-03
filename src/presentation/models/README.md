@@ -12,8 +12,9 @@
 - the figure (`rig.js`, D7-2b): `skeleton(body, pose)` (spine bent between pelvis and chest, two-bone IK for arms and
   legs), `figure(body, pose)` (one body surface from `data/art/body.json`: muscle and bone volumes — pelvis,
   gluteus, ribcage, pectorals, latissimus, trapezius, deltoid, biceps, triceps, quadriceps, hamstrings, calf, skull, jaw…
-  — smooth-blended into each other; head, arms and legs blend into the torso only around their joints, never into
-  each other; flat-soled feet; ~0.6 s per pose), poses from `data/art/poses.json` (ready, walk ×4 so far)
+  — smooth-blended into each other, `carve` parts cutting soft grooves (eye sockets); proportions matched to an anatomy
+  reference's front and side silhouettes; head, arms and legs blend into the torso only around their joints, never into
+  each other; flat-soled feet; ~0.6 s per pose at 1.5 cm samples), poses from `data/art/poses.json` (ready, walk ×4 so far)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 

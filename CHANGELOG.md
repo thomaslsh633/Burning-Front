@@ -8,7 +8,9 @@ New entries go on top, one short block per delivered version.
   top edges and a ground shadow, no black outline. The Sherman and Panzer IV models now look that way.
 - The base soldier figure (not yet on the map): a naturally proportioned man, 1.75 m, standing and walking, from which
   every soldier will be dressed. Its body is one continuous surface shaped by the main muscle groups, so the
-  shoulders, hips, neck, elbows and knees flow into each other instead of meeting as separate pieces.
+  shoulders, hips, neck, elbows and knees flow into each other instead of meeting as separate pieces. Its front and
+  side outlines follow an anatomy reference: sloped trapezius, deep chest, V-shaped back, fuller thighs and calves,
+  a face with chin, brow, eye sockets and ears, and a thumb.
 
 ## rewrite — first unit art (2026-12-03)
 - Shermans and Panzer IVs appear as true-scale tank models instead of discs, in their faction's paint, with the turret

@@ -85,7 +85,7 @@ function bodyParts(body, pose) {
     : { d: capsule(f.pt(p.from), f.pt(p.to), ...p.r), c: mul(add(f.pt(p.from), f.pt(p.to)), 0.5), r: len(sub(f.pt(p.from), f.pt(p.to))) / 2 + Math.max(...p.r) };
   const make = (group, frames) => body.parts[group].flatMap(p => {
     const flip = v => [v[0], -v[1], v[2]], ps = p.mirror ? [p, { ...p, at: p.at && flip(p.at), from: p.from && flip(p.from), to: p.to && flip(p.to) }] : [p];
-    return ps.map(q => ({ ...shape(frames(q), q), k: q.k ?? body.blend[group], skin: !!q.skin }));
+    return ps.map(q => ({ ...shape(frames(q), q), k: q.k ?? body.blend[group], skin: !!q.skin, carve: !!q.carve }));
   });
   const torso = { pt: v => k.torso(v), ax: v => ax(k.spine(v[2])) }, head = { pt: v => add(k.neck, k.head(v)), ax: () => ax(k.head) };
   const soles = [], arm = [0, 1].map(i => {
@@ -114,7 +114,8 @@ function bodyParts(body, pose) {
 export function figure(body, pose, { body: cloth = [150, 150, 146], skin = [205, 160, 130] } = {}) {
   const M = new Mesh(), cl = M.mat(cloth, { spec: 0.04, noise: 0.6, dirt: 0.6 }), sk = M.mat(skin, { spec: 0.1, noise: 0.2, dirt: 0, recv: false });
   const { groups, joins, soles } = bodyParts(body, pose);
-  const blend = ps => (x, y, z) => { let d = ps[0].d(x, y, z); for (let i = 1; i < ps.length; i++) d = smin(d, ps[i].d(x, y, z), ps[i].k); return d; };
+  // carve parts cut a soft groove instead (spine, eye sockets): the smooth union's mirror, a smooth subtraction
+  const blend = ps => (x, y, z) => { let d = ps[0].d(x, y, z); for (let i = 1; i < ps.length; i++) { const e = ps[i].d(x, y, z); d = ps[i].carve ? -smin(-d, e, ps[i].k) : smin(d, e, ps[i].k); } return d; };
   const torso = blend(groups.torso);
   // each limb blends into the torso only near its joint, so arms, legs and head never web into each other or the body elsewhere
   const limbs = joins.map(({ group, i, at }) => {
@@ -132,6 +133,6 @@ export function figure(body, pose, { body: cloth = [150, 150, 146], skin = [205,
   };
   const all = [groups.torso, groups.head, ...groups.arm, ...groups.leg].flat(), m = 0.03 + 2 * body.voxel;
   const lo = [0, 1, 2].map(a => Math.min(...all.map(p => p.c[a] - p.r)) - m), hi = [0, 1, 2].map(a => Math.max(...all.map(p => p.c[a] + p.r)) + m);
-  M.surface(field, lo, hi, body.voxel, (x, y, z) => { let best = Infinity, mt = cl; for (const p of all) { const e = p.d(x, y, z); if (e < best) { best = e; mt = p.skin ? sk : cl; } } return mt; });
+  M.surface(field, lo, hi, body.voxel, (x, y, z) => { let best = Infinity, mt = cl; for (const p of all) { if (p.carve) continue; const e = p.d(x, y, z); if (e < best) { best = e; mt = p.skin ? sk : cl; } } return mt; });
   return M;
 }

@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7-2b figure matched to an anatomy reference)
+- User: overlay the reference's outline and match it. Front and side silhouettes of the user's reference measured row by
+  row against ours (same scale and pose); body.json reshaped until within ~1.5 cm (trapezius, upper thorax and back,
+  lats ending higher, obliques, flatter pectorals, gluteus, thighs, two calf heads, slimmer elbows and feet; chin,
+  brow, ears, eye sockets, neck muscles, thumb; hips 0.1). New: `carve` parts (smooth subtraction). Voxel 1.5 cm
+  (~0.6 s per pose). Walk contact frames: ankle 0.088, pelvis 0.875 (the shorter heel floated them). Remaining gap:
+  the reference stands with its knees and calves ~1.5 cm further apart (stance, not shape).
+
 ## 2026-12-03 (D7-2b figure: one blended body)
 - User: natural transitions between body parts, with the musculature in mind. `figure` now builds one signed-distance
   body (ellipsoid and tapered-capsule muscles: trapezius, deltoid, pectorals, latissimus, gluteus, quadriceps, calf…)
