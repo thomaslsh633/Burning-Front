@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (power table: abilities, AT references; larger samples)
+- 384-match confirm run; British recrew mortar out of production; duels for the power table throw grenades / anti-tank
+  grenades / Panzerfausts (vehicles no longer look unkillable to infantry); power references include AT guns.
+- Standing (192): British 74, DAK 63, US 56, Wehrmacht 7 %. Next: why the Wehrmacht loses in every variant.
+
 ## 2026-12-03 (plan steps 1, 3, 4, 5, user)
 - Second-side start bonus (one-time, skirmish), reinforcing, AI machine guns (+ pins in the power table), DAK
   Panzergrenadiers to T1, AI holds a site's price only with a builder near. Missions 21/21 (a mission hold order keeps

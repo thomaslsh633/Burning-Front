@@ -1,5 +1,5 @@
 {
-  "about": "Greybox TTK check (dev plan G-4, tools/greybox/report.js). targets: reference squads every armed squad duels; max_turns: duel length. ranges: the best median TTK (or, with measure pin, the best median time until the target is pinned) a squad of this role should reach against targets of this kind, in own turns (design values); squads outside are flagged \u2014 fix the data or record why. exceptions: squads outside the ranges for a recorded reason (G-5); the report shows them as accepted. power.pin_weight (2026-12-03): for the AI's combat power table (data/generated/power.json), pinning a target in t turns counts as killing it in t × pin_weight turns (machine guns).",
+  "about": "Greybox TTK check (dev plan G-4, tools/greybox/report.js). targets: reference squads every armed squad duels; max_turns: duel length. ranges: the best median TTK (or, with measure pin, the best median time until the target is pinned) a squad of this role should reach against targets of this kind, in own turns (design values); squads outside are flagged \u2014 fix the data or record why. exceptions: squads outside the ranges for a recorded reason (G-5); the report shows them as accepted. power.pin_weight (2026-12-03): for the AI's combat power table (data/generated/power.json), pinning a target in t turns counts as killing it in t × pin_weight turns (machine guns). power.references: the squads the power table duels (not vehicles: an infantry army, with its AT guns; vehicles: armour), apart from the TTK targets.",
   "targets": [
     "riflemen_us",
     "grenadier_ger",
@@ -12,7 +12,19 @@
   ],
   "max_turns": 20,
   "power": {
-    "pin_weight": 2
+    "pin_weight": 2,
+    "references": [
+      "riflemen_us",
+      "grenadier_ger",
+      "tommy_africa_uk",
+      "panzergrenadier_ak",
+      "hmg_mg42_ger",
+      "at_gun_57mm_us",
+      "at_gun_75mm_ger",
+      "stuart_us",
+      "sherman_us",
+      "panzer_iv_ger"
+    ]
   },
   "ranges": [
     {

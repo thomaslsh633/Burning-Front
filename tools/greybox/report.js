@@ -1,6 +1,8 @@
 // Greybox data check (dev plan G-4): time to kill. Every armed squad fires at each reference target in the open at mid-band
 // range, once per own turn (reload respected, ammo spent), over many seeds, with the real rules engine (src/logic).
 // No counter fire, no movement, no cover: a clean duel number to compare units by. Criteria: data/balance/greybox.json.
+// The power table's duels (skills: true) also throw a weapon ability (grenade, anti-tank grenade, Panzerfaust) when it
+// beats the weapons, as the AI does; the TTK report checks weapons alone.
 //
 // It also writes the combat power the computer player buys by (powerTable → data/generated/power.json): the same duels,
 // plus every reference squad firing at each squad.
@@ -12,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { loadGameData } from '../lib/game-data.js';
 import { compileMap } from '../../src/logic/terrain/index.js';
 import { createMatch, putUnit } from '../../src/logic/state/index.js';
-import { firingWeapons, resolveAttack } from '../../src/logic/combat/index.js';
+import { firingWeapons, resolveAttack, previewAttack } from '../../src/logic/combat/index.js';
+import { abilitiesOf, isSmoke, useOf, validateUseSkill, startCooldown, tickCooldowns } from '../../src/logic/skills/index.js';
 import { applySuppression, unitValue } from '../../src/logic/status/index.js';
 import { createRng } from '../../src/services/rng/index.js';
 import { r2 } from '../lib/coh3.js';
@@ -34,18 +37,36 @@ const down = (u, data) => {
   return !u.members.some(alive) || (tw && !u.members.some(m => m.ebps === tw.crew_entity && alive(m)));
 };
 
+const loss = p => p.hpLoss.reduce((a, b) => a + b, 0);
+
+/**
+ * The weapon ability the attacker would throw this turn instead of firing, as the AI does (logic/ai bestAttack: grenades,
+ * anti-tank grenades, Panzerfausts): ready (cooldown, research), in reach, more expected HP loss than its weapons.
+ * shortcut: munitions are not counted (cooldowns limit use), upgrade when duels track a munition income.
+ */
+function bestSkill(s, d) {
+  let best = null, top = loss(previewAttack(s, d, 'a', 't'));
+  for (const id of abilitiesOf(s.units.a, d).filter(x => !isSmoke(d, x) && d.units.ability[x].target !== 'self')) {
+    const cmd = { unit: 'a', ability: id, ...(d.units.ability[id].target === 'unit' ? { target: 't' } : { hex: s.units.t.pos }) };
+    if (validateUseSkill(s, cmd, d)) continue;
+    const use = useOf(s, cmd, d), l = loss(previewAttack(s, d, 'a', 't', use));
+    if (l > top) { top = l; best = { id, use }; }
+  }
+  return best;
+}
+
 /**
  * One duel series: attacker vs target, `seeds` runs of at most `maxTurns` own turns.
  * → { distance, turns: [turns to kill or null], pins: [turns until the target is first pinned or null], outOfAmmo }
  */
-export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid' } = {}) {
+export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid', skills = false } = {}) {
   const cols = 24;
   const map = compileMap({ meta: { id: 'duel', cols, rows: 3 } }, data.rules.terrain).map;
   const d2 = { ...data, maps: { ...data.maps, duel: map } };
   const probe = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, stance: 'EMPLACED' }] }, d2);
   const dist = Math.min(cols - 1, duelDistance(probe.units.a, d2, band));
-  const start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
+  const start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american', resources: { munition: 1e6 } }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, facing: 0, stance: 'EMPLACED' },
       { id: 't', team: 'red', sbps: targetSbps, pos: { c: dist, r: 1 }, facing: 3, stance: 'EMPLACED' }] }, d2);
   const reload = Math.max(0, ...firingWeapons(start.units.a, d2).map(w => (w.weapon.indirect?.usage_turns ?? 1) - 1));
@@ -57,8 +78,10 @@ export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 2
     for (let t = 1, wait = 0; t <= maxTurns && killed == null; t++) {
       if (wait > 0) { wait--; continue; }
       if (s.units.a.ammo <= 0) { outOfAmmo++; break; }
-      const r = resolveAttack(s, d2, 'a', 't', rng);
-      s = r.state;
+      s = tickCooldowns(s, 'a').state;
+      const skill = skills && bestSkill(s, d2);
+      const r = resolveAttack(s, d2, 'a', 't', rng, skill?.use ?? null);
+      s = skill ? startCooldown(r.state, 'a', skill.id, d2).state : r.state;
       if (r.suppression.t) s = applySuppression(s, 't', r.suppression.t, d2).state;
       s = putUnit(s, { ...s.units.a, budget: { ...s.units.a.budget, fired: true } });
       wait = reload;
@@ -119,9 +142,10 @@ export function ttkTable(data, criteria, { seeds = 100, attackers } = {}) {
  * kill rate turns (at most 3 × max_turns); pinning the target in t turns counts as killing it in t × pinWeight (machine
  * guns, 2026-12-03). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
  */
-export function powerTable(data, { targets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity } = {}) {
+export function powerTable(data, { targets: ttkTargets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity, references } = {}) {
+  const targets = (references ?? ttkTargets).filter(id => data.units.sbps[id]);   // armies field AT guns too (2026-12-03)
   const turns = c => Math.min(c.median ?? maxTurns / Math.max(c.killRate, 1 / 3), c.pin != null ? c.pin * pinWeight : Infinity);   // a pin counts as 1 / pinWeight of a kill
-  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band })))));
+  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band, skills: true })))));
   const split = f => ({ infantry: r2(mean(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
     armour: r2(mean(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
   return Object.fromEntries(rows.map(row => [row.id, {
@@ -156,7 +180,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync(path.join(root, 'reports/greybox'), { recursive: true });
   fs.writeFileSync(path.join(root, 'reports/greybox/ttk.md'), markdown(table, criteria, seeds));
   fs.writeFileSync(path.join(root, 'reports/greybox/ttk.json'), `${JSON.stringify(table, null, 1)}\n`);
-  const squads = powerTable(data, table, { seeds, maxTurns: criteria.max_turns, pinWeight: criteria.power.pin_weight });
+  const squads = powerTable(data, table, { seeds, maxTurns: criteria.max_turns, pinWeight: criteria.power.pin_weight, references: criteria.power.references });
   fs.writeFileSync(path.join(root, 'data/generated/power.json'), `${JSON.stringify({ about: `Combat power per armed squad for the computer player's production (tools/greybox/report.js ${seeds}; never hand-edited). fire: reference squads' cost destroyed per own turn; life: own turns the reference squads need to destroy it; each vs infantry and vs armour references (data/balance/greybox.json targets).`, squads }, null, 1)}\n`);
   console.log(`ttk: ${table.rows.length} squads × ${table.targets.length} targets, ${table.rows.filter(r => r.flags.length).length} flagged, ${Number(process.hrtime.bigint() - t0) / 1e9 | 0} s`);
 }

@@ -71,3 +71,17 @@ Standing (149 matches): British 96 %, American 63 %, Afrikakorps 31 %, Wehrmacht
 Each AI change reorders the factions (94 % leaders: DAK → US → British). Constant: the opening capture race decides —
 the side whose HQ fields cheap capturers first (US Scouts and Pathfinders, British Vickers + Sappers) takes the resource
 points, and income snowballs; the Wehrmacht HQ offers only Pioneers and loses it (10–13 % in the last three runs).
+
+## 2026-12-03 — D6, the AI's buying model (power table)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Larger samples: 12 seeds (384 matches) to confirm, 6 seeds (192) to compare | `tools/greybox/selfplay.js` args | 48 matches a faction swing ±10 % | 384 matches confirmed the 149-match order (British 92, US 65, DAK 29, Wehrmacht 13 %) |
+| British recrew mortar (`mortar_81mm_africa_recrew_uk`) not produced | `production.json` british `exclude` | CoH3's squad for a crew that picks up a mortar, not a building's; pop 0; let the AI bypass its one-of-each penalty | fielded in 165 / 192 British matches, exchange 9.85; British unchanged without it (93 %): the AI buys the other mortar |
+| Power-table duels throw weapon abilities (grenades, anti-tank grenades, Panzerfausts) like the AI; the TTK report stays weapons-only | `tools/greybox/report.js` (`skills`) | infantry could never hurt a vehicle in the duels, so vehicles looked unkillable (life vs infantry 60 turns) and the AI bought 251 half-tracks over Grenadiers | Grenadiers kill a Stuart in 7 turns (never before); British 93 → 79 % |
+| Power-table references include AT guns (57 mm, PaK 40) | `greybox.json` power.references | infantry armies field AT guns; without them light vehicles still rated twice a line squad | half-track 251 life vs infantry 19 → 14; British 79 → 74, DAK 33 → 63, US 72 → 56, Wehrmacht 15 → 7 % |
+
+Standing (192 matches): British 74 %, Afrikakorps 63 %, US 56 %, Wehrmacht 7 %; first mover 57 % (60 % of 48 mirrors).
+Three factions within 56–74 %; the Wehrmacht is last in every variant (7–15 %): it opens with an MG 42 and a mortar
+(turns 5, 9), Grenadiers only from turn 17, so it loses the race for the points; its Grenadiers trade 0.64 in play
+(Tommies 1.21) though their duels are alike. Next: the Wehrmacht specifically.

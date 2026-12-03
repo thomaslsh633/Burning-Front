@@ -401,7 +401,8 @@
         "sherman_uk",
         "archer_uk",
         "churchill_black_prince_uk",
-        "churchill_crocodile_uk"
+        "churchill_crocodile_uk",
+        "mortar_81mm_africa_recrew_uk"
       ],
       "slots": {
         "hq": "hq_africa_uk",
@@ -428,7 +429,6 @@
             "dingo_africa_uk",
             "indian_africa_uk",
             "medic_africa_uk",
-            "mortar_81mm_africa_recrew_uk",
             "mortar_81mm_africa_uk",
             "officer_africa_uk",
             "sas_africa_uk",

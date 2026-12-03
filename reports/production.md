@@ -276,7 +276,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Dingo Light Scout Car ✓ | `dingo_africa_uk` | Base |
 | — ✓ | `indian_africa_uk` | Base |
 | — | `medic_africa_uk` | Base |
-| — ✓ | `mortar_81mm_africa_recrew_uk` | Base |
 | ML 3-inch Mortar Team ✓ | `mortar_81mm_africa_uk` | Base |
 | — ✓ | `officer_africa_uk` | Base |
 | — ✓ | `sas_africa_uk` | Base |
