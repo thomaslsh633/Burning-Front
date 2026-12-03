@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, project, createModels } from '../../../src/presentation/models/index.js';
+import { build, createModels, Mesh, renderMesh, viewFor, lightFor } from '../../../src/presentation/models/index.js';
 import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { gameData } from '../../helpers/game-data.js';
@@ -15,16 +15,19 @@ test('models: every squad a model names exists; every model has a source and fit
   }
 });
 
-test('bake: true scale (side view as long as the hull, end-on as wide), back faces dropped, far faces first, lit from the upper left', () => {
-  const m = build(sherman, OLIVE), s = 10;
-  const side = project(m.hull, 0, 35, s), end = project(m.hull, 90, 35, s);
-  assert.ok(Math.abs(extent(side).w - sherman.length * s) < 0.5, `side ${extent(side).w}`);
-  assert.ok(Math.abs(extent(end).w - sherman.width * s) < 0.5, `end ${extent(end).w}`);
-  assert.ok(side.length < m.hull.length, 'back faces culled');
-  const top = project(m.hull, 45, 35, s);
-  assert.ok(top.every((f, i) => i === 0 || f.depth >= top[i - 1].depth), 'painted back to front');
-  const shades = new Set(top.map(f => f.fill));
-  assert.ok(shades.size > 3, 'faces shade by their turn to the light');
+test('bake engine: true scale (side view as long as the hull, end-on as wide), the nearer face wins, lit from the upper left', () => {
+  const m = build(sherman, OLIVE), S = 10, view = viewFor(0, (35 * Math.PI) / 180), L = lightFor(0);
+  const span = yaw => { const r = renderMesh(m.hull, { yaw, S, ss: 1, W: 120, H: 80, px: 60, py: 50, view, L }); let a = 1e9, b = -1e9;
+    for (let k = 0; k < r.BW * r.BH; k++) if (r.img[k * 4 + 3]) { const x = k % r.BW; a = Math.min(a, x); b = Math.max(b, x); } return b - a + 1; };
+  assert.ok(Math.abs(span(0) - sherman.length * S) <= 2, `side ${span(0)}`);
+  assert.ok(Math.abs(span(Math.PI / 2) - sherman.width * S) <= 2, `end ${span(Math.PI / 2)}`);
+  const box = new Mesh(), red = box.mat([200, 0, 0], { noise: 0, dirt: 0 }), blue = box.mat([0, 0, 200], { noise: 0, dirt: 0 });
+  box.box(-1, 1, -1, 1, 0, 1, red); box.box(-0.5, 0.5, -0.5, 0.5, 1, 3, blue);   // a tall blue block on a red slab
+  const r = renderMesh(box, { yaw: 0, S: 10, ss: 1, W: 60, H: 60, px: 30, py: 45, view, L }), at = (x, y) => [...r.img.slice((y * r.BW + x) * 4, (y * r.BW + x) * 4 + 3)];
+  const top = at(30, 45 - Math.round(2.5 * 10 * Math.cos((35 * Math.PI) / 180)));
+  assert.ok(top[2] > top[0], `the column's top shows blue, not the slab behind: ${top}`);
+  const left = at(23, 40), right = at(37, 40);
+  assert.ok(left[2] + left[0] >= right[2] + right[0], 'the face toward the upper-left light is not darker');
   assert.deepEqual(m.pivot, [sherman.turret.x, 0, sherman.height - sherman.turret.height]);
 });
 
@@ -42,7 +45,10 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
   assert.deepEqual(drawn, [{ id: 'u1', faction: 'american', angle: 105, turret: 165 }]);
   let baked = 0;
   const canvas = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
   const real = createModels(art, (w, h) => { baked++; return { ...canvas(), width: w, height: h }; });
+  real.draw(ctx, s.units.u1, 'american', 0, 0, { angle: 105, turret: 165, scale: 5, pitch: 35 });
+  const bakedAfterFirst = baked;
   for (let i = 0; i < 3; i++) real.draw(ctx, s.units.u1, 'american', 0, 0, { angle: 105, turret: 165, scale: 5, pitch: 35 });
-  assert.equal(baked, 2, 'hull and turret baked once each');
+  assert.equal(baked > 0 && baked === bakedAfterFirst, true, 'nothing re-baked after the first draw');
 });

@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7-2 plan; D7-2a bake engine, D7-2b figure)
+- Plan `docs/character-plan.md` (skeleton, gear layers, 25 universal poses by handling class, ~35 small arms, ~30
+  outfits). User: port v214's renderer, make the human more natural.
+- D7-2a `bake.js`: v214's z-buffer renderer (shadow map, sky light, noise, dirt, AO, rim, ground shadow; outline dropped
+  per art direction §4.1), Mesh primitives incl. sweep with round caps; D7-1 tank template moved onto it.
+- D7-2b `rig.js`: skeleton (spine blend, two-bone IK), natural body volumes from `data/art/body.json`, poses in
+  `data/art/poses.json` (ready, walk ×4). Checked: all targets reached, feet on the ground, 1.75 m; review sheet
+  against the user's anatomy reference and v214's soldier.
+
 ## 2026-12-03 (D7 split; D7-1 bake rig)
 - D6 paused by the user (British 74, DAK 63, US 56, Wehrmacht 7 %). D7 split into 6 (dev-plan §5).
 - D7-1: `presentation/models` — mesh primitives, tank template from blueprint sizes, the map camera's projection with Bake

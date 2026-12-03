@@ -117,8 +117,8 @@ officer cap, medic armband, flamethrower tank, ammo box). Desert outfits get the
 
 | Step | Delivers | Check |
 | --- | --- | --- |
-| **D7-2a Bake engine** | a z-buffer bake engine shared by figures and vehicles (the painter's sort of D7-1 cannot order many small limbs): lit per Rig A, ambient occlusion, rim, contact shadow; port of v214's renderer, cleaned of its version layers | the D7-1 tanks bake through it unchanged; a test cube's faces sort correctly at all 24 / 8 directions |
-| **D7-2b Skeleton and base body** | `rig.js`: joints, proportions, two-bone IK, base body volumes; 8-direction bake | a neutral figure in **ready** and **walk** at 8 directions; feet on the ground in every frame |
+| **D7-2a Bake engine** ✅ 2026-12-03 | a z-buffer bake engine shared by figures and vehicles (the painter's sort of D7-1 cannot order many small limbs): lit per Rig A, ambient occlusion, rim, contact shadow; port of v214's renderer, cleaned of its version layers | the D7-1 tanks bake through it unchanged; a test cube's faces sort correctly at all 24 / 8 directions |
+| **D7-2b Skeleton and base body** ✅ 2026-12-03 (natural proportions per the user's anatomy reference: 7.5 heads, shoulder-waist-hip taper, muscle-shaped limbs, ellipsoid skull / jaw / nose) | `rig.js`: joints, proportions, two-bone IK, base body volumes; 8-direction bake | a neutral figure in **ready** and **walk** at 8 directions; feet on the ground in every frame |
 | **D7-2c Pose set** | `data/art/poses.json`: the 25 poses of §3.2 against anchors; schema | every pose with a reference rifle, tube, pistol and flamethrower: hands on anchors (test: hand-to-anchor distance < 2 cm) |
 | **D7-2d Small arms** | weapon builders and `data/art/small-arms.json` (anchors, length, which weapon ids use it) | every weapon id of every produced squad maps to a model (test); silhouette groups apart at 12 dp (screenshot sheet) |
 | **D7-2e Outfits and gear** | headgear and gear builders, `data/art/outfits.json`, `data/art/infantry.json` (entity → outfit, gear, weapon) | every produced soldier type has an outfit (test); a faction sheet per faction for review |
@@ -129,7 +129,6 @@ shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` whe
 
 ## 7. Open decisions
 
-1. **Bake engine (D7-2a):** port v214's z-buffer renderer (recommended: needed for limbs, and it is the engine option 1
-   for vehicles would bring anyway) or extend the D7-1 painter (cheaper now, wrong for overlapping limbs).
+1. ~~Bake engine~~ decided 2026-12-03 (user): port v214's renderer, with a more natural human figure than v214's.
 2. **Vehicle crews** (commanders in hatches, gun crews on open vehicles): left out for now (2026-12-03); the pose set has
    room for **hatch** and **seated** later.

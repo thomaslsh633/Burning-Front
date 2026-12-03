@@ -1,3 +1,5 @@
-// presentation/models — unit meshes and baked sprites (D7-1).
-export { prism, barrel, tank, build, project } from './mesh.js';
+// presentation/models — the bake engine, unit meshes and baked sprites (D7).
+export { Mesh, viewFor, lightFor, renderMesh, bakeSprite } from './bake.js';
+export { tank, build } from './mesh.js';
 export { createModels } from './sprites.js';
+export { ik, skeleton, figure } from './rig.js';

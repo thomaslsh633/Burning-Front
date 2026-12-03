@@ -1,0 +1,148 @@
+{
+  "about": "Figure poses (D7-2, docs/character-plan.md §3): pelvis [x, y, z] (the hip centre), lean (forward tilt, rad) and twist (turn, rad, left positive) of the pelvis; chest { lean, twist } added above the waist; head { turn, pitch }; feet [left, right] { at: ankle [x, y, z], yaw (rad), pitch (toe down, rad) }; hands [left, right]: wrist [x, y, z]. Knees bend forward and elbows backward (two-bone IK). An action with several frames is a list. Weapon handling classes (anchors instead of wrist positions) come with D7-2c.",
+  "poses": {
+    "ready": {
+      "pelvis": [0, 0, 0.905],
+      "lean": 0.02,
+      "twist": 0.04,
+      "chest": {
+        "lean": 0.03,
+        "twist": -0.06
+      },
+      "head": {
+        "turn": 0.05,
+        "pitch": 0.02
+      },
+      "feet": [
+        {
+          "at": [0.03, 0.115, 0.085],
+          "yaw": 0.18
+        },
+        {
+          "at": [-0.03, -0.11, 0.085],
+          "yaw": -0.22
+        }
+      ],
+      "hands": [
+        [0.06, 0.225, 0.895],
+        [0.07, -0.22, 0.9]
+      ]
+    },
+    "walk": [
+      {
+        "pelvis": [0, 0, 0.885],
+        "lean": 0.06,
+        "twist": -0.08,
+        "chest": {
+          "lean": 0.02,
+          "twist": 0.12
+        },
+        "head": {
+          "turn": 0,
+          "pitch": 0
+        },
+        "feet": [
+          {
+            "at": [0.24, 0.1, 0.1],
+            "yaw": 0.05,
+            "pitch": -0.25
+          },
+          {
+            "at": [-0.26, -0.1, 0.18],
+            "yaw": -0.05,
+            "pitch": 0.55
+          }
+        ],
+        "hands": [
+          [-0.17, 0.22, 0.9],
+          [0.2, -0.2, 0.94]
+        ]
+      },
+      {
+        "pelvis": [0, 0, 0.905],
+        "lean": 0.05,
+        "twist": 0,
+        "chest": {
+          "lean": 0.02,
+          "twist": 0
+        },
+        "head": {
+          "turn": 0,
+          "pitch": 0
+        },
+        "feet": [
+          {
+            "at": [0.02, 0.1, 0.085],
+            "yaw": 0.05
+          },
+          {
+            "at": [-0.04, -0.1, 0.22],
+            "yaw": -0.05,
+            "pitch": 0.35
+          }
+        ],
+        "hands": [
+          [0.02, 0.23, 0.88],
+          [0.01, -0.23, 0.88]
+        ]
+      },
+      {
+        "pelvis": [0, 0, 0.885],
+        "lean": 0.06,
+        "twist": 0.08,
+        "chest": {
+          "lean": 0.02,
+          "twist": -0.12
+        },
+        "head": {
+          "turn": 0,
+          "pitch": 0
+        },
+        "feet": [
+          {
+            "at": [-0.26, 0.1, 0.18],
+            "yaw": 0.05,
+            "pitch": 0.55
+          },
+          {
+            "at": [0.24, -0.1, 0.1],
+            "yaw": -0.05,
+            "pitch": -0.25
+          }
+        ],
+        "hands": [
+          [0.2, 0.2, 0.94],
+          [-0.17, -0.22, 0.9]
+        ]
+      },
+      {
+        "pelvis": [0, 0, 0.905],
+        "lean": 0.05,
+        "twist": 0,
+        "chest": {
+          "lean": 0.02,
+          "twist": 0
+        },
+        "head": {
+          "turn": 0,
+          "pitch": 0
+        },
+        "feet": [
+          {
+            "at": [-0.04, 0.1, 0.22],
+            "yaw": 0.05,
+            "pitch": 0.35
+          },
+          {
+            "at": [0.02, -0.1, 0.085],
+            "yaw": -0.05
+          }
+        ],
+        "hands": [
+          [0.01, 0.23, 0.88],
+          [0.02, -0.23, 0.88]
+        ]
+      }
+    ]
+  }
+}

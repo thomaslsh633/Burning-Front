@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — bake engine and the base soldier figure (2026-12-03)
+- Unit art is baked by the v214 renderer, cleaned up: soft sky light, shadows, ambient occlusion, a warm rim along the
+  top edges and a ground shadow, no black outline. The Sherman and Panzer IV models now look that way.
+- The base soldier figure (not yet on the map): a naturally proportioned man, 1.75 m, standing and walking, from which
+  every soldier will be dressed.
+
 ## rewrite — first unit art (2026-12-03)
 - Shermans and Panzer IVs appear as true-scale tank models instead of discs, in their faction's paint, with the turret
   turned its own way; other units are still discs for now.

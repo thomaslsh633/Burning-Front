@@ -1,0 +1,29 @@
+{
+  "about": "data/art/body.json: the figure every soldier is built on (D7-2b, src/presentation/models/rig.js).",
+  "$defs": {
+    "Num": { "type": "number" },
+    "Section": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 4 },
+    "Sections": { "type": "array", "items": { "$ref": "#/$defs/Section" }, "minItems": 2 },
+    "Blob": { "type": "object", "properties": { "at": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "radii": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 3, "maxItems": 3 } }, "additionalProperties": false, "required": ["at", "radii"] }
+  },
+  "type": "object",
+  "properties": {
+    "about": { "type": "string" },
+    "height": { "type": "number", "exclusiveMinimum": 0 },
+    "joints": { "type": "object", "properties": { "ankle": { "$ref": "#/$defs/Num" }, "pelvis": { "$ref": "#/$defs/Num" }, "shoulder": { "$ref": "#/$defs/Num" }, "neck": { "$ref": "#/$defs/Num" }, "chin": { "$ref": "#/$defs/Num" }, "top": { "$ref": "#/$defs/Num" } }, "additionalProperties": false, "required": ["ankle", "pelvis", "shoulder", "neck", "chin", "top"] },
+    "hip": { "type": "number", "exclusiveMinimum": 0 },
+    "shoulder": { "type": "number", "exclusiveMinimum": 0 },
+    "bones": { "type": "object", "properties": { "thigh": { "$ref": "#/$defs/Num" }, "shin": { "$ref": "#/$defs/Num" }, "upper_arm": { "$ref": "#/$defs/Num" }, "forearm": { "$ref": "#/$defs/Num" }, "hand": { "$ref": "#/$defs/Num" }, "heel": { "$ref": "#/$defs/Num" }, "toe": { "$ref": "#/$defs/Num" } }, "additionalProperties": false, "required": ["thigh", "shin", "upper_arm", "forearm", "hand", "heel", "toe"] },
+    "torso": { "$ref": "#/$defs/Sections" },
+    "neck": { "$ref": "#/$defs/Sections" },
+    "head": { "type": "object", "properties": { "cranium": { "$ref": "#/$defs/Blob" }, "jaw": { "$ref": "#/$defs/Blob" }, "nose": { "$ref": "#/$defs/Blob" } }, "additionalProperties": false, "required": ["cranium", "jaw", "nose"] },
+    "thigh": { "$ref": "#/$defs/Sections" },
+    "shin": { "$ref": "#/$defs/Sections" },
+    "upper_arm": { "$ref": "#/$defs/Sections" },
+    "forearm": { "$ref": "#/$defs/Sections" },
+    "hand": { "$ref": "#/$defs/Sections" },
+    "foot": { "$ref": "#/$defs/Sections" }
+  },
+  "additionalProperties": false,
+  "required": ["height", "joints", "hip", "shoulder", "bones", "torso", "neck", "head", "thigh", "shin", "upper_arm", "forearm", "hand", "foot"]
+}
