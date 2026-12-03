@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7-2b reset: procedural figure dropped)
+- User: discard the human model and roll back; consider an existing model from the market. Removed `rig.js`, its test,
+  `data/art/body.json`, `poses.json` and their schemas, and `Mesh.surface` (only the figure used it). Kept: the bake
+  engine (D7-2a) with its 1.5 px inner edge, tanks. History stays in git (2678a83 … cab7a72).
+- Candidate checked: Quaternius Universal Base Characters (free: Superhero male / female, ~14k tris, glTF) and Universal
+  Animation Library (free: 43 clips incl. walk, jog, sprint, crouch, death, pistol), both CC0, same 65-bone skeleton;
+  reachable from the container (itch.io). Next: user picks the model; then a glTF loader + skinning in the bake engine.
+
 ## 2026-12-03 (D7-2b face)
 - User: make a human face, compared with the reference heads' outlines and core lines. Front, side and back of our head
   rendered at the reference's scale, outlines crossed over, feature lines (top, brow, eyes, nose base, mouth, chin, ear

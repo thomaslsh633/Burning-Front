@@ -2,4 +2,3 @@
 export { Mesh, viewFor, lightFor, renderMesh, bakeSprite } from './bake.js';
 export { tank, build } from './mesh.js';
 export { createModels } from './sprites.js';
-export { ik, skeleton, figure } from './rig.js';

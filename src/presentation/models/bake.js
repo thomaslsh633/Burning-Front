@@ -51,51 +51,6 @@ export class Mesh {
       }
     }
   }
-  /**
-   * The surface f = 0 of a signed distance f(x, y, z) (negative inside, metres), sampled every h in the box lo … hi
-   * (naive surface nets): one vertex per crossed cell at the mean of its edge crossings, one quad per crossed grid edge;
-   * smooth normals from the gradient of nf (default f: a field shifted near a seam can take the unshifted one's normals).
-   * mat(x, y, z) → the material of the face there. Figures and soft gear.
-   */
-  surface(f, lo, hi, h, mat, nf = f) {
-    const n = [0, 1, 2].map(a => Math.ceil((hi[a] - lo[a]) / h) + 1), st = [1, n[0], n[0] * n[1]], v = new Float32Array(n[0] * n[1] * n[2]), exact = new Uint8Array(v.length);
-    const at = (i, j, k) => { const o = i + j * st[1] + k * st[2]; if (!exact[o]) { v[o] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); exact[o] = 1; } return v[o]; };
-    // coarse to fine: a block whose corners all lie well beyond its half-diagonal from the surface holds none of it, so
-    // its inner samples only need the side (1.5: margin for fields that change a little faster than the distance)
-    const block = (i0, j0, k0, s) => {
-      const I = [i0, Math.min(i0 + s, n[0] - 1)], Jj = [j0, Math.min(j0 + s, n[1] - 1)], K = [k0, Math.min(k0 + s, n[2] - 1)], c = [];
-      for (const k of K) for (const j of Jj) for (const i of I) c.push(at(i, j, k));
-      const far = 1.5 * 0.87 * s * h;
-      if (c.every(x => x > far) || c.every(x => x < -far)) {
-        for (let k = K[0]; k <= K[1]; k++) for (let j = Jj[0]; j <= Jj[1]; j++) for (let i = I[0]; i <= I[1]; i++) { const o = i + j * st[1] + k * st[2]; if (!exact[o]) v[o] = c[0]; }
-      } else if (s > 1) for (const dk of [0, s / 2]) for (const dj of [0, s / 2]) for (const di of [0, s / 2]) if (i0 + di < n[0] - 1 && j0 + dj < n[1] - 1 && k0 + dk < n[2] - 1) block(i0 + di, j0 + dj, k0 + dk, s / 2);
-    };
-    for (let k = 0; k + 1 < n[2]; k += 8) for (let j = 0; j + 1 < n[1]; j += 8) for (let i = 0; i + 1 < n[0]; i += 8) block(i, j, k, 8);
-    const C = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-    const id = new Int32Array(v.length).fill(-1), V = [], VN = [], e = h / 2, co = C.map(c => c[0] + c[1] * st[1] + c[2] * st[2]), g = new Float32Array(8);
-    for (let k = 0; k + 1 < n[2]; k++) for (let j = 0; j + 1 < n[1]; j++) for (let i = 0; i + 1 < n[0]; i++) {
-      const o = i + j * st[1] + k * st[2];
-      let inside = 0;
-      for (let c = 0; c < 8; c++) { g[c] = v[o + co[c]]; if (g[c] < 0) inside++; }
-      if (inside === 0 || inside === 8) continue;
-      const q = [0, 0, 0];
-      let cnt = 0;
-      for (const [a, b] of E) if ((g[a] < 0) !== (g[b] < 0)) { const t = g[a] / (g[a] - g[b]); for (let x = 0; x < 3; x++) q[x] += C[a][x] + (C[b][x] - C[a][x]) * t; cnt++; }
-      const p = [lo[0] + (i + q[0] / cnt) * h, lo[1] + (j + q[1] / cnt) * h, lo[2] + (k + q[2] / cnt) * h];
-      id[o] = V.length; V.push(p);
-      VN.push(nrm([nf(p[0] + e, p[1], p[2]) - nf(p[0] - e, p[1], p[2]), nf(p[0], p[1] + e, p[2]) - nf(p[0], p[1] - e, p[2]), nf(p[0], p[1], p[2] + e) - nf(p[0], p[1], p[2] - e)]));
-    }
-    for (let k = 1; k + 1 < n[2]; k++) for (let j = 1; j + 1 < n[1]; j++) for (let i = 1; i + 1 < n[0]; i++) {
-      const o = i + j * st[1] + k * st[2];
-      for (let a = 0; a < 3; a++) {
-        if ((v[o] < 0) === (v[o + st[a]] < 0)) continue;
-        const b = st[(a + 1) % 3], c = st[(a + 2) % 3], q = [o, o - b, o - b - c, o - c].map(x => id[x]);
-        if (q.some(x => x < 0)) continue;
-        const [A, B, Cc, D] = q.map(x => V[x]), [nA, nB, nC, nD] = q.map(x => VN[x]), m = mat((A[0] + Cc[0]) / 2, (A[1] + Cc[1]) / 2, (A[2] + Cc[2]) / 2);
-        this.tri(A, B, Cc, nA, nB, nC, m); this.tri(A, Cc, D, nA, nC, nD, m);
-      }
-    }
-  }
 }
 
 /** The map camera for the bake: the world turned az (rad), seen from elev (rad) above the ground (renderer.project). */

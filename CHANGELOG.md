@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — hand-built soldier figure dropped (2026-12-03)
+- The procedural soldier figure (body, face, poses) is removed; soldiers will use an existing rigged 3D human model instead.
+  The bake engine and the tank models stay.
+
 ## rewrite — bake engine and the base soldier figure (2026-12-03)
 - Unit art is baked by the v214 renderer, cleaned up: soft sky light, shadows, ambient occlusion, a warm rim along the
   top edges and a ground shadow, no black outline. The Sherman and Panzer IV models now look that way.

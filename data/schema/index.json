@@ -28,8 +28,6 @@
     "data/rules/doctrines.json": "doctrines.schema.json",
     "data/balance/greybox.json": "greybox.schema.json",
     "data/balance/ai.json": "ai.schema.json",
-    "data/art/models.json": "models.schema.json",
-    "data/art/body.json": "body.schema.json",
-    "data/art/poses.json": "poses.schema.json"
+    "data/art/models.json": "models.schema.json"
   }
 }
