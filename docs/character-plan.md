@@ -19,7 +19,7 @@ at true scale, §5.1 one bake rig, §5.2 infantry 8 directions, §5.5 animation 
 | Layer | What it is | Where it lives |
 | --- | --- | --- |
 | **Skeleton** | one rig for every soldier: 15 joints (pelvis, spine, chest, neck, head, shoulders, elbows, hands, hips, knees, feet), proportions of a 1.75 m man; legs and arms solved by two-bone IK from targets (feet, hands, elbow / knee hints) | `presentation/models/rig.js` |
-| **Base body** | neutral uniform volumes on the skeleton: torso (swept sections), sleeves, trousers, boots, head; no faction detail | `rig.js` |
+| **Base body** | one continuous surface on the skeleton: muscle and bone volumes smooth-blended (signed distances), so shoulders, hips, neck and joints flow without seams; no faction detail | `rig.js` |
 | **Outfit** | the faction and branch look: uniform colours (jacket, trousers, webbing, boots), headgear mesh, leggings / gaiters, smock or not | `data/art/outfits.json` + headgear builders |
 | **Gear** | role items added to an outfit: pack, ammo pouches, radio, mine detector, satchel, rocket bag, binoculars, officer cap, medic armband | `data/art/outfits.json` (`gear` per soldier type) + gear builders |
 | **Weapon** | a small-arm mesh with its anchor points (§4.1), held by the pose | `data/art/small-arms.json` + weapon builders |
@@ -118,7 +118,7 @@ officer cap, medic armband, flamethrower tank, ammo box). Desert outfits get the
 | Step | Delivers | Check |
 | --- | --- | --- |
 | **D7-2a Bake engine** ✅ 2026-12-03 | a z-buffer bake engine shared by figures and vehicles (the painter's sort of D7-1 cannot order many small limbs): lit per Rig A, ambient occlusion, rim, contact shadow; port of v214's renderer, cleaned of its version layers | the D7-1 tanks bake through it unchanged; a test cube's faces sort correctly at all 24 / 8 directions |
-| **D7-2b Skeleton and base body** ✅ 2026-12-03 (natural proportions per the user's anatomy reference: 7.5 heads, shoulder-waist-hip taper, muscle-shaped limbs, ellipsoid skull / jaw / nose) | `rig.js`: joints, proportions, two-bone IK, base body volumes; 8-direction bake | a neutral figure in **ready** and **walk** at 8 directions; feet on the ground in every frame |
+| **D7-2b Skeleton and base body** ✅ 2026-12-03 (natural proportions per the user's anatomy reference: 7.5 heads, shoulder-waist-hip taper, muscle-shaped limbs, ellipsoid skull / jaw / nose); one blended surface with muscle groups, no seams at the joints (user, same day) | `rig.js`: joints, proportions, two-bone IK, base body volumes; 8-direction bake | a neutral figure in **ready** and **walk** at 8 directions; feet on the ground in every frame; one connected surface |
 | **D7-2c Pose set** | `data/art/poses.json`: the 25 poses of §3.2 against anchors; schema | every pose with a reference rifle, tube, pistol and flamethrower: hands on anchors (test: hand-to-anchor distance < 2 cm) |
 | **D7-2d Small arms** | weapon builders and `data/art/small-arms.json` (anchors, length, which weapon ids use it) | every weapon id of every produced squad maps to a model (test); silhouette groups apart at 12 dp (screenshot sheet) |
 | **D7-2e Outfits and gear** | headgear and gear builders, `data/art/outfits.json`, `data/art/infantry.json` (entity → outfit, gear, weapon) | every produced soldier type has an outfit (test); a faction sheet per faction for review |

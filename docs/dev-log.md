@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D7-2b figure: one blended body)
+- User: natural transitions between body parts, with the musculature in mind. `figure` now builds one signed-distance
+  body (ellipsoid and tapered-capsule muscles: trapezius, deltoid, pectorals, latissimus, gluteus, quadriceps, calf…)
+  smooth-blended per group; limbs blend into the torso only near their joints; `Mesh.surface` meshes it (surface nets,
+  coarse-to-fine, ~0.6 s per pose). `sweep` removed (no users). Renderer: inner depth edges 1.5 px at any scale (they
+  were 4.5 cm, which streaked close-ups; game bakes unchanged). Test: every pose is one connected surface.
+- Next: D7-2c pose set and weapon anchors.
+
 ## 2026-12-03 (D7-2 plan; D7-2a bake engine, D7-2b figure)
 - Plan `docs/character-plan.md` (skeleton, gear layers, 25 universal poses by handling class, ~35 small arms, ~30
   outfits). User: port v214's renderer, make the human more natural.

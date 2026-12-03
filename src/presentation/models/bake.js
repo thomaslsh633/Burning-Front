@@ -52,26 +52,47 @@ export class Mesh {
     }
   }
   /**
-   * A tube along a path of points with elliptical rings (limbs, torso, neck): rings[i] = { c: centre, f: forward unit
-   * vector of the ring, s: side unit vector, a: half-width along s, b: half-depth along f, m? }. Smooth normals; caps:
-   * true closes the ends flat, 'round' with a dome (limb ends, shoulders, feet), false leaves them open.
+   * The surface f = 0 of a signed distance f(x, y, z) (negative inside, metres), sampled every h in the box lo … hi
+   * (naive surface nets): one vertex per crossed cell at the mean of its edge crossings, one quad per crossed grid edge;
+   * smooth normals from the field's gradient. mat(x, y, z) → the material of the face there. Figures and soft gear.
    */
-  sweep(rings, m, seg = 10, caps = true) {
-    if (caps === 'round') {   // a dome on each end: rings shrinking along the end's direction
-      const dome = (r, o) => { const ax = nrm(sub(r.c, o.c)), rr = Math.min(r.a, r.b); return [35, 65, 85].map(d => { const t = (d * Math.PI) / 180; return { ...r, c: [0, 1, 2].map(k => r.c[k] + ax[k] * rr * Math.sin(t)), a: r.a * Math.cos(t), b: r.b * Math.cos(t) }; }); };
-      rings = [...dome(rings[0], rings[1]).reverse(), ...rings, ...dome(rings[rings.length - 1], rings[rings.length - 2])];
+  surface(f, lo, hi, h, mat) {
+    const n = [0, 1, 2].map(a => Math.ceil((hi[a] - lo[a]) / h) + 1), st = [1, n[0], n[0] * n[1]], v = new Float32Array(n[0] * n[1] * n[2]), exact = new Uint8Array(v.length);
+    const at = (i, j, k) => { const o = i + j * st[1] + k * st[2]; if (!exact[o]) { v[o] = f(lo[0] + i * h, lo[1] + j * h, lo[2] + k * h); exact[o] = 1; } return v[o]; };
+    // coarse to fine: a block whose corners all lie well beyond its half-diagonal from the surface holds none of it, so
+    // its inner samples only need the side (1.5: margin for fields that change a little faster than the distance)
+    const block = (i0, j0, k0, s) => {
+      const I = [i0, Math.min(i0 + s, n[0] - 1)], Jj = [j0, Math.min(j0 + s, n[1] - 1)], K = [k0, Math.min(k0 + s, n[2] - 1)], c = [];
+      for (const k of K) for (const j of Jj) for (const i of I) c.push(at(i, j, k));
+      const far = 1.5 * 0.87 * s * h;
+      if (c.every(x => x > far) || c.every(x => x < -far)) {
+        for (let k = K[0]; k <= K[1]; k++) for (let j = Jj[0]; j <= Jj[1]; j++) for (let i = I[0]; i <= I[1]; i++) { const o = i + j * st[1] + k * st[2]; if (!exact[o]) v[o] = c[0]; }
+      } else if (s > 1) for (const dk of [0, s / 2]) for (const dj of [0, s / 2]) for (const di of [0, s / 2]) if (i0 + di < n[0] - 1 && j0 + dj < n[1] - 1 && k0 + dk < n[2] - 1) block(i0 + di, j0 + dj, k0 + dk, s / 2);
+    };
+    for (let k = 0; k + 1 < n[2]; k += 8) for (let j = 0; j + 1 < n[1]; j += 8) for (let i = 0; i + 1 < n[0]; i += 8) block(i, j, k, 8);
+    const C = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], E = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+    const id = new Int32Array(v.length).fill(-1), V = [], VN = [], e = h / 2, co = C.map(c => c[0] + c[1] * st[1] + c[2] * st[2]), g = new Float32Array(8);
+    for (let k = 0; k + 1 < n[2]; k++) for (let j = 0; j + 1 < n[1]; j++) for (let i = 0; i + 1 < n[0]; i++) {
+      const o = i + j * st[1] + k * st[2];
+      let inside = 0;
+      for (let c = 0; c < 8; c++) { g[c] = v[o + co[c]]; if (g[c] < 0) inside++; }
+      if (inside === 0 || inside === 8) continue;
+      const q = [0, 0, 0];
+      let cnt = 0;
+      for (const [a, b] of E) if ((g[a] < 0) !== (g[b] < 0)) { const t = g[a] / (g[a] - g[b]); for (let x = 0; x < 3; x++) q[x] += C[a][x] + (C[b][x] - C[a][x]) * t; cnt++; }
+      const p = [lo[0] + (i + q[0] / cnt) * h, lo[1] + (j + q[1] / cnt) * h, lo[2] + (k + q[2] / cnt) * h];
+      id[o] = V.length; V.push(p);
+      VN.push(nrm([f(p[0] + e, p[1], p[2]) - f(p[0] - e, p[1], p[2]), f(p[0], p[1] + e, p[2]) - f(p[0], p[1] - e, p[2]), f(p[0], p[1], p[2] + e) - f(p[0], p[1], p[2] - e)]));
     }
-    const ring = r => Array.from({ length: seg }, (_, j) => { const t = (j / seg) * 2 * Math.PI, cs = Math.cos(t), sn = Math.sin(t);
-      return { p: [0, 1, 2].map(k => r.c[k] + r.s[k] * r.a * cs + r.f[k] * r.b * sn), n: nrm([0, 1, 2].map(k => r.s[k] * cs / r.a + r.f[k] * sn / r.b)) }; });
-    const R = rings.map(ring);
-    for (let i = 0; i + 1 < R.length; i++) for (let j = 0; j < seg; j++) {
-      const k = (j + 1) % seg, A = R[i][j], B = R[i + 1][j], C = R[i + 1][k], D = R[i][k], mm = rings[i + 1].m ?? m;
-      this.tri(A.p, B.p, C.p, A.n, B.n, C.n, mm); this.tri(A.p, C.p, D.p, A.n, C.n, D.n, mm);
-    }
-    if (!caps) return;
-    for (const [i, o] of [[0, 1], [R.length - 1, R.length - 2]]) {   // the cap faces away from its neighbouring ring
-      const c = rings[i].c, n = nrm(sub(c, rings[o].c));
-      for (let j = 0; j < seg; j++) { const k = (j + 1) % seg; this.tri(c, R[i][j].p, R[i][k].p, n, n, n, rings[i].m ?? m); }
+    for (let k = 1; k + 1 < n[2]; k++) for (let j = 1; j + 1 < n[1]; j++) for (let i = 1; i + 1 < n[0]; i++) {
+      const o = i + j * st[1] + k * st[2];
+      for (let a = 0; a < 3; a++) {
+        if ((v[o] < 0) === (v[o + st[a]] < 0)) continue;
+        const b = st[(a + 1) % 3], c = st[(a + 2) % 3], q = [o, o - b, o - b - c, o - c].map(x => id[x]);
+        if (q.some(x => x < 0)) continue;
+        const [A, B, Cc, D] = q.map(x => V[x]), [nA, nB, nC, nD] = q.map(x => VN[x]), m = mat((A[0] + Cc[0]) / 2, (A[1] + Cc[1]) / 2, (A[2] + Cc[2]) / 2);
+        this.tri(A, B, Cc, nA, nB, nC, m); this.tri(A, Cc, D, nA, nC, nD, m);
+      }
     }
   }
 }
@@ -165,8 +186,8 @@ export function renderMesh(mesh, o) {
     const sp = m.spec ? Math.pow(Math.max(0, nx * Hh[0] + ny * Hh[1] + nz * Hh[2]), 28) * m.spec * vis : 0, o4 = k * 4;
     img[o4] = r * (ar + diff * 0.98) + sp * 255; img[o4 + 1] = g * (ag + diff * 0.91) + sp * 250; img[o4 + 2] = b * (ab + diff * 0.8) + sp * 240; img[o4 + 3] = 255;
   }
-  // screen-space ambient occlusion and inner depth edges
-  const R = Math.max(2, Math.round(0.2 * SB)), dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]], ed = Math.max(1, Math.round(0.045 * SB));
+  // screen-space ambient occlusion (world-sized) and inner depth edges (a 1.5 px line, whatever the scale)
+  const R = Math.max(2, Math.round(0.2 * SB)), dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]], ed = Math.max(1, Math.round(1.5 * ss));
   for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
     const k = y * BW + x;
     if (!cov[k] || mesh.mats[mesh.M[idb[k]]].recv === false) continue;

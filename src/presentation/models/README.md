@@ -4,14 +4,16 @@
 §4, §5; docs/character-plan.md).
 
 ## Owns
-- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, prismXZ, lathe, sweep with flat or
-  round caps), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
-  map, sky light, material noise and ground dirt, ambient occlusion; no outline) and `bakeSprite` (fitted canvas, cast
+- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, prismXZ, lathe, and `surface`: the
+  zero surface of a signed-distance field, meshed by surface nets with smooth normals), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
+  map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`
 - the figure (`rig.js`, D7-2b): `skeleton(body, pose)` (spine bent between pelvis and chest, two-bone IK for arms and
-  legs), `figure(body, pose)` (natural volumes from `data/art/body.json`: torso sections, limbs that swell and taper,
-  ellipsoid skull, jaw and nose, flat-soled feet), poses from `data/art/poses.json` (ready, walk ×4 so far)
+  legs), `figure(body, pose)` (one body surface from `data/art/body.json`: muscle and bone volumes — pelvis,
+  gluteus, ribcage, pectorals, latissimus, trapezius, deltoid, biceps, triceps, quadriceps, hamstrings, calf, skull, jaw…
+  — smooth-blended into each other; head, arms and legs blend into the torso only around their joints, never into
+  each other; flat-soled feet; ~0.6 s per pose), poses from `data/art/poses.json` (ready, walk ×4 so far)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 

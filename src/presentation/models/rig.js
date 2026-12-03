@@ -1,13 +1,13 @@
 // The figure every soldier is built on (D7-2b, docs/character-plan.md §2): a skeleton posed from data/art/poses.json,
-// arms and legs solved by two-bone IK, and natural body volumes from data/art/body.json swept along the bones (bake.js
-// Mesh). Model space: x forward, y left, z up, metres, origin on the ground under the pelvis at rest.
+// arms and legs solved by two-bone IK, and one body surface from data/art/body.json: muscle and bone volumes placed on the
+// skeleton and smooth-blended into each other (signed distances), meshed by bake.js Mesh.surface, so the shoulders, hips,
+// neck and joints flow without seams. Model space: x forward, y left, z up, metres, origin on the ground under the pelvis.
 import { Mesh } from './bake.js';
 
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const len = a => Math.hypot(a[0], a[1], a[2]), unit = a => mul(a, 1 / (len(a) || 1));
-const lerp = (a, b, t) => a + (b - a) * t;
 
 /** Turn about z (twist) after tilting forward about y (lean, top toward +x). */
 const rot = (lean, twist) => p => {
@@ -27,7 +27,7 @@ export function ik(root, target, l1, l2, hint) {
 
 /**
  * The skeleton of `pose` (data/art/poses.json) on `body` (data/art/body.json): joint positions and the frames the volumes
- * hang on. → { torso(p) (rest point → posed), spine(z) (the turn at that height), chest(v) (rest vector → posed), head, shoulders, hips, elbows, wrists, knees, ankles, feet }
+ * hang on. → { torso(p) (rest point → posed), spine(z) (the turn at that height), chest(v) (rest vector → posed), head, neck, shoulders, hips, elbows, wrists, knees, ankles, feet, fronts: { arms (the side each arm bends away from), legs } }
  */
 export function skeleton(body, pose) {
   const J = body.joints, P0 = [0, 0, J.pelvis], P = pose.pelvis, B = body.bones;
@@ -38,56 +38,100 @@ export function skeleton(body, pose) {
   const chest = rot(pose.lean + pose.chest.lean, pose.twist + pose.chest.twist), pelvis = rot(pose.lean, pose.twist);
   const fwd = pelvis([1, 0, 0]), back = chest([-1, 0, 0]);
   const shoulders = [1, -1].map(sy => torso([0, sy * body.shoulder, J.shoulder])), hips = [1, -1].map(sy => add(P, pelvis([0, sy * body.hip, 0])));
-  const arms = shoulders.map((s, i) => ik(s, pose.hands[i], B.upper_arm, B.forearm, add(back, chest([0, (i ? -1 : 1) * 0.35, -0.3]))));
+  const hints = [0, 1].map(i => add(back, chest([0, (i ? -1 : 1) * 0.35, -0.3]))), arms = shoulders.map((s, i) => ik(s, pose.hands[i], B.upper_arm, B.forearm, hints[i]));
   const legs = hips.map((h, i) => ik(h, pose.feet[i].at, B.thigh, B.shin, fwd));
   const neck = torso([0, 0, top]), head = rot(pose.lean + pose.chest.lean + (pose.head?.pitch ?? 0), pose.twist + pose.chest.twist + (pose.head?.turn ?? 0));
-  return { torso, spine: at, chest, head, neck, shoulders, hips, elbows: arms.map(a => a.mid), wrists: arms.map(a => a.end), knees: legs.map(l => l.mid), ankles: legs.map(l => l.end), feet: pose.feet };
+  return { torso, spine: at, chest, head, neck, shoulders, hips, elbows: arms.map(a => a.mid), wrists: arms.map(a => a.end), knees: legs.map(l => l.mid), ankles: legs.map(l => l.end), feet: pose.feet, fronts: { arms: hints.map(h => mul(h, -1)), legs: fwd } };
 }
 
-/** An ellipsoid with radii r along the axes x, y, z (unit vectors), as rings up z. */
-function ellipsoid(M, c, r, x, y, z, m, n = 9) {
-  M.sweep(Array.from({ length: n }, (_, i) => { const u = -1 + (2 * (i + 0.5)) / n, k = Math.sqrt(1 - u * u);
-    return { c: add(c, mul(z, u * r[2])), f: x, s: y, a: r[1] * k, b: r[0] * k }; }), m, 14, true);
+/** Signed distance to an ellipsoid: centre c, unit axes [X, Y, Z], radii r (iq's bound, exact on the surface). */
+function ellipsoid(c, [X, Y, Z], [ra, rb, rc]) {
+  return (x, y, z) => {
+    const qx = x - c[0], qy = y - c[1], qz = z - c[2], u = (qx * X[0] + qy * X[1] + qz * X[2]) / ra, v = (qx * Y[0] + qy * Y[1] + qz * Y[2]) / rb, w = (qx * Z[0] + qy * Z[1] + qz * Z[2]) / rc;
+    const k0 = Math.sqrt(u * u + v * v + w * w), k1 = Math.sqrt((u * u) / (ra * ra) + (v * v) / (rb * rb) + (w * w) / (rc * rc));
+    return k1 > 1e-9 ? (k0 * (k0 - 1)) / k1 : -Math.min(ra, rb, rc);
+  };
 }
 
-/** Rings along a bone a → b from a profile [[t, half-width, half-depth, forward offset], …], facing `ref` (forward). */
-function bone(a, b, profile, ref) {
-  const dir = unit(sub(b, a)), f = unit(sub(ref, mul(dir, dot(ref, dir)))), s = unit(cross(dir, f));
-  return profile.map(([t, w, d, off = 0]) => ({ c: add(add(a, mul(sub(b, a), t)), mul(f, off)), f, s, a: w, b: d }));
+/** Signed distance to a capsule tapering from radius r1 at a to r2 at b (iq's round cone). */
+function capsule(a, b, r1, r2) {
+  const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], l2 = bx * bx + by * by + bz * bz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+  return (x, y, z) => {
+    const px = x - a[0], py = y - a[1], pz = z - a[2], t = px * bx + py * by + pz * bz, u = t - l2;
+    const wx = px * l2 - bx * t, wy = py * l2 - by * t, wz = pz * l2 - bz * t, x2 = wx * wx + wy * wy + wz * wz, y2 = t * t * l2, z2 = u * u * l2, k = Math.sign(rr) * rr * rr * x2;
+    if (Math.sign(u) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+    if (Math.sign(t) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+    return (Math.sqrt(x2 * a2 * il2) + t * rr) * il2 - r1;
+  };
+}
+
+/** Smooth union: the two surfaces merge with a fillet about k wide (polynomial smooth minimum). */
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+
+/** A frame along a bone a → b: points [t, forward, out] → world, axes [along, forward, out]; out = +1 / -1 mirrors the side. */
+function boneFrame(a, b, front, out) {
+  const dir = unit(sub(b, a)), F = unit(sub(front, mul(dir, dot(front, dir)))), O = mul(unit(cross(dir, F)), out);
+  return { pt: v => add(add(a, mul(sub(b, a), v[0])), add(mul(F, v[1]), mul(O, v[2]))), ax: () => [dir, F, O] };
 }
 
 /**
- * The base figure (no clothing yet): a Mesh of the posed body. mats: { body: [r, g, b], skin: [r, g, b] }.
+ * The body's parts (data/art/body.json) on the posed skeleton. → { groups: { torso, head, arm: [l, r], leg: [l, r] } of
+ * [{ d(x, y, z), k, skin, c, r (bounding sphere) }], joins: [{ group, at }] (where each limb blends into the torso), soles }
+ */
+function bodyParts(body, pose) {
+  const k = skeleton(body, pose), J = body.joints, B = body.bones, ax = f => [f([1, 0, 0]), f([0, 1, 0]), f([0, 0, 1])];
+  const shape = (f, p) => p.at
+    ? { d: ellipsoid(f.pt(p.at), f.ax(p.at), p.radii), c: f.pt(p.at), r: Math.max(...p.radii) }
+    : { d: capsule(f.pt(p.from), f.pt(p.to), ...p.r), c: mul(add(f.pt(p.from), f.pt(p.to)), 0.5), r: len(sub(f.pt(p.from), f.pt(p.to))) / 2 + Math.max(...p.r) };
+  const make = (group, frames) => body.parts[group].flatMap(p => {
+    const flip = v => [v[0], -v[1], v[2]], ps = p.mirror ? [p, { ...p, at: p.at && flip(p.at), from: p.from && flip(p.from), to: p.to && flip(p.to) }] : [p];
+    return ps.map(q => ({ ...shape(frames(q), q), k: q.k ?? body.blend[group], skin: !!q.skin }));
+  });
+  const torso = { pt: v => k.torso(v), ax: v => ax(k.spine(v[2])) }, head = { pt: v => add(k.neck, k.head(v)), ax: () => ax(k.head) };
+  const soles = [], arm = [0, 1].map(i => {
+    const s = k.shoulders[i], e = k.elbows[i], w = k.wrists[i], o = i ? 1 : -1, f = k.fronts.arms[i];
+    const bones = { upper_arm: boneFrame(s, e, f, o), forearm: boneFrame(e, w, f, o), hand: boneFrame(w, add(w, mul(unit(sub(w, e)), B.hand)), f, o) };
+    return make('arm', p => bones[p.on]);
+  });
+  const leg = [0, 1].map(i => {
+    const ft = k.feet[i], a = k.ankles[i], R = p => rot(0, ft.yaw ?? 0)(rot(ft.pitch ?? 0, 0)(p)), sy = i ? -1 : 1;
+    const foot = { pt: v => add(a, R([v[0], v[1] * sy, v[2] - J.ankle])), ax: () => [R([1, 0, 0]), R([0, sy, 0]), R([0, 0, 1])] };
+    soles.push({ at: foot.pt([0, 0, 0]), up: R([0, 0, 1]) });
+    const bones = { thigh: boneFrame(k.hips[i], k.knees[i], k.fronts.legs, -sy), shin: boneFrame(k.knees[i], a, k.fronts.legs, -sy), foot };
+    return make('leg', p => bones[p.on]);
+  });
+  return {
+    groups: { torso: make('torso', () => torso), head: make('head', () => head), arm, leg },
+    joins: [{ group: 'head', at: k.neck }, ...[0, 1].flatMap(i => [{ group: 'arm', i, at: k.shoulders[i] }, { group: 'leg', i, at: k.hips[i] }])],
+    soles,
+  };
+}
+
+/**
+ * The base figure (no clothing yet): a Mesh of the posed body's surface. mats: { body: [r, g, b], skin: [r, g, b] }.
  * shortcut: one body colour; uniforms, headgear and gear come as outfit layers (D7-2e).
  */
 export function figure(body, pose, { body: cloth = [150, 150, 146], skin = [205, 160, 130] } = {}) {
-  const M = new Mesh(), k = skeleton(body, pose), J = body.joints, B = body.bones;
-  const cl = M.mat(cloth, { spec: 0.04, noise: 0.6, dirt: 0.6 }), sk = M.mat(skin, { spec: 0.1, noise: 0.2, dirt: 0, recv: false });
-  // torso: sections up the body, the spine line bent by the pose
-  M.sweep(body.torso.map(([z, w, f, bk]) => ({ c: k.torso([(f - bk) / 2, 0, z]), f: k.spine(z)([1, 0, 0]), s: k.spine(z)([0, 1, 0]), a: w, b: (f + bk) / 2 })), cl, 16);
-  // neck and head on the chest, turned and pitched by the head
-  const neckTop = add(k.neck, k.head([0, 0, J.chin - J.neck + 0.04]));
-  M.sweep(bone(k.neck, neckTop, body.neck, k.head([1, 0, 0])), sk, 10, false);
-  for (const part of ['cranium', 'jaw', 'nose']) {   // the head: rounded skull, jaw and nose (ellipsoids) turned with the head
-    const { at, radii } = body.head[part], c = add(k.neck, k.head([at[0], at[1], J.chin - J.neck + at[2]]));
-    ellipsoid(M, c, radii, k.head([1, 0, 0]), k.head([0, 1, 0]), k.head([0, 0, 1]), sk);
-  }
-  // arms and hands
-  for (const i of [0, 1]) {
-    const s = k.shoulders[i], e = k.elbows[i], w = k.wrists[i], fwd = k.chest([1, 0, 0]);
-    M.sweep(bone(s, e, body.upper_arm, fwd), cl, 12, 'round');
-    M.sweep(bone(e, w, body.forearm, fwd), cl, 12, 'round');
-    const hd = unit(sub(w, e));
-    M.sweep(bone(w, add(w, mul(hd, B.hand)), body.hand, fwd), sk, 8, 'round');
-  }
-  // legs and feet: the sole flat on the foot's own ground, turned by yaw and tipped by pitch about the ankle
-  for (const i of [0, 1]) {
-    const h = k.hips[i], n = k.knees[i], a = k.ankles[i], fwd = rot(pose.lean, pose.twist)([1, 0, 0]);
-    M.sweep(bone(add(h, [0, 0, 0.05]), n, body.thigh, fwd), cl, 12, 'round');
-    M.sweep(bone(n, a, body.shin, fwd), cl, 12, 'round');
-    const ft = k.feet[i], foot = p => add(a, rot(0, ft.yaw ?? 0)(rot(ft.pitch ?? 0, 0)([p[0], p[1], p[2] - J.ankle])));
-    const fx = foot([1, 0, J.ankle]), up = foot([0, 0, J.ankle + 1]), dirX = sub(fx, a), dirZ = sub(up, a);
-    M.sweep(body.foot.map(([t, w, hh]) => ({ c: foot([lerp(-B.heel, B.toe, t), 0, hh]), f: unit(dirZ), s: unit(cross(dirZ, dirX)), a: w, b: hh })), cl, 10, 'round');
-  }
+  const M = new Mesh(), cl = M.mat(cloth, { spec: 0.04, noise: 0.6, dirt: 0.6 }), sk = M.mat(skin, { spec: 0.1, noise: 0.2, dirt: 0, recv: false });
+  const { groups, joins, soles } = bodyParts(body, pose);
+  const blend = ps => (x, y, z) => { let d = ps[0].d(x, y, z); for (let i = 1; i < ps.length; i++) d = smin(d, ps[i].d(x, y, z), ps[i].k); return d; };
+  const torso = blend(groups.torso);
+  // each limb blends into the torso only near its joint, so arms, legs and head never web into each other or the body elsewhere
+  const limbs = joins.map(({ group, i, at }) => {
+    const d = blend(i === undefined ? groups[group] : groups[group][i]), [kj, reach] = body.join[group], sole = group === 'leg' ? soles[i] : null;
+    return { at, kj, reach, d: sole ? (x, y, z) => Math.max(d(x, y, z), -((x - sole.at[0]) * sole.up[0] + (y - sole.at[1]) * sole.up[1] + (z - sole.at[2]) * sole.up[2])) : d };
+  });
+  const field = (x, y, z) => {
+    const t = torso(x, y, z);
+    let d = Infinity;
+    for (const L of limbs) {
+      const e = L.d(x, y, z), kk = L.kj * (1 - Math.hypot(x - L.at[0], y - L.at[1], z - L.at[2]) / L.reach);
+      d = Math.min(d, kk > 1e-6 ? smin(t, e, kk) : Math.min(t, e));
+    }
+    return d;
+  };
+  const all = [groups.torso, groups.head, ...groups.arm, ...groups.leg].flat(), m = 0.03 + 2 * body.voxel;
+  const lo = [0, 1, 2].map(a => Math.min(...all.map(p => p.c[a] - p.r)) - m), hi = [0, 1, 2].map(a => Math.max(...all.map(p => p.c[a] + p.r)) + m);
+  M.surface(field, lo, hi, body.voxel, (x, y, z) => { let best = Infinity, mt = cl; for (const p of all) { const e = p.d(x, y, z); if (e < best) { best = e; mt = p.skin ? sk : cl; } } return mt; });
   return M;
 }
