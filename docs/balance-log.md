@@ -45,3 +45,14 @@ Standing (221 matches): American 84 %, Wehrmacht 60 %, Afrikakorps 53 %, British
 61 % of 38 mirrors (78-match run: 46 %); 29 squads flagged. Every faction's best buys rate alike per cost (Stuart 159,
 Humber 177, Brummbär 171, 8-Rad 192 ‰), so the US lead comes from something the duels miss: the British AIs open with
 Humbers, which the US Stuart (turn 1) counters.
+
+## 2026-12-03 — D6, tech tiers (user)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| A skirmish starts with only the HQ; engineers build each tier building on its map site at the CoH3 price and build time (seconds ÷ 10 → turns), the tier below first | `logic/build`, `logic/state`, `production.json` `build` | user: late units should not be on offer from turn 1 (the US Stuart opened every match) | both sides reach T1 by turn 3–5, T2 by 10–15, T3 around 20–25 (test32) |
+| HQ makes the CoH3 tier-0 squads of the user's tech trees: DAK + Panzergrenadiers, 250 light carrier; British + Vickers | `production.json` `place` | with tiers built, the HQ roster is the opening; ours had only engineers and recon | DAK without them: 13 %; with them: 94 % |
+
+Standing (221 matches): Afrikakorps 94 %, American 69 %, Wehrmacht 40 %, British 25 %, British Africa 21 %; 32 squads
+flagged; missions 21 / 21. Before the HQ rosters: British Africa 79, US 73, British 49, Wehrmacht 36, DAK 13. The opening
+decides: whoever fields line infantry first wins the capture race; the next lever is tier-0 squad prices and T1 prices.

@@ -3,11 +3,30 @@
 // Owns timers.build (work turns a site still needs). Walls, wire and mines (map lines / objects) are not built yet.
 import { distance, fromKey, inside } from '../hex/index.js';
 import { unitAt, putUnit } from '../state/index.js';
-import { mapOf, isCollapsed, hexAt, structureAt } from '../terrain/index.js';
-import { canAfford, priceOf } from '../economy/index.js';
+import { mapOf, isCollapsed, isUnbuilt, hexAt, structureAt } from '../terrain/index.js';
+import { canAfford, priceOf, slotBuilding } from '../economy/index.js';
 
-/** The rebuild rule of a structure's kind (data/rules/terrain.json structures.<kind>.rebuild), or null. */
-export const rebuildOf = (state, data, id) => data.rules.terrain.structures[mapOf(state, data).structures[id]?.kind]?.rebuild ?? null;
+/**
+ * The rebuild rule of a structure's kind (data/rules/terrain.json structures.<kind>.rebuild), or null. A tier site not yet
+ * built takes its faction's building price and build turns (data/rules/production.json `build`, CoH3) and stands at full HP.
+ */
+export function rebuildOf(state, data, id) {
+  const m = mapOf(state, data), r = data.rules.terrain.structures[m.structures[id]?.kind]?.rebuild ?? null;
+  if (!r || !isUnbuilt(state, id)) return r;
+  const slot = m.production.find(b => b.id === id), faction = state.teams[slot.team]?.faction;
+  const spec = data.rules.production.factions[faction]?.buildings[slotBuilding(data, faction, slot.type)]?.build;
+  return spec ? { ...r, cost: spec.cost, turns: spec.turns, hp_share: 1 } : r;
+}
+
+/** Map tier of a production slot ('t2a' → 2; the HQ 0). */
+const tierOf = slot => (slot.type === 'hq' ? 0 : Number(slot.type[1]));
+
+/** A tier site needs a standing own building of the tier below (T1 needs only the HQ), as in CoH3's tech tree. */
+export function tierReady(state, data, id) {
+  const m = mapOf(state, data), slot = m.production.find(b => b.id === id);
+  if (!slot || tierOf(slot) <= 1) return true;
+  return m.production.some(b => b.team === slot.team && tierOf(b) === tierOf(slot) - 1 && !isCollapsed(state, b.id));
+}
 
 /** Has rebuilding started (paid)? */
 const started = (state, id) => (state.map.changes.structures[id]?.work ?? 0) > 0;
@@ -20,6 +39,7 @@ export function validateRebuild(state, cmd, data) {
   const u = state.units[cmd.unit], s = mapOf(state, data).structures[cmd.structure], r = rebuildOf(state, data, cmd.structure);
   if (!s || !r || s.team !== u.team) return 'cannot_rebuild';
   if (!isCollapsed(state, cmd.structure)) return 'not_destroyed';
+  if (isUnbuilt(state, cmd.structure) && !tierReady(state, data, cmd.structure)) return 'needs_tier';
   if (!r.roles.includes(data.units.sbps[u.sbps].role)) return 'cannot_build';
   const hexes = s.hexes.map(fromKey);
   if (!hexes.some(h => distance(u.pos, h) <= 2)) return 'too_far';

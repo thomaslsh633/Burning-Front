@@ -1,6 +1,7 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "reason.needs_tier": "Build the tier below first",
     "ui.menu.opponent": "Red played by",
     "ui.menu.computer": "Computer",
     "ui.menu.human": "Second player (hot-seat)",

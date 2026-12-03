@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (D6: tech tiers)
+- **Done (user request):** skirmish tier buildings start as sites engineers build (CoH3 price, build time in turns, tier
+  order); AI buys a builder, keeps back the next site's price while income pays it within 3 turns, one site per building;
+  HQs make the CoH3 tier-0 squads. No support upgrades; production stays instant (user, 2026-12-03).
+- **Standing:** DAK 94 %, US 69 %, Wehrmacht 40 %, British 25 %, British Africa 21 % — the opening roster decides.
+- **Next:** tier-0 / T1 prices so every faction's first line squad arrives at a like time and price.
+
 ## 2026-12-02 (D6: fair play)
 - **Done:** the first-move advantage was a west-side advantage (swap the turn order: the west still won 14/20; swap the
   sides: it followed the west). Causes: sight-line ties broken by a fixed nudge, produced units facing east on both sides,

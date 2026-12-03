@@ -172,7 +172,7 @@ export const ROUTES = {
     validate: (s, c, d) => build.validateRebuild(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Rebuild'),
     apply: (s, c, d) => chain(s, [
       x => economy.pay(x, x.units[c.unit].team, build.rebuildCost(x, d, c.structure)),
-      x => terrain.rebuildStructure(x, d, c.structure),
+      x => terrain.rebuildStructure(x, d, c.structure, build.rebuildOf(x, d, c.structure)),
       x => turn.spend(x, c.unit, { action: 1 }),
     ]),
   },

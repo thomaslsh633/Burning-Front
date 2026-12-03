@@ -38,6 +38,16 @@
                 },
                 "research": {
                   "$ref": "#/$defs/Ids"
+                },
+                "build": {
+                  "description": "engineers build this tier building (D6, 2026-12-03): CoH3 cost, and build time in turns",
+                  "type": "object",
+                  "properties": {
+                    "cost": { "type": "object", "propertyNames": { "enum": ["manpower", "munition", "fuel"] }, "additionalProperties": { "type": "integer", "minimum": 0 } },
+                    "turns": { "type": "integer", "minimum": 1 }
+                  },
+                  "additionalProperties": false,
+                  "required": ["cost", "turns"]
                 }
               },
               "additionalProperties": false,

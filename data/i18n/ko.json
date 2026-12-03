@@ -1,6 +1,7 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "reason.needs_tier": "아래 단계 건물을 먼저 지으세요",
     "ui.menu.opponent": "적군 조종",
     "ui.menu.computer": "컴퓨터",
     "ui.menu.human": "두 번째 플레이어 (번갈아 하기)",

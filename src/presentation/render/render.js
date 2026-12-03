@@ -5,7 +5,7 @@
 // corner chevrons, area orange hatch), fog of war, structures' owners, points, the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
-import { hexAt, mapOf, isCollapsed, isSmoked } from '../../logic/terrain/index.js';
+import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked } from '../../logic/terrain/index.js';
 import { fromKey } from '../../logic/hex/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { teamColour } from './colours.js';
@@ -156,6 +156,10 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.closePath(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#F2D43C'; ctx.stroke();
       }
       for (const [id, st] of Object.entries(mapOf(state, data).structures)) {
+        if (st.team && isUnbuilt(state, id)) {   // a tier site to build: a dashed team outline
+          for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.7); ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.strokeStyle = teamColour(state, st.team); ctx.stroke(); ctx.setLineDash([]); }
+          continue;
+        }
         if (!st.team || isCollapsed(state, id)) continue;
         for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.55); ctx.fillStyle = teamColour(state, st.team); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
       }

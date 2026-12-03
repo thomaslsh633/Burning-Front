@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConfig } from '../lib/config.js';
-import { loadSource } from '../lib/coh3.js';
+import { loadSource, byId } from '../lib/coh3.js';
 import { buildRoster } from './roster.js';
 
 const SKIP = u => ['built', 'upgrade'].includes(u.source) || u.category === 'emplacements' || /jettisoned/.test(u.id);
@@ -82,6 +82,17 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
 }
 
 /**
+ * What a tier building costs engineers to build (D6, 2026-12-03): CoH3 `time_cost` — the price, and the build time in
+ * turns (seconds ÷ seconds_per_turn, rounded up). The HQ stands from the start. → { cost, turns } or null
+ */
+export function buildSpec(ebps, id, secondsPerTurn) {
+  const tc = ebps.get(id)?.rec.extensions?.map(e => e.exts?.time_cost).find(Boolean);
+  if (!tc) return null;
+  const cost = Object.fromEntries(['manpower', 'munition', 'fuel'].filter(r => tc.cost?.[r] > 0).map(r => [r, tc.cost[r]]));
+  return { cost, turns: Math.max(1, Math.ceil((tc.time_seconds ?? 0) / secondsPerTurn)) };
+}
+
+/**
  * Markdown tables: per faction, per building, every unit and how it is unlocked, then the faction's field conversions.
  * imported: squad ids in the unit data (marked ✓, playable now).
  */
@@ -114,9 +125,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const file = path.join(root, 'data/rules/production.json');
   const prod = JSON.parse(fs.readFileSync(file, 'utf8'));
   const conv = JSON.parse(fs.readFileSync(path.join(root, 'data/rules/conversions.json'), 'utf8')).conversions;
-  const roster = buildRoster(loadSource(root), loadConfig(root).roster);
+  const src = loadSource(root), config = loadConfig(root), ebps = byId(src.ebps);
+  const roster = buildRoster(src, config.roster);
   const built = buildProduction(roster, prod, conv);
-  for (const [race, f] of Object.entries(prod.factions)) f.buildings = built[race];
+  for (const [race, f] of Object.entries(prod.factions)) {
+    f.buildings = built[race];
+    for (const [b, v] of Object.entries(f.buildings)) { const spec = v.slot !== 'hq' && buildSpec(ebps, b, config.scale.seconds_per_turn); if (spec) v.build = spec; }
+  }
   fs.writeFileSync(file, `${JSON.stringify(prod, null, 2)}\n`);
   const commit = JSON.parse(fs.readFileSync(path.join(root, 'data/source/coh3/SOURCE.json'), 'utf8')).commit.slice(0, 8);
   const gen = JSON.parse(fs.readFileSync(path.join(root, 'data/generated/units.json'), 'utf8'));

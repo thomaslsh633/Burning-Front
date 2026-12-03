@@ -21,7 +21,7 @@ export const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afr
 /** One AI-vs-AI skirmish. → { blue, red, map, seed, winner, reason, turns, ms, fielded: { team: { sbps: n } }, damage / taken: { sbps: hp dealt / received }, invariants, error } */
 export function selfplayMatch(data, { blue, red, map, seed = 1, tickets = 120, maxTurns = 60 }) {
   const resources = { manpower: 600, munition: 30, fuel: 40 };
-  const state = createMatch({ map: { id: map }, mode: 'capture', order: ['blue', 'red'], rng: seed, units: [],   // no placed units: each side fields only its own faction's
+  const state = createMatch({ map: { id: map }, mode: 'capture', order: ['blue', 'red'], rng: seed, units: [], tiers: 'build',   // no placed units: each side fields only its own faction's
     teams: { blue: { faction: blue, resources, tickets }, red: { faction: red, resources, tickets } } }, data);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) });
   const fielded = { blue: {}, red: {} }, damage = {}, taken = {}, invariants = [], add = (team, sbps) => { fielded[team][sbps] = (fielded[team][sbps] ?? 0) + 1; };

@@ -54,6 +54,9 @@ export function edgeAt(state, data, a, b) {
 
 export const isCollapsed = (state, id) => !!state.map.changes.structures[id]?.collapsed;
 
+/** A tier building not built yet (a skirmish starts with empty tier sites, D6 2026-12-03); it also counts as collapsed. */
+export const isUnbuilt = (state, id) => !!state.map.changes.structures[id]?.unbuilt;
+
 /** Has the side lost its HQ (every HQ it has on the map collapsed)? A side without an HQ on the map never loses one. */
 export function hqDestroyed(state, data, team) {
   const hqs = Object.entries(mapOf(state, data).structures).filter(([, s]) => s.kind === 'hq' && s.team === team);

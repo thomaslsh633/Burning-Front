@@ -11,7 +11,7 @@
 Walls, wire and mines wait for runtime-placed lines / objects in `logic/terrain`.
 
 ## Public API (exported from `index.js`)
-- `rebuildOf`, `validateRebuild`, `rebuildCost` (route `Rebuild`: pay, `terrain.rebuildStructure`, the action) — done
+- `rebuildOf`, `validateRebuild`, `rebuildCost` (route `Rebuild`: pay, `terrain.rebuildStructure`, the action) — done; also builds a skirmish's tier sites (CoH3 price and turns, `tierReady`: the tier below standing) — D6, 2026-12-03
 - `buildable`, `validateBuild`, `startSite`, `work`, `isBuilt`, `siteMembers` (route `Build`), `hasBuilder` (the site's turn
   start in `commands/phases`: one turn of work while a builder is within 2 hexes) — done
 

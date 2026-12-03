@@ -188,7 +188,9 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
+| 250 Light Carrier ✓ | `halftrack_250_ak` | Base |
 | Kradschützen Motorcycle Team ✓ | `kradschutzen_motorcycle_ak` | Base |
+| Panzergrenadier Squad ✓ | `panzergrenadier_ak` | Base |
 | Panzerpioneer Squad ✓ | `panzerpioneer_ak` | Base |
 
 ### T1 — `infanterie_support_ak`
@@ -200,7 +202,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Flakvierling Half-track ✓ | `halftrack_7_flak_ak` | Base |
 | MG34 Team ✓ | `hmg_mg34_ak` | Base |
 | le.IG 18 Support Gun Team ✓ | `leig_75mm_ak` | Base |
-| Panzergrenadier Squad ✓ | `panzergrenadier_ak` | Base |
 | Panzerjäger Squad ✓ | `panzerjaeger_inf_ak` | Base |
 | Bersaglieri Squad ✓ | `bersaglieri_ak` | Doctrine |
 | Folgore Paratrooper Squad ✓ | `folgore_paratroopers_ak` | Doctrine |
@@ -213,14 +214,11 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- |
 | 8 Rad Armored Car ✓ | `armored_car_8_rad_ak` | Base |
 | 254 Reconnaissance Tractor ✓ | `armored_tractor_254_ak` | Base |
-| 250 Light Carrier ✓ | `halftrack_250_ak` | Base |
 | 18-tonne Recovery Half-track ✓ | `halftrack_recovery_ak` | Base |
 | Marder III Tank Destroyer ✓ | `marder_iii_ak` | Base |
 | StuG III D Assault Gun ✓ | `stug_iii_d_ak` | Base |
 | 2.5-tonne Medical Truck ✓ | `truck_2_5_medical_ak` | Base |
 | Goliath Demolition Vehicle ✓ | `goliath_ak` | Doctrine |
-| L6/40 Light Tank ✓ | `l6_40_ak` | Doctrine |
-| L6/40 Light Flame Tank ✓ | `l6_40_flame_ak` | Doctrine |
 | — ✓ | `panzer_ii_command_ak` | Doctrine |
 | Flammpanzer III Medium Tank ✓ | `panzer_iii_flame_ak` | Doctrine |
 
@@ -232,6 +230,8 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Flak 36 Anti-tank Gun Team ✓ | `halftrack_towed_88mm_ak` | Base |
 | Tiger Heavy Tank ✓ | `tiger_ak` | Base |
 | Command 8 Rad Armored Car ✓ | `armored_car_8_rad_command_ak` | Doctrine |
+| L6/40 Light Tank ✓ | `l6_40_ak` | Doctrine |
+| L6/40 Light Flame Tank ✓ | `l6_40_flame_ak` | Doctrine |
 | Tiger Ace Heavy Tank ✓ | `tiger_ace_torch` | Research |
 
 ### T3B — `panzer_kompanie_ak`
@@ -264,6 +264,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
+| — ✓ | `hmg_vickers_uk` | Base |
 | — ✓ | `sapper_uk` | Base |
 
 ### T1 — `barracks_uk`
@@ -282,7 +283,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `at_gun_6pdr_uk` | Base |
 | — ✓ | `bishop_uk` | Base |
 | — ✓ | `cwt_15_truck_uk` | Base |
-| — ✓ | `hmg_vickers_uk` | Base |
 | — ✓ | `humber_uk` | Base |
 | — ✓ | `stuart_uk` | Base |
 
@@ -304,6 +304,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
+| Vickers Machine Gun Team ✓ | `hmg_vickers_africa_uk` | Base |
 | Royal Engineer Section ✓ | `sapper_africa_uk` | Base |
 
 ### T1 — `barracks_africa_uk`
@@ -339,7 +340,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `cwt_15_truck_repair_resupply_africa_uk` | Base |
 | 30cwt LRDG Truck ✓ | `cwt_lrdg_truck_africa_uk_uk` | Base |
 | — ✓ | `hmg_commando_africa_uk` | Base |
-| Vickers Machine Gun Team ✓ | `hmg_vickers_africa_uk` | Base |
 | Humber Armored Car ✓ | `humber_africa_uk` | Base |
 | M3 Stuart Light Tank ✓ | `stuart_africa_uk` | Base |
 | Canadian Shock Section ✓ | `canadian_heavy_infantry_africa_uk` | Doctrine |

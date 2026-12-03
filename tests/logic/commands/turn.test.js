@@ -325,6 +325,20 @@ test('Rebuild: a destroyed tier building is rebuilt by an engineer and produces 
   assert.equal(two.state.map.changes.structures.bx.hp, 500);
 });
 
+test('Tier sites (skirmish): engineers build T1 at its CoH3 price and turns, at full HP; T2 waits for a standing T1', () => {
+  const map = { production: [{ id: 'b1', type: 't1', team: 'blue', hexes: ['3,3'] }, { id: 'b2', type: 't2a', team: 'blue', hexes: ['3,6'] }] };
+  const { state: s0, data } = testMatch([blue('engineer_us', H(4, 4)), red('grenadier_ger', H(10, 9))], map);
+  const site = { hp: 0, collapsed: true, unbuilt: true }, s = { ...s0, map: { ...s0.map, changes: { ...s0.map.changes, structures: { b1: site, b2: site } } } };
+  assert.ok(apply(s, { type: 'Produce', side: 'blue', building: 'b1', sbps: 'riflemen_us', hex: H(4, 3) }, data, createRng(1)).error, 'an empty site produces nothing');
+  assert.equal(apply(s, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b2' }, data, createRng(1)).error, 'needs_tier');
+  const one = run(s, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b1' });   // US Barracks: 120 MP, 15 fuel, 15 s = 2 turns
+  assert.deepEqual([one.state.teams.blue.resources.manpower, one.state.teams.blue.resources.fuel], [480, 5]);
+  const two = run(endTurn(endTurn(one.state, data).state, data).state, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b1' });
+  assert.ok(types(two.events).includes('StructureRebuilt'));
+  assert.deepEqual(two.state.map.changes.structures.b1, { hp: 1000 });
+  assert.notEqual(apply(two.state, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b2' }, data, createRng(1)).error, 'needs_tier');
+});
+
 test('Upgrade: a weapon kit swaps one model\'s main weapon; requirements, limit and cost are checked', () => {
   const { state: s0, data } = testMatch([blue('riflemen_us', H(3, 3)), red('grenadier_ger', H(10, 9))]);
   const cmd = { type: 'Upgrade', side: 'blue', unit: 'u1', upgrade: 'bar_rifleman_squad_us' };

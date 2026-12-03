@@ -103,3 +103,14 @@ test('the AI plays a mirrored position the same way on both halves of a map turn
     a.dispatch(x.value); b.dispatch(y.value);
   }
 });
+
+test('skirmish tier sites: the AI buys an engineer and builds its T1 within a few turns', () => {
+  const data = gameData(), resources = { manpower: 600, munition: 30, fuel: 40 };
+  const store = createStore(createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [], tiers: 'build',
+    teams: { blue: { faction: 'american', resources }, red: { faction: 'german', resources } } }, data), data, { rngFrom: x => createRng({ state: x }) });
+  store.dispatch({ type: 'StartMatch', side: null });
+  while (store.getState().match.turn <= 6) for (const cmd of aiTurn(store.getState, store.getState().match.side, data)) assert.equal(store.dispatch(cmd).error, undefined, cmd.type);
+  const st = store.getState().map.changes.structures;
+  assert.ok(!st.blue_t1?.unbuilt && !st.red_t1?.unbuilt, 'both T1 built');
+  assert.ok(st.blue_t3?.unbuilt && st.red_t3?.unbuilt, 'T3 not yet');
+});

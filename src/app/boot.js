@@ -28,7 +28,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const files = Object.fromEntries(await Promise.all(gameFiles().map(async f => [f, await get(f)])));
   const data = assembleGameData(files, { [map]: await get(`data/generated/maps/${map}.json`) }, mission ? { [missionId]: mission } : {});
   const resources = { manpower: 600, munition: 10, fuel: 20 }, unlocks = opt('unlock') === 'all' ? ['all'] : [];
-  const state = saved?.state ?? (mission ? startMission(mission, data, Number(opt('seed') ?? 1)) : null) ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1),
+  const state = saved?.state ?? (mission ? startMission(mission, data, Number(opt('seed') ?? 1)) : null) ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1), tiers: 'build',
     teams: { blue: { faction: opt('blue') ?? 'american', resources, unlocks }, red: { faction: opt('red') ?? 'german', resources, unlocks } } }, data);
   return { data, store: createStore(state, data, { rngFrom: s => createRng({ state: s }), freeze: true }), opt, meta: saved?.meta ?? null };
 }

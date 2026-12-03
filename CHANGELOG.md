@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — tech tiers (2026-12-03)
+- A skirmish starts with only your HQ: engineers build each tier building on its marked site (dashed outline) at its
+  CoH3 price and build time, Tier 1 before Tier 2 before Tier 3. The computer does the same.
+- The HQ makes each faction's CoH3 tier-0 squads (Afrikakorps: also Panzergrenadiers and the 250 carrier; British: also
+  the Vickers machine gun team).
+
 ## rewrite — fair sides (2026-12-02)
 - Both sides of a map now play exactly alike: lines of sight along a hex edge, where new units face, and the computer's
   choices no longer favour the west side of the map (it won about three matches in four before).

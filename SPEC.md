@@ -117,12 +117,20 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   (from the start), doctrine-unlocked or research-unlocked (in that building); only base units can be produced until
   doctrines and research exist. The HQ makes only base engineers (CoH3 combat_engineer) and recon units; mid-game and elite
   engineers (Guastatori, Fallschirmpioneers, Assault Engineers, Sturmpioneers) and its other CoH3 squads come from tier
-  buildings (2026-11-28). Slots: US T1 Barracks, T2A Weapon
+  buildings (2026-11-28); with tiers built (2026-12-03) the HQ makes the CoH3 tier-0 squads of the user's tech trees:
+  DAK also Panzergrenadiers and the 250 light carrier, British also the Vickers MG team (`production.json` `place`). Slots: US T1 Barracks, T2A Weapon
   Support Center, T2B Motor Pool, T3 Tank Depot · Wehrmacht T1 Infanterie Kompanie, T2A Support Armory, T2B Mechanized
   Kompanie, T3 Panzer Armory · DAK T1 Infanterie Support, T2 Mechanized Kompanie, T3A Heavy Weapon Kompanie, T3B Panzer
   Kompanie · British T1 Barracks, T2 Motor Platoon, T3 Armoured Platoon. The unit is paid at once, stands on a free hex
   beside the building and can act in the turn it is produced (2026-11-28, user); it faces the enemy's rally point (v214: each
-  side faced the other; 2026-12-02). Population cap 300 per side (sum of squad pop).
+  side faced the other; 2026-12-02).
+- Tier buildings are built (2026-12-03, user, D6): a skirmish starts with only the HQ; each map tier slot is an empty site
+  (dashed outline) the side's engineers build like a rebuild — the faction's CoH3 building price when work starts
+  (`data/rules/production.json` `build`, from CoH3 `time_cost`), its CoH3 build time in turns (seconds ÷ 10, rounded up:
+  e.g. US Barracks 120 MP / 15 fuel / 2 turns, Tank Depot 300 MP / 140 fuel / 8), one turn of work per Rebuild order from
+  within 2 hexes with the footprint clear, standing at full HP. A tier needs a standing own building of the tier below
+  (T1 needs only the HQ; t2a / t2b are tier 2). Missions keep their buildings standing. No support upgrades; production
+  stays instant (user, 2026-12-03). Population cap 300 per side (sum of squad pop).
 - Paradrop (2026-11-28): squads a CoH3 paradrop call-in flies in (paratroopers, Fallschirmjäger, Folgore, commandos, the
   airborne HMG / 57 mm / pack howitzer; trait `paradrop`) are produced like the rest but land on any free hex of the map
   they can stand on (CoH3 `can_target_in_fow`), not beside the building.

@@ -122,8 +122,8 @@ export function clearWreck(state, data, h) {
  * One turn of rebuilding work on a collapsed building whose kind can be rebuilt (the HQ): it stands again after its
  * rebuild.turns at rebuild.hp_share of its HP. → { state, events, done }
  */
-export function rebuildStructure(state, data, id) {
-  const s = mapOf(state, data).structures[id], r = data.rules.terrain.structures[s.kind].rebuild, ch = state.map.changes.structures[id];
+export function rebuildStructure(state, data, id, r = data.rules.terrain.structures[mapOf(state, data).structures[id].kind].rebuild) {
+  const s = mapOf(state, data).structures[id], ch = state.map.changes.structures[id];
   const work = (ch.work ?? 0) + 1, done = work >= r.turns;
   const next = done ? { hp: Math.round(data.rules.terrain.structures[s.kind].hp * r.hp_share) } : { ...ch, work };
   return { state: withChanges(state, c => ({ ...c, structures: { ...c.structures, [id]: next } })), done,

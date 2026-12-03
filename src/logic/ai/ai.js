@@ -12,12 +12,13 @@ import { previewAttack, firingWeapons } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
-import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome } from '../economy/index.js';
+import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome, slotBuilding } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { mapOf } from '../terrain/index.js';
+import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
+import { rebuildOf, tierReady } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
-import { distance, direction, fromKey, neighbour, key } from '../hex/index.js';
+import { distance, direction, fromKey, neighbour, neighbours, key } from '../hex/index.js';
 
 const seenCache = new WeakMap();   // state → { team: seen enemies }: a turn asks the same state many times
 /** Enemy units the team sees now (no hidden information). */
@@ -93,6 +94,25 @@ function bestAttack(state, data, u, enemies) {
   return best?.cmd ?? null;
 }
 
+/**
+ * The side's tier sites its engineers can build now (D6): not built, the tier below standing; started ones first, then by
+ * tier. → [{ b: map production slot, r: build rule, started }]
+ */
+function sitesOf(state, data, team) {
+  const m = mapOf(state, data), faction = state.teams[team].faction, kind = b => slotBuilding(data, faction, b.type);
+  const standing = new Set(m.production.filter(b => b.team === team && !isCollapsed(state, b.id)).map(kind));   // a second copy of a building it has: not worth it
+  return m.production.filter(b => b.team === team && isUnbuilt(state, b.id) && tierReady(state, data, b.id) && !standing.has(kind(b)))
+    .map(b => ({ b, r: rebuildOf(state, data, b.id), started: (state.map.changes.structures[b.id].work ?? 0) > 0 }))
+    .sort((x, y) => y.started - x.started || x.b.type.localeCompare(y.b.type))
+    .filter((x, i, all) => all.findIndex(y => kind(y.b) === kind(x.b)) === i);   // one site per building (map slots can share one)
+}
+
+/** Hexes beside a site's footprint (the footprint must stay clear while it is built). */
+const siteSides = b => b.hexes.flatMap(k => neighbours(fromKey(k))).filter(h => !b.hexes.includes(key(h)));
+
+/** The site this unit should build: one it is a builder for, under way or paid for now. */
+const siteFor = (state, data, team, u) => sitesOf(state, data, team).find(x => x.r?.roles.includes(data.units.sbps[u.sbps].role) && (x.started || canAfford(state, team, x.r.cost)));
+
 /** Must this unit reach a place itself (the escorted unit, a unit named in a reach objective)? It moves before it fires. */
 function mustReach(state, data, team, id) {
   const m = state.mission && data.missions?.[state.mission.id];
@@ -125,7 +145,9 @@ export function unitCommand(state, team, data, id) {
   if (!u || u.team !== team || u.fsm.life !== 'ACTIVE' || u.fsm.action === 'EXHAUSTED' || u.kind === 'structure' || u.fsm.location === 'LOADED') return null;
   const ok = cmd => (validate(state, cmd, data) ? null : cmd), enemies = seenEnemies(state, data, team);
   if (hpShare(u, data) < w.retreat.hp_share && (u.fsm.morale !== 'NORMAL' || u.engaged)) { const c = ok({ type: 'Retreat', side: team, unit: id }); if (c) return c; }
-  const urgent = mustReach(state, data, team, id), goals = goalOf(state, data, team, u);
+  const site = siteFor(state, data, team, u);   // engineers build the next tier first (D6)
+  if (site) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: site.b.id }); if (c) return c; }
+  const urgent = mustReach(state, data, team, id), goals = site ? siteSides(site.b) : goalOf(state, data, team, u);
   const first = urgent && bestMove(state, data, u, enemies, goals, true);
   if (first) return first;
   const attack = bestAttack(state, data, u, enemies);
@@ -173,17 +195,23 @@ function* production(getState, team, data) {
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
     const power = id => { const { fire, life } = data.power[id], mix = x => (1 - armour) * x.infantry + armour * x.armour; return Math.sqrt(mix(fire) * mix(life)) / value(id); };
+    // tier sites (D6): no builder → a builder first; with one, the next site's price is kept back so the side techs up —
+    // only while its income pays for it within p.build_saving_turns (no hoarding manpower while fuel is far off)
+    const sites = sitesOf(st, data, team), builder = id => sites.some(x => x.r?.roles.includes(data.units.sbps[id].role));
+    const soon = x => Object.entries(x.r.cost).every(([r, v]) => (have[r] ?? 0) + p.build_saving_turns * (income[r] ?? 0) >= v);
+    const needBuilder = sites.length > 0 && !own.some(u => builder(u.sbps)), next = !needBuilder && sites.find(x => !x.started && soon(x));
+    const afford = id => Object.entries(priceOf(id, data)).every(([r, v]) => (have[r] ?? 0) - (next ? next.r.cost[r] ?? 0 : 0) >= v);
     let best = null, wanted = 0;   // wanted: the best score on offer, affordable or not
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
       const fighters = offers(st, data, b.id).filter(id => data.power[id] && reachable(id)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
-        if (value(id) < top * p.save_share) continue;
+        if (needBuilder ? !builder(id) : value(id) < top * p.save_share) continue;
         const score = power(id) * capture(id) * repeat(id) * kindOk(id);
         wanted = Math.max(wanted, score);
-        if (canAfford(st, team, priceOf(id, data)) && (!best || score > best.score)) best = { b, id, score };
+        if (afford(id) && (!best || score > best.score)) best = { b, id, score };
       }
     }
-    if (!best || (!st.mission && best.score < wanted * p.save_ratio)) return;   // it saves for the better unit instead of buying a lesser one; a mission's clock does not wait
+    if (!best || (!st.mission && !needBuilder && best.score < wanted * p.save_ratio)) return;   // it saves for the better unit instead of buying a lesser one; a mission's clock does not wait
     used.add(best.b.id);
     const hex = best.b.hexes.map(fromKey).flatMap(h => [0, 1, 5, 2, 4, 3].map(k => neighbour(h, (frontFacing(st, team, h) + k) % 6)))   // the front side first
       .find(h => !validate(st, { type: 'Produce', side: team, building: best.b.id, sbps: best.id, hex: h }, data));

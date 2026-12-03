@@ -49,7 +49,14 @@
           "research": [
             "captain_torch",
             "stealth_ssf_commandos_torch"
-          ]
+          ],
+          "build": {
+            "cost": {
+              "manpower": 120,
+              "fuel": 15
+            },
+            "turns": 2
+          }
         },
         "weapon_support_center_us": {
           "slot": "t2a",
@@ -70,7 +77,14 @@
             "hmg_30cal_paradrop_us",
             "m29_weasal_us"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 100,
+              "fuel": 15
+            },
+            "turns": 2
+          }
         },
         "motor_pool_us": {
           "slot": "t2b",
@@ -83,7 +97,14 @@
             "stuart_us"
           ],
           "doctrine": [],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 200,
+              "fuel": 40
+            },
+            "turns": 4
+          }
         },
         "tank_depot_us": {
           "slot": "t3",
@@ -105,7 +126,14 @@
           ],
           "research": [
             "sherman_76mm_us"
-          ]
+          ],
+          "build": {
+            "cost": {
+              "manpower": 300,
+              "fuel": 140
+            },
+            "turns": 8
+          }
         }
       }
     },
@@ -145,7 +173,14 @@
             "guastatori_ger",
             "sturmpioneer_ger"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 80,
+              "fuel": 15
+            },
+            "turns": 2
+          }
         },
         "support_armory_ger": {
           "slot": "t2a",
@@ -166,7 +201,14 @@
             "truck_2_5_ger",
             "truck_2_5_logistics_ger"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 150,
+              "fuel": 40
+            },
+            "turns": 4
+          }
         },
         "mechanized_kompanie_ger": {
           "slot": "t2b",
@@ -179,7 +221,14 @@
             "wirbelwind_ger"
           ],
           "doctrine": [],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 150,
+              "fuel": 50
+            },
+            "turns": 4
+          }
         },
         "panzer_armory_ger": {
           "slot": "t3",
@@ -201,7 +250,14 @@
           ],
           "research": [
             "tiger_boss_ger"
-          ]
+          ],
+          "build": {
+            "cost": {
+              "manpower": 300,
+              "fuel": 135
+            },
+            "turns": 6
+          }
         }
       }
     },
@@ -218,7 +274,9 @@
         "hq_ak": {
           "slot": "hq",
           "base": [
+            "halftrack_250_ak",
             "kradschutzen_motorcycle_ak",
+            "panzergrenadier_ak",
             "panzerpioneer_ak"
           ],
           "doctrine": [],
@@ -232,7 +290,6 @@
             "halftrack_7_flak_ak",
             "hmg_mg34_ak",
             "leig_75mm_ak",
-            "panzergrenadier_ak",
             "panzerjaeger_inf_ak"
           ],
           "doctrine": [
@@ -241,14 +298,20 @@
             "guastatori_ak",
             "kriegsmarine_infantry_ak"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 160,
+              "fuel": 35
+            },
+            "turns": 2
+          }
         },
         "mechanized_kompanie_ak": {
           "slot": "t2",
           "base": [
             "armored_car_8_rad_ak",
             "armored_tractor_254_ak",
-            "halftrack_250_ak",
             "halftrack_recovery_ak",
             "marder_iii_ak",
             "stug_iii_d_ak",
@@ -256,12 +319,17 @@
           ],
           "doctrine": [
             "goliath_ak",
-            "l6_40_ak",
-            "l6_40_flame_ak",
             "panzer_ii_command_ak",
             "panzer_iii_flame_ak"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 180,
+              "fuel": 50
+            },
+            "turns": 4
+          }
         },
         "heavy_weapon_kompanie_ak": {
           "slot": "t3a",
@@ -271,11 +339,20 @@
             "tiger_ak"
           ],
           "doctrine": [
-            "armored_car_8_rad_command_ak"
+            "armored_car_8_rad_command_ak",
+            "l6_40_ak",
+            "l6_40_flame_ak"
           ],
           "research": [
             "tiger_ace_torch"
-          ]
+          ],
+          "build": {
+            "cost": {
+              "manpower": 260,
+              "fuel": 65
+            },
+            "turns": 5
+          }
         },
         "panzer_kompanie_ak": {
           "slot": "t3b",
@@ -292,7 +369,14 @@
             "panzer_iv_ak",
             "panzer_iv_command_ak"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 300,
+              "fuel": 110
+            },
+            "turns": 6
+          }
         }
       }
     },
@@ -308,6 +392,7 @@
         "hq_uk": {
           "slot": "hq",
           "base": [
+            "hmg_vickers_uk",
             "sapper_uk"
           ],
           "doctrine": [],
@@ -321,7 +406,14 @@
             "tommy_uk"
           ],
           "doctrine": [],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 150,
+              "fuel": 15
+            },
+            "turns": 2
+          }
         },
         "motor_platoon_uk": {
           "slot": "t2",
@@ -330,12 +422,18 @@
             "at_gun_6pdr_uk",
             "bishop_uk",
             "cwt_15_truck_uk",
-            "hmg_vickers_uk",
             "humber_uk",
             "stuart_uk"
           ],
           "doctrine": [],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 200,
+              "fuel": 55
+            },
+            "turns": 4
+          }
         },
         "armoured_platoon_uk": {
           "slot": "t3",
@@ -350,7 +448,14 @@
           "doctrine": [
             "churchill_black_prince_uk"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 300,
+              "fuel": 110
+            },
+            "turns": 6
+          }
         }
       }
     },
@@ -366,6 +471,7 @@
         "hq_africa_uk": {
           "slot": "hq",
           "base": [
+            "hmg_vickers_africa_uk",
             "sapper_africa_uk"
           ],
           "doctrine": [],
@@ -393,7 +499,14 @@
             "ssb_africa_uk",
             "ssb_sniper_africa_uk"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 120,
+              "fuel": 15
+            },
+            "turns": 2
+          }
         },
         "motor_platoon_africa_uk": {
           "slot": "t2",
@@ -406,14 +519,20 @@
             "cwt_15_truck_repair_resupply_africa_uk",
             "cwt_lrdg_truck_africa_uk_uk",
             "hmg_commando_africa_uk",
-            "hmg_vickers_africa_uk",
             "humber_africa_uk",
             "stuart_africa_uk"
           ],
           "doctrine": [
             "canadian_heavy_infantry_africa_uk"
           ],
-          "research": []
+          "research": [],
+          "build": {
+            "cost": {
+              "manpower": 200,
+              "fuel": 55
+            },
+            "turns": 2
+          }
         },
         "armoured_platoon_africa_uk": {
           "slot": "t3",
@@ -445,14 +564,25 @@
           ],
           "research": [
             "command_churchill_africa_uk"
-          ]
+          ],
+          "build": {
+            "cost": {
+              "manpower": 300,
+              "fuel": 120
+            },
+            "turns": 6
+          }
         }
       }
     }
   },
   "place": {
     "m29_weasal_us": "weapon_support_center_us",
-    "halftrack_flame_ger": "support_armory_ger"
+    "halftrack_flame_ger": "support_armory_ger",
+    "panzergrenadier_ak": "hq_ak",
+    "halftrack_250_ak": "hq_ak",
+    "hmg_vickers_uk": "hq_uk",
+    "hmg_vickers_africa_uk": "hq_africa_uk"
   },
   "unlock": {},
   "slot_fallback": {
