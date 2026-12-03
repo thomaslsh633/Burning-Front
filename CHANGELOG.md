@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — reinforcing, machine guns, second-side bonus (2026-12-03)
+- Reinforce: a squad near your HQ buys back one lost man per turn (button in the unit tray, CoH3 price).
+- In a skirmish the side moving second starts with +40 manpower and +10 munitions.
+- The computer sets its machine guns up before the enemy arrives and turns them when they face the wrong way.
+- Afrikakorps Panzergrenadiers come from the Tier 1 building (they came from the HQ).
+
 ## rewrite — one British faction (2026-12-03)
 - British and British (North Africa) are now one faction, British Forces: the North Africa buildings, squads, battlegroups
   and research, plus the 2-pounder anti-tank gun and the Valentine. Saved games with British (North Africa) load as British.

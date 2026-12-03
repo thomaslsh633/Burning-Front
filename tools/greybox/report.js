@@ -116,10 +116,11 @@ export function ttkTable(data, criteria, { seeds = 100, attackers } = {}) {
  * turn, life = own turns the reference squads need to destroy it (each the mean over the infantry references and over the
  * armour references, and over the near, mid and far thirds of the shooter's range: fights happen at every range, and the
  * mid-range duel alone overrated close-range squads, D6). A pair that kills in half the runs or fewer counts max_turns /
- * kill rate turns (at most 3 × max_turns). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
+ * kill rate turns (at most 3 × max_turns); pinning the target in t turns counts as killing it in t × pinWeight (machine
+ * guns, 2026-12-03). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
  */
-export function powerTable(data, { targets, rows }, { seeds = 100, maxTurns = 20 } = {}) {
-  const turns = c => c.median ?? maxTurns / Math.max(c.killRate, 1 / 3);
+export function powerTable(data, { targets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity } = {}) {
+  const turns = c => Math.min(c.median ?? maxTurns / Math.max(c.killRate, 1 / 3), c.pin != null ? c.pin * pinWeight : Infinity);   // a pin counts as 1 / pinWeight of a kill
   const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band })))));
   const split = f => ({ infantry: r2(mean(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
     armour: r2(mean(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
@@ -155,7 +156,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   fs.mkdirSync(path.join(root, 'reports/greybox'), { recursive: true });
   fs.writeFileSync(path.join(root, 'reports/greybox/ttk.md'), markdown(table, criteria, seeds));
   fs.writeFileSync(path.join(root, 'reports/greybox/ttk.json'), `${JSON.stringify(table, null, 1)}\n`);
-  const squads = powerTable(data, table, { seeds, maxTurns: criteria.max_turns });
+  const squads = powerTable(data, table, { seeds, maxTurns: criteria.max_turns, pinWeight: criteria.power.pin_weight });
   fs.writeFileSync(path.join(root, 'data/generated/power.json'), `${JSON.stringify({ about: `Combat power per armed squad for the computer player's production (tools/greybox/report.js ${seeds}; never hand-edited). fire: reference squads' cost destroyed per own turn; life: own turns the reference squads need to destroy it; each vs infantry and vs armour references (data/balance/greybox.json targets).`, squads }, null, 1)}\n`);
   console.log(`ttk: ${table.rows.length} squads × ${table.targets.length} targets, ${table.rows.filter(r => r.flags.length).length} flagged, ${Number(process.hrtime.bigint() - t0) / 1e9 | 0} s`);
 }

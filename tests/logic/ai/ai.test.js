@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aiTurn, unitCommand, goalsOf, goalOf } from '../../../src/logic/ai/index.js';
+import { aiTurn, unitCommand, goalsOf, goalOf, maxRange } from '../../../src/logic/ai/index.js';
 import { createStore } from '../../../src/logic/store/index.js';
 import { startMission } from '../../../src/logic/mission/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
@@ -106,11 +106,23 @@ test('the AI plays a mirrored position the same way on both halves of a map turn
 
 test('skirmish tier sites: the AI buys an engineer and builds its T1 within a few turns', () => {
   const data = gameData(), resources = { manpower: 600, munition: 30, fuel: 40 };
-  const store = createStore(createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [], tiers: 'build',
+  const store = createStore(createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [], skirmish: true,
     teams: { blue: { faction: 'american', resources }, red: { faction: 'german', resources } } }, data), data, { rngFrom: x => createRng({ state: x }) });
   store.dispatch({ type: 'StartMatch', side: null });
   while (store.getState().match.turn <= 6) for (const cmd of aiTurn(store.getState, store.getState().match.side, data)) assert.equal(store.dispatch(cmd).error, undefined, cmd.type);
   const st = store.getState().map.changes.structures;
   assert.ok(!st.blue_t1?.unbuilt && !st.red_t1?.unbuilt, 'both T1 built');
   assert.ok(st.blue_t3?.unbuilt && st.red_t3?.unbuilt, 'T3 not yet');
+});
+
+test('machine guns: set up facing an enemy before it is in range; one set up facing away packs up; a squad near its HQ reinforces', () => {
+  const near = testMatch([{ team: 'blue', sbps: 'hmg_mg42_ger', pos: H(2, 5), facing: 3 }, { team: 'red', sbps: 'riflemen_us', pos: H(9, 5), facing: 3 },
+    { team: 'blue', sbps: 'scout_us', pos: H(6, 2) }], { mode: 'annihilation' });   // the scout spots for the gun
+  assert.ok(distance(H(2, 5), H(9, 5)) > maxRange(near.state.units.u1, near.data), 'out of range');
+  assert.deepEqual(unitCommand(near.state, 'blue', near.data, 'u1'), { type: 'Turn', side: 'blue', unit: 'u1', facing: 0 });
+  const set = tweak(near.state, 'u1', { facing: 3, fsm: { ...near.state.units.u1.fsm, stance: 'EMPLACED' } });
+  assert.deepEqual(unitCommand(set, 'blue', near.data, 'u1'), { type: 'Pack', side: 'blue', unit: 'u1' });
+  const hq = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 3) }], { mode: 'annihilation', structures: [{ id: 'hq', kind: 'hq', team: 'blue', hexes: ['2,2'] }] });
+  const hurt = tweak(hq.state, 'u1', { members: hq.state.units.u1.members.map((m, i) => (i ? m : { ...m, hp: 0 })) });
+  assert.deepEqual(unitCommand(hurt, 'blue', hq.data, 'u1'), { type: 'Reinforce', side: 'blue', unit: 'u1' });
 });

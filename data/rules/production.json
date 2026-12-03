@@ -276,7 +276,6 @@
           "base": [
             "halftrack_250_ak",
             "kradschutzen_motorcycle_ak",
-            "panzergrenadier_ak",
             "panzerpioneer_ak"
           ],
           "doctrine": [],
@@ -290,6 +289,7 @@
             "halftrack_7_flak_ak",
             "hmg_mg34_ak",
             "leig_75mm_ak",
+            "panzergrenadier_ak",
             "panzerjaeger_inf_ak"
           ],
           "doctrine": [
@@ -524,7 +524,6 @@
   "place": {
     "m29_weasal_us": "weapon_support_center_us",
     "halftrack_flame_ger": "support_armory_ger",
-    "panzergrenadier_ak": "hq_ak",
     "halftrack_250_ak": "hq_ak",
     "hmg_vickers_africa_uk": "hq_africa_uk"
   },

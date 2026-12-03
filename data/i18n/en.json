@@ -1,6 +1,9 @@
 {
   "about": "English text. Unit, weapon and upgrade names start from CoH3's English names (node tools/i18n/seed.js adds missing ones, never overwrites); edit freely.",
   "strings": {
+    "ui.act.reinforce": "Reinforce",
+    "reason.cannot_reinforce": "Cannot reinforce",
+    "reason.full_strength": "Full strength",
     "reason.needs_tier": "Build the tier below first",
     "ui.menu.opponent": "Red played by",
     "ui.menu.computer": "Computer",

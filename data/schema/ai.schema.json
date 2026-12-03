@@ -135,6 +135,10 @@
         "build_saving_turns": {
           "type": "integer",
           "minimum": 0
+        },
+        "build_hold_hexes": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false,
@@ -144,7 +148,26 @@
         "repeat",
         "team_weapon_share",
         "save_ratio",
-        "build_saving_turns"
+        "build_saving_turns",
+        "build_hold_hexes"
+      ]
+    },
+    "team_weapon": {
+      "type": "object",
+      "properties": {
+        "setup_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pack_goal_distance": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "setup_margin",
+        "pack_goal_distance"
       ]
     }
   },
@@ -154,6 +177,7 @@
     "move",
     "retreat",
     "hold_range",
-    "production"
+    "production",
+    "team_weapon"
   ]
 }

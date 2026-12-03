@@ -56,3 +56,18 @@ Humbers, which the US Stuart (turn 1) counters.
 Standing (221 matches): Afrikakorps 94 %, American 69 %, Wehrmacht 40 %, British 25 %, British Africa 21 %; 32 squads
 flagged; missions 21 / 21. Before the HQ rosters: British Africa 79, US 73, British 49, Wehrmacht 36, DAK 13. The opening
 decides: whoever fields line infantry first wins the capture race; the next lever is tier-0 squad prices and T1 prices.
+
+## 2026-12-03 — D6, plan steps 1, 3, 4, 5 (user)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Second side starts with +40 MP / +10 munitions once (SPEC v206), skirmish only | `logic/state` (`skirmish: true`), `economy.json` | first mover won ~68 % with tiers; user: temporary bonuses only | first mover 50 % of decided matches; 35 % of 31 mirrors (may overshoot — watch) |
+| Reinforcing: one lost man per order near the own HQ at the CoH3 price | `logic/lifecycle/reinforce.js`, route `Reinforce`, tray | losses were permanent, so quality leads compounded | AI reinforces after retreating |
+| AI machine guns: set up before contact, pack up when facing away, turn to the front; not under a mission hold order. Power table: a pin counts as half a kill | `logic/ai`, `tools/greybox/report.js`, `greybox.json` power.pin_weight | Vickers traded 0.03 (set up facing the wrong way, never re-aimed); duels counted kills only | Vickers 0.03 → 0.87, MG 42 0.98; Vickers power 20 → 93 |
+| Afrikakorps Panzergrenadiers made in T1, not the HQ | `production.json` `place` | line infantry on turn 2 decided the capture race (DAK 94 %) | DAK 94 % → 31 % |
+| AI keeps a tier site's price back only when a builder is near it | `logic/ai` (`build_hold_hexes`) | it held 150 MP for turns while the engineer walked | — |
+
+Standing (149 matches): British 96 %, American 63 %, Afrikakorps 31 %, Wehrmacht 10 %; 21 squads flagged; missions 21/21.
+Each AI change reorders the factions (94 % leaders: DAK → US → British). Constant: the opening capture race decides —
+the side whose HQ fields cheap capturers first (US Scouts and Pathfinders, British Vickers + Sappers) takes the resource
+points, and income snowballs; the Wehrmacht HQ offers only Pioneers and loses it (10–13 % in the last three runs).

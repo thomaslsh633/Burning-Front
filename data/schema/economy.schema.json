@@ -96,6 +96,33 @@
         "unit_price_share",
         "unit_turns"
       ]
+    },
+    "reinforce": {
+      "type": "object",
+      "properties": {
+        "range_hex": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "range_hex"
+      ]
+    },
+    "second_side_bonus": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "manpower",
+          "munition",
+          "fuel"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
     }
   },
   "additionalProperties": false,
@@ -103,7 +130,8 @@
     "capture",
     "population_cap",
     "income",
-    "upkeep"
+    "upkeep",
+    "reinforce"
   ],
   "$defs": {
     "Yield": {

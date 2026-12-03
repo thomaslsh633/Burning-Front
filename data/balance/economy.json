@@ -1,16 +1,45 @@
 {
-  "about": "Points, income, upkeep (SPEC §3, §10). Capture: the capturing squads' CoH3 capture rates add up per own turn-start tick; a step (neutralise, or capture a neutral point) needs points_per_step, at most one step per tick. Income per own turn start: base (the HQ) plus the yields of owned points whose sector links to the HQ (VPs pay nothing); a map point may set its own yield. Upkeep per own active unit: share_of_price × its manpower price, at most max_manpower; the excess ÷ excess_fuel_divisor is paid in fuel; net manpower never falls below min_net_share of gross. population_cap: the most population a side may field (sum of squad pop). research: a unit a building researches (data/rules/research.json) costs unit_price_share of its price (each resource, rounded to 5) and takes unit_turns own turns (2026-11-28 recommended values); CoH3 research upgrades keep their CoH3 cost and time.",
-  "capture": { "points_per_step": 2 },
+  "about": "Points, income, upkeep (SPEC §3, §10). Capture: the capturing squads' CoH3 capture rates add up per own turn-start tick; a step (neutralise, or capture a neutral point) needs points_per_step, at most one step per tick. Income per own turn start: base (the HQ) plus the yields of owned points whose sector links to the HQ (VPs pay nothing); a map point may set its own yield. Upkeep per own active unit: share_of_price × its manpower price, at most max_manpower; the excess ÷ excess_fuel_divisor is paid in fuel; net manpower never falls below min_net_share of gross. population_cap: the most population a side may field (sum of squad pop). research: a unit a building researches (data/rules/research.json) costs unit_price_share of its price (each resource, rounded to 5) and takes unit_turns own turns (2026-11-28 recommended values); CoH3 research upgrades keep their CoH3 cost and time. reinforce (2026-12-03, user): a squad within range_hex of its own standing HQ, not in combat, buys back one lost man per order (its action) for the squad's price ÷ its full size × the squad's CoH3 reinforce cost_ratio. second_side_bonus (SPEC v206; 2026-12-03, user: temporary only): the side moving second starts a skirmish with these resources more, once; nothing lasts beyond that.",
+  "capture": {
+    "points_per_step": 2
+  },
   "population_cap": 300,
   "income": {
-    "base": { "manpower": 60, "fuel": 5, "munition": 10 },
+    "base": {
+      "manpower": 60,
+      "fuel": 5,
+      "munition": 10
+    },
     "points": {
       "vp": {},
-      "manpower": { "manpower": 70 },
-      "fuel": { "fuel": 12, "manpower": 10 },
-      "munition": { "munition": 11, "manpower": 10 }
+      "manpower": {
+        "manpower": 70
+      },
+      "fuel": {
+        "fuel": 12,
+        "manpower": 10
+      },
+      "munition": {
+        "munition": 11,
+        "manpower": 10
+      }
     }
   },
-  "research": { "unit_price_share": 0.5, "unit_turns": 2 },
-  "upkeep": { "share_of_price": 0.02, "max_manpower": 20, "excess_fuel_divisor": 3, "min_net_share": 0.25 }
+  "research": {
+    "unit_price_share": 0.5,
+    "unit_turns": 2
+  },
+  "upkeep": {
+    "share_of_price": 0.02,
+    "max_manpower": 20,
+    "excess_fuel_divisor": 3,
+    "min_net_share": 0.25
+  },
+  "reinforce": {
+    "range_hex": 5
+  },
+  "second_side_bonus": {
+    "manpower": 40,
+    "munition": 10
+  }
 }

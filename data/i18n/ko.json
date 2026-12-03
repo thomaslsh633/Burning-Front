@@ -1,6 +1,9 @@
 {
   "about": "Korean text, the game's main language. Written by hand; a key with no Korean text falls back to English (en.json).",
   "strings": {
+    "ui.act.reinforce": "병력 보충",
+    "reason.cannot_reinforce": "보충할 수 없음",
+    "reason.full_strength": "병력 완전",
     "reason.needs_tier": "아래 단계 건물을 먼저 지으세요",
     "ui.menu.opponent": "적군 조종",
     "ui.menu.computer": "컴퓨터",

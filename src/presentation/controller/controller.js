@@ -13,6 +13,7 @@
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
 import { previewAttack, firingWeapons, arcOf } from '../../logic/combat/index.js';
+import { reinforceCost } from '../../logic/lifecycle/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { unitAt } from '../../logic/state/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock, buildingOf } from '../../logic/economy/index.js';
@@ -24,7 +25,7 @@ import { deploying } from '../../logic/mission/index.js';
 import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst } from '../../logic/vision/index.js';
 import { disk, inside, key, fromKey, distance, direction } from '../../logic/hex/index.js';
 
-const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', exit: 'Exit', unload: 'Unload' };
+const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', reinforce: 'Reinforce', exit: 'Exit', unload: 'Unload' };
 /** The unit a tap on this hex means: one standing there or garrisoned there (passengers are inside their transport). */
 const occupant = (s, h) => unitAt(s, h) ?? Object.values(s.units).find(u => u.fsm.location === 'GARRISONED' && u.pos.c === h.c && u.pos.r === h.r);
 const same = (a, b) => a && b && a.c === b.c && a.r === b.r;
@@ -281,6 +282,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (['team_weapon', 'vehicle'].includes(u.kind)) act.push(item('turn', 'tgl', 'turn', { type: 'action', id: 'turn' }, { targeted: true, ...(u.kind === 'team_weapon' ? { cat: 'emplace' } : {}) }));
     if (overwatchWeapon(u, data)) act.push(order('hold', 'Hold', 'hold'));
     if (['squad', 'team_weapon'].includes(u.kind)) act.push(order('retreat', 'Retreat', 'retreat'));
+    if (u.members.some(m => m.hp <= 0) && why({ type: 'Reinforce', unit: u.id }) !== 'cannot_reinforce') act.push(order('reinforce', 'Reinforce', 'reinforce', { cost: reinforceCost(u, data) }));
     // go inside: every building or own transport the logic would let this unit enter now
     for (const [type, field, id] of [...Object.keys(mapOf(s, data).structures).map(id => ['Garrison', 'building', id]), ...Object.keys(s.units).filter(id => id !== u.id).map(id => ['Board', 'vehicle', id])]) {
       if (!why({ type, unit: u.id, [field]: id })) act.push(item(`${type.toLowerCase()}:${id}`, 'act', type.toLowerCase(), { type: 'action', id: type.toLowerCase() }));

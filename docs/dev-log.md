@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (plan steps 1, 3, 4, 5, user)
+- Second-side start bonus (one-time, skirmish), reinforcing, AI machine guns (+ pins in the power table), DAK
+  Panzergrenadiers to T1, AI holds a site's price only with a builder near. Missions 21/21 (a mission hold order keeps
+  its guns as placed: the escort's MG 42 flank is part of its design).
+- Report: British 96, US 63, DAK 31, Wehrmacht 10 %. Factions reorder with every AI change; the opening capture race
+  and income snowball are constant. Next: the opening (HQ capturers, Wehrmacht) and income snowball; larger samples.
+
 ## 2026-12-03 (one British faction, user)
 - British + British North Africa → `british`: CoH3 `british_africa` buildings, squads, doctrines, research, plus the Italy
   squads with no Africa version (2-pdr, Valentine); `production.json` `races` / `exclude` (tools/coh3/production.js);

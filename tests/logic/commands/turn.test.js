@@ -325,6 +325,20 @@ test('Rebuild: a destroyed tier building is rebuilt by an engineer and produces 
   assert.equal(two.state.map.changes.structures.bx.hp, 500);
 });
 
+test('Reinforce: a squad near its HQ buys back one lost man at the CoH3 price; not far away, not in combat, not at full strength', () => {
+  const map = { structures: [{ id: 'hq', kind: 'hq', team: 'blue', hexes: ['2,2'] }] };
+  const { state: s0, data } = testMatch([blue('riflemen_us', H(4, 3)), blue('riflemen_us', H(9, 8)), red('grenadier_ger', H(11, 0))], map);
+  const hurt = (s, id) => tweak(s, id, { members: s.units[id].members.map((m, i) => (i >= 4 ? { ...m, hp: 0 } : m)) });
+  const s = hurt(hurt(s0, 'u1'), 'u2');
+  assert.equal(apply(s0, { type: 'Reinforce', side: 'blue', unit: 'u1' }, data, createRng(1)).error, 'full_strength');
+  assert.equal(apply(s, { type: 'Reinforce', side: 'blue', unit: 'u2' }, data, createRng(1)).error, 'too_far');
+  assert.equal(apply(tweak(s, 'u1', { engaged: true }), { type: 'Reinforce', side: 'blue', unit: 'u1' }, data, createRng(1)).error, 'engaged');
+  const r = run(s, data, { type: 'Reinforce', side: 'blue', unit: 'u1' });   // Riflemen 270 MP ÷ 6 men × 0.67 = 30 MP a man
+  assert.equal(r.state.teams.blue.resources.manpower, 600 - 30);
+  assert.equal(r.state.units.u1.members.filter(m => m.hp > 0).length, 5);
+  assert.equal(r.state.units.u1.budget.action, 0);
+});
+
 test('Tier sites (skirmish): engineers build T1 at its CoH3 price and turns, at full HP; T2 waits for a standing T1', () => {
   const map = { production: [{ id: 'b1', type: 't1', team: 'blue', hexes: ['3,3'] }, { id: 'b2', type: 't2a', team: 'blue', hexes: ['3,6'] }] };
   const { state: s0, data } = testMatch([blue('engineer_us', H(4, 4)), red('grenadier_ger', H(10, 9))], map);

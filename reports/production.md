@@ -190,7 +190,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- |
 | 250 Light Carrier ✓ | `halftrack_250_ak` | Base |
 | Kradschützen Motorcycle Team ✓ | `kradschutzen_motorcycle_ak` | Base |
-| Panzergrenadier Squad ✓ | `panzergrenadier_ak` | Base |
 | Panzerpioneer Squad ✓ | `panzerpioneer_ak` | Base |
 
 ### T1 — `infanterie_support_ak`
@@ -202,6 +201,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Flakvierling Half-track ✓ | `halftrack_7_flak_ak` | Base |
 | MG34 Team ✓ | `hmg_mg34_ak` | Base |
 | le.IG 18 Support Gun Team ✓ | `leig_75mm_ak` | Base |
+| Panzergrenadier Squad ✓ | `panzergrenadier_ak` | Base |
 | Panzerjäger Squad ✓ | `panzerjaeger_inf_ak` | Base |
 | Bersaglieri Squad ✓ | `bersaglieri_ak` | Doctrine |
 | Folgore Paratrooper Squad ✓ | `folgore_paratroopers_ak` | Doctrine |

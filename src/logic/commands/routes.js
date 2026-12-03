@@ -115,6 +115,16 @@ export const ROUTES = {
       x => status.resetMorale(x, c.target),
     ]),
   },
+  /** { unit }: buy back one lost man near the own HQ (CoH3 price); spends the action. */
+  Reinforce: {
+    unit: true,
+    validate: (s, c, d) => lifecycle.validateReinforce(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Reinforce'),
+    apply: (s, c, d) => chain(s, [
+      x => economy.pay(x, x.units[c.unit].team, lifecycle.reinforceCost(x.units[c.unit], d)),
+      x => combat.setMembers(x, c.unit, lifecycle.reinforcedMembers(x, c.unit, d)),
+      x => turn.spend(x, c.unit, { action: 1 }),
+    ]),
+  },
   Abandon: {
     unit: true,
     validate: (s, c, d) => lifecycle.validateAbandon(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Abandon'),

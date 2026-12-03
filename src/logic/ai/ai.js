@@ -8,7 +8,7 @@
 // area, attack toward an area and seen enemies; D5-2), a unit with no group holds where it stands. Weights in
 // data/balance/ai.json. It returns commands; the caller applies them (aiTurn yields one at a time on the fresh state).
 import { validate } from '../commands/index.js';
-import { previewAttack, firingWeapons } from '../combat/index.js';
+import { previewAttack, firingWeapons, arcOf } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
 import { unitValue } from '../status/index.js';
@@ -18,7 +18,7 @@ import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
 import { rebuildOf, tierReady } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
-import { distance, direction, fromKey, neighbour, neighbours, key } from '../hex/index.js';
+import { distance, direction, fromKey, neighbour, neighbours, key, arcContains } from '../hex/index.js';
 
 const seenCache = new WeakMap();   // state → { team: seen enemies }: a turn asks the same state many times
 /** Enemy units the team sees now (no hidden information). */
@@ -145,6 +145,9 @@ export function unitCommand(state, team, data, id) {
   if (!u || u.team !== team || u.fsm.life !== 'ACTIVE' || u.fsm.action === 'EXHAUSTED' || u.kind === 'structure' || u.fsm.location === 'LOADED') return null;
   const ok = cmd => (validate(state, cmd, data) ? null : cmd), enemies = seenEnemies(state, data, team);
   if (hpShare(u, data) < w.retreat.hp_share && (u.fsm.morale !== 'NORMAL' || u.engaged)) { const c = ok({ type: 'Retreat', side: team, unit: id }); if (c) return c; }
+  const re = ok({ type: 'Reinforce', side: team, unit: id });   // near its HQ with lost men: buy them back (2026-12-03)
+  if (re) return re;
+  if (validate(state, { type: 'Reinforce', side: team, unit: id }, data) === 'no_action_left') return null;   // stay to reinforce next turn
   const site = siteFor(state, data, team, u);   // engineers build the next tier first (D6)
   if (site) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: site.b.id }); if (c) return c; }
   const urgent = mustReach(state, data, team, id), goals = site ? siteSides(site.b) : goalOf(state, data, team, u);
@@ -152,17 +155,30 @@ export function unitCommand(state, team, data, id) {
   if (first) return first;
   const attack = bestAttack(state, data, u, enemies);
   if (attack) return attack;
-  if (u.kind === 'team_weapon' && u.fsm.stance === 'MOBILE') {   // set up facing the nearest enemy in range
-    const range = maxRange(u, data), near = enemies.filter(e => distance(e.pos, u.pos) <= range).sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
-    if (near) {
+  // team weapons (2026-12-03): set up facing the nearest seen enemy before it is in range (range + setup_margin); a gun set
+  // up facing away from it, or far from its goal with no enemy in sight, packs up (not under a mission hold order); it turns to the front before its turn
+  // ends (it sets up where it stops, facing its last step)
+  const tw = u.kind === 'team_weapon' && w.team_weapon, near = tw && [...enemies].sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
+  if (tw) {
+    const close = near && distance(near.pos, u.pos) <= maxRange(u, data) + tw.setup_margin;
+    if (u.fsm.stance === 'MOBILE' && close) {
       const face = direction(u.pos, near.pos), turn = face !== u.facing && ok({ type: 'Turn', side: team, unit: id, facing: face });
       if (turn) return turn;
       const set = ok({ type: 'Emplace', side: team, unit: id });
       if (set) return set;
     }
+    if (u.fsm.stance === 'EMPLACED' && orderOf(state, data, id)?.order !== 'hold') {   // a mission's hold order keeps its guns as placed
+      const gun = firingWeapons(u, data)[0], facing = gun && near && arcContains(u.pos, u.facing, arcOf(u, gun, data), near.pos);
+      const far = !near && goals?.length && Math.min(...goals.map(g => distance(g, u.pos))) > tw.pack_goal_distance;
+      if ((close && !facing) || far) { const c = ok({ type: 'Pack', side: team, unit: id }); if (c) return c; }
+    }
   }
   const move = bestMove(state, data, u, enemies, goals, urgent);
   if (move) return move;
+  if (tw && u.fsm.stance === 'MOBILE' && orderOf(state, data, id)?.order !== 'hold') {
+    const face = direction(u.pos, near?.pos ?? state.teams[enemyOf(state, team)]?.rally ?? u.pos), turn = face !== u.facing && ok({ type: 'Turn', side: team, unit: id, facing: face });
+    if (turn) return turn;
+  }
   if (enemies.some(e => distance(e.pos, u.pos) <= w.hold_range)) return ok({ type: 'Hold', side: team, unit: id });
   return null;
 }
@@ -196,10 +212,12 @@ function* production(getState, team, data) {
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
     const power = id => { const { fire, life } = data.power[id], mix = x => (1 - armour) * x.infantry + armour * x.armour; return Math.sqrt(mix(fire) * mix(life)) / value(id); };
     // tier sites (D6): no builder → a builder first; with one, the next site's price is kept back so the side techs up —
-    // only while its income pays for it within p.build_saving_turns (no hoarding manpower while fuel is far off)
+    // only while its income pays for it within p.build_saving_turns (no hoarding manpower while fuel is far off) and a
+    // builder is within build_hold_hexes of building range (no hoarding while it walks there)
     const sites = sitesOf(st, data, team), builder = id => sites.some(x => x.r?.roles.includes(data.units.sbps[id].role));
     const soon = x => Object.entries(x.r.cost).every(([r, v]) => (have[r] ?? 0) + p.build_saving_turns * (income[r] ?? 0) >= v);
-    const needBuilder = sites.length > 0 && !own.some(u => builder(u.sbps)), next = !needBuilder && sites.find(x => !x.started && soon(x));
+    const ready = x => own.some(u => builder(u.sbps) && x.b.hexes.some(k => distance(fromKey(k), u.pos) <= 2 + p.build_hold_hexes));   // a builder there by next turn
+    const needBuilder = sites.length > 0 && !own.some(u => builder(u.sbps)), next = !needBuilder && sites.find(x => !x.started && soon(x) && ready(x));
     const afford = id => Object.entries(priceOf(id, data)).every(([r, v]) => (have[r] ?? 0) - (next ? next.r.cost[r] ?? 0 : 0) >= v);
     let best = null, wanted = 0;   // wanted: the best score on offer, affordable or not
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {

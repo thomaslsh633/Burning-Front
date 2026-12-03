@@ -88,7 +88,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   (design values, confirmed 2026-11-28).
   A destroyed production building produces nothing and pauses its research; engineers rebuild it like the HQ (2026-11-28,
   recommended: T1–T2 200 MP / 20 fuel over 2 turns, T3 300 MP / 60 fuel over 3 turns, back at 50 % HP).
-- Start resources, standard: 600 MP / 10 munitions / 20 fuel; the side moving second gets +40 MP / +10 munitions once (editable in setup) (v206).
+- Start resources, standard: 600 MP / 10 munitions / 20 fuel; the side moving second gets +40 MP / +10 munitions once (editable in setup) (v206;
+  in the rewrite 2026-12-03, skirmish only, `economy.json` second_side_bonus; the user: only temporary bonuses, nothing lasting).
   Larger test presets: fuel = 7 % of funds, munitions 60 (v206).
 - Turn-start order: strikes → status → capture tick → mission (objectives, triggers; mission mode, 2026-11-30) → victory settlement → income (v59).
 
@@ -118,7 +119,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   doctrines and research exist. The HQ makes only base engineers (CoH3 combat_engineer) and recon units; mid-game and elite
   engineers (Guastatori, Fallschirmpioneers, Assault Engineers, Sturmpioneers) and its other CoH3 squads come from tier
   buildings (2026-11-28); with tiers built (2026-12-03) the HQ makes the CoH3 tier-0 squads of the user's tech trees:
-  DAK also Panzergrenadiers and the 250 light carrier, British also the Vickers MG team (North Africa version) (`production.json` `place`). Slots: US T1 Barracks, T2A Weapon
+  DAK also the 250 light carrier (its Panzergrenadiers in T1, user 2026-12-03), British also the Vickers MG team (North Africa version) (`production.json` `place`). Slots: US T1 Barracks, T2A Weapon
   Support Center, T2B Motor Pool, T3 Tank Depot · Wehrmacht T1 Infanterie Kompanie, T2A Support Armory, T2B Mechanized
   Kompanie, T3 Panzer Armory · DAK T1 Infanterie Support, T2 Mechanized Kompanie, T3A Heavy Weapon Kompanie, T3B Panzer
   Kompanie · British T1 Barracks, T2 Motor Platoon, T3 Armoured Platoon. The unit is paid at once, stands on a free hex
@@ -134,7 +135,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Paradrop (2026-11-28): squads a CoH3 paradrop call-in flies in (paratroopers, Fallschirmjäger, Folgore, commandos, the
   airborne HMG / 57 mm / pack howitzer; trait `paradrop`) are produced like the rest but land on any free hex of the map
   they can stand on (CoH3 `can_target_in_fow`), not beside the building.
-- No reinforcing while engaged (v158).
+- No reinforcing while engaged (v158). Reinforcing (2026-12-03, user): a squad or team weapon within 5 hexes of its own
+  standing HQ (`data/balance/economy.json` reinforce.range_hex) buys back one lost man per order, its action, at full HP,
+  for the squad's price ÷ its full size × its CoH3 reinforce cost_ratio (Riflemen 270 ÷ 6 × 0.67 = 30 MP).
 - Buildings at CoH3 prices; T1 builds in 1 turn, T2 / T3 in 2 with an engineer-type unit within 2 hexes; a site starts at 50 % HP and produces nothing (v140, v212).
 - Build range: engineers build everything (trench, sandbag, mine, bunker, building, emplacement) 1–2 hexes away, never on their own hex;
   a footprint may not include the engineer's hex; no overlap with buildings, units, emplacements, bunkers or points (v151, v212).
