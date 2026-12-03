@@ -16,7 +16,7 @@ import { aiTurn } from '../../src/logic/ai/index.js';
 import { createRng } from '../../src/services/rng/index.js';
 import { playMission } from './missions.js';
 
-export const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afrika_korps'];
+export const FACTIONS = ['american', 'british', 'german', 'afrika_korps'];
 
 /** One AI-vs-AI skirmish. → { blue, red, map, seed, winner, reason, turns, ms, fielded: { team: { sbps: n } }, damage / taken: { sbps: hp dealt / received }, invariants, error } */
 export function selfplayMatch(data, { blue, red, map, seed = 1, tickets = 120, maxTurns = 60 }) {

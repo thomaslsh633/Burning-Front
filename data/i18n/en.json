@@ -39,7 +39,6 @@
     "mission.test_reach.obj.keep_patrol": "Keep the patrol alive",
     "mission.test_reach.msg.reserve": "Enemy reserve moving up to the ridge!",
     "mission.test_reach.msg.mg_down": "Machine gun silenced. Ammunition coming up.",
-    "ui.faction.british_africa": "British (North Africa)",
     "ui.menu.continue": "Continue",
     "ui.menu.tap_to_start": "Tap to start",
     "ui.menu.no_storage": "Saving is off in this browser.",

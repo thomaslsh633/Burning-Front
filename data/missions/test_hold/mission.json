@@ -16,26 +16,26 @@
         "fuel": 0
       },
       "allowed": [
-        "tommy_uk",
-        "sapper_uk",
-        "hmg_vickers_uk",
-        "mortar_81mm_uk",
-        "at_gun_6pdr_uk"
+        "tommy_africa_uk",
+        "sapper_africa_uk",
+        "hmg_vickers_africa_uk",
+        "mortar_81mm_africa_uk",
+        "at_gun_6pdr_africa_uk"
       ],
       "deploy": "rear",
       "units": [
         {
-          "sbps": "tommy_uk",
+          "sbps": "tommy_africa_uk",
           "hex": "12,11",
           "facing": 0
         },
         {
-          "sbps": "tommy_uk",
+          "sbps": "tommy_africa_uk",
           "hex": "12,13",
           "facing": 0
         },
         {
-          "sbps": "hmg_vickers_uk",
+          "sbps": "hmg_vickers_africa_uk",
           "hex": "13,12",
           "facing": 0
         }

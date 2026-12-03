@@ -7,7 +7,7 @@ import { mountSettings } from './settings.js';
 import { nameOf } from './card.js';
 import { briefingModel } from './mission.js';
 
-const FACTIONS = ['american', 'british', 'british_africa', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'];
+const FACTIONS = ['american', 'british', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'];
 
 /**
  * root: the screen layer. maps: [{ id, name, cols, rows }]; missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;

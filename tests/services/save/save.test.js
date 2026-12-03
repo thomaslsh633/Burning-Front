@@ -23,3 +23,9 @@ test('save: refuses text that is not a save or comes from a newer version', () =
   assert.throws(() => deserialize('{"version":1}'), /not a save/);
   assert.throws(() => deserialize(serialize({ match: {}, units: {} }).replace(`"version":${SAVE_VERSION}`, '"version":99')), /newer/);
 });
+
+test('migrate: a version-1 save with British (North Africa) loads as the one British faction', () => {
+  const old = JSON.stringify({ version: 1, meta: {}, state: { match: {}, units: {}, teams: { blue: { faction: 'british_africa' }, red: { faction: 'german' } } } });
+  const s = deserialize(old);
+  assert.deepEqual([s.version, s.state.teams.blue.faction, s.state.teams.red.faction], [SAVE_VERSION, 'british', 'german']);
+});

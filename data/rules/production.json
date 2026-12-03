@@ -1,5 +1,5 @@
 {
-  "about": "Production per faction (2026-11-28). Each faction: `slots` (hand-edited) maps the map tier slots — hq, t1–t3, a tier split into branches with a letter (t2a, t2b) — to its CoH3 production buildings; `tier2` is its Tier 2 building (non-tank support vehicles: trucks, ambulances, medical half-tracks); `buildings` is written by `node tools/coh3/production.js` from CoH3 spawner data (as coh3stats' explorer lists it), each with three unlock lists: `base` (produced from the start), `doctrine` (unlocked by a doctrine: CoH3 battlegroup units and doctrine conversions' targets), `research` (researched in that building: heroes, heavy armour and pricier variants no CoH3 building makes, research conversions' targets). The HQ makes only base engineers and recon units; mid-game engineers come from tier buildings. Hand overrides for any squad: `place` (squad → building), `unlock` (squad → base / doctrine / research). Only squads present in the unit data are offered. `slot_fallback` (D6-3): a map slot a faction has no building for takes the first of these slots it has, so every map slot gives every faction a building whatever its tier layout (a faction without branches gets its one tier building twice on a map with t2a and t2b; one with only branches fills a plain t2 / t3 with its first branch).",
+  "about": "Production per faction (2026-11-28). Each faction: `slots` (hand-edited) maps the map tier slots — hq, t1–t3, a tier split into branches with a letter (t2a, t2b) — to its CoH3 production buildings; `tier2` is its Tier 2 building (non-tank support vehicles: trucks, ambulances, medical half-tracks); `buildings` is written by `node tools/coh3/production.js` from CoH3 spawner data (as coh3stats' explorer lists it), each with three unlock lists: `base` (produced from the start), `doctrine` (unlocked by a doctrine: CoH3 battlegroup units and doctrine conversions' targets), `research` (researched in that building: heroes, heavy armour and pricier variants no CoH3 building makes, research conversions' targets). The HQ makes only base engineers and recon units; mid-game engineers come from tier buildings. Hand overrides for any squad: `place` (squad → building), `unlock` (squad → base / doctrine / research). Only squads present in the unit data are offered. `slot_fallback` (D6-3): a map slot a faction has no building for takes the first of these slots it has, so every map slot gives every faction a building whatever its tier layout (a faction without branches gets its one tier building twice on a map with t2a and t2b; one with only branches fills a plain t2 / t3 with its first branch). British (2026-12-03, user): one faction from both CoH3 British sets (`races`): the North Africa buildings and squads, plus the Italy squads with no North Africa version (2-pounder, Valentine); `exclude` drops the Italy duplicates.",
   "factions": {
     "american": {
       "slots": {
@@ -381,85 +381,28 @@
       }
     },
     "british": {
-      "slots": {
-        "hq": "hq_uk",
-        "t1": "barracks_uk",
-        "t2": "motor_platoon_uk",
-        "t3": "armoured_platoon_uk"
-      },
-      "tier2": "motor_platoon_uk",
-      "buildings": {
-        "hq_uk": {
-          "slot": "hq",
-          "base": [
-            "hmg_vickers_uk",
-            "sapper_uk"
-          ],
-          "doctrine": [],
-          "research": []
-        },
-        "barracks_uk": {
-          "slot": "t1",
-          "base": [
-            "dingo_uk",
-            "mortar_81mm_uk",
-            "tommy_uk"
-          ],
-          "doctrine": [],
-          "research": [],
-          "build": {
-            "cost": {
-              "manpower": 150,
-              "fuel": 15
-            },
-            "turns": 2
-          }
-        },
-        "motor_platoon_uk": {
-          "slot": "t2",
-          "base": [
-            "at_gun_2pdr_uk",
-            "at_gun_6pdr_uk",
-            "bishop_uk",
-            "cwt_15_truck_uk",
-            "humber_uk",
-            "stuart_uk"
-          ],
-          "doctrine": [],
-          "research": [],
-          "build": {
-            "cost": {
-              "manpower": 200,
-              "fuel": 55
-            },
-            "turns": 4
-          }
-        },
-        "armoured_platoon_uk": {
-          "slot": "t3",
-          "base": [
-            "archer_uk",
-            "churchill_crocodile_uk",
-            "churchill_uk",
-            "guards_uk",
-            "sherman_uk",
-            "valentine_uk"
-          ],
-          "doctrine": [
-            "churchill_black_prince_uk"
-          ],
-          "research": [],
-          "build": {
-            "cost": {
-              "manpower": 300,
-              "fuel": 110
-            },
-            "turns": 6
-          }
-        }
-      }
-    },
-    "british_africa": {
+      "races": [
+        "british_africa",
+        "british"
+      ],
+      "exclude": [
+        "hmg_vickers_uk",
+        "sapper_uk",
+        "dingo_uk",
+        "mortar_81mm_uk",
+        "tommy_uk",
+        "at_gun_6pdr_uk",
+        "bishop_uk",
+        "cwt_15_truck_uk",
+        "humber_uk",
+        "stuart_uk",
+        "churchill_uk",
+        "guards_uk",
+        "sherman_uk",
+        "archer_uk",
+        "churchill_black_prince_uk",
+        "churchill_crocodile_uk"
+      ],
       "slots": {
         "hq": "hq_africa_uk",
         "t1": "barracks_africa_uk",
@@ -480,6 +423,7 @@
         "barracks_africa_uk": {
           "slot": "t1",
           "base": [
+            "at_gun_2pdr_uk",
             "commando_africa_uk",
             "dingo_africa_uk",
             "indian_africa_uk",
@@ -553,7 +497,8 @@
             "royal_engineers_tiger_ger",
             "royal_engineers_wirbelwind_ger",
             "sherman_africa_uk",
-            "sherman_firefly_africa_uk"
+            "sherman_firefly_africa_uk",
+            "valentine_uk"
           ],
           "doctrine": [
             "archer_africa_uk",
@@ -581,7 +526,6 @@
     "halftrack_flame_ger": "support_armory_ger",
     "panzergrenadier_ak": "hq_ak",
     "halftrack_250_ak": "hq_ak",
-    "hmg_vickers_uk": "hq_uk",
     "hmg_vickers_africa_uk": "hq_africa_uk"
   },
   "unlock": {},

@@ -22,6 +22,8 @@
           "tier2": {
             "$ref": "types.schema.json#/$defs/Id"
           },
+          "races": { "description": "CoH3 races this faction's squads come from (default: its own name)", "type": "array", "items": { "type": "string", "vocab": "coh3_race" } },
+          "exclude": { "description": "squads not produced (another race's version is)", "$ref": "#/$defs/Ids" },
           "buildings": {
             "type": "object",
             "additionalProperties": {

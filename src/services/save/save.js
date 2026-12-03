@@ -1,9 +1,12 @@
 // Saves: a whole GameState as JSON with a version number; older versions are migrated step by step on load. Slots live in
 // services/storage. The v214 game's coh1944.* saves are a different game and are not read.
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
-/** version n → n + 1, one function per step (none yet). */
-const MIGRATIONS = {};
+/** version n → n + 1, one function per step. */
+const MIGRATIONS = {
+  // 2026-12-03: British and British (North Africa) are one faction, `british`
+  1: s => ({ ...s, version: 2, state: { ...s.state, teams: Object.fromEntries(Object.entries(s.state.teams ?? {}).map(([t, v]) => [t, v.faction === 'british_africa' ? { ...v, faction: 'british' } : v])) } }),
+};
 
 export const serialize = (state, meta = {}) => JSON.stringify({ version: SAVE_VERSION, meta, state });
 

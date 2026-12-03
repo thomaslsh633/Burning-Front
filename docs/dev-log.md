@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-03 (one British faction, user)
+- British + British North Africa → `british`: CoH3 `british_africa` buildings, squads, doctrines, research, plus the Italy
+  squads with no Africa version (2-pdr, Valentine); `production.json` `races` / `exclude` (tools/coh3/production.js);
+  save migration v1 → v2; menu, colours, self-play four factions; Hold the Village on Africa squads.
+- Report (149 matches): DAK 94 %, US 60 %, Wehrmacht 31 %, British 15 %; first mover 72 % of 32 mirrors (was 59–66 % with
+  tiers: check whether building tiers gave the first mover an edge).
+
 ## 2026-12-03 (D6: tech tiers)
 - **Done (user request):** skirmish tier buildings start as sites engineers build (CoH3 price, build time in turns, tier
   order); AI buys a builder, keeps back the next site's price while income pays it within 3 turns, one site per building;

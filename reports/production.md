@@ -260,46 +260,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 ## british
 
-### HQ — `hq_uk`
-
-| Unit | Id | Unlock |
-| --- | --- | --- |
-| — ✓ | `hmg_vickers_uk` | Base |
-| — ✓ | `sapper_uk` | Base |
-
-### T1 — `barracks_uk`
-
-| Unit | Id | Unlock |
-| --- | --- | --- |
-| — ✓ | `dingo_uk` | Base |
-| — ✓ | `mortar_81mm_uk` | Base |
-| — ✓ | `tommy_uk` | Base |
-
-### T2 — `motor_platoon_uk` (Tier 2: support vehicles)
-
-| Unit | Id | Unlock |
-| --- | --- | --- |
-| — ✓ | `at_gun_2pdr_uk` | Base |
-| — ✓ | `at_gun_6pdr_uk` | Base |
-| — ✓ | `bishop_uk` | Base |
-| — ✓ | `cwt_15_truck_uk` | Base |
-| — ✓ | `humber_uk` | Base |
-| — ✓ | `stuart_uk` | Base |
-
-### T3 — `armoured_platoon_uk`
-
-| Unit | Id | Unlock |
-| --- | --- | --- |
-| — ✓ | `archer_uk` | Base |
-| — ✓ | `churchill_crocodile_uk` | Base |
-| — ✓ | `churchill_uk` | Base |
-| — ✓ | `guards_uk` | Base |
-| — ✓ | `sherman_uk` | Base |
-| — ✓ | `valentine_uk` | Base |
-| — ✓ | `churchill_black_prince_uk` | Doctrine |
-
-## british_africa
-
 ### HQ — `hq_africa_uk`
 
 | Unit | Id | Unlock |
@@ -311,6 +271,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
+| — ✓ | `at_gun_2pdr_uk` | Base |
 | Commando Section ✓ | `commando_africa_uk` | Base |
 | Dingo Light Scout Car ✓ | `dingo_africa_uk` | Base |
 | — ✓ | `indian_africa_uk` | Base |
@@ -365,19 +326,11 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Wirbelwind Flakpanzer ✓ | `royal_engineers_wirbelwind_ger` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_africa_uk` | Base |
 | Sherman VC Firefly Tank Destroyer ✓ | `sherman_firefly_africa_uk` | Base |
+| — ✓ | `valentine_uk` | Base |
 | Archer Tank Destroyer ✓ | `archer_africa_uk` | Doctrine |
 | — ✓ | `churchill_75mm_africa_uk` | Doctrine |
 | Churchill ARV ✓ | `churchill_arv_africa_uk` | Doctrine |
 | Churchill Black Prince Heavy Tank ✓ | `churchill_black_prince_africa_uk` | Doctrine |
 | Churchill Crocodile Heavy Tank ✓ | `churchill_crocodile_africa_uk` | Doctrine |
 | — ✓ | `command_churchill_africa_uk` | Research |
-
-### Field conversions (made from another unit, not in a building)
-
-| From | To | Cost | Unlock |
-| --- | --- | --- | --- |
-| Crusader II Medium Tank ✓ (`crusader_africa_uk`) | Crusader III Medium Tank ✓ (`crusader_57mm_africa_uk`) | 45 mun | Base |
-| CMP 15cwt Truck ✓ (`cwt_15_truck_africa_uk`) | CMP 15cwt Anti-air Truck ✓ (`cwt_15_quad_mount_africa_uk`) | 60 mun | Base |
-| CMP 15cwt Truck ✓ (`cwt_15_truck_africa_uk`) | CMP 15cwt Medical Truck ✓ (`cwt_15_truck_medical_africa_uk`) | 60 mun | Base |
-| 30cwt LRDG Truck ✓ (`cwt_lrdg_truck_africa_uk_uk`) | 2-pounder LRDG Truck ✓ (`cwt_lrdg_truck_2pdr_africa_uk`) | 30 mun | Doctrine (special_missions) |
 

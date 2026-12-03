@@ -132,19 +132,6 @@
       }
     },
     "british": {
-      "barracks_uk": {
-        "rifle_grenade_tommy_uk": {
-          "unlocks": "upgrade",
-          "cost": {
-            "manpower": 100,
-            "fuel": 15
-          },
-          "turns": 3,
-          "coh3_ref": "upgrade/british/research/barracks/rifle_grenade_tommy_uk"
-        }
-      }
-    },
-    "british_africa": {
       "barracks_africa_uk": {
         "rifle_grenade_tommy_uk": {
           "unlocks": "upgrade",

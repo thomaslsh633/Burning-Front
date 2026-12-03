@@ -13,8 +13,8 @@ import { createMatch } from '../../src/logic/state/index.js';
 import { playTurn } from './player.js';
 import { createRng } from '../../src/services/rng/index.js';
 
-export const PAIRS = [['american', 'german'], ['german', 'british_africa'], ['afrika_korps', 'american'], ['british', 'afrika_korps'],
-  ['british_africa', 'german'], ['american', 'british']];
+export const PAIRS = [['american', 'german'], ['german', 'british'], ['afrika_korps', 'american'], ['british', 'afrika_korps'],
+  ['british', 'german'], ['american', 'british']];
 
 /** A whole match. → { blue, red, winner, reason, turns, produced, destroyed, commands, refused, invariants, error } */
 export function playMatch(data, [blue, red], { seed = 1, map = 'greybox', tickets = 120, maxTurns = 60 } = {}) {

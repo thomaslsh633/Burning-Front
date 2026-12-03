@@ -118,7 +118,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   doctrines and research exist. The HQ makes only base engineers (CoH3 combat_engineer) and recon units; mid-game and elite
   engineers (Guastatori, Fallschirmpioneers, Assault Engineers, Sturmpioneers) and its other CoH3 squads come from tier
   buildings (2026-11-28); with tiers built (2026-12-03) the HQ makes the CoH3 tier-0 squads of the user's tech trees:
-  DAK also Panzergrenadiers and the 250 light carrier, British also the Vickers MG team (`production.json` `place`). Slots: US T1 Barracks, T2A Weapon
+  DAK also Panzergrenadiers and the 250 light carrier, British also the Vickers MG team (North Africa version) (`production.json` `place`). Slots: US T1 Barracks, T2A Weapon
   Support Center, T2B Motor Pool, T3 Tank Depot · Wehrmacht T1 Infanterie Kompanie, T2A Support Armory, T2B Mechanized
   Kompanie, T3 Panzer Armory · DAK T1 Infanterie Support, T2 Mechanized Kompanie, T3A Heavy Weapon Kompanie, T3B Panzer
   Kompanie · British T1 Barracks, T2 Motor Platoon, T3 Armoured Platoon. The unit is paid at once, stands on a free hex
@@ -316,8 +316,10 @@ Confirmed 2026-11-25 (rewrite):
 - Numbers are whole wherever possible (rounded): shots, damage per shot, HP, cost. Small arms pick a whole damage per shot
   and whole shots together (Kar98k: 5 / 4 / 4 shots at 5; Garand: 13 / 9 / 7 at 3); single-shot damage is rounded
   (57 mm AT 202 / 201 / 199). Only ratios (accuracy, multipliers) keep two decimals.
-- Factions and data sets: Wehrmacht, US Forces, Afrikakorps from their CoH3 sets; British Forces use CoH3 `british_africa`
-  in North Africa and CoH3 `british` in Italy (`data/rules/roster.json`).
+- Factions and data sets: Wehrmacht, US Forces, Afrikakorps from their CoH3 sets. British Forces are one faction
+  (2026-12-03, user; was British and British North Africa): CoH3 `british_africa`'s buildings, squads, doctrines and
+  research, plus the CoH3 `british` (Italy) squads with no North Africa version — 2-pounder AT gun, Valentine
+  (`production.json` `races`, `exclude` drops the Italy duplicates). Saves from before load as British.
 - Roster: units CoH3 produces, builds, spawns by upgrade or calls in, plus units restored from v214 (Fallschirmjäger,
   Fallschirmpioniere, medical half-track, Stummel, recovery vehicle, medical truck; US ambulance, recovery vehicle, 6×6 truck).
   British North Africa: every CoH3 `british_africa` squad (73), incl. Indian infantry, SAS, Commandos, Crusader 57 mm, Priest.

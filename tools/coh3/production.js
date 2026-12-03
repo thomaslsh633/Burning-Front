@@ -38,6 +38,7 @@ export const UNLOCKS = ['base', 'doctrine', 'research'];
  */
 export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }, conversions = []) {
   const convTo = Object.fromEntries(conversions.map(c => [c.to, c]));
+  const factionOf = race => Object.keys(factions).find(k => (factions[k].races ?? [k]).includes(race));   // a faction may draw on several CoH3 races
   const home = {}, out = {};
   for (const [race, f] of Object.entries(factions)) {
     out[race] = {};
@@ -49,8 +50,8 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
   // battlegroup units: only called in by an ability, or only named on coh3stats (CoH3's battlegroup-requirement flag also
   // marks base squads such as Scouts and the M3, so it is not used); heroes are research
   const doctrineUnit = u => ['called_in', 'coh3stats'].includes(u.source) && !u.hero;
-  for (const [race, r] of Object.entries(rosterOut)) {
-    const f = factions[race];
+  for (const [race, r0] of Object.entries(rosterOut)) {
+    const f = factions[factionOf(race)], r = { ...r0, units: r0.units.filter(u => !(f?.exclude ?? []).includes(u.id)) };
     const slots = f ? Object.entries(f.slots).filter(([k]) => k !== 'hq').map(([k, b]) => ({ tier: Number(k[1]), b })) : [];
     const candidates = slots.map(x => x.b);
     const inTier = u => { const t = Math.min(3, Number(u.tags.find(x => /^tier\d$/.test(x))?.[4] ?? 0)); const l = slots.filter(x => x.tier === t).map(x => x.b); return l.length ? l : candidates; };
@@ -69,7 +70,7 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
       // affinity: mean over the building's base squads; same category (infantry / team weapons / vehicles) first, then shared squad
       // types (support vehicles moved to Tier 2 do not count: they say nothing about what a building makes)
       const score = b => {
-        const own = out[race][b].base.filter(id => !isSupportVehicle(byId[id]));
+        const own = out[factionOf(race)][b].base.filter(id => !isSupportVehicle(byId[id]));
         return own.reduce((sum, id) => sum + (byId[id].category === u.category ? 10 : 0) + u.tags.filter(t => byId[id].tagSet.has(t)).length, 0) / (own.length || 1);
       };
       const b = place[u.id] ?? (support || inTier(u).reduce((x, c) => (score(c) > score(x) ? c : x)));

@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — one British faction (2026-12-03)
+- British and British (North Africa) are now one faction, British Forces: the North Africa buildings, squads, battlegroups
+  and research, plus the 2-pounder anti-tank gun and the Valentine. Saved games with British (North Africa) load as British.
+- Hold the Village uses the North Africa versions of its British squads.
+
 ## rewrite — tech tiers (2026-12-03)
 - A skirmish starts with only your HQ: engineers build each tier building on its marked site (dashed outline) at its
   CoH3 price and build time, Tier 1 before Tier 2 before Tier 3. The computer does the same.
