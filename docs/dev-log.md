@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2 infantry rework plan)
+- User: reuse the previous infantry model to find its flaws and plan an improved one from reference images (body and
+  clothes clearly apart, class identifiable at a glance, a real person up close). v214 soldiers rendered close up and
+  at map size; the CC0 base man rendered through our engine. `docs/character-plan.md` reworked: layers (CC0 rigged
+  body, skinned garments, headgear, gear, weapon, pose), §8 v214 flaws → fixes, §9 base body, §10 rules from the
+  references, §11 gates; steps D7-2b…h.
+- Next: user decisions §7.3 (free retuned vs paid Regular body) and §7.4 (bust portrait on the unit card); then D7-2b.
+
 ## 2026-12-03 (D7-2b reset: procedural figure dropped)
 - User: discard the human model and roll back; consider an existing model from the market. Removed `rig.js`, its test,
   `data/art/body.json`, `poses.json` and their schemas, and `Mesh.surface` (only the figure used it). Kept: the bake

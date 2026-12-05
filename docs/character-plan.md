@@ -1,9 +1,10 @@
-# Character models and small arms — production plan (D7-2, 2026-12-03)
+# Character models and small arms — production plan (D7-2, 2026-12-03; infantry rework 2026-12-05)
 
 How the infantry figures are built: one shared skeleton, gear layers that tell faction and role apart, a pose set that
 works for any weapon of a handling class, and the small arms. Rules from `docs/art-direction.md` (§4.2 every member drawn
 at true scale, §5.1 one bake rig, §5.2 infantry 8 directions, §5.5 animation budgets) apply; v214's soldier rig
-(`legacy/js/0390_17e_models-6-…`, `0400_…`) is the reference, not code to copy.
+(`legacy/js/0380_…`, `0390_17e_models-6-…`) is the reference, not code to copy; §8 lists its flaws and how this plan
+fixes each.
 
 ## 1. What the figures must show
 
@@ -18,12 +19,13 @@ at true scale, §5.1 one bake rig, §5.2 infantry 8 directions, §5.5 animation 
 
 | Layer | What it is | Where it lives |
 | --- | --- | --- |
-| **Skeleton** | one rig for every soldier: 15 joints (pelvis, spine, chest, neck, head, shoulders, elbows, hands, hips, knees, feet), proportions of a 1.75 m man; legs and arms solved by two-bone IK from targets (feet, hands, elbow / knee hints) | `presentation/models/rig.js` |
-| **Base body** | one continuous surface on the skeleton: muscle and bone volumes smooth-blended (signed distances), so shoulders, hips, neck and joints flow without seams; no faction detail | `rig.js` |
-| **Outfit** | the faction and branch look: uniform colours (jacket, trousers, webbing, boots), headgear mesh, leggings / gaiters, smock or not | `data/art/outfits.json` + headgear builders |
-| **Gear** | role items added to an outfit: pack, ammo pouches, radio, mine detector, satchel, rocket bag, binoculars, officer cap, medic armband | `data/art/outfits.json` (`gear` per soldier type) + gear builders |
+| **Skeleton** | the base model's 65-bone humanoid rig (pelvis, 3 spine, neck, head, clavicles, arms, hands with fingers, legs, feet, toes); hands and feet placed by two-bone IK from targets (§3), other bones from key poses / clips | `presentation/models/skin.js` (skinning, IK), `data/art/figure/` (rig) |
+| **Body** | an existing CC0 rigged human (§9), retuned to a normal build by per-bone scale; skin colours sampled from its texture into vertex colours at import; only face, neck, ears and hands are ever seen | `data/art/figure/` (imported mesh), `data/art/body.json` (build, per-man variation) |
+| **Garments** | each garment its own skinned mesh around the body with real thickness, ease and hems (§10.1): shirt collar, jacket / tunic / smock, trousers, leggings / puttees / jackboots, boots; body triangles a garment covers are dropped | `presentation/models/garment.js` + `data/art/outfits.json` |
+| **Headgear** | rigid on the head bone, 1 cm off the scalp, with rim thickness and chinstrap: M1, M40 Stahlhelm, Brodie, FJ helmet, M43 / field cap, beret, cap comforter, slouch hat, pagri, officer cap | headgear builders + `data/art/outfits.json` |
+| **Gear** | rigid items on a bone, sitting on the garment surface: belt and pouches, suspenders / Y-straps / webbing, packs, radio, bandolier, ammo box, mortar tube, flamethrower tanks, shovel, binoculars, holster, medic bag and armband | gear builders + `data/art/outfits.json` (kit per class) |
 | **Weapon** | a small-arm mesh with its anchor points (§4.1), held by the pose | `data/art/small-arms.json` + weapon builders |
-| **Pose** | joint targets for one moment of one action, written against the weapon's anchors, not a specific weapon | `data/art/poses.json` |
+| **Pose** | joint targets / bone rotations for one moment of one action, written against the weapon's anchors | `data/art/poses.json` (key poses) + imported clips |
 
 A figure is **outfit + gear + weapon + pose + direction**; the soldier type (CoH3 entity) picks the outfit, gear and
 weapon (`data/art/infantry.json`: entity → { outfit, gear[], weapon }); the game state picks the pose.
@@ -118,11 +120,14 @@ officer cap, medic armband, flamethrower tank, ammo box). Desert outfits get the
 | Step | Delivers | Check |
 | --- | --- | --- |
 | **D7-2a Bake engine** ✅ 2026-12-03 | a z-buffer bake engine shared by figures and vehicles (the painter's sort of D7-1 cannot order many small limbs): lit per Rig A, ambient occlusion, rim, contact shadow; port of v214's renderer, cleaned of its version layers | the D7-1 tanks bake through it unchanged; a test cube's faces sort correctly at all 24 / 8 directions |
-| **D7-2b Skeleton and base body** ↺ reset 2026-12-03: the hand-built procedural figure (rig.js, body.json, poses.json) was dropped (user); next: an existing rigged human model and its animation clips instead (candidate: Quaternius Universal Base Characters + Universal Animation Library, CC0, one 65-bone humanoid skeleton) | `rig.js`: joints, proportions, two-bone IK, base body volumes; 8-direction bake | a neutral figure in **ready** and **walk** at 8 directions; feet on the ground in every frame; one connected surface (body, and the finer head laid over it) |
-| **D7-2c Pose set** | `data/art/poses.json`: the 25 poses of §3.2 against anchors; schema | every pose with a reference rifle, tube, pistol and flamethrower: hands on anchors (test: hand-to-anchor distance < 2 cm) |
-| **D7-2d Small arms** | weapon builders and `data/art/small-arms.json` (anchors, length, which weapon ids use it) | every weapon id of every produced squad maps to a model (test); silhouette groups apart at 12 dp (screenshot sheet) |
-| **D7-2e Outfits and gear** | headgear and gear builders, `data/art/outfits.json`, `data/art/infantry.json` (entity → outfit, gear, weapon) | every produced soldier type has an outfit (test); a faction sheet per faction for review |
-| **D7-2f Squads on the map** | one figure per living member in a formation per class (§4.2), poses from state and events (animator), crew around team weapons, death to casualty figure | a rifle squad loses a man and shows one figure fewer; frame budget on test32; memory: figure frames baked on demand with a cache cap (~600 frames ≈ 6 MB) |
+| ~~D7-2b procedural body~~ ↺ dropped 2026-12-03 (user) | — | — |
+| **D7-2b Body import** | `tools/import-figure.js`: glTF → `data/art/figure/` (positions, normals, 4 bone weights per vertex, bone tree, bind matrices, vertex colours sampled from the albedo texture); licence file; `Mesh` takes vertex colours | test: the skinned bind pose reproduces the glTF positions within 1 mm; 1.75 m tall; close-up sheet |
+| **D7-2c Skinning, build, IK** | `skin.js`: pose → skinned body mesh; two-bone IK on the 65-bone rig; `body.json`: per-bone scale to a normal build (§9) and per-man variation (height ±3 cm, build, skin tone, stubble) | front / side silhouette vs the anatomy reference within 1.5 cm (the 2026-12-03 measuring tools); IK targets reached < 1 cm; ≤ 60 ms per figure |
+| **D7-2d Garments** | `garment.js` (§10.1): US M41 jacket + trousers + leggings + boots; German M40 tunic + trousers + jackboots; British battledress / khaki drill + puttees | **separation gate** (§11.1); close-up sheet next to the references |
+| **D7-2e Headgear, gear, class kits** | headgear and gear builders; `data/art/outfits.json` (outfits, kits per class, §5, §10.2), `data/art/infantry.json` (entity → outfit, kit, weapon) | **identity gate** (§11.2): class sheet per faction at the closest and default zoom; every produced soldier type has an outfit (test) |
+| **D7-2f Poses** | `data/art/poses.json`: the 25 poses of §3.2 (clips where the library has them, key poses via IK otherwise), v214's crew and kneel poses as the checklist | hands on anchors < 2 cm with a reference rifle, tube, pistol, flamethrower; no limb through a limb or the ground (test) |
+| **D7-2g Small arms** | weapon builders and `data/art/small-arms.json` (anchors, length, weapon ids) | every weapon id of every produced squad maps to a model (test); silhouette groups apart at 12 dp (sheet) |
+| **D7-2h Squads on the map** | one figure per living member in a formation per class (§4.2), poses from state and events (animator), crew around team weapons, death to casualty figure | a rifle squad loses a man and shows one figure fewer; frame budget on test32; figure frames baked on demand with a cache cap (~600 frames ≈ 6 MB) |
 
 Data a designer tunes (poses, outfit colours, gear per soldier type, weapon anchors) goes in `data/art/`; builders (mesh
 shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` where it decides something new.
@@ -132,3 +137,100 @@ shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` whe
 1. ~~Bake engine~~ decided 2026-12-03 (user): port v214's renderer, with a more natural human figure than v214's.
 2. **Vehicle crews** (commanders in hatches, gun crews on open vehicles): left out for now (2026-12-03); the pose set has
    room for **hatch** and **seated** later.
+3. **Base body** (2026-12-05, user): the free CC0 "Superhero" man retuned by bone scale (§9; recommended to try first),
+   or the paid "Regular" man from the same kit (Source version; same rig, normal build out of the box).
+4. **Close view** (2026-12-05, user): at the closest map zoom a man is 56 px and his face ~7 px, so a face only reads in
+   a close view. Proposal: a bust portrait baked from the same figure (3/4 view, ~160 px) on the expanded unit card.
+
+## 8. The v214 infantry model: what was wrong, what it fixes to
+
+Rendered close up and at map size (2026-12-05, `us_garand_stand`, `de_k98_stand`, para, FJ kneel, BAR walk, Jäger aim,
+radio): each body part is one 8-sided tapered tube (`v7Limb` lathe) coloured per garment.
+
+| v214 flaw | Why it reads wrong | Fix in this plan |
+| --- | --- | --- |
+| Clothes are colour on the body tubes: no thickness, no hem, nothing overlaps | jacket, trousers and boots clump into one mass; only colour edges separate them | garments are their own meshes with ease and hems (§10.1); the body under them is removed |
+| 8-sided faceted limbs, angular shoulders, hips and knees | robot / mannequin | a real body mesh (~14k triangles) with smooth normals; cloth sweeps of 16–24 sides |
+| Blank face slab, no neck, helmet sits on the face | mannequin up close | modelled face, ears, neck from the base model; helmet 1 cm off the scalp with a brim shadow |
+| Hands are blocks, the rifle floats past them | puppet | the base model's hands with fingers, curled on the weapon's grip / fore anchors by pose |
+| Pouches and packs are boxes off the body; Y-straps are hairlines; the canteen hangs in air | gear does not belong to the man | gear sits on the garment surface (gap < 5 mm), straps 2.5–4 cm wide with thickness, buckles as one value step |
+| Line, para, Jäger and pioneer differ only in small details; at map size only the faction colour reads | class not identifiable | one primary silhouette marker per class (headgear or back load) plus a secondary chest / leg marker (§10.2) |
+| Every man the same height, face and stance; feet planted symmetrically | clones, posed dolls | per-man variation and a relaxed asymmetric stance (weight on one leg, head turned a few degrees) |
+| Kneel: thigh passes through the calf, boot through the ground | broken at close range | IK with joint limits; a pose test for limb and ground intersections |
+
+**Kept from v214:** the figure key grammar (`nation_weapon_pose_options`: `us_carbine_walk_para+radio`), its outfit
+options (para, FJ, camo, Jäger, officer, radio, rocket, satchel, light), its pose catalogue (including crew, kneel,
+loader and ride poses) as the checklist for §3.2, and its palette (v107: US one khaki family, German field grey one
+value step darker).
+
+## 9. Base body: the CC0 rigged human
+
+Quaternius *Universal Base Characters* (free version: "Superhero" male and female, glTF, ~14k triangles, 65 bones,
+modelled eyes, brows, lips and ears) and *Universal Animation Library* (free: 43 clips on the same rig: idle, walk, jog,
+sprint, crouch, crouch walk, roll, hit, death, pistol aim / shoot / reload). Both CC0 (licence kept in
+`data/art/figure/LICENSE`); geometry and weights only are shipped, textures are sampled into vertex colours at import.
+
+Rendered through our engine (bind pose, 2026-12-05): a believable face; the build is heroic (V torso, big arms, small
+head ~1/8.5 of height). Retune by per-bone scale in `body.json`: clavicle / chest width −12 %, upper arm and forearm
+girth −15 %, head +6 % (to 1/7.5), neck girth +5 %. If that still reads heroic, decision §7.3.
+
+Free clips cover locomotion, crouch, hit and death; rifle aim, kneel-aim, prone, throw, crew and carry poses are made
+as key poses by IK on the same rig (§3.2).
+
+## 10. Rules for a real soldier (from the reference images, 2026-12-05)
+
+References: a stylised-realistic US infantryman turnaround, CoH3 soldier portraits (US, German, British, Italian,
+Afrikakorps), CoH3 British and Gebirgsjäger turnarounds, a CoH3 American rifleman. They are studied for principles and
+for the real 1940–45 uniforms and kit they show; faces, insignia art and decals are not copied.
+
+### 10.1 Body and clothes apart (condition 1)
+
+- **Thickness and ease:** a garment is a sweep of rings around the bone, each ring the convex hull of the body's cross
+  section plus ease (shirt 0.5 cm, jacket / tunic 1.5–3 cm, trousers 2–4 cm, baggy at thigh and knee): cloth bridges
+  over muscle grooves instead of following them.
+- **Overlaps with a step:** jacket skirt over the trouser waist by 10–15 cm; sleeve cuff over the wrist; trousers
+  bloused over leggings / boot tops; collar standing 1–1.5 cm off the neck. Every hem is a band with its own thickness
+  (1–1.5 cm) so a ledge and a shadow line show at the closest zoom.
+- **Folds where cloth bends:** elbow, knee, crotch, waist under the belt, bloused hem; low-frequency, 2–4 folds each.
+- **Materials and values apart:** cloth matte with weave noise, webbing / leather one value step darker with a faint
+  sheen, steel helmet satin with one highlight band, skin warm; neighbouring garments differ by ≥ 8 L* (US: jacket
+  lighter than trousers, canvas leggings lighter again; German: tunic and trousers close, jackboots near black).
+- **Gear on top, not in:** straps follow the jacket surface + 4 mm; pouches touch the belt; packs touch the back.
+
+### 10.2 Class at a glance (condition 2)
+
+Read order at map size: **headgear silhouette → back load → chest load → lower legs → colour.**
+
+| Class | Primary marker (silhouette) | Secondary marker |
+| --- | --- | --- |
+| Rifleman (line) | faction helmet (M1 bowl / M40 flared skirt / Brodie flat brim) | rifle pouches on the belt, small pack |
+| MG gunner / crew | ammo box in hand or MG on the shoulder | ammunition belt across the chest |
+| Mortar crew | tube or base plate on the back | carrying bags |
+| AT team | tube (Bazooka / Panzerschreck / PIAT) on the shoulder | rocket bag on the back |
+| Engineer / pioneer | shovel and satchel on the back, mine detector in hand | tool roll, satchel charge |
+| Medic | white helmet / armband with red cross (the only bright mark allowed) | medic bag at the hip |
+| Radio operator | box radio on the back with a short whip (infantry only) | handset cord |
+| Officer / commander | peaked or soft cap instead of a helmet | holster, binoculars, map case |
+| Sniper | hood / face veil, camouflage smock | scoped rifle |
+| Paratrooper / FJ | jump helmet (FJ: rimless) and smock | bulging leg pockets, A-yoke |
+| Jäger / mountain | M43 cap, rucksack with rope | puttees, ice axe |
+| Elite / special (SAS, commando, Ranger) | beret or cap comforter | extra webbing, scarf |
+| Desert (DAK, 8th Army) | sand helmet / pith or slouch hat | shorts or bare forearms, high socks |
+
+### 10.3 A real person, not a mannequin (condition 3)
+
+- Proportions of a 1.75 m man, head 1/7.5; visible neck, ears and jaw under the helmet; the helmet brim throws a shadow
+  band over the eyes (as in every portrait reference).
+- Skin with warm and cool variation, darker jaw (stubble), dirt toward the lower legs (Rig A ground dirt).
+- Relaxed, asymmetric stance; hands curled on the weapon; shoulders slightly forward under the load.
+- No clones: per-man height, build, skin tone and stubble from the member's seed; gear offsets ±1–2 cm.
+
+## 11. Gates
+
+1. **Separation:** in a material-id render of every pose × 8 directions, body pixels appear only in skin regions
+   (face, neck, ears, hands, desert forearms / knees); every garment boundary shows a hem step ≥ 1 cm or a value step
+   ≥ 8 L*; no gear floats (gap < 5 mm) or sinks into cloth.
+2. **Identity:** a class sheet per faction at the closest (28 dp) and default (12 dp) zoom; each class's primary marker
+   is visible in ≥ 6 of 8 directions; user review.
+3. **Real person:** close-up sheet (bust 3/4 at ~400 px, full body ~500 px, closest zoom 56 px) beside the references;
+   silhouette within 1.5 cm of the anatomy reference; a squad of 6 shows no two identical men; user review.
