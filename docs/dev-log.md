@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2f arms after miniatures)
+- **Fixed (user: the arms look odd, follow WW2 3D miniatures):** compared with Commons photos of plastic WW2 miniatures,
+  a Bolt Action table and a 1942 photo of a kneeling Garand rifleman (scratch). Cause one: the kit's arm is short
+  (joint to joint 0.24 + 0.23 m, span 1.73 m at 1.75 m tall; men average 1.03 × height), so the support arm locked
+  straight; `body.json` build lengthens the upper arm 12 % and the forearm 5 % (span 1.81 m) and garments now take the
+  bones' length scale (`poseBones` `B`), so sleeves stretch with the arm. Cause two: pose data; elbows now bend toward
+  the miniatures' places (trigger elbow out, support elbow under the weapon, on the knee when kneeling), less torso
+  twist (~30°), head up on the stock, ready is port arms, free arms hang close, fingers curled 85°.
+- **Next:** the remaining poses (walk, run, throw, crew …).
+
 ## 2026-12-05 (D7-2f poses, first slice)
 - **Done:** `presentation/models/poses.js` `poseFor` and `data/art/poses.json`: 8 static key poses (ready, aim-stand,
   aim-kneel, aim-prone, hip-fire, crouch, prone-cover, dead) for the handling classes L / T / P / F with stand-in

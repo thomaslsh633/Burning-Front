@@ -21,7 +21,7 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap 
   const outfit = wardrobe.outfits[id];
   if (!outfit) throw new Error(`no outfit ${id}`);
   const M = new Mesh(), girth = man?.girth ?? 1, X = poseBones(fig, pose, look.build, girth), k = (man?.height ?? fig.height) / fig.height;
-  const G = X.map(b => ({ ...b, A: b.R }));   // garments fit an average man already: posed on the built skeleton, not slimmed
+  const G = X.map(b => ({ ...b, A: b.B }));   // garments fit an average man already: posed and lengthened with the built skeleton, not slimmed
   let worn = 0;
   fig.garments.forEach((g, i) => { if (outfit.wear[g]) worn |= 1 << i; });
   // per garment: the bones whose skin it always hides (covers) and those it never does (drop, e.g. hands under gloves)

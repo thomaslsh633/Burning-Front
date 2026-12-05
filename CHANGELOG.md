@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — arms posed like real soldiers (2026-12-05)
+- Arms are a little longer (real proportions), so a rifleman's front elbow bends and sits under the rifle instead of
+  reaching out straight; the head rests on the stock, elbows stay close, free arms hang at the sides.
+- The ready pose holds the rifle across the chest, muzzle up, as wargame miniatures advance.
+
 ## rewrite — soldiers take combat poses (2026-12-05)
 - Soldiers can stand at the ready, aim standing, kneeling or lying down, fire from the hip, crouch under fire, lie flat
   with arms over the head, and lie dead. Both hands sit on the weapon (rifle, bazooka, pistol or flamethrower), with

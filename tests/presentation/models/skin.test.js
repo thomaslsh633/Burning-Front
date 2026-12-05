@@ -81,11 +81,12 @@ const axisDist = (fig, X, m, P, name) => {   // mean distance of the bone's own 
   return s / n;
 };
 
-test('build: the bone-scale table slims the heroic upper arm by about a quarter and keeps the bone lengths', () => {
+test('build: the bone-scale table slims the heroic upper arm by about a quarter and lengthens it by its along scale', () => {
   const sk = fig.meshes.find(m => m.part === 'skin'), X0 = poseBones(fig), X1 = poseBones(fig, {}, look.build);
   const r = axisDist(fig, X1, sk, skinMesh(fig, sk, X1).P, 'upperarm_l') / axisDist(fig, X0, sk, skinMesh(fig, sk, X0).P, 'upperarm_l');
   assert.ok(r > 0.72 && r < 0.8, `upper arm ${r}`);
-  assert.ok(Math.abs(dist(near(X1, 'upperarm_l'), near(X1, 'lowerarm_l')) - dist(near(X0, 'upperarm_l'), near(X0, 'lowerarm_l'))) < 1e-9);
+  assert.ok(Math.abs(dist(near(X1, 'upperarm_l'), near(X1, 'lowerarm_l')) - dist(near(X0, 'upperarm_l'), near(X0, 'lowerarm_l')) * look.build.upperarm[0]) < 1e-9);
+  assert.ok(Math.abs(dist(near(X1, 'thigh_l'), near(X1, 'calf_l')) - dist(near(X0, 'thigh_l'), near(X0, 'calf_l'))) < 1e-9, 'the thigh keeps its length');
 });
 
 test('IK: the hand reaches a target within 1 cm, the elbow bends toward the pole; out of reach the arm points straight at it', () => {
