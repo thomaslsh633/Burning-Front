@@ -2,6 +2,19 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2h squads on the map, first slice)
+- **Done:** the figure art (`figure/male`, body, outfits, poses, small arms, infantry) loads with the game data
+  (`services/data` `assembleGameData` → `data.art`). `presentation/models/squad.js`: seeded wedge slots, the weapon each
+  member carries in firingWeapons' order, pose from morale, the figures of a squad (dead members leave their slot
+  empty). `createModels(art, makeCanvas, units)` draws every `kind: squad` unit as its figures, back to front, each look
+  baked once per 8 directions and pitch (LRU: 600 frames, 48 meshes). Node timing: a new look ~100 ms (mesh) + ~25 ms
+  per direction; a cached squad draw 0.02 ms.
+  Weapon rules widened so every squad (called-in too) draws: Breda / Beretta variants; stand-ins MAS-36 → Kar98k,
+  Vickers K → Bren, FG 42 → G43, MG 15 / MG 42 → MG 34 (test now covers every infantry squad's main, spawn and kit weapons).
+- **Not yet:** event poses (aim on fire, walk on move, throw), crews around team weapons, casualty figures, per-class
+  formations; frame budget on test32 not measured in a browser (the headless run was not allowed here).
+- **Next:** D7-2h rest — event poses and casualty figures, then team-weapon crews with the team-weapon models.
+
 ## 2026-12-05 (D7-2g small arms: floating parts, missing parts)
 - **Done:** the user circled floating and missing parts on the gun sheet. `prism` bug: on parts thinner than the bevel
   the inset outline folded over itself and the caps covered far more than the outline (the Breda and M1919A6

@@ -16,13 +16,13 @@ test('weaponFor: the first matching rule wins; an unknown weapon or a rule to a 
   assert.throws(() => weaponFor(t, 'y_1'), /no small-arms model for y_1/);
 });
 
-test('every weapon a produced soldier carries or an upgrade gives him maps to a model', () => {
+test('every weapon any squad\'s soldier carries, is given at spawn or by an upgrade maps to a model (a squad on the map never fails to draw)', () => {
   const units = read('generated/units.json'), skip = new RegExp(read('art/infantry.json').skip), seen = new Set();
   for (const fac of Object.values(units.factions)) {
     const ebps = { ...fac.ebps.infantry, ...fac.ebps.team_weapons }, ups = Object.assign({}, ...Object.values(fac.upgrade ?? {}));
     for (const sq of Object.values(fac.sbps.infantry ?? {})) {
-      if (sq.source !== 'produced') continue;
-      for (const { entity } of sq.members ?? []) if (!skip.test(entity)) for (const w of ebps[entity]?.weapons ?? []) seen.add(w.weapon);
+      for (const { entity } of sq.members ?? []) if (!skip.test(entity)) for (const w of ebps[entity]?.weapons ?? []) if (w.slot === 'main') seen.add(w.weapon);
+      for (const lw of sq.loadout_weapons ?? []) seen.add(lw.weapon);
       for (const up of sq.upgrades?.list ?? []) for (const e of ups[up]?.effects ?? []) if (e.type === 'add_weapon') seen.add(e.weapon);
     }
   }

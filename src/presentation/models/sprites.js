@@ -2,14 +2,28 @@
 // metre through the bake engine and cached; the renderer scales it to the zoom when it draws, so zooming never re-bakes.
 import { build } from './mesh.js';
 import { bakeSprite } from './bake.js';
+import { dressedMesh } from './garment.js';
+import { poseFor } from './poses.js';
+import { addWeapon } from './weapons.js';
+import { squadFigures } from './squad.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
+const FIGURE_FRAMES = 600, FIGURE_MESHES = 48;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
+
+/** get-or-make in a Map kept to `cap` entries, least recently used dropped first. */
+const cached = (map, cap, k, make) => {
+  let v = map.get(k);
+  if (v === undefined) { v = make(); if (map.size >= cap) map.delete(map.keys().next().value); } else map.delete(k);
+  map.set(k, v);
+  return v;
+};
 
 /**
- * art: data/art (models, paints); makeCanvas(w, h) → a canvas (offscreen). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
+ * art: data/art (models, paints, figure …); makeCanvas(w, h) → a canvas (offscreen); units: data.units, to draw squads as
+ * one figure per living member (D7-2h; without it only vehicle models). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha }
  */
-export function createModels(art, makeCanvas) {
+export function createModels(art, makeCanvas, units) {
   const bySquad = {};
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
   const meshes = new Map(), frames = new Map();
@@ -25,10 +39,23 @@ export function createModels(art, makeCanvas) {
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
+  const figMeshes = new Map(), figFrames = new Map();
+  /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }. */
+  const figure = (f, dir, pitch) => {
+    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose].join('|');
+    return cached(figFrames, FIGURE_FRAMES, `${mk}|${dir}|${pitch}`, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => {
+      const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, ref: f.model ? art.arms.models[f.model] : undefined });
+      const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
+      if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
+      return M;
+    }), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas }));
+  };
+  const isSquad = sbps => !!units && !!art.figure && units.sbps[sbps]?.kind === 'squad';
   return {
-    has: sbps => sbps in bySquad,
-    /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction. */
+    has: sbps => sbps in bySquad || isSquad(sbps),
+    /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1 }) {
+      if (!(unit.sbps in bySquad)) return drawSquad(ctx, unit, faction, x, y, { angle, scale, pitch, alpha });
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       ctx.globalAlpha = alpha;
@@ -40,4 +67,12 @@ export function createModels(art, makeCanvas) {
       ctx.globalAlpha = 1;
     },
   };
+  /** Each living member at its formation slot turned with the unit (model y is left: the map's y is its negative), back to front. */
+  function drawSquad(ctx, unit, faction, x, y, { angle, scale, pitch, alpha }) {
+    const k = scale / BAKE, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), dir = ((Math.round(angle / 45) % 8) + 8) % 8;
+    const placed = squadFigures(unit, units, art, faction).map(f => { const [X, Y] = [f.slot[0], -f.slot[1]]; return { f, sx: x + (X * c - Y * s) * scale, sy: y + (X * s + Y * c) * sp * scale }; });
+    ctx.globalAlpha = alpha;
+    for (const { f, sx, sy } of placed.sort((a, b) => a.sy - b.sy)) { const fr = figure(f, dir, pitch); ctx.drawImage(fr.canvas, sx - fr.ox * k, sy - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k); }
+    ctx.globalAlpha = 1;
+  }
 }

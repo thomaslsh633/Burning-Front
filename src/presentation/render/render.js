@@ -20,7 +20,7 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
  * terrain is drawn every frame. bannerPx: the banners' size in px, the same at every zoom. cull() → { x, y, w, h } | null:
  * the part of the canvas on screen; terrain outside it is skipped (the board passes it while the camera glides).
- * models: presentation/models createModels(); a unit whose squad has a model is drawn as it (D7-1), others as a disc.
+ * models: presentation/models createModels(); a unit whose squad has a model is drawn as it (D7-1; infantry squads as their soldiers, D7-2h), others as a disc.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
 export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null } = {}) {

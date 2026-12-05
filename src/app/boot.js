@@ -44,7 +44,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
 export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
-  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas);   // one sprite cache for every camera
+  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units);   // one sprite cache for every camera
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => getController().onIntent(intent));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
   /** gliding: draw terrain straight onto the canvas, only the part on screen (a terrain cache costs more than it saves then). */

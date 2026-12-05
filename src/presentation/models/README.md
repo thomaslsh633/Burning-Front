@@ -22,10 +22,16 @@
 - small arms (`weapons.js`, D7-2g): `weaponFor(table, weaponId)` maps a unit-data weapon id to a model of `data/art/small-arms.json` (ordered regex rules); `addWeapon(M, table, model, weapon, k)` builds it from gear.js shapes and shared parts (butt stock, scope, bipod, pistol grip, box magazine) in poseFor's weapon frame
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
-  faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
+  faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
+  per living soldier at its formation slot, each look baked on demand at the nearest of 8 directions (least recently used
+  dropped past 600 frames / 48 meshes)
+- squads (`squad.js`, D7-2h): `wedge(n, seed)` formation slots, `memberWeapons(unit, units)` the weapon each member
+  carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit)` pose from morale,
+  `squadFigures(unit, units, art, faction)` the figures to draw
 
 ## Public API (`index.js`)
-- `createModels(art, makeCanvas)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }`
+- `createModels(art, makeCanvas, units)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
+- `wedge(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit)`, `squadFigures(unit, units, art, faction)`
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
@@ -34,7 +40,7 @@
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
-  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
+  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), event poses, team-weapon crews and casualty figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 
 ## May import

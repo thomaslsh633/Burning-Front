@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers on the map (2026-12-05)
+- Infantry squads now show as their soldiers instead of a disc: one man per living member in a loose wedge on the hex,
+  each in his faction's uniform and kit, holding the weapon he actually fires (a BAR upgrade goes to one man). Lose a
+  man and one figure disappears; the others keep their places. Suppressed squads crouch, pinned squads go prone.
+
 ## rewrite — no more floating gun parts (2026-12-05)
 - Every gun is now one solid piece: scopes sit on their mounts, the Bren's carrying handle clamps to the barrel, the
   PIAT's sight and monopod are fixed to the body, and stray bits from slings and shadows are gone. Thin parts no
