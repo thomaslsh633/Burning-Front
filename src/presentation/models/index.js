@@ -7,3 +7,4 @@ export { dressedMesh } from './garment.js';
 export { headgearShell } from './headgear.js';
 export { euler, roundBox, lathe, strapOn } from './gear.js';
 export { soldierFor } from './infantry.js';
+export { poseFor } from './poses.js';

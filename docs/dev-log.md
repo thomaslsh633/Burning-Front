@@ -2,6 +2,19 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2f poses, first slice)
+- **Done:** `presentation/models/poses.js` `poseFor` and `data/art/poses.json`: 8 static key poses (ready, aim-stand,
+  aim-kneel, aim-prone, hip-fire, crouch, prone-cover, dead) for the handling classes L / T / P / F with stand-in
+  reference weapons (Garand 1.107 m, M1A1 bazooka 1.37 m, M1911, M2 wand ~0.9 m). The weapon is pinned by an anchor
+  (grip, stock, tube rest) to a bone with its bore along a model-space direction; hands reach their anchors by
+  two-bone IK, turned so fingers and palm face as given in the weapon frame, fingers curled; the figure is set down on
+  its lowest skinned point (`poseBones` `offset`). The figure's arm reaches only ~0.53 m from shoulder to palm, so the
+  aim poses turn the torso ~40° and bring the left shoulder forward (bladed stance) to reach the fore-end.
+  Tests: palms within 2 cm of anchors and fingers as given, lowest point on the ground and joints above it, forearm /
+  torso / thigh / calf clearances, bad data fails. D7-2e closed (essentials, user).
+- **Next:** walk / run cycles, throw, work, point, binoculars, sweep, flinch, fall, crew and carry poses (D7-2f), then
+  small arms (D7-2g) on the same anchors.
+
 ## 2026-12-05 (D7-2e kit from real pieces)
 - **Done (user feedback: no boxy clumps, model from real references, reuse common gear, colours are for the game):**
   `presentation/models/gear.js` builds each kit item from reusable `parts` in `data/art/outfits.json`: rounded boxes,

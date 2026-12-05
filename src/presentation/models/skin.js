@@ -50,7 +50,7 @@ export function manFor(look, seed) {
 
 /**
  * Each bone's world transform for a pose and build: pose = { boneName: 3×3 rotation (row-major, world axes) about the
- * bone's head, relative to its parent }; build = { boneName without _l/_r: [along, lateral, depth] }, girth multiplies
+ * bone's head, relative to its parent; offset?: [x, y, z] m moves the whole figure }; build = { boneName without _l/_r: [along, lateral, depth] }, girth multiplies
  * every lateral and depth. Children's heads follow their parent's rotation and scale; scale is not passed down.
  * → [{ R (rotation), A (rotation × scale), h (head) }] per bone
  */
@@ -60,7 +60,7 @@ export function poseBones(fig, pose = {}, build = {}, girth = 1) {
     if (out[k]) return out[k];
     const b = fig.bones[k], own = pose[b.name] ?? I3, s = build[b.name.replace(/_[lr]$/, '')] ?? [1, 1, 1];
     const S = scaleIn(F[k], [s[0], s[1] * girth, s[2] * girth]);
-    if (b.parent < 0) return (out[k] = { R: own, A: mul3(own, S), h: b.head });
+    if (b.parent < 0) return (out[k] = { R: own, A: mul3(own, S), h: pose.offset ? b.head.map((x, i) => x + pose.offset[i]) : b.head });
     const p = at(b.parent), d = app3(p.A, sub(b.head, fig.bones[b.parent].head)), R = mul3(p.R, own);
     return (out[k] = { R, A: mul3(R, S), h: [p.h[0] + d[0], p.h[1] + d[1], p.h[2] + d[2]] });
   };

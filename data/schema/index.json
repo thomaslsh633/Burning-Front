@@ -31,6 +31,7 @@
     "data/art/models.json": "models.schema.json",
     "data/art/body.json": "body.schema.json",
     "data/art/outfits.json": "outfits.schema.json",
-    "data/art/infantry.json": "infantry.schema.json"
+    "data/art/infantry.json": "infantry.schema.json",
+    "data/art/poses.json": "poses.schema.json"
   }
 }

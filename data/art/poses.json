@@ -1,0 +1,1565 @@
+{
+  "about": "Key poses (D7-2f, docs/character-plan.md §3; src/presentation/models/poses.js). reference: stand-in weapons per handling class (L long gun, T shoulder tube, P pistol, F flamethrower) until the small arms (D7-2g), in the weapon frame of §4.1: x along the bore, origin at the grip, z up, metres; `anchors` are where hands, shoulder and cheek go, `radius` how far the palm sits off the anchor, `length` [rear, front] for drawing. poses: `body` turns bones by Euler degrees [x, y, z] (relative to the parent, about the model axes x forward, y left, z up, applied x first), `hold` per class: the weapon's `anchor` (default grip) pinned at `at` m from `bone`'s head (bind space, moving with the bone), its bore along `aim` and its top toward `up` (model space); `hands`: hand_r / hand_l on an anchor `on`, fingers and palm directions in the weapon frame, `curl` of the fingers (degrees), `elbow` the direction the elbow bends toward (model space). A class without a hold has no weapon in hand; the figure is always set down so its lowest point is on the ground.",
+  "reference": {
+    "L": {
+      "source": "M1 Garand, 1.107 m overall (en.wikipedia.org/wiki/M1_Garand)",
+      "length": [
+        -0.31,
+        0.8
+      ],
+      "radius": 0.02,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ],
+        "fore": [
+          0.25,
+          0,
+          0.04
+        ],
+        "stock": [
+          -0.31,
+          0,
+          0.02
+        ],
+        "cheek": [
+          -0.12,
+          0,
+          0.07
+        ],
+        "muzzle": [
+          0.8,
+          0,
+          0.06
+        ]
+      }
+    },
+    "T": {
+      "source": "M1A1 bazooka, 54 in (1.37 m) tube (en.wikipedia.org/wiki/Bazooka)",
+      "length": [
+        -0.63,
+        0.74
+      ],
+      "radius": 0.03,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ],
+        "fore": [
+          0.28,
+          0,
+          0.02
+        ],
+        "rest": [
+          -0.15,
+          0,
+          0.1
+        ],
+        "sight": [
+          0.1,
+          0.08,
+          0.13
+        ],
+        "muzzle": [
+          0.74,
+          0,
+          0.1
+        ]
+      }
+    },
+    "P": {
+      "source": "M1911 pistol, 216 mm (en.wikipedia.org/wiki/M1911_pistol)",
+      "length": [
+        -0.04,
+        0.17
+      ],
+      "radius": 0.015,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ],
+        "muzzle": [
+          0.17,
+          0,
+          0.06
+        ]
+      }
+    },
+    "F": {
+      "source": "M2 flamethrower wand, about 0.9 m (en.wikipedia.org/wiki/M2_flamethrower)",
+      "length": [
+        -0.15,
+        0.7
+      ],
+      "radius": 0.02,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ],
+        "fore": [
+          0.3,
+          0,
+          0.02
+        ],
+        "muzzle": [
+          0.7,
+          0,
+          0.04
+        ]
+      }
+    }
+  },
+  "poses": {
+    "ready": {
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          -20
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_02": [
+          0,
+          0,
+          -10
+        ],
+        "spine_03": [
+          0,
+          0,
+          -10
+        ],
+        "neck_01": [
+          0,
+          0,
+          12
+        ],
+        "Head": [
+          0,
+          0,
+          8
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "pelvis",
+          "at": [
+            0.17,
+            -0.06,
+            0.24
+          ],
+          "aim": [
+            1,
+            0.9,
+            -0.5
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "T": {
+          "bone": "spine_03",
+          "at": [
+            0.02,
+            -0.15,
+            0.24
+          ],
+          "anchor": "rest",
+          "aim": [
+            1,
+            0,
+            -0.15
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "P": {
+          "bone": "pelvis",
+          "at": [
+            0.08,
+            -0.2,
+            0.06
+          ],
+          "aim": [
+            1,
+            0,
+            -1.2
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -1,
+                -0.3,
+                -0.3
+              ]
+            }
+          }
+        },
+        "F": {
+          "bone": "pelvis",
+          "at": [
+            0.18,
+            0,
+            0.26
+          ],
+          "aim": [
+            1,
+            0.6,
+            -0.4
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "aim-stand": {
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          -25
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_01": [
+          0,
+          0,
+          -15
+        ],
+        "spine_02": [
+          0,
+          0,
+          -15
+        ],
+        "spine_03": [
+          0,
+          0,
+          -10
+        ],
+        "neck_01": [
+          6,
+          8,
+          22
+        ],
+        "Head": [
+          6,
+          6,
+          18
+        ],
+        "thigh_l": [
+          7,
+          -6,
+          -10
+        ],
+        "thigh_r": [
+          -7,
+          6,
+          -20
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "spine_03",
+          "at": [
+            0.05,
+            -0.15,
+            0.13
+          ],
+          "anchor": "stock",
+          "aim": [
+            1,
+            0.1,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "T": {
+          "bone": "spine_03",
+          "at": [
+            0.02,
+            -0.15,
+            0.24
+          ],
+          "anchor": "rest",
+          "aim": [
+            1,
+            0,
+            0.02
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "P": {
+          "bone": "spine_03",
+          "at": [
+            0.35,
+            -0.15,
+            0.15
+          ],
+          "aim": [
+            1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                0,
+                -1,
+                -0.5
+              ]
+            }
+          }
+        }
+      }
+    },
+    "aim-kneel": {
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          -25
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_01": [
+          0,
+          8,
+          -15
+        ],
+        "spine_02": [
+          0,
+          0,
+          -15
+        ],
+        "spine_03": [
+          0,
+          0,
+          -10
+        ],
+        "neck_01": [
+          6,
+          8,
+          22
+        ],
+        "Head": [
+          6,
+          6,
+          18
+        ],
+        "thigh_l": [
+          4,
+          -100,
+          0
+        ],
+        "calf_l": [
+          0,
+          100,
+          0
+        ],
+        "thigh_r": [
+          -6,
+          -8,
+          0
+        ],
+        "calf_r": [
+          0,
+          98,
+          0
+        ],
+        "foot_r": [
+          0,
+          30,
+          0
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "spine_03",
+          "at": [
+            0.05,
+            -0.15,
+            0.13
+          ],
+          "anchor": "stock",
+          "aim": [
+            1,
+            0.1,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "T": {
+          "bone": "spine_03",
+          "at": [
+            0.02,
+            -0.15,
+            0.24
+          ],
+          "anchor": "rest",
+          "aim": [
+            1,
+            0,
+            0.02
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "P": {
+          "bone": "spine_03",
+          "at": [
+            0.35,
+            -0.15,
+            0.15
+          ],
+          "aim": [
+            1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                0,
+                -1,
+                -0.5
+              ]
+            }
+          }
+        },
+        "F": {
+          "bone": "pelvis",
+          "at": [
+            0.16,
+            -0.08,
+            0.2
+          ],
+          "aim": [
+            1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "aim-prone": {
+      "body": {
+        "root": [
+          0,
+          90,
+          0
+        ],
+        "clavicle_l": [
+          12,
+          0,
+          -45
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_02": [
+          0,
+          -18,
+          -12
+        ],
+        "spine_03": [
+          0,
+          -18,
+          -25
+        ],
+        "neck_01": [
+          0,
+          -25,
+          15
+        ],
+        "Head": [
+          0,
+          -10,
+          5
+        ],
+        "thigh_l": [
+          12,
+          0,
+          0
+        ],
+        "thigh_r": [
+          -12,
+          0,
+          0
+        ],
+        "foot_l": [
+          0,
+          40,
+          0
+        ],
+        "foot_r": [
+          0,
+          40,
+          0
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "spine_03",
+          "at": [
+            0.05,
+            -0.12,
+            0.13
+          ],
+          "anchor": "stock",
+          "aim": [
+            1,
+            0.3,
+            0.02
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "hip-fire": {
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          -25
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_01": [
+          0,
+          0,
+          -15
+        ],
+        "spine_02": [
+          0,
+          6,
+          -15
+        ],
+        "spine_03": [
+          0,
+          0,
+          -10
+        ],
+        "neck_01": [
+          6,
+          8,
+          22
+        ],
+        "Head": [
+          6,
+          6,
+          18
+        ],
+        "thigh_l": [
+          7,
+          -10,
+          0
+        ],
+        "thigh_r": [
+          -7,
+          6,
+          0
+        ],
+        "calf_l": [
+          0,
+          10,
+          0
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "pelvis",
+          "at": [
+            0.12,
+            -0.16,
+            0.14
+          ],
+          "anchor": "grip",
+          "aim": [
+            1,
+            0.1,
+            0.05
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "F": {
+          "bone": "pelvis",
+          "at": [
+            0.12,
+            -0.16,
+            0.14
+          ],
+          "anchor": "grip",
+          "aim": [
+            1,
+            0.1,
+            0.05
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "crouch": {
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          0
+        ],
+        "clavicle_r": [
+          -12,
+          0,
+          0
+        ],
+        "upperarm_l": [
+          -72,
+          0,
+          0
+        ],
+        "upperarm_r": [
+          72,
+          0,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          12
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -12
+        ],
+        "spine_01": [
+          0,
+          20,
+          0
+        ],
+        "spine_02": [
+          0,
+          15,
+          0
+        ],
+        "neck_01": [
+          0,
+          15,
+          0
+        ],
+        "Head": [
+          0,
+          15,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "hold": {
+        "L": {
+          "bone": "spine_03",
+          "at": [
+            0.2,
+            -0.05,
+            -0.05
+          ],
+          "aim": [
+            0.3,
+            0.3,
+            1
+          ],
+          "up": [
+            -1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "T": {
+          "bone": "spine_03",
+          "at": [
+            0.15,
+            -0.1,
+            -0.05
+          ],
+          "aim": [
+            0.4,
+            0.2,
+            1
+          ],
+          "up": [
+            -1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        },
+        "P": {
+          "bone": "spine_03",
+          "at": [
+            0.2,
+            -0.05,
+            -0.05
+          ],
+          "aim": [
+            0.4,
+            0,
+            1
+          ],
+          "up": [
+            -1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            }
+          }
+        },
+        "F": {
+          "bone": "spine_03",
+          "at": [
+            0.2,
+            -0.05,
+            -0.05
+          ],
+          "aim": [
+            0.3,
+            0.3,
+            1
+          ],
+          "up": [
+            -1,
+            0,
+            0
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "grip",
+              "fingers": [
+                0,
+                0.4,
+                -1
+              ],
+              "palm": [
+                0,
+                1,
+                0
+              ],
+              "elbow": [
+                -0.3,
+                -1,
+                -0.6
+              ]
+            },
+            "hand_l": {
+              "on": "fore",
+              "fingers": [
+                0,
+                -1,
+                0.3
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "elbow": [
+                0,
+                0.4,
+                -1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "prone-cover": {
+      "body": {
+        "root": [
+          0,
+          90,
+          0
+        ],
+        "upperarm_l": [
+          70,
+          25,
+          0
+        ],
+        "upperarm_r": [
+          -70,
+          25,
+          0
+        ],
+        "lowerarm_l": [
+          80,
+          0,
+          0
+        ],
+        "lowerarm_r": [
+          -80,
+          0,
+          0
+        ],
+        "neck_01": [
+          0,
+          20,
+          0
+        ],
+        "thigh_l": [
+          10,
+          0,
+          0
+        ],
+        "thigh_r": [
+          -14,
+          0,
+          0
+        ],
+        "foot_l": [
+          0,
+          40,
+          0
+        ],
+        "foot_r": [
+          0,
+          40,
+          0
+        ]
+      }
+    },
+    "dead": {
+      "body": {
+        "root": [
+          0,
+          -90,
+          0
+        ],
+        "upperarm_l": [
+          10,
+          0,
+          20
+        ],
+        "upperarm_r": [
+          -30,
+          0,
+          -10
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          20
+        ],
+        "lowerarm_r": [
+          0,
+          0,
+          -40
+        ],
+        "neck_01": [
+          20,
+          0,
+          0
+        ],
+        "thigh_l": [
+          12,
+          0,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -15,
+          0
+        ],
+        "calf_r": [
+          0,
+          25,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "foot_r": [
+          0,
+          -20,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers take combat poses (2026-12-05)
+- Soldiers can stand at the ready, aim standing, kneeling or lying down, fire from the hip, crouch under fire, lie flat
+  with arms over the head, and lie dead. Both hands sit on the weapon (rifle, bazooka, pistol or flamethrower), with
+  the shoulders turned so the front hand reaches, as a real shooter stands.
+
 ## rewrite — kit made of real pieces, game colours back (2026-12-05)
 - Kit is no longer plain boxes: a rifleman carries a haversack with its mess-tin pouch and a shovel hanging below, a
   canteen on the hip and shoulder straps over the uniform; engineers add a satchel on a sling, anti-tank soldiers a bag

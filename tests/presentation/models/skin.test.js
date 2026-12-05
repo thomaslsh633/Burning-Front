@@ -108,3 +108,8 @@ test('men: the same seed gives the same man; men differ within the ranges of bod
   assert.ok(Math.abs(top(figureMesh(fig, look, { man: m })) - 1.8) < 0.01);
   assert.ok(rotation([0, 0, 1], Math.PI / 2).every((x, i) => Math.abs(x - [0, -1, 0, 1, 0, 0, 0, 0, 1][i]) < 1e-12), 'rotation about z');
 });
+
+test('poseBones: pose.offset moves the whole figure', () => {
+  const a = poseBones(fig, {}), b = poseBones(fig, { offset: [0.1, -0.2, 0.3] });
+  a.forEach((x, i) => assert.deepEqual(b[i].h.map((v, e) => +(v - x.h[e]).toFixed(9)), [0.1, -0.2, 0.3]));
+});

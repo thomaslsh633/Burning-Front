@@ -1,0 +1,61 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { poseFor, poseBones, skinMesh } from '../../../src/presentation/models/index.js';
+
+const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
+const look = read('body.json'), fig = read(`figure/${look.figure}.json`), poses = read('poses.json');
+const ix = n => fig.bones.findIndex(b => b.name === n);
+const every = Object.entries(poses.poses).flatMap(([name, def]) => Object.keys(def.hold ?? { U: 1 }).map(cls => [name, cls]));
+const posed = ([name, cls]) => { const p = poseFor(fig, poses, name, cls, { build: look.build }); return { p, X: poseBones(fig, p.pose, look.build) }; };
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/** Least distance between segments p1q1 and p2q2 (sampled every 5 %). */
+const segments = (p1, q1, p2, q2) => {
+  let best = Infinity;
+  for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) best = Math.min(best, dist(p1.map((x, e) => x + ((q1[e] - x) * i) / 20), p2.map((x, e) => x + ((q2[e] - x) * j) / 20)));
+  return best;
+};
+
+test('poses: every held weapon has each hand\'s palm within 2 cm of its anchor, the hand turned as the pose says', () => {
+  for (const pc of every) {
+    const { p, X } = posed(pc);
+    for (const [hand, at] of Object.entries(p.hands)) {
+      const s = hand.slice(-2), w = X[ix(hand)].h, m = X[ix(`middle_01${s}`)].h, R = X[ix(hand)].R;
+      const palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);   // the bind palm faces −z
+      assert.ok(dist(palm, at) < 0.02, `${pc}: ${hand} ${dist(palm, at).toFixed(3)} m off`);
+      const want = poses.poses[pc[0]].hold[pc[1]].hands[hand].fingers, f = [0, 1, 2].map(r => p.weapon.R[r * 3] * want[0] + p.weapon.R[r * 3 + 1] * want[1] + p.weapon.R[r * 3 + 2] * want[2]);
+      const got = m.map((x, i) => x - w[i]), cos = (got[0] * f[0] + got[1] * f[1] + got[2] * f[2]) / Math.hypot(...got) / Math.hypot(...f);
+      assert.ok(cos > 0.95, `${pc}: ${hand} fingers ${cos.toFixed(2)}`);
+    }
+  }
+});
+
+test('poses: the figure stands on the ground (lowest skinned point at 0) and no joint is below it', () => {
+  for (const pc of every) {
+    const { X } = posed(pc);
+    let lo = Infinity;
+    for (const m of fig.meshes) { const { P } = skinMesh(fig, m, X); for (let i = 2; i < P.length; i += 3) lo = Math.min(lo, P[i]); }
+    assert.ok(Math.abs(lo) < 1e-6, `${pc}: lowest point ${lo}`);
+    for (const b of X.slice(1)) assert.ok(b.h[2] > 0.005, `${pc}: a joint at ${b.h[2].toFixed(3)} m`);   // [0] is the root, under the body
+  }
+});
+
+test('poses: no limb through a limb (forearms clear the torso and thighs, the legs clear each other)', () => {
+  const S = { torso: ['spine_01', 'neck_01'], fa_l: ['lowerarm_l', 'hand_l'], fa_r: ['lowerarm_r', 'hand_r'], th_l: ['thigh_l', 'calf_l'], th_r: ['thigh_r', 'calf_r'], ca_l: ['calf_l', 'foot_l'], ca_r: ['calf_r', 'foot_r'] };
+  const gaps = [['fa_l', 'torso', 0.15], ['fa_r', 'torso', 0.15], ['fa_l', 'th_l', 0.1], ['fa_r', 'th_r', 0.1], ['fa_l', 'th_r', 0.1], ['fa_r', 'th_l', 0.1], ['ca_l', 'ca_r', 0.1], ['ca_l', 'th_r', 0.1], ['ca_r', 'th_l', 0.1]];
+  for (const pc of every) {
+    const { X } = posed(pc), h = n => X[ix(n)].h;
+    for (const [a, b, min] of gaps) { const d = segments(h(S[a][0]), h(S[a][1]), h(S[b][0]), h(S[b][1])); assert.ok(d >= min, `${pc}: ${a} / ${b} ${d.toFixed(3)} m`); }
+  }
+});
+
+test('poses: an unknown pose, class, bone or anchor fails', () => {
+  assert.throws(() => poseFor(fig, poses, 'nope', 'L'), /no pose nope/);
+  assert.throws(() => poseFor(fig, poses, 'aim-prone', 'T'), /no hold for class T/);
+  const bad = structuredClone(poses);
+  bad.poses.ready.body.nobone = [0, 0, 0];
+  assert.throws(() => poseFor(fig, bad, 'ready', 'L'), /no bone nobone/);
+  const bad2 = structuredClone(poses);
+  bad2.poses.ready.hold.L.hands.hand_l.on = 'nowhere';
+  assert.throws(() => poseFor(fig, bad2, 'ready', 'L'), /anchor nowhere/);
+});

@@ -1,0 +1,141 @@
+{
+  "about": "data/art/poses.json: key poses and the stand-in weapons they hold (src/presentation/models/poses.js).",
+  "$defs": {
+    "V3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Hand": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string"
+        },
+        "fingers": {
+          "$ref": "#/$defs/V3"
+        },
+        "palm": {
+          "$ref": "#/$defs/V3"
+        },
+        "curl": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 120
+        },
+        "elbow": {
+          "$ref": "#/$defs/V3"
+        }
+      },
+      "required": [
+        "on",
+        "fingers",
+        "palm"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "reference",
+    "poses"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source",
+          "length",
+          "anchors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "length": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.1
+          },
+          "anchors": {
+            "type": "object",
+            "required": [
+              "grip"
+            ],
+            "additionalProperties": {
+              "$ref": "#/$defs/V3"
+            }
+          }
+        }
+      }
+    },
+    "poses": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "body": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/V3"
+            }
+          },
+          "hold": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "bone",
+                "at",
+                "aim"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bone": {
+                  "type": "string"
+                },
+                "at": {
+                  "$ref": "#/$defs/V3"
+                },
+                "anchor": {
+                  "type": "string"
+                },
+                "aim": {
+                  "$ref": "#/$defs/V3"
+                },
+                "up": {
+                  "$ref": "#/$defs/V3"
+                },
+                "hands": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Hand"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
