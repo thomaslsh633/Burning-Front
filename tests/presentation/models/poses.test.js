@@ -1,16 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { poseFor, poseBones, skinMesh } from '../../../src/presentation/models/index.js';
+import { poseFor, variantsOf, poseBones, skinMesh } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), poses = read('poses.json'), arms = read('small-arms.json');
 const ix = n => fig.bones.findIndex(b => b.name === n);
-// every pose × class × frame with the stand-in weapon: [name, cls, frame], then again with each small-arms model of the class: [name, cls, frame, model]
+// every pose × variant × class × frame with the stand-in weapon: [name, cls, frame, variant], then again with each small-arms
+// model of the class: [name, cls, frame, variant, model]
 const holdOf = ([name, cls, f]) => { const d = poses.poses[name]; return (d.frames?.[f].hold ?? d.hold)?.[cls]; };
-const stand = Object.entries(poses.poses).flatMap(([name, def]) => (def.frames ?? [{}]).flatMap((fr, f) => Object.keys(fr.hold ?? def.hold ?? { U: 1 }).map(cls => [name, cls, f])));
+const stand = Object.entries(poses.poses).flatMap(([name, def]) => (def.frames ?? [{}]).flatMap((fr, f) => Object.keys(fr.hold ?? def.hold ?? { U: 1 })
+  .flatMap(cls => variantsOf(poses, name, cls).map(v => [name, cls, f, v]))));
 const every = [...stand, ...Object.entries(arms.models).flatMap(([id, m]) => stand.filter(pc => pc[1] === m.class && !holdOf(pc).tool).map(pc => [...pc, id]))];
-const posed = ([name, cls, frame, model]) => { const p = poseFor(fig, poses, name, cls, { build: look.build, frame, ref: arms.models[model] }); return { p, X: poseBones(fig, p.pose, look.build) }; };
+const posed = ([name, cls, frame, variant, model]) => { const p = poseFor(fig, poses, name, cls, { build: look.build, frame, variant, ref: arms.models[model] }); return { p, X: poseBones(fig, p.pose, look.build) }; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** Least distance between segments p1q1 and p2q2 (sampled every 5 %). */
 const segments = (p1, q1, p2, q2) => {
@@ -64,6 +66,8 @@ test('poses: cycles have the frame counts of the plan (§3.2), the walk alternat
 test('poses: an unknown pose, class, bone or anchor fails', () => {
   assert.throws(() => poseFor(fig, poses, 'nope', 'L'), /no pose nope/);
   assert.throws(() => poseFor(fig, poses, 'aim-prone', 'T'), /no hold for class T/);
+  assert.throws(() => poseFor(fig, poses, 'ready', 'L', { variant: 9 }), /no variant 9/);
+  assert.deepEqual(variantsOf({ poses: { p: { variants: [{}, { only: ['T'] }] } } }, 'p', 'L'), [0, 1]);
   const bad = structuredClone(poses);
   bad.poses.ready.body.nobone = [0, 0, 0];
   assert.throws(() => poseFor(fig, bad, 'ready', 'L'), /no bone nobone/);

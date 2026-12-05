@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2h pose variants)
+- **Done:** the user asked for several variants per pose, after CoH3 squads (mixed kneeling / standing / low ready).
+  `poses.json` poses take `variants` ({ note, only?, body?, hold? }: body angles over the pose's, hold fields over the
+  class's hold, no hands); `poseFor(..., { variant })`, `variantsOf(poses, name, cls)`; `squadFigures` gives each member
+  one variant by unit id and slot (also for the dead); mesh cache cap 96. 14 variants over 8 poses; the low ready keeps
+  the aim pose's torso turn so the left hand reaches the forend. The pose tests run over every variant × class × model.
+- **Not yet:** variants for hip-fire, run, throw and tools; the suppressed crouch variants are subtle at play size.
+- **Next:** team-weapon crews with the team-weapon models, or a warm-up bake at battle start.
+
 ## 2026-12-05 (D7-2h event poses and casualties)
 - **Done:** `poseOf(unit, act)` gives poses to try (aim-stand / hip-fire, aim-kneel, aim-prone while the squad's shot
   flies; walk with its frame from the step's progress); each figure takes the first its weapon class holds. Animator:

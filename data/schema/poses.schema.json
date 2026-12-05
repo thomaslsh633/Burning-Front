@@ -190,6 +190,56 @@
                 }
               }
             }
+          },
+          "variants": {
+            "type": "array",
+            "description": "Other ways to stand in this pose (each member keeps one, picked by unit id and slot): body angles over the pose's, hold fields over the class's hold (no hands: they stay on the same anchors).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "note": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/V3"
+                  }
+                },
+                "hold": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "bone": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "$ref": "#/$defs/V3"
+                      },
+                      "anchor": {
+                        "type": "string"
+                      },
+                      "aim": {
+                        "$ref": "#/$defs/V3"
+                      },
+                      "up": {
+                        "$ref": "#/$defs/V3"
+                      }
+                    }
+                  }
+                },
+                "only": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "handling classes this variant suits (default all)"
+                }
+              }
+            }
           }
         }
       }

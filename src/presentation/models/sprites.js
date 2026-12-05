@@ -8,7 +8,7 @@ import { addWeapon } from './weapons.js';
 import { squadFigures, casualtyFigure } from './squad.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
-const FIGURE_FRAMES = 600, FIGURE_MESHES = 48;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
+const FIGURE_FRAMES = 600, FIGURE_MESHES = 96;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
 
 /** get-or-make in a Map kept to `cap` entries, least recently used dropped first. */
 const cached = (map, cap, k, make) => {
@@ -43,9 +43,9 @@ export function createModels(art, makeCanvas, units) {
   const figMeshes = new Map(), figFrames = new Map();
   /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }. */
   const figure = (f, dir, pitch) => {
-    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.frame].join('|');
+    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
     return cached(figFrames, FIGURE_FRAMES, `${mk}|${dir}|${pitch}`, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => {
-      const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, ref: f.model ? art.arms.models[f.model] : undefined });
+      const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
       const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
       if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
       return M;

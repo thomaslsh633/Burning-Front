@@ -3,6 +3,7 @@
 // the unit's state. Dead members keep their slot empty, so the survivors never shuffle.
 import { soldierFor } from './infantry.js';
 import { weaponFor } from './weapons.js';
+import { variantsOf } from './poses.js';
 
 const alive = m => m.hp > 0;
 
@@ -45,12 +46,15 @@ export function poseOf(unit, act = {}) {
   return rest;
 }
 
+/** Member i's variant of pose `name` for class `cls`: one of those it may take, fixed by unit id and slot (poses.js variantsOf). */
+const variantOf = (poses, name, cls, unit, i) => { const vs = variantsOf(poses, name, cls); return vs[Math.floor(hash(unit.id, 101 + i) * vs.length)]; };
+
 /** Does pose `name` of data/art/poses.json hold weapon class `cls` (or hold nothing)? */
 const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ?? d.frames?.[0]?.hold; return !h || cls in h; };
 
 /**
  * The figures of a squad: [{ slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
- * frame }], one per living soldier member. units = data.units; art = data.art (infantry, arms, poses); faction = the unit
+ * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit
  * data's faction key; act as in poseOf (a walk cycle's frame from how far along the step).
  */
 export function squadFigures(unit, units, art, faction, act = {}) {
@@ -60,12 +64,12 @@ export function squadFigures(unit, units, art, faction, act = {}) {
     if (!dress) return [];
     const model = weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'L';
     const pose = tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
-    return [{ slot: slots[i], ...dress, model, cls, pose, frame: act.move !== undefined ? Math.floor(act.move * n) % n : 0 }];
+    return [{ slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: act.move !== undefined ? Math.floor(act.move * n) % n : 0 }];
   });
 }
 
-/** The casualty of member i where he fell: his slot and dress in the `dead` pose, unarmed; null if he is no soldier. */
+/** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
 export function casualtyFigure(unit, i, art, faction) {
   const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
-  return dress && { slot: wedge(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', frame: 0 };
+  return dress && { slot: wedge(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }

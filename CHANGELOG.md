@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers in a squad no longer move as clones (2026-12-05)
+- Each man now has his own way of standing: at rest some stand, some kneel, some hold the rifle at low ready; when
+  firing some kneel and some stand; crouching, prone and fallen men vary too. A man keeps his stance, so a squad
+  looks the same every time you see it.
+
 ## rewrite — soldiers aim, walk and fall (2026-12-05)
 - Soldiers raise their rifles while their squad fires (kneeling when suppressed, lying down when pinned) and walk
   when the squad moves. A man hit by a shot stays on his feet until the shot lands, then falls and is left lying

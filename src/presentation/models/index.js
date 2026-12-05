@@ -9,4 +9,4 @@ export { headgearShell } from './headgear.js';
 export { euler, roundBox, lathe, prism, strapOn } from './gear.js';
 export { weaponFor, addWeapon } from './weapons.js';
 export { soldierFor } from './infantry.js';
-export { poseFor } from './poses.js';
+export { poseFor, variantsOf } from './poses.js';

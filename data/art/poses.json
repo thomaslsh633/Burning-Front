@@ -1,5 +1,5 @@
 {
-  "about": "Key poses (D7-2f, docs/character-plan.md §3; src/presentation/models/poses.js). reference: stand-in weapons per handling class (L long gun, T shoulder tube, P pistol, F flamethrower) until the small arms (D7-2g), in the weapon frame of §4.1: x along the bore, origin at the grip, z up, metres; `anchors` are where hands, shoulder and cheek go, `radius` how far the palm sits off the anchor, `length` [rear, front] for drawing. poses: `body` turns bones by Euler degrees [x, y, z] (relative to the parent, about the model axes x forward, y left, z up, applied x first), `hold` per class: the weapon's `anchor` (default grip) pinned at `at` m from `bone`'s head (bind space, moving with the bone), its bore along `aim` and its top toward `up` (model space); `hands`: hand_r / hand_l on an anchor `on`, fingers and palm directions in the weapon frame, `curl` of the fingers (degrees), `elbow` the direction the elbow bends toward (model space). A class without a hold has no weapon in hand; the figure is always set down so its lowest point is on the ground.",
+  "about": "Key poses (D7-2f, docs/character-plan.md §3; src/presentation/models/poses.js). reference: stand-in weapons per handling class (L long gun, T shoulder tube, P pistol, F flamethrower) until the small arms (D7-2g), in the weapon frame of §4.1: x along the bore, origin at the grip, z up, metres; `anchors` are where hands, shoulder and cheek go, `radius` how far the palm sits off the anchor, `length` [rear, front] for drawing. poses: `body` turns bones by Euler degrees [x, y, z] (relative to the parent, about the model axes x forward, y left, z up, applied x first), `hold` per class: the weapon's `anchor` (default grip) pinned at `at` m from `bone`'s head (bind space, moving with the bone), its bore along `aim` and its top toward `up` (model space); `hands`: hand_r / hand_l on an anchor `on`, fingers and palm directions in the weapon frame, `curl` of the fingers (degrees), `elbow` the direction the elbow bends toward (model space). A class without a hold has no weapon in hand; the figure is always set down so its lowest point is on the ground. `variants` (D7-2h): other ways to stand in a pose, CoH3-style (some men kneel, some stand, low ready): `body` angles over the pose's, `hold` fields (bone, at, anchor, aim, up) over the class's hold, `only` the handling classes it suits; each squad member keeps one, picked by unit id and slot.",
   "reference": {
     "L": {
       "source": "M1 Garand, 1.107 m overall (en.wikipedia.org/wiki/M1_Garand)",
@@ -431,7 +431,148 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "weight on the left leg, looking aside",
+          "body": {
+            "neck_01": [
+              0,
+              0,
+              30
+            ],
+            "Head": [
+              0,
+              4,
+              15
+            ],
+            "thigh_l": [
+              6,
+              0,
+              0
+            ],
+            "thigh_r": [
+              -14,
+              -8,
+              10
+            ],
+            "calf_r": [
+              0,
+              14,
+              0
+            ]
+          }
+        },
+        {
+          "note": "kneeling at the ready, right knee up",
+          "body": {
+            "thigh_r": [
+              -4,
+              -100,
+              0
+            ],
+            "calf_r": [
+              0,
+              100,
+              0
+            ],
+            "foot_r": [
+              0,
+              0,
+              0
+            ],
+            "thigh_l": [
+              6,
+              -8,
+              0
+            ],
+            "calf_l": [
+              0,
+              98,
+              0
+            ],
+            "foot_l": [
+              0,
+              30,
+              0
+            ],
+            "spine_01": [
+              0,
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "note": "low ready, muzzle down and forward",
+          "only": [
+            "L"
+          ],
+          "body": {
+            "clavicle_l": [
+              12,
+              0,
+              -18
+            ],
+            "spine_01": [
+              0,
+              6,
+              -12
+            ],
+            "spine_02": [
+              0,
+              0,
+              -12
+            ],
+            "spine_03": [
+              0,
+              0,
+              -8
+            ],
+            "neck_01": [
+              8,
+              4,
+              18
+            ],
+            "Head": [
+              6,
+              2,
+              12
+            ],
+            "thigh_l": [
+              7,
+              -6,
+              -10
+            ],
+            "thigh_r": [
+              -7,
+              6,
+              -20
+            ]
+          },
+          "hold": {
+            "L": {
+              "bone": "spine_03",
+              "at": [
+                0.02,
+                -0.15,
+                0.13
+              ],
+              "anchor": "stock",
+              "aim": [
+                1,
+                0.1,
+                -0.22
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        }
+      ]
     },
     "aim-stand": {
       "body": {
@@ -644,7 +785,73 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "leaning into the shot, feet wide",
+          "body": {
+            "spine_01": [
+              0,
+              10,
+              -12
+            ],
+            "thigh_l": [
+              10,
+              -18,
+              -10
+            ],
+            "calf_l": [
+              0,
+              12,
+              0
+            ],
+            "thigh_r": [
+              -10,
+              10,
+              -20
+            ]
+          }
+        },
+        {
+          "note": "kneeling",
+          "only": [
+            "L",
+            "T"
+          ],
+          "body": {
+            "thigh_l": [
+              4,
+              -100,
+              0
+            ],
+            "calf_l": [
+              0,
+              100,
+              0
+            ],
+            "thigh_r": [
+              -6,
+              -8,
+              0
+            ],
+            "calf_r": [
+              0,
+              98,
+              0
+            ],
+            "foot_r": [
+              0,
+              30,
+              0
+            ],
+            "spine_01": [
+              0,
+              8,
+              -15
+            ]
+          }
+        }
+      ]
     },
     "aim-kneel": {
       "body": {
@@ -925,7 +1132,44 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "right knee up",
+          "body": {
+            "thigh_r": [
+              -4,
+              -100,
+              0
+            ],
+            "calf_r": [
+              0,
+              100,
+              0
+            ],
+            "foot_r": [
+              0,
+              0,
+              0
+            ],
+            "thigh_l": [
+              6,
+              -8,
+              0
+            ],
+            "calf_l": [
+              0,
+              98,
+              0
+            ],
+            "foot_l": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
     },
     "aim-prone": {
       "body": {
@@ -1060,7 +1304,24 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "legs splayed",
+          "body": {
+            "thigh_l": [
+              25,
+              0,
+              0
+            ],
+            "thigh_r": [
+              -25,
+              0,
+              0
+            ]
+          }
+        }
+      ]
     },
     "hip-fire": {
       "body": {
@@ -1543,7 +1804,78 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "low ready, stock in the shoulder",
+          "only": [
+            "L"
+          ],
+          "body": {
+            "clavicle_l": [
+              12,
+              0,
+              -18
+            ],
+            "spine_01": [
+              0,
+              20,
+              -12
+            ],
+            "spine_02": [
+              0,
+              15,
+              -12
+            ],
+            "spine_03": [
+              0,
+              0,
+              -8
+            ],
+            "neck_01": [
+              0,
+              15,
+              18
+            ],
+            "Head": [
+              0,
+              15,
+              12
+            ]
+          },
+          "hold": {
+            "L": {
+              "bone": "spine_03",
+              "at": [
+                0.02,
+                -0.15,
+                0.24
+              ],
+              "anchor": "stock",
+              "aim": [
+                1,
+                0.15,
+                -0.05
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "note": "looking aside",
+          "body": {
+            "neck_01": [
+              0,
+              15,
+              35
+            ]
+          }
+        }
+      ]
     },
     "prone-cover": {
       "body": {
@@ -1597,7 +1929,29 @@
           40,
           0
         ]
-      }
+      },
+      "variants": [
+        {
+          "note": "head turned, legs apart",
+          "body": {
+            "neck_01": [
+              0,
+              20,
+              35
+            ],
+            "thigh_l": [
+              28,
+              0,
+              0
+            ],
+            "thigh_r": [
+              -26,
+              0,
+              0
+            ]
+          }
+        }
+      ]
     },
     "walk": {
       "body": {
@@ -1973,6 +2327,67 @@
               -10,
               0
             ]
+          }
+        }
+      ],
+      "variants": [
+        {
+          "note": "rifle at low ready, leaning forward",
+          "only": [
+            "L"
+          ],
+          "body": {
+            "clavicle_l": [
+              12,
+              0,
+              -18
+            ],
+            "spine_01": [
+              0,
+              10,
+              -12
+            ],
+            "spine_02": [
+              0,
+              0,
+              -12
+            ],
+            "spine_03": [
+              0,
+              0,
+              -8
+            ],
+            "neck_01": [
+              8,
+              4,
+              18
+            ],
+            "Head": [
+              6,
+              2,
+              12
+            ]
+          },
+          "hold": {
+            "L": {
+              "bone": "spine_03",
+              "at": [
+                0.02,
+                -0.15,
+                0.13
+              ],
+              "anchor": "stock",
+              "aim": [
+                1,
+                0.1,
+                -0.22
+              ],
+              "up": [
+                0,
+                0,
+                1
+              ]
+            }
           }
         }
       ]
@@ -3563,7 +3978,89 @@
           -20,
           0
         ]
-      }
+      },
+      "variants": [
+        {
+          "note": "face down",
+          "body": {
+            "root": [
+              0,
+              90,
+              0
+            ],
+            "upperarm_l": [
+              70,
+              25,
+              0
+            ],
+            "upperarm_r": [
+              -70,
+              25,
+              0
+            ],
+            "lowerarm_l": [
+              0,
+              0,
+              -100
+            ],
+            "lowerarm_r": [
+              0,
+              0,
+              20
+            ],
+            "neck_01": [
+              0,
+              20,
+              40
+            ],
+            "thigh_l": [
+              20,
+              0,
+              0
+            ],
+            "thigh_r": [
+              -4,
+              0,
+              0
+            ],
+            "calf_r": [
+              0,
+              0,
+              0
+            ],
+            "foot_l": [
+              0,
+              40,
+              0
+            ],
+            "foot_r": [
+              0,
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "note": "on his back, a knee up, head aside",
+          "body": {
+            "thigh_l": [
+              12,
+              -45,
+              0
+            ],
+            "calf_l": [
+              0,
+              80,
+              0
+            ],
+            "neck_01": [
+              20,
+              0,
+              -30
+            ]
+          }
+        }
+      ]
     }
   }
 }

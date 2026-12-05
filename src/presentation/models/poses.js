@@ -31,17 +31,23 @@ function palmOf(fig, hand) {
  * angles go over the pose's and whose hold replaces it. A hold's `tool` (binoculars, mine detector) is held instead of
  * the class's weapon; `ref` (a small-arms.json model) replaces the class's stand-in weapon. → { pose (for dressedMesh / poseBones, with its ground offset), weapon:
  * { R, h } the weapon frame (x along the bore, origin at the grip) in model space or null, hands: { hand: [x, y, z]
- * where its palm centre must be } }
+ * where its palm centre must be } }; `variant` k > 0 takes the pose's variants[k − 1]: its body angles go over the pose's
+ * (a cycle's frame still over both) and its hold fields (bone, at, anchor, aim, up) over the class's hold; `only` limits it to
+ * those classes (variantsOf lists the ones a class may take).
  */
-export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0, ref: model } = {}) {
+export const variantsOf = (poses, name, cls) => [0, ...(poses.poses[name].variants ?? []).flatMap((v, k) => (!v.only || v.only.includes(cls) ? [k + 1] : []))];
+
+export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0, variant = 0, ref: model } = {}) {
   const def = poses.poses[name];
   if (!def) throw new Error(`no pose ${name}`);
   const fr = def.frames ? def.frames[frame] : frame === 0 ? {} : undefined;
   if (!fr) throw new Error(`pose ${name} has no frame ${frame}`);
-  const holds = fr.hold ?? def.hold, hold = holds?.[cls];
+  const v = variant ? def.variants?.[variant - 1] : {};
+  if (!v || (v.only && !v.only.includes(cls))) throw new Error(`pose ${name} has no variant ${variant} for class ${cls}`);
+  const holds = fr.hold ?? def.hold, hold = holds?.[cls] && { ...holds[cls], ...v.hold?.[cls] };
   if (holds && !hold) throw new Error(`pose ${name} has no hold for class ${cls}`);
   let pose = {};
-  for (const [b, e] of Object.entries({ ...def.body, ...fr.body })) { if (bone(fig, b) < 0) throw new Error(`pose ${name}: no bone ${b}`); pose[b] = euler(e); }
+  for (const [b, e] of Object.entries({ ...def.body, ...v.body, ...fr.body })) { if (bone(fig, b) < 0) throw new Error(`pose ${name}: no bone ${b}`); pose[b] = euler(e); }
   let weapon = null;
   const hands = {};
   if (hold) {

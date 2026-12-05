@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { wedge, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels } from '../../../src/presentation/models/index.js';
+import { wedge, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), rifles = (id = 'u7') => createUnit({ id, team: 'blue', sbps: 'riflemen_us', pos: { q: 0, r: 0 } }, data);
 const kill = (u, i) => ({ ...u, members: u.members.map((m, k) => (k === i ? { ...m, hp: 0 } : m)) });
@@ -43,9 +43,17 @@ test('squadFigures: each man takes the first pose his weapon has a hold for; a w
   assert.deepEqual(squadFigures(u, data.units, data.art, 'american', { move: 0.6 }).map(f => [f.pose, f.frame])[1], ['walk', 2]);
 });
 
+test('squadFigures: men of one squad take different variants of a pose, each the one his slot and weapon allow, the same every draw', () => {
+  const vs = id => squadFigures(rifles(id), data.units, data.art, 'american').map(f => f.variant);
+  assert.deepEqual(vs('u7'), vs('u7'));
+  assert.ok(new Set(['u1', 'u2', 'u3', 'u4', 'u5'].flatMap(vs)).size >= 3, 'several variants across squads');
+  for (const f of squadFigures(rifles(), data.units, data.art, 'american', { move: 0.2 })) assert.ok(variantsOf(data.art.poses, f.pose, f.cls).includes(f.variant));
+});
+
 test('casualtyFigure: the fallen man in his slot, dressed, unarmed, in the dead pose', () => {
   const u = kill(rifles(), 2), f = casualtyFigure(u, 2, data.art, 'american');
   assert.deepEqual([f.slot, f.outfit, f.model, f.pose], [wedge(6, u.id)[2], 'us_m41', null, 'dead']);
+  assert.ok(variantsOf(data.art.poses, 'dead', 'L').includes(f.variant));
 });
 
 test('squadFigures: a rifle squad that loses a man shows one figure fewer, the others keep their slots', () => {
