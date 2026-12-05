@@ -1,0 +1,699 @@
+{
+  "about": "Small arms (D7-2g, docs/character-plan.md §4): each model built from rounded boxes and lathes (gear.js shapes) and shared parts, sized from the real weapon, in the §4.1 frame (metres; x along the bore, z up, origin at the grip); anchors are where hands, shoulder and cheek go. `weapons` maps the unit data's weapon ids to a model, first match wins.",
+  "paint": { "wood": "#7A5233", "metal": "#3B3C3E", "grip": "#3E2C22", "olive": "#56603C", "yellow": "#A08C58" },
+  "parts": {
+    "butt": {
+      "source": "rifle butt stock, butt plate to wrist ~0.31 m (M1 Garand / Kar98k)",
+      "shapes": [
+        { "box": [0.18, 0.042, 0.115], "at": [-0.22, 0, 0.002], "paint": "wood", "rot": [0, 6, 0] },
+        { "box": [0.19, 0.036, 0.067], "at": [-0.065, 0, 0.012], "paint": "wood" },
+        { "box": [0.01, 0.044, 0.12], "at": [-0.312, 0, 0.002], "paint": "metal", "round": 0.003 }
+      ]
+    },
+    "trigger": {
+      "source": "trigger guard",
+      "shapes": [
+        { "box": [0.07, 0.01, 0.006], "at": [0.035, 0, -0.033], "paint": "metal", "round": 0.002 },
+        { "box": [0.01, 0.01, 0.036], "at": [0.07, 0, -0.018], "paint": "metal", "round": 0.002 }
+      ]
+    },
+    "pistol_grip": {
+      "source": "pistol grip, ~11 cm, raked back 15°",
+      "shapes": [
+        { "box": [0.045, 0.03, 0.105], "at": [0.003, 0, -0.007], "paint": "grip", "rot": [0, -15, 0] },
+        { "box": [0.05, 0.01, 0.005], "at": [0.055, 0, -0.032], "paint": "metal", "round": 0.002 }
+      ]
+    },
+    "scope": {
+      "source": "rifle scope (M73B1 / ZF4 / No. 32), ~0.25–0.3 m, 2.5–4×",
+      "shapes": [
+        { "lathe": [ [0, 0.2], [0.012, 0.2], [0.012, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.1, 0, 0], "paint": "metal" },
+        { "lathe": [ [0, 0.05], [0.021, 0.05], [0.012, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.1, 0, 0], "paint": "metal" },
+        { "lathe": [ [0, 0.05], [0.012, 0.05], [0.017, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.15, 0, 0], "paint": "metal" },
+        { "box": [0.03, 0.016, 0.03], "at": [-0.055, 0, -0.02], "paint": "metal" },
+        { "box": [0.03, 0.016, 0.03], "at": [0.055, 0, -0.02], "paint": "metal" }
+      ]
+    },
+    "bipod": {
+      "source": "LMG bipod, legs ~0.3 m",
+      "shapes": [
+        { "box": [0.04, 0.05, 0.03], "at": [0, 0, -0.005], "paint": "metal" },
+        { "box": [0.012, 0.012, 0.3], "at": [0.055, 0.036, -0.135], "rot": [14, -22, 0], "paint": "metal", "round": 0.004, "mirror": true }
+      ]
+    },
+    "box_mag": {
+      "source": "straight box magazine, 20–30 rounds",
+      "shapes": [
+        { "box": [0.04, 0.024, 0.12], "at": [0, 0, -0.06], "paint": "metal" }
+      ]
+    }
+  },
+  "models": {
+    "garand": {
+      "class": "L",
+      "source": "M1 Garand, 1.107 m overall, 24 in barrel (en.wikipedia.org/wiki/M1_Garand)",
+      "length": [-0.317, 0.79],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.79, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" }
+      ],
+      "shapes": [
+        { "box": [0.48, 0.044, 0.045], "at": [0.26, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.61], [0.009, 0.61], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.773, 0, 0.065], "paint": "metal" },
+        { "box": [0.3, 0.036, 0.022], "at": [0.35, 0, 0.061], "paint": "wood" },
+        { "lathe": [ [0, 0.28], [0.008, 0.28], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.5, 0, 0.033], "paint": "metal" }
+      ]
+    },
+    "springfield_scoped": {
+      "class": "L",
+      "source": "M1903A4 Springfield, 1.097 m, M73B1 scope (en.wikipedia.org/wiki/M1903_Springfield)",
+      "length": [-0.317, 0.78],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.78, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "scope", "at": [0.06, 0, 0.11] }
+      ],
+      "shapes": [
+        { "box": [0.6, 0.044, 0.045], "at": [0.32, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.6], [0.009, 0.6], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.763, 0, 0.065], "paint": "metal" },
+        { "box": [0.33, 0.034, 0.018], "at": [0.415, 0, 0.059], "paint": "wood" },
+        { "box": [0.02, 0.06, 0.03], "at": [0.04, -0.03, 0.045], "paint": "metal" }
+      ]
+    },
+    "kar98k": {
+      "class": "L",
+      "source": "Karabiner 98k, 1.11 m, 600 mm barrel (en.wikipedia.org/wiki/Karabiner_98k)",
+      "length": [-0.317, 0.8],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.8, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" }
+      ],
+      "shapes": [
+        { "box": [0.6, 0.044, 0.045], "at": [0.32, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.62], [0.009, 0.62], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.783, 0, 0.065], "paint": "metal" },
+        { "box": [0.3, 0.034, 0.018], "at": [0.41, 0, 0.059], "paint": "wood" },
+        { "box": [0.02, 0.07, 0.03], "at": [0.04, -0.03, 0.035], "paint": "metal" },
+        { "box": [0.04, 0.046, 0.055], "at": [0.62, 0, 0.028], "paint": "metal" }
+      ]
+    },
+    "kar98k_grb": {
+      "class": "L",
+      "source": "Kar98k with the Gewehrgranatgerät 39 cup, 130 mm, on the muzzle (en.wikipedia.org/wiki/Gewehrgranate)",
+      "length": [-0.317, 0.88],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.88, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" }
+      ],
+      "shapes": [
+        { "box": [0.6, 0.044, 0.045], "at": [0.32, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.62], [0.009, 0.62], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.783, 0, 0.065], "paint": "metal" },
+        { "box": [0.3, 0.034, 0.018], "at": [0.41, 0, 0.059], "paint": "wood" },
+        { "box": [0.02, 0.07, 0.03], "at": [0.04, -0.03, 0.035], "paint": "metal" },
+        { "lathe": [ [0, 0.14], [0.024, 0.14], [0.016, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.74, 0, 0.05], "paint": "metal" }
+      ]
+    },
+    "g43": {
+      "class": "L",
+      "source": "Gewehr 43, 1.13 m, 10-round box (en.wikipedia.org/wiki/Gewehr_43)",
+      "length": [-0.317, 0.82],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.82, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "box_mag", "at": [0.1, 0, 0.02] }
+      ],
+      "shapes": [
+        { "box": [0.46, 0.044, 0.045], "at": [0.25, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.64], [0.009, 0.64], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.803, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.034, 0.02], "at": [0.33, 0, 0.06], "paint": "wood" },
+        { "lathe": [ [0, 0.2], [0.008, 0.2], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.46, 0, 0.07], "paint": "metal" }
+      ]
+    },
+    "g43_scoped": {
+      "class": "L",
+      "source": "Gewehr 43 with the ZF4 scope (en.wikipedia.org/wiki/Gewehr_43)",
+      "length": [-0.317, 0.82],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.82, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "scope", "at": [0.06, 0, 0.11] },
+        { "part": "box_mag", "at": [0.1, 0, 0.02] }
+      ],
+      "shapes": [
+        { "box": [0.46, 0.044, 0.045], "at": [0.25, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.64], [0.009, 0.64], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.803, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.034, 0.02], "at": [0.33, 0, 0.06], "paint": "wood" },
+        { "lathe": [ [0, 0.2], [0.008, 0.2], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.46, 0, 0.07], "paint": "metal" }
+      ]
+    },
+    "lee_enfield": {
+      "class": "L",
+      "source": "Lee-Enfield No. 4 Mk I, 1.13 m, 10-round box (en.wikipedia.org/wiki/Lee–Enfield)",
+      "length": [-0.317, 0.82],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.82, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "box_mag", "at": [0.1, 0, 0.04] }
+      ],
+      "shapes": [
+        { "box": [0.72, 0.044, 0.045], "at": [0.38, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.64], [0.009, 0.64], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.803, 0, 0.065], "paint": "metal" },
+        { "box": [0.54, 0.036, 0.022], "at": [0.47, 0, 0.061], "paint": "wood" },
+        { "box": [0.02, 0.07, 0.035], "at": [0.05, -0.03, 0.048], "paint": "metal" }
+      ]
+    },
+    "lee_enfield_scoped": {
+      "class": "L",
+      "source": "Lee-Enfield No. 4 Mk I (T), No. 32 scope (en.wikipedia.org/wiki/Lee–Enfield)",
+      "length": [-0.317, 0.82],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.82, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "scope", "at": [0.06, 0, 0.11] },
+        { "part": "box_mag", "at": [0.1, 0, 0.04] }
+      ],
+      "shapes": [
+        { "box": [0.72, 0.044, 0.045], "at": [0.38, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.64], [0.009, 0.64], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.803, 0, 0.065], "paint": "metal" },
+        { "box": [0.54, 0.036, 0.022], "at": [0.47, 0, 0.061], "paint": "wood" },
+        { "box": [0.15, 0.04, 0.02], "at": [-0.125, 0, 0.07], "paint": "wood" }
+      ]
+    },
+    "carcano": {
+      "class": "L",
+      "source": "Carcano M91/38 short rifle, 1.02 m (en.wikipedia.org/wiki/Carcano)",
+      "length": [-0.317, 0.7],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.7, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" }
+      ],
+      "shapes": [
+        { "box": [0.58, 0.044, 0.045], "at": [0.31, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.52], [0.009, 0.52], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.682, 0, 0.065], "paint": "metal" },
+        { "box": [0.31, 0.034, 0.018], "at": [0.395, 0, 0.059], "paint": "wood" },
+        { "box": [0.02, 0.07, 0.03], "at": [0.04, -0.03, 0.035], "paint": "metal" },
+        { "box": [0.06, 0.026, 0.035], "at": [0.1, 0, -0.008], "paint": "metal" }
+      ]
+    },
+    "carbine": {
+      "class": "L",
+      "source": "M1 carbine, 0.904 m, 15-round box (en.wikipedia.org/wiki/M1_carbine)",
+      "length": [-0.317, 0.59],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.59, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "box_mag", "at": [0.09, 0, 0.055] }
+      ],
+      "shapes": [
+        { "box": [0.4, 0.044, 0.045], "at": [0.22, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.41], [0.009, 0.41], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.573, 0, 0.065], "paint": "metal" },
+        { "box": [0.24, 0.034, 0.02], "at": [0.3, 0, 0.06], "paint": "wood" }
+      ]
+    },
+    "thompson": {
+      "class": "L",
+      "source": "Thompson M1A1, 0.81 m, 30-round box (en.wikipedia.org/wiki/Thompson_submachine_gun)",
+      "length": [-0.33, 0.48],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.025], "stock": [-0.33, 0, 0.06], "cheek": [-0.15000000000000002, 0, 0.09], "muzzle": [0.48, 0, 0.065], "sling": [0.15, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "box_mag", "at": [0.08, 0, 0.04] }
+      ],
+      "shapes": [
+        { "box": [0.28, 0.034, 0.055], "at": [0.06, 0, 0.068], "paint": "metal" },
+        { "lathe": [ [0, 0.33], [0.01, 0.33], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.04, 0.08], "at": [-0.2, 0, 0.04], "paint": "wood", "rot": [0, -5, 0] },
+        { "box": [0.19, 0.04, 0.04], "at": [0.225, 0, 0.025], "paint": "wood" }
+      ]
+    },
+    "grease_gun": {
+      "class": "L",
+      "source": "M3 submachine gun, 0.757 m stock out, 30-round box (en.wikipedia.org/wiki/M3_submachine_gun)",
+      "length": [-0.3, 0.46],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.18, 0, 0.035], "stock": [-0.3, 0, 0.06], "cheek": [-0.12, 0, 0.09], "muzzle": [0.46, 0, 0.065], "sling": [0.15, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.32], [0.028, 0.32], [0.028, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.05, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.31], [0.01, 0.31], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.008, 0.01], "at": [-0.17, 0.012, 0.08], "paint": "metal", "round": 0.003, "mirror": true },
+        { "box": [0.26, 0.008, 0.01], "at": [-0.17, 0, 0.03], "paint": "metal", "round": 0.003 },
+        { "box": [0.012, 0.04, 0.08], "at": [-0.3, 0, 0.06], "paint": "metal", "round": 0.004 },
+        { "box": [0.04, 0.024, 0.17], "at": [0.09, 0, -0.045], "paint": "metal" }
+      ]
+    },
+    "mp40": {
+      "class": "L",
+      "source": "MP 40, 0.833 m stock out, 32-round box (en.wikipedia.org/wiki/MP_40)",
+      "length": [-0.33, 0.47],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.16, 0, 0.03], "stock": [-0.33, 0, 0.06], "cheek": [-0.15000000000000002, 0, 0.09], "muzzle": [0.47, 0, 0.065], "sling": [0.15, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.25], [0.021, 0.25], [0.021, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.05, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.32], [0.01, 0.32], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "box": [0.29, 0.008, 0.01], "at": [-0.185, 0.012, 0.08], "paint": "metal", "round": 0.003, "mirror": true },
+        { "box": [0.29, 0.008, 0.01], "at": [-0.185, 0, 0.03], "paint": "metal", "round": 0.003 },
+        { "box": [0.012, 0.04, 0.08], "at": [-0.33, 0, 0.06], "paint": "metal", "round": 0.004 },
+        { "box": [0.2, 0.034, 0.03], "at": [0.06, 0, 0.035], "paint": "grip" },
+        { "box": [0.04, 0.022, 0.22], "at": [0.09, 0, -0.07], "paint": "metal" },
+        { "box": [0.03, 0.012, 0.025], "at": [0.355, 0, 0.042], "paint": "metal" }
+      ]
+    },
+    "sten": {
+      "class": "L",
+      "source": "Sten Mk II, 0.762 m, 32-round box fed from the left (en.wikipedia.org/wiki/Sten)",
+      "length": [-0.3, 0.46],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.2, 0, 0.04], "stock": [-0.3, 0, 0.06], "cheek": [-0.12, 0, 0.09], "muzzle": [0.46, 0, 0.065], "sling": [0.15, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.32], [0.02, 0.32], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.05, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.31], [0.01, 0.31], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.012, 0.015], "at": [-0.17, 0, 0.038], "paint": "metal" },
+        { "box": [0.02, 0.03, 0.09], "at": [-0.29, 0, 0.045], "paint": "metal" },
+        { "lathe": [ [0, 0.15], [0.016, 0.15], [0.016, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.27, 0, 0.065], "paint": "metal" },
+        { "box": [0.04, 0.2, 0.02], "at": [0.1, 0.12, 0.065], "paint": "metal" }
+      ]
+    },
+    "beretta_m38": {
+      "class": "L",
+      "source": "Beretta Model 38A, 0.947 m, 40-round box (en.wikipedia.org/wiki/Beretta_Model_38)",
+      "length": [-0.317, 0.63],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.035], "stock": [-0.31, 0, 0.01], "cheek": [-0.12, 0, 0.07], "muzzle": [0.63, 0, 0.05], "sling": [0.35, 0, 0] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" }
+      ],
+      "shapes": [
+        { "box": [0.3, 0.044, 0.045], "at": [0.17, 0, 0.028], "paint": "wood" },
+        { "box": [0.2, 0.03, 0.035], "at": [0.1, 0, 0.053], "paint": "metal" },
+        { "lathe": [ [0, 0.45], [0.009, 0.45], [0.009, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.18, 0, 0.05], "paint": "metal" },
+        { "box": [0.015, 0.006, 0.02], "at": [0.613, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.35], [0.017, 0.35], [0.017, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.25, 0, 0.05], "paint": "metal" },
+        { "box": [0.04, 0.022, 0.17], "at": [0.11, 0, -0.055], "paint": "metal" },
+        { "box": [0.03, 0.01, 0.006], "at": [0.055, 0, -0.033], "paint": "metal" }
+      ]
+    },
+    "mp44": {
+      "class": "L",
+      "source": "StG 44 (MP 44), 0.94 m, 30-round curved box (en.wikipedia.org/wiki/StG_44)",
+      "length": [-0.31, 0.63],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.29, 0, 0.04], "stock": [-0.31, 0, 0.06], "cheek": [-0.13, 0, 0.09], "muzzle": [0.63, 0, 0.065], "sling": [0.15, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "box": [0.36, 0.036, 0.055], "at": [0.12, 0, 0.063], "paint": "metal" },
+        { "lathe": [ [0, 0.48], [0.01, 0.48], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "box": [0.25, 0.04, 0.085], "at": [-0.185, 0, 0.043], "paint": "wood", "rot": [0, -4, 0] },
+        { "box": [0.16, 0.036, 0.03], "at": [0.34, 0, 0.055], "paint": "wood" },
+        { "lathe": [ [0, 0.25], [0.008, 0.25], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.3, 0, 0.088], "paint": "metal" },
+        { "box": [0.05, 0.026, 0.19], "at": [0.115, 0, -0.055], "paint": "metal", "rot": [0, -12, 0] }
+      ]
+    },
+    "bar": {
+      "class": "L",
+      "source": "M1918A2 BAR, 1.214 m, 20-round box, bipod at the muzzle (en.wikipedia.org/wiki/M1918_Browning_Automatic_Rifle)",
+      "length": [-0.317, 0.9],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.29, 0, 0.025], "stock": [-0.317, 0, 0.05], "cheek": [-0.147, 0, 0.09], "muzzle": [0.9, 0, 0.065], "bipod": [0.78, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "butt" },
+        { "part": "trigger" },
+        { "part": "bipod", "at": [0.78, 0, 0.04] },
+        { "part": "box_mag", "at": [0.14, 0, 0.03] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.7], [0.011, 0.7], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.32, 0.04, 0.055], "at": [0.16, 0, 0.058], "paint": "metal" },
+        { "box": [0.28, 0.046, 0.05], "at": [0.41, 0, 0.025], "paint": "wood" },
+        { "lathe": [ [0, 0.27], [0.01, 0.27], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.55, 0, 0.035], "paint": "metal" },
+        { "lathe": [ [0, 0.06], [0.014, 0.06], [0.014, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.84, 0, 0.065], "paint": "metal" }
+      ]
+    },
+    "m1919a6": {
+      "class": "L",
+      "source": "M1919A6, 1.346 m, 250-round belt box, bipod and carry handle (en.wikipedia.org/wiki/M1919_Browning_machine_gun)",
+      "length": [-0.3, 1.04],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.3, 0, 0.065], "stock": [-0.3, 0, 0.05], "cheek": [-0.12999999999999998, 0, 0.09], "muzzle": [1.04, 0, 0.065], "bipod": [0.72, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.72, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.84], [0.011, 0.84], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.25, 0.04, 0.06], "at": [-0.175, 0, 0.05], "paint": "grip" },
+        { "box": [0.02, 0.045, 0.1], "at": [-0.298, 0, 0.05], "paint": "metal" },
+        { "box": [0.28, 0.06, 0.1], "at": [0.08, 0, 0.07], "paint": "metal" },
+        { "lathe": [ [0, 0.53], [0.028, 0.53], [0.028, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.22, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.29], [0.03, 0.29], [0.014, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.75, 0, 0.065], "paint": "metal" },
+        { "box": [0.16, 0.06, 0.14], "at": [0.06, 0.075, -0.01], "paint": "olive" },
+        { "box": [0.1, 0.01, 0.01], "at": [0.45, 0, 0.105], "paint": "metal" }
+      ]
+    },
+    "johnson_lmg": {
+      "class": "L",
+      "source": "M1941 Johnson LMG, 1.07 m, 20-round box fed from the left (en.wikipedia.org/wiki/Johnson_M1941_machine_gun)",
+      "length": [-0.3, 0.77],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.25, 0, 0.02], "stock": [-0.3, 0, 0.05], "cheek": [-0.12999999999999998, 0, 0.09], "muzzle": [0.77, 0, 0.065], "bipod": [0.5, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.5, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.57], [0.011, 0.57], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.25, 0.04, 0.04], "at": [-0.175, 0, 0.06], "paint": "grip" },
+        { "box": [0.02, 0.045, 0.08], "at": [-0.298, 0, 0.06], "paint": "metal" },
+        { "box": [0.31, 0.04, 0.065], "at": [0.095, 0, 0.063], "paint": "metal" },
+        { "lathe": [ [0, 0.3], [0.02, 0.3], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.25, 0, 0.065], "paint": "metal" },
+        { "box": [0.04, 0.2, 0.03], "at": [0.1, 0.12, 0.065], "paint": "metal" },
+        { "box": [0.2, 0.04, 0.04], "at": [0.25, 0, 0.02], "paint": "wood" }
+      ]
+    },
+    "bren": {
+      "class": "L",
+      "source": "Bren Mk II, 1.156 m, 30-round curved box on top, bipod (en.wikipedia.org/wiki/Bren_light_machine_gun)",
+      "length": [-0.33, 0.82],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.27, 0, 0.05], "stock": [-0.33, 0, 0.05], "cheek": [-0.16, 0, 0.09], "muzzle": [0.82, 0, 0.065], "bipod": [0.55, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.55, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.62], [0.011, 0.62], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.28, 0.04, 0.09], "at": [-0.19, 0, 0.045], "paint": "wood", "rot": [0, -4, 0] },
+        { "box": [0.36, 0.05, 0.065], "at": [0.12, 0, 0.063], "paint": "metal" },
+        { "lathe": [ [0, 0.2], [0.016, 0.2], [0.01, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.62, 0, 0.065], "paint": "metal" },
+        { "box": [0.08, 0.026, 0.17], "at": [0.09, 0, 0.175], "paint": "metal", "rot": [0, 18, 0] },
+        { "box": [0.1, 0.01, 0.01], "at": [0.38, 0, 0.115], "paint": "metal" }
+      ]
+    },
+    "breda_m30": {
+      "class": "L",
+      "source": "Breda M30, 1.23 m, 20-round box fixed on the right (en.wikipedia.org/wiki/Breda_30)",
+      "length": [-0.33, 0.9],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.27, 0, 0.065], "stock": [-0.33, 0, 0.05], "cheek": [-0.16, 0, 0.09], "muzzle": [0.9, 0, 0.065], "bipod": [0.6, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.6, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.7], [0.011, 0.7], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.28, 0.04, 0.09], "at": [-0.19, 0, 0.035], "paint": "wood", "rot": [0, -6, 0] },
+        { "box": [0.31, 0.05, 0.065], "at": [0.095, 0, 0.063], "paint": "metal" },
+        { "box": [0.12, 0.09, 0.05], "at": [0.1, -0.07, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.25], [0.02, 0.25], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.25, 0, 0.065], "paint": "metal" }
+      ]
+    },
+    "mg34": {
+      "class": "L",
+      "source": "MG 34, 1.219 m, 50-round belt drum on the left, bipod (en.wikipedia.org/wiki/MG_34)",
+      "length": [-0.31, 0.9],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.25, 0, 0.065], "stock": [-0.31, 0, 0.05], "cheek": [-0.13999999999999999, 0, 0.09], "muzzle": [0.9, 0, 0.065], "bipod": [0.62, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.62, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.7], [0.011, 0.7], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.26, 0.04, 0.05], "at": [-0.18, 0, 0.045], "paint": "grip" },
+        { "box": [0.02, 0.045, 0.09], "at": [-0.308, 0, 0.045], "paint": "metal" },
+        { "box": [0.21, 0.045, 0.06], "at": [0.045, 0, 0.07], "paint": "metal" },
+        { "lathe": [ [0, 0.63], [0.022, 0.63], [0.022, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.15, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.12], [0.018, 0.12], [0.022, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.78, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.05], [0.055, 0.05], [0.055, 0], [0, 0] ], "rot": [-90, 0, 0], "at": [0.06, 0.03, 0.04], "paint": "metal" }
+      ]
+    },
+    "chatellerault": {
+      "class": "L",
+      "source": "FM 24/29, 1.08 m, 25-round box on top (en.wikipedia.org/wiki/FM_24/29_light_machine_gun)",
+      "length": [-0.3, 0.78],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.29, 0, 0.025], "stock": [-0.3, 0, 0.05], "cheek": [-0.12999999999999998, 0, 0.09], "muzzle": [0.78, 0, 0.065], "bipod": [0.6, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.6, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.58], [0.011, 0.58], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.25, 0.04, 0.085], "at": [-0.175, 0, 0.043], "paint": "wood", "rot": [0, -5, 0] },
+        { "box": [0.34, 0.045, 0.06], "at": [0.11, 0, 0.06], "paint": "metal" },
+        { "box": [0.06, 0.03, 0.13], "at": [0.07, 0, 0.155], "paint": "metal", "rot": [0, 10, 0] },
+        { "box": [0.2, 0.045, 0.05], "at": [0.35, 0, 0.025], "paint": "wood" }
+      ]
+    },
+    "boys": {
+      "class": "L",
+      "source": "Boys anti-tank rifle, 1.575 m, 5-round box on top, muzzle brake (en.wikipedia.org/wiki/Boys_anti-tank_rifle)",
+      "length": [-0.3, 1.27],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.3, 0, 0.065], "stock": [-0.3, 0, 0.05], "cheek": [-0.12999999999999998, 0, 0.09], "muzzle": [1.27, 0, 0.065], "bipod": [0.55, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.55, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 1.07], [0.011, 1.07], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.25, 0.04, 0.07], "at": [-0.175, 0, 0.045], "paint": "grip" },
+        { "box": [0.02, 0.045, 0.11], "at": [-0.298, 0, 0.045], "paint": "metal" },
+        { "box": [0.31, 0.05, 0.07], "at": [0.095, 0, 0.065], "paint": "metal" },
+        { "box": [0.08, 0.03, 0.1], "at": [0.07, 0, 0.15], "paint": "metal" },
+        { "lathe": [ [0, 0.07], [0.022, 0.07], [0.022, 0], [0, 0] ], "rot": [0, 90, 0], "at": [1.2, 0, 0.065], "paint": "metal" },
+        { "lathe": [ [0, 0.35], [0.018, 0.35], [0.018, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.25, 0, 0.065], "paint": "metal" }
+      ]
+    },
+    "pzb39": {
+      "class": "L",
+      "source": "Panzerbüchse 39, 1.62 m, bipod (en.wikipedia.org/wiki/Panzerbüchse_39)",
+      "length": [-0.33, 1.29],
+      "radius": 0.022,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.27, 0, 0.065], "stock": [-0.33, 0, 0.05], "cheek": [-0.16, 0, 0.09], "muzzle": [1.29, 0, 0.065], "bipod": [0.6, 0, 0.04], "sling": [0.4, 0, 0.03] },
+      "parts": [
+        { "part": "pistol_grip" },
+        { "part": "bipod", "at": [0.6, 0, 0.04] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 1.09], [0.011, 1.09], [0.011, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.2, 0, 0.065], "paint": "metal" },
+        { "box": [0.28, 0.04, 0.06], "at": [-0.19, 0, 0.05], "paint": "grip" },
+        { "box": [0.02, 0.045, 0.1], "at": [-0.328, 0, 0.05], "paint": "metal" },
+        { "box": [0.31, 0.05, 0.075], "at": [0.095, 0, 0.068], "paint": "metal" },
+        { "lathe": [ [0, 0.07], [0.02, 0.07], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [1.22, 0, 0.065], "paint": "metal" },
+        { "box": [0.08, 0.04, 0.06], "at": [0.1, 0.045, 0.06], "paint": "metal", "mirror": true }
+      ]
+    },
+    "bazooka": {
+      "class": "T",
+      "source": "M1A1 bazooka, 1.37 m tube, 60 mm rocket (en.wikipedia.org/wiki/Bazooka)",
+      "length": [-0.63, 0.74],
+      "radius": 0.03,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.04], "rest": [-0.15, 0, 0.1], "sight": [0.1, 0.08, 0.13], "muzzle": [0.74, 0, 0.1], "sling": [0, 0, 0.1] },
+      "parts": [
+        { "part": "pistol_grip", "at": [0, 0, 0] }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 1.37], [0.034, 1.37], [0.034, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.63, 0, 0.1], "paint": "olive" },
+        { "lathe": [ [0, 0.05], [0.04, 0.05], [0.04, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.63, 0, 0.1], "paint": "olive", "shade": 0.85 },
+        { "box": [0.25, 0.045, 0.035], "at": [-0.175, 0, 0.053], "paint": "wood" },
+        { "box": [0.06, 0.03, 0.09], "at": [0.22, 0, 0.025], "paint": "wood" },
+        { "box": [0.08, 0.01, 0.02], "at": [0.09, 0.04, 0.13], "paint": "metal" },
+        { "box": [0.04, 0.03, 0.02], "at": [0.08, 0, 0.06], "paint": "olive", "shade": 0.8 }
+      ]
+    },
+    "panzerschreck": {
+      "class": "T",
+      "source": "RPzB 54 Panzerschreck, 1.64 m, 88 mm tube, blast shield (en.wikipedia.org/wiki/Panzerschreck)",
+      "length": [-0.7, 0.94],
+      "radius": 0.047,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.22, 0, 0.05], "rest": [-0.15, 0, 0.12], "sight": [0.1, 0.09, 0.15], "muzzle": [0.94, 0, 0.12], "sling": [0, 0, 0.12] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 1.64], [0.047, 1.64], [0.047, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.7, 0, 0.12], "paint": "yellow" },
+        { "lathe": [ [0, 0.04], [0.05, 0.04], [0.05, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.7, 0, 0.12], "paint": "yellow", "shade": 0.85 },
+        { "box": [0.01, 0.38, 0.4], "at": [0.325, 0, 0.12], "paint": "yellow", "shade": 0.95 },
+        { "box": [0.07, 0.03, 0.095], "at": [0.215, 0, 0.027], "paint": "grip" },
+        { "box": [0.25, 0.03, 0.015], "at": [-0.175, 0, 0.068], "paint": "metal" }
+      ]
+    },
+    "piat": {
+      "class": "T",
+      "source": "PIAT, 0.99 m, spigot mortar with a shoulder pad (en.wikipedia.org/wiki/PIAT)",
+      "length": [-0.52, 0.47],
+      "radius": 0.045,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.2, 0, 0.05], "rest": [-0.15, 0, 0.1], "sight": [0.05, 0.07, 0.16], "muzzle": [0.47, 0, 0.1], "sling": [0, 0, 0.1] },
+      "parts": [],
+      "shapes": [
+        { "lathe": [ [0, 0.73], [0.045, 0.73], [0.045, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.48, 0, 0.1], "paint": "olive" },
+        { "box": [0.22, 0.09, 0.07], "at": [0.36, 0, 0.095], "paint": "olive", "shade": 0.85 },
+        { "box": [0.04, 0.11, 0.14], "at": [-0.5, 0, 0.1], "paint": "grip" },
+        { "box": [0.08, 0.04, 0.12], "at": [0.02, 0, 0], "paint": "olive", "shade": 0.8 },
+        { "box": [0.05, 0.08, 0.02], "at": [0.055, 0, 0.16], "paint": "metal" }
+      ]
+    },
+    "webley": {
+      "class": "P",
+      "source": "Webley Mk VI revolver, 286 mm, 6 in barrel (en.wikipedia.org/wiki/Webley_Revolver)",
+      "length": [-0.045, 0.24],
+      "radius": 0.015,
+      "anchors": { "grip": [0, 0, 0], "muzzle": [0.24, 0, 0.065] },
+      "shapes": [
+        { "box": [0.05, 0.028, 0.09], "at": [-0.01, 0, -0.01], "paint": "grip", "rot": [0, -20, 0] },
+        { "box": [0.08, 0.022, 0.045], "at": [0.02, 0, 0.058], "paint": "metal" },
+        { "lathe": [ [0, 0.05], [0.02, 0.05], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0, 0, 0.058], "paint": "metal" },
+        { "lathe": [ [0, 0.19], [0.008, 0.19], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.05, 0, 0.068], "paint": "metal" },
+        { "box": [0.06, 0.008, 0.006], "at": [0.03, 0, 0.015], "paint": "metal" }
+      ]
+    },
+    "luger": {
+      "class": "P",
+      "source": "Luger P08, 222 mm (en.wikipedia.org/wiki/Luger_pistol)",
+      "length": [-0.04, 0.18],
+      "radius": 0.015,
+      "anchors": { "grip": [0, 0, 0], "muzzle": [0.18, 0, 0.06] },
+      "shapes": [
+        { "box": [0.05, 0.028, 0.09], "at": [-0.005, 0, -0.01], "paint": "grip", "rot": [0, -32, 0] },
+        { "box": [0.11, 0.022, 0.04], "at": [0.025, 0, 0.055], "paint": "metal" },
+        { "lathe": [ [0, 0.12], [0.008, 0.12], [0.008, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.06, 0, 0.06], "paint": "metal" },
+        { "box": [0.06, 0.008, 0.006], "at": [0.03, 0, 0.015], "paint": "metal" }
+      ]
+    },
+    "m2_flamethrower": {
+      "class": "F",
+      "source": "M2-2 flamethrower gun, about 1 m (en.wikipedia.org/wiki/M2_flamethrower)",
+      "length": [-0.2, 0.75],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.3, 0, 0.02], "muzzle": [0.75, 0, 0.04] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.82], [0.017, 0.82], [0.017, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.2, 0, 0.04], "paint": "metal" },
+        { "lathe": [ [0, 0.13], [0.026, 0.13], [0.026, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.62, 0, 0.04], "paint": "metal" },
+        { "box": [0.06, 0.03, 0.09], "at": [0.3, 0, -0.015], "paint": "grip" },
+        { "box": [0.12, 0.04, 0.045], "at": [-0.06, 0, 0.038], "paint": "metal" },
+        { "lathe": [ [0, 0.04], [0.022, 0.04], [0.022, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.2, 0, 0.04], "paint": "metal" }
+      ]
+    },
+    "flammenwerfer": {
+      "class": "F",
+      "source": "Flammenwerfer 41 flame gun, about 0.9 m (en.wikipedia.org/wiki/Flammenwerfer_35)",
+      "length": [-0.2, 0.7],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.3, 0, 0.02], "muzzle": [0.7, 0, 0.04] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.8], [0.02, 0.8], [0.02, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.2, 0, 0.04], "paint": "metal" },
+        { "lathe": [ [0, 0.1], [0.022, 0.1], [0.03, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.6, 0, 0.04], "paint": "metal" },
+        { "box": [0.06, 0.03, 0.1], "at": [0.3, 0, -0.02], "paint": "grip" },
+        { "box": [0.1, 0.035, 0.08], "at": [0.5, 0, 0.04], "paint": "metal" }
+      ]
+    },
+    "lifebuoy": {
+      "class": "F",
+      "source": "Flamethrower, Portable, No. 2 (Lifebuoy) gun, about 0.75 m (en.wikipedia.org/wiki/Flamethrower,_Portable,_No_2)",
+      "length": [-0.15, 0.6],
+      "radius": 0.02,
+      "anchors": { "grip": [0, 0, 0], "fore": [0.3, 0, 0.02], "muzzle": [0.6, 0, 0.04] },
+      "parts": [
+        { "part": "pistol_grip" }
+      ],
+      "shapes": [
+        { "lathe": [ [0, 0.67], [0.018, 0.67], [0.018, 0], [0, 0] ], "rot": [0, 90, 0], "at": [-0.15, 0, 0.04], "paint": "metal" },
+        { "lathe": [ [0, 0.08], [0.024, 0.08], [0.024, 0], [0, 0] ], "rot": [0, 90, 0], "at": [0.52, 0, 0.04], "paint": "metal" },
+        { "box": [0.06, 0.03, 0.1], "at": [0.3, 0, -0.02], "paint": "grip", "rot": [0, -15, 0] }
+      ]
+    }
+  },
+  "weapons": [
+    { "match": "^scoped_lee_enfield", "model": "lee_enfield_scoped" },
+    { "match": "^lee_enfield", "model": "lee_enfield" },
+    { "match": "^garand", "model": "garand" },
+    { "match": "^springfield", "model": "springfield_scoped" },
+    { "match": "^g43_(scoped|sniper)", "model": "g43_scoped" },
+    { "match": "^g43", "model": "g43" },
+    { "match": "^kar98k", "model": "kar98k" },
+    { "match": "^grb_39", "model": "kar98k_grb" },
+    { "match": "^carcano", "model": "carcano" },
+    { "match": "^carbine", "model": "carbine" },
+    { "match": "^thompson", "model": "thompson" },
+    { "match": "^grease_gun", "model": "grease_gun" },
+    { "match": "^mp40", "model": "mp40" },
+    { "match": "sten", "model": "sten" },
+    { "match": "^beretta_model_38", "model": "beretta_m38" },
+    { "match": "^mp44", "model": "mp44" },
+    { "match": "^bar_", "model": "bar" },
+    { "match": "^m1919a6", "model": "m1919a6" },
+    { "match": "^m1941_lmg", "model": "johnson_lmg" },
+    { "match": "^bren", "model": "bren" },
+    { "match": "^breda_m1930", "model": "breda_m30" },
+    { "match": "^lmg_panzergrenadier", "model": "mg34" },
+    { "match": "chatellerault", "model": "chatellerault" },
+    { "match": "^boys", "model": "boys" },
+    { "match": "^panzerbuchse39", "model": "pzb39" },
+    { "match": "^bazooka", "model": "bazooka" },
+    { "match": "^panzersch", "model": "panzerschreck" },
+    { "match": "piat", "model": "piat" },
+    { "match": "^webley", "model": "webley" },
+    { "match": "^luger", "model": "luger" },
+    { "match": "^flamethrower_(engineer|pioneer)_us", "model": "m2_flamethrower" },
+    { "match": "^flamethrower_sapper", "model": "lifebuoy" },
+    { "match": "^flamethrower", "model": "flammenwerfer" }
+  ]
+}

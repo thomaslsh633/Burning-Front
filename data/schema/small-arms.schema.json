@@ -1,0 +1,221 @@
+{
+  "about": "data/art/small-arms.json: weapon models built from shapes and shared parts in the weapon frame of docs/character-plan.md §4.1, and the rules that map the unit data's weapon ids to them (src/presentation/models/weapons.js).",
+  "$defs": {
+    "Hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "V3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Shape": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 2
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "round": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "lathe": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2
+        },
+        "squash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "at": {
+          "$ref": "#/$defs/V3"
+        },
+        "rot": {
+          "$ref": "#/$defs/V3"
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "paint": {
+          "type": "string"
+        },
+        "shade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        }
+      },
+      "required": [
+        "paint"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "paint": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Hex"
+      }
+    },
+    "parts": {
+      "type": "object",
+      "description": "shared pieces (butt stock, scope, bipod …)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "shapes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/Shape"
+            }
+          }
+        },
+        "required": [
+          "source",
+          "shapes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": [
+              "L",
+              "T",
+              "P",
+              "F"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "description": "the real weapon and its size"
+          },
+          "length": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "butt and muzzle along x, m"
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.1,
+            "description": "half the thickness where a palm lies"
+          },
+          "anchors": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/V3"
+            }
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "at": {
+                  "$ref": "#/$defs/V3"
+                },
+                "rot": {
+                  "$ref": "#/$defs/V3"
+                }
+              },
+              "required": [
+                "part"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Shape"
+            }
+          }
+        },
+        "required": [
+          "class",
+          "source",
+          "length",
+          "radius",
+          "anchors",
+          "shapes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "weapons": {
+      "type": "array",
+      "minItems": 1,
+      "description": "weapon id → model, the first match wins",
+      "items": {
+        "type": "object",
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "match",
+          "model"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "paint",
+    "parts",
+    "models",
+    "weapons"
+  ],
+  "additionalProperties": false
+}

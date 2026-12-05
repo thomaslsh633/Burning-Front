@@ -29,11 +29,11 @@ function palmOf(fig, hand) {
  * Pose `name` of `poses` (data/art/poses.json) for handling class `cls` (L, T, P, F, U) on the built skeleton
  * (build = look.build, girth = man.girth); a pose with `frames` (a cycle or a motion) takes frame `frame`, whose body
  * angles go over the pose's and whose hold replaces it. A hold's `tool` (binoculars, mine detector) is held instead of
- * the class's weapon. → { pose (for dressedMesh / poseBones, with its ground offset), weapon:
+ * the class's weapon; `ref` (a small-arms.json model) replaces the class's stand-in weapon. → { pose (for dressedMesh / poseBones, with its ground offset), weapon:
  * { R, h } the weapon frame (x along the bore, origin at the grip) in model space or null, hands: { hand: [x, y, z]
  * where its palm centre must be } }
  */
-export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0 } = {}) {
+export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0, ref: model } = {}) {
   const def = poses.poses[name];
   if (!def) throw new Error(`no pose ${name}`);
   const fr = def.frames ? def.frames[frame] : frame === 0 ? {} : undefined;
@@ -45,7 +45,7 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
   let weapon = null;
   const hands = {};
   if (hold) {
-    const ref = poses.reference[hold.tool ?? cls], X = poseBones(fig, pose, build, girth), k = bone(fig, hold.bone);
+    const ref = hold.tool ? poses.reference[hold.tool] : model ?? poses.reference[cls], X = poseBones(fig, pose, build, girth), k = bone(fig, hold.bone);
     if (!ref || k < 0) throw new Error(`pose ${name}: no reference ${hold.tool ?? cls} or bone ${hold.bone}`);
     // bore along `aim`, weapon up toward `up` (model space); the anchor `anchor` sits at `at` from the bone head (bind space, moving with the bone)
     const a = unit(hold.aim), u0 = hold.up ?? [0, 0, 1], up = unit(sub(u0, a.map(x => x * dot(u0, a)))), y = cross(up, a);

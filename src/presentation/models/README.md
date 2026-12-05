@@ -18,7 +18,8 @@
   recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
   bones), the garment's own head, hands or feet left out; the outfit's helmet (`headgear.js`, D7-2e) is a shell turned
   from front, side and back profiles traced from photos of the real helmet (`data/art/outfits.json` headgear), with a rim of real thickness, rigid on the head; a soft `cap` (officers, partisans) replaces it where the class says so; kit items (`gear.js`; `gear` in outfits.json: pack, radio, rocket bag, satchel) place reusable `parts` (canteen, haversack, entrenching tool, shoulder straps, sling …), each a few shapes sized from the real item: rounded boxes (`roundBox`), turned solids (`lathe`) and straps pressed onto the uniform (`strapOn`), rigid on a bone in the outfit's `paint`
-- poses (`poses.js`, D7-2f): `poseFor(fig, poses, name, cls, { build, girth })` turns a key pose (or frame `frame` of a cycle) of `data/art/poses.json` into a pose for `dressedMesh`: body angles, the handling class's weapon (or a held `tool`: binoculars, mine detector) pinned by an anchor to a bone, hands on its anchors by two-bone IK (hand turned, fingers curled), the figure set on the ground (`pose.offset`); returns the weapon frame for the small-arms meshes (D7-2g)
+- poses (`poses.js`, D7-2f): `poseFor(fig, poses, name, cls, { build, girth })` turns a key pose (or frame `frame` of a cycle) of `data/art/poses.json` into a pose for `dressedMesh`: body angles, the handling class's weapon (or a held `tool`: binoculars, mine detector) pinned by an anchor to a bone, hands on its anchors by two-bone IK (hand turned, fingers curled), the figure set on the ground (`pose.offset`); returns the weapon frame for the small-arms meshes; `ref` puts the hands on a small-arms model's anchors instead of the class's stand-in
+- small arms (`weapons.js`, D7-2g): `weaponFor(table, weaponId)` maps a unit-data weapon id to a model of `data/art/small-arms.json` (ordered regex rules); `addWeapon(M, table, model, weapon, k)` builds it from gear.js shapes and shared parts (butt stock, scope, bipod, pistol grip, box magazine) in poseFor's weapon frame
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
@@ -29,10 +30,11 @@
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man })`
+- `poseFor(fig, poses, name, cls, { build, girth, frame, ref })`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
-  (D7-2f), small arms (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
+  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 
 ## May import

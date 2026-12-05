@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2g small arms)
+- **Done:** `data/art/small-arms.json` (schema registered): 33 weapon models (rifles, scoped rifles, Kar98k with the
+  GrB 39 cup, carbine, SMGs, StG 44, LMGs, AT rifles, Bazooka / Panzerschreck / PIAT, Webley, Luger, three flame guns)
+  built from rounded boxes and lathes sized from the real weapon, with shared parts; rules map all 63 weapon ids of
+  produced squads (members' weapons and upgrade weapons). `weapons.js`: `weaponFor`, `addWeapon`; `poseFor` takes
+  `ref` (a model) so hands go on its anchors. Tests: id coverage, length matches the real weapon ±1 cm, class anchors
+  present, placement; every pose test also runs with every model. Sheets checked side-on at 12 dp: rifle, SMG, LMG,
+  AT rifle, tube read apart.
+- **Not yet:** thrown items (grenade abilities), weapons slung on the back, the flamethrower tank, wiring soldiers'
+  weapons into the baked figure (D7-2h).
+- **Next:** D7-2h figures on the map.
+
 ## 2026-12-05 (D7-2f elbows hinge)
 - **Done:** the grenade throw bent the arm backward (user): its forearm was set by hand about the wrong axis, and
   `solveLimb` turned the forearm freely. `solveLimb` is now a hinge: the upper bone is turned so the joint's bind flex

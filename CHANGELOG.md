@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers' weapons (2026-12-05)
+- 33 real weapons modelled to size (Garand, Kar98k, Lee-Enfield, Thompson, MP 40, StG 44, BAR, Bren, MG 34, Boys,
+  Bazooka, Panzerschreck, PIAT, pistols, flamethrowers and more), each squad's weapon matched to one, held in both
+  hands in every pose.
+
 ## rewrite — elbows bend the right way (2026-12-05)
 - Throwing a grenade no longer bends the arm backward: elbows and knees now bend only as real joints do, and the
   thrower holds a grenade through the wind-up, release and follow-through.

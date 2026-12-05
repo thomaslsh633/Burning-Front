@@ -50,6 +50,9 @@ export function lathe(profile, [sx, sy] = [1, 1]) {
   return { P, N, I };
 }
 
+/** The solid of a shape { box, round } or { lathe, squash }, in its own frame → { P, N, I }, or null for a strap. */
+export const solid = sh => sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : null;
+
 /**
  * A strap `width` m wide lying on the uniform (bind space): the polyline `path` resampled every 2 cm, each sample
  * pressed onto the tangent plane of the nearest cloth vertex and lifted `lift` m off it; the band is `thick` m deep.
@@ -113,7 +116,7 @@ export function addGear(M, fig, wardrobe, outfit, id, G, k) {
         const fl = v => [v[0], v[1] * y, v[2]];   // the left-right twin
         // shape → part → bind space, relative to the bone head
         const toBind = v => fl(mul(PR, mul(SR, v).map((x, e) => x + (sh.at?.[e] ?? 0))).map((x, e) => x + at[e]));
-        const g = sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : null;
+        const g = solid(sh);
         const geo = g ?? strapOn(cloth, sh.strap.map(p => toBind(p).map((x, e) => x + head[e])), sh);
         const P = i => { const v = [geo.P[i * 3], geo.P[i * 3 + 1], geo.P[i * 3 + 2]]; return mul(R, g ? toBind(v) : sub(v, head)).map((d, e) => (h[e] + d) * k); };
         const Nn = i => { const n = [geo.N[i * 3], geo.N[i * 3 + 1], geo.N[i * 3 + 2]]; return mul(R, g ? fl(mul(PR, mul(SR, n))) : n); };
