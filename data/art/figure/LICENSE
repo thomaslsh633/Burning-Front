@@ -14,4 +14,4 @@ node tools/import-figure.js "<ubc>/Base Characters/Godot - UE/Superhero_Male_Ful
   --tex "MI_Superhero_Male=<ubc>/Base Characters/Textures/T_Superhero_Male_Ligh.png" --part MI_Eyes=eyes --part MI_Hair_1=brows \
   --add "hair=<ubc>/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf" --skip MI_Regular_Male \
   --add "boots=<outfits>/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Feet.gltf" --fit "uniform=<uniform.gltf>" \
-  --zones uniform=6 --zones boots=3 --split uniform=0.44,0.8 --split boots=0.13
+  --zones uniform=6 --zones boots=3 --split uniform=0.44,0.8,0.97 --split boots=0.13

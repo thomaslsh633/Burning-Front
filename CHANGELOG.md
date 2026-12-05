@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — uniforms checked against photos of real ones (2026-12-05)
+- American and British jackets now end at the belt, as the real M41 jacket and battledress blouse do; the German and
+  Afrikakorps tunics stay long.
+- British battledress trousers are the same khaki as the blouse (they were red-brown), with tan anklets and black boots.
+- The American jacket is the real tan khaki, not olive, over browner wool trousers and darker leggings.
+
 ## rewrite — M1 the right way round, Afrikakorps, lighter skin (2026-12-05)
 - The American M1 was on backwards; it now faces forward and sits as in a side photo of it being worn: rim just above
   the brow, visor ahead of the face, tipped slightly back.

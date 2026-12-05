@@ -2,6 +2,25 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2d uniforms checked against worn and museum photos)
+- **Compared:** our five outfits (front, 3/4, side) next to photos on Wikimedia Commons, kept in scratch: British BD
+  mannequin, Torås fort (File:Norwegian Army Uniform WW2 Liberation 1940s-50s British battledress Web ammo pouches Beret
+  Haakon VII cap badge Anklets Boots Mannequin … Torås fort Tjøme Norway.jpg) and Arquebus museum (… Skottlandsbrigaden
+  British battledress Brodie helmet NORGE sleeve patch mannequin (2023) IMG 5391.jpg); US M41 worn (File:M1941 Army Field
+  Jacket.jpg) and museum (File:M1941 Jacket.jpg); German M40 (IWM, File:German Soldier WWII field uniform … Jamie Davies
+  Flickr 2009-12-27.jpg; Bayeux, … Adam Jones 2024-05-05 Flickr.jpg); DAK tunic (Airborne-0380 … Fayetteville).
+  Cloth colours sampled in boxes and white-balanced on a neutral patch (wall, ground); warm exhibit lighting (IWM,
+  Fayetteville) left out. Leg widths measured at set heights on the worn M41 photo (scaled to 1.78 m).
+- **Found / fixed:** the M41 jacket and BD blouse end at the belt (≈ 0.95 m), our German tunic skirt hangs to 0.78 m:
+  a third cut at 0.97 m (`--split uniform=0.44,0.8,0.97`, 24 zones) lets US, BD and KD colour the skirt as trousers.
+  BD trousers were red-brown: now the blouse's khaki serge (#6E5F44, photo #66583B–#766646); BD and KD boots black,
+  anklets tan #957A44. US jacket olive #7A7350 → tan khaki #9A8566 (museum M41 #9C815F), trousers #6E5D42, leggings
+  darker (#7A6D57, photo ≈ 1.1 × the trousers). German field grey matches; DAK not changed (only a warm-lit photo).
+- **Kept:** leg widths are within 2.5 cm of the worn photo (mid-thigh 0.23 vs 0.21 m), so the breeches cut stays. The
+  cloth renders at about half its hex under the bake light, as the face does, so ratios, not raw pixels, were matched.
+- **Next:** webbing per nation (BD braces and basic pouches, US suspenders, German Y-straps in place of the CC0
+  uniform's single cross strap), chinstraps.
+
 ## 2026-12-05 (D7-2e M1 turned round, DAK, lighter skin)
 - **Fixed:** the M1 was on backwards (the side photo's visor is on the right). Re-traced, then placed from a worn
   profile (Commons File:Desfile cívico-militar de 7 de Setembro (21222293905).jpg): front rim 1 cm over the brow, visor
