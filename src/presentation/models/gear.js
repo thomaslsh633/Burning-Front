@@ -50,8 +50,57 @@ export function lathe(profile, [sx, sy] = [1, 1]) {
   return { P, N, I };
 }
 
-/** The solid of a shape { box, round } or { lathe, squash }, in its own frame → { P, N, I }, or null for a strap. */
-export const solid = sh => sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : null;
+/** Triangles (index triples) filling the simple polygon pts [[u, v], …] given counter-clockwise, by ear clipping. */
+function earClip(pts) {
+  const idx = pts.map((_, i) => i), I = [], cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1], inside = (p, a, b, c) => !same(p, a) && !same(p, b) && !same(p, c) && cr(a, b, p) >= 0 && cr(b, c, p) >= 0 && cr(c, a, p) >= 0;
+  while (idx.length > 3) {
+    const n = idx.length, k = idx.findIndex((i1, k) => {
+      const i0 = idx[(k + n - 1) % n], i2 = idx[(k + 1) % n], [a, b, c] = [pts[i0], pts[i1], pts[i2]];
+      return cr(a, b, c) > 1e-12 && !idx.some(j => j !== i0 && j !== i1 && j !== i2 && inside(pts[j], a, b, c));
+    });
+    // no clean ear (a self-touching traced outline): clip the most convex corner anyway rather than leave a hole
+    const at = k >= 0 ? k : idx.reduce((best, i1, k) => { const c = cr(pts[idx[(k + n - 1) % n]], pts[i1], pts[idx[(k + 1) % n]]); return c > best[1] ? [k, c] : best; }, [0, -Infinity])[0];
+    I.push(idx[(at + n - 1) % n], idx[at], idx[(at + 1) % n]);
+    idx.splice(at, 1);
+  }
+  if (idx.length === 3) I.push(...idx);
+  return I;
+}
+
+/**
+ * A flat-sided piece (stock, receiver, magazine, grip): the side outline [[x, z], …] extruded `width` m across y,
+ * its edges chamfered by `bevel` m → { P, N, I }.
+ */
+export function prism(outline, width, bevel = 0.002) {
+  outline = outline.filter((p, i) => { const q = outline[(i + outline.length - 1) % outline.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6; });
+  const ccw = outline.reduce((s, p, i) => { const q = outline[(i + 1) % outline.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0;
+  const o = ccw ? outline : [...outline].reverse(), n = o.length, h = width / 2, b = Math.min(bevel, h * 0.8);
+  const out = i => { const p = o[i], q = o[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; };   // outward edge normal
+  const inner = o.map((p, i) => {   // the outline moved in by b (mitred, the mitre capped at 3 b)
+    const m1 = out((i + n - 1) % n), m2 = out(i), m = [m1[0] + m2[0], m1[1] + m2[1]], ml = Math.hypot(...m) || 1, c = Math.max(1 / 3, (m[0] * m2[0] + m[1] * m2[1]) / ml);
+    return [p[0] - (m[0] / ml) * (b / c), p[1] - (m[1] / ml) * (b / c)];
+  });
+  const P = [], N = [], I = [], v = (x, y, z, nn) => { P.push(x, y, z); N.push(...nn); return P.length / 3 - 1; };
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, [ex, ez] = out(i), e = unit([ex, 0, ez]);
+    // per edge: top chamfer, side, bottom chamfer, each a quad with its own normal
+    for (const [r0, y0, r1, y1, nn] of [[inner, h, o, h - b, unit([ex, 1, ez])], [o, h - b, o, b - h, e], [o, b - h, inner, -h, unit([ex, -1, ez])]]) {
+      const a = v(r0[i][0], y0, r0[i][1], nn), c = v(r0[j][0], y0, r0[j][1], nn), d = v(r1[j][0], y1, r1[j][1], nn), f = v(r1[i][0], y1, r1[i][1], nn);
+      I.push(a, f, c, c, f, d);
+    }
+  }
+  for (const s of [1, -1]) {
+    const base = P.length / 3;
+    inner.forEach(p => v(p[0], s * h, p[1], [0, s, 0]));
+    const T = earClip(inner);
+    for (let t = 0; t < T.length; t += 3) I.push(base + T[t], base + (s > 0 ? T[t + 2] : T[t + 1]), base + (s > 0 ? T[t + 1] : T[t + 2]));
+  }
+  return { P, N, I };
+}
+
+/** The solid of a shape { box, round }, { lathe, squash } or { prism, width, bevel }, in its own frame → { P, N, I }, or null for a strap. */
+export const solid = sh => sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : sh.prism ? prism(sh.prism, sh.width, sh.bevel) : null;
 
 /**
  * A strap `width` m wide lying on the uniform (bind space): the polyline `path` resampled every 2 cm, each sample
@@ -107,7 +156,7 @@ export function addGear(M, fig, wardrobe, outfit, id, G, k) {
     if (!part || b < 0) throw new Error(`gear ${id}: no part ${pl.part} or bone ${pl.bone}`);
     const { R, h } = G[b], head = fig.bones[b].head, PR = euler(pl.rot), at = pl.at ?? [0, 0, 0];
     for (const sh of part.shapes) {
-      if (!sh.box && !sh.lathe && !sh.strap) throw new Error(`gear ${id}: a shape of ${pl.part} is no box, lathe or strap`);
+      if (!sh.box && !sh.lathe && !sh.prism && !sh.strap) throw new Error(`gear ${id}: a shape of ${pl.part} is no box, lathe or strap`);
       const hex = outfit.paint?.[sh.paint];
       if (!hex) throw new Error(`gear ${id}: ${pl.part} has no paint ${sh.paint} in this outfit`);
       const col = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) * (sh.shade ?? 1)), SR = euler(sh.rot);

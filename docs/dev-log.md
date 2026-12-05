@@ -2,6 +2,22 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2g small arms remade from photos)
+- **Done:** the user asked for guns that match real structure, with angled shapes and cylinders, from their list of
+  full-length side photos. New gear.js shape `prism` (a side outline extruded across y with chamfered edges, caps by ear
+  clipping); `solid()` builds box / lathe / prism; schema and gear test added. 27 models traced from the photos with a
+  scratch tool (mask → wood / metal split → outline pieces become prisms, round runs become lathes, scaled to the real
+  length; the tool and photos stay out of the repo), anchors read off the photos; where the traced butt or fore-end
+  is beyond the figure's reach the hold is pinned closer (M1919A6, Boys, PzB 39, Thompson, Breda, G43 / Lee-Enfield /
+  Carcano fore). Hand-built from real sizes because their photos could not be traced (perspective, a man in the frame,
+  too small): Bren, Bazooka, PIAT, both flamethrowers, Lifebuoy. Renamed `springfield_scoped` → `garand_scoped` (M1C,
+  what the US sniper id is), `kar98k_grb` → `grb39` (the photo and the id are the Granatbüchse 39). Lee-Enfield (T) is
+  the traced No. 4 plus the shared scope; the Sten's side magazine is added as a box (a side photo cannot see it).
+  The user's list also had a scoped Kar98k, a scoped Carcano and an M3 carbine: no weapon id uses them, so they are not
+  modelled.
+- **Not yet:** a few small stray fragments remain (Johnson, Boys); the Johnson's side magazine is not modelled.
+- **Next:** D7-2h figures on the map.
+
 ## 2026-12-05 (D7-2g small arms)
 - **Done:** `data/art/small-arms.json` (schema registered): 33 weapon models (rifles, scoped rifles, Kar98k with the
   GrB 39 cup, carbine, SMGs, StG 44, LMGs, AT rifles, Bazooka / Panzerschreck / PIAT, Webley, Luger, three flame guns)

@@ -52,6 +52,31 @@
           "minItems": 2,
           "maxItems": 2
         },
+        "prism": {
+          "type": "array",
+          "description": "side outline [[x, z], …], m; extruded across y",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.5,
+          "description": "prism thickness across y, m"
+        },
+        "bevel": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.02,
+          "description": "prism edge chamfer, m"
+        },
         "at": {
           "$ref": "#/$defs/V3"
         },

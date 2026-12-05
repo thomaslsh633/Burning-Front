@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — guns shaped like the real ones (2026-12-05)
+- Every rifle, SMG, machine gun, AT rifle and launcher is remade from a side photo of the real weapon: true stock
+  drop, receivers, sights, round barrels, gas tubes, magazines and bipods instead of stacked boxes. The scoped
+  Springfield is now the M1C Garand, the Carcano the full-length M1891, the Thompson the M1928; the Bren, Bazooka,
+  PIAT and flamethrowers are shaped by hand to real sizes.
+
 ## rewrite — soldiers' weapons (2026-12-05)
 - 33 real weapons modelled to size (Garand, Kar98k, Lee-Enfield, Thompson, MP 40, StG 44, BAR, Bren, MG 34, Boys,
   Bazooka, Panzerschreck, PIAT, pistols, flamethrowers and more), each squad's weapon matched to one, held in both

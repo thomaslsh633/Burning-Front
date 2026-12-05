@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { euler, roundBox, lathe, strapOn } from '../../../src/presentation/models/index.js';
+import { euler, roundBox, lathe, prism, strapOn } from '../../../src/presentation/models/index.js';
 
 const close = (a, b, e = 1e-9) => a.every((x, i) => Math.abs(x - b[i]) < e);
 const extent = P => [0, 1, 2].map(e => { let lo = Infinity, hi = -Infinity; for (let i = e; i < P.length; i += 3) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); } return [lo, hi]; });
@@ -28,6 +28,23 @@ test('lathe: turns the profile about z, squash scales x and y radii', () => {
   const [x, y, z] = extent(P);
   assert.ok(close([x[1], y[1], z[0], z[1]], [0.025, 0.05, -0.1, 0.1], 1e-9));
   assert.ok(I.every(i => i < P.length / 3));
+});
+
+test('prism: the side outline extruded across y, either winding; caps face out and fill the outline less the bevel', () => {
+  const L = [[0, 0], [0.3, 0], [0.3, 0.05], [0.1, 0.05], [0.1, 0.2], [0, 0.2]];   // area 0.03 m², perimeter 1 m
+  for (const outline of [L, [...L].reverse()]) {
+    const { P, I } = prism(outline, 0.04, 0.002);
+    assert.deepEqual(extent(P).map(e => e.map(x => +x.toFixed(9))), [[0, 0.3], [-0.02, 0.02], [0, 0.2]]);
+    assert.ok(I.every(i => i < P.length / 3));
+    let cap = 0;
+    for (let t = 0; t < I.length; t += 3) {
+      const [a, b, c] = [I[t], I[t + 1], I[t + 2]].map(i => P.slice(i * 3, i * 3 + 3));
+      if (![a, b, c].every(p => Math.abs(p[1] - 0.02) < 1e-12)) continue;
+      const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);   // y of (b−a)×(c−a)
+      assert.ok(ny > 0, 'top cap faces +y'); cap += ny / 2;
+    }
+    assert.ok(Math.abs(cap - (0.03 - 1 * 0.002)) < 0.0005, `cap ${cap}`);
+  }
 });
 
 test('strapOn: the band lies just off the cloth along the path, `width` wide', () => {
