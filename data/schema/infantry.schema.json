@@ -1,0 +1,68 @@
+{
+  "about": "data/art/infantry.json: outfit, kit and cap per soldier entity (src/presentation/models/infantry.js).",
+  "type": "object",
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "outfits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "skip": {
+      "type": "string"
+    },
+    "outfit_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "outfit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "match",
+          "outfit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "kit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cap": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "match",
+          "kit"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "outfits",
+    "classes"
+  ],
+  "additionalProperties": false
+}

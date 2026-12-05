@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers carry their class kit (2026-12-05)
+- Riflemen carry a back pack, engineers a pack and a hip satchel, anti-tank soldiers a rocket bag, radio leaders a
+  radio with its antenna; officers and partisans wear a soft cap instead of a helmet.
+- Partisans wear dark civilian clothes. Every soldier in every squad is dressed by these rules.
+
 ## rewrite — hands come out of the sleeves (2026-12-05)
 - Sleeves now sit on the arms and reach the wrist, so each hand comes cleanly out of its cuff instead of beside it.
 - Hands are skin-toned like the face instead of reading as white gloves.

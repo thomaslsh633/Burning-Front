@@ -84,6 +84,13 @@
               "shape",
               "colour"
             ]
+          },
+          "paint": {
+            "type": "object",
+            "description": "colours of the gear this outfit carries, by the gear boxes' paint key; cap: the soft cap a class wears instead of the helmet",
+            "additionalProperties": {
+              "$ref": "#/$defs/Hex"
+            }
           }
         },
         "additionalProperties": false,
@@ -184,6 +191,62 @@
           "side",
           "back"
         ]
+      }
+    },
+    "gear": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "boxes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "bone": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1.5
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "paint": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bone",
+                "at",
+                "size",
+                "paint"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "boxes"
+        ],
+        "additionalProperties": false
       }
     }
   },

@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2e essential class kits)
+- **Done:** class kits by rule for every produced soldier entity (`data/art/infantry.json` → `soldierFor` in
+  `presentation/models/infantry.js`): faction outfit (KD for Africa / Indian UK, civilian for partisans), class kit
+  (`gear` boxes rigid on spine_03 / pelvis in the outfit's `paint`), soft `cap` headgear for officers and partisans.
+  Tests: rule order, every produced entity resolves to existing outfit / gear / cap and builds; back loads sit on the
+  uniform's back; the headgear clearance test now measures the head at each rim's own height (the cap hugs the head).
+  Class sheet checked (scratch): 30-76 ms per soldier.
+- **Skipped (user: essentials only):** chinstraps, nets and covers, per-nation webbing straps.
+- **Next:** the US lead (84 %), scatter-weapon accuracy, legacy maps' symmetry.
+
 ## 2026-12-05 (D7-2d sleeves and hands)
 - **Fixed:** the hands came out of the side of the cuffs. Causes, all in the fitted CC0 uniform (`tools/import-figure.js
   --fit`): its sleeves sat 3-5 cm off the arms (the fit only scaled and centred the whole garment); they stopped 2-3 cm

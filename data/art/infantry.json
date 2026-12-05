@@ -1,0 +1,61 @@
+{
+  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet.",
+  "outfits": {
+    "american": "us_m41",
+    "german": "wh_m40",
+    "afrika_korps": "dak_tropical",
+    "british": "uk_bd"
+  },
+  "skip": "^tw_",
+  "outfit_rules": [
+    {
+      "match": "_(africa|indian)_uk$",
+      "outfit": "uk_kd"
+    },
+    {
+      "match": "partisan",
+      "outfit": "partisan"
+    }
+  ],
+  "classes": [
+    {
+      "match": "radio",
+      "kit": [
+        "radio"
+      ]
+    },
+    {
+      "match": "captain|officer|lieutenant",
+      "kit": [],
+      "cap": "cap"
+    },
+    {
+      "match": "engineer|pioneer|sapper",
+      "kit": [
+        "pack",
+        "satchel"
+      ]
+    },
+    {
+      "match": "bazooka|panzerjaeger|tank_hunter",
+      "kit": [
+        "rocket_bag"
+      ]
+    },
+    {
+      "match": "^crew_|sniper|marksman",
+      "kit": []
+    },
+    {
+      "match": "partisan",
+      "kit": [],
+      "cap": "cap"
+    },
+    {
+      "match": "",
+      "kit": [
+        "pack"
+      ]
+    }
+  ]
+}

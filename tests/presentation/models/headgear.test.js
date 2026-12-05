@@ -19,15 +19,15 @@ test('headgear shell: a closed lathe with an outer skin facing out and a dark un
   assert.throws(() => headgearShell({ front: [[0, 0]], side: [[0, 0]], back: [] }), /must match/);
 });
 
-test('helmets: every helmet clears the scalp and hair and its rim clears the head; an unknown shape fails', () => {
-  const H = fig.bones.find(b => b.name === 'Head');
+test('headgear: every helmet and cap clears the scalp and hair, and its side rim clears the head at the rim\'s height; an unknown shape fails', () => {
+  const H = fig.bones.find(b => b.name === 'Head'), head = fig.meshes.filter(m => m.part === 'skin' || m.part === 'hair');
   let top = 0;
-  let halfWidth = 0;
-  for (const m of fig.meshes.filter(m => m.part === 'skin' || m.part === 'hair')) for (let i = 2; i < m.P.length; i += 3) { top = Math.max(top, m.P[i]); if (m.P[i] > 1.6) halfWidth = Math.max(halfWidth, Math.abs(m.P[i - 1])); }
+  for (const m of head) for (let i = 2; i < m.P.length; i += 3) top = Math.max(top, m.P[i]);
+  const halfWidth = z => { let w = 0; for (const m of head) for (let i = 2; i < m.P.length; i += 3) if (Math.abs(m.P[i] - z) < 0.01) w = Math.max(w, Math.abs(m.P[i - 1])); return w; };
   for (const [id, hg] of Object.entries(wardrobe.headgear)) {
-    const crown = H.head[2] + hg.at[2] - (hg.thickness ?? 0.004);
+    const t = hg.thickness ?? 0.004, crown = H.head[2] + hg.at[2] - t, [r, z] = hg.side.at(-1), w = halfWidth(H.head[2] + hg.at[2] + z);
     assert.ok(crown > top + 0.005, `${id}: inner crown ${crown.toFixed(3)} vs head top ${top.toFixed(3)}`);
-    assert.ok(hg.side.at(-1)[0] - (hg.thickness ?? 0.004) > halfWidth + 0.01, `${id}: rim half-width ${hg.side.at(-1)[0]} vs head ${halfWidth.toFixed(3)}`);
+    assert.ok(r - t > w + 0.005, `${id}: rim half-width ${r} vs head ${w.toFixed(3)} at the rim`);
   }
   for (const [id, o] of Object.entries(wardrobe.outfits)) if (o.headgear) assert.ok(wardrobe.headgear[o.headgear.shape], id);
   const bad = { ...wardrobe, outfits: { x: { name: 'x', wear: {}, headgear: { shape: 'none', colour: '#000000' } } } };

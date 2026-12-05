@@ -5,3 +5,4 @@ export { createModels } from './sprites.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
 export { dressedMesh } from './garment.js';
 export { headgearShell } from './headgear.js';
+export { soldierFor } from './infantry.js';

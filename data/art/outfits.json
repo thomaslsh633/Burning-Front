@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Cloth colours are sampled from white-balanced museum and worn photos (Wikimedia Commons, listed in docs/dev-log.md 2026-12-05). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Cloth colours are sampled from white-balanced museum and worn photos (Wikimedia Commons, listed in docs/dev-log.md 2026-12-05). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). gear: class kit items, each a few boxes rigid on a bone (`at`: box centre from the bone head in bind space, `size` [x, y, z] m, `paint`: a key of the wearing outfit's `paint`: canvas, metal; `cap`: the colour of the soft cap a class wears instead of the helmet). Which soldier wears which outfit, kit and cap: data/art/infantry.json.",
   "garments": {
     "uniform": {
       "zones": [
@@ -623,6 +623,108 @@
           -0.12
         ]
       ]
+    },
+    "cap": {
+      "name": "soft peaked cap (officers, partisans): a saddle crown over a band hugging the head, a short visor in front",
+      "source": "shape from period peaked and field caps, sized to the figure's head (band 5-10 mm clear of hair and skin)",
+      "at": [
+        0.01,
+        0,
+        0.216
+      ],
+      "thickness": 0.004,
+      "spec": 0.05,
+      "noise": 0.15,
+      "front": [
+        [
+          0,
+          0
+        ],
+        [
+          0.07,
+          0
+        ],
+        [
+          0.122,
+          -0.006
+        ],
+        [
+          0.128,
+          -0.03
+        ],
+        [
+          0.113,
+          -0.06
+        ],
+        [
+          0.113,
+          -0.093
+        ],
+        [
+          0.172,
+          -0.112
+        ]
+      ],
+      "side": [
+        [
+          0,
+          0
+        ],
+        [
+          0.07,
+          0
+        ],
+        [
+          0.11,
+          -0.006
+        ],
+        [
+          0.114,
+          -0.03
+        ],
+        [
+          0.097,
+          -0.06
+        ],
+        [
+          0.097,
+          -0.093
+        ],
+        [
+          0.099,
+          -0.1
+        ]
+      ],
+      "back": [
+        [
+          0,
+          0
+        ],
+        [
+          0.07,
+          0
+        ],
+        [
+          0.114,
+          -0.006
+        ],
+        [
+          0.118,
+          -0.03
+        ],
+        [
+          0.106,
+          -0.06
+        ],
+        [
+          0.106,
+          -0.093
+        ],
+        [
+          0.108,
+          -0.1
+        ]
+      ]
     }
   },
   "outfits": {
@@ -673,6 +775,11 @@
       "headgear": {
         "shape": "m1",
         "colour": "#545A3A"
+      },
+      "paint": {
+        "canvas": "#6E6A4A",
+        "metal": "#4B4C3C",
+        "cap": "#545A3A"
       }
     },
     "wh_m40": {
@@ -708,6 +815,11 @@
       "headgear": {
         "shape": "m40",
         "colour": "#50544F"
+      },
+      "paint": {
+        "canvas": "#5E5D4C",
+        "metal": "#3A3B37",
+        "cap": "#5E6355"
       }
     },
     "uk_bd": {
@@ -757,6 +869,11 @@
       "headgear": {
         "shape": "brodie",
         "colour": "#5F6341"
+      },
+      "paint": {
+        "canvas": "#8F7B57",
+        "metal": "#4C4C3E",
+        "cap": "#6E5F44"
       }
     },
     "uk_kd": {
@@ -806,6 +923,11 @@
       "headgear": {
         "shape": "brodie",
         "colour": "#A8946A"
+      },
+      "paint": {
+        "canvas": "#A49C78",
+        "metal": "#4C4C3E",
+        "cap": "#BFA676"
       }
     },
     "dak_tropical": {
@@ -855,7 +977,144 @@
       "headgear": {
         "shape": "m40",
         "colour": "#A8915E"
+      },
+      "paint": {
+        "canvas": "#9A8A62",
+        "metal": "#4A4A3C",
+        "cap": "#746C48"
       }
+    },
+    "partisan": {
+      "name": "partisan / resistance: dark civilian jacket, grey trousers, boots, cap",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#2E2A26",
+          "#2E2A26",
+          "#26231F",
+          "#1E1C19",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5A5852",
+          "#5A5852",
+          "#4E4C47",
+          "#3A2A1E",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5A5852",
+          "#5A5852",
+          "#4E4C47",
+          "#3A2A1E",
+          "#DEAE90",
+          "#3A2A1E",
+          "#4A3B2E",
+          "#4A3B2E",
+          "#3F3227",
+          "#3A2A1E"
+        ]
+      },
+      "headgear": {
+        "shape": "cap",
+        "colour": "#2F2C29"
+      },
+      "paint": {
+        "canvas": "#5C5040",
+        "metal": "#3A3A36",
+        "cap": "#2F2C29"
+      }
+    }
+  },
+  "gear": {
+    "pack": {
+      "name": "small pack high on the back (rifleman, engineer)",
+      "boxes": [
+        {
+          "bone": "spine_03",
+          "at": [
+            -0.214,
+            0,
+            0.03
+          ],
+          "size": [
+            0.1,
+            0.25,
+            0.3
+          ],
+          "paint": "canvas"
+        }
+      ]
+    },
+    "radio": {
+      "name": "back-pack radio with a whip antenna (radio leaders, observers)",
+      "boxes": [
+        {
+          "bone": "spine_03",
+          "at": [
+            -0.234,
+            0,
+            0.02
+          ],
+          "size": [
+            0.14,
+            0.3,
+            0.38
+          ],
+          "paint": "metal"
+        },
+        {
+          "bone": "spine_03",
+          "at": [
+            -0.22,
+            0.1,
+            0.61
+          ],
+          "size": [
+            0.016,
+            0.016,
+            0.8
+          ],
+          "paint": "metal"
+        }
+      ]
+    },
+    "rocket_bag": {
+      "name": "tall rocket carrier on the back (AT teams)",
+      "boxes": [
+        {
+          "bone": "spine_03",
+          "at": [
+            -0.21,
+            0.03,
+            -0.04
+          ],
+          "size": [
+            0.12,
+            0.2,
+            0.55
+          ],
+          "paint": "canvas"
+        }
+      ]
+    },
+    "satchel": {
+      "name": "demolition satchel at the back of the right hip (engineers)",
+      "boxes": [
+        {
+          "bone": "pelvis",
+          "at": [
+            -0.136,
+            -0.12,
+            0.03
+          ],
+          "size": [
+            0.08,
+            0.22,
+            0.18
+          ],
+          "paint": "canvas"
+        }
+      ]
     }
   }
 }
