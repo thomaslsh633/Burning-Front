@@ -1,22 +1,115 @@
 {
-  "about": "data/art/body.json: the soldier's body and the shading of its parts (src/presentation/models/skin.js).",
+  "about": "data/art/body.json: the soldier's body, the shading of its parts, its build and the variation between men (src/presentation/models/skin.js).",
   "$defs": {
-    "Rgb": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
-    "Unit": { "type": "number", "minimum": 0, "maximum": 1 }
+    "Rgb": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "Unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "Scale": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 2
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
   },
   "type": "object",
   "properties": {
-    "about": { "type": "string" },
-    "figure": { "type": "string" },
+    "about": {
+      "type": "string"
+    },
+    "figure": {
+      "type": "string"
+    },
     "parts": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "properties": { "spec": { "$ref": "#/$defs/Unit" }, "noise": { "$ref": "#/$defs/Unit" }, "dirt": { "$ref": "#/$defs/Unit" }, "tint": { "$ref": "#/$defs/Rgb" } },
+        "properties": {
+          "spec": {
+            "$ref": "#/$defs/Unit"
+          },
+          "noise": {
+            "$ref": "#/$defs/Unit"
+          },
+          "dirt": {
+            "$ref": "#/$defs/Unit"
+          },
+          "tint": {
+            "$ref": "#/$defs/Rgb"
+          }
+        },
         "additionalProperties": false
       }
+    },
+    "height": {
+      "type": "number",
+      "minimum": 1.4,
+      "maximum": 2.1
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/Scale"
+      }
+    },
+    "variation": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+        },
+        "girth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3
+        },
+        "skin": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rgb"
+          },
+          "minItems": 1
+        },
+        "hair": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rgb"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "height",
+        "girth",
+        "skin",
+        "hair"
+      ]
     }
   },
   "additionalProperties": false,
-  "required": ["figure", "parts"]
+  "required": [
+    "figure",
+    "height",
+    "parts",
+    "build",
+    "variation"
+  ]
 }

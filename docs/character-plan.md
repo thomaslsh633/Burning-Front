@@ -122,7 +122,7 @@ officer cap, medic armband, flamethrower tank, ammo box). Desert outfits get the
 | **D7-2a Bake engine** ✅ 2026-12-03 | a z-buffer bake engine shared by figures and vehicles (the painter's sort of D7-1 cannot order many small limbs): lit per Rig A, ambient occlusion, rim, contact shadow; port of v214's renderer, cleaned of its version layers | the D7-1 tanks bake through it unchanged; a test cube's faces sort correctly at all 24 / 8 directions |
 | ~~D7-2b procedural body~~ ↺ dropped 2026-12-03 (user) | — | — |
 | **D7-2b Body import** ✅ 2026-12-05 | `tools/import-figure.js`: glTF → `data/art/figure/` (positions, normals, 4 bone weights per vertex, bone tree, bind matrices, vertex colours sampled from the albedo texture); licence file; `Mesh` takes vertex colours | test: the skinned bind pose reproduces the glTF positions within 1 mm; 1.75 m tall; close-up sheet |
-| **D7-2c Skinning, build, IK** | `skin.js`: pose → skinned body mesh; two-bone IK on the 65-bone rig; `body.json`: per-bone scale to a normal build (§9) and per-man variation (height ±3 cm, build, skin tone, stubble) | front / side silhouette vs the anatomy reference within 1.5 cm (the 2026-12-03 measuring tools); IK targets reached < 1 cm; ≤ 60 ms per figure |
+| **D7-2c Skinning, build, IK** ✅ 2026-12-05 | `skin.js`: pose → skinned body mesh; two-bone IK on the 65-bone rig; `body.json`: per-bone scale to a normal build (§9) and per-man variation (height ±3 cm, build, skin tone, stubble) | front / side silhouette vs the anatomy reference within 1.5 cm (the 2026-12-03 measuring tools); IK targets reached < 1 cm; ≤ 60 ms per figure |
 | **D7-2d Garments** | `garment.js` (§10.1): US M41 jacket + trousers + leggings + boots; German M40 tunic + trousers + jackboots; British battledress / khaki drill + puttees | **separation gate** (§11.1); close-up sheet next to the references |
 | **D7-2e Headgear, gear, class kits** | headgear and gear builders; `data/art/outfits.json` (outfits, kits per class, §5, §10.2), `data/art/infantry.json` (entity → outfit, kit, weapon) | **identity gate** (§11.2): class sheet per faction at the closest and default zoom; every produced soldier type has an outfit (test) |
 | **D7-2f Poses** | `data/art/poses.json`: the 25 poses of §3.2 (clips where the library has them, key poses via IK otherwise), v214's crew and kneel poses as the checklist | hands on anchors < 2 cm with a reference rifle, tube, pistol, flamethrower; no limb through a limb or the ground (test) |
@@ -186,7 +186,7 @@ scratch prototype, user decision §7.3):** at 1.75 m the head (≈1/7.5), neck, 
 | thigh | 1, 1, 0.95 | 17.8 × 19.7 → 17.8 × 18.8 | ~18.5 |
 | calf | 1, 0.96, 0.86 | 12.4 × 14.6 → 11.9 × 12.5 | ~12 |
 
-Result: a regular build; this table goes into `body.json` in D7-2c. Left for D7-2c: a pinch at the back of the neck,
+Result: a regular build; the table is in `data/art/body.json` (`build`, D7-2c; the repo skinning reproduces the trial's girths). Left for D7-2c: a pinch at the back of the neck,
 blank eyes (fixed by the texture → vertex-colour import), no hair (the kit's hair meshes, under headgear anyway).
 
 Free clips cover locomotion, crouch, hit and death; rifle aim, kneel-aim, prone, throw, crew and carry poses are made

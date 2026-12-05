@@ -1,23 +1,68 @@
 // The imported CC0 figure (data/art/figure/, tools/import-figure.js) turned into a Mesh: linear-blend skinning on its
-// 65-bone rig, coloured from its vertex colours (docs/character-plan.md §2, §9). Pose and build come in D7-2c.
+// 65-bone rig with a per-bone build scale, per-man variation, two-bone IK, coloured from its vertex colours
+// (docs/character-plan.md §2, §9).
 import { Mesh } from './bake.js';
+import { createRng } from '../../services/rng/index.js';
 
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const mul3 = (a, b) => [0, 1, 2].flatMap(r => [0, 1, 2].map(c => a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c]));
+const tr3 = a => [a[0], a[3], a[6], a[1], a[4], a[7], a[2], a[5], a[8]];
 const app3 = (m, v) => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/** The rotation (row-major 3×3) about `axis` by `a` rad. */
+export function rotation(axis, a) {
+  const [x, y, z] = nrm(axis), c = Math.cos(a), s = Math.sin(a), t = 1 - c;
+  return [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c];
+}
+/** The shortest rotation taking direction a onto direction b. */
+const between = (a, b) => { const u = nrm(a), v = nrm(b), ax = cross(u, v), s = Math.hypot(...ax); return s < 1e-9 ? I3 : rotation(ax, Math.atan2(s, dot(u, v))); };
+
+// Each bone's build frame [along, lateral, depth]: along points to its main child (to its parent's end for a leaf),
+// lateral is the figure's left (up for bones that run left-right, the arms), depth completes the frame.
+const frames = new WeakMap();
+function frameOf(fig) {
+  if (frames.has(fig)) return frames.get(fig);
+  const kids = fig.bones.map((_, k) => fig.bones.map((b, i) => (b.parent === k ? i : -1)).filter(i => i >= 0));
+  const F = fig.bones.map((b, k) => {
+    const c = kids[k].find(i => !/thumb|index|middle|pinky|ring|clavicle|thigh/.test(fig.bones[i].name)) ?? kids[k][0];
+    const a = nrm(c !== undefined ? sub(fig.bones[c].head, b.head) : b.parent >= 0 ? sub(b.head, fig.bones[b.parent].head) : [0, 0, 1]);
+    const ref = Math.abs(a[1]) > 0.8 ? [0, 0, 1] : [0, 1, 0], u = nrm(sub(ref, a.map(x => x * dot(ref, a))));
+    return [a, u, cross(a, u)];
+  });
+  frames.set(fig, F);
+  return F;
+}
+/** The bone's build scale as a matrix: s = [along, lateral, depth] in its frame F. */
+const scaleIn = (F, s) => { const m = [0, 0, 0, 0, 0, 0, 0, 0, 0]; for (let e = 0; e < 3; e++) for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) m[r * 3 + c] += F[e][r] * F[e][c] * s[e]; return m; };
 
 /**
- * Each bone's world transform for a pose: pose = { boneName: 3×3 rotation (row-major, world axes) about the bone's
- * rest head }; children follow their parent. → [{ R, h }] per bone (h = the posed head).
+ * One man's variation from his seed (look.variation: height ± m, girth ± fraction, skin and hair tints to pick from).
+ * → { height, girth, skin, hair }
  */
-export function poseBones(fig, pose = {}) {
-  const out = [];
+export function manFor(look, seed) {
+  const v = look.variation, r = createRng(seed), pm = x => (r.next() * 2 - 1) * x;
+  return { height: look.height + pm(v.height), girth: 1 + pm(v.girth), skin: v.skin[r.int(v.skin.length)], hair: v.hair[r.int(v.hair.length)] };
+}
+
+/**
+ * Each bone's world transform for a pose and build: pose = { boneName: 3×3 rotation (row-major, world axes) about the
+ * bone's head, relative to its parent }; build = { boneName without _l/_r: [along, lateral, depth] }, girth multiplies
+ * every lateral and depth. Children's heads follow their parent's rotation and scale; scale is not passed down.
+ * → [{ R (rotation), A (rotation × scale), h (head) }] per bone
+ */
+export function poseBones(fig, pose = {}, build = {}, girth = 1) {
+  const F = frameOf(fig), out = [];
   const at = k => {
     if (out[k]) return out[k];
-    const b = fig.bones[k], own = pose[b.name] ?? I3;
-    if (b.parent < 0) return (out[k] = { R: own, h: b.head });
-    const p = at(b.parent), ph = fig.bones[b.parent].head, d = app3(p.R, [b.head[0] - ph[0], b.head[1] - ph[1], b.head[2] - ph[2]]);
-    return (out[k] = { R: mul3(p.R, own), h: [p.h[0] + d[0], p.h[1] + d[1], p.h[2] + d[2]] });
+    const b = fig.bones[k], own = pose[b.name] ?? I3, s = build[b.name.replace(/_[lr]$/, '')] ?? [1, 1, 1];
+    const S = scaleIn(F[k], [s[0], s[1] * girth, s[2] * girth]);
+    if (b.parent < 0) return (out[k] = { R: own, A: mul3(own, S), h: b.head });
+    const p = at(b.parent), d = app3(p.A, sub(b.head, fig.bones[b.parent].head)), R = mul3(p.R, own);
+    return (out[k] = { R, A: mul3(R, S), h: [p.h[0] + d[0], p.h[1] + d[1], p.h[2] + d[2]] });
   };
   fig.bones.forEach((_, k) => at(k));
   return out;
@@ -31,7 +76,7 @@ export function skinMesh(fig, m, X) {
     for (let t = 0; t < 4; t++) {
       const w = m.W[q * 4 + t];
       if (!w) continue;
-      const k = m.J[q * 4 + t], { R, h } = X[k], h0 = fig.bones[k].head, a = app3(R, [v[0] - h0[0], v[1] - h0[1], v[2] - h0[2]]), b = app3(R, nv);
+      const k = m.J[q * 4 + t], { R, A, h } = X[k], a = app3(A, sub(v, fig.bones[k].head)), b = app3(R, nv);
       for (let c = 0; c < 3; c++) { P[q * 3 + c] += w * (h[c] + a[c]); N[q * 3 + c] += w * b[c]; }
     }
   }
@@ -39,15 +84,32 @@ export function skinMesh(fig, m, X) {
 }
 
 /**
- * The figure as a Mesh. look = data/art/body.json: { parts: { <part>: { spec, noise, tint? } } } (tint multiplies the
- * vertex colour, for the grey hair texture); pose as in poseBones.
+ * Two-bone IK: turn chain [root, mid, end] (e.g. upperarm_l, lowerarm_l, hand_l) so the end bone's head reaches
+ * `target`, the mid joint bending toward `pole` (a direction). Out of reach: the limb points straight at it.
+ * → a new pose with the root and mid rotations set.
  */
-export function figureMesh(fig, look, pose) {
-  const M = new Mesh(), X = poseBones(fig, pose);
+export function solveLimb(fig, pose, chain, target, pole, build = {}, girth = 1) {
+  const ix = chain.map(n => fig.bones.findIndex(b => b.name === n)), X = poseBones(fig, pose, build, girth), [A, B, C] = ix.map(k => X[k].h);
+  const l1 = Math.hypot(...sub(B, A)), l2 = Math.hypot(...sub(C, B)), d = Math.min(Math.max(Math.hypot(...sub(target, A)), Math.abs(l1 - l2) + 1e-6), l1 + l2 - 1e-6);
+  const t = nrm(sub(target, A)), p = nrm(sub(pole, t.map(x => x * dot(pole, t)))), ca = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+  const B2 = A.map((x, i) => x + l1 * (ca * t[i] + sa * p[i]));
+  const Q1 = between(sub(B, A), sub(B2, A)), C1 = B2.map((x, i) => x + app3(Q1, sub(C, B))[i]), Q2 = between(sub(C1, B2), sub(target, B2));
+  const parentR = fig.bones[ix[0]].parent >= 0 ? X[fig.bones[ix[0]].parent].R : I3, Wa = mul3(Q1, X[ix[0]].R), Wb = mul3(Q2, mul3(Q1, X[ix[1]].R));
+  return { ...pose, [chain[0]]: mul3(tr3(parentR), Wa), [chain[1]]: mul3(tr3(Wa), Wb) };
+}
+
+/**
+ * The figure as a Mesh. look = data/art/body.json (parts: { spec, noise, dirt, tint }, build); man = manFor(…) or
+ * omitted for the base man; pose as in poseBones. Skin and hair tints multiply the vertex colours (the hair texture is
+ * grey); the whole figure scales to the man's height.
+ */
+export function figureMesh(fig, look, { pose, man } = {}) {
+  const M = new Mesh(), X = poseBones(fig, pose, look.build, man?.girth ?? 1), k = (man?.height ?? fig.height) / fig.height;
   for (const m of fig.meshes) {
-    const p = look.parts[m.part] ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 }), tint = p.tint;
-    const { P, N } = skinMesh(fig, m, X), v = i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
-    const col = i => tint ? [0, 1, 2].map(c => (m.C[i * 3 + c] * tint[c]) / 255) : [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]];
+    const p = look.parts[m.part] ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
+    const tint = (m.part === 'skin' && man?.skin) || ((m.part === 'hair' || m.part === 'brows') && man?.hair) || p.tint;
+    const { P, N } = skinMesh(fig, m, X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
+    const col = i => (tint ? [0, 1, 2].map(c => (m.C[i * 3 + c] * tint[c]) / 255) : [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]]);
     for (let t = 0; t < m.I.length; t += 3) { const [a, b, c] = [m.I[t], m.I[t + 1], m.I[t + 2]]; M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), mat, col(a), col(b), col(c)); }
   }
   return M;

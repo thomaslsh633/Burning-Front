@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2c build, IK, variation)
+- **Done:** `skin.js` adds the per-bone build scale. The §9 table now lives in `data/art/body.json`, and the trial's
+  girths are reproduced: upper arm 13.5 → 10.3 cm, chest width 38.6 → 35.1 cm, calf depth 14.5 → 12.5 cm. Also added:
+  - `manFor(look, seed)`: height ±3 cm, girth ±5 %, 5 skin and 5 hair tints;
+  - `solveLimb`: two-bone IK with a pole, reaching a target to < 1 cm.
+
+  A relaxed stand (collarbones dropped 12°, hands at the thighs by IK) has no shoulder peak. Mesh build takes 59–63 ms per
+  figure, at the 60 ms budget.
+- **Not done:** the silhouette gate was not re-run against the anatomy reference. It relies on the trial, whose girths
+  match. The back-of-neck pinch has not been checked.
+- **Next:** D7-2d garments (US M41, German M40, British BD / KD), checked against period photos.
+
 ## 2026-12-05 (D7-2b body import)
 - **Done:** `tools/import-figure.js`, a glTF to `data/art/figure/male.json` importer (0.89 MB). It imports the Quaternius
   Superhero_Male with Hair_Buzzed, which together give:

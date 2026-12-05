@@ -10,17 +10,20 @@
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`
 - soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
   it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`), vertex
-  colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`)
+  colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`);
+  the build table there slims the kit's heroic man by bone scale, `manFor(look, seed)` varies height, girth, skin and
+  hair per man, `solveLimb` is two-bone IK (hands and feet onto targets, the joint toward a pole)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }`
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
-- `poseBones(fig, pose)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, pose)` (pose: bone name → 3×3 world rotation)
+- `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
+  `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth)`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 
 ## Not built
-- build (bone scale), IK and per-man variation (D7-2c), garments (D7-2d), headgear, gear and class kits (D7-2e), poses
+- garments (D7-2d), headgear, gear and class kits (D7-2e), poses
   (D7-2f), small arms (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 

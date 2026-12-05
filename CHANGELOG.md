@@ -7,6 +7,9 @@ New entries go on top, one short block per delivered version.
 - Soldiers now start from a free (CC0) rigged 3D man in place of the hand-built figure. He is 1.75 m tall, with real
   eyes, brows and short hair, and his skin colours are taken from the model's own textures. He is not on the map yet:
   clothing, helmets, gear and poses come next.
+- His build is an ordinary man's, not the kit's bodybuilder: slimmer arms, chest and calves. Every man in a squad
+  differs a little in height, build, skin and hair colour, and his arms and legs can be placed on targets (so hands
+  can hold a rifle and feet can kneel).
 
 ## rewrite — uniform colours (2026-12-05)
 - Every faction's uniforms now have fixed colours for helmet, top, trousers, leggings and boots (16 outfits, from US
