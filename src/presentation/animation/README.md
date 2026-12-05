@@ -11,7 +11,7 @@
 ## Public API (exported from `index.js`)
 - `createAnimator()` → `{ push(events, before), step(ms), frame(), busy(), skip(), speed(n?) }` — done (D3-4): Moved
   (hex by hex), Fired (shot from shooter to target, burst on a hit), UnitDestroyed (fades); time comes in through `step`;
-  ModelKilled (D7-2h): the man stands (`frame().standing`) until it plays, then lies where he fell (`frame().fallen`, last 60)
+  Fired's `weapon` rides on `frame().shot` (a grenade is thrown); ModelKilled (D7-2h): the man stands (`frame().standing`) until it plays, then lies where he fell (`frame().fallen`, last 60)
 - later: hit-stop, shake, sounds, per-weapon effects (art direction §5)
 
 ## May import

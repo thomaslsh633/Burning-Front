@@ -2,7 +2,7 @@
 export { Mesh, viewFor, lightFor, renderMesh, bakeSprite } from './bake.js';
 export { tank, build } from './mesh.js';
 export { createModels } from './sprites.js';
-export { wedge, memberWeapons, poseOf, squadFigures, casualtyFigure } from './squad.js';
+export { formation, memberWeapons, poseOf, squadFigures, casualtyFigure } from './squad.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
 export { dressedMesh } from './garment.js';
 export { headgearShell } from './headgear.js';

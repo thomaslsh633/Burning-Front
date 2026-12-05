@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2h formations by size, missing poses)
+- **Done:** `wedge` → `formation(n, seed)`: a shape per squad size (1–4 from a table, larger a wedge or staggered line),
+  picked by unit id, with seeded spacing, turn and jitter, then relaxed so men stay 0.8 m apart, within 2.6 m of the
+  centre (tested for sizes 1–6 × 40 ids). Poses the squads did not use: `throw` (render: the shot's weapon is a grenade;
+  animator `shot.weapon`), `run` (retreating), `flinch` (a hit landing, k > 0.75), `binoculars` (infantry.json `leader`
+  rule, half the squads by id, at rest). Variants added for hip-fire, run, flinch, binoculars (pose tests pass).
+- **Not yet:** work / sweep (no build or sweep events reach the animator yet), fall (deaths play in 0 ms); rifle-grenade
+  launchers count as thrown grenades; formations per class (team-weapon crews).
+- **Next:** team-weapon crews with the team-weapon models, or a warm-up bake at battle start.
+
 ## 2026-12-05 (D7-2h pose variants)
 - **Done:** the user asked for several variants per pose, after CoH3 squads (mixed kneeling / standing / low ready).
   `poses.json` poses take `variants` ({ note, only?, body?, hold? }: body angles over the pose's, hold fields over the

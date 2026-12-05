@@ -1505,7 +1505,39 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "crouched, feet wide",
+          "body": {
+            "spine_01": [
+              0,
+              16,
+              -12
+            ],
+            "thigh_l": [
+              12,
+              -40,
+              0
+            ],
+            "calf_l": [
+              0,
+              45,
+              0
+            ],
+            "thigh_r": [
+              -12,
+              0,
+              0
+            ],
+            "calf_r": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
     },
     "crouch": {
       "body": {
@@ -2773,6 +2805,37 @@
             ]
           }
         }
+      ],
+      "variants": [
+        {
+          "note": "head down, shoulders hunched",
+          "only": [
+            "L",
+            "P"
+          ],
+          "body": {
+            "clavicle_l": [
+              12,
+              0,
+              -4
+            ],
+            "clavicle_r": [
+              -12,
+              0,
+              8
+            ],
+            "neck_01": [
+              0,
+              22,
+              0
+            ],
+            "Head": [
+              0,
+              10,
+              0
+            ]
+          }
+        }
       ]
     },
     "flinch": {
@@ -3048,7 +3111,72 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "ducking, knees bent",
+          "only": [
+            "L",
+            "P"
+          ],
+          "body": {
+            "spine_01": [
+              0,
+              12,
+              0
+            ],
+            "neck_01": [
+              10,
+              20,
+              -15
+            ],
+            "thigh_l": [
+              0,
+              -45,
+              0
+            ],
+            "calf_l": [
+              0,
+              70,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -35,
+              0
+            ],
+            "calf_r": [
+              0,
+              60,
+              0
+            ]
+          }
+        },
+        {
+          "note": "turning away",
+          "only": [
+            "L",
+            "P"
+          ],
+          "body": {
+            "spine_01": [
+              0,
+              4,
+              15
+            ],
+            "spine_02": [
+              -6,
+              -6,
+              8
+            ],
+            "neck_01": [
+              10,
+              -10,
+              25
+            ]
+          }
+        }
+      ]
     },
     "throw": {
       "body": {
@@ -3606,7 +3734,39 @@
             }
           }
         }
-      }
+      },
+      "variants": [
+        {
+          "note": "kneeling",
+          "body": {
+            "thigh_l": [
+              4,
+              -100,
+              0
+            ],
+            "calf_l": [
+              0,
+              100,
+              0
+            ],
+            "thigh_r": [
+              -6,
+              -8,
+              0
+            ],
+            "calf_r": [
+              0,
+              98,
+              0
+            ],
+            "foot_r": [
+              0,
+              30,
+              0
+            ]
+          }
+        }
+      ]
     },
     "sweep": {
       "body": {

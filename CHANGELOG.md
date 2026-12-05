@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — squads spread out naturally and use every pose (2026-12-05)
+- A squad's layout now depends on how many men it has: a pair, a triangle or echelon, a diamond or box, a wedge or
+  a staggered line, with uneven spacing and a slight turn, so no two squads stand quite alike.
+- A soldier throws the squad's grenades, men run when retreating, flinch when a hit lands on them, and some squad
+  leaders scan with binoculars while waiting. Hip-fire, running, flinching and binoculars got variations too.
+
 ## rewrite — soldiers in a squad no longer move as clones (2026-12-05)
 - Each man now has his own way of standing: at rest some stand, some kneel, some hold the rifle at low ready; when
   firing some kneel and some stand; crouching, prone and fallen men vary too. A man keeps his stance, so a squad

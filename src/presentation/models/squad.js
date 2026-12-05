@@ -1,4 +1,4 @@
-// Squads on the map (D7-2h, docs/art-direction.md §4.2): one figure per living member in a loose wedge on its hex, each
+// Squads on the map (D7-2h, docs/art-direction.md §4.2): one figure per living member in a loose formation on its hex, each
 // dressed by soldierFor, carrying the weapon it fires (the same member order as logic/combat firingWeapons) and posed from
 // the unit's state. Dead members keep their slot empty, so the survivors never shuffle.
 import { soldierFor } from './infantry.js';
@@ -10,18 +10,33 @@ const alive = m => m.hp > 0;
 /** A number in [0, 1) from a string and an index: the same unit always gets the same jitter. */
 const hash = (s, i) => { let h = 2166136261 ^ i; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) % 10007) / 10007; };
 
+// Formation shapes per squad size in units of the spacing (x forward, y left), first member first; a squad takes one of its
+// size's shapes by its id. Larger squads: a wedge or a staggered line abreast.
+const wedgeShape = n => Array.from({ length: n }, (_, i) => { const row = Math.ceil(i / 2); return [-row * 0.8, i ? (i % 2 ? 1 : -1) * row * 0.75 : 0]; });
+const lineShape = n => Array.from({ length: n }, (_, i) => [i % 2 ? -0.35 : 0.35, (i - (n - 1) / 2) * 0.95]);
+const SHAPES = {
+  1: [[[0, 0]]],
+  2: [[[0.3, 0.55], [-0.3, -0.55]], [[0.55, 0], [-0.55, 0.15]]],                                         // staggered pair, file
+  3: [[[0.7, 0], [-0.35, 0.75], [-0.35, -0.75]], [[0.6, -0.8], [0, 0], [-0.6, 0.8]]],                    // triangle, echelon
+  4: [[[0.9, 0], [0, 0.8], [0, -0.8], [-0.9, 0]], [[0.45, 0.6], [0.45, -0.6], [-0.45, 0.6], [-0.45, -0.6]]],  // diamond, box
+};
+
 /**
- * n slots of a loose wedge, metres in the unit frame (x forward, y left): the first member at the tip, the rest in pairs
- * behind, spacing ~1.2 m, jittered by `seed` (the unit id), centred and kept within `reach` m of the hex centre.
+ * n slots in metres in the unit frame (x forward, y left): a shape for the squad's size picked by `seed` (the unit id),
+ * spread by a random spacing (×0.85–1.25), turned up to ±12°, each man moved up to `jitter` m, men closer than `gap`
+ * pushed apart, centred and kept within `reach` m of the hex centre. The same seed always gives the same slots.
  */
-export function wedge(n, seed, { spacing = 1.2, jitter = 0.25, reach = 2.6 } = {}) {
-  const slots = Array.from({ length: n }, (_, i) => {
-    const row = Math.ceil(i / 2), side = i % 2 ? 1 : -1;
-    return [-row * spacing * 0.8 + (hash(seed, 2 * i) - 0.5) * jitter, (i ? side * row * spacing * 0.75 : 0) + (hash(seed, 2 * i + 1) - 0.5) * jitter];
-  });
-  const [cx, cy] = [0, 1].map(e => slots.reduce((s, p) => s + p[e], 0) / (n || 1)), far = Math.max(1e-9, ...slots.map(([x, y]) => Math.hypot(x - cx, y - cy)));
+export function formation(n, seed, { spacing = 1.2, jitter = 0.3, gap = 0.8, reach = 2.6 } = {}) {
+  const r = k => hash(seed, k), shapes = SHAPES[n] ?? [wedgeShape(n), lineShape(n)], shape = shapes[Math.floor(r(997) * shapes.length)];
+  const s = spacing * (0.85 + 0.4 * r(998)), turn = (r(999) - 0.5) * 0.42, c = Math.cos(turn), sn = Math.sin(turn);
+  const p = shape.map(([x, y], i) => { const X = x * s + (r(2 * i) - 0.5) * 2 * jitter, Y = y * s + (r(2 * i + 1) - 0.5) * 2 * jitter; return [X * c - Y * sn, X * sn + Y * c]; });
+  for (let it = 0; it < 10; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {   // relax: no two men on top of each other
+    const dx = p[j][0] - p[i][0], dy = p[j][1] - p[i][1], d = Math.hypot(dx, dy) || 1e-6;
+    if (d < gap) { const k = (gap - d) / 2 / d; p[i][0] -= dx * k; p[i][1] -= dy * k; p[j][0] += dx * k; p[j][1] += dy * k; }
+  }
+  const [cx, cy] = [0, 1].map(e => p.reduce((t, q) => t + q[e], 0) / (n || 1)), far = Math.max(1e-9, ...p.map(([x, y]) => Math.hypot(x - cx, y - cy)));
   const k = Math.min(1, reach / far);
-  return slots.map(([x, y]) => [(x - cx) * k, (y - cy) * k]);
+  return p.map(([x, y]) => [(x - cx) * k, (y - cy) * k]);
 }
 
 /** Weapon id each member carries (null when dead): kits and loadout weapons go to the first living members, the rest their entity's main weapon. */
@@ -35,16 +50,21 @@ export function memberWeapons(unit, units) {
 
 /**
  * Poses to try, best first, from the unit's state and what it is doing now (act: { fire: true } while its shot flies,
- * { move: k } along a step): firing men aim (kneeling when suppressed, prone when pinned), moving men walk, pinned men lie
- * in cover, suppressed men crouch, the rest stand ready. A figure takes the first pose its weapon class has a hold for.
+ * { throw: k } while its grenade flies (the thrower: squadFigures), { move: k } along a step, { flinch: true } as a hit
+ * lands on it): firing men aim (kneeling when suppressed, prone when pinned), moving men walk (run when retreating), hit
+ * men flinch, pinned men lie in cover, suppressed men crouch, the rest stand ready. A figure takes the first pose its
+ * weapon class has a hold for.
  */
 export function poseOf(unit, act = {}) {
   const m = unit.fsm.morale;
   const rest = m === 'PINNED' ? ['prone-cover'] : m === 'SUPPRESSED' ? ['crouch'] : ['ready'];
   if (act.fire) return [...(m === 'PINNED' ? ['aim-prone'] : m === 'SUPPRESSED' ? ['aim-kneel'] : ['aim-stand', 'hip-fire']), ...rest];
-  if (act.move !== undefined) return ['walk', ...rest];
+  if (act.move !== undefined) return [...(m === 'RETREATING' ? ['run'] : []), 'walk', ...rest];
+  if (act.flinch && m !== 'PINNED') return ['flinch', ...rest];
   return rest;
 }
+
+const LOOKOUT = 0.5;   // share of squads whose leader scans with binoculars at rest
 
 /** Member i's variant of pose `name` for class `cls`: one of those it may take, fixed by unit id and slot (poses.js variantsOf). */
 const variantOf = (poses, name, cls, unit, i) => { const vs = variantsOf(poses, name, cls); return vs[Math.floor(hash(unit.id, 101 + i) * vs.length)]; };
@@ -54,22 +74,28 @@ const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ??
 
 /**
  * The figures of a squad: [{ slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
- * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit
- * data's faction key; act as in poseOf (a walk cycle's frame from how far along the step).
+ * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some
+ * stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit data's faction key; act as in
+ * poseOf (a cycle's frame from how far along the step or throw). While the squad throws, its first living man after the
+ * leader throws (unarmed: the grenade in his hand); at rest, the leader of some squads (art.infantry `leader`) scans with
+ * binoculars.
  */
 export function squadFigures(unit, units, art, faction, act = {}) {
-  const slots = wedge(unit.members.length, unit.id), weapons = memberWeapons(unit, units), tries = poseOf(unit, act);
-  return unit.members.flatMap((m, i) => {
-    const dress = alive(m) && soldierFor(art.infantry, faction, m.ebps);
-    if (!dress) return [];
-    const model = weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'L';
-    const pose = tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
-    return [{ slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: act.move !== undefined ? Math.floor(act.move * n) % n : 0 }];
+  const slots = formation(unit.members.length, unit.id), weapons = memberWeapons(unit, units), tries = poseOf(unit, act);
+  const living = unit.members.flatMap((m, i) => (alive(m) && soldierFor(art.infantry, faction, m.ebps) ? [i] : []));
+  const thrower = act.throw !== undefined ? living.find(i => i > 0) ?? living[0] : -1;
+  const lookout = !Object.keys(act).length && unit.fsm.morale === 'NORMAL' && hash(unit.id, 7) < LOOKOUT && new RegExp(art.infantry.leader).test(unit.members[0].ebps) ? 0 : -1;
+  return living.map(i => {
+    const dress = soldierFor(art.infantry, faction, unit.members[i].ebps), t = i === thrower ? act.throw : act.move;
+    const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
+    const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
+    const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
+    return { slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
   });
 }
 
 /** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
 export function casualtyFigure(unit, i, art, faction) {
   const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
-  return dress && { slot: wedge(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
+  return dress && { slot: formation(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }

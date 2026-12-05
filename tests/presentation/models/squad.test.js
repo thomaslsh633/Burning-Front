@@ -2,20 +2,25 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { wedge, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf } from '../../../src/presentation/models/index.js';
+import { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), rifles = (id = 'u7') => createUnit({ id, team: 'blue', sbps: 'riflemen_us', pos: { q: 0, r: 0 } }, data);
 const kill = (u, i) => ({ ...u, members: u.members.map((m, k) => (k === i ? { ...m, hp: 0 } : m)) });
 
-test('wedge: n slots on the hex, ~1 m apart, the same per unit id and different between units', () => {
-  const a = wedge(6, 'u7');
-  assert.equal(a.length, 6);
-  assert.deepEqual(wedge(6, 'u7'), a);
-  assert.notDeepEqual(wedge(6, 'u8'), a);
-  for (const [x, y] of a) assert.ok(Math.hypot(x, y) <= 2.6 + 1e-9, 'inside the 7 m hex');
-  for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) assert.ok(Math.hypot(a[i][0] - a[j][0], a[i][1] - a[j][1]) > 0.7, `slots ${i} and ${j} apart`);
-  assert.ok(a[0][0] > Math.max(...a.slice(1).map(p => p[0])), 'the first member leads');
-  assert.deepEqual(wedge(1, 'u7').map(p => p.map(Math.abs)), [[0, 0]], 'one man stands on the centre');
+test('formation: every squad size fits the hex with men at least 0.8 m apart, the same per unit id, varied between units', () => {
+  const ids = Array.from({ length: 40 }, (_, i) => `u${i}`);
+  for (let n = 1; n <= 6; n++) for (const id of ids) {
+    const a = formation(n, id);
+    assert.equal(a.length, n);
+    assert.deepEqual(formation(n, id), a);
+    for (const [x, y] of a) assert.ok(Math.hypot(x, y) <= 2.6 + 1e-9, `${n} ${id}: inside the 7 m hex`);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) assert.ok(Math.hypot(a[i][0] - a[j][0], a[i][1] - a[j][1]) > 0.75, `${n} ${id}: slots ${i} and ${j} apart`);
+  }
+  assert.deepEqual(formation(1, 'u7').map(p => p.map(Math.abs)), [[0, 0]], 'one man stands on the centre');
+  const shapeKey = (n, id) => formation(n, id).map(([x, y]) => `${Math.round(x)},${Math.round(y)}`).join(' ');
+  for (const n of [4, 6]) assert.ok(new Set(ids.map(id => shapeKey(n, id))).size > 5, `${n} men: many different layouts`);
+  const spread = n => Math.max(...ids.map(id => Math.max(...formation(n, id).map(([x, y]) => Math.hypot(x, y)))));
+  assert.ok(spread(2) < spread(4) && spread(4) < spread(6), 'larger squads spread wider');
 });
 
 test('memberWeapons: a kit goes to the first living member, the rest carry their main weapon, the dead none', () => {
@@ -34,6 +39,19 @@ test('poseOf: firing men aim, moving men walk, pinned lie in cover, suppressed c
   assert.deepEqual(poseOf(as('SUPPRESSED'), { fire: true }), ['aim-kneel', 'crouch']);
   assert.deepEqual(poseOf(as('PINNED'), { fire: true }), ['aim-prone', 'prone-cover']);
   assert.deepEqual(poseOf(u, { move: 0.3 }), ['walk', 'ready']);
+  assert.deepEqual(poseOf(as('RETREATING'), { move: 0.3 }), ['run', 'walk', 'ready']);
+  assert.deepEqual(poseOf(u, { flinch: true }), ['flinch', 'ready']);
+  assert.deepEqual(poseOf(as('PINNED'), { flinch: true }), ['prone-cover'], 'pinned men are already down');
+});
+
+test('squadFigures: while the squad throws, one man (not the leader) goes through the throw unarmed; at rest some leaders use binoculars', () => {
+  const u = rifles(), t = squadFigures(u, data.units, data.art, 'american', { throw: 0.5 });
+  assert.deepEqual(t.map(f => f.pose), ['ready', 'throw', 'ready', 'ready', 'ready', 'ready']);
+  assert.deepEqual([t[1].cls, t[1].model, t[1].frame], ['U', null, 1]);
+  assert.equal(squadFigures(kill(u, 1), data.units, data.art, 'american', { throw: 0 })[1].pose, 'throw', 'the next man throws when he is dead');
+  const leaders = Array.from({ length: 20 }, (_, i) => squadFigures(rifles(`s${i}`), data.units, data.art, 'american')[0].pose);
+  assert.ok(leaders.includes('binoculars') && leaders.includes('ready'), leaders.join());
+  assert.ok(Array.from({ length: 20 }, (_, i) => squadFigures(rifles(`s${i}`), data.units, data.art, 'american', { fire: true })[0].pose).every(p => p !== 'binoculars'), 'not while firing');
 });
 
 test('squadFigures: each man takes the first pose his weapon has a hold for; a walk frame follows the step', () => {
@@ -52,7 +70,7 @@ test('squadFigures: men of one squad take different variants of a pose, each the
 
 test('casualtyFigure: the fallen man in his slot, dressed, unarmed, in the dead pose', () => {
   const u = kill(rifles(), 2), f = casualtyFigure(u, 2, data.art, 'american');
-  assert.deepEqual([f.slot, f.outfit, f.model, f.pose], [wedge(6, u.id)[2], 'us_m41', null, 'dead']);
+  assert.deepEqual([f.slot, f.outfit, f.model, f.pose], [formation(6, u.id)[2], 'us_m41', null, 'dead']);
   assert.ok(variantsOf(data.art.poses, 'dead', 'L').includes(f.variant));
 });
 
@@ -61,7 +79,8 @@ test('squadFigures: a rifle squad that loses a man shows one figure fewer, the o
   assert.equal(all.length, 6);
   assert.equal(less.length, 5);
   assert.deepEqual(less.map(f => f.slot), all.filter((_, i) => i !== 2).map(f => f.slot));
-  assert.deepEqual([all[0].model, all[1].model, all[1].outfit, all[1].pose], ['thompson', 'garand', 'us_m41', 'ready']);
+  const firing = squadFigures(u, data.units, data.art, 'american', { fire: true });
+  assert.deepEqual([firing[0].model, firing[1].model, firing[1].outfit, all[1].pose], ['thompson', 'garand', 'us_m41', 'ready']);
 });
 
 test('createModels: a squad draws one baked figure per living member, baked once per look and direction', () => {

@@ -48,7 +48,7 @@ export function createAnimator() {
     },
     /**
      * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
-     * shot { unit, target (id) | at (hex), k, hit } or null, standing { unit: [member index] } (killed, shown alive until
+     * shot { unit, target (id) | at (hex), k, hit, weapon? (id) } or null, standing { unit: [member index] } (killed, shown alive until
      * their ModelKilled plays), fallen [{ unit, member, hex, facing }] (casualties where they fell), focus { hex } | { unit }: where the current event happens
      * (the camera follows it), or null.
      */
@@ -59,7 +59,7 @@ export function createAnimator() {
       if (e?.type === 'Moved') pos[e.unit] = { from: e.from, to: e.to, k, facing: e.facing };
       const ghostList = Object.values(ghosts).map(u => ({ unit: u, alpha: e?.type === 'UnitDestroyed' && e.unit === u.id ? 1 - k : 1 }));
       let shot = null;
-      if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0 };
+      if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0, ...(e.weapon ? { weapon: e.weapon } : {}) };
       const focus = !e ? null : e.type === 'Moved' ? { hex: e.to } : e.type === 'Fired' ? (e.target ? { unit: e.target } : { hex: e.at ?? e.hex }) : { unit: e.unit };
       return { pos, ghosts: ghostList, shot, standing, fallen, focus };
     },

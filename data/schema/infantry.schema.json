@@ -58,11 +58,16 @@
         ],
         "additionalProperties": false
       }
+    },
+    "leader": {
+      "type": "string",
+      "description": "regular expression: member entities that lead the squad (binoculars at rest)"
     }
   },
   "required": [
     "outfits",
-    "classes"
+    "classes",
+    "leader"
   ],
   "additionalProperties": false
 }
