@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2e helmets)
+- **Done:** `headgear.js` `headgearShell`: a lathe from a front and a back profile (sides blend between them), oval by
+  `long`, with an underside offset inward by the thickness and shaded dark. `dressedMesh` adds the outfit's headgear,
+  rigid on its bone. Shapes in `data/art/outfits.json` `headgear` (+ schema): M1 (deep bowl, even rim), M40 (short
+  visor, flared skirt over ears and neck), Brodie (shallow dome, wide flat brim); colours from character-design §7.
+- **Checked:** the three silhouettes read apart at the 56 px map zoom and in the close-up. No free helmet meshes
+  without a Sketchfab token, so the shells are built.
+- **Next:** chinstraps, then webbing and kits per class (Y-straps, US cartridge belt, British P37 pouches).
+
 ## 2026-12-05 (D7-2d garments, military uniform)
 - **Done:** looked for free WWII uniforms. Sketchfab has good CC-BY soldiers (a matched US Ranger and Wehrmacht pair,
   a British soldier) but downloads need an API token (not given). The only free download without one with real

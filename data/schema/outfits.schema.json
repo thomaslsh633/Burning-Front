@@ -68,12 +68,105 @@
                 "type": "string"
               }
             }
+          },
+          "headgear": {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "type": "string"
+              },
+              "colour": {
+                "$ref": "#/$defs/Hex"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "shape",
+              "colour"
+            ]
           }
         },
         "additionalProperties": false,
         "required": [
           "name",
           "wear"
+        ]
+      }
+    },
+    "headgear": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "bone": {
+            "type": "string"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "long": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          },
+          "thickness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.03
+          },
+          "under": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "spec": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "noise": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "front": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "back": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "front",
+          "back"
         ]
       }
     }

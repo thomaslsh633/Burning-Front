@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { headgearShell, dressedMesh } from '../../../src/presentation/models/index.js';
+
+const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
+const look = read('body.json'), fig = read(`figure/${look.figure}.json`), wardrobe = read('outfits.json');
+
+test('headgear shell: a closed lathe with an outer skin facing out and a dark underside facing in', () => {
+  const s = headgearShell({ long: 1.2, thickness: 0.005, front: [[0, 0.1], [0.08, 0.06], [0.1, 0]], back: [[0, 0.1], [0.08, 0.05], [0.12, -0.04]] });
+  assert.equal(s.P.length / 3, 32 * 6);
+  assert.equal(s.I.length, 32 * 5 * 6);
+  assert.ok(s.I.every(i => i < s.P.length / 3));
+  const at = (j, i) => j * 6 + i;   // ring j, profile point i (0–2 outer, 3–5 inner reversed)
+  assert.deepEqual([s.shade[at(0, 0)], s.shade[at(0, 5)]], [1, 0.4]);
+  assert.ok(s.N[at(0, 0) * 3 + 2] > 0.99 && s.N[at(0, 5) * 3 + 2] < -0.99, 'crown faces up outside, down inside');
+  assert.ok(Math.abs(s.P[at(0, 2) * 3] - 0.12) < 1e-9 && Math.abs(s.P[at(16, 2) * 3] + 0.144) < 1e-9, 'front rim at r × long, back rim from the back profile');
+  assert.throws(() => headgearShell({ front: [[0, 0]], back: [] }), /must match/);
+});
+
+test('helmets: every helmet clears the scalp and hair; an unknown shape fails', () => {
+  const H = fig.bones.find(b => b.name === 'Head');
+  let top = 0;
+  for (const m of fig.meshes.filter(m => m.part === 'skin' || m.part === 'hair')) for (let i = 2; i < m.P.length; i += 3) top = Math.max(top, m.P[i]);
+  for (const [id, hg] of Object.entries(wardrobe.headgear)) {
+    const crown = H.head[2] + hg.at[2] + Math.min(hg.front[0][1], hg.back[0][1]) - (hg.thickness ?? 0.004);
+    assert.ok(crown > top + 0.005, `${id}: inner crown ${crown.toFixed(3)} vs head top ${top.toFixed(3)}`);
+  }
+  for (const [id, o] of Object.entries(wardrobe.outfits)) if (o.headgear) assert.ok(wardrobe.headgear[o.headgear.shape], id);
+  const bad = { ...wardrobe, outfits: { x: { name: 'x', wear: {}, headgear: { shape: 'none', colour: '#000000' } } } };
+  assert.throws(() => dressedMesh(fig, look, bad, 'x'), /no headgear none/);
+});

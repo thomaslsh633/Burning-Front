@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — helmets (2026-12-05)
+- Soldiers wear their nation's helmet: the American M1 bowl in olive drab, the German M40 with its flared skirt in dark
+  grey, the British flat-brimmed Brodie in green (Italy) or sand (desert). The three shapes stay recognisable at the
+  closest map zoom.
+
 ## rewrite — military uniforms (2026-12-05)
 - The fantasy clothes are replaced by a real WWII field uniform (a free CC0 model): stand collar, four pockets, belt,
   shoulder strap, breeches and jackboots, fitted onto the soldier's body. Germans wear it in field grey with black

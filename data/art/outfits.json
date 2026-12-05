@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44 m and 0.8 m into boot, trouser and jacket bands), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44 m and 0.8 m into boot, trouser and jacket bands), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from a front and a back profile [r = half-width, z] in metres, crown first, at `at` from the Head bone, oval by `long`. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
   "garments": {
     "uniform": {
       "zones": [
@@ -58,6 +58,224 @@
       ]
     }
   },
+  "headgear": {
+    "m1": {
+      "name": "US M1: deep bowl, narrow even rim",
+      "at": [
+        0.01,
+        0,
+        0.092
+      ],
+      "long": 1.17,
+      "thickness": 0.004,
+      "spec": 0.3,
+      "noise": 0.08,
+      "front": [
+        [
+          0,
+          0.128
+        ],
+        [
+          0.05,
+          0.122
+        ],
+        [
+          0.085,
+          0.105
+        ],
+        [
+          0.105,
+          0.085
+        ],
+        [
+          0.117,
+          0.062
+        ],
+        [
+          0.121,
+          0.046
+        ],
+        [
+          0.124,
+          0.036
+        ]
+      ],
+      "back": [
+        [
+          0,
+          0.128
+        ],
+        [
+          0.05,
+          0.122
+        ],
+        [
+          0.085,
+          0.1
+        ],
+        [
+          0.107,
+          0.07
+        ],
+        [
+          0.118,
+          0.03
+        ],
+        [
+          0.122,
+          -0.01
+        ],
+        [
+          0.125,
+          -0.03
+        ]
+      ]
+    },
+    "m40": {
+      "name": "German M40 Stahlhelm: high dome, short visor, flared skirt over ears and neck",
+      "at": [
+        0.01,
+        0,
+        0.092
+      ],
+      "long": 1.17,
+      "thickness": 0.004,
+      "spec": 0.25,
+      "noise": 0.08,
+      "front": [
+        [
+          0,
+          0.132
+        ],
+        [
+          0.05,
+          0.126
+        ],
+        [
+          0.085,
+          0.107
+        ],
+        [
+          0.105,
+          0.08
+        ],
+        [
+          0.113,
+          0.05
+        ],
+        [
+          0.117,
+          0.03
+        ],
+        [
+          0.128,
+          0.016
+        ]
+      ],
+      "back": [
+        [
+          0,
+          0.132
+        ],
+        [
+          0.05,
+          0.126
+        ],
+        [
+          0.085,
+          0.105
+        ],
+        [
+          0.105,
+          0.075
+        ],
+        [
+          0.112,
+          0.03
+        ],
+        [
+          0.117,
+          -0.03
+        ],
+        [
+          0.137,
+          -0.062
+        ]
+      ]
+    },
+    "brodie": {
+      "name": "British Mk II Brodie: shallow dome, wide flat brim",
+      "at": [
+        0.01,
+        0,
+        0.092
+      ],
+      "long": 1.1,
+      "thickness": 0.004,
+      "spec": 0.25,
+      "noise": 0.08,
+      "front": [
+        [
+          0,
+          0.135
+        ],
+        [
+          0.05,
+          0.128
+        ],
+        [
+          0.08,
+          0.11
+        ],
+        [
+          0.098,
+          0.085
+        ],
+        [
+          0.104,
+          0.062
+        ],
+        [
+          0.108,
+          0.05
+        ],
+        [
+          0.162,
+          0.043
+        ]
+      ],
+      "back": [
+        [
+          0,
+          0.135
+        ],
+        [
+          0.05,
+          0.128
+        ],
+        [
+          0.08,
+          0.11
+        ],
+        [
+          0.098,
+          0.085
+        ],
+        [
+          0.104,
+          0.062
+        ],
+        [
+          0.108,
+          0.05
+        ],
+        [
+          0.162,
+          0.043
+        ]
+      ]
+    }
+  },
   "outfits": {
     "us_m41": {
       "name": "US olive tunic, wool trousers, canvas leggings, russet boots",
@@ -96,6 +314,10 @@
           "foot",
           "ball"
         ]
+      },
+      "headgear": {
+        "shape": "m1",
+        "colour": "#545A3A"
       }
     },
     "wh_m40": {
@@ -121,6 +343,10 @@
           "#525649",
           "#2A2826"
         ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#50544F"
       }
     },
     "uk_bd": {
@@ -160,6 +386,10 @@
           "foot",
           "ball"
         ]
+      },
+      "headgear": {
+        "shape": "brodie",
+        "colour": "#5F6341"
       }
     },
     "uk_kd": {
@@ -199,6 +429,10 @@
           "foot",
           "ball"
         ]
+      },
+      "headgear": {
+        "shape": "brodie",
+        "colour": "#A8946A"
       }
     }
   }

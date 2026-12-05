@@ -4,12 +4,15 @@
 // Body skin a worn garment covers is dropped, so it never pokes through.
 import { Mesh } from './bake.js';
 import { poseBones, skinMesh } from './skin.js';
+import { headgearShell } from './headgear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] + R[r * 3 + 2] * v[2]);
 
 /**
  * The figure dressed in outfit `id` of `wardrobe` (data/art/outfits.json: garments { zones, drop }, outfits { wear:
- * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
+ * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
+ * { <shape>: headgearShell's shape + { bone, at, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
  * → Mesh
  */
 export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
@@ -39,7 +42,19 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
       M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), mat, col(a), col(b), col(c));
     }
   }
+  if (outfit.headgear) addHeadgear(M, fig, wardrobe, outfit.headgear, G, k);
   return M;
+}
+
+/** The outfit's helmet or cap: its shell at `at` from its bone's head (bind space), turned and moved with that bone. */
+function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k) {
+  const hg = wardrobe.headgear?.[shape];
+  if (!hg) throw new Error(`no headgear ${shape}`);
+  const b = fig.bones.findIndex(x => x.name === (hg.bone ?? 'Head')), { R, h } = G[b], sh = headgearShell(hg), c = hex(colour);
+  const mat = M.mat([128, 128, 128], { spec: hg.spec ?? 0.3, noise: hg.noise ?? 0.1, dirt: 0 });
+  const v = i => rot(R, [0, 1, 2].map(e => sh.P[i * 3 + e] + hg.at[e])).map((d, e) => (h[e] + d) * k);
+  const nv = i => rot(R, sh.N.slice(i * 3, i * 3 + 3)), col = i => c.map(x => x * sh.shade[i]);
+  for (let t = 0; t < sh.I.length; t += 3) { const [a, bb, cc] = [sh.I[t], sh.I[t + 1], sh.I[t + 2]]; M.tri(v(a), v(bb), v(cc), nv(a), nv(bb), nv(cc), mat, col(a), col(bb), col(cc)); }
 }
 
 /** Vertices of garment mesh m that hang mostly (weight > 0.5) on a bone whose name starts with one of `prefixes`. */

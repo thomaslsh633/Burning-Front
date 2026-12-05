@@ -16,7 +16,8 @@
 - garments (`garment.js`, D7-2d): `dressedMesh` dresses the figure in an outfit of `data/art/outfits.json`: CC0 garment
   meshes imported with the body (a whole WWII soldier's uniform fitted onto the body, boots), each colour zone
   recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
-  bones), the garment's own head, hands or feet left out
+  bones), the garment's own head, hands or feet left out; the outfit's helmet (`headgear.js`, D7-2e) is a shell turned
+  from a front and a back profile (`data/art/outfits.json` headgear), with a rim of real thickness, rigid on the head
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 
