@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2e M1 turned round, DAK, lighter skin)
+- **Fixed:** the M1 was on backwards (the side photo's visor is on the right). Re-traced, then placed from a worn
+  profile (Commons File:Desfile cívico-militar de 7 de Setembro (21222293905).jpg): front rim 1 cm over the brow, visor
+  3 cm ahead of the nose, the rim tilted 5° back beyond the bare shell's own slope; new `pitch` (rad, about the crown).
+  The kit's ear sits higher than a real one, so the face was matched, not the ear.
+- **Done:** `dak_tropical` outfit: the same M40 shell in sand #A8915E, faded olive tunic, tan trousers, canvas-and-leather
+  lace boots (character-design §7.1).
+- **Done:** skin lighter (the US, British and German soldiers are white): `tintOf` in `skin.js` scales the texture from
+  its own face colour (`parts.skin.base` [155,103,73]) to the man's tone (`parts.skin.tone`, `variation.skin`, now
+  light face colours); the uniform's own neck skin takes the same tone.
+- **Next:** chinstraps, then webbing and kits per class.
+
 ## 2026-12-05 (D7-2e helmets from photos of the real ones)
 - **Asked:** replace the built helmets with Sketchfab ones, or else rebuild them from four-view drawings. Sketchfab
   still answers 401 (no token). No dimensioned blueprints found online either, so the four views come from museum

@@ -1,26 +1,136 @@
 {
-  "about": "The soldier's body (D7-2, docs/character-plan.md §2, §9): which imported figure (data/art/figure/<figure>.json, made by tools/import-figure.js), its height (m), how each of its parts is shaded (spec: specular 0–1, noise: surface variation 0–1, dirt: ground dirt 0–1, tint: multiplies the vertex colour; the hair texture is grey), the build (per bone, without _l/_r: scale [along, lateral, depth] about its joint, turning the kit's heroic man into an average one, §9) and the variation between men (height ± m, girth ± fraction, skin and hair tints multiplying the vertex colours; one picked per man from his seed).",
+  "about": "The soldier's body (D7-2, docs/character-plan.md §2, §9): which imported figure (data/art/figure/<figure>.json, made by tools/import-figure.js), its height (m), how each of its parts is shaded (spec: specular 0–1, noise: surface variation 0–1, dirt: ground dirt 0–1, tint: multiplies the vertex colour; the hair texture is grey; skin: base = the texture's mean face colour, tone = the face colour the base man ends up with, the texture scaled from one to the other), the build (per bone, without _l/_r: scale [along, lateral, depth] about its joint, turning the kit's heroic man into an average one, §9) and the variation between men (height ± m, girth ± fraction, skin tones (face colours, light: the US, British and German soldiers are white) and hair tints; one picked per man from his seed).",
   "figure": "male",
   "height": 1.75,
   "parts": {
-    "skin": { "spec": 0.12, "noise": 0.15 },
-    "eyes": { "spec": 0.5, "noise": 0 },
-    "brows": { "noise": 0.2, "tint": [72, 54, 40] },
-    "hair": { "noise": 0.4, "tint": [84, 64, 46] }
+    "skin": {
+      "spec": 0.12,
+      "noise": 0.15,
+      "base": [
+        155,
+        103,
+        73
+      ],
+      "tone": [
+        222,
+        174,
+        144
+      ]
+    },
+    "eyes": {
+      "spec": 0.5,
+      "noise": 0
+    },
+    "brows": {
+      "noise": 0.2,
+      "tint": [
+        72,
+        54,
+        40
+      ]
+    },
+    "hair": {
+      "noise": 0.4,
+      "tint": [
+        84,
+        64,
+        46
+      ]
+    }
   },
   "build": {
-    "upperarm": [1, 0.76, 0.76],
-    "lowerarm": [1, 0.92, 0.92],
-    "clavicle": [1, 0.88, 0.88],
-    "spine_03": [1, 0.87, 0.92],
-    "spine_02": [1, 0.95, 0.97],
-    "thigh": [1, 1, 0.95],
-    "calf": [1, 0.96, 0.86]
+    "upperarm": [
+      1,
+      0.76,
+      0.76
+    ],
+    "lowerarm": [
+      1,
+      0.92,
+      0.92
+    ],
+    "clavicle": [
+      1,
+      0.88,
+      0.88
+    ],
+    "spine_03": [
+      1,
+      0.87,
+      0.92
+    ],
+    "spine_02": [
+      1,
+      0.95,
+      0.97
+    ],
+    "thigh": [
+      1,
+      1,
+      0.95
+    ],
+    "calf": [
+      1,
+      0.96,
+      0.86
+    ]
   },
   "variation": {
     "height": 0.03,
     "girth": 0.05,
-    "skin": [[255, 255, 255], [248, 236, 224], [240, 222, 204], [228, 204, 180], [212, 182, 156]],
-    "hair": [[84, 64, 46], [52, 40, 32], [124, 96, 64], [34, 30, 28], [150, 120, 82]]
+    "skin": [
+      [
+        226,
+        180,
+        150
+      ],
+      [
+        218,
+        168,
+        138
+      ],
+      [
+        232,
+        188,
+        160
+      ],
+      [
+        212,
+        162,
+        132
+      ],
+      [
+        224,
+        178,
+        148
+      ]
+    ],
+    "hair": [
+      [
+        84,
+        64,
+        46
+      ],
+      [
+        52,
+        40,
+        32
+      ],
+      [
+        124,
+        96,
+        64
+      ],
+      [
+        34,
+        30,
+        28
+      ],
+      [
+        150,
+        120,
+        82
+      ]
+    ]
   }
 }

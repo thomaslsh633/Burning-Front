@@ -3,7 +3,7 @@
 // garment (cloth, leather, metal …) takes the outfit's colour times the vertex's own shade, so the painted folds stay.
 // Body skin a worn garment covers is dropped, so it never pokes through.
 import { Mesh } from './bake.js';
-import { poseBones, skinMesh } from './skin.js';
+import { poseBones, skinMesh, tintOf } from './skin.js';
 import { headgearShell } from './headgear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -12,7 +12,7 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
 /**
  * The figure dressed in outfit `id` of `wardrobe` (data/art/outfits.json: garments { zones, drop }, outfits { wear:
  * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
- * { <shape>: headgearShell's shape + { bone, at, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
+ * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
  * → Mesh
  */
 export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
@@ -30,10 +30,10 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
     if (garment && !outfit.wear[m.part]) continue;
     const p = look.parts[m.part] ?? look.parts.cloth ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
     const { P, N } = skinMesh(fig, m, garment ? G : X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
-    const tint = (m.part === 'skin' && man?.skin) || ((m.part === 'hair' || m.part === 'brows') && man?.hair) || p.tint;
+    const tint = garment ? null : tintOf(look, m.part, man);
     const zc = garment ? outfit.wear[m.part].map(hex) : null;
     const col = garment ? i => zc[Math.min(m.Z[i], zc.length - 1)].map(c => Math.min(255, c * m.S[i]))
-      : tint ? i => [0, 1, 2].map(c => (m.C[i * 3 + c] * tint[c]) / 255) : i => [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]];
+      : tint ? i => [0, 1, 2].map(c => Math.min(255, (m.C[i * 3 + c] * tint[c]) / 255)) : i => [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]];
     const drop = garment ? dropped(fig, m, [...(wardrobe.garments[m.part]?.drop ?? []), ...(outfit.drop?.[m.part] ?? [])]) : null;
     const hidden = m.K ? skinHidden(m, worn, covers, keeps) : drop ? i => drop[i] : () => false;
     for (let t = 0; t < m.I.length; t += 3) {
@@ -46,14 +46,15 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
   return M;
 }
 
-/** The outfit's helmet or cap: its shell at `at` from its bone's head (bind space), turned and moved with that bone. */
+/** The outfit's helmet or cap: its shell tilted by `pitch` about the crown, at `at` from its bone's head (bind space), turned and moved with that bone. */
 function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k) {
   const hg = wardrobe.headgear?.[shape];
   if (!hg) throw new Error(`no headgear ${shape}`);
   const b = fig.bones.findIndex(x => x.name === (hg.bone ?? 'Head')), { R, h } = G[b], sh = headgearShell(hg), c = hex(colour);
   const mat = M.mat([128, 128, 128], { spec: hg.spec ?? 0.3, noise: hg.noise ?? 0.1, dirt: 0 });
-  const v = i => rot(R, [0, 1, 2].map(e => sh.P[i * 3 + e] + hg.at[e])).map((d, e) => (h[e] + d) * k);
-  const nv = i => rot(R, sh.N.slice(i * 3, i * 3 + 3)), col = i => c.map(x => x * sh.shade[i]);
+  const t = -(hg.pitch ?? 0), T = [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];   // pitch > 0: visor up, back down
+  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x + hg.at[e])).map((d, e) => (h[e] + d) * k);
+  const nv = i => rot(R, rot(T, sh.N.slice(i * 3, i * 3 + 3))), col = i => c.map(x => x * sh.shade[i]);
   for (let t = 0; t < sh.I.length; t += 3) { const [a, bb, cc] = [sh.I[t], sh.I[t + 1], sh.I[t + 2]]; M.tri(v(a), v(bb), v(cc), nv(a), nv(bb), nv(cc), mat, col(a), col(bb), col(cc)); }
 }
 

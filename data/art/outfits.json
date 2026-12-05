@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44 m and 0.8 m into boot, trouser and jacket bands), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), set at `at` from the Head bone so the front rim sits at the brow. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44 m and 0.8 m into boot, trouser and jacket bands), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
   "garments": {
     "uniform": {
       "zones": [
@@ -61,11 +61,11 @@
   "headgear": {
     "m1": {
       "name": "US M1: deep bowl, even rim, slight kick at the back",
-      "source": "side: Commons File:M1helmetshell.jpg; front: File:(US) HELMET, STEEL, M1 - du maréchal des Logis Georges Bomy … 2002.1615.jpg (Musée de l'Armée); size 27.9 × 24.1 cm (NASM A19720226000)",
+      "source": "side (visor to the right): Commons File:M1helmetshell.jpg; front: File:(US) HELMET, STEEL, M1 - du maréchal des Logis Georges Bomy … 2002.1615.jpg (Musée de l'Armée); size 27.9 × 24.1 cm (NASM A19720226000); worn: front rim 1 cm over the brow, visor 3 cm ahead of the nose, tilted 5° back (Commons File:Desfile cívico-militar de 7 de Setembro (21222293905).jpg, profile)",
       "at": [
-        0.01,
+        0.0035,
         0,
-        0.2861
+        0.2482
       ],
       "thickness": 0.004,
       "spec": 0.3,
@@ -76,56 +76,56 @@
           0
         ],
         [
-          0.0193,
-          0
+          0.0173,
+          -0.0019
         ],
         [
-          0.0382,
-          -0.0025
+          0.0346,
+          -0.0038
         ],
         [
-          0.0567,
-          -0.0069
+          0.0515,
+          -0.0083
         ],
         [
-          0.0735,
-          -0.0161
+          0.0672,
+          -0.0155
         ],
         [
-          0.0884,
-          -0.0277
+          0.0831,
+          -0.0226
         ],
         [
-          0.1011,
-          -0.0419
+          0.0939,
+          -0.0355
         ],
         [
-          0.1111,
-          -0.0572
+          0.1058,
+          -0.0485
         ],
         [
-          0.119,
-          -0.0748
+          0.115,
+          -0.0635
         ],
         [
-          0.1234,
-          -0.0936
+          0.1221,
+          -0.0796
         ],
         [
-          0.1255,
-          -0.1127
+          0.1265,
+          -0.0967
         ],
         [
-          0.1259,
-          -0.1321
+          0.1297,
+          -0.114
         ],
         [
-          0.1259,
-          -0.1516
+          0.1337,
+          -0.131
         ],
         [
-          0.1335,
-          -0.1689
+          0.1455,
+          -0.1442
         ]
       ],
       "side": [
@@ -192,58 +192,59 @@
           0
         ],
         [
-          0.0173,
-          -0.0019
+          0.0193,
+          0
         ],
         [
-          0.0346,
-          -0.0038
+          0.0382,
+          -0.0025
         ],
         [
-          0.0515,
-          -0.0083
+          0.0567,
+          -0.0069
         ],
         [
-          0.0672,
-          -0.0155
+          0.0735,
+          -0.0161
         ],
         [
-          0.0831,
-          -0.0226
+          0.0884,
+          -0.0277
         ],
         [
-          0.0939,
-          -0.0355
+          0.1011,
+          -0.0419
         ],
         [
-          0.1058,
-          -0.0485
+          0.1111,
+          -0.0572
         ],
         [
-          0.115,
-          -0.0635
+          0.119,
+          -0.0748
         ],
         [
-          0.1221,
-          -0.0796
+          0.1234,
+          -0.0936
         ],
         [
-          0.1265,
-          -0.0967
+          0.1255,
+          -0.1127
         ],
         [
-          0.1297,
-          -0.114
+          0.1259,
+          -0.1321
         ],
         [
-          0.1337,
-          -0.131
+          0.1259,
+          -0.1516
         ],
         [
-          0.1455,
-          -0.1442
+          0.1335,
+          -0.1689
         ]
-      ]
+      ],
+      "pitch": 0.087
     },
     "m40": {
       "name": "German M35/M40 Stahlhelm: high dome, short visor, flared skirt over ears and neck",
@@ -623,19 +624,19 @@
       "name": "US olive tunic, wool trousers, canvas leggings, russet boots",
       "wear": {
         "uniform": [
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#7E7454",
           "#7E7454",
           "#706749",
           "#615940",
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#5A5238",
           "#5A5238",
           "#4E4730",
           "#4E4730",
-          "#C8A078",
+          "#DEAE90",
           "#8A9070",
           "#7A7350",
           "#7A7350",
@@ -666,19 +667,19 @@
       "name": "Wehrmacht field-grey tunic, breeches, black jackboots",
       "wear": {
         "uniform": [
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#2B2A28",
           "#2B2A28",
           "#252422",
           "#1E1D1C",
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#565A4E",
           "#565A4E",
           "#4B4F44",
           "#4B4F44",
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#5E6355",
           "#5E6355",
@@ -695,19 +696,19 @@
       "name": "British olive-khaki tunic, red-brown trousers, anklets",
       "wear": {
         "uniform": [
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#8E8062",
           "#8E8062",
           "#7E7257",
           "#6E634B",
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#6A4A35",
           "#6A4A35",
           "#5C402E",
           "#5C402E",
-          "#C8A078",
+          "#DEAE90",
           "#A49C78",
           "#605B44",
           "#605B44",
@@ -738,19 +739,19 @@
       "name": "British khaki drill (desert): KD tunic, trousers, puttees",
       "wear": {
         "uniform": [
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#8E8062",
           "#8E8062",
           "#7E7257",
           "#6E634B",
-          "#C8A078",
+          "#DEAE90",
           "#3A2A1E",
           "#A08B66",
           "#A08B66",
           "#8E7A58",
           "#8E7A58",
-          "#C8A078",
+          "#DEAE90",
           "#A49C78",
           "#BFA676",
           "#BFA676",
@@ -775,6 +776,49 @@
       "headgear": {
         "shape": "brodie",
         "colour": "#A8946A"
+      }
+    },
+    "dak_tropical": {
+      "name": "Afrikakorps tropical: faded olive tunic, tan trousers, canvas-and-leather lace boots, sand M40",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#8A7854",
+          "#8A7854",
+          "#7C6C4B",
+          "#6E6043",
+          "#DEAE90",
+          "#3A2A1E",
+          "#8A7854",
+          "#8A7854",
+          "#7C6C4B",
+          "#7C6C4B",
+          "#DEAE90",
+          "#4A3A2C",
+          "#746C48",
+          "#746C48",
+          "#666040",
+          "#4A3A2C"
+        ],
+        "boots": [
+          "#5C4430",
+          "#4F3A29",
+          "#423122",
+          "#9A8A62",
+          "#8A7B57",
+          "#7A6C4C"
+        ]
+      },
+      "drop": {
+        "uniform": [
+          "foot",
+          "ball"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#A8915E"
       }
     }
   }

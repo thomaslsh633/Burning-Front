@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — M1 the right way round, Afrikakorps, lighter skin (2026-12-05)
+- The American M1 was on backwards; it now faces forward and sits as in a side photo of it being worn: rim just above
+  the brow, visor ahead of the face, tipped slightly back.
+- New Afrikakorps outfit: the German helmet in sand over a faded olive tunic, tan trousers and lace boots.
+- The American, British and German soldiers' skin is lighter, with each man's tone varying a little.
+
 ## rewrite — helmets traced from the real ones (2026-12-05)
 - The three helmets are rebuilt from photos of real museum helmets, traced from the side and front and scaled to their
   measured size: the M1's deep bowl with its kick at the back, the German helmet's visor and flared skirt, the Brodie's

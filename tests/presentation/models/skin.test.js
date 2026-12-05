@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation } from '../../../src/presentation/models/index.js';
+import { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`);
@@ -47,6 +47,14 @@ test('figureMesh: every triangle carries vertex colours; the hair is darker than
   assert.ok(M.C.every(c => c >= 0));
   const mean = part => { const m = fig.meshes.find(x => x.part === part), t = look.parts[part].tint; let s = 0; for (let i = 0; i < m.C.length; i += 3) s += t ? m.C[i] * t[0] / 255 : m.C[i]; return s / (m.C.length / 3); };
   assert.ok(mean('hair') < mean('skin') - 60, `hair ${mean('hair')} skin ${mean('skin')}`);
+});
+
+test('tintOf: skin goes from the texture\'s face colour to the man\'s tone; hair takes his tint', () => {
+  const sk = look.parts.skin, man = { skin: [200, 150, 120], hair: [10, 20, 30] };
+  assert.deepEqual(tintOf(look, 'skin', man).map((c, i) => (sk.base[i] * c) / 255).map(Math.round), man.skin);
+  assert.deepEqual(tintOf(look, 'skin').map((c, i) => (sk.base[i] * c) / 255).map(Math.round), sk.tone);
+  assert.deepEqual(tintOf(look, 'hair', man), man.hair);
+  assert.equal(tintOf(look, 'eyes', man), look.parts.eyes.tint);
 });
 
 const near = (X, n) => X[bone(n)].h;

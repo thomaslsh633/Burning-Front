@@ -51,6 +51,12 @@
           },
           "tint": {
             "$ref": "#/$defs/Rgb"
+          },
+          "base": {
+            "$ref": "#/$defs/Rgb"
+          },
+          "tone": {
+            "$ref": "#/$defs/Rgb"
           }
         },
         "additionalProperties": false
