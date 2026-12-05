@@ -8,6 +8,10 @@ New entries go on top, one short block per delivered version.
   possible: Guards blue, commandos red, Rangers orange, Fallschirmjäger sky blue, officers cream, snipers green, tank
   hunters yellow, and so on. Line infantry keeps the plain faction look, so the specialists stand out at a glance.
 
+## rewrite — special squad colours removed (2026-12-05)
+- The bright helmet and armband colours of special squads are gone; soldiers wear their faction's uniform colours only.
+  A muted military palette is planned instead (`docs/squad-colour-plan.md`).
+
 ## rewrite — squad leader portraits (2026-12-05)
 - Opening a unit card now shows a head-and-shoulders portrait of the squad leader, dressed and armed as on the map
   (for a gun, its first crewman), on the card's plate with the side colour beneath it.

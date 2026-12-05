@@ -65,7 +65,7 @@
     },
     "marks": {
       "type": "object",
-      "description": "special squad type (sbps id) \u2192 its high-visibility mark on the helmet / cap and armband",
+      "description": "special squad type (sbps id) → its mark colour on the helmet / cap and armband, a military tone (docs/squad-colour-plan.md; empty while the plan is reviewed)",
       "additionalProperties": {
         "type": "object",
         "properties": {

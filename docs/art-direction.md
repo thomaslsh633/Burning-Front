@@ -82,7 +82,7 @@ Side colour and faction identity are two different jobs:
   Update 2026-11-28 (user): each faction picks its own colour (`src/presentation/render/colours.js`, changeable at any
   time; defaults US #3F86D1, Germany #C8553D, Afrikakorps #D9A23A, British #7FA04E; one British faction since 2026-12-03). When both sides would show the same
   colour they fall back to the blue / rust pair above. Not every faction pair is colour-blind safe (sand against olive).
-  No neon glow, no full-sprite tint: the side colour lives on plates, rings and markings only.
+  No neon glow, no full-sprite tint: the side colour lives on plates, rings and markings only. Squad-type marks are military tones, never neon or rainbow (character-design §7.4, user 2026-12-05).
 - **Faction identity** (US, Wehrmacht, Afrikakorps, British) is carried by uniform and vehicle colour, helmet and hull
   silhouette and the faction mark (US star, Balkenkreuz, roundel) on the banner:
   | Faction | Uniform / vehicle base | Accent |

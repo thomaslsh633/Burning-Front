@@ -34,8 +34,31 @@ test('every produced soldier entity is dressed: its outfit, kit and cap exist an
   assert.ok(seen.size > 40, `${seen.size} soldiers`);
 });
 
-test('marks: each names a produced infantry squad with a colour and where it came from; the line squads stay plain', () => {
+// Mark colours are military tones (docs/squad-colour-plan.md; user 2026-12-05: no neon, no rainbow). CIE L*C*h from sRGB (D65).
+const lch = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92; });
+  const f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), fy = f(0.2126 * r + 0.7152 * g + 0.0722 * b), fz = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+  const A = 500 * (fx - fy), B = 200 * (fy - fz);
+  return { L: 116 * fy - 16, C: Math.hypot(A, B), h: ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360 };
+};
+/** Why a colour is not a military tone, or null: chroma ≤ 38; above C* 12 only red-brown, ochre, olive (h ≤ 135 or ≥ 345) or a slate blue up to C* 16. */
+const notMilitary = hex => {
+  const { C, h } = lch(hex);
+  if (C > 38) return `C* ${C.toFixed(0)} > 38 (neon)`;
+  if (C > 12 && !(h <= 135 || h >= 345 || (h >= 250 && h <= 280 && C <= 16))) return `hue ${h.toFixed(0)}° outside the military families`;
+  return null;
+};
+
+test('mark colours: the reverted bright set fails the military-tone rule, the plan palette passes', () => {
+  for (const hex of ['#E0782E', '#4DB84A', '#2FC0D8', '#8E5BD8', '#D94FA0', '#3B74D8', '#22B39A']) assert.ok(notMilitary(hex), hex);
+  for (const hex of ['#E2DDCB', '#2B2824', '#C4766C', '#6E2A24', '#BA8590', '#4E2436', '#94A3B4', '#33435A', '#BE8A5E', '#5E4426', '#A7B28A', '#36412D', '#C9AD6C', '#6A5A22'])
+    assert.equal(notMilitary(hex), null, hex);
+});
+
+test('marks: each names a produced infantry squad, in a military tone (at most 14 colours, no rainbow); the line squads stay plain', () => {
   const units = read('generated/units.json'), infantry = new Set(Object.values(units.factions).flatMap(f => Object.keys(f.sbps?.infantry ?? {})));
-  for (const [id, m] of Object.entries(table.marks)) { assert.ok(infantry.has(id), id); assert.match(m.colour, /^#[0-9A-F]{6}$/); assert.ok(m.from, id); }
+  for (const [id, m] of Object.entries(table.marks)) { assert.ok(infantry.has(id), id); assert.match(m.colour, /^#[0-9A-F]{6}$/); assert.ok(m.from, id); assert.equal(notMilitary(m.colour), null, id); }
+  assert.ok(new Set(Object.values(table.marks).map(m => m.colour)).size <= 14, 'a palette, not a rainbow');
   for (const id of ['riflemen_us', 'grenadier_ger', 'panzergrenadier_ak', 'tommy_uk', 'tommy_africa_uk']) assert.equal(table.marks[id], undefined, id);
 });

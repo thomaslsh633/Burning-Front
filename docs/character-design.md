@@ -254,15 +254,13 @@ and gate 1 (greyscale value) is judged with them.
 The British khaki-drill and Indian outfits (mean L* 60–62) sit closest to sand (65). They get the −15 L* lower-body
 band (art-direction §2.4) and the lower-silhouette dark edge (§4.1).
 
-### 7.4 Squad-type marks (user decision 2026-12-05)
+### 7.4 Squad-type marks (user decisions 2026-12-05)
 
-Special squad types are told apart on the map by a **high-visibility colour on the helmet or cap and the armbands**
-(`data/art/infantry.json` `marks`, per sbps id; `dressedMesh` `mark`). In-game visibility takes priority over history.
-- Line squads have no mark: Riflemen (and assault riflemen), Grenadiers (and assault grenadiers), DAK Panzergrenadiers, Tommies.
-- Each colour comes from the squad's coh3stats icon where the icon has a feature of its own (Guards' blue scarf,
-  commando red beret, Luftwaffe blue-grey helmet, Ranger diamond, SAS badge …), boosted to chroma ≥ 48 and L* 48–70.
-  Squads whose icon shows nothing of its own (or a placeholder) get an assigned hue kept apart from the others in
-  their faction; `from` in the data says which.
-- Shared by role across factions: officers cream #EDE6D0, snipers green #3FA35A, tank hunters yellow #E8D83A.
-- The uniform keeps its faction colours (§7.1), so the faction still reads; the side colour stays on the plates.
-- Team-weapon crews have no mark (the gun tells them apart).
+Special squad types are told apart on the map by a mark colour on the helmet or cap and the armbands
+(`data/art/infantry.json` `marks`, per sbps id; `dressedMesh` `mark`).
+- **Military tones only, no neon and no rainbow** (user, 2026-12-05). The first set (58 squads, C* ≥ 48 on 12 hue bands)
+  was reverted the same day; `marks` is empty until the plan is approved.
+- Limits: C* ≤ 38; above C* 12 only red-brown, ochre or olive hues, or slate blue up to C* 16; at most 14 colours. The
+  infantry test enforces them.
+- Palette, comparison with the coh3stats icons and the squad assignment: `docs/squad-colour-plan.md` (draft).
+- Line squads, team-weapon crews and the side colour are as before: no mark on line squads or crews, side colour on plates only.

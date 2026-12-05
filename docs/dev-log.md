@@ -11,6 +11,15 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-05 (D7-2j marks reverted, colour plan)
+- **Done:** user reverted the bright marks (neon / rainbow). `marks` emptied (mechanism kept); a test rejects
+  non-military tones (C* ≤ 38, military hue families, ≤ 14 colours) and checks the reverted set fails. Measured all 92
+  coh3stats icons in Lab (scratch, not committed): median C* 14, 95 % of pixels ≤ 37, accents C* 25–45 in reds, rust,
+  brass, khaki and dusty slate; the reverted set had median C* 57 on 12 hue bands. Draft `docs/squad-colour-plan.md`:
+  7 families × light / deep tone, tone picked by L* contrast with the headgear, 40 squads.
+- **Next:** user answers the plan's open questions (helmet or band, national contingents, panzergrenadiers); then the
+  implementation steps of §6.
+
 ## 2026-12-05 (D7-2i portraits, first slice)
 - **Done:** `leaderFigure` (squad.js), `BUST` / `bustFrame` / `bakeBust` (bake.js; the frame comes from the Head bone so
   antennas and raised weapons do not shift it; the first try framed on the mesh top and lost the radio and AT squads),
