@@ -4,7 +4,7 @@ How the infantry figures are built: one shared skeleton, gear layers that tell f
 works for any weapon of a handling class, and the small arms. Rules from `docs/art-direction.md` (§4.2 every member drawn
 at true scale, §5.1 one bake rig, §5.2 infantry 8 directions, §5.5 animation budgets) apply; v214's soldier rig
 (`legacy/js/0380_…`, `0390_17e_models-6-…`) is the reference, not code to copy; §8 lists its flaws and how this plan
-fixes each.
+fixes each. What each faction and class looks like: `docs/character-design.md`.
 
 ## 1. What the figures must show
 
@@ -128,6 +128,7 @@ officer cap, medic armband, flamethrower tank, ammo box). Desert outfits get the
 | **D7-2f Poses** | `data/art/poses.json`: the 25 poses of §3.2 (clips where the library has them, key poses via IK otherwise), v214's crew and kneel poses as the checklist | hands on anchors < 2 cm with a reference rifle, tube, pistol, flamethrower; no limb through a limb or the ground (test) |
 | **D7-2g Small arms** | weapon builders and `data/art/small-arms.json` (anchors, length, weapon ids) | every weapon id of every produced squad maps to a model (test); silhouette groups apart at 12 dp (sheet) |
 | **D7-2h Squads on the map** | one figure per living member in a formation per class (§4.2), poses from state and events (animator), crew around team weapons, death to casualty figure | a rifle squad loses a man and shows one figure fewer; frame budget on test32; figure frames baked on demand with a cache cap (~600 frames ≈ 6 MB) |
+| **D7-2i Portraits** | the bust bake of `character-design.md` §5 on the expanded unit card | every produced squad type has a portrait; T3 details visible (sheet, user review) |
 
 Data a designer tunes (poses, outfit colours, gear per soldier type, weapon anchors) goes in `data/art/`; builders (mesh
 shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` where it decides something new.
@@ -137,10 +138,10 @@ shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` whe
 1. ~~Bake engine~~ decided 2026-12-03 (user): port v214's renderer, with a more natural human figure than v214's.
 2. **Vehicle crews** (commanders in hatches, gun crews on open vehicles): left out for now (2026-12-03); the pose set has
    room for **hatch** and **seated** later.
-3. **Base body** (2026-12-05, user): the free CC0 "Superhero" man retuned by bone scale (§9; recommended to try first),
-   or the paid "Regular" man from the same kit (Source version; same rig, normal build out of the box).
-4. **Close view** (2026-12-05, user): at the closest map zoom a man is 56 px and his face ~7 px, so a face only reads in
-   a close view. Proposal: a bust portrait baked from the same figure (3/4 view, ~160 px) on the expanded unit card.
+3. ~~Base body~~ decided 2026-12-05 (user): retune the free CC0 "Superhero" man by bone scale to a regular build
+   first (§9); the paid "Regular" man only if that fails.
+4. ~~Close view~~ decided 2026-12-05 (user): a 3/4 bust portrait of the squad leader on the expanded unit card,
+   baked from the same figure (`docs/character-design.md` §5).
 
 ## 8. The v214 infantry model: what was wrong, what it fixes to
 
@@ -170,9 +171,23 @@ modelled eyes, brows, lips and ears) and *Universal Animation Library* (free: 43
 sprint, crouch, crouch walk, roll, hit, death, pistol aim / shoot / reload). Both CC0 (licence kept in
 `data/art/figure/LICENSE`); geometry and weights only are shipped, textures are sampled into vertex colours at import.
 
-Rendered through our engine (bind pose, 2026-12-05): a believable face; the build is heroic (V torso, big arms, small
-head ~1/8.5 of height). Retune by per-bone scale in `body.json`: clavicle / chest width −12 %, upper arm and forearm
-girth −15 %, head +6 % (to 1/7.5), neck girth +5 %. If that still reads heroic, decision §7.3.
+Rendered through our engine (bind pose, 2026-12-05): a believable face; heroic build. **Bone-scale trial (2026-12-05,
+scratch prototype, user decision §7.3):** at 1.75 m the head (≈1/7.5), neck, waist, hips and shoulder-joint width
+(0.41 m) already match an average man and the anatomy reference; the heroic look is in the girths. Per-bone scale
+(along, lateral, depth) about each joint, children's joints moved with their parent, no scale passed down:
+
+| Bone | Scale | Girth before → after (cm) | Average man |
+| --- | --- | --- | --- |
+| upper arm | 1, 0.76, 0.76 | 13.5 × 14.7 → 10.3 × 11.2 | ~10.5 |
+| forearm | 1, 0.92, 0.92 | 10.1 × 9.7 → 9.3 × 8.9 | ~9 |
+| clavicle | 1, 0.88, 0.88 | (deltoid bulk) | |
+| chest (spine_03) | 1, 0.87, 0.92 | 38.6 × 27.1 → 35.2 × 25.3 | ~33 × 25 |
+| waist (spine_02) | 1, 0.95, 0.97 | 29.7 × 24.3 → 27.6 × 23.3 | |
+| thigh | 1, 1, 0.95 | 17.8 × 19.7 → 17.8 × 18.8 | ~18.5 |
+| calf | 1, 0.96, 0.86 | 12.4 × 14.6 → 11.9 × 12.5 | ~12 |
+
+Result: a regular build; this table goes into `body.json` in D7-2c. Left for D7-2c: a pinch at the back of the neck,
+blank eyes (fixed by the texture → vertex-colour import), no hair (the kit's hair meshes, under headgear anyway).
 
 Free clips cover locomotion, crouch, hit and death; rifle aim, kneel-aim, prone, throw, crew and carry poses are made
 as key poses by IK on the same rig (§3.2).

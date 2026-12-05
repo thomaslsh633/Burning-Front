@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2 character design; bone-scale trial)
+- User: retune the free body by bone scale first; bust portrait yes; plan each faction's and class's look from
+  professional concept art, balancing realism and readability like CoH3. New `docs/character-design.md`: references
+  and what we take, the balance rules, detail tiers T1–T3, faction identity table, a look for every infantry squad and
+  team-weapon crew of the four factions, cross-faction class markers, portrait spec. character-plan: decisions §7.3,
+  §7.4 recorded, step D7-2i portraits. ArtStation pages refuse automated reads (403) and the CoH3 forum was down
+  (503): the user's board and published CoH3 art-direction articles were the sources.
+- Bone-scale trial (scratch prototype skinning the CC0 man): girths now an average man's (plan §9 table).
+- Next: D7-2b body import.
+
 ## 2026-12-05 (D7-2 infantry rework plan)
 - User: reuse the previous infantry model to find its flaws and plan an improved one from reference images (body and
   clothes clearly apart, class identifiable at a glance, a real person up close). v214 soldiers rendered close up and
