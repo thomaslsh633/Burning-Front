@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — first uniforms (2026-12-05)
+- Soldiers can be dressed. Four uniforms so far: the US M41 jacket with wool trousers bloused into canvas leggings and
+  russet boots; the German field-grey tunic and trousers with black jackboots; British battledress with red-brown
+  trousers and anklets; British khaki drill with rolled sleeves. The clothes are free (CC0) 3D garments recoloured to
+  the uniform colours, keeping their folds; no skin shows through them. Collars, pockets and helmets come next.
+
 ## rewrite — the soldier's body (2026-12-05)
 - Soldiers now start from a free (CC0) rigged 3D man in place of the hand-built figure. He is 1.75 m tall, with real
   eyes, brows and short hair, and his skin colours are taken from the model's own textures. He is not on the map yet:

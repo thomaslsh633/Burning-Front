@@ -7,15 +7,22 @@
 //   [--add <part>=<extra.gltf>]… (hair and other meshes skinned to the same skeleton, matched by bone name)
 //   [--tex <material>=<texture.png>]… (use this texture instead of the one the glTF names)
 //   [--part <material>=<part>]… (part names: skin, eyes, hair; default skin)
+//   [--skip <material>]… (leave out meshes of this material, e.g. the hands an outfit part carries)
+//   [--zones <part>=<k>]… (a garment: its vertex colours split into k colour zones by k-means, lightest first, each
+//     vertex keeping its shade against its zone, so an outfit can recolour cloth, leather and metal apart; the skin
+//     vertices each garment covers are marked so the hidden body can be dropped)
+//   [--split <part>=<z>]… (a garment's vertices above z m get their own zones after the first k: boot shaft vs foot,
+//     so the shaft can be a legging, a puttee or the boot itself)
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng } from './lib/png.js';
 
-const args = process.argv.slice(2), opt = { add: [], tex: {}, part: {}, height: 1.75 };
+const args = process.argv.slice(2), opt = { add: [], tex: {}, part: {}, zones: {}, split: {}, skip: [], height: 1.75 };
 for (let i = 1; i < args.length; i += 2) {
   const k = args[i].slice(2), v = args[i + 1];
   if (k === 'add') opt.add.push(v.split('='));
-  else if (k === 'tex' || k === 'part') { const [a, b] = v.split('='); opt[k][a] = b; }
+  else if (k === 'tex' || k === 'part' || k === 'zones' || k === 'split') { const [a, b] = v.split('='); opt[k][a] = b; }
+  else if (k === 'skip') opt.skip.push(v);
   else opt[k] = k === 'height' ? +v : v;
 }
 if (!args[0] || !opt.out) { console.error('usage: node tools/import-figure.js <body.gltf> --out <file.json> [--height m] [--add part=file.gltf] [--tex material=file.png] [--part material=part]'); process.exit(1); }
@@ -71,16 +78,18 @@ const sample = (T, [u, v]) => {
 };
 
 const meshes = [];
-const importFrom = (g, partOverride) => {
+const importFrom = (g, partOverride, fromBody = false) => {
   const W = g === body ? W0 : worlds(g.j);
   for (const [ni, node] of g.j.nodes.entries()) {
     if (node.mesh === undefined) continue;
     const sk = g.j.skins[node.skin], ibm = g.acc(sk.inverseBindMatrices), jm = sk.joints.map((jn, k) => mul(W[jn], ibm[k]));
     const remap = sk.joints.map(jn => { const k = boneIx.get(g.j.nodes[jn].name); if (k === undefined) throw new Error(`bone ${g.j.nodes[jn].name} not in the body`); return k; });
     for (const p of g.j.meshes[node.mesh].primitives) {
-      const matName = g.j.materials[p.material].name, P = g.acc(p.attributes.POSITION), N = g.acc(p.attributes.NORMAL), UV = g.acc(p.attributes.TEXCOORD_0);
+      const matName = g.j.materials[p.material].name;
+      if (opt.skip.includes(matName)) continue;
+      const P = g.acc(p.attributes.POSITION), N = g.acc(p.attributes.NORMAL), UV = g.acc(p.attributes.TEXCOORD_0);
       const J = g.acc(p.attributes.JOINTS_0), Wt = g.acc(p.attributes.WEIGHTS_0), T = texture(g, matName);
-      const out = { part: partOverride ?? opt.part[matName] ?? 'skin', material: matName, P: [], N: [], C: [], J: [], W: [], I: g.acc(p.indices) };
+      const out = { part: partOverride ?? opt.part[matName] ?? 'skin', material: matName, fromBody, P: [], N: [], C: [], J: [], W: [], I: g.acc(p.indices) };
       P.forEach((v, q) => {   // the skinned bind pose (joint world × inverse bind), so extra meshes land where the body is
         const s = Wt[q].reduce((a, b) => a + b, 0), pos = [0, 0, 0], nor = [0, 0, 0];
         for (let t = 0; t < 4; t++) { const w = Wt[q][t] / s; if (!w) continue; const m = jm[J[q][t]], a = xf(m, v), b = xf(m, N[q], 0); for (let c = 0; c < 3; c++) { pos[c] += w * a[c]; nor[c] += w * b[c]; } }
@@ -93,12 +102,12 @@ const importFrom = (g, partOverride) => {
     }
   }
 };
-importFrom(body);
+importFrom(body, undefined, true);
 for (const [part, file] of opt.add) importFrom(loadGltf(file), part);
 
 // scale to the height, feet on the ground, centred over the origin in plan
 let lo = Infinity, hi = -Infinity, cx = 0, cy = 0, n = 0;
-for (const m of meshes) for (let i = 0; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i + 2]); hi = Math.max(hi, m.P[i + 2]); if (m.part === 'skin') { cx += m.P[i]; cy += m.P[i + 1]; n++; } }
+for (const m of meshes.filter(x => x.fromBody)) for (let i = 0; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i + 2]); hi = Math.max(hi, m.P[i + 2]); if (m.part === 'skin') { cx += m.P[i]; cy += m.P[i + 1]; n++; } }
 const sc = opt.height / (hi - lo), r4 = x => Math.round(x * 1e4) / 1e4, r3 = x => Math.round(x * 1e3) / 1e3;
 cx /= n; cy /= n;
 const place = v => [r4((v[0] - cx) * sc), r4((v[1] - cy) * sc), r4((v[2] - lo) * sc)];
@@ -109,6 +118,53 @@ for (const m of meshes) {
     m.N.splice(i, 3, r3(m.N[i] / l), r3(m.N[i + 1] / l), r3(m.N[i + 2] / l));
   }
 }
+// garments: colour zones (k-means on the vertex colours, lightest zone first) and the shade of each vertex in its zone
+const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+for (const [part, k] of Object.entries(opt.zones)) {
+  const ms = meshes.filter(m => m.part === part), cols = ms.flatMap(m => Array.from({ length: m.C.length / 3 }, (_, q) => m.C.slice(q * 3, q * 3 + 3)));
+  if (!cols.length) throw new Error(`--zones: no part ${part}`);
+  const sorted = [...cols].sort((a, b) => lum(a) - lum(b));
+  let cen = Array.from({ length: +k }, (_, i) => sorted[Math.floor(((i + 0.5) / +k) * sorted.length)]);
+  const near = c => { let b = 0, bd = Infinity; cen.forEach((e, i) => { const d = (c[0] - e[0]) ** 2 + (c[1] - e[1]) ** 2 + (c[2] - e[2]) ** 2; if (d < bd) { bd = d; b = i; } }); return b; };
+  for (let it = 0; it < 20; it++) {
+    const sum = cen.map(() => [0, 0, 0, 0]);
+    for (const c of cols) { const s = sum[near(c)]; s[0] += c[0]; s[1] += c[1]; s[2] += c[2]; s[3]++; }
+    cen = sum.map((s, i) => (s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : cen[i]));
+  }
+  const order = cen.map((c, i) => [lum(c), i]).sort((a, b) => b[0] - a[0]).map(e => e[1]), rank = order.map((_, r) => order.indexOf(r));
+  for (const m of ms) {
+    m.zones = order.map(i => cen[i].map(Math.round)); m.Z = []; m.S = [];
+    for (let q = 0; q < m.C.length / 3; q++) { const c = m.C.slice(q * 3, q * 3 + 3), z = near(c); m.Z.push(rank[z] + (opt.split[part] !== undefined && m.P[q * 3 + 2] > +opt.split[part] ? +k : 0)); m.S.push(r3(Math.min(2, (lum(c) + 4) / (lum(cen[z]) + 4)))); }
+  }
+}
+// which garments cover each skin vertex: a ray from 3 cm inside the skin out along its normal to 8 cm outside meets
+// the garment (garments are made for a slimmer body, so they may sit just under the kit's heroic skin)
+const garments = Object.keys(opt.zones), CELL = 0.04;
+if (garments.length) {
+  const grid = new Map(), key = (x, y, z) => `${x},${y},${z}`, tris = [];
+  meshes.forEach(m => { const gi = garments.indexOf(m.part); if (gi < 0) return; for (let t = 0; t < m.I.length; t += 3) {
+    const v = [0, 1, 2].map(e => m.P.slice(m.I[t + e] * 3, m.I[t + e] * 3 + 3)), id = tris.push([v, gi]) - 1, lo3 = [0, 1, 2].map(c => Math.floor(Math.min(...v.map(p => p[c])) / CELL)), hi3 = [0, 1, 2].map(c => Math.floor(Math.max(...v.map(p => p[c])) / CELL));
+    for (let x = lo3[0]; x <= hi3[0]; x++) for (let y = lo3[1]; y <= hi3[1]; y++) for (let z = lo3[2]; z <= hi3[2]; z++) { const kk = key(x, y, z); if (!grid.has(kk)) grid.set(kk, []); grid.get(kk).push(id); }
+  } });
+  const hit = (o, d, len, [v, _gi]) => {   // Möller–Trumbore, either face
+    const e1 = [0, 1, 2].map(c => v[1][c] - v[0][c]), e2 = [0, 1, 2].map(c => v[2][c] - v[0][c]), p = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], det = e1[0] * p[0] + e1[1] * p[1] + e1[2] * p[2];
+    if (Math.abs(det) < 1e-12) return false;
+    const tv = [0, 1, 2].map(c => o[c] - v[0][c]), u = (tv[0] * p[0] + tv[1] * p[1] + tv[2] * p[2]) / det; if (u < 0 || u > 1) return false;
+    const qv = [tv[1] * e1[2] - tv[2] * e1[1], tv[2] * e1[0] - tv[0] * e1[2], tv[0] * e1[1] - tv[1] * e1[0]], w = (d[0] * qv[0] + d[1] * qv[1] + d[2] * qv[2]) / det; if (w < 0 || u + w > 1) return false;
+    const t = (e2[0] * qv[0] + e2[1] * qv[1] + e2[2] * qv[2]) / det; return t >= 0 && t <= len;
+  };
+  for (const m of meshes.filter(x => x.fromBody && x.part === 'skin')) {
+    m.K = [];
+    for (let q = 0; q < m.P.length / 3; q++) {
+      const n = m.N.slice(q * 3, q * 3 + 3), o = [0, 1, 2].map(c => m.P[q * 3 + c] - n[c] * 0.03), seen = new Set();
+      let mask = 0;
+      for (let s = 0; s <= 11; s++) { const p = [0, 1, 2].map(c => Math.floor((o[c] + n[c] * s * 0.01) / CELL)); for (const id of grid.get(key(...p)) ?? []) { if (seen.has(id)) continue; seen.add(id); if (!(mask & (1 << tris[id][1])) && hit(o, n, 0.11, tris[id])) mask |= 1 << tris[id][1]; } }
+      m.K.push(mask);
+    }
+  }
+}
+meshes.forEach(m => delete m.fromBody);
+
 const bones = skin0.joints.map((jn, k) => {
   const m = W0[jn], R = [0, 1, 2].map(c => toOurs(m.slice(c * 4, c * 4 + 3)));   // world rest rotation: columns are the bone's axes
   const cols = [R[2], R[0], R[1]].map(c => { const l = Math.hypot(...c); return c.map(x => r4(x / l)); });   // re-order columns with the same permutation
@@ -117,7 +173,7 @@ const bones = skin0.joints.map((jn, k) => {
 });
 
 const out = { source: { kit: 'Quaternius Universal Base Characters (Standard, free)', licence: 'CC0 1.0', files: [args[0], ...opt.add.map(a => a[1])].map(f => path.basename(f)) },
-  height: opt.height, bones, meshes };
+  height: opt.height, garments, bones, meshes };
 fs.mkdirSync(path.dirname(opt.out), { recursive: true });
 fs.writeFileSync(opt.out, JSON.stringify(out));
 console.log(`${opt.out}: ${bones.length} bones, ${meshes.map(m => `${m.part}/${m.material} ${m.P.length / 3} v ${m.I.length / 3} t`).join(', ')}, ${(fs.statSync(opt.out).size / 1e6).toFixed(2)} MB`);

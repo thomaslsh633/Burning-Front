@@ -1,0 +1,45 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { dressedMesh, figureMesh } from '../../../src/presentation/models/index.js';
+
+const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
+const look = read('body.json'), fig = read(`figure/${look.figure}.json`), wardrobe = read('outfits.json');
+const zoneCount = g => Math.max(...fig.meshes.filter(m => m.part === g).flatMap(m => m.Z)) + 1;
+
+test('outfits: every garment is in the figure with one named zone per imported zone; every outfit gives each worn garment a colour per zone', () => {
+  assert.deepEqual(Object.keys(wardrobe.garments).sort(), [...fig.garments].sort());
+  for (const [g, def] of Object.entries(wardrobe.garments)) assert.equal(def.zones.length, zoneCount(g), g);
+  for (const [id, o] of Object.entries(wardrobe.outfits))
+    for (const [g, cols] of Object.entries(o.wear)) {
+      assert.ok(wardrobe.garments[g], `${id}: ${g}`);
+      assert.equal(cols.length, zoneCount(g), `${id}: ${g} colours`);
+    }
+});
+
+test('dressed: covered skin is gone, the head and hands stay, the sleeves leave the hands bare, unknown outfits fail', () => {
+  const flat = { ...look, build: {} }, bare = figureMesh(fig, flat), M = dressedMesh(fig, flat, wardrobe, 'us_m41');   // no build: drawn = imported positions
+  const sk = fig.meshes.find(m => m.part === 'skin'), skinMat = fig.meshes.indexOf(sk), skinTris = mesh => mesh.M.filter(i => i === skinMat).length;
+  assert.ok(skinTris(M) < skinTris(bare) * 0.6, `skin ${skinTris(M)} of ${skinTris(bare)}`);
+  const at = (P, i) => [0, 1, 2].map(c => Math.round(P[i + c] * 1e4)).join(), drawn = new Set();
+  for (let t = 0; t < M.M.length; t++) if (M.M[t] === skinMat) for (let e = 0; e < 3; e++) drawn.add(at(M.P, t * 9 + e * 3));
+  const main = q => { let b = 0; for (let t = 1; t < 4; t++) if (sk.W[q * 4 + t] > sk.W[q * 4 + b]) b = t; return fig.bones[sk.J[q * 4 + b]].name; };
+  let total = 0, kept = 0;
+  for (let q = 0; q < sk.P.length / 3; q++) if (/^(hand|Head|thumb|index|middle|ring|pinky)/.test(main(q))) { total++; if (drawn.has(at(sk.P, q * 3))) kept++; }
+  assert.ok(total > 300 && kept > total * 0.99, `head and hands kept ${kept} of ${total}`);
+  const sleeves = fig.meshes.find(m => m.part === 'sleeves'), handBones = fig.bones.map(b => /^(hand|thumb|index|middle|ring|pinky)/.test(b.name));
+  let onHand = 0; for (let q = 0; q < sleeves.P.length / 3; q++) { let w = 0; for (let t = 0; t < 4; t++) if (handBones[sleeves.J[q * 4 + t]]) w += sleeves.W[q * 4 + t]; if (w > 0.5) onHand++; }
+  const sleeveMat = fig.meshes.filter(m => !m.zones || wardrobe.outfits.us_m41.wear[m.part]).indexOf(sleeves);
+  assert.ok(onHand > 50 && M.M.filter(i => i === sleeveMat).length < sleeves.I.length / 3, 'the CC0 sleeves carry gloves, which the outfit drops');
+  assert.throws(() => dressedMesh(fig, look, wardrobe, 'no_such_outfit'), /no outfit/);
+});
+
+test('dressed: each garment vertex takes its zone colour from the outfit times its own shade', () => {
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  for (const id of ['us_m41', 'wh_m40']) {
+    const M = dressedMesh(fig, look, wardrobe, id), worn = fig.meshes.filter(m => !m.zones || wardrobe.outfits[id].wear[m.part]), tunic = worn.find(m => m.part === 'tunic'), mat = worn.indexOf(tunic);
+    const zc = wardrobe.outfits[id].wear.tunic.map(hex), t0 = M.M.indexOf(mat), q = tunic.I[0];
+    const want = zc[tunic.Z[q]].map(c => Math.min(255, c * tunic.S[q]));
+    assert.ok(want.every((c, i) => Math.abs(M.C[t0 * 9 + i] - c) < 1e-9), `${id}: ${M.C.slice(t0 * 9, t0 * 9 + 3)} vs ${want}`);
+  }
+});

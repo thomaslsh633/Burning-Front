@@ -2,6 +2,31 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2d garments, first pass)
+- **Done:** free assets. Quaternius *Modular Character Outfits – Fantasy* (CC0, Standard, same 65-bone rig) supplies
+  Peasant tunic / trousers / boots and Ranger long sleeves.
+- **Done:** importer, now taking the body and garments in one run with one scale:
+  - `--skip`: drops the outfit's own hands;
+  - `--zones`: k-means colour zones, each vertex keeping its shade;
+  - `--split`: boot shaft vs foot;
+  - coverage: rays from 3 cm under the skin to 8 cm out mark the skin each garment covers.
+
+  `data/art/figure/male.json` is now 1.66 MB.
+- **Done:** `garment.js` `dressedMesh`, with `data/art/outfits.json` (+ schema) holding 4 outfits in character-design
+  §7 colours. Each garment also has:
+  - `covers`: bones whose skin it always hides;
+  - `drop`: gloves;
+  - per-outfit `drop`: the tunic's over-sleeves under long sleeves.
+
+  Garments are posed on the built skeleton without the slimming. Dressed mesh builds in 66–84 ms.
+- **Checked against period photos** (Commons: Signal Corps SC 190467, SC 192151-S, SC 196466; IWM B6049; Bundesarchiv
+  101I-782-0023-09A; scratch only) and the CoH3 turnarounds.
+  - Matches: hip-length jacket under the belt, trousers bloused into leggings at mid-calf (US) and into jackboots
+    (German), anklets (British).
+  - Missing: collars (the CC0 tunic has a laced slit neck), pockets, buttons, webbing.
+  - Not checked: the German and British Normandy photos (Wikimedia rate limit).
+- **Next:** collars and pockets, then D7-2e helmets (M1, M40, Brodie) and webbing.
+
 ## 2026-12-05 (D7-2c build, IK, variation)
 - **Done:** `skin.js` adds the per-bone build scale. The §9 table now lives in `data/art/body.json`, and the trial's
   girths are reproduced: upper arm 13.5 → 10.3 cm, chest width 38.6 → 35.1 cm, calf depth 14.5 → 12.5 cm. Also added:

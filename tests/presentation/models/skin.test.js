@@ -8,18 +8,18 @@ const look = read('body.json'), fig = read(`figure/${look.figure}.json`);
 const bone = n => fig.bones.findIndex(b => b.name === n);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-test('figure: the imported CC0 man is 1.75 m, feet on the ground, 65 bones with parents first-class, weights sum to 1', () => {
+test('figure: the imported CC0 man is 1.75 m (hair on top), feet on the ground, 65 bones with parents first-class, weights sum to 1', () => {
   assert.equal(fig.bones.length, 65);
   let lo = Infinity, hi = -Infinity;
   for (const m of fig.meshes) {
-    for (let i = 2; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i]); hi = Math.max(hi, m.P[i]); }
+    if (m.part === 'skin') for (let i = 2; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i]); hi = Math.max(hi, m.P[i]); }
     for (let q = 0; q < m.W.length; q += 4) assert.ok(Math.abs(m.W[q] + m.W[q + 1] + m.W[q + 2] + m.W[q + 3] - 1) < 1e-6, `${m.part} vertex ${q / 4}`);
     assert.ok(m.J.every(k => k >= 0 && k < fig.bones.length), m.part);
     assert.equal(m.C.length, m.P.length, `${m.part} colours`);
   }
   assert.ok(Math.abs(lo) < 1e-4 && Math.abs(hi - 1.75) < 1e-3, `${lo} … ${hi}`);
   assert.ok(fig.bones.every(b => b.parent < fig.bones.length), 'parents');
-  assert.deepEqual(new Set(fig.meshes.map(m => m.part)), new Set(Object.keys(look.parts)), 'every part has its shading in body.json');
+  assert.deepEqual(new Set(fig.meshes.filter(m => !m.zones).map(m => m.part)), new Set(Object.keys(look.parts)), 'every body part has its shading in body.json');
 });
 
 test('skin: the bind pose reproduces the imported positions within 1 mm', () => {

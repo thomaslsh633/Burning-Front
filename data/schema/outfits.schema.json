@@ -1,0 +1,86 @@
+{
+  "about": "data/art/outfits.json: garments of the imported figure and the outfits that wear them (src/presentation/models/garment.js).",
+  "$defs": {
+    "Hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "type": "object",
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "garments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "drop": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "zones"
+        ]
+      }
+    },
+    "outfits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "wear": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Hex"
+              },
+              "minItems": 1
+            }
+          },
+          "drop": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "wear"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "garments",
+    "outfits"
+  ]
+}

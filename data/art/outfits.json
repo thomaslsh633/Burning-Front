@@ -1,0 +1,182 @@
+{
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
+  "garments": {
+    "tunic": {
+      "zones": [
+        "cloth",
+        "seams and placket",
+        "belt"
+      ],
+      "covers": [
+        "spine_01",
+        "spine_02",
+        "spine_03"
+      ]
+    },
+    "sleeves": {
+      "zones": [
+        "cuff",
+        "cuff strap",
+        "sleeve"
+      ],
+      "covers": [
+        "clavicle",
+        "upperarm",
+        "lowerarm"
+      ],
+      "drop": [
+        "hand",
+        "thumb",
+        "index",
+        "middle",
+        "ring",
+        "pinky"
+      ]
+    },
+    "trousers": {
+      "zones": [
+        "cloth",
+        "cloth in shadow"
+      ],
+      "covers": [
+        "pelvis",
+        "thigh",
+        "calf"
+      ]
+    },
+    "boots": {
+      "zones": [
+        "foot light",
+        "foot",
+        "foot dark",
+        "shaft light",
+        "shaft",
+        "shaft dark"
+      ],
+      "covers": [
+        "foot",
+        "ball"
+      ]
+    }
+  },
+  "outfits": {
+    "us_m41": {
+      "name": "US M41 jacket, wool trousers, canvas leggings, russet boots",
+      "wear": {
+        "tunic": [
+          "#7A7350",
+          "#6A6446",
+          "#8A9070"
+        ],
+        "sleeves": [
+          "#7A7350",
+          "#6A6446",
+          "#7A7350"
+        ],
+        "trousers": [
+          "#5A5238",
+          "#4E4730"
+        ],
+        "boots": [
+          "#4A3426",
+          "#3E2B20",
+          "#33241A",
+          "#7E7454",
+          "#706749",
+          "#615940"
+        ]
+      },
+      "drop": {
+        "tunic": [
+          "upperarm"
+        ]
+      }
+    },
+    "wh_m40": {
+      "name": "Wehrmacht M40 field-grey tunic and trousers, black jackboots",
+      "wear": {
+        "tunic": [
+          "#5E6355",
+          "#525649",
+          "#2A2826"
+        ],
+        "sleeves": [
+          "#5E6355",
+          "#525649",
+          "#5E6355"
+        ],
+        "trousers": [
+          "#565A4E",
+          "#4B4F44"
+        ],
+        "boots": [
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C",
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C"
+        ]
+      },
+      "drop": {
+        "tunic": [
+          "upperarm"
+        ]
+      }
+    },
+    "uk_bd": {
+      "name": "British battledress (Italy): olive-khaki blouse, red-brown trousers, anklets",
+      "wear": {
+        "tunic": [
+          "#605B44",
+          "#534F3B",
+          "#A49C78"
+        ],
+        "sleeves": [
+          "#605B44",
+          "#534F3B",
+          "#605B44"
+        ],
+        "trousers": [
+          "#6A4A35",
+          "#5C402E"
+        ],
+        "boots": [
+          "#45332B",
+          "#3A2B24",
+          "#2F231D",
+          "#8E8062",
+          "#7E7257",
+          "#6E634B"
+        ]
+      },
+      "drop": {
+        "tunic": [
+          "upperarm"
+        ]
+      }
+    },
+    "uk_kd": {
+      "name": "British khaki drill (desert): shirt with sleeves rolled, trousers, puttees",
+      "wear": {
+        "tunic": [
+          "#BFA676",
+          "#A8925F",
+          "#A49C78"
+        ],
+        "trousers": [
+          "#A08B66",
+          "#8E7A58"
+        ],
+        "boots": [
+          "#45332B",
+          "#3A2B24",
+          "#2F231D",
+          "#8E8062",
+          "#7E7257",
+          "#6E634B"
+        ]
+      }
+    }
+  }
+}

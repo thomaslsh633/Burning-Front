@@ -13,6 +13,9 @@
   colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`);
   the build table there slims the kit's heroic man by bone scale, `manFor(look, seed)` varies height, girth, skin and
   hair per man, `solveLimb` is two-bone IK (hands and feet onto targets, the joint toward a pole)
+- garments (`garment.js`, D7-2d): `dressedMesh` dresses the figure in an outfit of `data/art/outfits.json`: CC0 garment
+  meshes imported with the body (tunic, sleeves, trousers, boots), each colour zone recoloured with the vertex's own
+  shade kept, skin under worn garments dropped (by ray at import and by covered bones), gloves and over-sleeves left out
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 
@@ -21,9 +24,10 @@
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth)`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
+- `dressedMesh(fig, look, wardrobe, outfitId, { pose, man })`
 
 ## Not built
-- garments (D7-2d), headgear, gear and class kits (D7-2e), poses
+- collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
   (D7-2f), small arms (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 

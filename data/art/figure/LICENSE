@@ -1,8 +1,18 @@
-data/art/figure/male.json is converted by tools/import-figure.js from Quaternius's
-"Universal Base Characters" (Standard, free version): Superhero_Male_FullBody.gltf with its
-T_Superhero_Male_Ligh.png skin texture, plus the Hair_Buzzed.gltf hairstyle.
-Only geometry, weights and texture colours sampled per vertex are kept.
+data/art/figure/male.json is converted by tools/import-figure.js. Only geometry, bone weights and texture colours
+sampled per vertex are kept; no textures are shipped. Both sources are by Quaternius (https://quaternius.com) and
+released under CC0 1.0 Universal (Public Domain Dedication, https://creativecommons.org/publicdomain/zero/1.0/).
 
-Source: https://quaternius.com (Models by @Quaternius)
-License: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
-https://creativecommons.org/publicdomain/zero/1.0/
+- Body: "Universal Base Characters" (Standard, free): Superhero_Male_FullBody.gltf with T_Superhero_Male_Ligh.png,
+  plus the Hair_Buzzed.gltf hairstyle.
+- Garments: "Modular Character Outfits - Fantasy" (Standard, free), modular parts Male_Peasant_Body (tunic),
+  Male_Ranger_Arms (sleeves; their hands left out), Male_Peasant_Legs (trousers), Male_Peasant_Feet (boots).
+
+Import (sources unpacked in <ubc> and <outfits>):
+node tools/import-figure.js "<ubc>/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" --out data/art/figure/male.json \
+  --tex "MI_Superhero_Male=<ubc>/Base Characters/Textures/T_Superhero_Male_Ligh.png" --part MI_Eyes=eyes --part MI_Hair_1=brows \
+  --add "hair=<ubc>/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf" --skip MI_Regular_Male \
+  --add "tunic=<outfits>/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Body.gltf" \
+  --add "sleeves=<outfits>/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Ranger_Arms.gltf" \
+  --add "trousers=<outfits>/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Legs.gltf" \
+  --add "boots=<outfits>/Exports/glTF (Godot-Unreal)/Modular Parts/Male_Peasant_Feet.gltf" \
+  --zones tunic=3 --zones sleeves=3 --zones trousers=2 --zones boots=3 --split boots=0.13

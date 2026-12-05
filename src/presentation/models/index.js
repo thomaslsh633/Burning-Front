@@ -3,3 +3,4 @@ export { Mesh, viewFor, lightFor, renderMesh, bakeSprite } from './bake.js';
 export { tank, build } from './mesh.js';
 export { createModels } from './sprites.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation } from './skin.js';
+export { dressedMesh } from './garment.js';
