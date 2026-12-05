@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers walk, run, throw and work (2026-12-05)
+- New poses: a four-step walk and run (rifle at port arms, leaning in to run), a three-step grenade throw, kneeling
+  work for building and repairing, an officer pointing, a scout with binoculars, an engineer sweeping for mines, a
+  flinch when hit and a two-step fall that ends on the casualty.
+
 ## rewrite — arms posed like real soldiers (2026-12-05)
 - Arms are a little longer (real proportions), so a rifleman's front elbow bends and sits under the rifle instead of
   reaching out straight; the head rests on the stock, elbows stay close, free arms hang at the sides.

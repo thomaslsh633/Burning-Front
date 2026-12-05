@@ -6,8 +6,9 @@ import { poseFor, poseBones, skinMesh } from '../../../src/presentation/models/i
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), poses = read('poses.json');
 const ix = n => fig.bones.findIndex(b => b.name === n);
-const every = Object.entries(poses.poses).flatMap(([name, def]) => Object.keys(def.hold ?? { U: 1 }).map(cls => [name, cls]));
-const posed = ([name, cls]) => { const p = poseFor(fig, poses, name, cls, { build: look.build }); return { p, X: poseBones(fig, p.pose, look.build) }; };
+// every pose × class × frame: [name, cls, frame]
+const every = Object.entries(poses.poses).flatMap(([name, def]) => (def.frames ?? [{}]).flatMap((fr, f) => Object.keys(fr.hold ?? def.hold ?? { U: 1 }).map(cls => [name, cls, f])));
+const posed = ([name, cls, frame]) => { const p = poseFor(fig, poses, name, cls, { build: look.build, frame }); return { p, X: poseBones(fig, p.pose, look.build) }; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** Least distance between segments p1q1 and p2q2 (sampled every 5 %). */
 const segments = (p1, q1, p2, q2) => {
@@ -23,7 +24,7 @@ test('poses: every held weapon has each hand\'s palm within 2 cm of its anchor, 
       const s = hand.slice(-2), w = X[ix(hand)].h, m = X[ix(`middle_01${s}`)].h, R = X[ix(hand)].R;
       const palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);   // the bind palm faces −z
       assert.ok(dist(palm, at) < 0.02, `${pc}: ${hand} ${dist(palm, at).toFixed(3)} m off`);
-      const want = poses.poses[pc[0]].hold[pc[1]].hands[hand].fingers, f = [0, 1, 2].map(r => p.weapon.R[r * 3] * want[0] + p.weapon.R[r * 3 + 1] * want[1] + p.weapon.R[r * 3 + 2] * want[2]);
+      const def = poses.poses[pc[0]], want = (def.frames?.[pc[2]].hold ?? def.hold)[pc[1]].hands[hand].fingers, f = [0, 1, 2].map(r => p.weapon.R[r * 3] * want[0] + p.weapon.R[r * 3 + 1] * want[1] + p.weapon.R[r * 3 + 2] * want[2]);
       const got = m.map((x, i) => x - w[i]), cos = (got[0] * f[0] + got[1] * f[1] + got[2] * f[2]) / Math.hypot(...got) / Math.hypot(...f);
       assert.ok(cos > 0.95, `${pc}: ${hand} fingers ${cos.toFixed(2)}`);
     }
@@ -47,6 +48,15 @@ test('poses: no limb through a limb (forearms clear the torso and thighs, the le
     const { X } = posed(pc), h = n => X[ix(n)].h;
     for (const [a, b, min] of gaps) { const d = segments(h(S[a][0]), h(S[a][1]), h(S[b][0]), h(S[b][1])); assert.ok(d >= min, `${pc}: ${a} / ${b} ${d.toFixed(3)} m`); }
   }
+});
+
+test('poses: cycles have the frame counts of the plan (§3.2), the walk alternates its feet, a pose without frames has only frame 0', () => {
+  const counts = Object.fromEntries(Object.entries(poses.poses).map(([n, d]) => [n, d.frames?.length ?? 1]));
+  assert.deepEqual([counts.walk, counts.run, counts.throw, counts.work, counts.sweep, counts.fall], [4, 4, 3, 2, 2, 2]);
+  const ahead = f => { const { X } = posed(['walk', 'L', f]); return X[ix('foot_l')].h[0] - X[ix('foot_r')].h[0]; };
+  assert.ok(ahead(0) > 0.15 && ahead(2) < -0.15, `left foot ahead by ${ahead(0).toFixed(2)}, then ${ahead(2).toFixed(2)}`);
+  assert.throws(() => poseFor(fig, poses, 'walk', 'L', { frame: 4 }), /no frame 4/);
+  assert.throws(() => poseFor(fig, poses, 'ready', 'L', { frame: 1 }), /no frame 1/);
 });
 
 test('poses: an unknown pose, class, bone or anchor fails', () => {

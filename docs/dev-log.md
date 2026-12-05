@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2f motion and action poses)
+- **Done:** `poseFor` takes `frame` (a pose's `frames` lay body angles over its own and may replace its hold) and a
+  hold's `tool` (a held reference other than the class weapon: M3 binoculars, SCR-625 mine detector). New in
+  `data/art/poses.json`: walk and run (4 frames, the second half the mirror of the first; holds from ready, the run
+  holds the rifle 7 cm further out so the forearm clears the chest), flinch, throw (3), work (2, kneeling on both
+  knees), point (P, L with the rifle trailed in one hand), binoculars, sweep (2), fall (2). Tests cover every pose ×
+  class × frame (palms, ground, clearances), the plan's frame counts and the walk alternating its feet.
+- **Not yet:** crew (MG, mortar, AT gun) and carry-heavy poses; they place hands on team-weapon parts, so they come
+  with those models.
+
 ## 2026-12-05 (D7-2f arms after miniatures)
 - **Fixed (user: the arms look odd, follow WW2 3D miniatures):** compared with Commons photos of plastic WW2 miniatures,
   a Bolt Action table and a 1942 photo of a kneeling Garand rifleman (scratch). Cause one: the kit's arm is short

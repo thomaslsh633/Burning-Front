@@ -12,7 +12,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /** Rotation whose columns are the frame (f, p, f × p) of two directions, p made square to f. */
-const frame = (f, p) => { const a = unit(f), b = unit(sub(p, a.map(x => x * dot(p, a)))), c = cross(a, b); return [a[0], b[0], c[0], a[1], b[1], c[1], a[2], b[2], c[2]]; };
+const basis = (f, p) => { const a = unit(f), b = unit(sub(p, a.map(x => x * dot(p, a)))), c = cross(a, b); return [a[0], b[0], c[0], a[1], b[1], c[1], a[2], b[2], c[2]]; };
 
 const BIND_PALM = [0, 0, -1];   // the imported T-pose has both palms down
 const ARM = { hand_r: ['upperarm_r', 'lowerarm_r', 'hand_r'], hand_l: ['upperarm_l', 'lowerarm_l', 'hand_l'] };
@@ -27,22 +27,26 @@ function palmOf(fig, hand) {
 
 /**
  * Pose `name` of `poses` (data/art/poses.json) for handling class `cls` (L, T, P, F, U) on the built skeleton
- * (build = look.build, girth = man.girth). → { pose (for dressedMesh / poseBones, with its ground offset), weapon:
+ * (build = look.build, girth = man.girth); a pose with `frames` (a cycle or a motion) takes frame `frame`, whose body
+ * angles go over the pose's and whose hold replaces it. A hold's `tool` (binoculars, mine detector) is held instead of
+ * the class's weapon. → { pose (for dressedMesh / poseBones, with its ground offset), weapon:
  * { R, h } the weapon frame (x along the bore, origin at the grip) in model space or null, hands: { hand: [x, y, z]
  * where its palm centre must be } }
  */
-export function poseFor(fig, poses, name, cls, { build = {}, girth = 1 } = {}) {
+export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0 } = {}) {
   const def = poses.poses[name];
   if (!def) throw new Error(`no pose ${name}`);
-  const hold = def.hold?.[cls];
-  if (def.hold && !hold) throw new Error(`pose ${name} has no hold for class ${cls}`);
+  const fr = def.frames ? def.frames[frame] : frame === 0 ? {} : undefined;
+  if (!fr) throw new Error(`pose ${name} has no frame ${frame}`);
+  const holds = fr.hold ?? def.hold, hold = holds?.[cls];
+  if (holds && !hold) throw new Error(`pose ${name} has no hold for class ${cls}`);
   let pose = {};
-  for (const [b, e] of Object.entries(def.body ?? {})) { if (bone(fig, b) < 0) throw new Error(`pose ${name}: no bone ${b}`); pose[b] = euler(e); }
+  for (const [b, e] of Object.entries({ ...def.body, ...fr.body })) { if (bone(fig, b) < 0) throw new Error(`pose ${name}: no bone ${b}`); pose[b] = euler(e); }
   let weapon = null;
   const hands = {};
   if (hold) {
-    const ref = poses.reference[cls], X = poseBones(fig, pose, build, girth), k = bone(fig, hold.bone);
-    if (!ref || k < 0) throw new Error(`pose ${name}: no reference weapon ${cls} or bone ${hold.bone}`);
+    const ref = poses.reference[hold.tool ?? cls], X = poseBones(fig, pose, build, girth), k = bone(fig, hold.bone);
+    if (!ref || k < 0) throw new Error(`pose ${name}: no reference ${hold.tool ?? cls} or bone ${hold.bone}`);
     // bore along `aim`, weapon up toward `up` (model space); the anchor `anchor` sits at `at` from the bone head (bind space, moving with the bone)
     const a = unit(hold.aim), u0 = hold.up ?? [0, 0, 1], up = unit(sub(u0, a.map(x => x * dot(u0, a)))), y = cross(up, a);
     const R = [a[0], y[0], up[0], a[1], y[1], up[1], a[2], y[2], up[2]], an = ref.anchors[hold.anchor ?? 'grip'];
@@ -52,7 +56,7 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1 } = {}) {
     for (const [hand, h] of Object.entries(hold.hands ?? {})) {
       const a = ref.anchors[h.on];
       if (!ARM[hand] || !a) throw new Error(`pose ${name}: no hand ${hand} or anchor ${h.on}`);
-      const { palm, fingers } = palmOf(fig, hand), W = mul3(mul3(R, frame(h.fingers, h.palm)), tr3(frame(fingers, BIND_PALM)));
+      const { palm, fingers } = palmOf(fig, hand), W = mul3(mul3(R, basis(h.fingers, h.palm)), tr3(basis(fingers, BIND_PALM)));
       const into = unit(mul(R, h.palm)), at = mul(R, a).map((d, i) => weapon.h[i] + d - into[i] * (ref.radius ?? 0.015));   // the palm lies on the weapon's surface
       hands[hand] = at;
       pose = solveLimb(fig, pose, ARM[hand], sub(at, mul(W, palm)), h.elbow ?? [0, 0, -1], build, girth);   // elbow: pole in model space
