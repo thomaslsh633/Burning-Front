@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — helmets traced from the real ones (2026-12-05)
+- The three helmets are rebuilt from photos of real museum helmets, traced from the side and front and scaled to their
+  measured size: the M1's deep bowl with its kick at the back, the German helmet's visor and flared skirt, the Brodie's
+  shallow dome and even brim. Each sits with its front rim at the brow, as worn.
+
 ## rewrite — helmets (2026-12-05)
 - Soldiers wear their nation's helmet: the American M1 bowl in olive drab, the German M40 with its flared skirt in dark
   grey, the British flat-brimmed Brodie in green (Italy) or sand (desert). The three shapes stay recognisable at the

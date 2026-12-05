@@ -2,6 +2,20 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2e helmets from photos of the real ones)
+- **Asked:** replace the built helmets with Sketchfab ones, or else rebuild them from four-view drawings. Sketchfab
+  still answers 401 (no token). No dimensioned blueprints found online either, so the four views come from museum
+  photos on Wikimedia Commons: side and front views (M1: M1helmetshell.jpg, Musée de l'Armée 2002.1615; M35/40:
+  Dutch museum 050551; Brodie: Musée de l'Armée 2002.1882 side, Greek Mk II front). Photos stay in scratch.
+- **Done:** scratch tracer: silhouette by flooding the plain background, rays from the dome centre out to the first
+  exit (median over 9 rays drops rivets and specks), cut at the rim tip, 14 points, scaled to the measured length and
+  width (M1 27.9 × 24.1 cm, NASM; Brodie 31.7 × 29.5 cm; M40 30 × 25.5 cm assumed). `headgearShell` now takes front,
+  side and back profiles in metres and blends them by cos² / sin² (no `long`); the M40's side profile is its back one
+  narrowed to the width (no clean front view); the Brodie's front and back are averaged.
+- **Placed by the rim, not the crown:** at real size with the front rim at the brow the crown sits 4–6 cm over the hair
+  (the kit's head is short from brow to crown); hidden under the shell.
+- **Next:** chinstraps, then webbing and kits per class.
+
 ## 2026-12-05 (D7-2e helmets)
 - **Done:** `headgear.js` `headgearShell`: a lathe from a front and a back profile (sides blend between them), oval by
   `long`, with an underside offset inward by the thickness and shaded dark. `dressedMesh` adds the outfit's headgear,

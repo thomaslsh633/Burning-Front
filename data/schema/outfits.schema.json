@@ -112,11 +112,6 @@
             "minItems": 3,
             "maxItems": 3
           },
-          "long": {
-            "type": "number",
-            "minimum": 0.5,
-            "maximum": 2
-          },
           "thickness": {
             "type": "number",
             "minimum": 0,
@@ -160,12 +155,28 @@
               "maxItems": 2
             },
             "minItems": 2
+          },
+          "side": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2
+          },
+          "source": {
+            "type": "string"
           }
         },
         "additionalProperties": false,
         "required": [
           "at",
           "front",
+          "side",
           "back"
         ]
       }
