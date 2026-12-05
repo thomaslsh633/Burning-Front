@@ -17,7 +17,7 @@ test('outfits: every garment is in the figure with one named zone per imported z
     }
 });
 
-test('dressed: covered skin is gone, the head and hands stay, the sleeves leave the hands bare, unknown outfits fail', () => {
+test('dressed: covered skin is gone, the head and hands stay, the fitted uniform leaves out its own head and hands, unknown outfits fail', () => {
   const flat = { ...look, build: {} }, bare = figureMesh(fig, flat), M = dressedMesh(fig, flat, wardrobe, 'us_m41');   // no build: drawn = imported positions
   const sk = fig.meshes.find(m => m.part === 'skin'), skinMat = fig.meshes.indexOf(sk), skinTris = mesh => mesh.M.filter(i => i === skinMat).length;
   assert.ok(skinTris(M) < skinTris(bare) * 0.6, `skin ${skinTris(M)} of ${skinTris(bare)}`);
@@ -27,19 +27,29 @@ test('dressed: covered skin is gone, the head and hands stay, the sleeves leave 
   let total = 0, kept = 0;
   for (let q = 0; q < sk.P.length / 3; q++) if (/^(hand|Head|thumb|index|middle|ring|pinky)/.test(main(q))) { total++; if (drawn.has(at(sk.P, q * 3))) kept++; }
   assert.ok(total > 300 && kept > total * 0.99, `head and hands kept ${kept} of ${total}`);
-  const sleeves = fig.meshes.find(m => m.part === 'sleeves'), handBones = fig.bones.map(b => /^(hand|thumb|index|middle|ring|pinky)/.test(b.name));
-  let onHand = 0; for (let q = 0; q < sleeves.P.length / 3; q++) { let w = 0; for (let t = 0; t < 4; t++) if (handBones[sleeves.J[q * 4 + t]]) w += sleeves.W[q * 4 + t]; if (w > 0.5) onHand++; }
-  const sleeveMat = fig.meshes.filter(m => !m.zones || wardrobe.outfits.us_m41.wear[m.part]).indexOf(sleeves);
-  assert.ok(onHand > 50 && M.M.filter(i => i === sleeveMat).length < sleeves.I.length / 3, 'the CC0 sleeves carry gloves, which the outfit drops');
+  const uniform = fig.meshes.find(m => m.part === 'uniform'), own = fig.bones.map(b => /^(Head|hand|thumb|index|middle|ring|pinky)/.test(b.name));
+  let onOwn = 0; for (let q = 0; q < uniform.P.length / 3; q++) { let w = 0; for (let t = 0; t < 4; t++) if (own[uniform.J[q * 4 + t]]) w += uniform.W[q * 4 + t]; if (w > 0.5) onOwn++; }
+  const uniformMat = fig.meshes.filter(m => !m.zones || wardrobe.outfits.us_m41.wear[m.part]).indexOf(uniform);
+  assert.ok(onOwn > 100 && M.M.filter(i => i === uniformMat).length < uniform.I.length / 3, 'the CC0 soldier carries a head and hands, which the outfit drops');
   assert.throws(() => dressedMesh(fig, look, wardrobe, 'no_such_outfit'), /no outfit/);
 });
 
 test('dressed: each garment vertex takes its zone colour from the outfit times its own shade', () => {
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   for (const id of ['us_m41', 'wh_m40']) {
-    const M = dressedMesh(fig, look, wardrobe, id), worn = fig.meshes.filter(m => !m.zones || wardrobe.outfits[id].wear[m.part]), tunic = worn.find(m => m.part === 'tunic'), mat = worn.indexOf(tunic);
-    const zc = wardrobe.outfits[id].wear.tunic.map(hex), t0 = M.M.indexOf(mat), q = tunic.I[0];
+    const M = dressedMesh(fig, look, wardrobe, id), worn = fig.meshes.filter(m => !m.zones || wardrobe.outfits[id].wear[m.part]), tunic = worn.find(m => m.part === 'uniform'), mat = worn.indexOf(tunic);
+    const zc = wardrobe.outfits[id].wear.uniform.map(hex), t0 = M.M.indexOf(mat);
+    // the first source triangle the outfit keeps (not all three vertices mostly on a dropped bone)
+    const pre = [...wardrobe.garments.uniform.drop, ...(wardrobe.outfits[id].drop?.uniform ?? [])], hit = fig.bones.map(b => pre.some(p => b.name.startsWith(p)));
+    const gone = v => [0, 1, 2, 3].reduce((w, t) => w + (hit[tunic.J[v * 4 + t]] ? tunic.W[v * 4 + t] : 0), 0) > 0.5;
+    let f = 0; while ([0, 1, 2].every(e => gone(tunic.I[f + e]))) f += 3;
+    const q = tunic.I[f];
     const want = zc[tunic.Z[q]].map(c => Math.min(255, c * tunic.S[q]));
     assert.ok(want.every((c, i) => Math.abs(M.C[t0 * 9 + i] - c) < 1e-9), `${id}: ${M.C.slice(t0 * 9, t0 * 9 + 3)} vs ${want}`);
   }
+});
+
+test('fitted uniform: every vertex took four weights summing to 1 from the body', () => {
+  const u = fig.meshes.find(m => m.part === 'uniform');
+  for (let q = 0; q < u.P.length / 3; q++) assert.ok(Math.abs(u.W[q * 4] + u.W[q * 4 + 1] + u.W[q * 4 + 2] + u.W[q * 4 + 3] - 1) < 1e-6, `vertex ${q}`);
 });

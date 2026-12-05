@@ -14,8 +14,9 @@
   the build table there slims the kit's heroic man by bone scale, `manFor(look, seed)` varies height, girth, skin and
   hair per man, `solveLimb` is two-bone IK (hands and feet onto targets, the joint toward a pole)
 - garments (`garment.js`, D7-2d): `dressedMesh` dresses the figure in an outfit of `data/art/outfits.json`: CC0 garment
-  meshes imported with the body (tunic, sleeves, trousers, boots), each colour zone recoloured with the vertex's own
-  shade kept, skin under worn garments dropped (by ray at import and by covered bones), gloves and over-sleeves left out
+  meshes imported with the body (a whole WWII soldier's uniform fitted onto the body, boots), each colour zone
+  recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
+  bones), the garment's own head, hands or feet left out
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 

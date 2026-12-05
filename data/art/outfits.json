@@ -1,47 +1,46 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44 m and 0.8 m into boot, trouser and jacket bands), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn).",
   "garments": {
-    "tunic": {
+    "uniform": {
       "zones": [
-        "cloth",
-        "seams and placket",
-        "belt"
+        "skin · boot band",
+        "leather strap · boot band",
+        "armband · boot band",
+        "cloth · boot band",
+        "cloth detail · boot band",
+        "black (belt, boots, pocket flaps) · boot band",
+        "skin · trouser band",
+        "leather strap · trouser band",
+        "armband · trouser band",
+        "cloth · trouser band",
+        "cloth detail · trouser band",
+        "black (belt, boots, pocket flaps) · trouser band",
+        "skin · jacket band",
+        "leather strap · jacket band",
+        "armband · jacket band",
+        "cloth · jacket band",
+        "cloth detail · jacket band",
+        "black (belt, boots, pocket flaps) · jacket band"
       ],
       "covers": [
-        "spine_01",
-        "spine_02",
-        "spine_03"
-      ]
-    },
-    "sleeves": {
-      "zones": [
-        "cuff",
-        "cuff strap",
-        "sleeve"
-      ],
-      "covers": [
+        "pelvis",
+        "spine",
         "clavicle",
         "upperarm",
-        "lowerarm"
+        "lowerarm",
+        "thigh",
+        "calf",
+        "foot",
+        "ball"
       ],
       "drop": [
+        "Head",
         "hand",
         "thumb",
         "index",
         "middle",
         "ring",
         "pinky"
-      ]
-    },
-    "trousers": {
-      "zones": [
-        "cloth",
-        "cloth in shadow"
-      ],
-      "covers": [
-        "pelvis",
-        "thigh",
-        "calf"
       ]
     },
     "boots": {
@@ -61,21 +60,27 @@
   },
   "outfits": {
     "us_m41": {
-      "name": "US M41 jacket, wool trousers, canvas leggings, russet boots",
+      "name": "US olive tunic, wool trousers, canvas leggings, russet boots",
       "wear": {
-        "tunic": [
+        "uniform": [
+          "#C8A078",
+          "#3A2A1E",
+          "#7E7454",
+          "#7E7454",
+          "#706749",
+          "#615940",
+          "#C8A078",
+          "#3A2A1E",
+          "#5A5238",
+          "#5A5238",
+          "#4E4730",
+          "#4E4730",
+          "#C8A078",
+          "#8A9070",
+          "#7A7350",
           "#7A7350",
           "#6A6446",
           "#8A9070"
-        ],
-        "sleeves": [
-          "#7A7350",
-          "#6A6446",
-          "#7A7350"
-        ],
-        "trousers": [
-          "#5A5238",
-          "#4E4730"
         ],
         "boots": [
           "#4A3426",
@@ -87,59 +92,59 @@
         ]
       },
       "drop": {
-        "tunic": [
-          "upperarm"
+        "uniform": [
+          "foot",
+          "ball"
         ]
       }
     },
     "wh_m40": {
-      "name": "Wehrmacht M40 field-grey tunic and trousers, black jackboots",
+      "name": "Wehrmacht field-grey tunic, breeches, black jackboots",
       "wear": {
-        "tunic": [
-          "#5E6355",
-          "#525649",
-          "#2A2826"
-        ],
-        "sleeves": [
-          "#5E6355",
-          "#525649",
-          "#5E6355"
-        ],
-        "trousers": [
-          "#565A4E",
-          "#4B4F44"
-        ],
-        "boots": [
+        "uniform": [
+          "#C8A078",
+          "#3A2A1E",
+          "#2B2A28",
           "#2B2A28",
           "#252422",
           "#1E1D1C",
-          "#2B2A28",
-          "#252422",
-          "#1E1D1C"
-        ]
-      },
-      "drop": {
-        "tunic": [
-          "upperarm"
+          "#C8A078",
+          "#3A2A1E",
+          "#565A4E",
+          "#565A4E",
+          "#4B4F44",
+          "#4B4F44",
+          "#C8A078",
+          "#3A2A1E",
+          "#5E6355",
+          "#5E6355",
+          "#525649",
+          "#2A2826"
         ]
       }
     },
     "uk_bd": {
-      "name": "British battledress (Italy): olive-khaki blouse, red-brown trousers, anklets",
+      "name": "British olive-khaki tunic, red-brown trousers, anklets",
       "wear": {
-        "tunic": [
+        "uniform": [
+          "#C8A078",
+          "#3A2A1E",
+          "#8E8062",
+          "#8E8062",
+          "#7E7257",
+          "#6E634B",
+          "#C8A078",
+          "#3A2A1E",
+          "#6A4A35",
+          "#6A4A35",
+          "#5C402E",
+          "#5C402E",
+          "#C8A078",
+          "#A49C78",
+          "#605B44",
           "#605B44",
           "#534F3B",
           "#A49C78"
-        ],
-        "sleeves": [
-          "#605B44",
-          "#534F3B",
-          "#605B44"
-        ],
-        "trousers": [
-          "#6A4A35",
-          "#5C402E"
         ],
         "boots": [
           "#45332B",
@@ -151,22 +156,34 @@
         ]
       },
       "drop": {
-        "tunic": [
-          "upperarm"
+        "uniform": [
+          "foot",
+          "ball"
         ]
       }
     },
     "uk_kd": {
-      "name": "British khaki drill (desert): shirt with sleeves rolled, trousers, puttees",
+      "name": "British khaki drill (desert): KD tunic, trousers, puttees",
       "wear": {
-        "tunic": [
+        "uniform": [
+          "#C8A078",
+          "#3A2A1E",
+          "#8E8062",
+          "#8E8062",
+          "#7E7257",
+          "#6E634B",
+          "#C8A078",
+          "#3A2A1E",
+          "#A08B66",
+          "#A08B66",
+          "#8E7A58",
+          "#8E7A58",
+          "#C8A078",
+          "#A49C78",
+          "#BFA676",
           "#BFA676",
           "#A8925F",
           "#A49C78"
-        ],
-        "trousers": [
-          "#A08B66",
-          "#8E7A58"
         ],
         "boots": [
           "#45332B",
@@ -175,6 +192,12 @@
           "#8E8062",
           "#7E7257",
           "#6E634B"
+        ]
+      },
+      "drop": {
+        "uniform": [
+          "foot",
+          "ball"
         ]
       }
     }

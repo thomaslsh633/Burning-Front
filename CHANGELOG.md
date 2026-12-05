@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — military uniforms (2026-12-05)
+- The fantasy clothes are replaced by a real WWII field uniform (a free CC0 model): stand collar, four pockets, belt,
+  shoulder strap, breeches and jackboots, fitted onto the soldier's body. Germans wear it in field grey with black
+  jackboots; Americans and British get their colours with leggings or anklets and brown boots. It is one German cut for
+  every nation for now.
+
 ## rewrite — first uniforms (2026-12-05)
 - Soldiers can be dressed. Four uniforms so far: the US M41 jacket with wool trousers bloused into canvas leggings and
   russet boots; the German field-grey tunic and trousers with black jackboots; British battledress with red-brown

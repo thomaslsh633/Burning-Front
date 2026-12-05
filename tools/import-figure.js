@@ -11,16 +11,18 @@
 //   [--zones <part>=<k>]… (a garment: its vertex colours split into k colour zones by k-means, lightest first, each
 //     vertex keeping its shade against its zone, so an outfit can recolour cloth, leather and metal apart; the skin
 //     vertices each garment covers are marked so the hidden body can be dropped)
-//   [--split <part>=<z>]… (a garment's vertices above z m get their own zones after the first k: boot shaft vs foot,
-//     so the shaft can be a legging, a puttee or the boot itself)
+//   [--split <part>=<z>[,<z>…]]… (a garment's vertices above each height z m get their own k zones after the ones
+//     below: boot shaft vs foot, so the shaft can be a legging, a puttee or the boot itself; boots, trousers, jacket)
+//   [--fit <part>=<static.gltf>]… (an unrigged outfit, e.g. a whole soldier made for another body, in T-pose: stretched
+//     to the body's height and arm span, centred on it, each vertex taking the weights of the nearest body skin vertex)
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng } from './lib/png.js';
 
-const args = process.argv.slice(2), opt = { add: [], tex: {}, part: {}, zones: {}, split: {}, skip: [], height: 1.75 };
+const args = process.argv.slice(2), opt = { add: [], fit: [], tex: {}, part: {}, zones: {}, split: {}, skip: [], height: 1.75 };
 for (let i = 1; i < args.length; i += 2) {
   const k = args[i].slice(2), v = args[i + 1];
-  if (k === 'add') opt.add.push(v.split('='));
+  if (k === 'add' || k === 'fit') opt[k].push(v.split('='));
   else if (k === 'tex' || k === 'part' || k === 'zones' || k === 'split') { const [a, b] = v.split('='); opt[k][a] = b; }
   else if (k === 'skip') opt.skip.push(v);
   else opt[k] = k === 'height' ? +v : v;
@@ -82,6 +84,7 @@ const importFrom = (g, partOverride, fromBody = false) => {
   const W = g === body ? W0 : worlds(g.j);
   for (const [ni, node] of g.j.nodes.entries()) {
     if (node.mesh === undefined) continue;
+    if (node.skin === undefined) { importStatic(g, node, W[ni], partOverride); continue; }
     const sk = g.j.skins[node.skin], ibm = g.acc(sk.inverseBindMatrices), jm = sk.joints.map((jn, k) => mul(W[jn], ibm[k]));
     const remap = sk.joints.map(jn => { const k = boneIx.get(g.j.nodes[jn].name); if (k === undefined) throw new Error(`bone ${g.j.nodes[jn].name} not in the body`); return k; });
     for (const p of g.j.meshes[node.mesh].primitives) {
@@ -102,8 +105,48 @@ const importFrom = (g, partOverride, fromBody = false) => {
     }
   }
 };
+// an unrigged mesh: world positions now, weights from the body once it is fitted (fitToBody)
+const importStatic = (g, node, m, part) => {
+  for (const p of g.j.meshes[node.mesh].primitives) {
+    const matName = g.j.materials[p.material].name, UV = g.acc(p.attributes.TEXCOORD_0), T = texture(g, matName);
+    const out = { part, material: matName, fit: true, P: [], N: [], C: [], J: [], W: [], I: g.acc(p.indices) };
+    g.acc(p.attributes.POSITION).forEach(v => out.P.push(...toOurs(xf(m, v))));
+    g.acc(p.attributes.NORMAL).forEach(v => out.N.push(...toOurs(xf(m, v, 0))));
+    UV.forEach(uv => out.C.push(...(T ? sample(T, uv) : [128, 128, 128])));
+    meshes.push(out);
+  }
+};
+const box = (ms, c) => { let lo = Infinity, hi = -Infinity; for (const m of ms) for (let i = c; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i]); hi = Math.max(hi, m.P[i]); } return [lo, hi]; };
+function fitToBody(ms) {
+  if (!ms.length) return;
+  const skin = meshes.filter(m => m.fromBody && m.part === 'skin'), B = [0, 1, 2].map(c => box(skin, c)), F = [0, 1, 2].map(c => box(ms, c));
+  const sz = (B[2][1] - B[2][0]) / (F[2][1] - F[2][0]), sy = (B[1][1] - B[1][0]) / (F[1][1] - F[1][0]);
+  const mid = (b, c) => (b[c][0] + b[c][1]) / 2, S = [sz, sy, sz], O = [mid(B, 0) - mid(F, 0) * sz, mid(B, 1) - mid(F, 1) * sy, B[2][0] - F[2][0] * sz];
+  // nearest body skin vertex, through a 5 cm grid searched outward ring by ring
+  const CELL = 0.05, grid = new Map(), cell = v => v.map(x => Math.floor(x / CELL)), SP = [];
+  skin.forEach(m => { for (let q = 0; q < m.P.length / 3; q++) { const v = m.P.slice(q * 3, q * 3 + 3), k = cell(v).join(); SP.push([v, m, q]); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(SP.length - 1); } });
+  const nearest = v => {
+    const c = cell(v); let best = -1, bd = Infinity;
+    for (let r = 0; r < 40 && (best < 0 || (r - 1) * CELL < Math.sqrt(bd)); r++)
+      for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) for (let z = -r; z <= r; z++) {
+        if (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) !== r) continue;
+        for (const i of grid.get([c[0] + x, c[1] + y, c[2] + z].join()) ?? []) { const d = (SP[i][0][0] - v[0]) ** 2 + (SP[i][0][1] - v[1]) ** 2 + (SP[i][0][2] - v[2]) ** 2; if (d < bd) { bd = d; best = i; } }
+      }
+    return SP[best];
+  };
+  for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) {
+    const v = [0, 1, 2].map(c => m.P[q * 3 + c] * S[c] + O[c]);
+    m.P.splice(q * 3, 3, ...v); m.N.splice(q * 3, 3, m.N[q * 3] / S[0], m.N[q * 3 + 1] / S[1], m.N[q * 3 + 2] / S[2]);
+    const [, sm, sq] = nearest(v);
+    m.J.push(...sm.J.slice(sq * 4, sq * 4 + 4)); m.W.push(...sm.W.slice(sq * 4, sq * 4 + 4));
+  }
+}
+
 importFrom(body, undefined, true);
 for (const [part, file] of opt.add) importFrom(loadGltf(file), part);
+for (const [part, file] of opt.fit) importFrom(loadGltf(file), part);
+fitToBody(meshes.filter(m => m.fit));
+meshes.forEach(m => delete m.fit);
 
 // scale to the height, feet on the ground, centred over the origin in plan
 let lo = Infinity, hi = -Infinity, cx = 0, cy = 0, n = 0;
@@ -132,9 +175,10 @@ for (const [part, k] of Object.entries(opt.zones)) {
     cen = sum.map((s, i) => (s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : cen[i]));
   }
   const order = cen.map((c, i) => [lum(c), i]).sort((a, b) => b[0] - a[0]).map(e => e[1]), rank = order.map((_, r) => order.indexOf(r));
+  const cuts = (opt.split[part] ?? '').split(',').filter(Boolean).map(Number);
   for (const m of ms) {
     m.zones = order.map(i => cen[i].map(Math.round)); m.Z = []; m.S = [];
-    for (let q = 0; q < m.C.length / 3; q++) { const c = m.C.slice(q * 3, q * 3 + 3), z = near(c); m.Z.push(rank[z] + (opt.split[part] !== undefined && m.P[q * 3 + 2] > +opt.split[part] ? +k : 0)); m.S.push(r3(Math.min(2, (lum(c) + 4) / (lum(cen[z]) + 4)))); }
+    for (let q = 0; q < m.C.length / 3; q++) { const c = m.C.slice(q * 3, q * 3 + 3), z = near(c); m.Z.push(rank[z] + +k * cuts.filter(h => m.P[q * 3 + 2] > h).length); m.S.push(r3(Math.min(2, (lum(c) + 4) / (lum(cen[z]) + 4)))); }
   }
 }
 // which garments cover each skin vertex: a ray from 3 cm inside the skin out along its normal to 8 cm outside meets
@@ -172,7 +216,7 @@ const bones = skin0.joints.map((jn, k) => {
   return { name: boneName[k], parent: p === undefined ? -1 : boneIx.get(body.j.nodes[p].name), head: place(toOurs(xf(m, [0, 0, 0]))), rest: cols.flat() };
 });
 
-const out = { source: { kit: 'Quaternius Universal Base Characters (Standard, free)', licence: 'CC0 1.0', files: [args[0], ...opt.add.map(a => a[1])].map(f => path.basename(f)) },
+const out = { source: { kit: 'Quaternius Universal Base Characters (Standard, free)', licence: 'CC0 1.0', files: [args[0], ...opt.add.map(a => a[1]), ...opt.fit.map(a => a[1])].map(f => path.basename(f)) },
   height: opt.height, garments, bones, meshes };
 fs.mkdirSync(path.dirname(opt.out), { recursive: true });
 fs.writeFileSync(opt.out, JSON.stringify(out));

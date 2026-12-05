@@ -2,6 +2,19 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2d garments, military uniform)
+- **Done:** looked for free WWII uniforms. Sketchfab has good CC-BY soldiers (a matched US Ranger and Wehrmacht pair,
+  a British soldier) but downloads need an API token (not given). The only free download without one with real
+  proportions is OpenGameArt "Rigged Lowpoly WW2 Soldier" (CC0): converted from FBX to a static glTF in scratch.
+- **Done:** importer `--fit part=file.gltf`: an unrigged outfit is stretched to the body's height and arm span,
+  centred, and each vertex takes the weights of the nearest body skin vertex; `--split` takes several heights (boot,
+  trouser and jacket bands). The fantasy tunic, sleeves and trousers are gone; `male.json` 1.58 MB.
+- **Done:** outfits rewritten on the uniform (18 zones: 6 colours × 3 bands; the armband zone takes the cloth
+  colour). US and British drop the uniform's feet and wear the Quaternius boots; the jackboot shaft becomes leggings or
+  anklets. Dressed mesh 59–70 ms.
+- **Next:** CC-BY uniforms per nation if a Sketchfab token is added (environment Network secrets, api.sketchfab.com);
+  else D7-2e helmets and webbing.
+
 ## 2026-12-05 (D7-2d garments, first pass)
 - **Done:** free assets. Quaternius *Modular Character Outfits – Fantasy* (CC0, Standard, same 65-bone rig) supplies
   Peasant tunic / trousers / boots and Ranger long sleeves.
