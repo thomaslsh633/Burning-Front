@@ -10,7 +10,7 @@
 
 ## Public API (exported from `index.js`)
 - `hudModel(state, ui, data, t, actions)` → `{ top, card, tray, toast, next }` (plain data, tested in Node) and
-  `mountHud(root, { onIntent, t })` → `{ update(model) }` (DOM, textContent only) — D3-3a shell done: top bar (turn, side,
+  `mountHud(root, { onIntent, t, portrait })` → `{ update(model) }` (DOM, textContent only; `portrait(unit id)` → the bust canvas the open unit card floats top right on the plate, D7-2i) — D3-3a shell done: top bar (turn, side,
   resources with net income, VP), unit card (name, members, HP), tray (the controller's actions as text, until D3-3c),
   Next unit (count) and End turn, toast; theme tokens in `hud.css`; portrait shows a rotate screen. Page: `game.html`.
 - `unitCardModel`, `buildingModel`, `sheetModel`, `nameOf` (card.js) — D3-3b done: collapsed / expanded unit card (enemy

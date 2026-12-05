@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2i portraits, first slice)
+- **Done:** `leaderFigure` (squad.js), `BUST` / `bustFrame` / `bakeBust` (bake.js; the frame comes from the Head bone so
+  antennas and raised weapons do not shift it; the first try framed on the mesh top and lost the radio and AT squads),
+  `createModels(…).portrait` cached per look, card wiring (`mountHud` `portrait` option, `board.portrait(id)` in boot.js,
+  `.portrait` in hud.css). Sheet of all 110 produced infantry / team-weapon squads (scratch, not committed): every one
+  has a bust; ~90 ms a bake in Node. fps.js on test32 unchanged (load 0.81 s).
+- **Next:** user review of the sheet; T3 details (needs outfit work), per-man faces.
+- **Blocked:** not checked in the page or on a phone (no project tool opens the card).
+
 ## 2026-12-05 (D7-2h frame budget on test32)
 - **Done:** `tools/greybox/fps.js` now reports the worst frame and the load to the first frame with the soldier count.
   First run: load 4.1 s for 11 squads / 53 soldiers (0.5 s without figures). Bake costs: the ground shadow drew one canvas

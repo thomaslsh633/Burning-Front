@@ -27,6 +27,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .hud-card { position: absolute; left: calc(env(safe-area-inset-left) + var(--gap)); bottom: calc(env(safe-area-inset-bottom) + var(--gap));
   width: 168px; min-height: 64px; box-sizing: border-box; padding: 6px 10px; }   /* collapsed width: the tray starts after it */
 .card-name { font-weight: 700; }
+.portrait { float: right; width: 160px; height: 200px; margin: 0 0 6px 8px; border-bottom: 3px solid currentColor; }   /* the bust on the plate, the side colour under it */
 .hud-card.open { width: min(340px, 45vw); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));   /* above the tray */
   max-height: calc(100vh - var(--bar) - var(--tile) - 4 * var(--gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   overflow: auto; }

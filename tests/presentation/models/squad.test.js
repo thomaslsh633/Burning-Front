@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf } from '../../../src/presentation/models/index.js';
+import { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf, leaderFigure, bustFrame, renderMesh, dressedMesh, poseFor, poseBones, BUST } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), rifles = (id = 'u7') => createUnit({ id, team: 'blue', sbps: 'riflemen_us', pos: { q: 0, r: 0 } }, data);
 const kill = (u, i) => ({ ...u, members: u.members.map((m, k) => (k === i ? { ...m, hp: 0 } : m)) });
@@ -98,6 +98,10 @@ test('createModels: a squad draws one baked figure per living member, baked once
   blits = 0; models.drawFallen(ctx, kill(u, 2), 2, 'american', 0, 0, { angle: 100, scale: 5, pitch: 35 });
   assert.equal(blits, 1, 'one casualty figure');
   assert.equal(createModels(data.art, canvas).has('riflemen_us'), false, 'without unit data only vehicle models');
+  const bust = models.portrait(u, 'american');
+  assert.deepEqual([bust.width, bust.height], [320, 400]);
+  assert.equal(models.portrait(rifles('u9'), 'american'), bust, 'baked once per look');
+  assert.equal(models.portrait({ ...u, sbps: 'sherman_us' }, 'american'), null, 'no portrait for a vehicle');
 });
 
 test('createModels: new soldier looks bake within the frame budget; a man keeps his last look until his new one is ready', () => {
@@ -114,4 +118,25 @@ test('createModels: new soldier looks bake within the frame budget; a man keeps 
   assert.equal(frame(), 6, 'all six once their looks are baked');
   assert.equal(frame({ fire: true }), 6, 'aiming looks not baked yet: every man still shown in his last look');
   assert.ok(models.pending());
+});
+
+test('leaderFigure: the first soldier at full strength with his loadout weapon, ready; a gun squad shows its first crewman', () => {
+  const u = kill(rifles(), 0), f = leaderFigure({ ...u, upgrades: ['bar_rifleman_squad_us'] }, data.units, data.art, 'american');
+  assert.deepEqual([f.member, f.outfit, f.model, f.pose], [0, 'us_m41', 'thompson', 'ready'], 'the leader, alive again and without the BAR');
+  const gun = createUnit({ id: 'g1', team: 'blue', sbps: 'at_gun_57mm_us', pos: { q: 0, r: 0 } }, data), c = leaderFigure(gun, data.units, data.art, 'american');
+  assert.equal(c.member, 1, 'member 0 is the gun');
+});
+
+test('bustFrame: head and shoulders fill the frame, the head centred across with a margin above it', () => {
+  const { art } = data, f = leaderFigure(rifles(), data.units, art, 'american'), W = 80, H = 100;
+  const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, ref: art.arms.models[f.model] });
+  const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
+  const head = poseBones(art.figure, p.pose, art.look.build)[art.figure.bones.findIndex(b => b.name === 'Head')].h;
+  const { img } = renderMesh(M, { ...bustFrame(head, { ...BUST, W, H }), ss: 1 }), on = (x, y) => img[(y * W + x) * 4 + 3] > 0;
+  const rows = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => on(x, y)).filter(Boolean).length);
+  const top = rows.findIndex(n => n > 0);
+  assert.ok(top >= 2 && top < H * 0.15, `helmet top at row ${top}`);
+  const crown = Array.from({ length: W }, (_, x) => on(x, top + 3)).map((v, x) => (v ? x : null)).filter(x => x !== null);
+  assert.ok(Math.abs((crown[0] + crown.at(-1)) / 2 - W / 2) < W * 0.15, 'head centred across');
+  assert.ok(rows[H - 1] > W * 0.6, 'shoulders and chest fill the bottom');
 });

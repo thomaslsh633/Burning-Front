@@ -42,8 +42,8 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false, pl
 
 const el = (doc, tag, cls, attrs = {}) => Object.assign(doc.createElement(tag), { className: cls }, attrs);
 
-/** root: the HUD layer element; onIntent(intent). → { update(model) } */
-export function mountHud(root, { onIntent, t }) {
+/** root: the HUD layer element; onIntent(intent); portrait(unit id) → a canvas or null (the open unit card's bust). → { update(model) } */
+export function mountHud(root, { onIntent, t, portrait = () => null }) {
   const doc = root.ownerDocument, tap = id => () => onIntent({ type: 'tapButton', id });
   const top = el(doc, 'div', 'hud-top plate'), card = el(doc, 'div', 'hud-card plate'), tray = el(doc, 'div', 'hud-tray');
   const detail = el(doc, 'div', 'hud-detail plate'), preview = el(doc, 'div', 'hud-preview plate'), sheet = el(doc, 'div', 'hud-sheet plate'), corner = el(doc, 'div', 'hud-corner'), toast = el(doc, 'div', 'hud-toast plate');
@@ -73,6 +73,8 @@ export function mountHud(root, { onIntent, t }) {
       row(`${m.alive}/${m.total}`, `${m.hp}/${m.hpMax}`, 'num'), row(m.morale, `${t('ui.card.cover')} ${m.cover}`)];
     if (m.move != null) parts.push(row(`${t('ui.card.move')} ${m.move}`, `${t('ui.card.action')} ${m.action}`, 'num'), row(t('ui.card.ammo'), m.ammo, 'num'));
     if (m.open) {
+      const p = portrait(m.id);
+      if (p) { p.className = `portrait plate side-${m.team}`; parts.splice(1, 0, p); }   // floats beside the name and first rows
       parts.push(...m.summary.map(l => el(doc, 'div', 'line', { textContent: l })),
         row(t('ui.card.rank', { n: m.rank }), `${t('ui.card.xp')} ${m.xp}${m.xpNext != null ? ` / ${m.xpNext}` : ''}`, 'num'));
       for (const [key, list] of [['criticals', m.criticals], ['upgrades', m.upgrades], ['inside', m.inside]]) if (list.length) parts.push(row(t(`ui.card.${key}`), list.join(', ')));

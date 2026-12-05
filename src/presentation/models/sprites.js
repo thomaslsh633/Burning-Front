@@ -1,11 +1,12 @@
 // Baked unit sprites (D7, docs/art-direction.md §5.2): each model part is baked once per 15° direction at BAKE px per
 // metre through the bake engine and cached; the renderer scales it to the zoom when it draws, so zooming never re-bakes.
 import { build } from './mesh.js';
-import { bakeSprite } from './bake.js';
+import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, casualtyFigure } from './squad.js';
+import { squadFigures, casualtyFigure, leaderFigure } from './squad.js';
+import { poseBones } from './skin.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
 const FIGURE_FRAMES = 600, FIGURE_MESHES = 96;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
@@ -43,19 +44,22 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
-  const figMeshes = new Map(), figFrames = new Map(), last = new Map();
+  const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map();
+  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
+  /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
+  const figureMesh = f => {
+    const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
+    const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
+    if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
+    return { M, head: poseBones(art.figure, p.pose, art.look.build)[art.figure.bones.findIndex(b => b.name === 'Head')].h };
+  };
   let spent = 0, baked = 0, deferred = false;
   /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }; over the frame's budget his last shown look, or null. */
   const figure = (f, dir, pitch, who) => {
-    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|'), fk = `${mk}|${dir}|${pitch}`;
+    const mk = lookKey(f), fk = `${mk}|${dir}|${pitch}`;
     if (!figFrames.has(fk) && baked && spent >= budget) { deferred = true; return last.get(who) ?? null; }
     const t0 = now(), had = figFrames.has(fk);
-    const fr = cached(figFrames, FIGURE_FRAMES, fk, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => {
-      const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
-      const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
-      if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
-      return M;
-    }), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas }));
+    const fr = cached(figFrames, FIGURE_FRAMES, fk, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => figureMesh(f).M), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas }));
     if (!had) { baked++; spent += now() - t0; }
     last.delete(who); last.set(who, fr);   // per man: what he showed last (most recent last, capped like the frames)
     if (last.size > FIGURE_FRAMES) last.delete(last.keys().next().value);
@@ -78,6 +82,14 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
         blit(frame(id, faction, 'turret', step(turret), pitch), x + (X * c - Y * s) * scale, y + ((X * s + Y * c) * sp - pz * cp) * scale);
       }
       ctx.globalAlpha = 1;
+    },
+    /** The unit card portrait (character-design §5): the squad leader's bust on a transparent 320 × 400 canvas, baked once per look; null for vehicles. */
+    portrait(unit, faction) {
+      const f = isSquad(unit.sbps) && leaderFigure(unit, units, art, faction);
+      if (!f) return null;
+      const k = lookKey(f);
+      if (!busts.has(k)) { const { M, head } = figureMesh(f); busts.set(k, bakeBust(M, head, makeCanvas)); }
+      return busts.get(k);
     },
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1 }) {
       const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction);

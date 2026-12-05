@@ -72,7 +72,7 @@ export async function bootGame(doc, root = '.') {
   };
   const gate = { ui: () => controller.ui(), highlights: () => controller.highlights(), onIntent: route };
   const board = mountBoard(doc, doc.getElementById('map'), store, data, () => gate, { fx: () => (animator.busy() ? animator.frame() : null) });
-  const hud = mountHud(doc.getElementById('hud'), { onIntent: route, t });
+  const hud = mountHud(doc.getElementById('hud'), { onIntent: route, t, portrait: id => board.portrait(id) });
   const sideColours = s => { for (const team of Object.keys(s.teams)) doc.documentElement.style.setProperty(`--side-${team}`, teamColour(s, team)); };   // HUD follows the map
   const redraw = () => {
     sideColours(store.getState()); board.draw();

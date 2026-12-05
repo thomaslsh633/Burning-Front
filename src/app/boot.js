@@ -73,6 +73,8 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
   }
   return {
     draw,
+    /** The unit card portrait of unit `id` (a canvas), or null. */
+    portrait(id) { const s = store.getState(), u = s.units[id]; return u ? models.portrait(u, s.teams[u.team]?.faction) : null; },
     /** Scroll the board so the hex is in the middle of the screen (canvas pixels → CSS pixels). */
     centreOn(h) {
       const p = view.centre(h), box = canvas.parentElement, k = canvas.getBoundingClientRect().width / canvas.width;

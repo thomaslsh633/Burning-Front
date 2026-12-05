@@ -214,12 +214,39 @@ export function bakeSprite(mesh, { yaw, pitch, scale, makeCanvas, shadow = true,
     smc.imageSmoothingEnabled = true; smc.drawImage(sh, 0, 0, sm.width, sm.height);
     ctx.imageSmoothingEnabled = true; ctx.globalAlpha = 0.46; ctx.drawImage(sm, 0, 0, W, H); ctx.globalAlpha = 0.22; ctx.drawImage(sh, 0, 0); ctx.globalAlpha = 1;
   }
-  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(big, 0, 0, W, H);
-  if (rim > 0) {   // sky rim: the model minus itself shifted down leaves its upper edges
-    const rc = makeCanvas(W, H), rg = rc.getContext('2d'), d = Math.max(1, Math.round(scale / 20));
-    rg.imageSmoothingEnabled = true; rg.drawImage(big, 0, 0, W, H); rg.globalCompositeOperation = 'destination-out'; rg.drawImage(big, 0, d, W, H);
-    rg.globalCompositeOperation = 'source-in'; rg.fillStyle = '#fff7e6'; rg.fillRect(0, 0, W, H);
-    ctx.globalAlpha = rim; ctx.drawImage(rc, 0, 0); ctx.globalAlpha = 1;
-  }
+  withRim(ctx, big, W, H, rim, Math.max(1, Math.round(scale / 20)), makeCanvas);
   return { canvas, ox: px, oy: py };
+}
+
+/** The supersampled render `big` scaled down onto ctx (W × H), then the warm sky rim: the model minus itself shifted down d px leaves its upper edges. */
+function withRim(ctx, big, W, H, rim, d, makeCanvas) {
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(big, 0, 0, W, H);
+  if (rim <= 0) return;
+  const rc = makeCanvas(W, H), rg = rc.getContext('2d');
+  rg.imageSmoothingEnabled = true; rg.drawImage(big, 0, 0, W, H); rg.globalCompositeOperation = 'destination-out'; rg.drawImage(big, 0, d, W, H);
+  rg.globalCompositeOperation = 'source-in'; rg.fillStyle = '#fff7e6'; rg.fillRect(0, 0, W, H);
+  ctx.globalAlpha = rim; ctx.drawImage(rc, 0, 0); ctx.globalAlpha = 1;
+}
+
+// The unit card portrait (docs/character-design.md §5): head and shoulders, three-quarter turn toward the key light, eye level.
+export const BUST = { W: 320, H: 400, yaw: Math.PI / 2 + 0.6, elev: 0.06, span: 0.62, crown: 0.26 };
+
+/**
+ * Camera for a bust: `head` (the head bone's base, model space) centred across, `crown` m above it just under the top
+ * edge, `span` m of the figure down from there filling the height (a raised weapon or antenna never moves the frame).
+ * → renderMesh options { yaw, S, W, H, px, py, view, L }
+ */
+export function bustFrame(head, { W, H, yaw, elev, span, crown } = BUST) {
+  const view = viewFor(0, elev), c = Math.cos(yaw), s = Math.sin(yaw), S = (H * 0.94) / span;
+  const [X, Y, Z] = [head[0], -head[1], head[2]], wx = X * c - Y * s, wy = X * s + Y * c;
+  return { yaw, S, W, H, px: W / 2 - (view.a1 * wx + view.a2 * wy) * S, py: H * 0.04 - (view.b1 * wx + view.b2 * wy - view.b3 * (Z + crown)) * S, view, L: lightFor(0) };
+}
+
+/** The bust baked at 2× and scaled to W × H on a transparent canvas (the card puts it on the faction plate). makeCanvas(w, h) → canvas */
+export function bakeBust(mesh, head, makeCanvas, o = BUST) {
+  const f = bustFrame(head, o), { img, BW, BH } = renderMesh(mesh, { ...f, ss: 2 });
+  const big = makeCanvas(BW, BH), canvas = makeCanvas(f.W, f.H);
+  big.getContext('2d').putImageData(new ImageData(img, BW, BH), 0, 0);
+  withRim(canvas.getContext('2d'), big, f.W, f.H, 0.32, 2, makeCanvas);
+  return canvas;
 }

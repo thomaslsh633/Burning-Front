@@ -99,3 +99,17 @@ export function casualtyFigure(unit, i, art, faction) {
   const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
   return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }
+
+/**
+ * The squad leader for the unit card portrait: the first member who is a soldier (a gun's crew chief), at full strength
+ * (dress, and the weapon he carries with no upgrades: memberWeapons) in the ready pose, or the first rest pose his weapon
+ * has a hold for; null if the squad has no soldier.
+ */
+export function leaderFigure(unit, units, art, faction) {
+  const i = unit.members.findIndex(m => soldierFor(art.infantry, faction, m.ebps));
+  if (i < 0) return null;
+  const w = memberWeapons({ ...unit, upgrades: [], members: unit.members.map(m => ({ ...m, hp: 1 })) }, units)[i];
+  const model = w ? weaponFor(art.arms, w) : null, cls = model ? art.arms.models[model].class : 'L';
+  return { member: i, slot: [0, 0], ...soldierFor(art.infantry, faction, unit.members[i].ebps), model, cls,
+    pose: ['ready', 'crouch', 'aim-stand'].find(n => holds(art.poses, n, cls)), variant: 0, frame: 0 };
+}

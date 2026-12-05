@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — squad leader portraits (2026-12-05)
+- Opening a unit card now shows a head-and-shoulders portrait of the squad leader, dressed and armed as on the map
+  (for a gun, its first crewman), on the card's plate with the side colour beneath it.
+
 ## rewrite — faster soldier drawing (2026-12-05)
 - A battle with soldiers opens about four times faster (test32: 0.9 s instead of 4.1 s), and the game no longer stalls
   when a squad shows a new pose: new poses are prepared a little each frame, and a soldier keeps his previous pose for
