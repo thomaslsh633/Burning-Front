@@ -110,17 +110,28 @@ export function tintOf(look, part, man) {
 }
 
 /**
+ * Vertex colour of body mesh m (not a garment): the texture colour times its tint (tintOf) and the part's `regions`
+ * scale, e.g. the hands darker than the palm-lit texture; blended by bone weight so no seam shows. → i => [r, g, b]
+ */
+export function partColour(fig, look, m, man) {
+  const tint = tintOf(look, m.part, man), R = look.parts[m.part]?.regions;
+  if (!tint) return i => [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]];
+  const sc = R?.length ? fig.bones.map(b => R.find(r => r.bones.some(p => b.name.startsWith(p)))?.scale ?? [1, 1, 1]) : null;
+  return i => [0, 1, 2].map(c => { let s = 1; if (sc) { s = 0; for (let t = 0; t < 4; t++) s += m.W[i * 4 + t] * sc[m.J[i * 4 + t]][c]; }
+    return Math.min(255, (m.C[i * 3 + c] * tint[c] * s) / 255); });
+}
+
+/**
  * The figure as a Mesh. look = data/art/body.json (parts: { spec, noise, dirt, tint }, build); man = manFor(…) or
- * omitted for the base man; pose as in poseBones. Skin tone and hair tints multiply the vertex colours (tintOf; the hair texture is
+ * omitted for the base man; pose as in poseBones. Skin tone, hair tints and region scales multiply the vertex colours (partColour; the hair texture is
  * grey); the whole figure scales to the man's height.
  */
 export function figureMesh(fig, look, { pose, man } = {}) {
   const M = new Mesh(), X = poseBones(fig, pose, look.build, man?.girth ?? 1), k = (man?.height ?? fig.height) / fig.height;
   for (const m of fig.meshes) {
     const p = look.parts[m.part] ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
-    const tint = tintOf(look, m.part, man);
     const { P, N } = skinMesh(fig, m, X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
-    const col = i => (tint ? [0, 1, 2].map(c => Math.min(255, (m.C[i * 3 + c] * tint[c]) / 255)) : [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]]);
+    const col = partColour(fig, look, m, man);
     for (let t = 0; t < m.I.length; t += 3) { const [a, b, c] = [m.I[t], m.I[t + 1], m.I[t + 2]]; M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), mat, col(a), col(b), col(c)); }
   }
   return M;

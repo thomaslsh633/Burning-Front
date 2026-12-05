@@ -14,7 +14,8 @@
 //   [--split <part>=<z>[,<z>…]]… (a garment's vertices above each height z m get their own k zones after the ones
 //     below: boot shaft vs foot, so the shaft can be a legging, a puttee or the boot itself; boots, trousers, jacket)
 //   [--fit <part>=<static.gltf>]… (an unrigged outfit, e.g. a whole soldier made for another body, in T-pose: stretched
-//     to the body's height and arm span, centred on it, each vertex taking the weights of the nearest body skin vertex)
+//     to the body's height and arm span, centred on it, sleeves centred on the arms, each vertex taking the weights
+//     of the nearest body skin vertex)
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng } from './lib/png.js';
@@ -117,6 +118,63 @@ const importStatic = (g, node, m, part) => {
   }
 };
 const box = (ms, c) => { let lo = Infinity, hi = -Infinity; for (const m of ms) for (let i = c; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i]); hi = Math.max(hi, m.P[i]); } return [lo, hi]; };
+// The bind pose is a T-pose (arms along ±y). A scaled garment's sleeves need not sit on the body's arms (the CC0 uniform's
+// wrists were 4-5 cm off the forearm, so the hand came out of the cuff's side). Every 4 cm along the arm, the sleeve's
+// box centre (x, z) in a 6 cm window is moved onto the bone line shoulder → elbow → wrist, eased in over 8 cm from the
+// shoulder joint. Only cloth within 12 cm of the bone line moves, so the jacket's sides below the armpit stay put.
+const armChain = s => ['upperarm_', 'lowerarm_', 'hand_'].map(n => n + s).every(n => boneIx.has(n))
+  ? ['upperarm_', 'lowerarm_', 'hand_'].map(n => toOurs(xf(W0[skin0.joints[boneIx.get(n + s)]], [0, 0, 0]))) : null;
+function centreSleeves(ms, REACH = 0.12) {
+  for (const s of ['l', 'r']) {
+    const J = armChain(s); if (!J) continue;
+    const side = Math.sign(J[2][1]), Y = J.map(p => p[1] * side);
+    const axis = y => { const i = y < Y[1] ? 0 : 1, t = Math.min(1, Math.max(0, (y - Y[i]) / (Y[i + 1] - Y[i]))); return [0, 2].map(c => J[i][c] + (J[i + 1][c] - J[i][c]) * t); };
+    const near = (y, x, z) => { const a = axis(y); return y > Y[0] && Math.abs(x - a[0]) < REACH && Math.abs(z - a[1]) < REACH; };
+    const ctl = [];
+    for (let yc = Y[0] + 0.04; yc <= Y[2]; yc += 0.04) {
+      const lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+      for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) { const y = m.P[q * 3 + 1] * side, v = [m.P[q * 3], m.P[q * 3 + 2]];
+        if (Math.abs(y - yc) > 0.03 || !near(y, v[0], v[1])) continue; for (const c of [0, 1]) { lo[c] = Math.min(lo[c], v[c]); hi[c] = Math.max(hi[c], v[c]); } }
+      if (lo[0] < Infinity) { const a = axis(yc), f = Math.min(1, (yc - Y[0]) / 0.08); ctl.push([yc, [0, 1].map(c => (a[c] - (lo[c] + hi[c]) / 2) * f)]); }
+    }
+    if (!ctl.length) continue;
+    const off = y => { if (y <= ctl[0][0]) return ctl[0][1].map(d => d * Math.max(0, (y - Y[0]) / (ctl[0][0] - Y[0]))); const i = ctl.findIndex(c => c[0] > y);
+      if (i < 0) return ctl.at(-1)[1]; const [y0, a] = ctl[i - 1], [y1, b] = ctl[i], t = (y - y0) / (y1 - y0); return a.map((d, c) => d + (b[c] - d) * t); };
+    for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) {
+      const y = m.P[q * 3 + 1] * side; if (!near(y, m.P[q * 3], m.P[q * 3 + 2])) continue;
+      const d = off(y); m.P[q * 3] += d[0]; m.P[q * 3 + 2] += d[1];
+    }
+  }
+}
+
+// The CC0 sleeves stop 2-3 cm short of the wrist joint, and the forearm skin there is hidden with the rest under the
+// sleeve, so one looked into an empty cuff: stretch each sleeve's forearm so the cuff reaches 5 mm past the wrist, then
+// flare its last 5 cm to clear the hand base (hand skin up to 3 cm past the wrist) by 6 mm. The garment's own hand,
+// further out, is left alone (outfits drop it). → v => where to look v's weights up: the cuff, now over the wrist where
+// the skin is all hand's, takes the forearm's 3 cm back, so it follows the forearm and is not dropped with the hands.
+function fitCuffs(skin, ms) {
+  const cuffs = [];
+  for (const s of ['l', 'r']) {
+    const J = armChain(s); if (!J) continue;
+    const side = Math.sign(J[2][1]), yw = J[2][1] * side, ye = J[1][1] * side, hand = boneIx.get('hand_' + s), Y = (m, q) => m.P[q * 3 + 1] * side;
+    let end = -Infinity; for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) { const y = Y(m, q); if (y > ye && y <= yw + 0.01) end = Math.max(end, y); }
+    const to = yw + 0.005;
+    cuffs.push([side, yw]);
+    if (end > ye && end < to) for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) { const y = Y(m, q); if (y >= ye && y <= end) m.P[q * 3 + 1] = (ye + ((y - ye) * (to - ye)) / (end - ye)) * side; }
+    const P = [];
+    for (const m of skin) for (let q = 0; q < m.P.length / 3; q++) { const y = Y(m, q);
+      if (y >= yw - 0.01 && y <= yw + 0.03 && m.J.slice(q * 4, q * 4 + 4).some((j, t) => j === hand && m.W[q * 4 + t] > 0.5)) P.push([m.P[q * 3], m.P[q * 3 + 2]]); }
+    if (!P.length) continue;
+    const c = [0, 1].map(i => P.reduce((a, v) => a + v[i], 0) / P.length), need = Math.max(...P.map(v => Math.hypot(v[0] - c[0], v[1] - c[1]))) + 0.006;
+    for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) {
+      const y = Y(m, q), f = Math.min(1, (y - (to - 0.05)) / 0.04); if (f <= 0 || y > to) continue;
+      const d = [m.P[q * 3] - c[0], m.P[q * 3 + 2] - c[1]], r = Math.hypot(...d); if (r >= need || r < 1e-6) continue;
+      const k = (r + (need - r) * f) / r; m.P[q * 3] = c[0] + d[0] * k; m.P[q * 3 + 2] = c[1] + d[1] * k;
+    }
+  }
+  return v => { for (const [side, yw] of cuffs) { const y = v[1] * side; if (y > yw - 0.03 && y <= yw + 0.006) return [v[0], (yw - 0.03) * side, v[2]]; } return v; };
+}
+
 function fitToBody(ms) {
   if (!ms.length) return;
   const skin = meshes.filter(m => m.fromBody && m.part === 'skin'), B = [0, 1, 2].map(c => box(skin, c)), F = [0, 1, 2].map(c => box(ms, c));
@@ -135,9 +193,12 @@ function fitToBody(ms) {
     return SP[best];
   };
   for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) {
-    const v = [0, 1, 2].map(c => m.P[q * 3 + c] * S[c] + O[c]);
-    m.P.splice(q * 3, 3, ...v); m.N.splice(q * 3, 3, m.N[q * 3] / S[0], m.N[q * 3 + 1] / S[1], m.N[q * 3 + 2] / S[2]);
-    const [, sm, sq] = nearest(v);
+    m.P.splice(q * 3, 3, ...[0, 1, 2].map(c => m.P[q * 3 + c] * S[c] + O[c])); m.N.splice(q * 3, 3, m.N[q * 3] / S[0], m.N[q * 3 + 1] / S[1], m.N[q * 3 + 2] / S[2]);
+  }
+  centreSleeves(ms);
+  const look = fitCuffs(skin, ms);
+  for (const m of ms) for (let q = 0; q < m.P.length / 3; q++) {
+    const [, sm, sq] = nearest(look(m.P.slice(q * 3, q * 3 + 3)));
     m.J.push(...sm.J.slice(sq * 4, sq * 4 + 4)); m.W.push(...sm.W.slice(sq * 4, sq * 4 + 4));
   }
 }

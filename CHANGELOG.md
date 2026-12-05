@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — hands come out of the sleeves (2026-12-05)
+- Sleeves now sit on the arms and reach the wrist, so each hand comes cleanly out of its cuff instead of beside it.
+- Hands are skin-toned like the face instead of reading as white gloves.
+
 ## rewrite — uniforms checked against photos of real ones (2026-12-05)
 - American and British jackets now end at the belt, as the real M41 jacket and battledress blouse do; the German and
   Afrikakorps tunics stay long.

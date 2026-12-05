@@ -1,5 +1,5 @@
 {
-  "about": "The soldier's body (D7-2, docs/character-plan.md §2, §9): which imported figure (data/art/figure/<figure>.json, made by tools/import-figure.js), its height (m), how each of its parts is shaded (spec: specular 0–1, noise: surface variation 0–1, dirt: ground dirt 0–1, tint: multiplies the vertex colour; the hair texture is grey; skin: base = the texture's mean face colour, tone = the face colour the base man ends up with, the texture scaled from one to the other), the build (per bone, without _l/_r: scale [along, lateral, depth] about its joint, turning the kit's heroic man into an average one, §9) and the variation between men (height ± m, girth ± fraction, skin tones (face colours, light: the US, British and German soldiers are white) and hair tints; one picked per man from his seed).",
+  "about": "The soldier's body (D7-2, docs/character-plan.md §2, §9): which imported figure (data/art/figure/<figure>.json, made by tools/import-figure.js), its height (m), how each of its parts is shaded (spec: specular 0–1, noise: surface variation 0–1, dirt: ground dirt 0–1, tint: multiplies the vertex colour; the hair texture is grey; skin: base = the texture's mean face colour, tone = the face colour the base man ends up with, the texture scaled from one to the other), the build (per bone, without _l/_r: scale [along, lateral, depth] about its joint, turning the kit's heroic man into an average one, §9) and the variation between men (height ± m, girth ± fraction, skin tones (face colours, light: the US, British and German soldiers are white) and hair tints; one picked per man from his seed). regions (per part): a colour scale for the bones whose names start with one of `bones`, blended by bone weight; the hands are darker so they read as skin, not white gloves (the texture's hands are 10 % lighter than its face and catch more light).",
   "figure": "male",
   "height": 1.75,
   "parts": {
@@ -15,6 +15,23 @@
         222,
         174,
         144
+      ],
+      "regions": [
+        {
+          "bones": [
+            "hand",
+            "thumb",
+            "index",
+            "middle",
+            "ring",
+            "pinky"
+          ],
+          "scale": [
+            0.86,
+            0.8,
+            0.8
+          ]
+        }
       ]
     },
     "eyes": {

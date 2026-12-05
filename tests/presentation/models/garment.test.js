@@ -53,3 +53,20 @@ test('fitted uniform: every vertex took four weights summing to 1 from the body'
   const u = fig.meshes.find(m => m.part === 'uniform');
   for (let q = 0; q < u.P.length / 3; q++) assert.ok(Math.abs(u.W[q * 4] + u.W[q * 4 + 1] + u.W[q * 4 + 2] + u.W[q * 4 + 3] - 1) < 1e-6, `vertex ${q}`);
 });
+
+test('uniform sleeves (import --fit): each cuff reaches the wrist joint, is centred on the wrist (< 1.5 cm) and follows the forearm, so the hand comes out of it', () => {
+  const u = fig.meshes.find(m => m.part === 'uniform'), sk = fig.meshes.find(m => m.part === 'skin');
+  const centre = (m, ok) => { const lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+    for (let q = 0; q < m.P.length / 3; q++) if (ok(q)) [m.P[q * 3], m.P[q * 3 + 2]].forEach((v, c) => { lo[c] = Math.min(lo[c], v); hi[c] = Math.max(hi[c], v); });
+    return [0, 1].map(c => (lo[c] + hi[c]) / 2); };
+  for (const s of ['l', 'r']) {
+    const yw = fig.bones.find(b => b.name === `hand_${s}`).head[1], side = Math.sign(yw), fore = fig.bones.findIndex(b => b.name === `lowerarm_${s}`);
+    const y = (m, q) => (m.P[q * 3 + 1] - yw) * side, cuff = q => y(u, q) > -0.03 && y(u, q) <= 0.006;
+    const main = q => { let b = 0; for (let t = 1; t < 4; t++) if (u.W[q * 4 + t] > u.W[q * 4 + b]) b = t; return u.J[q * 4 + b]; };
+    const qs = Array.from({ length: u.P.length / 3 }, (_, q) => q).filter(cuff);
+    assert.ok(qs.length > 10 && qs.every(q => main(q) === fore), `${s}: the cuff hangs on the forearm`);
+    assert.ok(Math.max(...qs.map(q => y(u, q))) >= 0, `${s}: the sleeve reaches the wrist`);
+    const a = centre(u, cuff), b = centre(sk, q => Math.abs(y(sk, q)) < 0.01);
+    assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.015, `${s}: cuff ${a} vs wrist ${b}`);
+  }
+});

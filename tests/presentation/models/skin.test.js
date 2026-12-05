@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf } from '../../../src/presentation/models/index.js';
+import { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`);
@@ -55,6 +55,17 @@ test('tintOf: skin goes from the texture\'s face colour to the man\'s tone; hair
   assert.deepEqual(tintOf(look, 'skin').map((c, i) => (sk.base[i] * c) / 255).map(Math.round), sk.tone);
   assert.deepEqual(tintOf(look, 'hair', man), man.hair);
   assert.equal(tintOf(look, 'eyes', man), look.parts.eyes.tint);
+});
+
+test('partColour: a hand vertex takes the skin tint times the hands\' region scale, a face vertex the tint alone; eyes keep their own tint', () => {
+  const sk = fig.meshes.find(m => m.part === 'skin'), col = partColour(fig, look, sk), t = tintOf(look, 'skin'), sc = look.parts.skin.regions[0].scale;
+  const pure = b => { for (let q = 0; q < sk.W.length / 4; q++) if (sk.J[q * 4] === bone(b) && sk.W[q * 4] === 1) return q; return -1; };
+  const h = pure('hand_l'), f = pure('Head');
+  assert.ok(h >= 0 && f >= 0);
+  assert.deepEqual(col(h).map(Math.round), [0, 1, 2].map(c => Math.round(Math.min(255, (sk.C[h * 3 + c] * t[c] * sc[c]) / 255))));
+  assert.deepEqual(col(f).map(Math.round), [0, 1, 2].map(c => Math.round(Math.min(255, (sk.C[f * 3 + c] * t[c]) / 255))));
+  const ey = fig.meshes.find(m => m.part === 'eyes'), et = tintOf(look, 'eyes');
+  assert.deepEqual(partColour(fig, look, ey)(0), [0, 1, 2].map(c => (et ? Math.min(255, (ey.C[c] * et[c]) / 255) : ey.C[c])));
 });
 
 const near = (X, n) => X[bone(n)].h;

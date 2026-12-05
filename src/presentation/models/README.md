@@ -10,7 +10,7 @@
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`
 - soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
   it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`), vertex
-  colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`);
+  colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`; vertex colour with tint and region scale, e.g. darker hands: `partColour`);
   the build table there slims the kit's heroic man by bone scale, `manFor(look, seed)` varies height, girth, skin and
   hair per man, `solveLimb` is two-bone IK (hands and feet onto targets, the joint toward a pole)
 - garments (`garment.js`, D7-2d): `dressedMesh` dresses the figure in an outfit of `data/art/outfits.json`: CC0 garment

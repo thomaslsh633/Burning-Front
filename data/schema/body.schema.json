@@ -57,6 +57,37 @@
           },
           "tone": {
             "$ref": "#/$defs/Rgb"
+          },
+          "regions": {
+            "type": "array",
+            "description": "colour scale per body region (bones by name prefix), blended by bone weight",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                },
+                "scale": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "bones",
+                "scale"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "additionalProperties": false

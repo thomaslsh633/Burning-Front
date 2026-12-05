@@ -2,6 +2,21 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2d sleeves and hands)
+- **Fixed:** the hands came out of the side of the cuffs. Causes, all in the fitted CC0 uniform (`tools/import-figure.js
+  --fit`): its sleeves sat 3-5 cm off the arms (the fit only scaled and centred the whole garment); they stopped 2-3 cm
+  short of the wrist, and the forearm skin there is hidden under the sleeve, so one looked into an empty cuff; the hand
+  base is wider than the cuff. Now `centreSleeves` moves each sleeve onto the bone line (box centre every 4 cm, eased in
+  from the shoulder, only cloth within 12 cm of the arm) and `fitCuffs` stretches the forearm sleeve to 5 mm past the
+  wrist, flares the cuff 6 mm clear of the hand base and has the cuff take its weights from the forearm (over the wrist
+  the skin is all hand's, so the cuff would have been dropped with the uniform's own hands). Test: each cuff hangs on
+  the forearm, reaches the wrist and is centred on it within 1.5 cm.
+- **Fixed:** the hands read as white gloves: the texture's hands are 10 % lighter than its face and face the light.
+  `body.json` skin `regions` scales the hands' colour ([0.86, 0.8, 0.8], blended by bone weight; `partColour` in
+  `skin.js`, used by the bare and dressed figure). Rendered hands now (206,170,136) beside the face (180,148,121).
+- **Kept simple:** no new cuff geometry or texture detail; form and colour only (user).
+- **Next:** webbing per nation, chinstraps.
+
 ## 2026-12-05 (D7-2d uniforms checked against worn and museum photos)
 - **Compared:** our five outfits (front, 3/4, side) next to photos on Wikimedia Commons, kept in scratch: British BD
   mannequin, Torås fort (File:Norwegian Army Uniform WW2 Liberation 1940s-50s British battledress Web ammo pouches Beret

@@ -3,7 +3,7 @@
 // garment (cloth, leather, metal …) takes the outfit's colour times the vertex's own shade, so the painted folds stay.
 // Body skin a worn garment covers is dropped, so it never pokes through.
 import { Mesh } from './bake.js';
-import { poseBones, skinMesh, tintOf } from './skin.js';
+import { poseBones, skinMesh, partColour } from './skin.js';
 import { headgearShell } from './headgear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -30,10 +30,8 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man } = {}) {
     if (garment && !outfit.wear[m.part]) continue;
     const p = look.parts[m.part] ?? look.parts.cloth ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
     const { P, N } = skinMesh(fig, m, garment ? G : X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
-    const tint = garment ? null : tintOf(look, m.part, man);
     const zc = garment ? outfit.wear[m.part].map(hex) : null;
-    const col = garment ? i => zc[Math.min(m.Z[i], zc.length - 1)].map(c => Math.min(255, c * m.S[i]))
-      : tint ? i => [0, 1, 2].map(c => Math.min(255, (m.C[i * 3 + c] * tint[c]) / 255)) : i => [m.C[i * 3], m.C[i * 3 + 1], m.C[i * 3 + 2]];
+    const col = garment ? i => zc[Math.min(m.Z[i], zc.length - 1)].map(c => Math.min(255, c * m.S[i])) : partColour(fig, look, m, man);
     const drop = garment ? dropped(fig, m, [...(wardrobe.garments[m.part]?.drop ?? []), ...(outfit.drop?.[m.part] ?? [])]) : null;
     const hidden = m.K ? skinHidden(m, worn, covers, keeps) : drop ? i => drop[i] : () => false;
     for (let t = 0; t < m.I.length; t += 3) {
