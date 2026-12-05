@@ -58,7 +58,7 @@ which army it belongs to before anything else.
 | --- | --- | --- | --- | --- |
 | **Shape language** | rounded, relaxed, loose layers; bowl helmet; light pack | angular, tight, vertical; flared helmet skirt; gear hung on Y-straps | the Wehrmacht's angles bleached by sun; open collars, shorts, goggles | flat and square: wide flat helmet brim, square chest pouches, small square pack |
 | **Base helmet** | M1: deep bowl, narrow even rim, chinstrap often up over the brim | M40 Stahlhelm: flared skirt over ears and neck, low brow | M40 in sand paint, goggles on the brim; tropical visored cap | Mk II Brodie: shallow dome, wide flat brim |
-| **Uniform colour** | olive drab #5D5B3A jacket over lighter khaki trousers, canvas leggings lighter still | feldgrau #5E6355 tunic and trousers, near-black jackboots / ankle boots with gaiters | DAK tan #B49A64 to faded olive tunic, tan shorts / trousers, canvas-leather lace boots | khaki #8C7853 battledress (Italy), khaki drill #BFA676 shirt and shorts (desert), short anklets |
+| **Uniform colour** (§7) | light M41 jacket #7A7350 over darker OD trousers #5A5238, lighter canvas leggings | feldgrau #5E6355 tunic and trousers, near-black jackboots / ankle boots with gaiters | faded olive tunic #746C48 under a sand helmet, tan trousers / shorts, canvas-leather lace boots | olive-khaki battledress #605B44 over red-brown trousers #6A4A35 (Italy), khaki drill #BFA676 shirt and shorts (desert), short anklets |
 | **Accent** | brass buckles, sage webbing #8A9070 | black leather Y-straps and pouches, tan-ochre camo #A88A52 | rust-brown leather #7A4E32, sun-faded webbing | pale blancoed webbing, Caunter blue-grey #6F7B85 on gear |
 | **Back** | M1928 haversack with bedroll or entrenching tool | gas-mask canister (ribbed cylinder), mess kit, bread bag | canteens, gas-mask canister, rolled tent quarter | small square pack high on the back, shovel |
 | **Signature at T1** | bowl helmet + loose olive | flared helmet + dark grey | sand helmet / visored cap + tan | flat brim + khaki |
@@ -177,7 +177,79 @@ The same class reads the same in every army:
 
 ## 6. Data
 
-`data/art/outfits.json` (D7-2e) holds the garments, headgear, colours and kits named here; `data/art/infantry.json`
+`data/art/outfits.json` (D7-2e) holds the garments, headgear, colours (§7) and kits named here; `data/art/infantry.json`
 maps each entity to its outfit, kit and weapon, with `leader` for the squad leader's figure. Every squad id in §4 must
 have an entry (test). Changing a look is a data change; a new garment or item shape is a builder in
 `presentation/models/`.
+
+## 7. Colour codes (decided 2026-12-05)
+
+Base colours (albedo, the cloth under Bake Rig A's neutral key) for each outfit, as hex with CIE L* in brackets.
+
+**Sources:**
+- Helmets and tops are sampled from the coh3stats squad icons (31 squads).
+- Bottoms, legwear and boots are sampled from CoH3 character turnarounds:
+  - British sheet;
+  - Canadian and Indian;
+  - Gebirgsjäger;
+  - American rifleman.
+- Each value is the median of a hand-placed box. Lit renders read 3–8 L* darker in shade and warmer in key light. The
+  codes are those medians corrected to unlit cloth, then nudged so that two factions never share a top-and-bottom
+  pair.
+
+### 7.1 Outfits
+
+| Outfit | Used by | Helmet / headgear | Top | Bottom | Legwear | Boots |
+| --- | --- | --- | --- | --- | --- | --- |
+| US M41 | riflemen, assault, bazooka, officers, observers, scouts, snipers, crews, Brazilian (greener) | M1 olive drab #545A3A (37) | M41 jacket #7A7350 (48) | OD wool #5A5238 (35) | canvas leggings #7E7454 (49) | russet #4A3426 (24) |
+| US HBT | engineers, assault engineers | M1 #545A3A (37) | HBT green #5F6A45 (43) | HBT #5F6A45 (43) | leggings #7E7454 (49) | russet #4A3426 (24) |
+| US M42 | paratroopers, pathfinders, para crews | M2 #545A3A (37) | jump suit #8C7B58 (52) | jump suit #8C7B58 (52) | — | jump boots #5A3A26 (28) |
+| WH field grey | grenadiers, assault grenadiers, stormtroopers, pioneers, crews, coastal (greatcoat = top) | M40 #50544F (35) | feldgrau #5E6355 (41) | stone grey #565A4E (38) | gaiters #5A5A4A (38) | black #2B2A28 (17) |
+| WH splinter | panzergrenadiers, tank hunters, snipers | M40 #50544F (35) | smock #8A8460 (55), patches #5F6B45 / #6E5238 | #565A4E (38) | #5A5A4A (38) | #2B2A28 (17) |
+| WH Luftwaffe | Fallschirmjäger, Fallschirmpioneers | FJ blue-grey #5C676B (43) | smock #66695A (44) | blue-grey #4F5960 (37) | — | #2B2A28 (17) |
+| WH mountain | Jäger | M43 cap #3F3E33 (26) | dark green #3E4A3D (30) | #4D4C39 (32) | grey socks #8A8884 (57) | #2F2E2C (19) |
+| DAK tropical | panzergrenadiers, assault pgren, panzerjäger, crews | sand M40 #A8915E (61) | faded olive #746C48 (46) | tan #8A7854 (51) | — | canvas-leather #5C4430 (31) |
+| DAK shirt and shorts | panzerpioneers | rust M40 #7A5A3C (41) | shirt #8C8258 (54) | shorts #8A7854 (51) | socks #8A7854 (51) | #5C4430 (31) |
+| DAK Italian | Bersaglieri, Guastatori, Folgore, Cannone crews | desert M33 #9C7F5C (55); grey-green M33 #5F676C (43) | sahariana #8C7D58 (53) | grigio-verde #6B6A55 (44) | #6B6A55 (44) | #4A3A2C (26) |
+| DAK Kriegsmarine | Kriegsmarine infantry | navy cap #3C4552 (29) | navy #3C4552 (29) | navy #3C4552 (29) | — | #2B2A28 (17) |
+| UK battledress | Italy squads, Guards, sappers, commandos, crews | Brodie green #5F6341 (41) | BD olive-khaki #605B44 (39) | BD red-brown #6A4A35 (34) | anklets #8E8062 (54) | brown-black #45332B (23) |
+| UK khaki drill | desert squads, SAS, Australians, officers, crews | Brodie sand #A8946A (62) | KD shirt #BFA676 (69) | KD trousers / shorts #A08B66 (59) | anklets / hose tops #8E8062 (54) | #45332B (23) |
+| UK Canadian | Canadian heavy infantry | Brodie #5A5E42 (39) | Canadian BD #5A4E38 (34), jerkin #5A3E2A (31) | #54493A (32) | web gaiters #898161 (54) | #2F2B28 (18) |
+| UK Indian | Indian infantry | pagri #CFC5B3 (80) | drill #A8996F (64) | #A8996F (64) | #8E8062 (54) | #5A4636 (31) |
+| UK Gurkha | Gurkhas | Gurkha hat #6E5E40 (41) | blue-green shirt #657F74 (51) | KD #A08B66 (59) | #8E8062 (54) | #45332B (23) |
+
+Faction tells in colour:
+- **US:** a light jacket over dark trousers, plus the leggings band.
+- **British (Italy):** an olive top over red-brown trousers.
+- **Wehrmacht:** grey-green from head to foot, with black boots.
+- **DAK:** an olive top under a sand helmet.
+- **British (desert):** the lightest figures on the map.
+
+### 7.2 Gear, headgear and accents
+
+| Item | Code |
+| --- | --- |
+| US webbing / brass / russet leather | sage #8A9070, brass #B08D45, #6A4A30 |
+| German leather (Y-straps, pouches) / collar tabs | #2A2826 / bottle green #2F3B33 |
+| DAK webbing / leather | faded #9C8F6A / rust-brown #7A4E32 |
+| British webbing (blancoed) | #A49C78 |
+| Berets: black (tank crews, Polish), green (commandos, SSB), maroon (airborne) | #2C2C2E, #3F5A3A, #6E2430 |
+| Australian slouch hat | #8A7350 |
+| Bersaglieri plume | #1E1E1C |
+| Bright accents, one per figure (§2.5) | medic cross #B0302A on #E8E4DA; Ranger diamond #D9752E; officer / NCO helmet stripe #E8E4DA |
+
+### 7.3 Value check against the grounds (art-direction §2.1, §2.3)
+
+Each figure's mean lightness weights headgear 0.15, top 0.40, bottom 0.30, legwear 0.05 and boots 0.10. Most outfits
+fall between L* 37 and 49, against grounds of L* 51–65.
+
+Only two cases clear the 20 L* rule on cloth alone:
+- every outfit on Ardennes snow (L* 88);
+- the dark outfits (Jäger 30, Kriegsmarine 28, Canadian 33) on sand.
+
+Everything else depends on the baked rim, the contact shadow and the team plate. This is deliberate: uniforms are
+camouflage, and CoH3 makes the same trade. So **the rim and contact shadow are mandatory on every infantry sprite**,
+and gate 1 (greyscale value) is judged with them.
+
+The British khaki-drill and Indian outfits (mean L* 60–62) sit closest to sand (65). They get the −15 L* lower-body
+band (art-direction §2.4) and the lower-silhouette dark edge (§4.1).

@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — uniform colours (2026-12-05)
+- Every faction's uniforms now have fixed colours for helmet, top, trousers, leggings and boots (16 outfits, from US
+  M41 to the Gurkha shirt). They are taken from CoH3's squad portraits and character sheets. Uniforms blend with the
+  ground the way real ones do, so every soldier keeps the light rim and ground shadow that cut him out.
+
 ## rewrite — hand-built soldier figure dropped (2026-12-03)
 - The procedural soldier figure (body, face, poses) is removed; soldiers will use an existing rigged 3D human model instead.
   The bake engine and the tank models stay.

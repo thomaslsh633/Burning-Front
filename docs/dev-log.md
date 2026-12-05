@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2 uniform colour codes)
+- **Done:** `docs/character-design.md` §7 defines colour codes for 16 outfits:
+  - helmet, top, bottom, legwear and boots, as hex with L*;
+  - gear and accents.
+  Helmets and tops are sampled from 31 coh3stats squad icons. Bottoms and boots come from the CoH3 turnarounds (British,
+  Canadian / Indian, Gebirgsjäger, US rifleman). §3 faction table aligned; art-direction §2.4 points to it.
+- **Found:** a realistic uniform's mean is L* 37–49 against grounds of 51–65. It clears 20 L* only on snow, or for the
+  dark outfits on sand. The rim and contact shadow are therefore mandatory on every infantry sprite.
+- **Next:** D7-2b body import.
+- **Blocked:** nothing.
+
 ## 2026-12-05 (D7-2 character design; bone-scale trial)
 - User: retune the free body by bone scale first; bust portrait yes; plan each faction's and class's look from
   professional concept art, balancing realism and readability like CoH3. New `docs/character-design.md`: references

@@ -91,6 +91,8 @@ Side colour and faction identity are two different jobs:
   | Wehrmacht | feldgrau #5E6355, panzer grey #4F5459 | tan-ochre camo #A88A52 |
   | Afrikakorps | DAK tan #B49A64, vehicle sand #C2A671 | rust-brown #7A4E32 |
   | British Forces | khaki #8C7853 (Italy), khaki drill #BFA676 (desert) | Caunter blue-grey #6F7B85 |
+- Per-garment infantry colours (helmet, top, bottom, legwear, boots per outfit) are in `docs/character-design.md` §7;
+  the table above stays the faction family and the vehicle base.
 - Desert factions wear the ground's colour (DAK tan, khaki drill on sand). They must still pass §2.1: their sprites get a
   darker ambient occlusion band (−15 L*) on the lower body and the full rim (§4.1); the team plate does the rest.
 - No flags or antennas on vehicles (SPEC §9, v181, v183): faction marks appear on banners and cards, small on hulls.
