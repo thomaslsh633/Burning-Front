@@ -11,12 +11,15 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const neg = a => [-a[0], -a[1], -a[2]];
 
-/** A triangle mesh: positions, per-vertex normals and a material per triangle. */
+const NO_COLOUR = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
+
+/** A triangle mesh: positions, per-vertex normals, optional per-vertex colours (C, -1 = the material's) and a material per triangle. */
 export class Mesh {
-  constructor() { this.P = []; this.N = []; this.M = []; this.mats = []; }
+  constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.mats = []; }
   /** A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes cast shadows and AO) }. */
   mat(rgb, o) { this.mats.push({ c: rgb, spec: 0, dirt: 1, shadow: true, noise: 1, ...o }); return this.mats.length - 1; }
-  tri(a, b, c, na, nb, nc, m) { this.P.push(...a, ...b, ...c); this.N.push(...na, ...nb, ...nc); this.M.push(m); }
+  /** ca, cb, cc: optional vertex colours [r, g, b] (imported figures); without them the material's colour is used. */
+  tri(a, b, c, na, nb, nc, m, ca, cb, cc) { this.P.push(...a, ...b, ...c); this.N.push(...na, ...nb, ...nc); this.C.push(...(ca ? [...ca, ...cb, ...cc] : NO_COLOUR)); this.M.push(m); }
   /** A flat quad; its normal points away from `inside` (a point inside the solid). */
   quad(a, b, c, d, m, inside) {
     let n = nrm(cross(sub(b, a), sub(d, a)));
@@ -136,7 +139,8 @@ export function renderMesh(mesh, o) {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const sx = (lsx | 0) + dx, sy = (lsy | 0) + dy; cnt++; if (sx < 0 || sy < 0 || sx >= SW || sy >= SH || sm[sy * SW + sx] <= ld + bias) lit++; }
     const vis = m.recv === false ? 1 : lit / cnt, diff = ndl * vis, hemi = 0.5 + 0.5 * nz, ar = 0.30 + 0.26 * hemi, ag = 0.31 + 0.29 * hemi, ab = 0.32 + 0.36 * hemi;
     const f = 1 + ((vnoise(mX * 7, mY * 7, wz * 7) - 0.5) * 0.2 + (vnoise(mX * 23, mY * 23, wz * 23) - 0.5) * 0.12) * m.noise;
-    let r = m.c[0] * f, g = m.c[1] * f, b = m.c[2] * f;
+    const C = mesh.C, vc = C[i] >= 0;
+    let r = (vc ? w0 * C[i] + w1 * C[i + 3] + w2 * C[i + 6] : m.c[0]) * f, g = (vc ? w0 * C[i + 1] + w1 * C[i + 4] + w2 * C[i + 7] : m.c[1]) * f, b = (vc ? w0 * C[i + 2] + w1 * C[i + 5] + w2 * C[i + 8] : m.c[2]) * f;
     const dirt = Math.max(0, Math.min(1, (0.95 - wz) / 0.95)) * 0.42 * m.dirt;
     r += (92 - r) * dirt; g += (78 - g) * dirt; b += (60 - b) * dirt;
     const sp = m.spec ? Math.pow(Math.max(0, nx * Hh[0] + ny * Hh[1] + nz * Hh[2]), 28) * m.spec * vis : 0, o4 = k * 4;

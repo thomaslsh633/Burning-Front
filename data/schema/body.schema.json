@@ -1,0 +1,22 @@
+{
+  "about": "data/art/body.json: the soldier's body and the shading of its parts (src/presentation/models/skin.js).",
+  "$defs": {
+    "Rgb": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+    "Unit": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "type": "object",
+  "properties": {
+    "about": { "type": "string" },
+    "figure": { "type": "string" },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "spec": { "$ref": "#/$defs/Unit" }, "noise": { "$ref": "#/$defs/Unit" }, "dirt": { "$ref": "#/$defs/Unit" }, "tint": { "$ref": "#/$defs/Rgb" } },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["figure", "parts"]
+}

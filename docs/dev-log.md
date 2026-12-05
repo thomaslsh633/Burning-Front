@@ -2,6 +2,21 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2b body import)
+- **Done:** `tools/import-figure.js`, a glTF to `data/art/figure/male.json` importer (0.89 MB). It imports the Quaternius
+  Superhero_Male with Hair_Buzzed, which together give:
+  - 65 bones with rest heads and rotations;
+  - 8,949 vertices with 4 weights each;
+  - vertex colours sampled from the skin, eye and hair textures (PNG decoder in `tools/lib/png.js`);
+  - a height of 1.75 m.
+
+  `Mesh` takes optional vertex colours. `presentation/models/skin.js` does linear-blend skinning
+  (`poseBones`, `skinMesh`, `figureMesh`). Part shading is in `data/art/body.json` (+ schema). Licence file sits beside
+  the figure. Bind pose reproduces the import within 1 mm (test). The mesh builds in 49 ms; a 560 px view renders in
+  ~100 ms.
+- **Next:** D7-2c build (bone-scale table into body.json), neck, IK, per-man variation.
+- **Blocked:** nothing.
+
 ## 2026-12-05 (D7-2 uniform colour codes)
 - **Done:** `docs/character-design.md` §7 defines colour codes for 16 outfits:
   - helmet, top, bottom, legwear and boots, as hex with L*;

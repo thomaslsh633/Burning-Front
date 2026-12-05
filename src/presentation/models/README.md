@@ -8,18 +8,21 @@
   map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`
-- soldiers (D7-2b): not yet; the hand-built procedural figure was dropped (user, 2026-12-03) in favour of an existing
-  rigged human model (docs/character-plan.md)
+- soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
+  it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`), vertex
+  colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }`
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
+- `poseBones(fig, pose)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, pose)` (pose: bone name → 3×3 world rotation)
 
 ## Not built
-- the rest of the pose set and weapon anchors (D7-2c), small arms (D7-2d), outfits and gear (D7-2e), figures on the
-  map (D7-2f), other vehicle classes and v214's vehicle models (after D7-2)
+- build (bone scale), IK and per-man variation (D7-2c), garments (D7-2d), headgear, gear and class kits (D7-2e), poses
+  (D7-2f), small arms (D7-2g), figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
+  classes and v214's vehicle models (after D7-2)
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

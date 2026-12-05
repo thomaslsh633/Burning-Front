@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the soldier's body (2026-12-05)
+- Soldiers now start from a free (CC0) rigged 3D man in place of the hand-built figure. He is 1.75 m tall, with real
+  eyes, brows and short hair, and his skin colours are taken from the model's own textures. He is not on the map yet:
+  clothing, helmets, gear and poses come next.
+
 ## rewrite — uniform colours (2026-12-05)
 - Every faction's uniforms now have fixed colours for helmet, top, trousers, leggings and boots (16 outfits, from US
   M41 to the Gurkha shirt). They are taken from CoH3's squad portraits and character sheets. Uniforms blend with the

@@ -1,0 +1,8 @@
+data/art/figure/male.json is converted by tools/import-figure.js from Quaternius's
+"Universal Base Characters" (Standard, free version): Superhero_Male_FullBody.gltf with its
+T_Superhero_Male_Ligh.png skin texture, plus the Hair_Buzzed.gltf hairstyle.
+Only geometry, weights and texture colours sampled per vertex are kept.
+
+Source: https://quaternius.com (Models by @Quaternius)
+License: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/

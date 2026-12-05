@@ -1,0 +1,10 @@
+{
+  "about": "The soldier's body (D7-2, docs/character-plan.md §2, §9): which imported figure (data/art/figure/<figure>.json, made by tools/import-figure.js) and how each of its parts is shaded: spec (specular 0–1), noise (surface variation 0–1), dirt (ground dirt 0–1), tint (multiplies the vertex colour; the hair texture is grey).",
+  "figure": "male",
+  "parts": {
+    "skin": { "spec": 0.12, "noise": 0.15 },
+    "eyes": { "spec": 0.5, "noise": 0 },
+    "brows": { "noise": 0.2, "tint": [72, 54, 40] },
+    "hair": { "noise": 0.4, "tint": [84, 64, 46] }
+  }
+}
