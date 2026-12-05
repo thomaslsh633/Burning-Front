@@ -34,7 +34,7 @@
   draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction)` a fallen man
 
 ## Public API (`index.js`)
-- `createModels(art, makeCanvas, units)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
+- `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
 - `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `casualtyFigure(unit, member, art, faction)`;
   `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k })
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`

@@ -73,7 +73,7 @@ const variantOf = (poses, name, cls, unit, i) => { const vs = variantsOf(poses, 
 const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ?? d.frames?.[0]?.hold; return !h || cls in h; };
 
 /**
- * The figures of a squad: [{ slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
+ * The figures of a squad: [{ member (index), slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
  * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some
  * stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit data's faction key; act as in
  * poseOf (a cycle's frame from how far along the step or throw). While the squad throws, its first living man after the
@@ -90,12 +90,12 @@ export function squadFigures(unit, units, art, faction, act = {}) {
     const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
     const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
     const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
-    return { slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
+    return { member: i, slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
   });
 }
 
 /** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
 export function casualtyFigure(unit, i, art, faction) {
   const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
-  return dress && { slot: formation(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
+  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }

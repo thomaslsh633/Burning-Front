@@ -68,6 +68,7 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
       if (!done && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });
     }
     view.draw(ctx, store.getState(), c.ui(), data, c.highlights(), fx());
+    if (models.pending() && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });   // soldier looks still to bake
     canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
   }
   return {

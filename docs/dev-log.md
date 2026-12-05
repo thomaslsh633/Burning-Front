@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2h frame budget on test32)
+- **Done:** `tools/greybox/fps.js` now reports the worst frame and the load to the first frame with the soldier count.
+  First run: load 4.1 s for 11 squads / 53 soldiers (0.5 s without figures). Bake costs: the ground shadow drew one canvas
+  path per triangle (~1.7 s of it in Chromium) → rasterised with the bake engine's own `raster` into a mask grown 1 px;
+  `Mesh.tri` and the bounds / shadow-map loops no longer spread or allocate per vertex. Then a per-frame bake budget in
+  `createModels` (8 ms, at least one look a frame; `startFrame()` from the renderer, `pending()` keeps the board
+  redrawing; a man keeps his last look until his new one is baked). Now: load 0.8–0.9 s, steady p95 1.7 ms (×1),
+  6.6–9.1 ms (CPU ×4), worst measured frame 21 ms.
+- **Not yet:** a single new look still costs ~30–80 ms in one frame (×4 on a phone); a lighter figure for the map (fewer
+  than the 19.5k triangles) would cut it; not checked on a real phone.
+- **Next:** D7-2i portraits, or team-weapon crews with the team-weapon models.
+
 ## 2026-12-05 (D7-2h formations by size, missing poses)
 - **Done:** `wedge` → `formation(n, seed)`: a shape per squad size (1–4 from a table, larger a wedge or staggered line),
   picked by unit id, with seeded spacing, turn and jitter, then relaxed so men stay 0.8 m apart, within 2.6 m of the

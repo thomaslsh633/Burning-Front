@@ -38,7 +38,7 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
   globalThis.Path2D ??= class {};   // banner icons (browser API)
   const ctx = new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
   const drawn = [];
-  const models = { has: sq => sq === 'sherman_us', draw: (c, u, faction, x, y, o) => drawn.push({ id: u.id, faction, angle: o.angle, turret: o.turret }) };
+  const models = { startFrame() {}, has: sq => sq === 'sherman_us', draw: (c, u, faction, x, y, o) => drawn.push({ id: u.id, faction, angle: o.angle, turret: o.turret }) };
   const view = createRenderer(22, { yaw: 45, models });
   view.fit(s.map.cols, s.map.rows);
   view.draw(ctx, s, { selected: null }, data);

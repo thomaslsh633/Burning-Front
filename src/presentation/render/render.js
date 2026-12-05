@@ -197,6 +197,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const ghostUnits = (fx?.ghosts ?? []).map(g => g.unit).filter(g => !state.units[g.id]);
       const units = [...Object.values(state.units), ...ghostUnits].filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id))
         .map(u => ({ u, at: place(u) })).sort((a, b) => a.at.ground.y - b.at.ground.y);
+      models?.startFrame();   // soldier looks are baked within a budget per frame (D7-2h)
       for (const f of fx?.fallen ?? []) {   // casualties lie where they fell, under the living (D7-2h)
         const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
         models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch });

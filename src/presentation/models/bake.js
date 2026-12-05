@@ -11,7 +11,6 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const neg = a => [-a[0], -a[1], -a[2]];
 
-const NO_COLOUR = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
 
 /** A triangle mesh: positions, per-vertex normals, optional per-vertex colours (C, -1 = the material's) and a material per triangle. */
 export class Mesh {
@@ -19,7 +18,12 @@ export class Mesh {
   /** A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes cast shadows and AO) }. */
   mat(rgb, o) { this.mats.push({ c: rgb, spec: 0, dirt: 1, shadow: true, noise: 1, ...o }); return this.mats.length - 1; }
   /** ca, cb, cc: optional vertex colours [r, g, b] (imported figures); without them the material's colour is used. */
-  tri(a, b, c, na, nb, nc, m, ca, cb, cc) { this.P.push(...a, ...b, ...c); this.N.push(...na, ...nb, ...nc); this.C.push(...(ca ? [...ca, ...cb, ...cc] : NO_COLOUR)); this.M.push(m); }
+  tri(a, b, c, na, nb, nc, m, ca, cb, cc) {   // plain pushes: spreading is the slowest part of building a figure
+    const { P, N, C } = this;
+    P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); N.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
+    if (ca) C.push(ca[0], ca[1], ca[2], cb[0], cb[1], cb[2], cc[0], cc[1], cc[2]); else C.push(-1, -1, -1, -1, -1, -1, -1, -1, -1);
+    this.M.push(m);
+  }
   /** A flat quad; its normal points away from `inside` (a point inside the solid). */
   quad(a, b, c, d, m, inside) {
     let n = nrm(cross(sub(b, a), sub(d, a)));
@@ -113,9 +117,10 @@ export function renderMesh(mesh, o) {
   // shadow map, orthographic along the light
   const up = Math.abs(L[2]) > 0.95 ? [1, 0, 0] : [0, 0, 1], e1 = nrm(cross(L, up)), e2 = cross(L, e1), SL = new Float32Array(nt * 9);
   let mn1 = 1e9, mx1 = -1e9, mn2 = 1e9, mx2 = -1e9;
-  for (let v = 0; v < nt * 3; v++) { const p = [WP[v * 3], WP[v * 3 + 1], WP[v * 3 + 2]], a = dot(p, e1), b = dot(p, e2); mn1 = Math.min(mn1, a); mx1 = Math.max(mx1, a); mn2 = Math.min(mn2, b); mx2 = Math.max(mx2, b); }
+  const along = (i, e) => WP[i] * e[0] + WP[i + 1] * e[1] + WP[i + 2] * e[2];
+  for (let i = 0; i < nt * 9; i += 3) { const a = along(i, e1), b = along(i, e2); if (a < mn1) mn1 = a; if (a > mx1) mx1 = a; if (b < mn2) mn2 = b; if (b > mx2) mx2 = b; }
   const SW = Math.ceil((mx1 - mn1) * SB) + 4, SH = Math.ceil((mx2 - mn2) * SB) + 4;
-  for (let v = 0; v < nt * 3; v++) { const i = v * 3, p = [WP[i], WP[i + 1], WP[i + 2]]; SL[i] = (dot(p, e1) - mn1) * SB + 2; SL[i + 1] = (dot(p, e2) - mn2) * SB + 2; SL[i + 2] = dot(p, L); }
+  for (let i = 0; i < nt * 9; i += 3) { SL[i] = (along(i, e1) - mn1) * SB + 2; SL[i + 1] = (along(i, e2) - mn2) * SB + 2; SL[i + 2] = along(i, L); }
   const sm = new Float32Array(SW * SH).fill(-1e9);
   raster(SL, nt, SW, SH, sm, null);
   // shade: sky (hemisphere) + key light with 3×3 PCF shadows, material noise, dirt toward the ground, a soft specular
@@ -174,9 +179,10 @@ export function bakeSprite(mesh, { yaw, pitch, scale, makeCanvas, shadow = true,
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (let i = 0; i < mesh.P.length; i += 3) {   // bounds of the model and of its shadow on the ground
     const X = mesh.P[i], Y = -mesh.P[i + 1], Z = mesh.P[i + 2], wx = X * c - Y * s, wy = X * s + Y * c, q = Z / L[2];
-    for (const [ax, ay, az] of [[wx, wy, Z], [wx - L[0] * q, wy - L[1] * q, 0]]) {
+    for (let k = 0; k < 2; k++) {
+      const ax = k ? wx - L[0] * q : wx, ay = k ? wy - L[1] * q : wy, az = k ? 0 : Z;
       const sx = (view.a1 * ax + view.a2 * ay) * scale, sy = (view.b1 * ax + view.b2 * ay - view.b3 * az) * scale;
-      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
     }
   }
   const W = Math.ceil(x1 - x0) + 6, H = Math.ceil(y1 - y0) + 6, px = 3 - Math.floor(x0), py = 3 - Math.floor(y0);
@@ -184,16 +190,26 @@ export function bakeSprite(mesh, { yaw, pitch, scale, makeCanvas, shadow = true,
   const big = makeCanvas(BW, BH);
   big.getContext('2d').putImageData(new ImageData(img, BW, BH), 0, 0);
   const canvas = makeCanvas(W, H), ctx = canvas.getContext('2d');
-  if (shadow) {   // the casting triangles flattened onto the ground along the light, softened by a down- and up-scale
-    const sh = makeCanvas(W, H), sc = sh.getContext('2d');
-    sc.fillStyle = '#000'; sc.strokeStyle = '#000'; sc.lineJoin = 'round'; sc.lineWidth = 2.2;
-    const gx = (wx, wy) => (view.a1 * wx + view.a2 * wy) * scale + px, gy = (wx, wy) => (view.b1 * wx + view.b2 * wy) * scale + py;
+  if (shadow) {   // the casting triangles flattened onto the ground along the light (rasterised, grown 1 px), softened by a down- and up-scale
+    const SG = new Float32Array(nt * 9);
+    let n = 0;
     for (let t = 0; t < nt; t++) {
       if (!mesh.mats[mesh.M[t]].shadow) continue;
-      sc.beginPath();
-      for (let k = 0; k < 3; k++) { const i = t * 9 + k * 3, q = WP[i + 2] / L[2], X = WP[i] - L[0] * q, Y = WP[i + 1] - L[1] * q; sc[k ? 'lineTo' : 'moveTo'](gx(X, Y), gy(X, Y)); }
-      sc.closePath(); sc.fill(); sc.stroke();
+      for (let k = 0; k < 3; k++) {
+        const i = t * 9 + k * 3, q = WP[i + 2] / L[2], X = WP[i] - L[0] * q, Y = WP[i + 1] - L[1] * q, o = n * 9 + k * 3;
+        SG[o] = (view.a1 * X + view.a2 * Y) * scale + px; SG[o + 1] = (view.b1 * X + view.b2 * Y) * scale + py;
+      }
+      n++;
     }
+    const zb = new Float32Array(W * H).fill(-1e9), mask = new Uint8ClampedArray(W * H * 4);
+    raster(SG, n, W, H, zb, null);
+    const on = k => zb[k] > -1e8;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const k = y * W + x;
+      if (on(k) || (x > 0 && on(k - 1)) || (x < W - 1 && on(k + 1)) || (y > 0 && on(k - W)) || (y < H - 1 && on(k + W))) mask[k * 4 + 3] = 255;
+    }
+    const sh = makeCanvas(W, H);
+    sh.getContext('2d').putImageData(new ImageData(mask, W, H), 0, 0);
     const sm = makeCanvas(Math.max(1, W >> 2), Math.max(1, H >> 2)), smc = sm.getContext('2d');
     smc.imageSmoothingEnabled = true; smc.drawImage(sh, 0, 0, sm.width, sm.height);
     ctx.imageSmoothingEnabled = true; ctx.globalAlpha = 0.46; ctx.drawImage(sm, 0, 0, W, H); ctx.globalAlpha = 0.22; ctx.drawImage(sh, 0, 0); ctx.globalAlpha = 1;

@@ -88,7 +88,7 @@ test('createModels: a squad draws one baked figure per living member, baked once
   const canvas = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
   globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
   const ctx = { drawImage: () => blits++, set globalAlpha(v) {} };
-  const models = createModels(data.art, (w, h) => { baked++; return { ...canvas(), width: w, height: h }; }, data.units);
+  const models = createModels(data.art, (w, h) => { baked++; return { ...canvas(), width: w, height: h }; }, data.units, { budget: Infinity });
   assert.equal(models.has('riflemen_us'), true);
   const u = rifles(), draw = unit => { blits = 0; models.draw(ctx, unit, 'american', 0, 0, { angle: 100, scale: 5, pitch: 35 }); return blits; };
   assert.equal(draw(u), 6);
@@ -98,4 +98,20 @@ test('createModels: a squad draws one baked figure per living member, baked once
   blits = 0; models.drawFallen(ctx, kill(u, 2), 2, 'american', 0, 0, { angle: 100, scale: 5, pitch: 35 });
   assert.equal(blits, 1, 'one casualty figure');
   assert.equal(createModels(data.art, canvas).has('riflemen_us'), false, 'without unit data only vehicle models');
+});
+
+test('createModels: new soldier looks bake within the frame budget; a man keeps his last look until his new one is ready', () => {
+  let t = 0, blits = 0;
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const ctx = { drawImage: () => blits++, set globalAlpha(v) {} };
+  const models = createModels(data.art, canvas, data.units, { budget: 8, now: () => (t += 50) });   // every look takes 50 ms here
+  const u = rifles('b1'), frame = act => { blits = 0; models.startFrame(); models.draw(ctx, u, 'american', 0, 0, { angle: 0, scale: 5, pitch: 35, act }); return blits; };
+  const first = frame();
+  assert.ok(first >= 1 && first < 6 && models.pending(), `first frame: one new look baked, ${first} men shown`);
+  let n = 0;
+  while (models.pending() && n < 20) { frame(); n++; }
+  assert.equal(frame(), 6, 'all six once their looks are baked');
+  assert.equal(frame({ fire: true }), 6, 'aiming looks not baked yet: every man still shown in his last look');
+  assert.ok(models.pending());
 });

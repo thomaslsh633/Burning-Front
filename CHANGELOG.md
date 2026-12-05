@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — faster soldier drawing (2026-12-05)
+- A battle with soldiers opens about four times faster (test32: 0.9 s instead of 4.1 s), and the game no longer stalls
+  when a squad shows a new pose: new poses are prepared a little each frame, and a soldier keeps his previous pose for
+  a moment until the new one is ready.
+
 ## rewrite — squads spread out naturally and use every pose (2026-12-05)
 - A squad's layout now depends on how many men it has: a pair, a triangle or echelon, a diamond or box, a wedge or
   a staggered line, with uneven spacing and a slight turn, so no two squads stand quite alike.

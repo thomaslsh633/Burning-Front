@@ -23,8 +23,11 @@ const cached = (map, cap, k, make) => {
  * one figure per living member (D7-2h; without it only vehicle models). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha, act (a squad's poseOf act) }
  * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y).
+ * Soldier looks are baked within a time budget per frame (`budget` ms by `now()`, at least one look a frame): startFrame()
+ * opens a frame; a man whose new look is not baked yet keeps his last one (or waits, the first time), and pending() says
+ * another frame is needed to finish them.
  */
-export function createModels(art, makeCanvas, units) {
+export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now() } = {}) {
   const bySquad = {};
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
   const meshes = new Map(), frames = new Map();
@@ -40,23 +43,32 @@ export function createModels(art, makeCanvas, units) {
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
-  const figMeshes = new Map(), figFrames = new Map();
-  /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }. */
-  const figure = (f, dir, pitch) => {
-    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
-    return cached(figFrames, FIGURE_FRAMES, `${mk}|${dir}|${pitch}`, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => {
+  const figMeshes = new Map(), figFrames = new Map(), last = new Map();
+  let spent = 0, baked = 0, deferred = false;
+  /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }; over the frame's budget his last shown look, or null. */
+  const figure = (f, dir, pitch, who) => {
+    const mk = [f.outfit, f.kit.join('+'), f.cap ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|'), fk = `${mk}|${dir}|${pitch}`;
+    if (!figFrames.has(fk) && baked && spent >= budget) { deferred = true; return last.get(who) ?? null; }
+    const t0 = now(), had = figFrames.has(fk);
+    const fr = cached(figFrames, FIGURE_FRAMES, fk, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => {
       const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
       const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap });
       if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
       return M;
     }), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas }));
+    if (!had) { baked++; spent += now() - t0; }
+    last.delete(who); last.set(who, fr);   // per man: what he showed last (most recent last, capped like the frames)
+    if (last.size > FIGURE_FRAMES) last.delete(last.keys().next().value);
+    return fr;
   };
   const isSquad = sbps => !!units && !!art.figure && units.sbps[sbps]?.kind === 'squad';
   return {
+    startFrame() { spent = 0; baked = 0; deferred = false; },
+    pending: () => deferred,
     has: sbps => sbps in bySquad || isSquad(sbps),
     /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act }) {
-      if (!(unit.sbps in bySquad)) return drawFigures(ctx, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha });
+      if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha });
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       ctx.globalAlpha = alpha;
@@ -69,15 +81,18 @@ export function createModels(art, makeCanvas, units) {
     },
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1 }) {
       const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction);
-      if (f) drawFigures(ctx, [f], x, y, { angle, scale, pitch, alpha });
+      if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
     },
   };
   /** Each figure at its formation slot turned with the unit (model y is left: the map's y is its negative), back to front. */
-  function drawFigures(ctx, figs, x, y, { angle, scale, pitch, alpha }) {
+  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha }) {
     const k = scale / BAKE, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), dir = ((Math.round(angle / 45) % 8) + 8) % 8;
     const placed = figs.map(f => { const [X, Y] = [f.slot[0], -f.slot[1]]; return { f, sx: x + (X * c - Y * s) * scale, sy: y + (X * s + Y * c) * sp * scale }; });
     ctx.globalAlpha = alpha;
-    for (const { f, sx, sy } of placed.sort((a, b) => a.sy - b.sy)) { const fr = figure(f, dir, pitch); ctx.drawImage(fr.canvas, sx - fr.ox * k, sy - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k); }
+    for (const { f, sx, sy } of placed.sort((a, b) => a.sy - b.sy)) {
+      const fr = figure(f, dir, pitch, `${id}|${f.member}`);
+      if (fr) ctx.drawImage(fr.canvas, sx - fr.ox * k, sy - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k);
+    }
     ctx.globalAlpha = 1;
   }
 }
