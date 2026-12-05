@@ -32,19 +32,40 @@ export function memberWeapons(unit, units) {
   return unit.members.map(m => (alive(m) ? given[i++] ?? units.ebps[m.ebps]?.weapons?.find(w => w.slot === 'main')?.weapon ?? null : null));
 }
 
-/** Pose name from the unit's state: pinned men lie in cover, suppressed men crouch, the rest stand ready. */
-export const poseOf = unit => ({ PINNED: 'prone-cover', SUPPRESSED: 'crouch' })[unit.fsm.morale] ?? 'ready';
+/**
+ * Poses to try, best first, from the unit's state and what it is doing now (act: { fire: true } while its shot flies,
+ * { move: k } along a step): firing men aim (kneeling when suppressed, prone when pinned), moving men walk, pinned men lie
+ * in cover, suppressed men crouch, the rest stand ready. A figure takes the first pose its weapon class has a hold for.
+ */
+export function poseOf(unit, act = {}) {
+  const m = unit.fsm.morale;
+  const rest = m === 'PINNED' ? ['prone-cover'] : m === 'SUPPRESSED' ? ['crouch'] : ['ready'];
+  if (act.fire) return [...(m === 'PINNED' ? ['aim-prone'] : m === 'SUPPRESSED' ? ['aim-kneel'] : ['aim-stand', 'hip-fire']), ...rest];
+  if (act.move !== undefined) return ['walk', ...rest];
+  return rest;
+}
+
+/** Does pose `name` of data/art/poses.json hold weapon class `cls` (or hold nothing)? */
+const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ?? d.frames?.[0]?.hold; return !h || cls in h; };
 
 /**
- * The figures of a squad: [{ slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose }],
- * one per living soldier member. units = data.units; art = data.art (infantry, arms); faction = the unit data's faction key.
+ * The figures of a squad: [{ slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
+ * frame }], one per living soldier member. units = data.units; art = data.art (infantry, arms, poses); faction = the unit
+ * data's faction key; act as in poseOf (a walk cycle's frame from how far along the step).
  */
-export function squadFigures(unit, units, art, faction) {
-  const slots = wedge(unit.members.length, unit.id), weapons = memberWeapons(unit, units), pose = poseOf(unit);
+export function squadFigures(unit, units, art, faction, act = {}) {
+  const slots = wedge(unit.members.length, unit.id), weapons = memberWeapons(unit, units), tries = poseOf(unit, act);
   return unit.members.flatMap((m, i) => {
     const dress = alive(m) && soldierFor(art.infantry, faction, m.ebps);
     if (!dress) return [];
-    const model = weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
-    return [{ slot: slots[i], ...dress, model, cls: model ? art.arms.models[model].class : 'L', pose }];
+    const model = weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'L';
+    const pose = tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
+    return [{ slot: slots[i], ...dress, model, cls, pose, frame: act.move !== undefined ? Math.floor(act.move * n) % n : 0 }];
   });
+}
+
+/** The casualty of member i where he fell: his slot and dress in the `dead` pose, unarmed; null if he is no soldier. */
+export function casualtyFigure(unit, i, art, faction) {
+  const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
+  return dress && { slot: wedge(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', frame: 0 };
 }

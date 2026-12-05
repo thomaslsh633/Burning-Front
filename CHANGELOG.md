@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers aim, walk and fall (2026-12-05)
+- Soldiers raise their rifles while their squad fires (kneeling when suppressed, lying down when pinned) and walk
+  when the squad moves. A man hit by a shot stays on his feet until the shot lands, then falls and is left lying
+  where he died; the last 60 casualties stay on the map.
+
 ## rewrite — soldiers on the map (2026-12-05)
 - Infantry squads now show as their soldiers instead of a disc: one man per living member in a loose wedge on the hex,
   each in his faction's uniform and kit, holding the weapon he actually fires (a BAR upgrade goes to one man). Lose a

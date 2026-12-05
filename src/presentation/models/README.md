@@ -26,12 +26,14 @@
   per living soldier at its formation slot, each look baked on demand at the nearest of 8 directions (least recently used
   dropped past 600 frames / 48 meshes)
 - squads (`squad.js`, D7-2h): `wedge(n, seed)` formation slots, `memberWeapons(unit, units)` the weapon each member
-  carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit)` pose from morale,
-  `squadFigures(unit, units, art, faction)` the figures to draw
+  carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit, act)` poses to try from morale and
+  what the squad does now (aim while firing, walk along a step), `squadFigures(unit, units, art, faction, act)` the figures to
+  draw, `casualtyFigure(unit, member, art, faction)` a fallen man
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
-- `wedge(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit)`, `squadFigures(unit, units, art, faction)`
+- `wedge(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `casualtyFigure(unit, member, art, faction)`;
+  `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { move: k })
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
@@ -40,7 +42,7 @@
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
-  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), event poses, team-weapon crews and casualty figures on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
+  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), team-weapon crews, throw poses and per-class formations on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 
 ## May import

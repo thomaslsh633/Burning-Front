@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2h event poses and casualties)
+- **Done:** `poseOf(unit, act)` gives poses to try (aim-stand / hip-fire, aim-kneel, aim-prone while the squad's shot
+  flies; walk with its frame from the step's progress); each figure takes the first its weapon class holds. Animator:
+  ModelKilled is queued (0 ms) after its shot, `frame().standing` keeps the man drawn until it plays, `frame().fallen`
+  keeps him lying at the hex and facing where he fell (moves earlier in the same command count; last 60); a destroyed
+  squad's ghost loses each man as he falls; `skip()` lays down the queued ones. Renderer draws the fallen under the units
+  (`createModels().drawFallen`, `casualtyFigure`).
+- **Not yet:** throw poses (ability events), weapons dropped by the fallen, casualties after reloading a save, fog over
+  enemy bodies; walk frames are baked when first seen (a hitch the first time a look walks); test32 frame budget in a browser.
+- **Next:** crews around team weapons with the team-weapon models (D7-3), or a warm-up bake at battle start.
+
 ## 2026-12-05 (D7-2h squads on the map, first slice)
 - **Done:** the figure art (`figure/male`, body, outfits, poses, small arms, infantry) loads with the game data
   (`services/data` `assembleGameData` → `data.art`). `presentation/models/squad.js`: seeded wedge slots, the weapon each

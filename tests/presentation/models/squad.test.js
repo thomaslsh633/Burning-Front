@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { wedge, memberWeapons, poseOf, squadFigures, createModels } from '../../../src/presentation/models/index.js';
+import { wedge, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), rifles = (id = 'u7') => createUnit({ id, team: 'blue', sbps: 'riflemen_us', pos: { q: 0, r: 0 } }, data);
 const kill = (u, i) => ({ ...u, members: u.members.map((m, k) => (k === i ? { ...m, hp: 0 } : m)) });
@@ -25,11 +25,27 @@ test('memberWeapons: a kit goes to the first living member, the rest carry their
   assert.deepEqual(memberWeapons(bar, data.units), [null, 'bar_riflemen_us', ...Array(4).fill('garand_rifleman_us')]);
 });
 
-test('poseOf: pinned lies in cover, suppressed crouches, otherwise ready', () => {
-  const u = rifles();
-  assert.equal(poseOf(u), 'ready');
-  assert.equal(poseOf({ ...u, fsm: { ...u.fsm, morale: 'SUPPRESSED' } }), 'crouch');
-  assert.equal(poseOf({ ...u, fsm: { ...u.fsm, morale: 'PINNED' } }), 'prone-cover');
+test('poseOf: firing men aim, moving men walk, pinned lie in cover, suppressed crouch, otherwise ready', () => {
+  const u = rifles(), as = morale => ({ ...u, fsm: { ...u.fsm, morale } });
+  assert.deepEqual(poseOf(u), ['ready']);
+  assert.deepEqual(poseOf(as('SUPPRESSED')), ['crouch']);
+  assert.deepEqual(poseOf(as('PINNED')), ['prone-cover']);
+  assert.deepEqual(poseOf(u, { fire: true }), ['aim-stand', 'hip-fire', 'ready']);
+  assert.deepEqual(poseOf(as('SUPPRESSED'), { fire: true }), ['aim-kneel', 'crouch']);
+  assert.deepEqual(poseOf(as('PINNED'), { fire: true }), ['aim-prone', 'prone-cover']);
+  assert.deepEqual(poseOf(u, { move: 0.3 }), ['walk', 'ready']);
+});
+
+test('squadFigures: each man takes the first pose his weapon has a hold for; a walk frame follows the step', () => {
+  const u = rifles(), pinned = { ...u, fsm: { ...u.fsm, morale: 'PINNED' }, upgrades: ['bar_rifleman_squad_us'] };
+  assert.deepEqual(squadFigures(u, data.units, data.art, 'american', { fire: true }).map(f => f.pose), Array(6).fill('aim-stand'));
+  assert.deepEqual(squadFigures(pinned, data.units, data.art, 'american', { fire: true }).map(f => f.pose), Array(6).fill('aim-prone'));
+  assert.deepEqual(squadFigures(u, data.units, data.art, 'american', { move: 0.6 }).map(f => [f.pose, f.frame])[1], ['walk', 2]);
+});
+
+test('casualtyFigure: the fallen man in his slot, dressed, unarmed, in the dead pose', () => {
+  const u = kill(rifles(), 2), f = casualtyFigure(u, 2, data.art, 'american');
+  assert.deepEqual([f.slot, f.outfit, f.model, f.pose], [wedge(6, u.id)[2], 'us_m41', null, 'dead']);
 });
 
 test('squadFigures: a rifle squad that loses a man shows one figure fewer, the others keep their slots', () => {
@@ -52,5 +68,7 @@ test('createModels: a squad draws one baked figure per living member, baked once
   const after = baked;
   assert.equal(draw(kill(u, 2)), 5);
   assert.equal(baked, after, 'nothing re-baked: the same looks at the same direction');
+  blits = 0; models.drawFallen(ctx, kill(u, 2), 2, 'american', 0, 0, { angle: 100, scale: 5, pitch: 35 });
+  assert.equal(blits, 1, 'one casualty figure');
   assert.equal(createModels(data.art, canvas).has('riflemen_us'), false, 'without unit data only vehicle models');
 });

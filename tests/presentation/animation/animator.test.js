@@ -40,3 +40,21 @@ test('one volley (a Fired per weapon) is one shot', () => {
   a.step(380);
   assert.equal(a.frame().shot.unit, 'u3', 'another shooter: its own shot');
 });
+
+test('a killed man stands until his ModelKilled plays, then lies where he fell; a destroyed squad\'s ghost loses him too', () => {
+  const a = createAnimator(), m = hp => ({ ebps: 'e', hp });
+  const before = { units: { u2: { id: 'u2', pos: H(5, 5), facing: 2, members: [m(80), m(80)] }, u3: { id: 'u3', pos: H(1, 1), facing: 0, members: [m(80)] } } };
+  a.push([{ type: 'Fired', unit: 'u1', target: 'u2', hits: 1 }, { type: 'ModelKilled', unit: 'u2', member: 1 },
+    { type: 'Moved', unit: 'u3', from: H(1, 1), to: H(2, 1), facing: 1 }, { type: 'ModelKilled', unit: 'u3', member: 0 }, { type: 'UnitDestroyed', unit: 'u3' }], before);
+  assert.deepEqual(a.frame().standing, { u2: [1], u3: [0] });
+  assert.deepEqual(a.frame().fallen, []);
+  a.step(380);   // the shot lands: u2's man falls on u2's hex
+  assert.deepEqual(a.frame().standing, { u3: [0] });
+  assert.deepEqual(a.frame().fallen, [{ unit: before.units.u2, member: 1, hex: H(5, 5), facing: 2 }]);
+  a.step(170);   // u3 steps, then its last man falls on the hex it reached and its ghost shows no one left
+  assert.deepEqual(a.frame().fallen.at(-1), { unit: before.units.u3, member: 0, hex: H(2, 1), facing: 1 });
+  assert.deepEqual(a.frame().ghosts[0].unit.members, [m(0)]);
+  a.push([{ type: 'Fired', unit: 'u1', target: 'u2', hits: 1 }, { type: 'ModelKilled', unit: 'u2', member: 0 }], before);
+  a.skip();
+  assert.equal(a.frame().fallen.length, 3, 'skip lays down the casualties still queued');
+});

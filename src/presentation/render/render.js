@@ -197,12 +197,20 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const ghostUnits = (fx?.ghosts ?? []).map(g => g.unit).filter(g => !state.units[g.id]);
       const units = [...Object.values(state.units), ...ghostUnits].filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id))
         .map(u => ({ u, at: place(u) })).sort((a, b) => a.at.ground.y - b.at.ground.y);
+      for (const f of fx?.fallen ?? []) {   // casualties lie where they fell, under the living (D7-2h)
+        const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
+        models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch });
+      }
       for (const { u, at } of units) {
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
         ctx.globalAlpha = alpha;
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
-          models.draw(ctx, u, state.teams[u.team]?.faction, ground.x, ground.y, { angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
+          // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies and walks along a step
+          const standing = fx?.standing?.[u.id], step = fx?.pos[u.id];
+          const shown = standing ? { ...u, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;
+          const act = fx?.shot?.unit === u.id ? { fire: true } : step?.k > 0 ? { move: step.k } : undefined;
+          models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1) });
           ctx.globalAlpha = alpha;
           const ring = c => { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.8, size * 0.8 * squash, 0, 0, 2 * Math.PI); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); };
