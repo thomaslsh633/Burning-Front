@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — kit made of real pieces, game colours back (2026-12-05)
+- Kit is no longer plain boxes: a rifleman carries a haversack with its mess-tin pouch and a shovel hanging below, a
+  canteen on the hip and shoulder straps over the uniform; engineers add a satchel on a sling, anti-tank soldiers a bag
+  of three rockets, radio leaders a radio on its battery case with a whip antenna. Every faction uses the same pieces
+  in its own colours.
+- American and British battledress colours are back to the game palette (British trousers red-brown again).
+
 ## rewrite — soldiers carry their class kit (2026-12-05)
 - Riflemen carry a back pack, engineers a pack and a hip satchel, anti-tank soldiers a rocket bag, radio leaders a
   radio with its antenna; officers and partisans wear a soft cap instead of a helmet.

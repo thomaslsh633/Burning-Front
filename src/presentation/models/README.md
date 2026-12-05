@@ -17,7 +17,7 @@
   meshes imported with the body (a whole WWII soldier's uniform fitted onto the body, boots), each colour zone
   recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
   bones), the garment's own head, hands or feet left out; the outfit's helmet (`headgear.js`, D7-2e) is a shell turned
-  from front, side and back profiles traced from photos of the real helmet (`data/art/outfits.json` headgear), with a rim of real thickness, rigid on the head; a soft `cap` (officers, partisans) replaces it where the class says so; kit items (`gear` in outfits.json: pack, radio, rocket bag, satchel) are boxes rigid on a bone in the outfit's `paint`
+  from front, side and back profiles traced from photos of the real helmet (`data/art/outfits.json` headgear), with a rim of real thickness, rigid on the head; a soft `cap` (officers, partisans) replaces it where the class says so; kit items (`gear.js`; `gear` in outfits.json: pack, radio, rocket bag, satchel) place reusable `parts` (canteen, haversack, entrenching tool, shoulder straps, sling …), each a few shapes sized from the real item: rounded boxes (`roundBox`), turned solids (`lathe`) and straps pressed onto the uniform (`strapOn`), rigid on a bone in the outfit's `paint`
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction

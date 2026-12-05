@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2e kit from real pieces)
+- **Done (user feedback: no boxy clumps, model from real references, reuse common gear, colours are for the game):**
+  `presentation/models/gear.js` builds each kit item from reusable `parts` in `data/art/outfits.json`: rounded boxes,
+  lathes and straps pressed onto the uniform (mean cloth plane within 4 cm, smoothed). Sizes from the real items
+  (`source`): M1910 canteen 186 × 116 × 64 mm (Tempe History Museum), M1928 haversack 15.5 × 10.5 in with meat-can
+  pouch, M1910 shovel ~2 ft, SCR-300 battery case ~11 × 5 × 9 in and 33 in whip (Wikipedia), M6 rocket bag ~22 × 11 ×
+  5 in with 60 mm rockets. One set of parts serves every faction, in each outfit's `paint` (canvas, web, metal, wood;
+  web per docs/character-design.md §7.2). US M41 and UK BD colours restored to the §7 game palette (the photo pass had
+  replaced them). Tests: primitives (`gear.test.js`), back loads on the back, every soldier builds.
+- **Skipped:** nation-specific shapes (German A-frame, bread bag, British 37 pattern) — the same parts recoloured.
+- **Next:** the US lead (84 %), scatter-weapon accuracy, legacy maps' symmetry.
+
 ## 2026-12-05 (D7-2e essential class kits)
 - **Done:** class kits by rule for every produced soldier entity (`data/art/infantry.json` → `soldierFor` in
   `presentation/models/infantry.js`): faction outfit (KD for Africa / Indian UK, civilian for partisans), class kit

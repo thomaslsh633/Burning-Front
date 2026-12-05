@@ -71,16 +71,17 @@ test('uniform sleeves (import --fit): each cuff reaches the wrist joint, is cent
   }
 });
 
-test('gear: a kit adds its boxes (12 triangles each), back loads sit on the uniform\'s back, an unknown item fails', () => {
+test('gear: a kit adds its parts, back loads sit on the uniform\'s back, an unknown item fails', () => {
   const flat = { ...look, build: {} }, bare = dressedMesh(fig, flat, wardrobe, 'us_m41'), tris = M => M.P.length / 9;
-  assert.equal(tris(dressedMesh(fig, flat, wardrobe, 'us_m41', { kit: ['pack', 'satchel'] })) - tris(bare), 24);
+  assert.ok(tris(dressedMesh(fig, flat, wardrobe, 'us_m41', { kit: ['pack', 'satchel'] })) - tris(bare) > 500);
   assert.throws(() => dressedMesh(fig, flat, wardrobe, 'us_m41', { kit: ['nope'] }), /no gear nope/);
-  // back of the uniform at chest height: the most negative x of cloth near the spine
   const uni = fig.meshes.filter(m => m.zones !== undefined), sp = fig.bones.find(b => b.name === 'spine_03');
   for (const id of ['pack', 'radio', 'rocket_bag']) {
-    const b = wardrobe.gear[id].boxes[0], front = sp.head[0] + b.at[0] + b.size[0] / 2, z = sp.head[2] + b.at[2];
+    const pl = wardrobe.gear[id][0], sh = wardrobe.parts[pl.part].shapes[0];
+    const half = sh.box ? sh.box[0] / 2 : Math.max(...sh.lathe.map(p => p[0])) * (sh.squash?.[0] ?? 1);
+    const front = sp.head[0] + pl.at[0] + (sh.at?.[0] ?? 0) + half, z = sp.head[2] + pl.at[2];
     let back = 0;
-    for (const m of uni) for (let i = 0; i < m.P.length; i += 3) if (Math.abs(m.P[i + 2] - z) < 0.03 && Math.abs(m.P[i + 1] - b.at[1]) < 0.05) back = Math.min(back, m.P[i]);
+    for (const m of uni) for (let i = 0; i < m.P.length; i += 3) if (Math.abs(m.P[i + 2] - z) < 0.03 && Math.abs(m.P[i + 1]) < 0.05) back = Math.min(back, m.P[i]);
     assert.ok(front > back - 0.02 && front < back + 0.01, `${id}: front ${front.toFixed(3)} vs back ${back.toFixed(3)}`);
   }
 });

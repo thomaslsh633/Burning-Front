@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Cloth colours are sampled from white-balanced museum and worn photos (Wikimedia Commons, listed in docs/dev-log.md 2026-12-05). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). gear: class kit items, each a few boxes rigid on a bone (`at`: box centre from the bone head in bind space, `size` [x, y, z] m, `paint`: a key of the wearing outfit's `paint`: canvas, metal; `cap`: the colour of the soft cap a class wears instead of the helmet). Which soldier wears which outfit, kit and cap: data/art/infantry.json.",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Colours are the game palette of docs/character-design.md §7 (chosen for readability on the map, not taken from photos). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). parts: reusable kit pieces (src/presentation/models/gear.js), each a few shapes sized from the real item (`source`): `box` [x, y, z] m with edges rounded by `round`, `lathe` [[r, z], …] turned about z (top first) with `squash` [sx, sy], or `strap`: a bind-space path from the bone head pressed onto the uniform, `width` m; a shape sits at `at` (m) turned by `rot` (Euler degrees) in the part, `mirror` adds its left-right twin, `paint` is a key of the wearing outfit's `paint` (canvas, web, metal, wood) times `shade`. gear: class kit items, each a list of parts placed at `at` from a bone head (bind space, x forward, y left, z up) turned by `rot`; several kits share the same parts. `paint.cap`: the colour of the soft cap a class wears instead of the helmet. Which soldier wears which outfit, kit and cap: data/art/infantry.json.",
   "garments": {
     "uniform": {
       "zones": [
@@ -734,36 +734,36 @@
         "uniform": [
           "#DEAE90",
           "#3A2A1E",
-          "#7A6D57",
-          "#7A6D57",
-          "#6E624E",
-          "#625745",
+          "#7E7454",
+          "#7E7454",
+          "#71684C",
+          "#655D43",
           "#DEAE90",
           "#3A2A1E",
-          "#6E5D42",
-          "#6E5D42",
-          "#615238",
-          "#615238",
+          "#5A5238",
+          "#5A5238",
+          "#4F4831",
+          "#4F4831",
           "#DEAE90",
           "#3A2A1E",
-          "#6E5D42",
-          "#6E5D42",
-          "#615238",
-          "#615238",
+          "#5A5238",
+          "#5A5238",
+          "#4F4831",
+          "#4F4831",
           "#DEAE90",
-          "#96896A",
-          "#9A8566",
-          "#9A8566",
-          "#8A7759",
-          "#96896A"
+          "#8A9070",
+          "#7A7350",
+          "#7A7350",
+          "#6E6848",
+          "#8A9070"
         ],
         "boots": [
           "#4A3426",
-          "#3E2B20",
-          "#33241A",
-          "#7A6D57",
-          "#6E624E",
-          "#625745"
+          "#3F2C20",
+          "#34241B",
+          "#7E7454",
+          "#71684C",
+          "#655D43"
         ]
       },
       "drop": {
@@ -778,7 +778,9 @@
       },
       "paint": {
         "canvas": "#6E6A4A",
+        "web": "#8A9070",
         "metal": "#4B4C3C",
+        "wood": "#5A4430",
         "cap": "#545A3A"
       }
     },
@@ -817,8 +819,10 @@
         "colour": "#50544F"
       },
       "paint": {
-        "canvas": "#5E5D4C",
+        "canvas": "#6B5E45",
+        "web": "#2A2826",
         "metal": "#3A3B37",
+        "wood": "#5A4430",
         "cap": "#5E6355"
       }
     },
@@ -828,36 +832,36 @@
         "uniform": [
           "#DEAE90",
           "#3A2A1E",
-          "#957A44",
-          "#957A44",
-          "#85703F",
-          "#766236",
+          "#8E8062",
+          "#8E8062",
+          "#807358",
+          "#72664E",
           "#DEAE90",
           "#3A2A1E",
-          "#6E5F44",
-          "#6E5F44",
-          "#625439",
-          "#625439",
+          "#6A4A35",
+          "#6A4A35",
+          "#5D412F",
+          "#5D412F",
           "#DEAE90",
           "#3A2A1E",
-          "#6E5F44",
-          "#6E5F44",
-          "#625439",
-          "#625439",
+          "#6A4A35",
+          "#6A4A35",
+          "#5D412F",
+          "#5D412F",
           "#DEAE90",
-          "#8F7B57",
-          "#6E5F44",
-          "#6E5F44",
-          "#625439",
-          "#8F7B57"
+          "#A49C78",
+          "#605B44",
+          "#605B44",
+          "#56523D",
+          "#A49C78"
         ],
         "boots": [
-          "#2E2B27",
-          "#26231F",
-          "#1E1C19",
-          "#957A44",
-          "#85703F",
-          "#766236"
+          "#45332B",
+          "#3B2B25",
+          "#30241E",
+          "#8E8062",
+          "#807358",
+          "#72664E"
         ]
       },
       "drop": {
@@ -871,9 +875,11 @@
         "colour": "#5F6341"
       },
       "paint": {
-        "canvas": "#8F7B57",
+        "canvas": "#A49C78",
+        "web": "#A49C78",
         "metal": "#4C4C3E",
-        "cap": "#6E5F44"
+        "wood": "#5A4430",
+        "cap": "#605B44"
       }
     },
     "uk_kd": {
@@ -906,12 +912,12 @@
           "#A49C78"
         ],
         "boots": [
-          "#2E2B27",
-          "#26231F",
-          "#1E1C19",
+          "#45332B",
+          "#3B2B25",
+          "#30241E",
           "#8E8062",
-          "#7E7257",
-          "#6E634B"
+          "#807358",
+          "#72664E"
         ]
       },
       "drop": {
@@ -926,7 +932,9 @@
       },
       "paint": {
         "canvas": "#A49C78",
+        "web": "#A49C78",
         "metal": "#4C4C3E",
+        "wood": "#5A4430",
         "cap": "#BFA676"
       }
     },
@@ -979,8 +987,10 @@
         "colour": "#A8915E"
       },
       "paint": {
-        "canvas": "#9A8A62",
+        "canvas": "#9C8F6A",
+        "web": "#7A4E32",
         "metal": "#4A4A3C",
+        "wood": "#5A4430",
         "cap": "#746C48"
       }
     },
@@ -1020,99 +1030,773 @@
       },
       "paint": {
         "canvas": "#5C5040",
+        "web": "#3A2E24",
         "metal": "#3A3A36",
+        "wood": "#5A4430",
         "cap": "#2F2C29"
       }
     }
   },
   "gear": {
-    "pack": {
-      "name": "small pack high on the back (rifleman, engineer)",
-      "boxes": [
+    "pack": [
+      {
+        "part": "pack",
+        "bone": "spine_03",
+        "at": [
+          -0.205,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "etool",
+        "bone": "spine_03",
+        "at": [
+          -0.275,
+          0,
+          -0.2
+        ]
+      },
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      },
+      {
+        "part": "canteen",
+        "bone": "pelvis",
+        "at": [
+          -0.05,
+          -0.19,
+          0.005
+        ],
+        "rot": [
+          0,
+          0,
+          -110
+        ]
+      }
+    ],
+    "radio": [
+      {
+        "part": "radio",
+        "bone": "spine_03",
+        "at": [
+          -0.225,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      },
+      {
+        "part": "canteen",
+        "bone": "pelvis",
+        "at": [
+          -0.05,
+          -0.19,
+          0.005
+        ],
+        "rot": [
+          0,
+          0,
+          -110
+        ]
+      }
+    ],
+    "rocket_bag": [
+      {
+        "part": "rocket_bag",
+        "bone": "spine_03",
+        "at": [
+          -0.195,
+          0,
+          -0.03
+        ]
+      },
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      },
+      {
+        "part": "canteen",
+        "bone": "pelvis",
+        "at": [
+          -0.05,
+          -0.19,
+          0.005
+        ],
+        "rot": [
+          0,
+          0,
+          -110
+        ]
+      }
+    ],
+    "satchel": [
+      {
+        "part": "satchel",
+        "bone": "pelvis",
+        "at": [
+          -0.04,
+          0.2,
+          0.02
+        ],
+        "rot": [
+          0,
+          0,
+          110
+        ]
+      },
+      {
+        "part": "sling",
+        "bone": "spine_03"
+      }
+    ]
+  },
+  "parts": {
+    "canteen": {
+      "source": "M1910 canteen 186 × 116 × 64 mm (Tempe History Museum, emuseum.tempe.gov/objects/38420), in its felt cover; thin axis x",
+      "shapes": [
         {
-          "bone": "spine_03",
-          "at": [
-            -0.214,
-            0,
-            0.03
+          "lathe": [
+            [
+              0,
+              0.095
+            ],
+            [
+              0.035,
+              0.093
+            ],
+            [
+              0.055,
+              0.084
+            ],
+            [
+              0.063,
+              0.06
+            ],
+            [
+              0.063,
+              -0.07
+            ],
+            [
+              0.058,
+              -0.088
+            ],
+            [
+              0.04,
+              -0.095
+            ],
+            [
+              0,
+              -0.095
+            ]
           ],
-          "size": [
-            0.1,
-            0.25,
-            0.3
+          "squash": [
+            0.6,
+            1
           ],
           "paint": "canvas"
-        }
-      ]
-    },
-    "radio": {
-      "name": "back-pack radio with a whip antenna (radio leaders, observers)",
-      "boxes": [
-        {
-          "bone": "spine_03",
-          "at": [
-            -0.234,
-            0,
-            0.02
-          ],
-          "size": [
-            0.14,
-            0.3,
-            0.38
-          ],
-          "paint": "metal"
         },
         {
-          "bone": "spine_03",
-          "at": [
-            -0.22,
-            0.1,
-            0.61
-          ],
-          "size": [
-            0.016,
-            0.016,
-            0.8
+          "lathe": [
+            [
+              0,
+              0.118
+            ],
+            [
+              0.0112,
+              0.11679999999999999
+            ],
+            [
+              0.016,
+              0.11199999999999999
+            ],
+            [
+              0.016,
+              0.096
+            ],
+            [
+              0.0112,
+              0.0912
+            ],
+            [
+              0,
+              0.09
+            ]
           ],
           "paint": "metal"
         }
       ]
     },
-    "rocket_bag": {
-      "name": "tall rocket carrier on the back (AT teams)",
-      "boxes": [
+    "pack": {
+      "source": "M1928 haversack laced and packed 15.5 × 10.5 in (0.39 × 0.27 m), meat-can pouch 8 × 6.5 in on the flap; outer face −x",
+      "shapes": [
         {
-          "bone": "spine_03",
-          "at": [
-            -0.21,
-            0.03,
-            -0.04
+          "box": [
+            0.1,
+            0.27,
+            0.39
           ],
-          "size": [
-            0.12,
-            0.2,
-            0.55
-          ],
+          "round": 0.03,
           "paint": "canvas"
+        },
+        {
+          "box": [
+            0.11,
+            0.28,
+            0.09
+          ],
+          "round": 0.025,
+          "at": [
+            -0.004,
+            0,
+            0.165
+          ],
+          "paint": "canvas",
+          "shade": 0.9
+        },
+        {
+          "box": [
+            0.05,
+            0.2,
+            0.165
+          ],
+          "round": 0.02,
+          "at": [
+            -0.07,
+            0,
+            0.06
+          ],
+          "paint": "canvas",
+          "shade": 0.92
+        },
+        {
+          "box": [
+            0.014,
+            0.03,
+            0.2
+          ],
+          "round": 0.004,
+          "at": [
+            -0.053,
+            0.08,
+            -0.1
+          ],
+          "mirror": true,
+          "paint": "web"
+        }
+      ]
+    },
+    "etool": {
+      "source": "M1910 T-handle shovel, about 2 ft long, blade 6 in wide, in its cover (history.com, WWI objects); blade up, helve down",
+      "shapes": [
+        {
+          "box": [
+            0.03,
+            0.155,
+            0.2
+          ],
+          "round": 0.015,
+          "at": [
+            0,
+            0,
+            0.1
+          ],
+          "paint": "canvas",
+          "shade": 0.85
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0
+            ],
+            [
+              0.0112,
+              -0.002
+            ],
+            [
+              0.016,
+              -0.01
+            ],
+            [
+              0.016,
+              -0.31
+            ],
+            [
+              0.0112,
+              -0.318
+            ],
+            [
+              0,
+              -0.32
+            ]
+          ],
+          "paint": "wood"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.06
+            ],
+            [
+              0.0098,
+              0.057999999999999996
+            ],
+            [
+              0.014,
+              0.049999999999999996
+            ],
+            [
+              0.014,
+              -0.049999999999999996
+            ],
+            [
+              0.0098,
+              -0.057999999999999996
+            ],
+            [
+              0,
+              -0.06
+            ]
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ],
+          "at": [
+            0,
+            0,
+            -0.33
+          ],
+          "paint": "wood"
+        }
+      ]
+    },
+    "straps": {
+      "source": "shoulder straps, 2 in web (bind-space path from the spine_03 head over the left shoulder; mirror gives the right)",
+      "shapes": [
+        {
+          "strap": [
+            [
+              -0.16,
+              0.085,
+              0.16
+            ],
+            [
+              -0.1,
+              0.11,
+              0.22
+            ],
+            [
+              -0.03,
+              0.12,
+              0.24
+            ],
+            [
+              0.05,
+              0.11,
+              0.2
+            ],
+            [
+              0.09,
+              0.1,
+              0.1
+            ],
+            [
+              0.1,
+              0.095,
+              -0.03
+            ],
+            [
+              0.085,
+              0.09,
+              -0.2
+            ]
+          ],
+          "width": 0.045,
+          "mirror": true,
+          "paint": "web"
         }
       ]
     },
     "satchel": {
-      "name": "demolition satchel at the back of the right hip (engineers)",
-      "boxes": [
+      "source": "carried bag, about 10 × 8 × 3 in (M1936 field bag class); thin axis x, flap on +x",
+      "shapes": [
         {
-          "bone": "pelvis",
-          "at": [
-            -0.136,
-            -0.12,
-            0.03
-          ],
-          "size": [
+          "box": [
             0.08,
-            0.22,
-            0.18
+            0.25,
+            0.2
+          ],
+          "round": 0.025,
+          "paint": "canvas"
+        },
+        {
+          "box": [
+            0.03,
+            0.26,
+            0.13
+          ],
+          "round": 0.015,
+          "at": [
+            0.03,
+            0,
+            0.04
+          ],
+          "paint": "canvas",
+          "shade": 0.88
+        },
+        {
+          "box": [
+            0.012,
+            0.025,
+            0.05
+          ],
+          "round": 0.004,
+          "at": [
+            0.047,
+            0,
+            -0.02
+          ],
+          "paint": "web"
+        }
+      ]
+    },
+    "sling": {
+      "source": "satchel sling over the right shoulder (bind-space path from the spine_03 head)",
+      "shapes": [
+        {
+          "strap": [
+            [
+              0.02,
+              0.17,
+              -0.27
+            ],
+            [
+              0.12,
+              0.05,
+              -0.08
+            ],
+            [
+              0.11,
+              -0.08,
+              0.12
+            ],
+            [
+              0.02,
+              -0.12,
+              0.24
+            ],
+            [
+              -0.08,
+              -0.11,
+              0.2
+            ],
+            [
+              -0.15,
+              -0.02,
+              0.02
+            ],
+            [
+              -0.12,
+              0.14,
+              -0.26
+            ]
+          ],
+          "width": 0.035,
+          "paint": "web"
+        }
+      ]
+    },
+    "radio": {
+      "source": "SCR-300: BC-1000 set over the CS-128 battery case (about 11 × 5 × 9 in), whip AN-130 33 in (0.84 m) (en.wikipedia.org/wiki/SCR-300); outer face −x",
+      "shapes": [
+        {
+          "box": [
+            0.13,
+            0.28,
+            0.25
+          ],
+          "round": 0.015,
+          "at": [
+            0,
+            0,
+            0.11
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.125,
+            0.275,
+            0.2
+          ],
+          "round": 0.02,
+          "at": [
+            0.003,
+            0,
+            -0.12
           ],
           "paint": "canvas"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.03
+            ],
+            [
+              0.009099999999999999,
+              0.0292
+            ],
+            [
+              0.013,
+              0.026
+            ],
+            [
+              0.013,
+              0.004
+            ],
+            [
+              0.009099999999999999,
+              0.0008
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "at": [
+            0,
+            0.07,
+            0.235
+          ],
+          "paint": "metal",
+          "shade": 0.6
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.05
+            ],
+            [
+              0.0112,
+              0.0488
+            ],
+            [
+              0.016,
+              0.044000000000000004
+            ],
+            [
+              0.016,
+              0.006
+            ],
+            [
+              0.0112,
+              0.0012000000000000001
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "at": [
+            0,
+            -0.09,
+            0.235
+          ],
+          "paint": "metal",
+          "shade": 0.6
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.88
+            ],
+            [
+              0.003,
+              0.88
+            ],
+            [
+              0.004,
+              0.4
+            ],
+            [
+              0.006,
+              0.05
+            ],
+            [
+              0.006,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "at": [
+            0,
+            -0.09,
+            0.235
+          ],
+          "paint": "metal",
+          "shade": 0.5
+        }
+      ]
+    },
+    "rocket_bag": {
+      "source": "M6 rocket bag with three 2.36 in rockets (60 mm, 0.55 m), about 22 × 11 × 5 in full (ima-usa.com listing); outer face −x",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.28
+            ],
+            [
+              0.0329,
+              0.274
+            ],
+            [
+              0.047,
+              0.25
+            ],
+            [
+              0.047,
+              -0.25
+            ],
+            [
+              0.0329,
+              -0.274
+            ],
+            [
+              0,
+              -0.28
+            ]
+          ],
+          "squash": [
+            1.2,
+            1
+          ],
+          "at": [
+            -0.005,
+            -0.088,
+            0
+          ],
+          "paint": "canvas"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.28
+            ],
+            [
+              0.0329,
+              0.274
+            ],
+            [
+              0.047,
+              0.25
+            ],
+            [
+              0.047,
+              -0.25
+            ],
+            [
+              0.0329,
+              -0.274
+            ],
+            [
+              0,
+              -0.28
+            ]
+          ],
+          "squash": [
+            1.2,
+            1
+          ],
+          "at": [
+            -0.01,
+            0,
+            0
+          ],
+          "paint": "canvas"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.28
+            ],
+            [
+              0.0329,
+              0.274
+            ],
+            [
+              0.047,
+              0.25
+            ],
+            [
+              0.047,
+              -0.25
+            ],
+            [
+              0.0329,
+              -0.274
+            ],
+            [
+              0,
+              -0.28
+            ]
+          ],
+          "squash": [
+            1.2,
+            1
+          ],
+          "at": [
+            -0.005,
+            0.088,
+            0
+          ],
+          "paint": "canvas"
+        },
+        {
+          "box": [
+            0.13,
+            0.285,
+            0.13
+          ],
+          "round": 0.035,
+          "at": [
+            -0.005,
+            0,
+            0.21
+          ],
+          "paint": "canvas",
+          "shade": 0.88
+        },
+        {
+          "box": [
+            0.014,
+            0.03,
+            0.06
+          ],
+          "round": 0.004,
+          "at": [
+            -0.072,
+            0,
+            0.12
+          ],
+          "paint": "web"
         }
       ]
     }

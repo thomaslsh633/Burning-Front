@@ -5,6 +5,7 @@
 import { Mesh } from './bake.js';
 import { poseBones, skinMesh, partColour } from './skin.js';
 import { headgearShell } from './headgear.js';
+import { addGear } from './gear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] + R[r * 3 + 2] * v[2]);
@@ -13,7 +14,7 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
  * The figure dressed in outfit `id` of `wardrobe` (data/art/outfits.json: garments { zones, drop }, outfits { wear:
  * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
  * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
- * kit: gear ids of wardrobe.gear to carry; cap: a headgear shape worn instead of the outfit's helmet, in the outfit's
+ * kit: gear ids of wardrobe.gear to carry (gear.js); cap: a headgear shape worn instead of the outfit's helmet, in the outfit's
  * paint.cap (soldierFor in infantry.js gives both). → Mesh
  */
 export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap } = {}) {
@@ -45,24 +46,6 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap 
   if (hat) addHeadgear(M, fig, wardrobe, hat, G, k);
   for (const g of kit) addGear(M, fig, wardrobe, outfit, g, G, k);
   return M;
-}
-
-const FACES = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]];   // axis, sign
-/** A kit item: its boxes, each rigid on its bone (centre `at` from the bone head in bind space), in the outfit's paint. */
-function addGear(M, fig, wardrobe, outfit, id, G, k) {
-  const def = wardrobe.gear?.[id];
-  if (!def) throw new Error(`no gear ${id}`);
-  const mat = M.mat([128, 128, 128], { spec: 0.1, noise: 0.2, dirt: 0.2 });
-  for (const { bone, at, size, paint } of def.boxes) {
-    const b = fig.bones.findIndex(x => x.name === bone), c = outfit.paint?.[paint];
-    if (b < 0 || !c) throw new Error(`gear ${id}: no bone ${bone} or paint ${paint}`);
-    const { R, h } = G[b], col = hex(c), p = (a, s, u, w) => { const v = [0, 0, 0]; v[a] = s; v[(a + 1) % 3] = u; v[(a + 2) % 3] = w; return v; };
-    const world = v => rot(R, v.map((x, e) => at[e] + (x * size[e]) / 2)).map((d, e) => (h[e] + d) * k);
-    for (const [a, s] of FACES) {
-      const n = rot(R, p(a, s, 0, 0)), q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, w]) => world(p(a, s, u * s, w)));
-      M.tri(q[0], q[1], q[2], n, n, n, mat, col, col, col); M.tri(q[0], q[2], q[3], n, n, n, mat, col, col, col);
-    }
-  }
 }
 
 /** The outfit's helmet or cap: its shell tilted by `pitch` about the crown, at `at` from its bone's head (bind space), turned and moved with that bone. */
