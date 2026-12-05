@@ -24,7 +24,7 @@ reading the battlefield. `docs/art-direction.md` §2 (value and colour) and §4 
 
 The figure is real; the **choices** are made for the player.
 
-1. **Authentic kit only.** Nothing is invented for readability. From the real kit of a class we pick the item with the
+1. **Authentic kit only** — except the squad-type marks (§7.4, user decision 2026-12-05: in-game visibility over history). Otherwise nothing is invented for readability. From the real kit of a class we pick the item with the
    strongest silhouette and wear it the way soldiers did (gas-mask canister on the German back, the Bersaglieri plume,
    the Brodie's flat brim).
 2. **One silhouette marker per class, one secondary.** The primary marker is readable at the closest zoom (28 dp) and,
@@ -35,7 +35,7 @@ The figure is real; the **choices** are made for the player.
    colour, the marker and the rim.
 5. **Value structure:** helmet / head and shoulders lightest, lower body darker (−15 L* band in the desert, §2.4);
    webbing and leather one value step from the cloth; never more than **one bright accent** per figure (medic cross,
-   Ranger diamond, officer helmet stripe, red partisan scarf).
+   Ranger diamond, officer helmet stripe, red partisan scarf); on a special squad that accent is its mark (§7.4).
 6. **Weathering low, identity high:** dust and mud on boots, knees and trouser seats; sweat and dirt on faces in the
    portrait; the helmet top and the shoulders stay clean so the faction colour reads.
 7. **A squad of men, not clones:** height ±3 cm, build, face, skin tone, stubble, sleeves rolled or not, helmet
@@ -253,3 +253,16 @@ and gate 1 (greyscale value) is judged with them.
 
 The British khaki-drill and Indian outfits (mean L* 60–62) sit closest to sand (65). They get the −15 L* lower-body
 band (art-direction §2.4) and the lower-silhouette dark edge (§4.1).
+
+### 7.4 Squad-type marks (user decision 2026-12-05)
+
+Special squad types are told apart on the map by a **high-visibility colour on the helmet or cap and the armbands**
+(`data/art/infantry.json` `marks`, per sbps id; `dressedMesh` `mark`). In-game visibility takes priority over history.
+- Line squads have no mark: Riflemen (and assault riflemen), Grenadiers (and assault grenadiers), DAK Panzergrenadiers, Tommies.
+- Each colour comes from the squad's coh3stats icon where the icon has a feature of its own (Guards' blue scarf,
+  commando red beret, Luftwaffe blue-grey helmet, Ranger diamond, SAS badge …), boosted to chroma ≥ 48 and L* 48–70.
+  Squads whose icon shows nothing of its own (or a placeholder) get an assigned hue kept apart from the others in
+  their faction; `from` in the data says which.
+- Shared by role across factions: officers cream #EDE6D0, snipers green #3FA35A, tank hunters yellow #E8D83A.
+- The uniform keeps its faction colours (§7.1), so the faction still reads; the side colour stays on the plates.
+- Team-weapon crews have no mark (the gun tells them apart).

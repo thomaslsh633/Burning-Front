@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2j squad-type marks)
+- **Done:** user asked for high-visibility colours per special unit type, from the coh3stats icons, visibility over
+  history. 28 missing icons fetched by the `icon_name` in `data/source/coh3/sbps` (6 are CoH3 placeholders). A scratch
+  extractor (k-means in Lab, skin and the class symbol left out, scored by distance from the faction's line squad and
+  hue) found real features for about half; the rest are assigned hues, noted in `marks[…].from`. `dressedMesh` `mark`
+  (helmet / cap and armband zones), figures carry `mark`, the look key includes it. Sheet at both zooms on grass and sand.
+- **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
+  saboteurs' red) may need a second pass once it is known which squads meet in one match.
+
 ## 2026-12-05 (D7-2i portraits, first slice)
 - **Done:** `leaderFigure` (squad.js), `BUST` / `bustFrame` / `bakeBust` (bake.js; the frame comes from the Head bone so
   antennas and raised weapons do not shift it; the first try framed on the mesh top and lost the radio and AT squads),

@@ -43,7 +43,7 @@
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
-- `dressedMesh(fig, look, wardrobe, outfitId, { pose, man })`
+- `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark })` (mark: the squad type's colour on the helmet / cap and armbands; figures carry it from `data/art/infantry.json` `marks`)
 - `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `variantsOf(poses, name, cls)`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`
 
 ## Not built

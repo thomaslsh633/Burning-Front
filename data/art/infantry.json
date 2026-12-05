@@ -1,5 +1,5 @@
 {
-  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars.",
+  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks` (2026-12-05, user: in-game visibility over history): a high-visibility colour per special squad type (sbps id), worn on the helmet or cap and the armband; taken from the squad's coh3stats icon where it has a feature of its own, else assigned so hues stay apart within a faction; line squads have none.",
   "outfits": {
     "american": "us_m41",
     "german": "wh_m40",
@@ -58,5 +58,239 @@
         "pack"
       ]
     }
-  ]
+  ],
+  "marks": {
+    "captain_us": {
+      "colour": "#EDE6D0",
+      "from": "officer (icon: the white rank bars / stripe on the helmet)"
+    },
+    "captain_torch": {
+      "colour": "#EDE6D0",
+      "from": "officer (icon: the white rank bars / stripe on the helmet)"
+    },
+    "brazilian_lieutenant_us": {
+      "colour": "#EDE6D0",
+      "from": "officer (icon: the white rank bars / stripe on the helmet); no icon of its own"
+    },
+    "engineer_us": {
+      "colour": "#3B74D8",
+      "from": "icon: blue engineer castle patch"
+    },
+    "assault_engineer_us": {
+      "colour": "#E2C531",
+      "from": "icon: yellow helmet emblem"
+    },
+    "paratrooper_us": {
+      "colour": "#C8323C",
+      "from": "icon: red airborne shoulder patch"
+    },
+    "pathfinder_us": {
+      "colour": "#D94FA0",
+      "from": "assigned: airborne family, kept apart from the paratroopers"
+    },
+    "ranger_us": {
+      "colour": "#E0782E",
+      "from": "icon: orange Ranger diamond"
+    },
+    "ssf_commandos_us": {
+      "colour": "#8A2A3A",
+      "from": "icon: red-brown watch cap, darkened"
+    },
+    "stealth_ssf_commandos_torch": {
+      "colour": "#8A2A3A",
+      "from": "icon: red-brown watch cap, darkened"
+    },
+    "scout_us": {
+      "colour": "#9BD13A",
+      "from": "assigned: recon, lighter than the snipers"
+    },
+    "sniper_us": {
+      "colour": "#3FA35A",
+      "from": "icon: green head wrap (snipers green in every faction)"
+    },
+    "ssb_sniper_africa_us": {
+      "colour": "#3FA35A",
+      "from": "snipers green in every faction"
+    },
+    "bazooka_team_us": {
+      "colour": "#2FC0D8",
+      "from": "icon: blue-white 3rd Division stripes"
+    },
+    "infantry_assault_bazooka_team_us": {
+      "colour": "#2FC0D8",
+      "from": "icon: blue-white 3rd Division stripes"
+    },
+    "artillery_observers_us": {
+      "colour": "#8E5BD8",
+      "from": "assigned: no own feature in the icon"
+    },
+    "french_infantry_us": {
+      "colour": "#2BA89A",
+      "from": "assigned: the icon shows only a beige scarf"
+    },
+    "brazilian_infantry_us": {
+      "colour": "#F0A830",
+      "from": "assigned (shares the French icon): Brazilian gold"
+    },
+    "resistance_fighters_partisan": {
+      "colour": "#2D78E0",
+      "from": "icon: blue shirt"
+    },
+    "resistance_fighters_battlegroup_partisans": {
+      "colour": "#2D78E0",
+      "from": "icon: blue shirt"
+    },
+    "saboteurs_partisan": {
+      "colour": "#C8323C",
+      "from": "red partisan scarf (character-design §2)"
+    },
+    "saboteurs_battlegroup_partisan": {
+      "colour": "#C8323C",
+      "from": "red partisan scarf (character-design §2)"
+    },
+    "marksman_team_partisan": {
+      "colour": "#D2505F",
+      "from": "icon: red headscarf"
+    },
+    "fallschirmjagers_ger": {
+      "colour": "#4F9FD8",
+      "from": "icon: Luftwaffe blue-grey helmet"
+    },
+    "fallschirmpioneers_ger": {
+      "colour": "#2BC0C8",
+      "from": "icon: Luftwaffe blue-grey helmet, turned cyan to part from the Fallschirmjäger"
+    },
+    "jaeger_ger": {
+      "colour": "#4DB84A",
+      "from": "icon: green mountain cap"
+    },
+    "pioneer_ger": {
+      "colour": "#8E5BD8",
+      "from": "assigned: no own feature in the icon"
+    },
+    "sturmpioneer_ger": {
+      "colour": "#E07A2E",
+      "from": "icon: brown goggles"
+    },
+    "stormtrooper_ger": {
+      "colour": "#C8323C",
+      "from": "assigned: no own feature in the icon"
+    },
+    "sniper_ger": {
+      "colour": "#3FA35A",
+      "from": "icon: green camouflage hood (snipers green in every faction)"
+    },
+    "panzergrenadier_ger": {
+      "colour": "#E0609A",
+      "from": "assigned: no own feature in the icon"
+    },
+    "panzergrenadier_tankhunter_specialist_ger": {
+      "colour": "#E8D83A",
+      "from": "icon: yellow tank-hunter sign (tank hunters yellow in every faction)"
+    },
+    "guastatori_ger": {
+      "colour": "#E0A030",
+      "from": "assigned: the icon shows a dark gas mask"
+    },
+    "coastal_officer_ger": {
+      "colour": "#EDE6D0",
+      "from": "officer (icon: the white rank bars / stripe on the helmet)"
+    },
+    "coastal_reserves_ger": {
+      "colour": "#22B39A",
+      "from": "icon: teal-grey helmet"
+    },
+    "assault_panzergrenadier_ak": {
+      "colour": "#E07A2E",
+      "from": "icon: orange-sand helmet"
+    },
+    "bersaglieri_ak": {
+      "colour": "#4DB84A",
+      "from": "icon: green helmet badge"
+    },
+    "guastatori_ak": {
+      "colour": "#E0A030",
+      "from": "assigned: the icon shows a dark gas mask"
+    },
+    "panzerpioneer_ak": {
+      "colour": "#D9606A",
+      "from": "icon: red-brown goggles"
+    },
+    "panzerjaeger_inf_ak": {
+      "colour": "#E8D83A",
+      "from": "tank hunters yellow in every faction"
+    },
+    "kriegsmarine_infantry_ak": {
+      "colour": "#6F7FE0",
+      "from": "icon: navy blue"
+    },
+    "folgore_paratroopers_ak": {
+      "colour": "#4F9FD8",
+      "from": "assigned (placeholder icon): paratroopers sky blue like the Fallschirmjäger"
+    },
+    "guards_uk": {
+      "colour": "#2D8FE0",
+      "from": "icon: blue scarf"
+    },
+    "guards_africa_uk": {
+      "colour": "#2D8FE0",
+      "from": "icon: blue scarf"
+    },
+    "gurkhas_africa_uk": {
+      "colour": "#1FB5C8",
+      "from": "icon: blue-green shirt"
+    },
+    "commando_africa_uk": {
+      "colour": "#D02840",
+      "from": "icon: red beret"
+    },
+    "commando_lmg_africa_uk": {
+      "colour": "#D02840",
+      "from": "icon: red beret"
+    },
+    "ssb_africa_uk": {
+      "colour": "#E0A030",
+      "from": "assigned: sand head cloth"
+    },
+    "sas_africa_uk": {
+      "colour": "#9BD13A",
+      "from": "icon: lime-green SAS badge"
+    },
+    "sapper_uk": {
+      "colour": "#D94FA0",
+      "from": "icon: red-blue Royal Engineers patch"
+    },
+    "sapper_africa_uk": {
+      "colour": "#D94FA0",
+      "from": "icon: red-blue Royal Engineers patch"
+    },
+    "canadian_heavy_infantry_africa_uk": {
+      "colour": "#E07A2E",
+      "from": "icon: red patch, turned orange to part from the commandos"
+    },
+    "australian_light_infantry_africa_uk": {
+      "colour": "#4DB84A",
+      "from": "assigned: the icon shows an olive slouch hat"
+    },
+    "polish_lancer_africa_uk": {
+      "colour": "#8E5BD8",
+      "from": "icon: violet patch"
+    },
+    "indian_africa_uk": {
+      "colour": "#E8D83A",
+      "from": "assigned (placeholder icon)"
+    },
+    "officer_africa_uk": {
+      "colour": "#EDE6D0",
+      "from": "officer (icon: the white rank bars / stripe on the helmet); placeholder icon"
+    },
+    "sniper_africa_uk": {
+      "colour": "#3FA35A",
+      "from": "snipers green in every faction"
+    },
+    "ssb_sniper_africa_uk": {
+      "colour": "#3FA35A",
+      "from": "snipers green in every faction"
+    }
+  }
 }

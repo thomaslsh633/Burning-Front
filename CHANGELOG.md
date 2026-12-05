@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — special squads stand out by colour (2026-12-05)
+- Special squads now wear a bright colour on their helmets or caps and armbands, taken from their CoH3 icons where
+  possible: Guards blue, commandos red, Rangers orange, Fallschirmjäger sky blue, officers cream, snipers green, tank
+  hunters yellow, and so on. Line infantry keeps the plain faction look, so the specialists stand out at a glance.
+
 ## rewrite — squad leader portraits (2026-12-05)
 - Opening a unit card now shows a head-and-shoulders portrait of the squad leader, dressed and armed as on the map
   (for a gun, its first crewman), on the card's plate with the side colour beneath it.

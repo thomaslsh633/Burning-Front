@@ -15,9 +15,10 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
  * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
  * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
  * kit: gear ids of wardrobe.gear to carry (gear.js); cap: a headgear shape worn instead of the outfit's helmet, in the outfit's
- * paint.cap (soldierFor in infantry.js gives both). → Mesh
+ * paint.cap (soldierFor in infantry.js gives both); mark: the squad type's high-visibility colour (data/art/infantry.json
+ * marks), worn on the helmet or cap and on every armband zone of the garments. → Mesh
  */
-export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap } = {}) {
+export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap, mark } = {}) {
   const outfit = wardrobe.outfits[id];
   if (!outfit) throw new Error(`no outfit ${id}`);
   const M = new Mesh(), girth = man?.girth ?? 1, X = poseBones(fig, pose, look.build, girth), k = (man?.height ?? fig.height) / fig.height;
@@ -32,7 +33,7 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap 
     if (garment && !outfit.wear[m.part]) continue;
     const p = look.parts[m.part] ?? look.parts.cloth ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
     const { P, N } = skinMesh(fig, m, garment ? G : X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
-    const zc = garment ? outfit.wear[m.part].map(hex) : null;
+    const zc = garment ? outfit.wear[m.part].map((c, z) => hex(mark && /armband/.test(wardrobe.garments[m.part]?.zones?.[z]) ? mark : c)) : null;
     const col = garment ? i => zc[Math.min(m.Z[i], zc.length - 1)].map(c => Math.min(255, c * m.S[i])) : partColour(fig, look, m, man);
     const drop = garment ? dropped(fig, m, [...(wardrobe.garments[m.part]?.drop ?? []), ...(outfit.drop?.[m.part] ?? [])]) : null;
     const hidden = m.K ? skinHidden(m, worn, covers, keeps) : drop ? i => drop[i] : () => false;
@@ -42,7 +43,7 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap 
       M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), mat, col(a), col(b), col(c));
     }
   }
-  const hat = cap ? { shape: cap, colour: outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear;
+  const own = cap ? { shape: cap, colour: outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear, hat = own && mark ? { ...own, colour: mark } : own;
   if (hat) addHeadgear(M, fig, wardrobe, hat, G, k);
   for (const g of kit) addGear(M, fig, wardrobe, outfit, g, G, k);
   return M;

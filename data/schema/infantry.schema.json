@@ -62,6 +62,27 @@
     "leader": {
       "type": "string",
       "description": "regular expression: member entities that lead the squad (binoculars at rest)"
+    },
+    "marks": {
+      "type": "object",
+      "description": "special squad type (sbps id) \u2192 its high-visibility mark on the helmet / cap and armband",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "from": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "colour",
+          "from"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

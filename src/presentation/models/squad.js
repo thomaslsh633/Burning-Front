@@ -7,6 +7,9 @@ import { variantsOf } from './poses.js';
 
 const alive = m => m.hp > 0;
 
+/** The squad type's high-visibility colour (data/art/infantry.json marks), as a figure field: { mark } or nothing. */
+const markOf = (art, unit) => { const c = art.infantry.marks?.[unit.sbps]?.colour; return c ? { mark: c } : {}; };
+
 /** A number in [0, 1) from a string and an index: the same unit always gets the same jitter. */
 const hash = (s, i) => { let h = 2166136261 ^ i; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) % 10007) / 10007; };
 
@@ -73,7 +76,7 @@ const variantOf = (poses, name, cls, unit, i) => { const vs = variantsOf(poses, 
 const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ?? d.frames?.[0]?.hold; return !h || cls in h; };
 
 /**
- * The figures of a squad: [{ member (index), slot: [x, y] m, outfit, kit, cap?, model (small-arms id or null), cls (handling class), pose,
+ * The figures of a squad: [{ member (index), slot: [x, y] m, outfit, kit, cap?, mark? (the squad type's colour), model (small-arms id or null), cls (handling class), pose,
  * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some
  * stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit data's faction key; act as in
  * poseOf (a cycle's frame from how far along the step or throw). While the squad throws, its first living man after the
@@ -90,14 +93,14 @@ export function squadFigures(unit, units, art, faction, act = {}) {
     const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
     const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
     const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
-    return { member: i, slot: slots[i], ...dress, model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
+    return { member: i, slot: slots[i], ...dress, ...markOf(art, unit), model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
   });
 }
 
 /** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
 export function casualtyFigure(unit, i, art, faction) {
   const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
-  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
+  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }
 
 /**
@@ -110,6 +113,6 @@ export function leaderFigure(unit, units, art, faction) {
   if (i < 0) return null;
   const w = memberWeapons({ ...unit, upgrades: [], members: unit.members.map(m => ({ ...m, hp: 1 })) }, units)[i];
   const model = w ? weaponFor(art.arms, w) : null, cls = model ? art.arms.models[model].class : 'L';
-  return { member: i, slot: [0, 0], ...soldierFor(art.infantry, faction, unit.members[i].ebps), model, cls,
+  return { member: i, slot: [0, 0], ...soldierFor(art.infantry, faction, unit.members[i].ebps), ...markOf(art, unit), model, cls,
     pose: ['ready', 'crouch', 'aim-stand'].find(n => holds(art.poses, n, cls)), variant: 0, frame: 0 };
 }

@@ -85,3 +85,14 @@ test('gear: a kit adds its parts, back loads sit on the uniform\'s back, an unkn
     assert.ok(front > back - 0.02 && front < back + 0.01, `${id}: front ${front.toFixed(3)} vs back ${back.toFixed(3)}`);
   }
 });
+
+test('dressed: a mark colours the helmet, a cap worn instead and every armband zone; without one nothing is in it', () => {
+  const magenta = M => { let n = 0; for (let i = 0; i < M.C.length; i += 3) if (M.C[i] > 20 && M.C[i + 1] === 0 && Math.abs(M.C[i] - M.C[i + 2]) < 1e-6) n++; return n; };
+  const plain = dressedMesh(fig, look, wardrobe, 'us_m41'), marked = dressedMesh(fig, look, wardrobe, 'us_m41', { mark: '#FF00FF' });
+  assert.equal(magenta(plain), 0);
+  const helmetOnly = magenta(dressedMesh(fig, look, wardrobe, 'us_m41', { mark: '#FF00FF', cap: 'cap' }));
+  assert.ok(magenta(marked) > 300 && helmetOnly > 300, `${magenta(marked)} / ${helmetOnly} marked vertices`);
+  const armband = wardrobe.garments.uniform.zones.flatMap((z, i) => (/armband/.test(z) ? [i] : []));
+  const zoned = fig.meshes.filter(m => m.part === 'uniform').some(m => m.Z.some(z => armband.includes(z)));
+  assert.ok(zoned, 'the uniform has armband zones to colour');
+});

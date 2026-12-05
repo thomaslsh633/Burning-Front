@@ -140,3 +140,10 @@ test('bustFrame: head and shoulders fill the frame, the head centred across with
   assert.ok(Math.abs((crown[0] + crown.at(-1)) / 2 - W / 2) < W * 0.15, 'head centred across');
   assert.ok(rows[H - 1] > W * 0.6, 'shoulders and chest fill the bottom');
 });
+
+test('squadFigures: every man of a special squad wears its mark, line squads none', () => {
+  const ranger = createUnit({ id: 'r1', team: 'blue', sbps: 'ranger_us', pos: { q: 0, r: 0 } }, data);
+  assert.ok(squadFigures(ranger, data.units, data.art, 'american').every(f => f.mark === data.art.infantry.marks.ranger_us.colour));
+  assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => f.mark === undefined));
+  assert.equal(leaderFigure(ranger, data.units, data.art, 'american').mark, data.art.infantry.marks.ranger_us.colour);
+});

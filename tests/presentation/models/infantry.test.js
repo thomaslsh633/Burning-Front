@@ -33,3 +33,9 @@ test('every produced soldier entity is dressed: its outfit, kit and cap exist an
         }
   assert.ok(seen.size > 40, `${seen.size} soldiers`);
 });
+
+test('marks: each names a produced infantry squad with a colour and where it came from; the line squads stay plain', () => {
+  const units = read('generated/units.json'), infantry = new Set(Object.values(units.factions).flatMap(f => Object.keys(f.sbps?.infantry ?? {})));
+  for (const [id, m] of Object.entries(table.marks)) { assert.ok(infantry.has(id), id); assert.match(m.colour, /^#[0-9A-F]{6}$/); assert.ok(m.from, id); }
+  for (const id of ['riflemen_us', 'grenadier_ger', 'panzergrenadier_ak', 'tommy_uk', 'tommy_africa_uk']) assert.equal(table.marks[id], undefined, id);
+});
