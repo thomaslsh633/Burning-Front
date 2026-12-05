@@ -18,6 +18,8 @@ export function rotation(axis, a) {
   const [x, y, z] = nrm(axis), c = Math.cos(a), s = Math.sin(a), t = 1 - c;
   return [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c];
 }
+/** Rotation whose columns are the frame (f, p, f × p) of two directions, p made square to f. */
+const basis = (f, q) => { const a = nrm(f), b = nrm(sub(q, a.map(x => x * dot(q, a)))), c = cross(a, b); return [a[0], b[0], c[0], a[1], b[1], c[1], a[2], b[2], c[2]]; };
 /** The shortest rotation taking direction a onto direction b. */
 const between = (a, b) => { const u = nrm(a), v = nrm(b), ax = cross(u, v), s = Math.hypot(...ax); return s < 1e-9 ? I3 : rotation(ax, Math.atan2(s, dot(u, v))); };
 
@@ -85,16 +87,22 @@ export function skinMesh(fig, m, X) {
 
 /**
  * Two-bone IK: turn chain [root, mid, end] (e.g. upperarm_l, lowerarm_l, hand_l) so the end bone's head reaches
- * `target`, the mid joint bending toward `pole` (a direction). Out of reach: the limb points straight at it.
- * → a new pose with the root and mid rotations set.
+ * `target`, the mid joint bending toward `pole` (a direction). The joint is a hinge: the root is turned so that its
+ * bind-space `flex` direction (where the end moves when the joint bends: forward for an elbow) faces the bend, and the
+ * mid bone only bends about the hinge, so the limb never bends backward or sideways. Out of reach: the limb points
+ * straight at it. → a new pose with the root and mid rotations set.
  */
-export function solveLimb(fig, pose, chain, target, pole, build = {}, girth = 1) {
+export function solveLimb(fig, pose, chain, target, pole, build = {}, girth = 1, flex = [1, 0, 0]) {
   const ix = chain.map(n => fig.bones.findIndex(b => b.name === n)), X = poseBones(fig, pose, build, girth), [A, B, C] = ix.map(k => X[k].h);
   const l1 = Math.hypot(...sub(B, A)), l2 = Math.hypot(...sub(C, B)), d = Math.min(Math.max(Math.hypot(...sub(target, A)), Math.abs(l1 - l2) + 1e-6), l1 + l2 - 1e-6);
   const t = nrm(sub(target, A)), p = nrm(sub(pole, t.map(x => x * dot(pole, t)))), ca = (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
-  const B2 = A.map((x, i) => x + l1 * (ca * t[i] + sa * p[i]));
-  const Q1 = between(sub(B, A), sub(B2, A)), C1 = B2.map((x, i) => x + app3(Q1, sub(C, B))[i]), Q2 = between(sub(C1, B2), sub(target, B2));
-  const parentR = fig.bones[ix[0]].parent >= 0 ? X[fig.bones[ix[0]].parent].R : I3, Wa = mul3(Q1, X[ix[0]].R), Wb = mul3(Q2, mul3(Q1, X[ix[1]].R));
+  const B2 = A.map((x, i) => x + l1 * (ca * t[i] + sa * p[i])), C2 = B2.map((x, i) => x + l2 * nrm(sub(target, B2))[i]);
+  // the bones' rest directions (bind space, with the build) and the hinge's front, square to the root bone
+  const a0 = nrm(app3(tr3(X[ix[0]].R), sub(B, A))), a1 = nrm(app3(tr3(X[ix[1]].R), sub(C, B))), f0 = nrm(sub(flex, a0.map(x => x * dot(flex, a0))));
+  const U = nrm(sub(B2, A)), F = nrm(sub(C2, B2)), bend = sub(F, U.map(x => x * dot(F, U)));
+  const front = Math.hypot(...bend) > 1e-6 ? nrm(bend) : p.map(x => -x);   // straight limb: the elbow points to the pole, the front away from it
+  const Wa = mul3(basis(U, front), tr3(basis(a0, f0))), Wb = mul3(between(app3(Wa, a1), F), Wa);
+  const parentR = fig.bones[ix[0]].parent >= 0 ? X[fig.bones[ix[0]].parent].R : I3;
   return { ...pose, [chain[0]]: mul3(tr3(parentR), Wa), [chain[1]]: mul3(tr3(Wa), Wb) };
 }
 

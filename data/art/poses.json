@@ -121,6 +121,21 @@
         ]
       }
     },
+    "grenade": {
+      "source": "Mk 2 hand grenade, 114 × 59 mm (en.wikipedia.org/wiki/Mk_2_grenade)",
+      "length": [
+        -0.03,
+        0.03
+      ],
+      "radius": 0.03,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
     "detector": {
       "source": "SCR-625 mine detector, handle about 1.5 m with its search coil (en.wikipedia.org/wiki/SCR-625_mine_detector)",
       "length": [
@@ -1548,14 +1563,14 @@
           0
         ],
         "lowerarm_l": [
-          80,
           0,
-          0
+          0,
+          -100
         ],
         "lowerarm_r": [
-          -80,
           0,
-          0
+          0,
+          100
         ],
         "neck_01": [
           0,
@@ -2661,16 +2676,6 @@
               -14,
               -25
             ],
-            "upperarm_r": [
-              -50,
-              0,
-              -90
-            ],
-            "lowerarm_r": [
-              -90,
-              0,
-              0
-            ],
             "upperarm_l": [
               -90,
               -80,
@@ -2696,6 +2701,43 @@
               15,
               0
             ]
+          },
+          "hold": {
+            "U": {
+              "tool": "grenade",
+              "bone": "spine_03",
+              "at": [
+                -0.3,
+                -0.28,
+                0.33
+              ],
+              "aim": [
+                1,
+                0,
+                0
+              ],
+              "hands": {
+                "hand_r": {
+                  "on": "grip",
+                  "fingers": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "palm": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "curl": 80,
+                  "elbow": [
+                    0.2,
+                    -1,
+                    -0.2
+                  ]
+                }
+              }
+            }
           }
         },
         {
@@ -2704,16 +2746,6 @@
               0,
               10,
               15
-            ],
-            "upperarm_r": [
-              -25,
-              0,
-              85
-            ],
-            "lowerarm_r": [
-              -20,
-              0,
-              0
             ],
             "upperarm_l": [
               -90,
@@ -2740,6 +2772,43 @@
               25,
               0
             ]
+          },
+          "hold": {
+            "U": {
+              "tool": "grenade",
+              "bone": "spine_03",
+              "at": [
+                0.25,
+                -0.22,
+                0.45
+              ],
+              "aim": [
+                1,
+                0,
+                0
+              ],
+              "hands": {
+                "hand_r": {
+                  "on": "grip",
+                  "fingers": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "palm": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "curl": 80,
+                  "elbow": [
+                    0,
+                    -0.5,
+                    -1
+                  ]
+                }
+              }
+            }
           }
         },
         {
@@ -2748,16 +2817,6 @@
               0,
               25,
               25
-            ],
-            "upperarm_r": [
-              60,
-              0,
-              70
-            ],
-            "lowerarm_r": [
-              0,
-              0,
-              30
             ],
             "upperarm_l": [
               -90,
@@ -2784,6 +2843,43 @@
               30,
               0
             ]
+          },
+          "hold": {
+            "U": {
+              "tool": "grenade",
+              "bone": "spine_03",
+              "at": [
+                0.3,
+                0.02,
+                -0.2
+              ],
+              "aim": [
+                1,
+                0,
+                0
+              ],
+              "hands": {
+                "hand_r": {
+                  "on": "grip",
+                  "fingers": [
+                    1,
+                    0,
+                    -1
+                  ],
+                  "palm": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "curl": 80,
+                  "elbow": [
+                    0.3,
+                    -1,
+                    0
+                  ]
+                }
+              }
+            }
           }
         }
       ]
@@ -3430,12 +3526,12 @@
         "lowerarm_l": [
           0,
           0,
-          20
+          -20
         ],
         "lowerarm_r": [
           0,
           0,
-          -40
+          40
         ],
         "neck_01": [
           20,

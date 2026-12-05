@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — elbows bend the right way (2026-12-05)
+- Throwing a grenade no longer bends the arm backward: elbows and knees now bend only as real joints do, and the
+  thrower holds a grenade through the wind-up, release and follow-through.
+
 ## rewrite — soldiers walk, run, throw and work (2026-12-05)
 - New poses: a four-step walk and run (rifle at port arms, leaning in to run), a three-step grenade throw, kneeling
   work for building and repairing, an officer pointing, a scout with binoculars, an engineer sweeping for mines, a

@@ -69,3 +69,17 @@ test('poses: an unknown pose, class, bone or anchor fails', () => {
   bad2.poses.ready.hold.L.hands.hand_l.on = 'nowhere';
   assert.throws(() => poseFor(fig, bad2, 'ready', 'L'), /anchor nowhere/);
 });
+
+test('poses: elbows and knees are hinges: the forearm bends only forward, the calf only backward, never sideways', () => {
+  const app = (M, v) => [0, 1, 2].map(r => M[r * 3] * v[0] + M[r * 3 + 1] * v[1] + M[r * 3 + 2] * v[2]);
+  const rest = (a, b) => { const p = fig.bones[ix(a)].head, q = fig.bones[ix(b)].head, l = dist(p, q); return [0, 1, 2].map(i => (q[i] - p[i]) / l); };
+  const joints = [['lowerarm_l', 'hand_l', 1, 2], ['lowerarm_r', 'hand_r', 1, 2], ['calf_l', 'foot_l', -1, 1], ['calf_r', 'foot_r', -1, 1]];   // [bone, child, flex sign along x, sideways axis]
+  for (const pc of every) {
+    const { p } = posed(pc);
+    for (const [b, c, sign, side] of joints) {
+      const r = app(p.pose[b] ?? [1, 0, 0, 0, 1, 0, 0, 0, 1], rest(b, c));   // the bone's direction after its own bend, in its parent's rest frame
+      assert.ok(r[0] * sign > -0.05, `${pc}: ${b} bends the wrong way (${r.map(x => x.toFixed(2))})`);
+      assert.ok(Math.abs(r[side]) < 0.2, `${pc}: ${b} bends sideways (${r.map(x => x.toFixed(2))})`);
+    }
+  }
+});

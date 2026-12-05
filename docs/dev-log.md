@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2f elbows hinge)
+- **Done:** the grenade throw bent the arm backward (user): its forearm was set by hand about the wrong axis, and
+  `solveLimb` turned the forearm freely. `solveLimb` is now a hinge: the upper bone is turned so the joint's bind flex
+  direction faces the bend and the lower bone only bends about that axis. The throw puts the grenade (Mk 2 reference)
+  in the right hand by IK in all three frames; the dead and prone-cover forearms bend forward. New test: no elbow bends
+  backward or sideways and no knee forward, in every pose × class × frame.
+- **Next:** D7-2g small arms.
+
 ## 2026-12-05 (D7-2f motion and action poses)
 - **Done:** `poseFor` takes `frame` (a pose's `frames` lay body angles over its own and may replace its hold) and a
   hold's `tool` (a held reference other than the class weapon: M3 binoculars, SCR-625 mine detector). New in

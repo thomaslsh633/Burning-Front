@@ -12,7 +12,7 @@
   it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`; garments take the bones' length scale, not their girth), vertex
   colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`; vertex colour with tint and region scale, e.g. darker hands: `partColour`);
   the build table there slims the kit's heroic man by bone scale, `manFor(look, seed)` varies height, girth, skin and
-  hair per man, `solveLimb` is two-bone IK (hands and feet onto targets, the joint toward a pole)
+  hair per man, `solveLimb` is two-bone hinge IK (hands and feet onto targets, the joint toward a pole, bending only about its bind flex axis)
 - garments (`garment.js`, D7-2d): `dressedMesh` dresses the figure in an outfit of `data/art/outfits.json`: CC0 garment
   meshes imported with the body (a whole WWII soldier's uniform fitted onto the body, boots), each colour zone
   recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
@@ -27,7 +27,7 @@
 - `createModels(art, makeCanvas)` → `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }`
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
-  `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth)`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
+  `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man })`
 
 ## Not built
