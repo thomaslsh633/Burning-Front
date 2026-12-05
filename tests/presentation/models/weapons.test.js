@@ -42,6 +42,28 @@ test('every model builds, its length is the real weapon\'s (±1 cm) and it has t
   }
 });
 
+test('no part floats: seen side-on, every model\'s shapes and parts join into one piece (gaps under 3 mm)', () => {
+  const G = 0.0015, cellsOf = one => {   // the side silhouette (x, z) of one shape or part, as grid cells
+    const M = new Mesh(), cells = new Set();
+    addWeapon(M, { ...arms, models: { x: one } }, 'x', { R: I3, h: [0, 0, 0] });
+    for (let t = 0; t < M.P.length; t += 9) {
+      const v = [0, 3, 6].map(k => [M.P[t + k] / G, M.P[t + k + 2] / G]), cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), A = cr(...v);
+      if (Math.abs(A) < 1e-9) continue;   // a face seen edge-on
+      for (let x = Math.floor(Math.min(...v.map(p => p[0]))); x <= Math.ceil(Math.max(...v.map(p => p[0]))); x++)
+        for (let z = Math.floor(Math.min(...v.map(p => p[1]))); z <= Math.ceil(Math.max(...v.map(p => p[1]))); z++)
+          if ([cr(v[1], v[2], [x, z]), cr(v[2], v[0], [x, z]), cr(v[0], v[1], [x, z])].every(q => q * A >= -Math.abs(A) * 0.05)) cells.add(`${x},${z}`);
+    }
+    return cells;
+  };
+  const near = (a, b) => [...a].some(c => { const [x, z] = c.split(',').map(Number); for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) if (b.has(`${x + dx},${z + dz}`)) return true; return false; });
+  for (const [id, m] of Object.entries(arms.models)) {
+    const items = [...m.shapes.map((sh, i) => ({ name: `shape ${i}`, one: { ...m, parts: [], shapes: [sh] } })), ...(m.parts ?? []).map(p => ({ name: p.part, one: { ...m, parts: [p], shapes: [] } }))];
+    const cells = items.map(it => cellsOf(it.one)), joined = new Set([0]);
+    for (let grew = true; grew;) { grew = false; cells.forEach((c, i) => { if (!joined.has(i) && [...joined].some(j => near(cells[j].size < c.size ? cells[j] : c, cells[j].size < c.size ? c : cells[j]))) { joined.add(i); grew = true; } }); }
+    assert.deepEqual(items.filter((_, i) => !joined.has(i)).map(it => it.name), [], `${id}: parts apart from the gun`);
+  }
+});
+
 test('addWeapon places the model in the weapon frame and scales it; unknown models, parts and paints fail', () => {
   const one = (R, h, k) => { const M = new Mesh(); addWeapon(M, arms, 'garand', { R, h }, k); return M.P; };
   const a = one(I3, [0, 0, 0], 1), b = one([0, -1, 0, 1, 0, 0, 0, 0, 1], [1, 2, 3], 2);   // turned 90° about z, moved, doubled

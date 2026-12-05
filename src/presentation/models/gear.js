@@ -77,10 +77,17 @@ export function prism(outline, width, bevel = 0.002) {
   const ccw = outline.reduce((s, p, i) => { const q = outline[(i + 1) % outline.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0;
   const o = ccw ? outline : [...outline].reverse(), n = o.length, h = width / 2, b = Math.min(bevel, h * 0.8);
   const out = i => { const p = o[i], q = o[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; };   // outward edge normal
-  const inner = o.map((p, i) => {   // the outline moved in by b (mitred, the mitre capped at 3 b)
+  const inset = o.map((p, i) => {   // the outline moved in by b (mitred, the mitre capped at 3 b)
     const m1 = out((i + n - 1) % n), m2 = out(i), m = [m1[0] + m2[0], m1[1] + m2[1]], ml = Math.hypot(...m) || 1, c = Math.max(1 / 3, (m[0] * m2[0] + m[1] * m2[1]) / ml);
     return [p[0] - (m[0] / ml) * (b / c), p[1] - (m[1] / ml) * (b / c)];
   });
+  // a part thinner than the chamfer somewhere folds the inset outline over itself (an edge turns back, or its triangles
+  // cover more than its area): no chamfer then
+  const area = q => q.reduce((s, p, i) => { const r = q[(i + 1) % n]; return s + p[0] * r[1] - r[0] * p[1]; }, 0) / 2;
+  const cover = (q, T) => { let s = 0; for (let t = 0; t < T.length; t += 3) { const [a, b, c] = [q[T[t]], q[T[t + 1]], q[T[t + 2]]]; s += Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2; } return s; };
+  const turns = inset.some((p, i) => { const q = inset[(i + 1) % n], a = o[i], c = o[(i + 1) % n]; return (q[0] - p[0]) * (c[0] - a[0]) + (q[1] - p[1]) * (c[1] - a[1]) <= 0; });
+  const T0 = turns ? null : earClip(inset), folds = turns || cover(inset, T0) > area(inset) * 1.01 + 1e-9;
+  const inner = folds ? o : inset, T = folds ? earClip(o) : T0;
   const P = [], N = [], I = [], v = (x, y, z, nn) => { P.push(x, y, z); N.push(...nn); return P.length / 3 - 1; };
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n, [ex, ez] = out(i), e = unit([ex, 0, ez]);
@@ -93,7 +100,6 @@ export function prism(outline, width, bevel = 0.002) {
   for (const s of [1, -1]) {
     const base = P.length / 3;
     inner.forEach(p => v(p[0], s * h, p[1], [0, s, 0]));
-    const T = earClip(inner);
     for (let t = 0; t < T.length; t += 3) I.push(base + T[t], base + (s > 0 ? T[t + 2] : T[t + 1]), base + (s > 0 ? T[t + 1] : T[t + 2]));
   }
   return { P, N, I };

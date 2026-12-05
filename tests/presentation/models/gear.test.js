@@ -47,6 +47,17 @@ test('prism: the side outline extruded across y, either winding; caps face out a
   }
 });
 
+test('prism: a part thinner than its bevel keeps its outline (no chamfer) rather than folding over itself', () => {
+  const sliver = [[0, 0], [0.2, 0], [0.2, 0.002], [0.1, 0.0035], [0, 0.002]];   // 2–3.5 mm tall, bevel 2 mm
+  const { P, I } = prism(sliver, 0.02, 0.002);
+  let cap = 0;
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t], I[t + 1], I[t + 2]].map(i => P.slice(i * 3, i * 3 + 3));
+    if ([a, b, c].every(p => Math.abs(p[1] - 0.01) < 1e-12)) cap += Math.abs((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])) / 2;
+  }
+  assert.ok(Math.abs(cap - 0.00055) < 1e-9, `cap ${cap}`);   // the outline's own area
+});
+
 test('strapOn: the band lies just off the cloth along the path, `width` wide', () => {
   const g = []; for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) g.push(x * 0.02, y * 0.02, 0);
   const cloth = [{ P: g, N: g.map((_, i) => (i % 3 === 2 ? 1 : 0)) }];

@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — no more floating gun parts (2026-12-05)
+- Every gun is now one solid piece: scopes sit on their mounts, the Bren's carrying handle clamps to the barrel, the
+  PIAT's sight and monopod are fixed to the body, and stray bits from slings and shadows are gone. Thin parts no
+  longer swell into black blocks (Breda, M1919A6 receivers). Checked against the photos: the Carcano gets its bolt,
+  magazine housing, sights and bands, the GrB 39 its receiver and stock hidden under the sling, the Johnson its bipod,
+  A-frame front sight and side magazine, the Boys its muzzle brake and metal butt.
+
 ## rewrite — guns shaped like the real ones (2026-12-05)
 - Every rifle, SMG, machine gun, AT rifle and launcher is remade from a side photo of the real weapon: true stock
   drop, receivers, sights, round barrels, gas tubes, magazines and bipods instead of stacked boxes. The scoped

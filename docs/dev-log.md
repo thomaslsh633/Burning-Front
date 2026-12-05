@@ -2,6 +2,21 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-05 (D7-2g small arms: floating parts, missing parts)
+- **Done:** the user circled floating and missing parts on the gun sheet. `prism` bug: on parts thinner than the bevel
+  the inset outline folded over itself and the caps covered far more than the outline (the Breda and M1919A6
+  "blocks"); it now keeps the plain outline when the inset turns back or its triangles over-cover. Tracer (scratch):
+  a join step links each part that does not touch the rest along the photo's own pixels (judged on the parts' drawn
+  silhouettes) and drops specks; per-photo `fill` boxes restore gun hidden under a sling (GrB 39), `drop_olive` removes
+  a web sling (M1C), `skip` / `smooth` for poor photos. Built by hand on the traced stock, from points read off the
+  photo: Carcano metal (barrel, receiver, bolt and handle, magazine housing, rear sight, bands, front sight); Johnson
+  bipod, A-frame sight, left magazine. Lee-Enfield (T) scope moved onto a left-side bracket; Bren handle clamp; PIAT
+  sight bracket and monopod; Boys wood limited to the cheek pad and grip, muzzle brake restored; Panzerschreck sling
+  cord and M1C sling removed. New tests: no shape or part of any model floats seen side-on (gaps under 3 mm), and a
+  thin prism keeps its outline area.
+- **Not yet:** gaps across y (a part beside the gun) are not tested; M1919A6 has no carrying handle (not in its photo).
+- **Next:** D7-2h figures on the map.
+
 ## 2026-12-05 (D7-2g small arms remade from photos)
 - **Done:** the user asked for guns that match real structure, with angled shapes and cylinders, from their list of
   full-length side photos. New gear.js shape `prism` (a side outline extruded across y with chamfered edges, caps by ear
