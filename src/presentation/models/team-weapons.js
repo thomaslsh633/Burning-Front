@@ -579,8 +579,43 @@ function bofors(paint, o = {}) {
   elevate(M, t0, th, [0, 0, 1.35]);
   return M;
 }
+// ---------- 7.5 cm le.IG 18 — built from published dimensions, no drawing traced: barrel .885 m (L/11.8) running in the big square breech
+//   casing (its sliding "shotgun" breech), recoil cylinder below; spoked steel wheels R .41 on ±.58, axle Z .41; small flat shield ±.62
+//   leaning back, chamfered top, slot for the barrel; single box trail to the spade at X −2.05, lunette and handspikes at the end;
+//   howitzer at .15 rad, the trunnion (−.05, .72) ----------
+function leig18(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const th = o.elev == null ? .15 : o.elev;
+  for (const sy of [-1, 1]) spokedWheel(M, K, 0, sy * .58, .41, .41, .09, sy, 12, .035);
+  L('y', [0, -.53, .41], [[0, 0], [0, .045], [1.06, .045], [1.06, 0]], 10, K.dark);
+  // shield: one flat plate in front of the axle, leaning back, top corners chamfered, a slot for the barrel; lower edge clear of the ground
+  const SX = z => .16 - (z - .22) * .12;
+  for (const sy of [-1, 1]) slab(M, [[SX(.22), sy * .07, .22], [SX(.22), sy * .62, .22], [SX(.92), sy * .62, .92], [SX(1.02), sy * .52, 1.02], [SX(1.02), sy * .07, 1.02]], [-.008, 0, -.001], K.hull);
+  slab(M, [[SX(.22), -.07, .22], [SX(.22), .07, .22], [SX(.56), .07, .56], [SX(.56), -.07, .56]], [-.008, 0, -.001], K.hull);
+  for (const sy of [-1, 1]) for (const [y, z] of [[.2, .3], [.5, .3], [.5, .85], [.2, .95]]) M.box(SX(z) + .001, SX(z) + .012, sy * y - .012, sy * y + .012, z - .012, z + .012, K.dark);   // bolts
+  for (const sy of [-1, 1]) M.box(.02, .14, sy * .40 - .025, sy * .40 + .025, .40, .62, K.dark);                     // shield brackets
+  // top carriage cheeks with the trunnions, box trail to the spade, lunette, handspikes
+  for (const sy of [-1, 1]) extrudeXZ(M, [[.18, .44], [.12, .76], [-.18, .80], [-.40, .62], [-.40, .44]], sy > 0 ? .12 : -.15, sy > 0 ? .15 : -.12, K.hull);
+  M.box(-.40, .18, -.15, .15, .40, .48, K.hull);
+  beam(M, [-.30, 0, .44], [-2.00, 0, .18], .22, .13, .30, .18, K.hull);
+  for (const sy of [-1, 1]) for (const x of [-.75, -1.15, -1.50]) L('y', [x, sy * (.15 + .035 * (x + .30)), .42 + .15 * (x + .30)], [[0, 0], [0, .035], [sy * .004, .035], [sy * .004, 0]], 10, K.black);   // lightening holes
+  slab(M, [[-2.00, -.20, .22], [-2.00, .20, .22], [-2.12, .20, 0], [-2.12, -.20, 0]], [.03, 0, 0], K.hull);         // spade
+  rod(M, [-2.00, 0, .17], [-2.30, 0, .17], .03, K.dark, 6); L('y', [-2.36, -.02, .17], [[0, .03], [0, .06], [.04, .06], [.04, .03], [0, .03]], 12, K.dark);   // lunette
+  for (const sy of [-1, 1]) rod(M, [-1.55, sy * .09, .30], [-1.95, sy * .20, .30], .018, K.dark, 5);                 // handspikes
+  M.box(-.30, -.10, .16, .20, .60, .80, K.dark); L('y', [-.22, .21, .64], [[0, 0], [0, .09], [.015, .09], [.015, 0]], 14, K.dark);   // elevating box + handwheel (left)
+  L('y', [-.22, -.21, .58], [[0, 0], [0, .08], [-.015, .08], [-.015, 0]], 14, K.dark);                              // traversing handwheel (right)
+  // gun group about the trunnion: square breech casing, short barrel with its muzzle ring, recoil cylinder + cradle below, sight post (left)
+  const t0 = M.M.length;
+  M.box(-.55, .08, -.13, .13, -.12, .16, K.gun); M.box(-.58, -.55, -.10, .10, -.09, .13, K.dark);                     // breech casing + rear plate
+  L('x', [.08, 0, 0], [[0, 0], [0, .068], [.46, .058], [.47, .066], [.52, .066], [.52, 0]], 16, K.gun); bore(M, K, .60, 0, 0, .075);
+  L('x', [-.40, 0, -.20], [[0, 0], [0, .05], [.80, .05], [.80, 0]], 14, K.dark); M.box(-.40, .42, -.09, .09, -.27, -.13, K.hull);
+  for (let k = 0; k < 8; k++) { const a = -Math.PI * (.55 + k * .05); M.box(.22 * Math.cos(a) - .012, .22 * Math.cos(a) + .012, .155, .17, .22 * Math.sin(a) - .012, .22 * Math.sin(a) + .012, K.dark); }   // elevating arc
+  rod(M, [-.20, .17, .05], [-.24, .17, .36], .018, K.dark, 6); M.box(-.32, -.14, .13, .23, .36, .46, K.dark); M.box(-.145, -.135, .15, .21, .39, .44, K.glass);   // panoramic sight
+  elevate(M, t0, th, [-.05, 0, .72]);
+  return M;
+}
 /** Elevate the part built since triangle t0 by th (radians) about the trunnion T. */
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors };
+export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };

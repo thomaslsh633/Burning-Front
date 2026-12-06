@@ -42,7 +42,7 @@
         "class": { "const": "team_weapon" },
         "name": { "type": "string" },
         "source": { "type": "string" },
-        "builder": { "enum": ["g57", "g3in", "g105", "g75p", "m81", "m1919", "m2hb", "mg42", "lg40", "pak40", "flak36", "flak38", "bofors"] },
+        "builder": { "enum": ["g57", "g3in", "g105", "g75p", "m81", "m1919", "m2hb", "mg42", "lg40", "pak40", "flak36", "flak38", "bofors", "leig18"] },
         "de": { "type": "boolean" },
         "stands_in": { "type": "string" },
         "crew": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },

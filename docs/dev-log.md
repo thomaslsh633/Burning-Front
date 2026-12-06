@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (le.IG 18 model)
+- **Done:** `leig18` builder from published dimensions (no drawing traced: barrel .885 m in the square breech casing,
+  spoked wheels R .41 on ±.58, flat shield ±.62, box trail to the spade at X −2.05, howitzer at .15 rad); `models.json`
+  `leig18` (four at the gun as on the pack howitzer, one guard; packed: two at the trail end, `tow` pitch 10°) serves
+  `leig_75mm_ger` / `_ak`; the pack howitzer keeps the American and British squads. The CoH3 crew test counts it as a
+  howitzer (four at the gun). Render check at 4 directions, with and without crew (scratch).
+- **Next:** the 17-pounder (drawn as the 3-inch M5), then the rest of session-handover §3 item 8.
+
 ## 2026-12-06 (Bofors 40 mm model)
 - **Done:** `bofors` builder in `team-weapons.js` from published dimensions (no drawing traced: barrel 2.25 m + flash
   hider, wheels R .45 on a 1.56 m track, axles ±1.25, outriggers to ±1.75; set up: outriggers out, four jacks down,

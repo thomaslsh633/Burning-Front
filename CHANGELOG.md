@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the le.IG 18 gets its own model (2026-12-06)
+- The German 7.5 cm infantry gun is now drawn as itself: a single box trail, spoked wheels, a small flat shield and the
+  short barrel in its square breech block. It used to borrow the American 75 mm pack howitzer.
+
 ## rewrite — the Bofors gets its own model (2026-12-06)
 - The British Bofors 40 mm is now drawn as itself: a four-wheeled carriage with its outriggers and jacks out when set up,
   two layers seated at the handwheels, and the coned flash hider. It used to borrow the German 2 cm Flak 38.
