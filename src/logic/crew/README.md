@@ -9,7 +9,7 @@
 - auto-emplace at end of turn
 
 ## Public API (exported from `index.js`)
-- `STANCE` machine, `emplace`, `pack`, `validateEmplace`, `validatePack`, `validateCrewMove` (a gun with fewer living crew than `min_crew_to_move` cannot move or pack up), `crewTurnStart`, `crewTurnEnd` (auto-emplace), `setupTurns` / `teardownTurns` — done
+- `STANCE` machine, `emplace`, `pack`, `validateEmplace`, `validatePack`, `validateCrewMove` (Move / Retreat: `towed_only` for a heavy gun, `too_few_crew` below `min_crew_to_move`), `towedOnly` (a gun entity without CoH3 move: vehicles tow it), `crewTurnStart`, `crewTurnEnd` (auto-emplace), `setupTurns` / `teardownTurns` — done
 - `resetStance` (recrewed gun starts MOBILE) — done (D2-7); a crew without its towed gun cannot emplace
 
 ## May import

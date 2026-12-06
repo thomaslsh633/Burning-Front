@@ -37,16 +37,29 @@ export function emplace(state, unitId, data) {
   return { state: putUnit(state, t.unit), events: [ev('Emplacing', { unit: unitId }), ...t.events] };
 }
 
-/** A team weapon with its gun and fewer living crew than balance crew.min_crew_to_move cannot move or pack up (SPEC §5). */
-export function validateCrewMove(state, cmd, data) {
-  const u = state.units[cmd.unit], gun = data.units.sbps[u.sbps]?.team_weapon?.weapon_entity;
-  if (u.kind !== 'team_weapon' || !crewWeapon(u, data)) return null;
-  return u.members.filter(m => m.hp > 0 && m.ebps !== gun).length < data.balance.crew.min_crew_to_move ? 'too_few_crew' : null;
+/** A heavy gun: its living gun entity has no CoH3 move, so its crew cannot walk it; only a vehicle tows it (SPEC §5). */
+export function towedOnly(unit, data) {
+  const gun = data.units.sbps[unit.sbps]?.team_weapon?.weapon_entity;
+  return !!gun && unit.members.some(m => m.ebps === gun && m.hp > 0) && !data.units.ebps[gun]?.move;
 }
 
-/** A crew that fired this turn cannot pack up; nor can one too small to move its gun (SPEC §5). */
+/** A team weapon with its gun and fewer living crew than balance crew.min_crew_to_move (the gun not counted). */
+const tooFewCrew = (u, data) => {
+  const gun = data.units.sbps[u.sbps]?.team_weapon?.weapon_entity;
+  return !!crewWeapon(u, data) && u.members.filter(m => m.hp > 0 && m.ebps !== gun).length < data.balance.crew.min_crew_to_move;
+};
+
+/** Move / Retreat: a heavy gun never walks, nor does a crew too small to move its gun (SPEC §5). */
+export function validateCrewMove(state, cmd, data) {
+  const u = state.units[cmd.unit];
+  if (u.kind !== 'team_weapon') return null;
+  return towedOnly(u, data) ? 'towed_only' : tooFewCrew(u, data) ? 'too_few_crew' : null;
+}
+
+/** A crew that fired this turn cannot pack up; nor can one too small to move its gun (a heavy gun packs to be towed, SPEC §5). */
 export function validatePack(state, cmd, data) {
-  return state.units[cmd.unit].budget.fired ? 'fired_this_turn' : validateCrewMove(state, cmd, data);
+  const u = state.units[cmd.unit];
+  return u.budget.fired ? 'fired_this_turn' : u.kind === 'team_weapon' && tooFewCrew(u, data) ? 'too_few_crew' : null;
 }
 
 export function pack(state, unitId, data) {

@@ -14,12 +14,17 @@
     "min_crew_to_move": {
       "type": "integer",
       "minimum": 1
+    },
+    "towed_gun_slots": {
+      "type": "integer",
+      "minimum": 1
     }
   },
   "additionalProperties": false,
   "required": [
     "auto_emplace_at_turn_end",
     "emplace_spends_remaining_move",
-    "min_crew_to_move"
+    "min_crew_to_move",
+    "towed_gun_slots"
   ]
 }

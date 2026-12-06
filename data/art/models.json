@@ -280,8 +280,9 @@
       "crew": [
         { "at": [-0.1, 1.05, 0.75], "pose": "gun-layer-stand", "turn": 90 },
         { "at": [-1.45, 0.1, 0.75], "pose": "gun-loader-stand", "turn": -6 },
+        { "at": [-0.55, 1, 0.75], "pose": "gun-layer-stand", "turn": 90 },
+        { "at": [-1.3, -1.25], "pose": "gun-loader", "turn": -23 },
         { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
-        { "at": [-0.8, -2.42], "pose": "crouch", "turn": 130, "armed": true },
         { "at": [-4.32, 0.4], "pose": "crouch", "turn": -176, "armed": true },
         { "at": [-1.72, -2.42], "pose": "ready", "turn": 141, "armed": true }
       ],

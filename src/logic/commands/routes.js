@@ -102,7 +102,7 @@ export const ROUTES = {
   },
   Retreat: {
     unit: true,
-    validate: (s, c) => status.validateRetreat(s, c),
+    validate: (s, c, d) => status.validateRetreat(s, c) ?? crew.validateCrewMove(s, c, d),
     apply: (s, c, d, rng) => chain(s, [x => status.startRetreat(x, c.unit), x => retreatWalk(x, d, rng, c.unit)]),
   },
   Recrew: {

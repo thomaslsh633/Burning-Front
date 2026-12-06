@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as crew from '../../../src/logic/crew/index.js';
 import { apply } from '../../../src/logic/commands/index.js';
+import { startRetreat } from '../../../src/logic/status/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
 
@@ -49,6 +50,29 @@ test('too few crew: a gun with fewer living crew than min_crew_to_move cannot mo
   assert.notEqual(move(left('u1', 2)), 'too_few_crew', 'two men and the gun can move it');
   assert.equal(apply(left('u2', 1), { type: 'Pack', side: 'blue', unit: 'u2' }, data, null).error, 'too_few_crew');
   assert.equal(apply(left('u1', 1), { type: 'Emplace', side: 'blue', unit: 'u1' }, data, null).error, undefined, 'it may still set up where it is');
+});
+
+test('too few crew: no retreat either; a retreating gun that loses its crew stops where it is', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(5, 5) }]);
+  const gun = data.units.sbps.at_gun_57mm_us.team_weapon.weapon_entity;
+  const one = s => tweak(s, 'u1', { members: s.units.u1.members.map((m, i) => (m.ebps === gun || i < 2 ? m : { ...m, hp: 0 })) });
+  assert.equal(apply(one(state), { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).error, 'too_few_crew');
+  let s = one(startRetreat(state, 'u1').state);
+  for (const side of ['blue', 'red']) s = apply(s, { type: 'EndTurn', side }, data, null).state;
+  assert.deepEqual([s.units.u1.fsm.morale, s.units.u1.pos], ['RETREATING', H(5, 5)]);
+  assert.notDeepEqual(apply(state, { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).state.units.u1.pos, H(5, 5), 'a full crew walks back');
+});
+
+test('heavy guns (no CoH3 move on the gun entity: 88 mm, 105 mm, 3-inch, 17-pdr) never walk or retreat; they still pack up', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(3, 3) }, { team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(6, 6), stance: 'EMPLACED' }]);
+  const heavy = Object.keys(data.units.sbps).filter(id => data.units.sbps[id].team_weapon && crew.towedOnly({ sbps: id, members: [{ ebps: data.units.sbps[id].team_weapon.weapon_entity, hp: 1 }] }, data));
+  assert.deepEqual(heavy.sort(), ['at_gun_17pdr_mobile_africa_uk', 'at_gun_17pdr_mobile_uk', 'at_gun_17pdr_pheasant_uk', 'at_gun_3in_m5_us', 'at_gun_88mm_mobile_ak',
+    'at_gun_88mm_pak43_ger', 'howitzer_cannone_da_105_ak', 'howitzer_cannone_da_105_ger']);
+  assert.equal(apply(state, { type: 'Move', side: 'blue', unit: 'u1', to: H(4, 3) }, data, null).error, 'towed_only');
+  assert.equal(apply(state, { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).error, 'towed_only');
+  assert.equal(apply(state, { type: 'Pack', side: 'blue', unit: 'u2' }, data, null).error, undefined, 'packs to be towed');
+  const gun = data.units.sbps.at_gun_3in_m5_us.team_weapon.weapon_entity, lost = tweak(state, 'u1', { members: state.units.u1.members.map(m => (m.ebps === gun ? { ...m, hp: 0 } : m)) });
+  assert.equal(crew.validateCrewMove(lost, { unit: 'u1' }, data), null, 'its crew walks once the gun is gone');
 });
 
 test('resetStance: a recrewed gun starts packed', () => {

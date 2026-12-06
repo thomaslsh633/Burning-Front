@@ -188,6 +188,7 @@
     "reason.cannot_overwatch": "No overwatch weapon",
     "reason.fired_this_turn": "Fired this turn",
     "reason.too_few_crew": "Too few crew to move the gun",
+    "reason.towed_only": "Too heavy: only a vehicle can tow it",
     "reason.already_fired": "Fired this turn",
     "reason.engaged": "In combat",
     "reason.already_upgraded": "Already fitted",

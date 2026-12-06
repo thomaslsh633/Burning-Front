@@ -76849,10 +76849,6 @@
        "recrewable",
        "towable"
       ],
-      "move": {
-       "hex": 4,
-       "pass": "infantry"
-      },
       "sight": {
        "hex": 6,
        "detect_hex": 1

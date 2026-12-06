@@ -18,6 +18,7 @@ import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
 import { rebuildOf, tierReady } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
+import { validateCrewMove } from '../crew/index.js';
 import { distance, direction, fromKey, neighbour, neighbours, key, arcContains } from '../hex/index.js';
 
 const seenCache = new WeakMap();   // state → { team: seen enemies }: a turn asks the same state many times
@@ -169,7 +170,7 @@ export function unitCommand(state, team, data, id) {
     }
     if (u.fsm.stance === 'EMPLACED' && orderOf(state, data, id)?.order !== 'hold') {   // a mission's hold order keeps its guns as placed
       const gun = firingWeapons(u, data)[0], facing = gun && near && arcContains(u.pos, u.facing, arcOf(u, gun, data), near.pos);
-      const far = !near && goals?.length && Math.min(...goals.map(g => distance(g, u.pos))) > tw.pack_goal_distance;
+      const far = !near && goals?.length && Math.min(...goals.map(g => distance(g, u.pos))) > tw.pack_goal_distance && !validateCrewMove(state, { unit: id }, data);   // a heavy gun stays
       if ((close && !facing) || far) { const c = ok({ type: 'Pack', side: team, unit: id }); if (c) return c; }
     }
   }

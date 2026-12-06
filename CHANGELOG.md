@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — heavy guns are towed (2026-12-06)
+- The 88 mm guns, the 105 mm howitzer, the 3-inch gun and the 17-pounder can no longer be moved by their crews: pack
+  them up and load them onto a truck or half-track, where they take two places.
+- A gun with fewer than two crew left can no longer retreat; one that loses its crew while falling back stops where it is.
+- The 88 is now worked by four men.
+
 ## rewrite — moving guns (2026-12-06)
 - Towed guns are now moved with their trails open: the crew lift the trail ends and the barrel dips slightly forward.
 - A light gun is moved by two men, one on each trail; a heavy gun (105 mm howitzer, 3-inch gun, 88) by four, two at

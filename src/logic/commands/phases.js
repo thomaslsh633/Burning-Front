@@ -20,10 +20,10 @@ import * as mission from '../mission/index.js';
 /**
  * A retreating unit walks on toward its rally point (×1.6 move, SPEC §4); enemy overwatch may fire. Its turn is spent,
  * unless the walk at its turn start brings it within reach of the rally point: then it keeps its action (2026-11-28).
- * Shared by the Retreat command and the turn start.
+ * A gun whose crew can no longer move it stays where it is (SPEC §5). Shared by the Retreat command and the turn start.
  */
 export const retreatWalk = (s, d, rng, id, atTurnStart = false) => chain(s, [
-  x => movement.moveToward(x, d, id, x.units[id].retreatTo, movement.movePoints(x.units[id], d), overwatchStep(d, rng)),
+  x => movement.moveToward(x, d, id, x.units[id].retreatTo, crew.validateCrewMove(x, { unit: id }, d) ? 0 : movement.movePoints(x.units[id], d), overwatchStep(d, rng)),
   ifUnit(id, x => vision.revealOnMove(x, id)),
   ifUnit(id, x => status.arriveIfNear(x, id, d, distance(x.units[id].pos, x.units[id].retreatTo ?? x.units[id].pos))),
   ifUnit(id, x => (atTurnStart && x.units[id].fsm.morale !== 'RETREATING'

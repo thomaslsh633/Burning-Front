@@ -4,7 +4,7 @@
 
 ## Owns
 - location FSM (ON_MAP, GARRISONED, LOADED) (`docs/unit-state.md` §5.3), `container`
-- capacity (squad slots: squad 1, carried team weapon 1), what a container accepts
+- capacity (squad slots: squad 1, carried team weapon 1, heavy gun `crew.towed_gun_slots` on vehicles only), what a container accepts
 - exit hexes, passengers of a destroyed transport (`stranded`, `survivors`)
 
 ## Public API (`index.js`)

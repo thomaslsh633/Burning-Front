@@ -188,6 +188,7 @@
     "reason.cannot_overwatch": "경계 화기 없음",
     "reason.fired_this_turn": "이번 턴 사격함",
     "reason.too_few_crew": "승무원이 부족해 이동 불가",
+    "reason.towed_only": "중포: 차량 견인으로만 이동",
     "reason.already_fired": "이번 턴 사격함",
     "reason.engaged": "교전 중",
     "reason.already_upgraded": "이미 장착",

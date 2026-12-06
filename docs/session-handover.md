@@ -20,7 +20,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 - **Stage:** D7 (art).
   - D7-2h draws squads on the map as baked 3D figures. The current slice is team-weapon crews (MGs, mortars, AT guns, howitzers, flak).
   - D7-2f (poses) holds the crew poses.
-- **Status:** in progress, waiting for user review of the last three commits (`37b08f5`, `d158d6c`, `5b867c4`) and for answers to the decisions in §3.
+- **Status:** in progress; the §3 decisions are answered and applied (heavy guns towed, retreat stops); waiting for user review.
 
 ## 2. Completed work
 
@@ -82,11 +82,11 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 ## 3. Open work
 
-**High — the user must decide (ask before changing rules)**
-1. **Heavy-gun minimum:** should heavy guns need 4 living men to move? Today every gun needs 2.
-2. **The 88:** is the Flak 36 (88) heavy? Should it have 4 men at the gun when set up?
-3. **The 75 mm pack howitzer:** it has 4 men at the gun when set up but only 2 when moving (as a light gun). Is that what the user wants?
-4. **Retreat:** `retreatWalk` still moves a gun with too few crew. This is a rule question: check SPEC with the user.
+**High — answered by the user 2026-12-06, applied (see the dev log)**
+1. Heavy guns (88 mm Flak 36 / Pak 43, Cannone da 105, 3-inch, 17-pdr) never move on their crew: only a vehicle tows them, in 2 hold slots.
+2. The 88 is heavy and has four men at the gun.
+3. The 75 mm pack howitzer stays as it is (4 at the gun, 2 moving it).
+4. A gun with too few crew cannot retreat; a retreating one that loses its crew stops (it stays RETREATING: open question).
 
 **Medium**
 5. **Render check:** all 13 models at 8 directions, set up, packed and moving. Things to look for:

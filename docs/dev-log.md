@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (crew rule: heavy guns are towed)
+- **Done:** user's answers. `crew.towedOnly` (living gun entity without CoH3 `move`: Flak 36 88, Cannone da 105,
+  3-inch, 17-pdr ×3; Pak 43 by an override in `data/units/german/at_gun_88mm_pak43_ger/ebps.json`): Move and Retreat fail
+  with `towed_only`, Pack still allowed; `transport.slotsOf` gives it `crew.towed_gun_slots` (2), only a vehicle
+  container accepts it. Retreat also checks `validateCrewMove` (`too_few_crew`); `retreatWalk` walks 0 when the crew
+  cannot move the gun (it stays RETREATING). AI does not pack a heavy gun to walk to its goal. Flak 36 model: four men at
+  the gun (v214's second layer and ground loader). The move highlight already hides refused moves (one Move check).
+- **Next:** the AI does not tow; a heavy gun stuck retreating cannot act until it is killed or the rule changes.
+
 ## 2026-12-06 (D7-2h / crew rule: moving guns)
 - **Done:** user's movement spec. `tow` { axle, pitch } for the split-trail guns (57 mm, 3-inch, 105 mm, Pak 40) and
   the 75 mm pack howitzer: the packed mesh is the set-up gun pitched about its axle (`Mesh.add`) so the handspikes reach
