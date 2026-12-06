@@ -7,8 +7,8 @@ import { variantsOf } from './poses.js';
 
 const alive = m => m.hp > 0;
 
-/** The squad type's high-visibility colour (data/art/infantry.json marks), as a figure field: { mark } or nothing. */
-const markOf = (art, unit) => { const c = art.infantry.marks?.[unit.sbps]?.colour; return c ? { mark: c } : {}; };
+/** The squad type's mark (data/art/infantry.json marks, mark_palette) as a figure field: { mark: { light, deep, on } } or nothing. */
+const markOf = (art, unit) => { const m = art.infantry.marks?.[unit.sbps], p = m && art.infantry.mark_palette[m.tone]; return p ? { mark: { light: p.light, deep: p.deep, on: m.on } } : {}; };
 
 /** A number in [0, 1) from a string and an index: the same unit always gets the same jitter. */
 const hash = (s, i) => { let h = 2166136261 ^ i; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) % 10007) / 10007; };

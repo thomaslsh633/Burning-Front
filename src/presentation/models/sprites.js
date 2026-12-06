@@ -45,7 +45,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
   const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map();
-  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ?? '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
+  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
   /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
   const figureMesh = f => {
     const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });

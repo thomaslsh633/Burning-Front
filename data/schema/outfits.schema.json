@@ -190,6 +190,16 @@
             "type": "number",
             "minimum": -0.5,
             "maximum": 0.5
+          },
+          "band": {
+            "type": "array",
+            "description": "outer profile segments [from, to) a band mark paints",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
           }
         },
         "additionalProperties": false,

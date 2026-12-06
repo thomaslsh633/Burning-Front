@@ -11,6 +11,16 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2j military-tone marks)
+- **Done:** user approved the plan with both styles, national tones in part, and panzergrenadiers in the assault tone.
+  `mark_palette` (7 tones × light / deep), `marks` { tone, on: helmet | band, from } for 45 squads; `toneOn` picks the shade
+  further in L* from the kit; `headgearShell` returns the outer segment per triangle, so a band paints headgear `band`
+  segments. First sheet: low bands hardly showed at 35° (moved to the middle of the dome) and whole helmets in brick,
+  rust, maroon or chalk read as bare heads (now bands; a test keeps whole-helmet tones 20 ΔE from skin). Tones retuned
+  until the tests pass (≥ 20 L* on every headgear, 15 ΔE apart).
+- **Next:** gear tells and camouflage. Wikimedia Commons rate-limits this container (API and uploads, HTTP 429); only
+  the Heer splinter swatch came through so far. The swatches found are CC BY-SA.
+
 ## 2026-12-05 (D7-2j marks reverted, colour plan)
 - **Done:** user reverted the bright marks (neon / rainbow). `marks` emptied (mechanism kept); a test rejects
   non-military tones (C* ≤ 38, military hue families, ≤ 14 colours) and checks the reverted set fails. Measured all 92

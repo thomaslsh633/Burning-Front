@@ -259,8 +259,9 @@ band (art-direction §2.4) and the lower-silhouette dark edge (§4.1).
 Special squad types are told apart on the map by a mark colour on the helmet or cap and the armbands
 (`data/art/infantry.json` `marks`, per sbps id; `dressedMesh` `mark`).
 - **Military tones only, no neon and no rainbow** (user, 2026-12-05). The first set (58 squads, C* ≥ 48 on 12 hue bands)
-  was reverted the same day; `marks` is empty until the plan is approved.
+  was reverted the same day. Since 2026-12-06: 7 tones (`mark_palette`), each a light and a deep shade, worn on the whole
+  helmet or on a band (`on`), 45 squads.
 - Limits: C* ≤ 38; above C* 12 only red-brown, ochre or olive hues, or slate blue up to C* 16; at most 14 colours. The
   infantry test enforces them.
-- Palette, comparison with the coh3stats icons and the squad assignment: `docs/squad-colour-plan.md` (draft).
+- Palette, comparison with the coh3stats icons, the squad assignment and the helmet-or-band rules: `docs/squad-colour-plan.md`.
 - Line squads, team-weapon crews and the side colour are as before: no mark on line squads or crews, side colour on plates only.

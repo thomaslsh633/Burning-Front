@@ -141,11 +141,10 @@ test('bustFrame: head and shoulders fill the frame, the head centred across with
   assert.ok(rows[H - 1] > W * 0.6, 'shoulders and chest fill the bottom');
 });
 
-test('squadFigures: every man of a squad with a mark wears it, other squads none', () => {
-  const art = { ...data.art, infantry: { ...data.art.infantry, marks: { ranger_us: { colour: '#BE8A5E', from: 'test' } } } };
-  const ranger = createUnit({ id: 'r1', team: 'blue', sbps: 'ranger_us', pos: { q: 0, r: 0 } }, data);
-  assert.ok(squadFigures(ranger, data.units, art, 'american').every(f => f.mark === '#BE8A5E'));
-  assert.ok(squadFigures(rifles(), data.units, art, 'american').every(f => f.mark === undefined));
-  assert.equal(leaderFigure(ranger, data.units, art, 'american').mark, '#BE8A5E');
-  assert.ok(squadFigures(ranger, data.units, data.art, 'american').every(f => f.mark === undefined), 'no marks in the data for now');
+test('squadFigures: every man of a marked squad wears its tone and style, other squads none', () => {
+  const ranger = createUnit({ id: 'r1', team: 'blue', sbps: 'ranger_us', pos: { q: 0, r: 0 } }, data), p = data.art.infantry.mark_palette.rust;
+  const want = { light: p.light, deep: p.deep, on: 'band' };
+  assert.ok(squadFigures(ranger, data.units, data.art, 'american').every(f => assert.deepEqual(f.mark, want) ?? true));
+  assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => f.mark === undefined));
+  assert.deepEqual(leaderFigure(ranger, data.units, data.art, 'american').mark, want);
 });

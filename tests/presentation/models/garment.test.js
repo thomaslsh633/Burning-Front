@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dressedMesh, figureMesh } from '../../../src/presentation/models/index.js';
+import { dressedMesh, figureMesh, toneOn } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), wardrobe = read('outfits.json');
@@ -86,13 +86,20 @@ test('gear: a kit adds its parts, back loads sit on the uniform\'s back, an unkn
   }
 });
 
-test('dressed: a mark colours the helmet, a cap worn instead and every armband zone; without one nothing is in it', () => {
+test('dressed: a mark paints the whole helmet or only its band, a cap worn instead and every armband zone; without one nothing is in it', () => {
   const magenta = M => { let n = 0; for (let i = 0; i < M.C.length; i += 3) if (M.C[i] > 20 && M.C[i + 1] === 0 && Math.abs(M.C[i] - M.C[i + 2]) < 1e-6) n++; return n; };
-  const plain = dressedMesh(fig, look, wardrobe, 'us_m41'), marked = dressedMesh(fig, look, wardrobe, 'us_m41', { mark: '#FF00FF' });
+  const mark = on => ({ light: '#FF00FF', deep: '#200020', on });
+  const plain = dressedMesh(fig, look, wardrobe, 'us_m41'), whole = magenta(dressedMesh(fig, look, wardrobe, 'us_m41', { mark: mark('helmet') }));
+  const band = magenta(dressedMesh(fig, look, wardrobe, 'us_m41', { mark: mark('band') })), cap = magenta(dressedMesh(fig, look, wardrobe, 'us_m41', { mark: mark('helmet'), cap: 'cap' }));
   assert.equal(magenta(plain), 0);
-  const helmetOnly = magenta(dressedMesh(fig, look, wardrobe, 'us_m41', { mark: '#FF00FF', cap: 'cap' }));
-  assert.ok(magenta(marked) > 300 && helmetOnly > 300, `${magenta(marked)} / ${helmetOnly} marked vertices`);
+  assert.ok(whole > 300 && cap > 300, `${whole} / ${cap} marked vertices`);
+  assert.ok(band > 100 && band < whole - 300, `the band (${band}) is a part of the whole helmet (${whole})`);
   const armband = wardrobe.garments.uniform.zones.flatMap((z, i) => (/armband/.test(z) ? [i] : []));
-  const zoned = fig.meshes.filter(m => m.part === 'uniform').some(m => m.Z.some(z => armband.includes(z)));
-  assert.ok(zoned, 'the uniform has armband zones to colour');
+  assert.ok(fig.meshes.filter(m => m.part === 'uniform').some(m => m.Z.some(z => armband.includes(z))), 'the uniform has armband zones to colour');
+});
+
+test('toneOn: the light shade on dark kit, the deep shade on light kit', () => {
+  const m = { light: '#C9AD6C', deep: '#6A5A22' };
+  assert.equal(toneOn(m, '#545A3A'), '#C9AD6C', 'US M1 olive');
+  assert.equal(toneOn(m, '#A8915E'), '#6A5A22', 'DAK sand');
 });

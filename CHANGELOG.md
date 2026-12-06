@@ -8,6 +8,11 @@ New entries go on top, one short block per delivered version.
   possible: Guards blue, commandos red, Rangers orange, Fallschirmjäger sky blue, officers cream, snipers green, tank
   hunters yellow, and so on. Line infantry keeps the plain faction look, so the specialists stand out at a glance.
 
+## rewrite — special squads marked in military colours (2026-12-06)
+- Special squads wear a muted military colour (chalk, brick, maroon, slate, rust, sage or brass) on a helmet band, or
+  on the whole helmet for snipers, observers and Fallschirmjäger, and on their armbands. Light shades on dark
+  uniforms, dark shades on desert ones.
+
 ## rewrite — special squad colours removed (2026-12-05)
 - The bright helmet and armband colours of special squads are gone; soldiers wear their faction's uniform colours only.
   A muted military palette is planned instead (`docs/squad-colour-plan.md`).

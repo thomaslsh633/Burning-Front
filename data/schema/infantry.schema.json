@@ -65,21 +65,53 @@
     },
     "marks": {
       "type": "object",
-      "description": "special squad type (sbps id) → its mark colour on the helmet / cap and armband, a military tone (docs/squad-colour-plan.md; empty while the plan is reviewed)",
+      "description": "special squad type (sbps id) → a mark_palette tone on the whole helmet / cap or its band, and on the armbands (docs/squad-colour-plan.md)",
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "colour": {
-            "type": "string",
-            "pattern": "^#[0-9A-Fa-f]{6}$"
+          "tone": {
+            "type": "string"
+          },
+          "on": {
+            "enum": [
+              "helmet",
+              "band"
+            ]
           },
           "from": {
             "type": "string"
           }
         },
         "required": [
-          "colour",
+          "tone",
+          "on",
           "from"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "mark_palette": {
+      "type": "object",
+      "description": "military tones for squad-type marks: a light shade (dark kit) and a deep shade (light kit)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "light": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "deep": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "light",
+          "deep",
+          "role"
         ],
         "additionalProperties": false
       }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { soldierFor, dressedMesh } from '../../../src/presentation/models/index.js';
+import { soldierFor, dressedMesh, toneOn } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/${f}`, import.meta.url)));
 const table = read('art/infantry.json'), wardrobe = read('art/outfits.json'), look = read('art/body.json'), fig = read(`art/figure/${look.figure}.json`);
@@ -56,9 +56,24 @@ test('mark colours: the reverted bright set fails the military-tone rule, the pl
     assert.equal(notMilitary(hex), null, hex);
 });
 
-test('marks: each names a produced infantry squad, in a military tone (at most 14 colours, no rainbow); the line squads stay plain', () => {
+test('marks: each names a produced infantry squad and a tone of the palette, worn on the whole helmet or its band; the palette is military tones (at most 7 × 2); the line squads stay plain', () => {
   const units = read('generated/units.json'), infantry = new Set(Object.values(units.factions).flatMap(f => Object.keys(f.sbps?.infantry ?? {})));
-  for (const [id, m] of Object.entries(table.marks)) { assert.ok(infantry.has(id), id); assert.match(m.colour, /^#[0-9A-F]{6}$/); assert.ok(m.from, id); assert.equal(notMilitary(m.colour), null, id); }
-  assert.ok(new Set(Object.values(table.marks).map(m => m.colour)).size <= 14, 'a palette, not a rainbow');
+  const tones = Object.values(table.mark_palette).flatMap(p => [p.light, p.deep]);
+  for (const hex of tones) assert.equal(notMilitary(hex), null, hex);
+  assert.ok(new Set(tones).size <= 14, 'a palette, not a rainbow');
+  for (const [id, m] of Object.entries(table.marks)) { assert.ok(infantry.has(id), id); assert.ok(table.mark_palette[m.tone], `${id}: tone ${m.tone}`); assert.ok(m.from, id); }
   for (const id of ['riflemen_us', 'grenadier_ger', 'panzergrenadier_ak', 'tommy_uk', 'tommy_africa_uk']) assert.equal(table.marks[id], undefined, id);
+});
+
+test('mark_palette: every two tones stand 15 ΔE apart; each mark contrasts ≥ 20 L* with the helmet it is worn on; whole helmets are never skin-coloured', () => {
+  const lab = hex => { const { L, C, h } = lch(hex), r = (h * Math.PI) / 180; return [L, C * Math.cos(r), C * Math.sin(r)]; };
+  const P = Object.entries(table.mark_palette);
+  for (const shade of ['light', 'deep']) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++)
+    assert.ok(Math.hypot(...lab(P[i][1][shade]).map((x, e) => x - lab(P[j][1][shade])[e])) >= 15, `${shade} ${P[i][0]} / ${P[j][0]}`);
+  for (const o of Object.values(wardrobe.outfits)) for (const under of [o.headgear?.colour, o.paint?.cap].filter(Boolean))
+    for (const [tone, p] of P) assert.ok(Math.abs(lch(toneOn(p, under)).L - lch(under).L) >= 20, `${tone} on ${under}`);
+  // a whole helmet in a skin-like tone reads as a bare head at map size: those tones go on bands only
+  const skins = read('art/body.json').variation.skin.map(c => `#${c.map(x => x.toString(16).padStart(2, '0')).join('')}`);
+  for (const [id, m] of Object.entries(table.marks)) if (m.on === 'helmet') for (const shade of ['light', 'deep']) for (const sk of skins)
+    assert.ok(Math.hypot(...lab(table.mark_palette[m.tone][shade]).map((x, e) => x - lab(sk)[e])) >= 20, `${id}: ${m.tone} ${shade} against skin ${sk}`);
 });

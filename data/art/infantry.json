@@ -1,5 +1,5 @@
 {
-  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: a mark colour per special squad type (sbps id), worn on the helmet or cap and the armband. Empty since 2026-12-05 (user: the bright first set read as neon / rainbow and was reverted); military tones only (docs/squad-colour-plan.md; the test in tests/presentation/models/infantry.test.js enforces the limits).",
+  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: per special squad type (sbps id) a `tone` of `mark_palette` worn on the whole helmet or cap (`on: helmet`) or on its band (`on: band`, outfits.json headgear `band`) and on the armbands; `mark_palette`: seven military tones, each a light and a deep shade (the one contrasting more with the kit under it is used). Military tones only, no neon or rainbow (user 2026-12-05; docs/squad-colour-plan.md; tests/presentation/models/infantry.test.js enforces it).",
   "outfits": {
     "american": "us_m41",
     "german": "wh_m40",
@@ -59,5 +59,268 @@
       ]
     }
   ],
-  "marks": {}
+  "marks": {
+    "captain_us": {
+      "tone": "chalk",
+      "on": "band",
+      "from": "command: officer's helmet stripe"
+    },
+    "captain_torch": {
+      "tone": "chalk",
+      "on": "band",
+      "from": "command: officer's helmet stripe"
+    },
+    "brazilian_lieutenant_us": {
+      "tone": "chalk",
+      "on": "band",
+      "from": "command: officer's helmet stripe"
+    },
+    "artillery_observers_us": {
+      "tone": "slate",
+      "on": "helmet",
+      "from": "observers: signal slate, the whole helmet (chalk reads as a bare head; the French wear slate as a band)"
+    },
+    "engineer_us": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: engineer scarlet band"
+    },
+    "assault_engineer_us": {
+      "tone": "brick",
+      "on": "band",
+      "from": "assault engineers: band, apart from the engineers (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "paratrooper_us": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "airborne: paratrooper red patch, as a band"
+    },
+    "pathfinder_us": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "airborne: pathfinders apart from the paratroopers (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "ranger_us": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: the Ranger diamond toned down, as a band"
+    },
+    "ssf_commandos_us": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: SSF watch cap / helmet in rust (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "stealth_ssf_commandos_torch": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: SSF watch cap / helmet in rust (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "scout_us": {
+      "tone": "sage",
+      "on": "band",
+      "from": "recon: scrim band"
+    },
+    "sniper_us": {
+      "tone": "sage",
+      "on": "helmet",
+      "from": "recon: sniper's hood"
+    },
+    "ssb_sniper_africa_us": {
+      "tone": "sage",
+      "on": "helmet",
+      "from": "recon: sniper's hood"
+    },
+    "bazooka_team_us": {
+      "tone": "brass",
+      "on": "band",
+      "from": "anti-tank: brass band"
+    },
+    "infantry_assault_bazooka_team_us": {
+      "tone": "brass",
+      "on": "band",
+      "from": "anti-tank: brass band"
+    },
+    "french_infantry_us": {
+      "tone": "slate",
+      "on": "band",
+      "from": "national: bleu horizon band on the US kit"
+    },
+    "brazilian_infantry_us": {
+      "tone": "brass",
+      "on": "band",
+      "from": "national: Brazilian gold band on the US kit (shares the bazooka band; the tubes tell them apart)"
+    },
+    "fallschirmjagers_ger": {
+      "tone": "slate",
+      "on": "helmet",
+      "from": "Luftwaffe: the blue-grey FJ helmet"
+    },
+    "fallschirmpioneers_ger": {
+      "tone": "slate",
+      "on": "band",
+      "from": "Luftwaffe pioneers: blue-grey band, apart from the Fallschirmjäger"
+    },
+    "pioneer_ger": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: pioneer band"
+    },
+    "sturmpioneer_ger": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: pioneer band (assault pioneers also wear goggles)"
+    },
+    "guastatori_ger": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: Italian assault engineers (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "stormtrooper_ger": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: band (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "panzergrenadier_ger": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: band (user 2026-12-06)"
+    },
+    "sniper_ger": {
+      "tone": "sage",
+      "on": "helmet",
+      "from": "recon: sniper's hood"
+    },
+    "panzergrenadier_tankhunter_specialist_ger": {
+      "tone": "brass",
+      "on": "band",
+      "from": "anti-tank: brass band"
+    },
+    "coastal_officer_ger": {
+      "tone": "chalk",
+      "on": "band",
+      "from": "command: officer's cap band"
+    },
+    "assault_panzergrenadier_ak": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: band"
+    },
+    "guastatori_ak": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: Italian assault engineers (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "panzerpioneer_ak": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: pioneer band"
+    },
+    "panzerjaeger_inf_ak": {
+      "tone": "brass",
+      "on": "band",
+      "from": "anti-tank: brass band"
+    },
+    "folgore_paratroopers_ak": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "airborne: Folgore (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "officer_africa_uk": {
+      "tone": "chalk",
+      "on": "band",
+      "from": "command: officer's cap band"
+    },
+    "sapper_uk": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: Royal Engineers band"
+    },
+    "sapper_africa_uk": {
+      "tone": "brick",
+      "on": "band",
+      "from": "engineers: Royal Engineers band"
+    },
+    "guards_uk": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "national: Guards red, toned to maroon, as a band"
+    },
+    "guards_africa_uk": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "national: Guards red, toned to maroon, as a band"
+    },
+    "commando_africa_uk": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: commandos (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "commando_lmg_africa_uk": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: commandos (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "ssb_africa_uk": {
+      "tone": "rust",
+      "on": "band",
+      "from": "assault: Special Service Brigade band"
+    },
+    "sas_africa_uk": {
+      "tone": "slate",
+      "on": "band",
+      "from": "SAS wings blue, as a band"
+    },
+    "polish_lancer_africa_uk": {
+      "tone": "maroon",
+      "on": "band",
+      "from": "national: Polish crimson toned to maroon (band: a whole helmet in this tone reads as a bare head)"
+    },
+    "sniper_africa_uk": {
+      "tone": "sage",
+      "on": "helmet",
+      "from": "recon: sniper's hood"
+    },
+    "ssb_sniper_africa_uk": {
+      "tone": "sage",
+      "on": "helmet",
+      "from": "recon: sniper's hood"
+    }
+  },
+  "mark_palette": {
+    "chalk": {
+      "light": "#E2DDCB",
+      "deep": "#2B2824",
+      "role": "command: white officer / NCO helmet stripes, rank bars in the icons"
+    },
+    "brick": {
+      "light": "#D58C80",
+      "deep": "#5A201C",
+      "role": "engineers: engineer scarlet, sapper red-brown in the icons"
+    },
+    "maroon": {
+      "light": "#C08C97",
+      "deep": "#4E2436",
+      "role": "airborne: the maroon beret, paratrooper red patch"
+    },
+    "slate": {
+      "light": "#94A3B4",
+      "deep": "#33435A",
+      "role": "Luftwaffe blue-grey; French bleu horizon; SAS wings"
+    },
+    "rust": {
+      "light": "#C29A78",
+      "deep": "#4C361F",
+      "role": "assault: the Ranger diamond toned down, rust accents in the icons"
+    },
+    "sage": {
+      "light": "#A7B28A",
+      "deep": "#36412D",
+      "role": "recon and snipers: hoods and scrim"
+    },
+    "brass": {
+      "light": "#C9AD6C",
+      "deep": "#6A5A22",
+      "role": "anti-tank: tank-hunter yellow toned to brass; Brazilian gold"
+    }
+  }
 }
