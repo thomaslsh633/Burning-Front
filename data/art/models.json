@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -37,6 +37,8 @@
       "name": "57 mm Gun M1 on Carriage M1A1",
       "source": "v214 buildG57: kit painting guide side / front (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "g57",
+      "barrel": 2.8,
+      "barrels": { "at_gun_2pdr_uk": 2.1, "at_gun_2pdr_africa_uk": 2.1 },
       "stands_in": "the 57 mm M1 is the licence-built 6-pounder; the 2-pounder until it has its own model",
       "crew": [
         { "at": [-1, 0.62], "pose": "gun-layer" },
@@ -60,6 +62,8 @@
       "name": "3-inch Gun M5 on Carriage M6",
       "source": "v214 buildG3in: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "g3in",
+      "barrel": 3.4,
+      "barrels": { "at_gun_17pdr_mobile_uk": 4.2, "at_gun_17pdr_mobile_africa_uk": 4.2, "at_gun_17pdr_pheasant_uk": 4.2 },
       "stands_in": "the 17-pounder until it has its own model",
       "crew": [
         { "at": [-1.2, 0.8], "pose": "gun-layer" },
@@ -85,6 +89,8 @@
       "name": "105 mm Howitzer M2A1",
       "source": "v214 buildG105: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "g105",
+      "barrel": 2.3,
+      "barrels": { "howitzer_cannone_da_105_ger": 3, "howitzer_cannone_da_105_ak": 3 },
       "stands_in": "the Cannone da 105/28 until it has its own model",
       "crew": [
         { "at": [-1.05, 0.85], "pose": "gun-layer" },
@@ -106,6 +112,7 @@
       "name": "75 mm Pack Howitzer M1A1 on Carriage M8",
       "source": "v214 buildG75p: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "g75p",
+      "barrel": 1.4,
       "crew": [
         { "at": [-0.8, 0.45], "pose": "gun-layer" },
         { "at": [-0.8, -0.45], "pose": "gun-layer" },
@@ -128,6 +135,8 @@
       "name": "81 mm Mortar M1",
       "source": "v214 buildM81: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "m81",
+      "barrel": 1.3,
+      "barrels": { "mortar_81mm_uk": 1.2, "mortar_81mm_africa_uk": 1.2, "mortar_81mm_recrew_uk": 1.2, "mortar_81mm_africa_recrew_uk": 1.2, "mortar_heavy_4_2_uk": 1.7, "mortar_heavy_4_2_africa_uk": 1.7 },
       "stands_in": "the British 3-inch and 4.2-inch mortars until they have their own models",
       "crew": [
         { "at": [0.02, 0.66], "pose": "gun-layer", "turn": 32 },
@@ -151,6 +160,7 @@
       "name": "8 cm Granatwerfer 34",
       "source": "v214 buildM81 with the GrW 34 tube (v214 grw34) (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "m81",
+      "barrel": 1.1,
       "de": true,
       "crew": [
         { "at": [0.02, 0.66], "pose": "gun-layer", "turn": 32 },
@@ -172,6 +182,8 @@
       "name": "Browning M1919A4 on Tripod Mount M2",
       "source": "v214 buildM1919: side drawing (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "m1919",
+      "barrel": 0.6,
+      "barrels": { "hmg_vickers_uk": 0.7, "hmg_vickers_africa_uk": 0.7, "hmg_vickers_recrew_uk": 0.7, "hmg_vickers_africa_recrew_uk": 0.7 },
       "stands_in": "the Vickers until it has its own model",
       "crew": [
         { "at": [-0.85, 0], "pose": "mg-gunner-sit" },
@@ -192,6 +204,7 @@
       "name": "Browning M2HB on Tripod M3",
       "source": "v214 buildM2HB: side drawing (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "m2hb",
+      "barrel": 1.1,
       "crew": [
         { "at": [-1.12, 0], "pose": "mg-gunner-sit50" },
         { "at": [-0.36, 0.64], "pose": "mg-feeder", "turn": 90 },
@@ -211,6 +224,8 @@
       "name": "MG 42 on Lafette 34",
       "source": "v214 buildMG42: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "mg42",
+      "barrel": 0.5,
+      "barrels": { "hmg_mg34_ak": 0.6 },
       "stands_in": "the MG 34 until it has its own model",
       "crew": [
         { "at": [-0.95, 0.06], "pose": "mg-gunner-kneel" },
@@ -231,6 +246,7 @@
       "name": "7.5 cm Leichtgeschütz 40",
       "source": "v214 buildLG40: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "lg40",
+      "barrel": 0.5,
       "crew": [
         { "at": [0.05, 0.62], "pose": "gun-layer", "turn": 29 },
         { "at": [-0.2, -0.7], "pose": "gun-loader", "turn": -34 },
@@ -252,6 +268,8 @@
       "name": "7.5 cm Pak 40",
       "source": "v214 buildPak40: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "pak40",
+      "barrel": 3.5,
+      "barrels": { "at_gun_50mm_pak_38_ak": 3 },
       "stands_in": "the Pak 38 until it has its own model",
       "crew": [
         { "at": [-1.05, 0.68], "pose": "gun-layer" },
@@ -275,6 +293,7 @@
       "name": "8.8 cm Flak 36",
       "source": "v214 buildFlak36: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "flak36",
+      "barrel": 4.9,
       "stands_in": "the Pak 43 until it has its own model",
       "crew": [
         { "at": [-0.1, 1.05, 0.75], "pose": "gun-layer-stand", "turn": 90 },
@@ -300,6 +319,7 @@
       "name": "2 cm Flak 38",
       "source": "v214 buildFlak38: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "flak38",
+      "barrel": 1.3,
       "crew": [
         { "at": [-0.58, 0.28], "pose": "gun-seat" },
         { "at": [-0.25, -0.85], "pose": "gun-loader-stand", "turn": -29 },
@@ -321,6 +341,7 @@
       "name": "Bofors 40 mm L/60 on Carriage Mk III",
       "source": "published dimensions (barrel 2.25 m + flash hider, wheels R .45 on a 1.56 m track, axles ±1.25 m, outriggers to ±1.75 m); no drawing traced",
       "builder": "bofors",
+      "barrel": 2.3,
       "crew": [
         { "at": [-0.58, 0.72, 0.55], "pose": "gun-seat" },
         { "at": [-0.58, -0.72, 0.55], "pose": "gun-seat" },
@@ -342,6 +363,7 @@
       "name": "7.5 cm leichtes Infanteriegeschütz 18",
       "source": "published dimensions (barrel .885 m L/11.8 in its square breech casing, wheels R .41 on ±.58 m, box trail to the spade at 2.05 m); no drawing traced",
       "builder": "leig18",
+      "barrel": 0.9,
       "crew": [
         { "at": [-0.65, 0.45], "pose": "gun-layer" },
         { "at": [-0.65, -0.45], "pose": "gun-layer" },

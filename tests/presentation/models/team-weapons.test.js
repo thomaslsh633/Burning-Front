@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, casualtyFigure, soldierFor, variantsOf, poseFor, poseBones } from '../../../src/presentation/models/index.js';
+import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, gunScale, casualtyFigure, soldierFor, variantsOf, poseFor, poseBones } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), models = Object.entries(data.art.models).filter(([, m]) => m.class === 'team_weapon');
 const soldiers = sq => data.units.sbps[sq].members.reduce((t, m) => t + (soldierFor(data.art.infantry, 'american', m.entity) ? m.count : 0), 0);
@@ -52,7 +52,7 @@ test('crewFigures: set up, the living soldiers man the slots in order in their c
 test('crewFigures: packed (MOBILE), a machine gun is carried on the shoulder and a towed gun pushed, the rest walk with their weapons', () => {
   const mg = createUnit({ id: 'u3', team: 'red', sbps: 'hmg_mg42_ger', pos: { q: 0, r: 0 } }, data), gun = data.art.models.mg42;
   const idle = crewFigures(mg, data.units, data.art, 'german', gun), walking = crewFigures(mg, data.units, data.art, 'german', gun, { move: 0.5 });
-  assert.deepEqual([idle[0].pose, idle[0].frame, idle[0].carry], ['carry-heavy', 0, { builder: 'mg42', de: false, turn: [0, 0, 0], faction: 'german' }]);
+  assert.deepEqual([idle[0].pose, idle[0].frame, idle[0].carry], ['carry-heavy', 0, { builder: 'mg42', de: false, turn: [0, 0, 0], faction: 'german', scale: 1 }]);
   assert.deepEqual(walking.map(x => [x.pose, x.frame]), [['carry-heavy', 2], ['walk', 2], ['walk', 2], ['walk', 2]]);
   assert.ok(walking.slice(1).every(x => x.model && !x.carry), 'the others carry their own weapons');
   assert.ok(idle.slice(2).every(x => x.turn !== 0) && walking.every(x => x.turn === 0), 'guards face out at a halt, ahead on the move');
@@ -131,14 +131,16 @@ test('team weapons on the move: the men moving a gun grip it — palms on the tr
   const movers = ['push', 'push-trail', 'lift-trail'], art = data.art, X0 = n => art.figure.bones.findIndex(b => b.name === n);
   for (const [id, m] of models) {
     if (m.packed[0].carry) continue;
-    const P = build(m, [90, 90, 90]).packed.P, xmin = Math.min(...P.filter((_, i) => i % 3 === 0));
-    const u0 = createUnit({ id: 'u1', team: 'blue', sbps: m.squads[0], pos: { q: 0, r: 0 } }, data), u = { ...u0, members: u0.members.map(x => ({ ...x, hp: 1 })) };
+    for (const sq of new Set([m.squads[0], ...Object.keys(m.barrels ?? {})])) {   // each gun size the model is drawn at
+    const P = build(m, [90, 90, 90], gunScale(m, sq)).packed.P, xmin = Math.min(...P.filter((_, i) => i % 3 === 0));
+    const u0 = createUnit({ id: 'u1', team: 'blue', sbps: sq, pos: { q: 0, r: 0 } }, data), u = { ...u0, fsm: { ...u0.fsm, stance: 'MOBILE' }, members: u0.members.map(x => ({ ...x, hp: 1 })) };
     const figs = crewFigures(u, data.units, art, 'german', m, { move: 0 });
-    for (const [k, s] of m.packed.entries()) {
-      if (!movers.includes(s.pose)) continue;
+    for (const [k, s] of crewSlots(m, u).entries()) {
+      if (!movers.includes(s.pose) || k >= figs.length) continue;   // a smaller squad leaves the last slots empty
+      const id = `${sq} (${m.builder} ×${gunScale(m, sq).toFixed(2)})`;
       assert.ok(s.grip, `${id}: slot ${k} has a grip`);
-      for (const g of s.grip) assert.ok(toMesh(P, g) < 0.03, `${id}: slot ${k} grip ${g} on the gun (${toMesh(P, g).toFixed(3)} m)`);
-      if (s.pose !== 'push') assert.ok(s.grip.every(g => g[0] < xmin + 1.0), `${id}: slot ${k} holds the rear end`);
+      for (const g of s.grip) assert.ok(toMesh(P, g) < 0.03 * gunScale(m, sq), `${id}: slot ${k} grip ${g} on the gun (${toMesh(P, g).toFixed(3)} m)`);
+      if (s.pose !== 'push') assert.ok(s.grip.every(g => g[0] < xmin + gunScale(m, sq)), `${id}: slot ${k} holds the rear end`);
       const f = figs[k];
       assert.ok(f && f.reach, `${id}: slot ${k} posed with its grip`);
       const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, reach: f.reach }), B = poseBones(art.figure, p.pose, art.look.build);
@@ -149,5 +151,16 @@ test('team weapons on the move: the men moving a gun grip it — palms on the tr
         assert.ok(d > 0.08, `${id}: slot ${k} forearm clear of the thigh (${d.toFixed(3)} m)`);
       }
     }
+    }
   }
+});
+
+test('team weapons: a squad\'s gun is drawn at its barrel ÷ the builder\'s barrel, its crew spots with it', () => {
+  const g3in = data.art.models.g3in, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_17pdr_mobile_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
+  assert.equal(gunScale(g3in, 'at_gun_17pdr_mobile_uk'), 4.2 / 3.4);
+  assert.equal(gunScale(g3in, g3in.squads.find(sq => !(sq in g3in.barrels))), 1);
+  assert.equal(gunScale(data.art.models.pak40, 'at_gun_50mm_pak_38_ak'), 3 / 3.5);
+  assert.deepEqual(crewSlots(g3in, u0)[0].at, g3in.packed[0].at.map(v => (v * 4.2) / 3.4));
+  const P = build(g3in, [90, 90, 90]).hull.P, Q = build(g3in, [90, 90, 90], 2).hull.P;
+  assert.ok(Q.every((v, i) => Math.abs(v - 2 * P[i]) < 1e-9));
 });

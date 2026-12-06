@@ -105,8 +105,21 @@ export function squadFigures(unit, units, art, faction, act = {}) {
   });
 }
 
-/** A team weapon's crew slots now (data/art/models.json): `packed` while the unit is MOBILE, the set-up `crew` otherwise. */
-export const crewSlots = (gun, unit) => (unit.fsm.stance === 'MOBILE' && gun.packed) || gun.crew;
+/** How much bigger than its builder's gun a squad's gun is drawn (data/art/models.json): its barrel ÷ the builder's. */
+export const gunScale = (gun, sbps) => (gun.barrels?.[sbps] ?? gun.barrel) / gun.barrel || 1;
+
+/**
+ * A team weapon's crew slots now (data/art/models.json): `packed` while the unit is MOBILE, the set-up `crew` otherwise,
+ * their spots and grips scaled with the unit's gun (gunScale).
+ */
+export function crewSlots(gun, unit) {
+  const slots = (unit.fsm.stance === 'MOBILE' && gun.packed) || gun.crew, k = gunScale(gun, unit.sbps), sc = p => p.map(v => v * k);
+  return k === 1 ? slots : slots.map(s => ({ ...s, at: sc(s.at), ...(s.grip ? { grip: s.grip.map(sc) } : {}) }));
+}
+
+/** A trail mover's pose for his grips: knees bent (`lift-trail`) for a grip below .7 m, which `push-trail` cannot reach. */
+const TRAIL = ['push-trail', 'lift-trail'];
+const trailPose = s => (TRAIL.includes(s.pose) && s.grip ? (Math.min(s.grip[0][2], s.grip[1][2]) < 0.7 ? 'lift-trail' : 'push-trail') : s.pose);
 
 /** A slot's `grip` (its hands' points on the gun, gun frame: [right, left]) in the man's own frame, as a pose's `reach`. */
 function gripReach(s) {
@@ -129,10 +142,10 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
   return living.map((i, k) => {
     const s = slots[k], stride = moving && !art.poses.poses[s.pose].frames;   // a walking man, not one at a push or a carry
     const model = (s.armed || stride) && weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'U';
-    const pose = (stride && walk.find(n => holds(art.poses, n, cls))) || s.pose, n = art.poses.poses[pose].frames?.length ?? 1;
+    const pose = (stride && walk.find(n => holds(art.poses, n, cls))) || trailPose(s), n = art.poses.poses[pose].frames?.length ?? 1;
     return { member: i, slot: [s.at[0], s.at[1]], z: s.at[2] ?? 0, turn: stride ? 0 : s.turn ?? 0, ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit),
       model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: moving ? Math.min(n - 1, Math.floor(act.move * n)) : 0,
-      ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction } } : {}),
+      ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction, scale: gunScale(gun, unit.sbps) } } : {}),
       ...(s.grip ? { reach: gripReach(s) } : {}) };
   });
 }

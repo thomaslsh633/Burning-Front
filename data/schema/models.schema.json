@@ -43,6 +43,8 @@
         "name": { "type": "string" },
         "source": { "type": "string" },
         "builder": { "enum": ["g57", "g3in", "g105", "g75p", "m81", "m1919", "m2hb", "mg42", "lg40", "pak40", "flak36", "flak38", "bofors", "leig18"] },
+        "barrel": { "type": "number", "exclusiveMinimum": 0, "description": "m: the barrel of the weapon the builder draws" },
+        "barrels": { "type": "object", "description": "squad id → its weapon's barrel (m); that squad's gun and crew are drawn at barrels ÷ barrel", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
         "de": { "type": "boolean" },
         "stands_in": { "type": "string" },
         "crew": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },
@@ -61,7 +63,7 @@
         "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
       },
       "additionalProperties": false,
-      "required": ["class", "name", "source", "builder", "crew", "packed", "squads"]
+      "required": ["class", "name", "source", "builder", "barrel", "crew", "packed", "squads"]
     },
     "CrewSlot": {
       "type": "object",

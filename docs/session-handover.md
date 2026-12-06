@@ -59,6 +59,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
   - push (4 frames), push-trail (4), lift-trail (4, knees bent, for grips under .7 m), carry-heavy (4, `load` reference).
   - Men moving a gun hold it: each packed mover slot has `grip` [right, left] on the packed mesh (trail end, towbar, wheel),
     `crewFigures` turns it into the pose's `reach` (2026-12-06, user: hands must grip the trail, never float).
+  - A squad whose weapon is not the builder's is drawn at `gunScale` = `barrels[sbps]` ÷ `barrel` (CoH3 barrel lengths,
+    user 2026-12-06): mesh, crew spots and grips scaled; trail movers take `lift-trail` when a scaled grip is under .7 m.
 - MGs and mortars are carried on the first man's shoulder: the gun mesh is added to his figure and not drawn on the ground. The mortar uses `carry_turn [0, 55, 0]`.
 - `crewSlots(gun, unit)` gives `packed` while the stance is MOBILE, otherwise `crew`.
 
@@ -104,7 +106,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, 17-pdr, Vickers, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors and le.IG 18 done 2026-12-06.
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, 17-pdr, Vickers, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors and le.IG 18 done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):

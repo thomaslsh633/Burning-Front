@@ -5,7 +5,7 @@ import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, crewFigures, crewSlots, casualtyFigure, leaderFigure } from './squad.js';
+import { squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { euler } from './gear.js';
 import { poseBones } from './skin.js';
@@ -38,15 +38,15 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   const bySquad = {};
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
   const meshes = new Map(), frames = new Map();
-  const mesh = (id, faction) => {
-    const k = `${id}|${faction}`;
-    if (!meshes.has(k)) meshes.set(k, build(art.models[id], art.paints[faction] ?? art.paints.default));
+  const mesh = (id, faction, size = 1) => {   // size: a team weapon's gunScale
+    const k = `${id}|${faction}|${size}`;
+    if (!meshes.has(k)) meshes.set(k, build(art.models[id], art.paints[faction] ?? art.paints.default, size));
     return meshes.get(k);
   };
   /** One part baked at a 15° step: { canvas, ox, oy } (the model origin inside the canvas). */
-  const frame = (id, faction, part, step, pitch) => {
-    const k = `${id}|${faction}|${part}|${step}|${pitch}`;
-    if (!frames.has(k)) frames.set(k, bakeSprite(mesh(id, faction)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part !== 'turret' }));
+  const frame = (id, faction, part, step, pitch, size = 1) => {
+    const k = `${id}|${faction}|${size}|${part}|${step}|${pitch}`;
+    if (!frames.has(k)) frames.set(k, bakeSprite(mesh(id, faction, size)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part !== 'turret' }));
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
@@ -59,6 +59,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
     if (p.weapon && f.carry) {   // the packed gun on his shoulder: its middle on the load frame, turned by carry_turn
       const c = f.carry, g = TEAM_WEAPONS[c.builder](paletteOf(art.paints[c.faction] ?? art.paints.default), { spread: 0, crew: 0, de: c.de });
+      if (c.scale !== 1) for (let i = 0; i < g.P.length; i++) g.P[i] *= c.scale;   // the squad's own gun (gunScale)
       const mid = [0, 1, 2].map(e => { const v = g.P.filter((_, i) => i % 3 === e); return (Math.min(...v) + Math.max(...v)) / 2; });
       const R = mul3(p.weapon.R, euler(c.turn)), Rm = [0, 1, 2].map(e => R[e * 3] * mid[0] + R[e * 3 + 1] * mid[1] + R[e * 3 + 2] * mid[2]);
       M.add(g, R, p.weapon.h.map((x, e) => x - Rm[e]));
@@ -90,8 +91,9 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
         const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
+        const size = gunScale(gun, unit.sbps);
         return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
-          carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch), x, y); });
+          carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch, size), x, y); });
       }
       ctx.globalAlpha = alpha;
       blit(frame(id, faction, 'hull', a, pitch), x, y);

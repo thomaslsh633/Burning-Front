@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — each gun drawn at its own barrel length (2026-12-06)
+- A gun that borrows another weapon's model is now drawn at its own size, scaled by its barrel length (CoH3): the
+  17-pounder is bigger than the 3-inch, the 2-pounder and Pak 38 smaller than the gun they borrow, the Cannone da 105
+  longer than the 105 mm. Its crew stand and hold it at the scaled spots; men at a low trail bend their knees.
+
 ## rewrite — gun crews hold the guns they move (2026-12-06)
 - The men moving a towed gun now hold it: their hands are on the trail ends, the towbar or the wheels instead of in the
   air in front of them. Low trails are lifted with bent knees.

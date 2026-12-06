@@ -3,7 +3,7 @@ export { Mesh, viewFor, lightFor, renderMesh, bakeSprite, BUST, bustFrame, bakeB
 export { tank, teamWeapon, build } from './mesh.js';
 export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { createModels } from './sprites.js';
-export { formation, memberWeapons, poseOf, squadFigures, crewFigures, crewSlots, casualtyFigure, leaderFigure } from './squad.js';
+export { formation, memberWeapons, poseOf, squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
 export { dressedMesh, toneOn } from './garment.js';
 export { headgearShell } from './headgear.js';

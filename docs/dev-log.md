@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (guns scaled by barrel length)
+- **Done (user: "scale is applied based on the length of the gun barrel", with a CoH3 rounded-barrel table):**
+  `models.json` `barrel` per team-weapon model (the builder's weapon) and `barrels` per squad whose weapon differs
+  (2-pdr 2.1 on the 57 mm 2.8; 17-pdr 4.2 on the 3-inch 3.4; Cannone 3.0 on the 105 mm 2.3; British 81 mm 1.2 and
+  4.2-inch 1.7 on the M1 1.3; Vickers 0.7 on the M1919 0.6; MG 34 0.6 on the MG 42 0.5; Pak 38 3.0 on the Pak 40 3.5).
+  `gunScale(gun, sbps)` = barrels ÷ barrel; `teamWeapon(m, paint, k)` scales the mesh, `crewSlots` the slot spots and
+  grips, the carried gun on the shoulder too; a trail mover's pose follows his scaled grip height (`lift-trail` under
+  .7 m: 2-pdr and Pak 38 crews). Tests: grips on the gun, palms on the grips and forearms clear for every scaled squad.
+- **Not in the table:** Pak 43 (still the Flak 36 at 4.9 m). The 4.2-inch takes 1.7 m (Mk 2), the 6-pdr is the 57 mm
+  M1 itself (2.8 m in both). MG and mortar models scale whole (the Vickers jacket grows with its barrel).
+- **Next:** own model for the 17-pounder, then the rest of the stand-ins (session-handover §3 item 8).
+
 ## 2026-12-06 (crews grip the guns they move)
 - **Done (user: hands must grip the trail, not float):** measured the push / push-trail hands against the packed meshes:
   0.02–0.96 m in the air. Each mover slot in `models.json` `packed` now has `grip` [right, left] (packed-mesh frame):

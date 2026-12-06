@@ -17,17 +17,22 @@ export function tank(m, paint) {
   return { hull, turret, pivot: [t.x ?? 0, 0, hh] };
 }
 
-/** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint. A gun with `tow` moves with its
- *  trails open, lifted by the crew: the set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. */
-export function teamWeapon(m, paint) {
+/** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint, drawn k times its size (a
+ *  squad's own gun by its barrel: squad.js gunScale). A gun with `tow` moves with its trails open, lifted by the crew: the
+ *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. */
+export function teamWeapon(m, paint, k = 1) {
   const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
-  if (!m.tow) return { hull, packed: make(P, { de: m.de, spread: 0 }) };
-  const a = (m.tow.pitch * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ax, az] = m.tow.axle, packed = new Mesh();
-  packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
+  let packed = make(P, { de: m.de, spread: 0 });
+  if (m.tow) {
+    const a = (m.tow.pitch * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ax, az] = m.tow.axle;
+    packed = new Mesh();
+    packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
+  }
+  if (k !== 1) for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i++) g.P[i] *= k;   // uniform: normals unchanged
   return { hull, packed };
 }
 
 const TEMPLATES = { tank, team_weapon: teamWeapon };
 
-/** A model record (data/art/models.json) built in a paint: { hull, turret?, pivot?, packed? }. */
-export const build = (m, paint) => TEMPLATES[m.class](m, paint);
+/** A model record (data/art/models.json) built in a paint (a team weapon k times its size): { hull, turret?, pivot?, packed? }. */
+export const build = (m, paint, k) => TEMPLATES[m.class](m, paint, k);
