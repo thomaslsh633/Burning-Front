@@ -4,10 +4,13 @@
 §4, §5; docs/character-plan.md).
 
 ## Owns
-- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
+- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
-- vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`
+- vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed) }
+- team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
+  3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm
+  Flak 38; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun shades from the side's paint
 - soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
   it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`; garments take the bones' length scale, not their girth), vertex
   colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`; vertex colour with tint and region scale, e.g. darker hands: `partColour`);
@@ -25,22 +28,23 @@
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
   per living soldier at its formation slot, each look baked on demand at the nearest of 8 directions (least recently used
-  dropped past 600 frames / 48 meshes)
+  dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE) with its crew sorted in depth around it
 - squads (`squad.js`, D7-2h): `formation(n, seed)` slots by squad size (pair, triangle / echelon, diamond / box, wedge /
   staggered line; seeded spacing, turn, jitter, men kept 0.8 m apart), `memberWeapons(unit, units)` the weapon each member
   carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit, act)` poses to try from morale and
   what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit, kneel at work; one man throws a
   grenade, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
-  draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1)` a fallen man (`fall` frames while k < 1, then `dead`)
+  draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1, crew?)` a fallen man (`fall` frames while k < 1, then `dead`; at his gun slot for a crew),
+  `crewFigures(unit, units, art, faction, crew, act)` a team weapon's living soldiers at its `crew` slots in order (slot pose, own weapon if `armed`, walking along a step)
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
-- `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `casualtyFigure(unit, member, art, faction)`;
-  `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k })
+- `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewFigures(…)`, `casualtyFigure(unit, member, art, faction, k, crew)`;
+  `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
+- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `build`; `TEAM_WEAPONS`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside
@@ -52,7 +56,7 @@
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
-  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), team-weapon crews, throw poses and per-class formations on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
+  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), crew poses at the guns (gunner, loader, seated; the crew uses `work` / `crouch` / `binoculars` for now), own models for the stand-ins (`stands_in`) and per-class formations on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
   classes and v214's vehicle models (after D7-2)
 
 ## May import

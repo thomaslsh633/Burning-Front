@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -31,6 +31,196 @@
       "turret": { "x": 0.1, "length": 2.0, "width": 1.8, "height": 0.75, "slope": 0.3 },
       "gun": { "length": 2.4, "radius": 0.06 },
       "squads": ["panzer_iv_ger", "panzer_iv_ak"]
+    },
+    "g57": {
+      "class": "team_weapon",
+      "name": "57 mm Gun M1 on Carriage M1A1",
+      "source": "v214 buildG57: kit painting guide side / front (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "g57",
+      "stands_in": "the 57 mm M1 is the licence-built 6-pounder; the 2-pounder until it has its own model",
+      "crew": [
+        { "at": [-1, 0.62], "pose": "work" },
+        { "at": [-1.05, -0.6], "pose": "work", "turn": -11 },
+        { "at": [-1.8, 0.98], "pose": "work", "turn": 17 },
+        { "at": [-1.8, -0.98], "pose": "work", "turn": -17 },
+        { "at": [-1.55, 0.02], "pose": "work", "turn": -6 }
+      ],
+      "squads": ["at_gun_57mm_us", "at_gun_57mm_paradrop_us", "at_gun_6pdr_uk", "at_gun_6pdr_africa_uk", "at_gun_6pdr_africa_recrew_uk", "at_gun_2pdr_uk", "at_gun_2pdr_africa_uk"]
+    },
+    "g3in": {
+      "class": "team_weapon",
+      "name": "3-inch Gun M5 on Carriage M6",
+      "source": "v214 buildG3in: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "g3in",
+      "stands_in": "the 17-pounder until it has its own model",
+      "crew": [
+        { "at": [-1.2, 0.8], "pose": "work" },
+        { "at": [-1.2, -0.8], "pose": "work" },
+        { "at": [-1.85, 0.05], "pose": "work", "turn": -6 },
+        { "at": [-2.2, 1.22], "pose": "work", "turn": 17 },
+        { "at": [-2.2, -1.22], "pose": "work", "turn": -17 },
+        { "at": [-0.4, -1.45], "pose": "work", "turn": -29 }
+      ],
+      "squads": ["at_gun_3in_m5_us", "at_gun_17pdr_mobile_uk", "at_gun_17pdr_mobile_africa_uk", "at_gun_17pdr_pheasant_uk"]
+    },
+    "g105": {
+      "class": "team_weapon",
+      "name": "105 mm Howitzer M2A1",
+      "source": "v214 buildG105: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "g105",
+      "stands_in": "the Cannone da 105/28 until it has its own model",
+      "crew": [
+        { "at": [-1.05, 0.85], "pose": "work" },
+        { "at": [-1.05, -0.85], "pose": "work" },
+        { "at": [-1.95, 0.05], "pose": "work", "turn": -6 },
+        { "at": [-0.35, 1.45], "pose": "work", "turn": 29 }
+      ],
+      "squads": ["howitzer_cannone_da_105_ger", "howitzer_cannone_da_105_ak"]
+    },
+    "g75p": {
+      "class": "team_weapon",
+      "name": "75 mm Pack Howitzer M1A1 on Carriage M8",
+      "source": "v214 buildG75p: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "g75p",
+      "stands_in": "the le.IG 18 until it has its own model",
+      "crew": [
+        { "at": [-0.8, 0.45], "pose": "work" },
+        { "at": [-0.8, -0.45], "pose": "work" },
+        { "at": [-1.45, 0.55], "pose": "work", "turn": 17 },
+        { "at": [-1.4, -0.55], "pose": "work", "turn": -17 },
+        { "at": [-0.1, 0.88], "pose": "work", "turn": 23 }
+      ],
+      "squads": ["pack_howitzer_75mm_us", "pack_howitzer_75mm_uk", "pack_howitzer_75mm_africa_uk", "leig_75mm_ger", "leig_75mm_ak"]
+    },
+    "m81": {
+      "class": "team_weapon",
+      "name": "81 mm Mortar M1",
+      "source": "v214 buildM81: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "m81",
+      "stands_in": "the British 3-inch and 4.2-inch mortars until they have their own models",
+      "crew": [
+        { "at": [0.02, 0.66], "pose": "work", "turn": 32 },
+        { "at": [0.56, -0.7], "pose": "work", "turn": -91 },
+        { "at": [-0.78, -0.42], "pose": "work", "turn": -20 },
+        { "at": [-0.8, 0.55], "pose": "work", "turn": 20 },
+        { "at": [-1.45, 0.05], "pose": "work" }
+      ],
+      "squads": ["mortar_81mm_us", "mortar_81mm_uk", "mortar_81mm_africa_uk", "mortar_81mm_recrew_uk", "mortar_81mm_africa_recrew_uk", "mortar_heavy_4_2_uk", "mortar_heavy_4_2_africa_uk"]
+    },
+    "grw34": {
+      "class": "team_weapon",
+      "name": "8 cm Granatwerfer 34",
+      "source": "v214 buildM81 with the GrW 34 tube (v214 grw34) (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "m81",
+      "de": true,
+      "crew": [
+        { "at": [0.02, 0.66], "pose": "work", "turn": 32 },
+        { "at": [0.56, -0.7], "pose": "work", "turn": -91 },
+        { "at": [-0.78, -0.42], "pose": "work", "turn": -20 },
+        { "at": [-0.8, 0.55], "pose": "work", "turn": 20 }
+      ],
+      "squads": ["mortar_81mm_ger", "mortar_team_ak"]
+    },
+    "m1919": {
+      "class": "team_weapon",
+      "name": "Browning M1919A4 on Tripod Mount M2",
+      "source": "v214 buildM1919: side drawing (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "m1919",
+      "stands_in": "the Vickers until it has its own model",
+      "crew": [
+        { "at": [-0.85, 0], "pose": "work" },
+        { "at": [-0.15, 0.62], "pose": "work", "turn": 90 },
+        { "at": [0.35, -0.72], "pose": "crouch", "turn": 17, "armed": true },
+        { "at": [-0.75, -0.78], "pose": "crouch", "turn": 37, "armed": true }
+      ],
+      "squads": ["hmg_30cal_us", "hmg_30cal_paradrop_us", "hmg_vickers_uk", "hmg_vickers_africa_uk", "hmg_vickers_recrew_uk", "hmg_vickers_africa_recrew_uk", "hmg_commando_africa_uk"]
+    },
+    "m2hb": {
+      "class": "team_weapon",
+      "name": "Browning M2HB on Tripod M3",
+      "source": "v214 buildM2HB: side drawing (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "m2hb",
+      "crew": [
+        { "at": [-1.12, 0], "pose": "work" },
+        { "at": [-0.36, 0.64], "pose": "work", "turn": 90 },
+        { "at": [0.35, -0.85], "pose": "crouch", "turn": 17, "armed": true },
+        { "at": [-1, -0.9], "pose": "crouch", "turn": 37, "armed": true }
+      ],
+      "squads": ["hmg_50cal_us"]
+    },
+    "mg42": {
+      "class": "team_weapon",
+      "name": "MG 42 on Lafette 34",
+      "source": "v214 buildMG42: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "mg42",
+      "stands_in": "the MG 34 until it has its own model",
+      "crew": [
+        { "at": [-0.95, 0.06], "pose": "work" },
+        { "at": [-0.42, 0.46], "pose": "work", "turn": 17 },
+        { "at": [0.32, -0.74], "pose": "crouch", "turn": 20, "armed": true },
+        { "at": [-0.82, -0.72], "pose": "crouch", "turn": 37, "armed": true }
+      ],
+      "squads": ["hmg_mg42_ger", "hmg_mg34_ak"]
+    },
+    "lg40": {
+      "class": "team_weapon",
+      "name": "7.5 cm Leichtgeschütz 40",
+      "source": "v214 buildLG40: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "lg40",
+      "crew": [
+        { "at": [0.05, 0.62], "pose": "work", "turn": 29 },
+        { "at": [-0.2, -0.7], "pose": "work", "turn": -34 },
+        { "at": [-0.7, 1.15], "pose": "work", "turn": 23 },
+        { "at": [-0.95, -1.2], "pose": "crouch", "turn": 57, "armed": true },
+        { "at": [0.55, 1.05], "pose": "binoculars" }
+      ],
+      "squads": ["at_gun_lg40_ger"]
+    },
+    "pak40": {
+      "class": "team_weapon",
+      "name": "7.5 cm Pak 40",
+      "source": "v214 buildPak40: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "pak40",
+      "stands_in": "the Pak 38 until it has its own model",
+      "crew": [
+        { "at": [-1.05, 0.68], "pose": "work" },
+        { "at": [-1.12, -0.6], "pose": "work", "turn": -11 },
+        { "at": [-1.9, 1.02], "pose": "work", "turn": 17 },
+        { "at": [-1.9, -1.02], "pose": "work", "turn": -17 },
+        { "at": [-0.15, 1.35], "pose": "crouch", "turn": -20, "armed": true }
+      ],
+      "squads": ["at_gun_75mm_ger", "at_gun_50mm_pak_38_ak"]
+    },
+    "flak36": {
+      "class": "team_weapon",
+      "name": "8.8 cm Flak 36",
+      "source": "v214 buildFlak36: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "flak36",
+      "stands_in": "the Pak 43 until it has its own model",
+      "crew": [
+        { "at": [-0.1, 1.05, 0.75], "pose": "work", "turn": 90 },
+        { "at": [-0.55, 1, 0.75], "pose": "work", "turn": 90 },
+        { "at": [-1.45, 0.1, 0.75], "pose": "work", "turn": -6 },
+        { "at": [-1.3, -1.25], "pose": "work", "turn": -23 },
+        { "at": [-3.05, 1.15], "pose": "work", "turn": 17 },
+        { "at": [1.3, -1.55], "pose": "binoculars" }
+      ],
+      "squads": ["at_gun_88mm_pak43_ger", "at_gun_88mm_mobile_ak"]
+    },
+    "flak38": {
+      "class": "team_weapon",
+      "name": "2 cm Flak 38",
+      "source": "v214 buildFlak38: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
+      "builder": "flak38",
+      "stands_in": "the Bofors 40 mm until it has its own model",
+      "crew": [
+        { "at": [-0.58, 0.28], "pose": "work" },
+        { "at": [-0.25, -0.85], "pose": "work", "turn": -29 },
+        { "at": [-1.25, -0.45], "pose": "binoculars" },
+        { "at": [-0.2, 1.05], "pose": "work", "turn": 29 },
+        { "at": [-1.3, 0.75], "pose": "work", "turn": 15 }
+      ],
+      "squads": ["aa_gun_20mm_ger", "bofors_towed_uk", "bofors_towed_africa_uk"]
     }
   }
 }

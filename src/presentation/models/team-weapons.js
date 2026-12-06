@@ -1,0 +1,528 @@
+// Team weapons (D7-2h, docs/art-direction.md §5.2): the crew-served weapon meshes of v214, ported from
+// legacy/js/0400_17e_models-7-… and 0410_17e_models-8-… (each drawn there from the side, front and top drawings and
+// photos named above its builder), without the crews: the squad's own soldiers stand at the slots in data/art/models.json.
+// Model space as in bake.js (x forward, y left, z up, metres); the origin on the ground under the axle (towed guns), the
+// tripod head (machine guns) or the base plate (mortars). A builder takes the gun's palette (paletteOf) and
+// { crew (living men: the ammunition boxes and belt they set out), spread (0: trails closed, travelling), de (German
+// mortar: GrW 34 tube) }.
+import { Mesh } from './bake.js';
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const neg = a => [-a[0], -a[1], -a[2]];
+const v7 = {   // 3 × 3 rotations, row-major
+  ry: t => [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)],
+  mv: (R, p) => [R[0] * p[0] + R[1] * p[1] + R[2] * p[2], R[3] * p[0] + R[4] * p[1] + R[5] * p[2], R[6] * p[0] + R[7] * p[1] + R[8] * p[2]],
+};
+
+/** A gun's palette from its side's paint (data/art/models.json paints): hull, dark, gun and wheel shades (v214's ratios). */
+export const paletteOf = rgb => ({ hull: rgb, dark: rgb.map(v => Math.round(v * 0.7)), gun: rgb.map(v => Math.round(v * 0.68)), wheel: rgb.map(v => Math.round(v * 0.92)) });
+
+/** The shared materials of a model (v214's set). */
+const materials = (M, P) => ({
+  hull: M.mat(P.hull, { spec: .08 }), dark: M.mat(P.dark, { spec: .05 }), gun: M.mat(P.gun, { spec: .22, noise: .5 }), wheel: M.mat(P.wheel, { spec: .12 }),
+  trk: M.mat([50, 48, 44], { spec: .06, noise: 1.3 }), trkR: M.mat([64, 60, 54], { shadow: false, noise: 1.3 }), tyre: M.mat([30, 31, 33], { noise: .6 }),
+  steel: M.mat([60, 62, 58], { spec: .3, noise: .5 }), black: M.mat([22, 24, 26], { shadow: false, noise: 0 }), glass: M.mat([168, 182, 178], { spec: .9, shadow: false, noise: 0 }),
+  canvas: M.mat([104, 106, 80], { spec: .03, noise: 1.3 }), wood: M.mat([108, 82, 56], { spec: .03, noise: 1.3 }), seat: M.mat([72, 66, 50], { spec: .03, noise: 1.0 }),
+  inner: M.mat([88, 92, 66], { spec: .03, noise: .8 }), grille: M.mat([34, 36, 38], { shadow: false, noise: .5 }), lamp: M.mat([120, 40, 34], { shadow: false }),
+});
+
+function pnRadial(M, cx, cz, a, r0, r1, w0, w1, y0, y1, m) {   // tapered tooth / spoke in the XZ plane, extruded along Y
+  const dx = Math.cos(a), dz = Math.sin(a), tx = -dz, tz = dx, P = (r, w, y) => [cx + dx * r + tx * w, y, cz + dz * r + tz * w];
+  M.hex8([P(r0, -w0 / 2, y0), P(r1, -w1 / 2, y0), P(r1, w1 / 2, y0), P(r0, w0 / 2, y0), P(r0, -w0 / 2, y1), P(r1, -w1 / 2, y1), P(r1, w1 / 2, y1), P(r0, w0 / 2, y1)], m);
+}
+// round rod (n-sided prism) between two arbitrary points
+function rod(M, p, q, r, m, n = 6) {
+  const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...d) || 1, a = d.map(t => t / l);
+  let u = Math.abs(a[2]) < .9 ? [0, 0, 1] : [1, 0, 0]; u = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]]; const lu = Math.hypot(...u); u = u.map(t => t / lu);
+  const v = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]];
+  const ring = (c) => Array.from({ length: n }, (_, k) => { const t = k * 2 * Math.PI / n, cs = Math.cos(t) * r, sn = Math.sin(t) * r; return [c[0] + u[0] * cs + v[0] * sn, c[1] + u[1] * cs + v[1] * sn, c[2] + u[2] * cs + v[2] * sn]; });
+  const A = ring(p), B = ring(q), mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2];
+  for (let k = 0; k < n; k++) { const j = (k + 1) % n; M.quad(A[k], A[j], B[j], B[k], m, mid); }
+}
+function polyline(M, pts, r, m, n = 6) { for (let i = 0; i + 1 < pts.length; i++) rod(M, pts[i], pts[i + 1], r, m, n); }
+// ---------- shared helpers for the v93 tracked vehicles ----------
+// convex planar polygon extruded by vector d (a plate of any orientation)
+function slab(M, pts, d, m) {
+  const n = pts.length, c = pts.reduce((q, p) => [q[0] + p[0] / n, q[1] + p[1] / n, q[2] + p[2] / n], [0, 0, 0]), inside = [c[0] + d[0] / 2, c[1] + d[1] / 2, c[2] + d[2] / 2];
+  const Q = pts.map(p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]]), cq = [c[0] + d[0], c[1] + d[1], c[2] + d[2]];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n; M.quad(pts[i], pts[j], Q[j], Q[i], m, inside);
+    const fan = (A, cc) => { const u = [A[i][0] - cc[0], A[i][1] - cc[1], A[i][2] - cc[2]], v = [A[j][0] - cc[0], A[j][1] - cc[1], A[j][2] - cc[2]];
+      let nn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...nn) || 1; nn = nn.map(t => t / l);
+      if (nn[0] * (cc[0] - inside[0]) + nn[1] * (cc[1] - inside[1]) + nn[2] * (cc[2] - inside[2]) < 0) nn = nn.map(t => -t); M.tri(cc, A[i], A[j], nn, nn, nn, m); };
+    fan(pts, c); fan(Q, cq);
+  }
+}
+// pneumatic road tyre with lugs, steel disc wheel with hub and nuts (axis along Y; f = +1 outer face toward +Y)
+function tyre(M, x, y, z, R, w, f, tyre, wheel, dark, lugs = 22) {
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m), h = w / 2;
+  L('y', [x, y, z], [[-h * f, 0], [-h * f, R * .60, wheel], [-h * f, R * .66, tyre], [-(h - .02) * f, R * .93, tyre], [-(h - .05) * f, R, tyre], [(h - .05) * f, R, tyre], [(h - .02) * f, R * .93, tyre], [h * f, R * .66, tyre],
+    [h * f, R * .60, wheel], [(h - .03) * f, R * .56, wheel], [(h - .05) * f, R * .30, wheel], [(h - .02) * f, R * .22, wheel], [(h - .02) * f, 0, wheel]], 28, tyre);
+  for (let k = 0; k < lugs; k++) { const a = k * 2 * Math.PI / lugs; pnRadial(M, x, z, a, R - .012, R + .018, .055, .05, y - (h - .04), y + (h - .04), tyre); }
+  L('y', [x, y + (h - .02) * f, z], [[0, 0], [0, R * .20], [.025 * f, R * .17], [.045 * f, R * .10], [.045 * f, 0]], 14, dark);
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .3; L('y', [x + R * .26 * Math.cos(a), y + (h - .02) * f, z + R * .26 * Math.sin(a)], [[0, 0], [0, .013], [.014 * f, .013], [.014 * f, 0]], 5, dark); }
+}
+// convex polygon in XZ (side profile) extruded along Y
+function extrudeXZ(M, poly, y0, y1, m) {
+  const n = poly.length, c = [0, (y0 + y1) / 2, 0]; poly.forEach(p => { c[0] += p[0] / n; c[2] += p[1] / n; });
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = poly[i], b = poly[j]; M.quad([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], m, c); }
+  for (const [y, ny] of [[y0, -1], [y1, 1]]) for (let i = 0; i < n; i++) { const j = (i + 1) % n; M.tri([c[0], y, c[2]], [poly[i][0], y, poly[i][1]], [poly[j][0], y, poly[j][1]], [0, ny, 0], [0, ny, 0], [0, ny, 0], m); }
+}
+// rotate + translate every triangle added since triangle index t0
+function transform(M, t0, R, t) {
+  for (let i = t0 * 9; i < M.P.length; i += 3) {
+    const p = v7.mv(R, [M.P[i], M.P[i + 1], M.P[i + 2]]), n = v7.mv(R, [M.N[i], M.N[i + 1], M.N[i + 2]]);
+    M.P[i] = p[0] + t[0]; M.P[i + 1] = p[1] + t[1]; M.P[i + 2] = p[2] + t[2]; M.N[i] = n[0]; M.N[i + 1] = n[1]; M.N[i + 2] = n[2];
+  }
+}
+// tapered box beam from a to b (width w0 → w1 horizontally, height h0 → h1 vertically)
+function beam(M, a, b, h0, h1, w0, w1, m) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, s = [-dy / l, dx / l];
+  const C = (p, w, h, i, j) => [p[0] + s[0] * w / 2 * i, p[1] + s[1] * w / 2 * i, p[2] + h / 2 * j];
+  M.hex8([C(a, w0, h0, -1, -1), C(b, w1, h1, -1, -1), C(b, w1, h1, 1, -1), C(a, w0, h0, 1, -1), C(a, w0, h0, -1, 1), C(b, w1, h1, -1, 1), C(b, w1, h1, 1, 1), C(a, w0, h0, 1, 1)], m);
+}
+// split trail: hinge (y = ±hy), length, end height, section, spade at sd along the trail; rate = half-spread (0 = closed, travel)
+function trails(M, K, hx, hy, hz, len, ez, h0, h1, w, sd, spH, spW, sp, lunette) {
+  for (const sy of [-1, 1]) {
+    const d = [-Math.cos(sp), sy * Math.sin(sp)], s = [-d[1], d[0]], H = [hx, sy * hy, hz], E = [hx + d[0] * len, sy * hy + d[1] * len, ez];
+    beam(M, H, E, h0, h1, w, w * .85, K.hull);
+    const zA = hz + (ez - hz) * sd / len, x = hx + d[0] * sd, y = sy * hy + d[1] * sd, b = .14;
+    slab(M, [[x + s[0] * spW, y + s[1] * spW, zA], [x - s[0] * spW, y - s[1] * spW, zA], [x - s[0] * spW + d[0] * b, y - s[1] * spW + d[1] * b, zA - spH], [x + s[0] * spW + d[0] * b, y + s[1] * spW + d[1] * b, zA - spH]], [-d[0] * .03, -d[1] * .03, 0], K.hull);
+    rod(M, [E[0] - d[0] * .15, E[1] - d[1] * .15, ez + .06], [E[0] + d[0] * .20, E[1] + d[1] * .20, ez + .16], .022, K.dark, 5);   // handspike
+    if (lunette && sy > 0) { rod(M, [E[0], E[1], ez], [E[0] + d[0] * lunette[0], E[1] + d[1] * lunette[0], lunette[1]], .035, K.dark, 6);
+      M.lathe('y', [E[0] + d[0] * (lunette[0] + .06), E[1] + d[1] * (lunette[0] + .06), lunette[1]], [[-.02, .03], [-.02, .07], [.02, .07], [.02, .03], [-.02, .03]], 12, K.dark); }
+  }
+}
+function spring(M, K, x, y, z0, z1, r) {
+  M.lathe('z', [x, y, z0], [[0, 0], [0, r * .55], [z1 - z0, r * .55], [z1 - z0, 0]], 10, K.dark);
+  for (let z = z0 + .03; z < z1 - .02; z += .045) M.lathe('z', [x, y, z], [[0, 0], [0, r], [.02, r], [.02, 0]], 10, K.dark);
+}
+function jack(M, K, x, y, zAxle) {
+  M.hex8([[x - .15, y - .13, 0], [x + .15, y - .13, 0], [x + .15, y + .13, 0], [x - .15, y + .13, 0], [x - .05, y - .05, .24], [x + .05, y - .05, .24], [x + .05, y + .05, .24], [x - .05, y + .05, .24]], K.hull);
+  rod(M, [x, y, .22], [x, y, zAxle - .04], .03, K.dark, 6);
+}
+// spoked wheel: tyre, rim, n spokes, hub (Y outward = sy)
+function spokedWheel(M, K, x, y, z, R, w, sy, n, tyreT) {
+  const L = (ax, o, p, s, m) => M.lathe(ax, o, p, s, m), tt = tyreT || .06;
+  L('y', [x, y - w / 2, z], [[0, R - tt], [0, R - tt * .3], [w * .15, R], [w * .85, R], [w, R - tt * .3], [w, R - tt], [0, R - tt]], 28, K.tyre);
+  L('y', [x, y - w * .45, z], [[0, R - tt - .03], [0, R - tt], [w * .9, R - tt], [w * .9, R - tt - .03], [0, R - tt - .03]], 24, K.wheel);
+  for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a), r0 = R * .16, r1 = R - tt - .02;
+    rod(M, [x + c * r0, y, z + s * r0], [x + c * r1, y, z + s * r1], Math.max(.012, R * .045), K.wheel, 5); }
+  L('y', [x, y - sy * .02, z], [[0, 0], [0, R * .2], [sy * w * .9, R * .18], [sy * w * 1.05, R * .1], [sy * w * 1.05, 0]], 16, K.dark);
+}
+// bore: a black disc of the calibre on the muzzle face (axis X), so the calibres read at a glance
+function bore(M, K, x, y, z, cal) { M.lathe('x', [x - .001, y, z], [[0, 0], [0, cal / 2], [.006, cal / 2], [.006, 0]], 16, K.black); }
+// perforated disc wheel with a solid tyre (axis Y, outward = sy)
+function discWheel(M, K, x, y, z, R, w, sy, holes, hr) {
+  tyre(M, x, y, z, R, w, sy, K.tyre, K.wheel, K.dark, 0);
+  for (let k = 0; k < holes; k++) { const a = k * 2 * Math.PI / holes + .2; M.lathe('y', [x + R * .58 * Math.cos(a), y + sy * (w / 2 + .005), z + R * .58 * Math.sin(a)], [[0, 0], [0, hr], [sy * .006, hr], [sy * .006, 0]], 12, K.black); }
+}
+// arched mudguard over a wheel (axis Y): strip of radius r from angle a0 to a1 (0 = forward), width w centred on y
+function fender(M, x, y, z, r, w, a0, a1, m) {
+  const N = 10; for (let i = 0; i < N; i++) { const b0 = a0 + (a1 - a0) * i / N, b1 = a0 + (a1 - a0) * (i + 1) / N, P = (b, rr, yy) => [x + rr * Math.cos(b), yy, z + rr * Math.sin(b)];
+    M.hex8([P(b0, r, y - w / 2), P(b1, r, y - w / 2), P(b1, r, y + w / 2), P(b0, r, y + w / 2), P(b0, r + .02, y - w / 2), P(b1, r + .02, y - w / 2), P(b1, r + .02, y + w / 2), P(b0, r + .02, y + w / 2)], m); }
+}
+// ---------- 57 mm Gun M1 on Carriage M1A1 — kit painting guide side / front (side 260 px/m, front 318 px/m, from the 6.00-16 combat tyres R .37) ----------
+// axle Z .37, track ±.78; shield: front plate X −.12 (centre ±.56, Z .39 → 1.30) with wings swept back to X −.52 (±.87, Z .89 → 1.30), apron ±.30 below;
+// gun on its trunnion (−.30, .94) at 11.3° as drawn: tube 3.0 m to 2.60 m ahead of the trunnion, breech block .43 m behind; split trails 3.0 m from Z .40, spades at 2.55 m
+function g57(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .36 : o.spread, th = o.elev == null ? .197 : o.elev;
+  for (const sy of [-1, 1]) { tyre(M, 0, sy * .78, .37, .37, .20, sy, K.tyre, K.wheel, K.dark, 20); M.box(-.08, .08, sy > 0 ? .30 : -.68, sy > 0 ? .68 : -.30, .33, .41, K.dark); }
+  L('y', [0, -.68, .37], [[0, 0], [0, .045], [1.36, .045], [1.36, 0]], 10, K.dark);
+  M.box(-.42, .12, -.30, .30, .34, .62, K.hull); M.box(-.36, .04, -.22, .22, .62, .80, K.hull);
+  for (const sy of [-1, 1]) { M.box(-.36, -.02, sy * .17 - .03, sy * .17 + .03, .80, 1.02, K.hull); M.box(-.16, .10, sy * .30 - .04, sy * .30 + .04, .10, .36, K.dark); }   // trunnion cheeks · folded firing jacks
+  const SX = -.12, T = .014;
+  slab(M, [[SX, -.56, .39], [SX, .56, .39], [SX, .56, 1.30], [SX, -.56, 1.30]], [-T, 0, 0], K.hull);
+  for (const sy of [-1, 1]) slab(M, [[SX, sy * .56, .89], [-.52, sy * .87, .89], [-.52, sy * .87, 1.30], [SX, sy * .56, 1.30]], [-T * .7, -sy * T * .7, 0], K.hull);
+  slab(M, [[-.05, -.30, .08], [-.05, .30, .08], [-.05, .30, .39], [-.05, -.30, .39]], [-T, 0, 0], K.hull);
+  for (const sy of [-1, 1]) M.box(SX - .02, SX, sy * .30 - .08, sy * .30 + .08, 1.12, 1.20, K.dark);
+  trails(M, K, -.35, .20, .40, 3.0, .29, .18, .13, .13, 2.55, .32, .17, sp, [.18, .32]);
+  const t0 = M.M.length;
+  M.box(-.83, -.40, -.13, .13, -.13, .13, K.gun);                                                                   // breech ring + block
+  L('x', [-.40, 0, 0], [[0, 0], [0, .075], [.40, .07], [.42, .062], [2.69, .045], [2.71, .052], [2.82, .052], [2.82, 0]], 16, K.gun); bore(M, K, 2.42, 0, 0, .057);   // L/50 tube 2.82 m
+  L('x', [-.45, 0, -.13], [[0, 0], [0, .06], [1.55, .055], [1.55, 0]], 14, K.dark);                              // recoil cylinder
+  M.box(-.50, .62, -.10, .10, -.20, -.07, K.hull);                                                                 // cradle
+  M.box(-.62, -.30, .14, .22, -.08, .12, K.dark); L('y', [-.48, .22, -.12], [[0, 0], [0, .09], [.02, .09], [.02, 0]], 14, K.dark);   // elevating gear, handwheel (left)
+  M.box(-.40, -.20, .12, .18, .10, .22, K.dark); M.box(-.205, -.195, .13, .17, .16, .20, K.glass);                 // telescope
+  elevate(M, t0, th, [-.30, 0, .94]);
+  return M;
+}
+// ---------- 3-inch Gun M5 on Carriage M6 — line 4-view (48.5 px/m: 7.0 m long, track 1.90, shield top 1.61) + War'tist side + ACE box art for the structure ----------
+// wheels 9.00-20 (R .515) on ±.95; sloped shield (bottom X .45 Z .74 → top X .12 Z 1.61), one wide plate each side of a ±.22 U notch for the cradle, over the wheels (±1.03) from Z 1.0;
+// trunnion (−.45, .95), gun laid 2.6° down; one heavy recoil cylinder above the tube to 1.59 m with its front collar, recuperator + front bearing block below;
+// tube to X 2.68, breech housing back to X −1.30; equilibrator springs in front of the axle; panoramic sight above the left shield half; trails 3.4 m, spades at 2.68 m
+function g3in(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .38 : o.spread, th = o.elev == null ? -.045 : o.elev;   // laid 2.6° down, as in the War'tist profile
+  for (const sy of [-1, 1]) { tyre(M, 0, sy * .95, .515, .515, .24, sy, K.tyre, K.wheel, K.dark, 26); M.box(-.10, .10, sy > 0 ? .30 : -.84, sy > 0 ? .84 : -.30, .47, .56, K.dark); }
+  L('y', [0, -.84, .515], [[0, 0], [0, .05], [1.68, .05], [1.68, 0]], 10, K.dark);
+  M.box(-.60, .12, -.32, .32, .44, .66, K.hull); M.box(-.62, -.10, -.22, .22, .66, .76, K.hull);
+  for (const sy of [-1, 1]) M.box(-.62, -.22, sy * .19 - .03, sy * .19 + .03, .74, 1.06, K.hull);                    // trunnion cheeks
+  const sx = z => .45 - (z - .74) / .87 * .33, T = .014;
+  for (const sy of [-1, 1]) {                                                                                        // shield (front 4-view): one wide plate per side of the U notch
+    slab(M, [[sx(.74), sy * .22, .74], [sx(.74), sy * .62, .74], [sx(1.61), sy * .62, 1.61], [sx(1.61), sy * .22, 1.61]], [-T, 0, 0], K.hull);
+    slab(M, [[sx(.74), sy * .62, .74], [sx(1.0), sy * .76, 1.0], [sx(1.0), sy * .62, 1.0]], [-T, 0, 0], K.hull);                  // step down to the wheel
+    slab(M, [[sx(1.0), sy * .62, 1.0], [sx(1.0), sy * 1.03, 1.0], [sx(1.50), sy * 1.03, 1.50], [sx(1.61), sy * .92, 1.61], [sx(1.61), sy * .62, 1.61]], [-T, 0, 0], K.hull);   // over the wheel
+    for (const z of [.95, 1.30]) M.box(sx(z) - .03, sx(z) - .01, sy * .40 - .05, sy * .40 + .05, z, z + .05, K.dark);   // shield brackets
+    spring(M, K, .16, sy * .24, .52, .80, .045);                                                                // equilibrator springs
+  }
+  slab(M, [[.30, -.42, .20], [.30, .42, .20], [.30, .42, .74], [.30, -.42, .74]], [-T, 0, 0], K.hull);              // lower shield
+  trails(M, K, -.45, .25, .45, 3.35, .25, .26, .20, .15, 2.68, .34, .22, sp, [.30, .50]);
+  const t0 = M.M.length;
+  M.box(-.85, -.42, -.16, .16, -.18, .20, K.gun);                                                                   // breech housing
+  M.box(-.45, .22, -.16, .16, -.24, .30, K.hull);                                                                  // cradle / sleigh
+  L('x', [-.42, 0, 0], [[0, 0], [0, .10], [.60, .095], [.62, .078], [3.33, .060], [3.35, .066], [3.40, .066], [3.40, 0]], 16, K.gun); bore(M, K, 2.98, 0, 0, .0762);   // L/45 tube 3.40 m
+  L('x', [-.45, 0, .20], [[0, 0], [0, .092], [1.80, .092], [1.81, .108], [1.98, .108], [2.00, .075], [2.04, .075], [2.04, 0]], 16, K.gun);   // recoil cylinder above, front collar
+  L('x', [.20, 0, -.21], [[0, 0], [0, .065], [1.14, .065], [1.14, 0]], 14, K.dark);                                 // recuperator below the tube
+  M.box(1.30, 1.56, -.10, .10, -.30, -.06, K.hull); M.box(1.31, 1.55, -.105, -.10, -.22, -.12, K.dark);             // front bearing block
+  M.box(1.36, 1.50, -.09, .09, .07, .12, K.hull);                                                                  // collar strap over the tube
+  M.box(-.70, -.30, .17, .25, -.14, .10, K.dark); L('y', [-.55, .25, -.16], [[0, 0], [0, .12], [.02, .12], [.02, 0]], 16, K.dark);   // elevating gear + handwheel
+  L('y', [-.62, -.26, -.18], [[0, 0], [0, .11], [-.02, .11], [-.02, 0]], 16, K.dark);                                 // traversing handwheel (right)
+  elevate(M, t0, th, [-.45, 0, .95]);
+  rod(M, [-.40, .30, 1.02], [-.40, .30, 1.56], .022, K.dark, 6); M.box(-.50, -.28, .25, .35, 1.56, 1.68, K.dark); M.box(-.285, -.275, .27, .33, 1.60, 1.65, K.glass);   // panoramic sight
+  return M;
+}
+// ---------- 105 mm Howitzer M2A1 on Carriage M2A2 — colour 3-view (99 px/m from the 9.00-20 tyres R .52; shield top 1.71, width 2.30) + photos for the structure ----------
+// track ±.95; split shield at X .43: halves ±.17 → ±.66 and wings to ±1.15, the cradle between them, upper flaps hinged at Z 1.45 and folded back; lower shield slung forward;
+// howitzer elevated 16.6° as drawn on its trunnion (−.30, 1.18): tube to 2.38 m with its bearing ring, ONE recuperator cylinder above it (to 1.62 m, clamped to the tube),
+// box sleigh with the recoil cylinder inside below it (to 1.52 m); equilibrator springs and firing-jack pads under the axle; split trails 2.9 m to the spades, lunette to X −4.32 (Z .64)
+function g105(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .40 : o.spread, th = o.elev == null ? .29 : o.elev;
+  for (const sy of [-1, 1]) { tyre(M, 0, sy * .95, .52, .52, .25, sy, K.tyre, K.wheel, K.dark, 26); M.box(-.12, .12, sy > 0 ? .30 : -.84, sy > 0 ? .84 : -.30, .48, .58, K.dark); }
+  L('y', [0, -.84, .52], [[0, 0], [0, .055], [1.68, .055], [1.68, 0]], 10, K.dark);
+  M.box(-.58, .28, -.34, .34, .44, .86, K.hull); M.box(-.58, -.02, -.24, .24, .86, 1.00, K.hull);
+  for (const sy of [-1, 1]) M.box(-.52, -.08, sy * .21 - .035, sy * .21 + .035, .98, 1.26, K.hull);
+  const SX = .43, T = .014, FH = .30, FA = .87;                       // upper flap: height, fold-back angle
+  for (const sy of [-1, 1]) {
+    slab(M, [[SX, sy * .17, .41], [SX, sy * .66, .41], [SX - .03, sy * .66, 1.45], [SX - .03, sy * .17, 1.45]], [-T, 0, 0], K.hull);   // shield half
+    slab(M, [[SX - .02, sy * .66, 1.10], [SX - .02, sy * 1.15, 1.10], [SX - .03, sy * 1.15, 1.45], [SX - .03, sy * .66, 1.45]], [-T, 0, 0], K.hull);   // wing
+    const fx = SX - .03 - FH * Math.sin(FA), fz = 1.45 + FH * Math.cos(FA);
+    slab(M, [[SX - .03, sy * .17, 1.45], [SX - .03, sy * 1.15, 1.45], [fx, sy * 1.12, fz], [fx, sy * .17, fz]], [-T, 0, 0], K.hull);   // upper flap, folded back
+    L('y', [SX - .045, sy * .17, 1.45], [[0, 0], [0, .018], [sy * .98, .018], [sy * .98, 0]], 6, K.dark);           // hinge
+    for (const z of [.80, 1.25]) M.box(SX - .05, SX - .02, sy * .90 - .06, sy * .90 + .06, z, z + .05, K.dark);
+    spring(M, K, .18, sy * .30, .56, 1.02, .05);                                                                // equilibrators
+    jack(M, K, -.05, sy * .45, .52);                                                                           // firing-jack pads
+  }
+  slab(M, [[.34, -.62, .44], [.34, .62, .44], [.66, .62, .12], [.66, -.62, .12]], [-T, 0, -T], K.hull);              // lower shield, slung forward
+  trails(M, K, -.58, .28, .66, 2.90, .34, .24, .16, .17, 2.62, .40, .27, sp, [.85, .64]);
+  const t0 = M.M.length;
+  M.box(-.43, -.10, -.15, .15, -.16, .16, K.gun);                                                                   // breech ring + block
+  L('x', [-.10, 0, 0], [[0, 0], [0, .09], [.50, .085], [.52, .074], [1.60, .070], [1.61, .082], [1.70, .082], [1.71, .070], [2.30, .066], [2.32, .076], [2.36, .076], [2.36, 0]], 16, K.gun); bore(M, K, 2.26, 0, 0, .105);   // L/22.5 tube 2.36 m · tube + bearing ring
+  L('x', [-.36, 0, .175], [[0, 0], [0, .082], [1.80, .082], [1.81, .096], [1.92, .096], [1.94, .062], [1.98, .062], [1.98, 0]], 16, K.gun);   // recuperator above, front band + cap
+  M.box(.92, 1.02, -.10, .10, -.09, .27, K.hull);                                                                  // clamp: tube + recuperator
+  M.box(-.40, 1.50, -.12, .12, -.25, -.07, K.hull); M.box(1.44, 1.52, -.125, .125, -.26, -.06, K.dark);            // sleigh (recoil cylinder inside) under the tube, front cap
+  for (const x of [.25, .70, 1.10]) M.box(x, x + .04, -.125, .125, -.255, -.065, K.dark);                           // sleigh straps
+  M.box(-.40, .30, -.17, .17, -.14, .28, K.hull);                                                                  // cradle
+  elevate(M, t0, th, [-.30, 0, 1.18]);
+  rod(M, [-.48, .31, 1.12], [-.48, .31, 1.66], .025, K.dark, 6); M.box(-.55, -.41, .26, .36, 1.66, 1.80, K.dark); M.box(-.415, -.405, .28, .34, 1.71, 1.77, K.glass);   // panoramic sight on its post (level)
+  L('y', [-.84, .33, .86], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 16, K.dark); L('y', [-.84, -.33, .86], [[0, 0], [0, .14], [-.02, .14], [-.02, 0]], 16, K.dark);   // handwheels
+  return M;
+}
+// ---------- 75 mm Pack Howitzer M1A1 on Carriage M8 — Elysium 3-view with the feet scale (193.6 px/m: 3.66 m, 1.19 m wide, 0.86 m high) ----------
+// wheels R .335 (.155 wide) on ±.545, axle Z .335; tube level at Z .69 from the breech X −.31 to the muzzle 1.09, recoil cylinder below (Z .50), sloped top housing;
+// box trail: front section (side plates ±.19, 4 lightening holes) to X −1.26, rear section sloping to the spade at −2.48, lunette at −2.86
+function g75p(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  for (const sy of [-1, 1]) { tyre(M, 0, sy * .545, .335, .335, .155, sy, K.tyre, K.wheel, K.dark, 18); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .5; L('y', [.20 * Math.cos(a), sy * (.545 + .06), .335 + .20 * Math.sin(a)], [[0, 0], [0, .035], [sy * .005, .035], [sy * .005, 0]], 8, K.black); } }
+  L('y', [0, -.48, .335], [[0, 0], [0, .035], [.96, .035], [.96, 0]], 10, K.dark);
+  L('y', [0, -.40, .335], [[0, 0], [0, .07], [.16, .07], [.16, 0]], 12, K.dark); for (let k = 0; k < 6; k++) L('y', [0, -.39 + k * .025, .335], [[0, 0], [0, .078], [.012, .078], [.012, 0]], 12, K.dark);   // traversing spring housing (right)
+  for (const sy of [-1, 1]) {                                                                                       // carriage cheeks with the trunnions
+    M.box(-.36, .16, sy * .13 - .02, sy * .13 + .02, .38, .70, K.hull);
+    extrudeXZ(M, [[-.33, .45], [-.33, .22], [-1.26, .27], [-1.26, .45]], sy > 0 ? .17 : -.19, sy > 0 ? .19 : -.17, K.hull);
+    for (const x of [-.56, -.74, -.92, -1.07]) L('y', [x, sy * .19, .35], [[0, 0], [0, .045], [sy * .006, .045], [sy * .006, 0]], 12, K.black);
+    beam(M, [-1.26, sy * .17, .38], [-2.40, sy * .14, .17], .13, .10, .03, .03, K.hull);
+  }
+  M.box(-1.26, -.33, -.19, .19, .22, .25, K.hull); M.box(-.36, .16, -.13, .13, .36, .40, K.hull);
+  beam(M, [-1.26, 0, .44], [-2.40, 0, .23], .02, .02, .34, .28, K.hull);
+  slab(M, [[-2.42, -.18, .26], [-2.42, .18, .26], [-2.56, .18, 0], [-2.56, -.18, 0]], [.03, 0, 0], K.hull);         // spade
+  rod(M, [-2.40, 0, .19], [-2.80, 0, .19], .035, K.dark, 6); L('y', [-2.86, -.02, .19], [[0, .03], [0, .06], [.04, .06], [.04, .03], [0, .03]], 12, K.dark);   // lunette
+  for (const sy of [-1, 1]) rod(M, [-1.70, sy * .10, .36], [-2.25, sy * .10, .28], .02, K.dark, 5);                  // handspikes
+  // howitzer (level): tube, breech, recoil cylinder, cradle, sloped top housing, sight
+  L('x', [-.31, 0, .69], [[0, 0], [0, .075], [.60, .07], [.62, .058], [1.34, .055], [1.36, .065], [1.38, .065], [1.38, 0]], 16, K.gun); bore(M, K, 1.07, 0, .69, .075);   // 1.38 m
+  M.box(-.42, -.24, -.09, .09, .58, .80, K.gun);
+  L('x', [-.22, 0, .50], [[0, 0], [0, .055], [1.14, .055], [1.14, 0]], 14, K.dark);
+  M.box(-.30, .62, -.08, .08, .52, .64, K.hull);
+  M.hex8([[-.25, -.07, .74], [.92, -.06, .74], [.92, .06, .74], [-.25, .07, .74], [-.25, -.07, .87], [.33, -.06, .86], [.33, .06, .86], [-.25, .07, .87]], K.hull);
+  M.box(-.20, -.02, .10, .16, .74, .86, K.dark); M.box(-.025, -.015, .11, .15, .79, .83, K.glass);
+  return M;
+}
+// ---------- 81 mm Mortar M1 (base plate M3, bipod M4) — photo + manual diagram; tube 1.26 m raised 65°, rectangular plate .52 × .40 ----------
+function m81(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const el = 65 * Math.PI / 180, c = Math.cos(el), s = Math.sin(el), at = t => [c * t, 0, .07 + s * t];
+  // base plate: dished rectangle with a raised rim, ribs, socket, carrying handle
+  M.box(-.26, .26, -.20, .20, 0, .03, K.gun); for (const sy of [-1, 1]) M.box(-.26, .26, sy * .20 - .015, sy * .20 + .015, 0, .07, K.gun);
+  M.box(-.26, -.24, -.20, .20, 0, .07, K.gun); M.box(.24, .26, -.20, .20, 0, .07, K.gun); L('z', [0, 0, .03], [[0, 0], [0, .09], [.05, .07], [.05, 0]], 14, K.dark);
+  for (let k = 0; k < 3; k++) M.box(-.20, .20, -.16 + k * .16 - .01, -.16 + k * .16 + .01, .03, .045, K.gun);
+  polyline(M, [[-.26, -.10, .05], [-.31, -.10, .09], [-.31, .10, .09], [-.26, .10, .05]], .012, K.dark, 4);
+  // tube with the breech cap and the bipod collar, built along +X then raised about the socket
+  const t0 = M.M.length;
+  const TL = o.de ? 1.14 : 1.26; L('x', [-.04, 0, 0], [[0, 0], [0, .062], [.10, .056], [TL, .048], [TL, 0]], 16, K.gun); bore(M, K, TL - .04, 0, 0, .081);   // M1 1.26 m · GrW 34 1.14 m L('x', [.86, 0, 0], [[0, 0], [0, .058], [.10, .058], [.10, 0]], 14, K.dark);
+  transform(M, t0, v7.ry(-el), [0, 0, .07]);
+  // bipod: yoke under the collar, two legs to the feet, central elevating guide tube, traverse handwheel, sight on the left
+  const C = at(.91), Y = [C[0] + .10, 0, C[2] - .10];
+  M.box(Y[0] - .06, Y[0] + .06, -.12, .12, Y[2] - .05, Y[2] + .05, K.dark);
+  for (const sy of [-1, 1]) { rod(M, [Y[0], sy * .10, Y[2]], [.92, sy * .34, .02], .02, K.gun, 6); L('z', [.92, sy * .34, 0], [[0, 0], [0, .06], [.02, .06], [.02, 0]], 10, K.dark); }
+  rod(M, Y, [.70, 0, .22], .028, K.gun, 6); rod(M, [.78, -.20, .22], [.78, .20, .22], .01, K.black, 4);
+  L('y', [Y[0], -.13, Y[2]], [[0, 0], [0, .06], [-.015, .06], [-.015, 0]], 12, K.dark);
+  M.box(Y[0] - .08, Y[0] + .04, .12, .20, Y[2] + .02, Y[2] + .14, K.dark); M.box(Y[0] + .035, Y[0] + .045, .13, .19, Y[2] + .07, Y[2] + .12, K.glass);
+  // the bomb the assistant hangs over the muzzle
+  if ((o.crew == null ? 4 : o.crew) >= 2) { const m = at((o.de ? 1.14 : 1.26) - .04); rod(M, [m[0], m[1], m[2] + .06], [m[0], m[1], m[2] + .32], .04, M.mat([176, 138, 64], { spec: .5 }), 8); }   // bomb over the muzzle
+  return M;
+}
+// ---------- Browning M1919A4 on Tripod Mount M2 — side drawing (426 px/m from the 1.044 m gun): bore Z .32, tripod head X 0 Z .22 ----------
+function m1919(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
+  // tripod: two splayed front legs, one long rear leg with the T&E sleeve, pintle head
+  L('z', [0, 0, .17], [[0, 0], [0, .05], [.08, .05], [.08, 0]], 10, K.dark);
+  for (const sy of [-1, 1]) { rod(M, [.02, sy * .03, .20], [.22, sy * .30, .02], .018, K.hull, 6); M.box(.18, .28, sy * .30 - .05, sy * .30 + .05, 0, .015, K.hull); }
+  rod(M, [-.02, 0, .20], [-.53, 0, .03], .02, K.hull, 6); M.box(-.60, -.48, -.06, .06, 0, .02, K.hull);
+  M.box(-.30, -.24, -.02, .02, .10, .26, K.dark); L('z', [-.27, 0, .17], [[0, 0], [0, .05], [.012, .05], [.012, 0]], 12, K.dark);   // T&E screw + handwheel
+  // gun: receiver, buffer, pistol grip, perforated jacket, front sight, rear sight, belt and box
+  M.box(-.35, .03, -.045, .045, .26, .38, gun); M.box(-.43, -.35, -.03, .03, .29, .35, gun);
+  M.hex8([[-.47, -.018, .21], [-.40, -.018, .21], [-.37, -.018, .29], [-.42, -.018, .29], [-.47, .018, .21], [-.40, .018, .21], [-.37, .018, .29], [-.42, .018, .29]], gun);
+  L('x', [.03, 0, .32], [[0, 0], [0, .031], [.55, .031], [.55, 0]], 12, gun);
+  for (let k = 0; k < 9; k++) for (const a of [0, 2.1, 4.2]) { const x = .07 + k * .055; L('x', [x, .032 * Math.cos(a), .32 + .032 * Math.sin(a)], [[0, 0], [0, .008], [.012, .008], [.012, 0]], 6, K.black); }
+  L('x', [.58, 0, .32], [[0, 0], [0, .018], [.05, .018], [.05, 0]], 8, gun); M.box(.02, .03, -.006, .006, .35, .40, gun); M.box(-.33, -.30, -.012, .012, .38, .42, gun);
+  M.box(-.20, -.08, .045, .07, .30, .34, M.mat([176, 138, 64], { spec: .5, noise: .3 }));                                // belt entering the feed
+  return M;
+}
+// ---------- Browning M2HB on Tripod Mount M3 — side drawing (248 px/m from the 1.654 m gun): bore Z .36, tripod head X 0 Z .29 ----------
+function m2hb(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
+  // tripod: front leg forward, two rear legs splayed back, traversing bar, T&E mechanism, head
+  M.box(-.06, .06, -.07, .07, .24, .31, K.hull);
+  rod(M, [.03, 0, .27], [.38, 0, .02], .022, K.hull, 6); M.box(.34, .44, -.06, .06, 0, .02, K.hull);
+  for (const sy of [-1, 1]) { rod(M, [-.03, sy * .04, .27], [-.93, sy * .55, .02], .022, K.hull, 6); M.box(-.98, -.88, sy * .55 - .05, sy * .55 + .05, 0, .02, K.hull); }
+  rod(M, [-.40, -.24, .14], [-.40, .24, .14], .015, K.dark, 5);                                                     // traversing bar
+  M.box(-.38, -.32, -.03, .03, .14, .28, K.dark); L('z', [-.35, 0, .19], [[0, 0], [0, .05], [.012, .05], [.012, 0]], 12, K.dark);
+  // gun: receiver with backplate and spade grips, barrel support with the vent holes, carrying handle, heavy barrel, flash hider
+  M.box(-.60, .02, -.06, .06, .28, .43, gun); M.box(-.66, -.60, -.08, .08, .30, .42, gun);
+  for (const sy of [-1, 1]) rod(M, [-.66, sy * .07, .32], [-.70, sy * .07, .40], .016, K.dark, 6);
+  M.box(-.48, -.20, -.065, .065, .43, .46, gun);                                                                     // feed cover
+  L('x', [.02, 0, .36], [[0, 0], [0, .05], [.26, .05], [.26, 0]], 12, gun);
+  for (let k = 0; k < 4; k++) for (const a of [.3, 2.4, 4.5]) { const x = .05 + k * .055; L('x', [x, .051 * Math.cos(a), .36 + .051 * Math.sin(a)], [[0, 0], [0, .012], [.018, .012], [.018, 0]], 6, K.black); }
+  L('x', [.28, 0, .36], [[0, 0], [0, .024], [.70, .022], [.70, .03], [.74, .03], [.74, 0]], 10, gun);
+  polyline(M, [[.30, -.02, .38], [.32, -.02, .45], [.46, -.02, .45], [.48, -.02, .38]], .01, gun, 4);
+  M.box(-.36, -.20, .06, .085, .38, .42, M.mat([176, 138, 64], { spec: .5, noise: .3 }));
+  return M;
+}
+function mg42(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const gun = M.mat([46, 48, 50], { spec: .35, noise: .4 }), wood = M.mat([104, 62, 36], { spec: .15, noise: .9 }), grip = M.mat([58, 40, 30], { spec: .25, noise: .5 });
+  const pad = M.mat([60, 50, 40], { spec: .08, noise: 1 }), brass = M.mat([168, 132, 60], { spec: .5, noise: .3 }), BZ = .95;
+  // --- Lafette 34: cradle rail, buffer, front head + leg with carrying pad, rear hub + two splayed legs, brace, diagonal with cushion, elevating post + handwheel
+  M.box(-.42, .14, -.035, .035, .855, .885, K.hull); M.box(-.10, .12, -.03, .03, .80, .855, K.dark);
+  rod(M, [.14, 0, .86], [.17, 0, .73], .02, K.hull, 6);
+  rod(M, [.17, 0, .73], [.39, 0, .02], .017, K.hull, 6); M.box(.33, .46, -.05, .05, 0, .02, K.hull);
+  M.box(.22, .31, -.05, .05, .36, .48, pad); M.box(.24, .32, -.048, .048, .30, .36, pad);
+  L('y', [-.31, -.05, .56], [[0, 0], [0, .045], [.10, .045], [.10, 0]], 12, K.dark);
+  for (const sy of [-1, 1]) { rod(M, [-.31, sy * .04, .56], [-.68, sy * .42, .02], .017, K.hull, 6); M.box(-.74, -.62, sy * .42 - .05, sy * .42 + .05, 0, .02, K.hull); }
+  rod(M, [.23, 0, .52], [-.29, 0, .52], .012, K.hull, 5);
+  rod(M, [.17, 0, .73], [-.29, 0, .58], .015, K.hull, 5); M.box(-.22, -.05, -.045, .045, .62, .71, pad);
+  M.box(-.40, -.31, -.04, .04, .56, .86, K.dark); M.box(-.42, -.30, -.045, .045, .62, .72, K.hull);
+  L('y', [-.36, -.05, .66], [[0, 0], [0, .06], [-.015, .06], [-.015, 0]], 14, K.dark);
+  M.box(-.46, -.40, -.02, .02, .70, .84, grip);                                                                       // Lafette trigger grip
+  // MGZ 34 periscope sight on its bracket (left rear), eyepiece facing the gunner
+  M.box(-.33, -.27, .05, .09, .86, 1.01, K.dark); M.box(-.42, -.24, .06, .13, 1.01, 1.09, K.dark);
+  L('x', [-.42, .095, 1.05], [[0, 0], [0, .024], [-.05, .024], [-.05, 0]], 10, K.dark); M.box(-.24, -.23, .07, .12, 1.03, 1.07, K.glass);
+  // --- MG 42
+  L('x', [.562, 0, BZ], [[0, 0], [0, .016], [.008, .016], [.010, .022], [.053, .022], [.055, .012], [.098, .011], [.098, 0]], 14, gun);   // muzzle booster + cap
+  for (let k = 0; k < 5; k++) L('x', [.578 + k * .008, 0, BZ], [[0, .0215], [0, .0235], [.003, .0235], [.003, .0215]], 14, K.black);   // booster ribs
+  M.hex8([[.54, -.023, BZ - .030], [.562, -.016, BZ - .016], [.562, .016, BZ - .016], [.54, .023, BZ - .030], [.54, -.023, BZ + .016], [.562, -.016, BZ + .012], [.562, .016, BZ + .012], [.54, .023, BZ + .016]], gun);   // jacket nose
+  M.box(.093, .54, -.023, .023, BZ - .030, BZ + .016, gun);                                                         // barrel jacket
+  const slot = (x0, x1, h) => { for (const sy of [-1, 1]) M.box(x0, x1, sy * .0235 - .0015, sy * .0235 + .0015, BZ - .004 - h, BZ - .004 + h, K.black); };
+  slot(.481, .497, .007);
+  for (const [x0, x1] of [[.430, .473], [.377, .420], [.325, .369], [.270, .314], [.217, .260], [.162, .205]]) { slot(x0, x1, .008); M.box(x0 + .006, x1 - .006, -.009, .009, BZ + .0155, BZ + .0175, K.black); }
+  M.box(.498, .514, -.006, .006, BZ + .016, BZ + .024, gun); M.box(.503, .509, -.003, .003, BZ + .024, BZ + .062, gun);   // front sight
+  M.box(.067, .164, -.018, .018, BZ + .016, BZ + .032, gun); M.box(.070, .078, -.006, .006, BZ + .032, BZ + .056, gun);    // rear sight base + leaf
+  M.box(-.379, .093, -.030, .030, BZ - .037, BZ + .022, gun);                                                      // receiver
+  M.box(-.094, .034, -.034, .034, BZ + .022, BZ + .035, gun); M.box(-.060, .030, .030, .060, BZ - .018, BZ + .020, gun);   // feed cover · feed tray (left)
+  M.box(-.06, -.01, -.048, -.030, BZ - .010, BZ + .010, gun);                                                       // cocking handle (right)
+  M.box(-.242, -.094, -.020, .020, BZ - .052, BZ - .037, gun);                                                      // trigger housing
+  M.hex8([[-.114, -.016, BZ - .045], [-.183, -.016, BZ - .045], [-.238, -.016, BZ - .157], [-.202, -.016, BZ - .157],
+    [-.114, .016, BZ - .045], [-.183, .016, BZ - .045], [-.238, .016, BZ - .157], [-.202, .016, BZ - .157]], grip);   // pistol grip
+  polyline(M, Array.from({ length: 9 }, (_, k) => { const a = Math.PI * (.15 + k * .19); return [-.124 + .026 * Math.cos(a), 0, BZ - .066 - .026 * Math.sin(a)]; }), .004, gun, 4);   // trigger guard
+  extrudeXZ(M, [[-.379, BZ + .016], [-.44, BZ + .016], [-.53, BZ + .037], [-.555, BZ + .037], [-.56, BZ + .02], [-.56, BZ - .106], [-.529, BZ - .106], [-.454, BZ - .081], [-.454, BZ - .051], [-.379, BZ - .051]], -.022, .022, wood);   // fishtail stock
+  for (const sy of [-1, 1]) rod(M, [.53, sy * .016, BZ - .040], [.25, sy * .016, BZ - .046], .006, gun, 4);       // bipod folded back under the jacket
+  M.box(.50, .545, -.02, .02, BZ - .046, BZ - .030, gun);                                                           // bipod hinge
+  // --- belt from the ammunition boxes (left front) up to the feed, held by the assistant
+  if ((o.crew == null ? 4 : o.crew) >= 2) {
+    for (const [x, y] of [[.05, .50], [.24, .62]]) M.box(x - .13, x + .13, y - .055, y + .055, 0, .19, K.gun);
+    polyline(M, [[.05, .50, .20], [-.08, .36, .44], [-.15, .25, .74], [-.02, .07, .93], [-.03, .045, BZ]], .011, brass, 4);
+  }
+  return M;
+}
+// ---------- 7.5 cm Leichtgeschütz 40 — TTT drawing + photos (45 in overall, 29.5 in barrel): spoked wheels on the axletree in front, tripod of a front leg
+//   and two rear legs on the base ring, pedestal, cradle on the trunnion (.0, .66): barrel to X .87, breech ring, Venturi tube back to X −.40 ----------
+function lg40(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), th = o.elev == null ? .17 : o.elev;
+  for (const sy of [-1, 1]) spokedWheel(M, K, .18, sy * .44, .25, .25, .055, sy, 10, .035);
+  L('y', [.18, -.42, .25], [[0, 0], [0, .03], [.84, .03], [.84, 0]], 10, K.dark);
+  L('z', [0, 0, .24], [[0, 0], [0, .22], [.05, .22], [.07, .18], [.07, 0]], 24, K.hull);                            // base ring
+  rod(M, [.18, 0, .25], [.78, 0, .03], .024, K.hull, 6); M.box(.74, .86, -.05, .05, 0, .025, K.dark); M.box(.84, .87, -.06, .06, -.04, .06, K.dark);   // front leg + spade
+  for (const sy of [-1, 1]) { rod(M, [-.12, sy * .14, .28], [-.80, sy * .72, .03], .024, K.hull, 6); M.box(-.86, -.74, sy * .72 - .05, sy * .72 + .05, 0, .025, K.dark); }
+  L('z', [0, 0, .31], [[0, 0], [0, .17], [.20, .14], [.26, .14], [.26, 0]], 22, K.hull);                            // pedestal
+  for (const sy of [-1, 1]) extrudeXZ(M, [[.14, .54], [.10, .70], [-.10, .70], [-.14, .54]], sy > 0 ? .12 : -.15, sy > 0 ? .15 : -.12, K.hull);   // trunnion brackets
+  L('y', [-.06, -.20, .44], [[0, 0], [0, .07], [-.015, .07], [-.015, 0]], 14, K.dark); L('y', [.06, -.21, .58], [[0, 0], [0, .075], [-.015, .075], [-.015, 0]], 14, K.dark);   // handwheels
+  const t0 = M.M.length;
+  M.box(-.12, .12, -.11, .11, -.11, .11, K.gun);                                                                     // breech ring
+  L('x', [.12, 0, 0], [[0, 0], [0, .075], [.06, .068], [.70, .062], [.72, .072], [.75, .072], [.75, 0]], 18, K.gun); bore(M, K, .87, 0, 0, .075);   // barrel .75 m (TTT)
+  L('x', [-.12, 0, 0], [[0, 0], [0, .085], [-.18, .082], [-.24, .09], [-.28, .095], [-.28, 0]], 18, K.gun);           // Venturi tube
+  M.box(-.20, -.12, -.10, .10, -.10, .10, K.dark);
+  for (let k = 0; k < 9; k++) { const a = -Math.PI * (.62 + k * .06); M.box(.20 * Math.cos(a) - .012, .20 * Math.cos(a) + .012, -.16, -.13, .20 * Math.sin(a) - .012, .20 * Math.sin(a) + .012, K.dark); }   // elevating arc teeth
+  M.box(-.06, .16, .11, .19, .08, .16, K.dark); L('x', [.16, .15, .12], [[0, 0], [0, .025], [.04, .025], [.04, 0]], 8, K.glass);   // sight
+  elevate(M, t0, th, [0, 0, .66]);
+  return M;
+}
+// ---------- 7.5 cm Pak 40 — J. L. Rue side (119.4 px/m from its foot scale: 6.27 m, shield 1.26) + 4-view / 5-view + photos ----------
+// spoked wheels R .40 on ±.81, axle Z .40; shield: two spaced plates (outer + inner, 30 mm apart) meeting in a V that points FORWARD (top view),
+//   crease X .30 at the bottom, outer edges swept back .40, leaning back .22 to the top Z 1.25, outer top corners chamfered, ±.05 slot for the gun,
+//   sight window in the left half; lower apron hinged under it and slung forward to Z .14; L/46 barrel 3.50 m from the breech ring (X −.62) to the
+//   double-baffle muzzle brake (X 2.88), bore Z .96, cradle + recoil cylinders, breech ring X −1.08 … −.62, sight on the left; split trails 3.45 m
+function pak40(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .40 : o.spread, th = o.elev == null ? 0 : o.elev;
+  for (const sy of [-1, 1]) spokedWheel(M, K, 0, sy * .81, .40, .40, .13, sy, 10, .06);
+  L('y', [0, -.74, .40], [[0, 0], [0, .05], [1.48, .05], [1.48, 0]], 10, K.dark);
+  M.box(-.45, .25, -.30, .30, .38, .62, K.hull); for (const sy of [-1, 1]) M.box(-.50, .20, sy * .17 - .03, sy * .17 + .03, .60, .98, K.hull);   // lower / upper carriage cheeks
+  // shield half: point at lateral fraction s (0 crease … 1 outer edge) and height z, pushed back by `back` for the inner plate
+  const SP = (sy, s, z, back) => [.30 - s * .40 - (z - .52) * .30 - back, sy * (.05 + s * .65), z];
+  const OUT = [[0, .52], [1, .52], [1, 1.12], [.84, 1.25], [0, 1.25]];
+  for (const sy of [-1, 1]) {
+    const a = SP(sy, 0, .52, 0), b = SP(sy, 1, .52, 0), c = SP(sy, 0, 1.25, 0), u = sub(b, a), v = sub(c, a);
+    let n = nrm(cross(u, v)); if (n[0] < 0) n = neg(n);                                                              // outward (forward) normal
+    const T = [-n[0] * .008, -n[1] * .008, -n[2] * .008];
+    slab(M, OUT.map(([s, z]) => SP(sy, s, z, 0)), T, K.hull);                                                       // outer plate
+    slab(M, OUT.map(([s, z]) => SP(sy, s, z, .035)), T, K.hull);                                                    // inner plate
+    for (const [s, z] of [[1, .52], [1, 1.12], [0, .52]]) { const p = SP(sy, s, z, 0), q = SP(sy, s, z, .035); M.box(Math.min(p[0], q[0]) - .005, Math.max(p[0], q[0]) + .005, p[1] - .012, p[1] + .012, z, z + .03, K.hull); }   // spacer edges
+    for (const [s, z] of [[.15, .60], [.5, .60], [.85, .60], [.15, 1.17], [.5, 1.19], [.9, .95], [.9, .75]]) { const p = SP(sy, s, z, -.004); M.box(p[0] - .012, p[0] + .012, p[1] - .012, p[1] + .012, z - .012, z + .012, K.dark); }   // bolts
+    if (sy > 0) slab(M, [[.45, 1.00], [.62, 1.00], [.62, 1.08], [.45, 1.08]].map(([s, z]) => SP(sy, s, z, -.004)), [n[0] * .004, n[1] * .004, n[2] * .004], K.black);   // sight window (left)
+    M.box(.12, .26, sy * .52 - .03, sy * .52 + .03, .40, .60, K.dark);                                                // shield bracket to the axle
+  }
+  slab(M, [[.30, -.62, .50], [.30, .62, .50], [.46, .62, .14], [.46, -.62, .14]], [-.012, 0, -.006], K.hull);       // lower apron, slung forward
+  for (const sy of [-1, 1]) L('y', [.30, sy * .32, .50], [[0, 0], [0, .018], [sy * .18, .018], [sy * .18, 0]], 8, K.dark);   // apron hinges
+  trails(M, K, -.45, .22, .42, 3.08, .26, .22, .15, .15, 2.50, .40, .22, sp, null);   // trail end X −3.53 as drawn (overall 6.36 m)
+  const t0 = M.M.length;
+  // (gun frame: u = X + .30 from the trunnion; parts placed at the drawing's X)
+  M.box(-.78, -.32, -.13, .13, -.12, .14, K.gun);                                                                    // breech ring + block (X −1.08 … −.62)
+  L('x', [-.32, 0, 0], [[0, 0], [0, .08], [.45, .075], [.47, .062], [3.20, .05], [3.22, .05], [3.22, 0]], 16, K.gun);   // L/46 tube (X −.62 … 2.60)
+  L('x', [2.90, 0, 0], [[0, 0], [0, .062], [.03, .075], [.09, .075], [.10, .05], [.13, .05], [.14, .075], [.22, .075], [.23, .062], [.23, 0]], 16, K.gun); bore(M, K, 3.13, 0, 0, .075);   // muzzle brake to X 2.83 → 3.45 m
+  M.box(-.30, .75, -.10, .10, -.17, -.06, K.hull); for (const sy of [-1, 1]) L('x', [-.25, sy * .06, -.11], [[0, 0], [0, .045], [1.25, .045], [1.25, 0]], 12, K.dark);   // cradle + recoil cylinders
+  M.box(.70, 1.04, -.09, .09, -.22, .02, K.hull);                                                                     // spring housing (front, X .40 … .74)
+  M.box(-.70, -.28, .16, .26, .02, .30, K.dark); M.box(-.285, -.275, .18, .24, .18, .26, K.glass);                    // sight (left, X −1.0 … −.58)
+  M.box(-1.14, -.78, -.08, .08, -.08, .06, K.dark);                                                                   // firing box / guard (X −1.44 … −1.08)
+  elevate(M, t0, th, [-.30, 0, .96]);
+  return M;
+}
+// ---------- 8.8 cm Flak 36 with shield on the Sd.Anh. 202 — lower part traced on the Trumpeter side (44 px/m from the 4.938 m barrel, ground y 255):
+//   bogies X +2.11 / −2.39, wheels R .49; cruciform main beam LOW between the bogies (Z .52 … .75) with the rear arm to X −3.1; cone pedestal from the platform
+//   (R .50 at Z .75) to the top carriage (R .27 at Z 1.82); upper part from the Flak 18 drawing + model photo: stepped barrel (thin L/56 tube, cone step, thick
+//   jacket, ring, cradle), recuperator above, two cylinders under the barrel; V shield on the top carriage, its lower edge (Z 1.12) clear of the bogies ----------
+function flak36(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const th = o.elev == null ? .10 : o.elev, wood = M.mat([118, 76, 44], { spec: .15, noise: .8 }), B0 = .52, B1 = .75;
+  const drum = (x, y, z) => { const s = Math.sign(y); L('y', [x, y - s * .11, z], [[0, 0], [0, .25], [s * .22, .25], [s * .22, 0]], 22, K.dark); L('y', [x, y + s * .11, z], [[0, .20], [0, .24], [s * .03, .24], [s * .03, .20], [0, .20]], 20, wood);
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; rod(M, [x, y + s * .125, z], [x + .21 * Math.cos(a), y + s * .125, z + .21 * Math.sin(a)], .01, K.dark, 4); } };
+  // --- bogies: wheels, mudguards with side skirts, frame, two winch drums each, axle
+  for (const [bx, front] of [[2.11, 1], [-2.39, 0]]) {
+    for (const sy of [-1, 1]) { discWheel(M, K, bx, sy * .86, .49, .49, .24, sy, 5, .045); fender(M, bx, sy * .86, .49, .57, .30, -Math.PI * .02, Math.PI * 1.02, K.hull);
+      M.box(bx - .58, bx + .58, sy > 0 ? 1.01 : -1.03, sy > 0 ? 1.03 : -1.01, .52, .74, K.hull); }
+    L('y', [bx, -.76, .49], [[0, 0], [0, .06], [1.52, .06], [1.52, 0]], 10, K.dark);
+    M.box(bx - .62, bx + .62, -.62, .62, .62, 1.02, K.hull);
+    for (const sy of [-1, 1]) drum(bx, sy * .36, 1.35);                                                                  // winch drums above the wheels, both sides
+  }
+  rod(M, [2.73, 0, .70], [5.45, 0, .70], .045, K.dark, 6); L('y', [5.53, -.03, .70], [[0, .05], [0, .09], [.06, .09], [.06, .05], [0, .05]], 14, K.dark);   // drawbar + eye
+  // --- cruciform: low main beam between the bogies, rear arm end, centre plate, arm jacks (raised), side outriggers folded up
+  M.box(-3.10, 2.75, -.18, .18, B0, B1, K.hull);
+  for (const x of [-3.0, 2.68]) { M.box(x - .06, x + .06, -.05, .05, .30, B0, K.dark); L('z', [x, 0, .26], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 14, K.dark); }
+  L('z', [0, 0, B1], [[0, 0], [0, .58], [.06, .58], [.06, 0]], 30, K.hull);
+  for (const sy of [-1, 1]) { beam(M, [.02, sy * .48, B1 + .02], [.12, sy * .54, 1.95], .18, .13, .24, .18, K.hull);
+    L('z', [.12, sy * .54, 1.95], [[0, 0], [0, .15], [.04, .15], [.04, 0]], 16, K.dark); }
+  // --- cone pedestal + traverse ring + top carriage with its cheeks, handwheels, fuze setter
+  L('z', [0, 0, B1 + .06], [[0, 0], [0, .50], [.10, .48], [1.01, .27], [1.01, 0]], 28, K.hull);
+  L('z', [0, 0, 1.82], [[0, 0], [0, .44], [.07, .44], [.07, 0]], 28, K.dark);
+  M.box(-.85, .45, -.36, .36, 1.89, 2.02, K.hull);
+  for (const sy of [-1, 1]) extrudeXZ(M, [[.45, 1.95], [.30, 2.26], [-.20, 2.36], [-.66, 2.24], [-.85, 1.95]], sy > 0 ? .30 : -.36, sy > 0 ? .36 : -.30, K.hull);
+  L('y', [-.10, .37, 1.98], [[0, 0], [0, .16], [.02, .16], [.02, 0]], 18, K.dark); L('y', [-.55, .37, 1.98], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 18, K.dark);   // layers' handwheels (left)
+  M.box(-1.20, -.86, -.70, -.40, 1.95, 2.42, K.dark); M.box(-1.17, -.89, -.68, -.42, 2.42, 2.46, K.hull);                    // fuze setter (rear right)
+  // --- V shield carried on the top carriage (two panels creased forward, leaning back), centre piece under the gun slot, two support arms
+  const SZ0 = 1.12, SZ1 = 2.88, cx = z => 1.00 - (z - SZ0) / (SZ1 - SZ0) * .40, hw = z => 1.22 - (z - SZ0) / (SZ1 - SZ0) * .12, T = .012;
+  const sp = (sy, f, z) => [cx(z) - f * .20, sy * (.14 + f * (hw(z) - .14)), z];
+  for (const sy of [-1, 1]) {
+    slab(M, [sp(sy, 0, SZ0), sp(sy, 1, SZ0), sp(sy, 1, SZ1 - .14), sp(sy, .82, SZ1), sp(sy, 0, SZ1)], [-T, -sy * T * .4, -T * .25], K.hull);
+    for (const [f, z] of [[.3, 1.2], [.7, 1.2], [.3, 2.8], [.7, 2.8], [.95, 2.0], [.5, 2.0]]) { const q = sp(sy, f, z); M.box(q[0] + .002, q[0] + .016, q[1] - .015, q[1] + .015, z - .015, z + .015, K.dark); }
+    rod(M, [.30, sy * .33, 2.10], [cx(2.10) - .04, sy * .50, 2.10], .035, K.dark, 6);                                       // support arm to the cheek
+  }
+  slab(M, [sp(-1, 0, SZ0), sp(1, 0, SZ0), sp(1, 0, 1.86), sp(-1, 0, 1.86)], [-T, 0, -T * .25], K.hull);                      // under the gun slot
+  // --- gun group about the trunnion (−.28, 2.12), bore .04 above (muzzle X 3.87 as drawn): breech, cradle, stepped barrel, recuperator above, two cylinders below, loading tray, sight
+  const t0 = M.M.length, BO = .04;
+  M.box(-.80, -.40, -.17, .17, BO - .17, BO + .19, K.gun);                                                                   // breech ring
+  M.box(-.40, 1.31, -.19, .19, BO - .21, BO + .21, K.hull);                                                                  // cradle
+  L('x', [-.40, 0, BO], [[0, 0], [0, .14], [1.71, .14], [1.71, .158], [1.79, .158], [1.79, .125], [2.51, .125], [2.60, .088], [4.45, .085], [4.46, .093], [4.55, .093], [4.55, 0]], 20, K.gun);   // stepped barrel to X 3.70
+  bore(M, K, 4.15, 0, BO, .088);
+  L('x', [-.62, 0, BO + .36], [[0, 0], [0, .12], [1.93, .12], [1.95, .09], [2.02, .09], [2.02, 0]], 16, K.gun);              // recuperator above
+  L('x', [.10, 0, BO - .24], [[0, 0], [0, .085], [1.85, .085], [1.87, .065], [1.87, 0]], 14, K.gun);                         // two cylinders under the barrel
+  L('x', [.10, 0, BO - .40], [[0, 0], [0, .10], [1.82, .10], [1.84, .075], [1.84, 0]], 14, K.gun);
+  M.box(1.20, 1.30, -.12, .12, BO - .52, BO - .14, K.dark);                                                                 // front yoke round them
+  M.box(-1.65, -.80, -.10, .10, BO - .29, BO - .21, K.dark); for (let k = 0; k < 8; k++) M.box(-1.60 + k * .10, -1.57 + k * .10, -.11, .11, BO - .21, BO - .18, K.dark);   // loading tray
+  M.box(-.20, .12, .30, .44, BO + .08, BO + .26, K.dark); M.box(.115, .125, .32, .42, BO + .12, BO + .22, K.glass);           // sight (left)
+  elevate(M, t0, th, [-.28, 0, 2.12]);
+  return M;
+}
+// ---------- 2 cm Flak 38, emplaced — side outline traced on the DAK guide (91 px/m from the 1.30 m barrel; X = (x − 115)/91, Z = (152 − y)/91):
+//   platform (two front arms to X .85, one rear to −.80, after the photo / CAD), top Z .11; cradle ring centre (0, .54) R .27 = bore; barrel with collar,
+//   slotted flash hider and cone to X 1.30; angular shield (flat plates creased at (.56, .50), wings swept back); seat behind on the left: backrest X −.77 … −.63
+//   (Z .19 … .65), pan to −.20 at Z .30; reflector sight on its arm (−.38 … −.22, Z .79 … .90); handwheel (−.24, .52) ----------
+function flak38(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const th = o.elev == null ? .18 : o.elev, seat = M.mat([60, 50, 42], { spec: .1, noise: .8 });
+  // platform (AWM photo + CAD): three flat box arms — two forward (front pads X .85, ±.72) and one rear (X −.80) — with lightening slots, tall screw jacks
+  //   with a handwheel on top and big round pads; frame box under the seat, big traverse ring
+  for (const [ex, ey] of [[.85, .72], [.85, -.72], [-.80, 0]]) { const l = Math.hypot(ex, ey), ux = ex / l, uy = ey / l;
+    beam(M, [0, 0, .07], [ex - ux * .06, ey - uy * .06, .07], .12, .08, .22, .14, K.hull);
+    for (const t of [.35, .60]) M.box(ux * t * l - .03, ux * t * l + .03, uy * t * l - .03, uy * t * l + .03, .105, .118, K.black);
+    M.box(ex - .07, ex + .07, ey - .07, ey + .07, .05, .12, K.hull);                                                          // arm end block
+    L('z', [ex, ey, 0], [[0, 0], [0, .13], [.025, .13], [.035, .06], [.035, 0]], 18, K.dark); rod(M, [ex, ey, .03], [ex, ey, .26], .028, K.dark, 8);   // pad + screw
+    L('z', [ex, ey, .26], [[0, 0], [0, .055], [.025, .055], [.025, 0]], 12, K.dark); }                                          // handwheel cap
+  M.box(-.62, -.18, -.30, .30, .02, .14, K.hull); M.box(-.58, -.22, -.26, .26, .14, .145, K.black);                          // frame box under the seat
+  L('z', [0, 0, .11], [[0, 0], [0, .46], [.04, .46], [.04, .42], [.10, .42], [.10, 0]], 32, K.hull);                        // traverse ring
+  M.box(-.60, .33, -.20, .20, .16, .24, K.hull);                                                                             // upper-carriage base
+  // seat on the left behind the cradle: backrest, pan, foot rest
+  for (const yy of [.16, .40]) rod(M, [-.62, yy, .26], [-.70, yy, .62], .012, K.dark, 5); M.box(-.74, -.66, .12, .44, .56, .66, seat);   // backrest pad on a thin frame (photo)
+  M.box(-.60, -.24, .14, .42, .26, .30, seat); M.box(-.62, -.22, .16, .40, .22, .26, K.dark); M.box(-.10, .05, .14, .42, .14, .17, K.dark);
+  // cradle ring housings (both sides), handwheels
+  for (const sy of [-1, 1]) L('y', [0, sy * (sy > 0 ? .15 : .21), .54], [[0, 0], [0, .27], [.06, .27], [.06, 0]], 28, K.hull);
+  L('y', [-.24, .25, .52], [[0, 0], [0, .08], [.02, .08], [.02, 0]], 14, K.dark); L('y', [-.30, -.25, .44], [[0, 0], [0, .08], [-.02, .08], [-.02, 0]], 14, K.dark);
+  // angular shield (photo + CAD): flat plates — per half a lower plate (bottom (.46, .14) → crease (.56, .48)) and an upper plate leaning back to the top
+  //   (.36, .90); each half has an inner panel (±.07 … ±.44) and an outer wing swept back .26 to ±.70; a gap round the barrel above Z .40; bolts
+  const T = .010, PR = [[.46, .14], [.56, .48], [.36, .90]];
+  for (const sy of [-1, 1]) for (let i = 0; i < 2; i++) { const [x0, z0] = PR[i], [x1, z1] = PR[i + 1], z1c = z1, x1c = (sy > 0 && i === 1) ? x0 + (x1 - x0) * (z1c - z0) / (z1 - z0) : x1;
+    slab(M, [[x0, sy * .07, z0], [x0 - .04, sy * .44, z0], [x1c - .04, sy * .44, z1c], [x1c, sy * .07, z1c]], [-T, -sy * T * .1, 0], K.hull);              // inner panel
+    slab(M, [[x0 - .04, sy * .44, z0], [x0 - .30, sy * .70, z0], [x1 - .30, sy * .70, z1 - .04], [x1 - .04, sy * .44, z1]], [-T * .7, -sy * T * .7, 0], K.hull); }   // wing
+  slab(M, [[.46, -.07, .14], [.46, .07, .14], [.54, .07, .40], [.54, -.07, .40]], [-T, 0, 0], K.hull);                     // centre plate under the barrel gap
+  for (const sy of [-1, 1]) for (const [f, z] of [[.3, .22], [.3, .44], [.3, .62], [.9, .30], [.9, .66]]) { const x = z < .48 ? .46 + (z - .14) / .34 * .10 : .56 - (z - .48) / .42 * .20;
+    M.box(x + .002, x + .014, sy * (.07 + f * .37) - .012, sy * (.07 + f * .37) + .012, z - .012, z + .012, K.dark); }
+  for (const sy of [-1, 1]) rod(M, [.10, sy * .20, .54], [.50, sy * .30, .50], .02, K.dark, 5);                          // shield brackets on the cradle
+  // gun group about the cradle centre (0, .54) = bore: receiver, barrel + flash hider to X 1.30, magazine (left), reflector sight on its arm
+  const t0 = M.M.length;
+  M.box(-.48, .10, -.065, .065, -.07, .08, K.gun);
+  // barrel (photo): collar where it leaves the shield, slim barrel, slotted flash-hider sleeve, cone opening to the muzzle at X 1.30
+  L('x', [.05, 0, 0], [[0, 0], [0, .052], [.13, .052], [.14, .036], [.20, .030], [.97, .026], [.98, .031], [1.06, .031], [1.25, .046], [1.25, 0]], 16, K.gun);
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; M.box(1.0, 1.04, .0315 * Math.cos(a) - .006, .0315 * Math.cos(a) + .006, .0315 * Math.sin(a) - .006, .0315 * Math.sin(a) + .006, K.black); }   // flash-hider slots
+  bore(M, K, 1.30, 0, 0, .020);
+  M.box(-.08, .22, .07, .19, -.13, .08, K.dark);
+  polyline(M, [[-.05, .20, .10], [-.25, .27, .30], [-.30, .27, .36]], .015, K.dark, 4);
+  M.box(-.38, -.22, .21, .33, .25, .36, K.dark); M.box(-.385, -.375, .23, .31, .28, .33, K.glass);
+  elevate(M, t0, th, [0, 0, .54]);
+  return M;
+}
+/** Elevate the part built since triangle t0 by th (radians) about the trunnion T. */
+const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
+
+/** Builder by model id (data/art/models.json `builder`). */
+export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38 };

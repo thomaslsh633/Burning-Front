@@ -5,7 +5,7 @@ import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, casualtyFigure, leaderFigure } from './squad.js';
+import { squadFigures, crewFigures, casualtyFigure, leaderFigure } from './squad.js';
 import { poseBones } from './skin.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
@@ -21,7 +21,8 @@ const cached = (map, cap, k, make) => {
 
 /**
  * art: data/art (models, paints, figure …); makeCanvas(w, h) → a canvas (offscreen); units: data.units, to draw squads as
- * one figure per living member (D7-2h; without it only vehicle models). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
+ * one figure per living member (D7-2h; without it only vehicle models) and team weapons as the gun (set up, or packed while
+ * the unit is MOBILE) with its living crew at the gun's slots. → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha, act (a squad's poseOf act) }
  * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y)
  * (opts.fall: 0–1 through his fall, 1 lying).
@@ -41,7 +42,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   /** One part baked at a 15° step: { canvas, ox, oy } (the model origin inside the canvas). */
   const frame = (id, faction, part, step, pitch) => {
     const k = `${id}|${faction}|${part}|${step}|${pitch}`;
-    if (!frames.has(k)) frames.set(k, bakeSprite(mesh(id, faction)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part === 'hull' }));
+    if (!frames.has(k)) frames.set(k, bakeSprite(mesh(id, faction)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part !== 'turret' }));
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
@@ -66,7 +67,8 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     if (last.size > FIGURE_FRAMES) last.delete(last.keys().next().value);
     return fr;
   };
-  const isSquad = sbps => !!units && !!art.figure && units.sbps[sbps]?.kind === 'squad';
+  const isSquad = sbps => !!units && !!art.figure && ['squad', 'team_weapon'].includes(units.sbps[sbps]?.kind);
+  const crewOf = sbps => art.models[bySquad[sbps]]?.crew;
   return {
     startFrame() { spent = 0; baked = 0; deferred = false; },
     pending: () => deferred,
@@ -76,6 +78,11 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha });
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
+      if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
+        const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull';
+        return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, crewOf(unit.sbps), act) : [], x, y, { angle, scale, pitch, alpha },
+          () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch), x, y); });
+      }
       ctx.globalAlpha = alpha;
       blit(frame(id, faction, 'hull', a, pitch), x, y);
       if (m.turret) {   // the pivot turned with the hull (model y is left: the map's y is its negative)
@@ -93,19 +100,25 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       return busts.get(k);
     },
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
-      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall);
+      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, crewOf(unit.sbps));
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
     },
   };
-  /** Each figure at its formation slot turned with the unit (model y is left: the map's y is its negative), back to front. */
-  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha }) {
-    const k = scale / BAKE, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), dir = ((Math.round(angle / 45) % 8) + 8) % 8;
-    const placed = figs.map(f => { const [X, Y] = [f.slot[0], -f.slot[1]]; return { f, sx: x + (X * c - Y * s) * scale, sy: y + (X * s + Y * c) * sp * scale }; });
-    ctx.globalAlpha = alpha;
-    for (const { f, sx, sy } of placed.sort((a, b) => a.sy - b.sy)) {
-      const fr = figure(f, dir, pitch, `${id}|${f.member}`);
+  /**
+   * Each figure at its slot (raised by its z) turned with the unit and by its own turn (model y is left: the map's y is its
+   * negative), back to front; between() (a team weapon's gun) is drawn where the unit's centre falls in that order.
+   */
+  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha }, between) {
+    const k = scale / BAKE, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), cp = Math.cos((pitch * Math.PI) / 180);
+    const placed = figs.map(f => { const [X, Y] = [f.slot[0], -f.slot[1]], d = (X * s + Y * c) * sp; return { f, d, sx: x + (X * c - Y * s) * scale, sy: y + (d - (f.z ?? 0) * cp) * scale }; });
+    let gun = between;
+    for (const { f, d, sx, sy } of placed.sort((a, b) => a.d - b.d)) {
+      if (gun && d >= 0) { gun(); gun = null; }
+      ctx.globalAlpha = alpha;
+      const fr = figure(f, ((Math.round((angle + (f.turn ?? 0)) / 45) % 8) + 8) % 8, pitch, `${id}|${f.member}`);
       if (fr) ctx.drawImage(fr.canvas, sx - fr.ox * k, sy - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k);
     }
+    gun?.();
     ctx.globalAlpha = 1;
   }
 }

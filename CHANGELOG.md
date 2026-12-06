@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — team weapons on the map (2026-12-06)
+- Machine guns, mortars, anti-tank guns, howitzers and flak guns now appear as their guns (the models of v214) with the
+  crew kneeling around them; a gun that is not set up is shown packed for travel. Crewmen who fall lie at their gun.
+- Some guns borrow a close model until they get their own (6-pounder, 17-pounder, Vickers, MG 34, Pak 38, Pak 43,
+  Bofors, le.IG 18, Cannone da 105, British mortars).
+
 ## rewrite — soldiers at work and falling (2026-12-06)
 - Engineers kneel at work on the map while they build, rebuild a building or clear a wreck.
 - A killed soldier now falls before he lies on the ground.

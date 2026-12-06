@@ -41,6 +41,12 @@ export class Mesh {
     this.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], m, c); this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], m, c);
     this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], m, c); this.quad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], m, c);
   }
+  /** A six-sided solid from 8 corners: the bottom 4 around, then the top 4 in the same order (beams, tapered blocks). */
+  hex8(p, m) {
+    const c = [0, 1, 2].map(k => p.reduce((s, q) => s + q[k], 0) / 8);
+    this.quad(p[0], p[1], p[2], p[3], m, c); this.quad(p[4], p[5], p[6], p[7], m, c);
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; this.quad(p[i], p[j], p[j + 4], p[i + 4], m, c); }
+  }
   /** A convex side profile [[x, z], …] extruded across y0 … y1 (hulls, turrets, shields), flat faces. */
   prismXZ(profile, y0, y1, m) {
     const n = profile.length, c = [profile.reduce((s, p) => s + p[0], 0) / n, (y0 + y1) / 2, profile.reduce((s, p) => s + p[1], 0) / n];

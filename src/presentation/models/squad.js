@@ -106,13 +106,32 @@ export function squadFigures(unit, units, art, faction, act = {}) {
 }
 
 /**
- * The casualty of member i where he fell: his slot and dress, unarmed, falling (k 0–1 through the `fall` frames) and then
- * in his variant of the `dead` pose (k 1); null if he is no soldier.
+ * The crew of a team weapon (data/art/models.json `crew`): its living soldiers in member order take the gun's slots in order
+ * (so the gunner's place is manned first), each at the slot's spot, turn and height (on the ground while packed), in the slot's pose — unarmed, or with
+ * his own weapon when the slot is `armed` — or walking along a step with his weapon (act as in poseOf). Figures as squadFigures, plus
+ * `turn` (degrees) and `z` (m).
  */
-export function casualtyFigure(unit, i, art, faction, k = 1) {
+export function crewFigures(unit, units, art, faction, crew, act = {}) {
+  const weapons = memberWeapons(unit, units), walk = act.move !== undefined ? poseOf(unit, act) : null;
+  const living = unit.members.flatMap((m, i) => (alive(m) && soldierFor(art.infantry, faction, m.ebps) ? [i] : [])).slice(0, crew.length);
+  return living.map((i, k) => {
+    const s = crew[k], model = (s.armed || walk) && weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'U';
+    const pose = walk?.find(n => holds(art.poses, n, cls)) ?? s.pose, n = art.poses.poses[pose].frames?.length ?? 1;
+    return { member: i, slot: [s.at[0], s.at[1]], z: unit.fsm.stance === 'MOBILE' ? 0 : s.at[2] ?? 0, turn: s.turn ?? 0, ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit),
+      model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: walk ? Math.min(n - 1, Math.floor(act.move * n)) : 0 };
+  });
+}
+
+/**
+ * The casualty of member i where he fell: his slot and dress, unarmed, falling (k 0–1 through the `fall` frames) and then
+ * in his variant of the `dead` pose (k 1); null if he is no soldier. crew: a team weapon's slots (crewFigures), so he
+ * lies at his gun; unit is the squad as it was when he fell.
+ */
+export function casualtyFigure(unit, i, art, faction, k = 1, crew) {
   const worn = soldierFor(art.infantry, faction, unit.members[i].ebps), dress = worn && dressOf(art, unit, worn);
+  const at = crew?.[unit.members.slice(0, i).filter(m => alive(m) && soldierFor(art.infantry, faction, m.ebps)).length]?.at;
   const n = art.poses.poses.fall.frames.length, pose = k < 1 ? 'fall' : 'dead';
-  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose,
+  return dress && { member: i, slot: at ? [at[0], at[1]] : formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose,
     variant: variantOf(art.poses, pose, 'L', unit, i), frame: k < 1 ? Math.floor(k * n) : 0 };
 }
 

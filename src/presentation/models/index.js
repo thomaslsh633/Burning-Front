@@ -1,8 +1,9 @@
 // presentation/models — the bake engine, unit meshes and baked sprites (D7).
 export { Mesh, viewFor, lightFor, renderMesh, bakeSprite, BUST, bustFrame, bakeBust } from './bake.js';
-export { tank, build } from './mesh.js';
+export { tank, teamWeapon, build } from './mesh.js';
+export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { createModels } from './sprites.js';
-export { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, leaderFigure } from './squad.js';
+export { formation, memberWeapons, poseOf, squadFigures, crewFigures, casualtyFigure, leaderFigure } from './squad.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
 export { dressedMesh, toneOn } from './garment.js';
 export { headgearShell } from './headgear.js';

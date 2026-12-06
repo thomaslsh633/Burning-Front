@@ -1,7 +1,8 @@
-// Vehicle class templates (D7-1): a model's blueprint sizes (data/art/models.json) built into bake-engine meshes
+// Vehicle and team-weapon class templates (D7-1, D7-2h): a model's blueprint sizes (data/art/models.json) built into bake-engine meshes
 // (bake.js; x forward, y left, z up, metres, origin on the ground under the hull's centre). Hull and turret are separate
 // meshes so the turret can be baked in its own direction.
 import { Mesh } from './bake.js';
+import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 
 /** The tank template: tracks, hull with a glacis, turret, gun. → { hull: Mesh, turret: Mesh (around its pivot), pivot: [x, y, z] } */
 export function tank(m, paint) {
@@ -16,7 +17,13 @@ export function tank(m, paint) {
   return { hull, turret, pivot: [t.x ?? 0, 0, hh] };
 }
 
-const TEMPLATES = { tank };
+/** A team weapon (team-weapons.js): { hull: set up, packed: trails closed for travelling }, in its side's paint. */
+export function teamWeapon(m, paint) {
+  const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint);
+  return { hull: make(P, { de: m.de }), packed: make(P, { de: m.de, spread: 0 }) };
+}
 
-/** A model record (data/art/models.json) built in a paint: { hull, turret?, pivot? }. */
+const TEMPLATES = { tank, team_weapon: teamWeapon };
+
+/** A model record (data/art/models.json) built in a paint: { hull, turret?, pivot?, packed? }. */
 export const build = (m, paint) => TEMPLATES[m.class](m, paint);

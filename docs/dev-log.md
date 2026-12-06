@@ -11,6 +11,17 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2h: team weapons from v214)
+- **Done:** user: team weapons are taken from legacy and reused. v214's 12 crew-served weapon builders (with their
+  helpers) copied once by a scratch script into `src/presentation/models/team-weapons.js`, renamed, crews cut out,
+  paint from the side's colour (`paletteOf`); every vertex equals v214's (scratch check against the legacy sources run
+  in a sandbox, set up and packed). `Mesh.hex8`. `data/art/models.json` class `team_weapon` (builder, crew slots from
+  v214's crew lists, `stands_in` for borrowed models) for all 45 team-weapon squads; two spare slots added (4.2-inch
+  mortar and 2 cm Flak squads have 5 men). The map draws the gun (packed while MOBILE) with the living crew at the slots
+  in depth order; fallen crewmen lie at their slot; team weapons get portraits and casualties like squads.
+- **Not yet:** crew poses at the guns (gunner, loader, seated, carry-heavy), own models for the stand-ins, packed crews
+  still kneel at the set-up slots (v214 drew none), the gun does not recoil or turn its barrel on its own.
+
 ## 2026-12-06 (D7-2h: work and fall poses)
 - **Done:** ClearWreck / Rebuild / Build events carry the worker (`by`); the animator plays them 600 ms as `work`, and
   the squad kneels in the `work` cycle. A casualty falls (2 `fall` frames over 300 ms, running alongside later events)
