@@ -7,7 +7,8 @@ Newest first. One entry per finished task: done / next / blocked.
   (4, `ai.json`) and recrews it; an emplaced heavy gun packs only when an own vehicle can take it (`carriersFor`), waits
   packed; an empty vehicle fetches the nearest waiting gun, the gun boards, the vehicle drives to the gun's goal and
   unloads short of it (< `pack_goal_distance`) or once an enemy is within the gun's range + `setup_margin`.
-- **Next:** production does not yet buy a tow for a heavy gun it owns (the gun waits until a vehicle exists).
+- **Next:** nothing for production: no building offers a heavy gun (they are CoH3 doctrine call-ins, not yet in the
+  game), so the AI only meets heavy guns placed by a mission or captured.
 
 ## 2026-12-06 (captured-gun blueprint, folded MG tripods)
 - **Done:** `recrewMembers` gives the gun member the capture blueprint's `weapon_entity` (HP kept, capped) as well as

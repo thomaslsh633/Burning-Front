@@ -20,7 +20,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 - **Stage:** D7 (art).
   - D7-2h draws squads on the map as baked 3D figures. The current slice is team-weapon crews (MGs, mortars, AT guns, howitzers, flak).
   - D7-2f (poses) holds the crew poses.
-- **Status:** in progress; the §3 decisions are answered and applied (heavy guns towed, retreat stops); waiting for user review.
+- **Status:** in progress; the §3 decisions are answered and applied (heavy guns towed, retreat stops, guns captured as the
+  capturer's variant); MG tripods fold when carried; the AI captures crewless guns and tows heavy ones. Open: §3 items 7–11.
 
 ## 2. Completed work
 
@@ -91,7 +92,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 **Medium**
 5. **Render check — done 2026-12-06** (dev log): guards moved inside the hex, mortar carry turned; left: trail-end
-   pushers 3.6–4.4 m out (real trail length), MG tripods carried open (no folded state in the v214 builders). Was:
+   pushers 3.6–4.4 m out (real trail length); MG tripods fold when carried (`leg()` in `team-weapons.js`, 2026-12-06). Was:
    - MG 42 tripod legs passing through the man carrying it;
    - wheel pushers' hands at fixed `[-0.46, ±(w + 0.28)]` rather than on the real wheels;
    - big guns placing men up to about 5 m from the centre, past the 3.5 m edge of their hex.
