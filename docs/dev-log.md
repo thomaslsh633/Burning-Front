@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Vickers model)
+- **Done:** `vickers` builder (published dimensions, no drawing traced: gun 1.16 m, barrel .72 m in a fluted water
+  jacket Ø .12, muzzle booster, receiver with spade grips and crank handle (right), tripod Mk IV of one front and two rear
+  legs, bore Z .44; set up: belt box (right) and condenser can with its hose (left); packed: legs folded, carried).
+  Model `vickers` in models.json with the five Vickers squads (the commando HMG reloads as a Vickers) off `m1919`.
+  The gunner's slot has a `grip` on the spade grips (first set-up slot with one); new test: set-up grips on the gun,
+  palms on them.
+- **Next:** MG 34 (on the MG 42), then Pak 38, Pak 43, Cannone da 105, British mortars, 6-pdr.
+
 ## 2026-12-06 (17-pounder model)
 - **Done:** `g17pdr` builder (published dimensions, no drawing traced: 7.4 m long, 2.25 m wide, shield top 1.55 m,
   wheels R .45 on ±.90, spaced double shield over the wheels, L/55 barrel 4.2 m with a double-baffle brake, square

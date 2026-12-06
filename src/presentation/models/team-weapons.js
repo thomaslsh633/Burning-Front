@@ -338,6 +338,36 @@ function m1919(paint, o = {}) {
   M.box(-.20, -.08, .045, .07, .30, .34, M.mat([176, 138, 64], { spec: .5, noise: .3 }));                                // belt entering the feed
   return M;
 }
+// ---------- Vickers Mk I on Tripod Mk IV — built from published dimensions, no drawing traced: gun 1.16 m, barrel .72 m in the
+//   water jacket (Ø .12, fluted), conical muzzle booster, receiver with the spade grips behind it and the crank handle on the
+//   right; tripod of one front leg and two rear legs splayed for the seated gunner, crosshead Z .30, bore Z .44. Set up:
+//   the belt from its box on the right, the condenser hose from the jacket to its can on the ground (left) ----------
+function vickers(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
+  const F = o.spread === 0, BZ = .44;
+  L('z', [0, 0, .28], [[0, 0], [0, .065], [.05, .065], [.05, 0]], 12, K.dark); M.box(-.05, .05, -.045, .045, .33, .38, K.dark);   // crosshead, pintle socket
+  leg(M, [.03, 0, .30], [.62, 0, .02], .02, K.hull, [.56, .68, -.05, .05, 0, .015], F);                              // front leg
+  for (const sy of [-1, 1]) leg(M, [-.03, sy * .04, .30], [-.50, sy * .42, .02], .02, K.hull, [-.56, -.44, sy * .42 - .05, sy * .42 + .05, 0, .015], F);   // rear legs
+  rod(M, [-.04, 0, .32], [-.22, 0, BZ - .07], .014, K.dark, 6);                                                      // elevating gear
+  // gun: receiver, spade grips, crank handle (right), feed block (right), sights, fluted water jacket, muzzle booster
+  M.box(-.36, .02, -.05, .05, BZ - .07, BZ + .07, gun); M.box(-.38, -.36, -.055, .055, BZ - .06, BZ + .05, gun);
+  for (const sy of [-1, 1]) { rod(M, [-.38, sy * .05, BZ - .01], [-.42, sy * .06, BZ - .01], .010, gun, 6); rod(M, [-.42, sy * .06, BZ - .08], [-.42, sy * .06, BZ + .02], .016, K.wood, 6); }
+  M.box(-.18, -.12, -.09, -.05, BZ, BZ + .03, gun); rod(M, [-.12, -.09, BZ + .015], [-.24, -.10, BZ - .03], .010, gun, 5);   // crank handle
+  M.box(-.13, -.03, -.10, -.05, BZ - .03, BZ + .04, gun);                                                            // feed block
+  M.box(-.21, -.17, -.015, .015, BZ + .07, BZ + .12, gun);                                                           // rear leaf sight
+  L('x', [.02, 0, BZ], [[0, 0], [0, .058], [.70, .058], [.70, .04], [.72, .04], [.72, 0]], 16, gun);
+  for (let k = 0; k < 10; k++) L('x', [.06 + k * .062, 0, BZ], [[0, 0], [0, .062], [.032, .062], [.032, 0]], 16, gun);   // flutes
+  M.box(.64, .66, -.006, .006, BZ + .058, BZ + .09, gun);                                                           // front sight
+  L('x', [.72, 0, BZ], [[0, 0], [0, .026], [.10, .045], [.13, .045], [.13, 0]], 12, gun); bore(M, K, .85, 0, BZ, .012);
+  L('z', [.60, 0, BZ - .085], [[0, 0], [0, .014], [.03, .014], [.03, 0]], 6, gun);                                    // steam outlet
+  if (!F) {
+    M.box(-.22, .10, -.46, -.32, 0, .20, K.dark); M.box(-.08, -.02, -.40, -.38, .20, .23, K.dark);                    // belt box, handle
+    slab(M, [[-.11, -.10, BZ + .02], [-.04, -.10, BZ + .02], [-.04, -.36, .20], [-.11, -.36, .20]], [0, 0, -.008], M.mat([176, 138, 64], { spec: .5, noise: .3 }));   // belt
+    L('z', [.30, .34, 0], [[0, 0], [0, .08], [.26, .08], [.28, .03], [.32, .03], [.32, 0]], 14, K.dark);              // condenser can
+    polyline(M, [[.60, 0, BZ - .11], [.58, .10, .22], [.46, .28, .06], [.34, .36, .10], [.30, .34, .32]], .012, K.tyre, 6);   // condenser hose
+  }
+  return M;
+}
 // ---------- Browning M2HB on Tripod Mount M3 — side drawing (248 px/m from the 1.654 m gun): bore Z .36, tripod head X 0 Z .29 ----------
 function m2hb(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
@@ -658,4 +688,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };

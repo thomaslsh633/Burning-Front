@@ -66,7 +66,7 @@ test('team weapons: packed formations seat every man; machine guns and mortars a
   for (const [id, m] of models) {
     for (const sq of m.squads) assert.ok(soldiers(sq) <= m.packed.length, `${id}: a packed slot for each of ${sq}'s men`);
     const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
-    assert.deepEqual(carry, ['m81', 'm1919', 'm2hb', 'mg42'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
+    assert.deepEqual(carry, ['m81', 'm1919', 'vickers', 'm2hb', 'mg42'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
     for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
   }
 });
@@ -163,4 +163,21 @@ test('team weapons: a squad\'s gun is drawn at its barrel ÷ the builder\'s barr
   assert.deepEqual(crewSlots(g57, u0)[0].at, g57.packed[0].at.map(v => v * (2.1 / 2.8)));
   const P = build(g57, [90, 90, 90]).hull.P, Q = build(g57, [90, 90, 90], 2).hull.P;
   assert.ok(Q.every((v, i) => Math.abs(v - 2 * P[i]) < 1e-9));
+});
+
+test('team weapons set up: a crew slot with a grip (the Vickers gunner on the spade grips) has his palms on the gun', () => {
+  const art = data.art;
+  let n = 0;
+  for (const [id, m] of models) {
+    const P = build(m, [90, 90, 90]).hull.P, u0 = createUnit({ id: 'u1', team: 'blue', sbps: m.squads[0], pos: { q: 0, r: 0 } }, data);
+    const u = { ...u0, fsm: { ...u0.fsm, stance: 'EMPLACED' }, members: u0.members.map(x => ({ ...x, hp: 1 })) }, figs = crewFigures(u, data.units, art, 'german', m);
+    for (const [k, s] of m.crew.entries()) {
+      if (!s.grip || k >= figs.length) continue;
+      n++;
+      for (const g of s.grip) assert.ok(toMesh(P, g) < 0.03, `${id}: slot ${k} grip ${g} on the gun`);
+      const f = figs[k], p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, reach: f.reach });
+      for (const h of ['hand_r', 'hand_l']) assert.ok(Math.hypot(...p.hands[h].map((x, e) => x - f.reach[h].at[e])) < 0.02, `${id}: slot ${k} ${h} reaches its grip`);
+    }
+  }
+  assert.ok(n > 0);
 });

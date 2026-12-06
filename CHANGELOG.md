@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the Vickers gets its own model (2026-12-06)
+- The British Vickers machine gun is now drawn as itself: the fluted water jacket with its muzzle booster, the spade
+  grips the seated gunner holds, a tripod with one front and two rear legs, the belt box beside it and the condenser hose
+  running to its can on the ground. It used to borrow the American .30 cal.
+
 ## rewrite — the 17-pounder gets its own model (2026-12-06)
 - The British 17-pounder is now drawn as itself: the long L/55 barrel with its double-baffle muzzle brake, the double
   shield reaching over the wheels and the long split trails. It used to borrow the American 3-inch gun. Four men move
