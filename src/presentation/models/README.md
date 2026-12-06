@@ -43,8 +43,9 @@
 - `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `build`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
-- `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside
+- `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside
 - patterns: `Mesh.tri(…, uv)` stores per-triangle uv in metres (`Mesh.UV`); a material's `tex` { w, h, sx, sy, idx, pal } is sampled in `renderMesh` with mirrored repeat and scales the vertex colour by pal / 200
+- gear parts: a shape takes the outfit's `paint`, or a fixed `colour` (goggle glass) and its own `spec`
 - per-squad looks: `data/art/infantry.json` `squads` { outfit, gear, net } (camouflage smock, goggles, helmet net), applied to every figure of the squad and to its portrait
 - `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `variantsOf(poses, name, cls)`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`
 

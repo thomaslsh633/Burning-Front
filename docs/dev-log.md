@@ -11,6 +11,18 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2k second pass: camouflage dyes, more patterns, goggles)
+- **Done:** user: no desaturated pinks, sky blues or purples, no low-saturation colours, colours from WWII camouflage;
+  download and apply camouflage images; more goggle detail. New rule and test (C* 30–50, hue 30–140°, no light reds,
+  ΔE ≤ 25 from a WWII pattern colour; chalk / black the one neutral); 6 tones, `toneOn` by ΔE, ≥ 30 ΔE on every
+  headgear. Patterns: Denison from a CC BY-SA 4.0 Airborne Museum Hartenstein photo (Europeana); splinter with rain,
+  tan marsh and telo mimetico from the user's reference sheet (no source or licence given: flagged in the data).
+  Goggles per helmet (`goggles_m1`, `goggles_m40`): cups, bezels, glass (`colour` and `spec` on part shapes), bridge,
+  tabs, a conical strap tested to lie ≤ 8 mm outside each shell.
+- **Next:** licensed swatches for the three sheet patterns; harnesses.
+- **Blocked:** Wikimedia Commons image downloads (robot policy, HTTP 429), so the Commons LW splinter 41, telo and
+  Sumpf scans could not be fetched.
+
 ## 2026-12-06 (D7-2k gear tells and camouflage)
 - **Done:** user: tell squads apart by gear too (goggles, nets, camouflage from real pattern files). `infantry.json`
   `squads` (outfit / gear / net per sbps, applied by `dressOf` to figures, casualties and the portrait); goggles part;

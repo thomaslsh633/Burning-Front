@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — camouflage colours and smocks (2026-12-06)
+- Special-squad helmet bands now use colours taken from WWII camouflage: brick red, orange tan, ochre, leaf green and
+  sand, plus white for officers. The pale pink, sky-blue and purple tones are gone.
+- Fallschirmjäger, Fallschirmpioneers, Guastatori, Folgore and commandos now wear camouflage smocks (splinter, marsh,
+  telo mimetico and Denison patterns).
+- Goggles on the helmet have rubber cups, metal rims, glass lenses and a strap round the helmet.
+
 ## rewrite — special squads told apart by their kit (2026-12-06)
 - Stormtroopers and the German sniper wear a splinter-camouflage smock printed from a scan of a real wartime pattern.
 - Assault engineers, Sturmpioneers, pathfinders and the DAK assault squads wear goggles on the helmet; paratroopers,

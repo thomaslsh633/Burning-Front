@@ -259,13 +259,15 @@ band (art-direction §2.4) and the lower-silhouette dark edge (§4.1).
 Special squad types are told apart on the map by a mark colour on the helmet or cap and the armbands
 (`data/art/infantry.json` `marks`, per sbps id; `dressedMesh` `mark`).
 - **Military tones only, no neon and no rainbow** (user, 2026-12-05). The first set (58 squads, C* ≥ 48 on 12 hue bands)
-  was reverted the same day. Since 2026-12-06: 7 tones (`mark_palette`), each a light and a deep shade, worn on the whole
-  helmet or on a band (`on`), 45 squads.
-- Limits: C* ≤ 38; above C* 12 only red-brown, ochre or olive hues, or slate blue up to C* 16; at most 14 colours. The
-  infantry test enforces them.
+  was reverted the same day. Since 2026-12-06: 6 tones (`mark_palette`), each a light and a deep shade, worn on the whole
+  helmet or on a band (`on`), 44 squads.
+- **WWII camouflage dyes only** (user, 2026-12-06: no desaturated pinks, sky blues or purples, no low-saturation colours):
+  C* 30–50, hue 30°–140°, no light reds, each shade within ΔE 25 of a WWII pattern colour; chalk white / black the one
+  neutral. The infantry test enforces it (rule in `docs/squad-colour-plan.md` §1).
 - Palette, comparison with the coh3stats icons, the squad assignment and the helmet-or-band rules: `docs/squad-colour-plan.md`.
 - Line squads, team-weapon crews and the side colour are as before: no mark on line squads or crews, side colour on plates only.
 - **Gear and camouflage tell squads apart too** (user, 2026-12-06; `infantry.json` `squads`): goggles on the helmet
   (Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers and panzerpioneers), helmet nets
-  (paratroopers, SSF, snipers, SSB), and smocks printed from a real camouflage swatch (`data/art/patterns.json`; Heer
-  splinter 31 on stormtroopers and the German sniper). Swatches keep their source, author and licence.
+  (paratroopers, SSF, snipers, SSB), and smocks printed from camouflage pattern images (`data/art/patterns.json`: Heer
+  splinter 31, splinter with rain, tan marsh, telo mimetico, Denison; list in `docs/squad-colour-plan.md` §6). Each
+  pattern keeps its source, author and licence.

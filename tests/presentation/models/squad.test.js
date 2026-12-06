@@ -142,7 +142,7 @@ test('bustFrame: head and shoulders fill the frame, the head centred across with
 });
 
 test('squadFigures: every man of a marked squad wears its tone and style, other squads none', () => {
-  const ranger = createUnit({ id: 'r1', team: 'blue', sbps: 'ranger_us', pos: { q: 0, r: 0 } }, data), p = data.art.infantry.mark_palette.rust;
+  const ranger = createUnit({ id: 'r1', team: 'blue', sbps: 'ranger_us', pos: { q: 0, r: 0 } }, data), p = data.art.infantry.mark_palette.tan;
   const want = { light: p.light, deep: p.deep, on: 'band' };
   assert.ok(squadFigures(ranger, data.units, data.art, 'american').every(f => assert.deepEqual(f.mark, want) ?? true));
   assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => f.mark === undefined));
@@ -159,5 +159,5 @@ test('squads: every entry names a squad, outfit and gear that exist; its men wea
   const men = sbps => squadFigures(createUnit({ id: 's1', team: 'red', sbps, pos: { q: 0, r: 0 } }, data), data.units, data.art, 'german');
   assert.ok(men('stormtrooper_ger').every(f => f.outfit === 'wh_splinter' && !f.net));
   assert.ok(men('sniper_ger').every(f => f.outfit === 'wh_splinter' && f.net));
-  assert.ok(men('sturmpioneer_ger').every(f => f.kit.includes('goggles')) && men('pioneer_ger').every(f => !f.kit.includes('goggles') && f.outfit !== 'wh_splinter'));
+  assert.ok(men('sturmpioneer_ger').every(f => f.kit.includes('goggles_m40')) && men('pioneer_ger').every(f => !f.kit.some(g => g.startsWith('goggles')) && f.outfit !== 'wh_splinter'));
 });

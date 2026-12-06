@@ -1093,6 +1093,244 @@
         "wood": "#5A4430",
         "cap": "#5E6355"
       }
+    },
+    "wh_fj_splinter": {
+      "name": "Fallschirmjäger smock in splinter with rain strokes over the field-grey uniform",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#2B2A28",
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C",
+          "#DEAE90",
+          "#3A2A1E",
+          "#565A4E",
+          "#565A4E",
+          "#4B4F44",
+          "#4B4F44",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@splinter_rain",
+          "@splinter_rain",
+          "#2A2826",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@splinter_rain",
+          "@splinter_rain",
+          "#2A2826"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#50544F"
+      },
+      "paint": {
+        "canvas": "#6B5E45",
+        "web": "#2A2826",
+        "metal": "#3A3B37",
+        "wood": "#5A4430",
+        "cap": "#5E6355"
+      }
+    },
+    "wh_fj_marsh": {
+      "name": "Fallschirmjäger smock in the tan marsh pattern over the field-grey uniform",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#2B2A28",
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C",
+          "#DEAE90",
+          "#3A2A1E",
+          "#565A4E",
+          "#565A4E",
+          "#4B4F44",
+          "#4B4F44",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@marsh_tan",
+          "@marsh_tan",
+          "#2A2826",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@marsh_tan",
+          "@marsh_tan",
+          "#2A2826"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#50544F"
+      },
+      "paint": {
+        "canvas": "#6B5E45",
+        "web": "#2A2826",
+        "metal": "#3A3B37",
+        "wood": "#5A4430",
+        "cap": "#5E6355"
+      }
+    },
+    "wh_telo": {
+      "name": "Italian telo mimetico smock over the field-grey uniform",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#2B2A28",
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C",
+          "#DEAE90",
+          "#3A2A1E",
+          "#565A4E",
+          "#565A4E",
+          "#4B4F44",
+          "#4B4F44",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@telo_mimetico",
+          "@telo_mimetico",
+          "#2A2826",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@telo_mimetico",
+          "@telo_mimetico",
+          "#2A2826"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#50544F"
+      },
+      "paint": {
+        "canvas": "#6B5E45",
+        "web": "#2A2826",
+        "metal": "#3A3B37",
+        "wood": "#5A4430",
+        "cap": "#5E6355"
+      }
+    },
+    "dak_telo": {
+      "name": "Italian telo mimetico smock over the tropical uniform",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#8A7854",
+          "#8A7854",
+          "#7C6C4B",
+          "#6E6043",
+          "#DEAE90",
+          "#3A2A1E",
+          "#8A7854",
+          "#8A7854",
+          "#7C6C4B",
+          "#7C6C4B",
+          "#DEAE90",
+          "#4A3A2C",
+          "#746C48",
+          "@telo_mimetico",
+          "@telo_mimetico",
+          "#4A3A2C",
+          "#DEAE90",
+          "#4A3A2C",
+          "#746C48",
+          "@telo_mimetico",
+          "@telo_mimetico",
+          "#4A3A2C"
+        ],
+        "boots": [
+          "#5C4430",
+          "#4F3A29",
+          "#423122",
+          "#9A8A62",
+          "#8A7B57",
+          "#7A6C4C"
+        ]
+      },
+      "drop": {
+        "uniform": [
+          "foot",
+          "ball"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#A8915E"
+      },
+      "paint": {
+        "canvas": "#9C8F6A",
+        "web": "#7A4E32",
+        "metal": "#4A4A3C",
+        "wood": "#5A4430",
+        "cap": "#746C48"
+      }
+    },
+    "uk_denison": {
+      "name": "Denison smock over khaki drill",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#8E8062",
+          "#8E8062",
+          "#7E7257",
+          "#6E634B",
+          "#DEAE90",
+          "#3A2A1E",
+          "#A08B66",
+          "#A08B66",
+          "#8E7A58",
+          "#8E7A58",
+          "#DEAE90",
+          "#3A2A1E",
+          "#A08B66",
+          "@denison",
+          "@denison",
+          "#8E7A58",
+          "#DEAE90",
+          "#A49C78",
+          "#BFA676",
+          "@denison",
+          "@denison",
+          "#A49C78"
+        ],
+        "boots": [
+          "#45332B",
+          "#3B2B25",
+          "#30241E",
+          "#8E8062",
+          "#807358",
+          "#72664E"
+        ]
+      },
+      "drop": {
+        "uniform": [
+          "foot",
+          "ball"
+        ]
+      },
+      "headgear": {
+        "shape": "brodie",
+        "colour": "#A8946A"
+      },
+      "paint": {
+        "canvas": "#A49C78",
+        "web": "#A49C78",
+        "metal": "#4C4C3E",
+        "wood": "#5A4430",
+        "cap": "#BFA676"
+      }
     }
   },
   "gear": {
@@ -1212,12 +1450,12 @@
         "bone": "spine_03"
       }
     ],
-    "goggles": [
+    "goggles_m1": [
       {
         "part": "goggles",
         "bone": "Head",
         "at": [
-          0.144,
+          0.134,
           0.038,
           0.181
         ],
@@ -1227,6 +1465,79 @@
           0
         ],
         "mirror": true
+      },
+      {
+        "part": "goggle_bridge",
+        "bone": "Head",
+        "at": [
+          0.138,
+          0,
+          0.183
+        ],
+        "rot": [
+          0,
+          65,
+          0
+        ]
+      },
+      {
+        "part": "goggle_strap_m1",
+        "bone": "Head",
+        "at": [
+          0.0093,
+          0,
+          0.1813
+        ],
+        "rot": [
+          0,
+          -4.98,
+          0
+        ]
+      }
+    ],
+    "goggles_m40": [
+      {
+        "part": "goggles",
+        "bone": "Head",
+        "at": [
+          0.138,
+          0.038,
+          0.181
+        ],
+        "rot": [
+          0,
+          65,
+          0
+        ],
+        "mirror": true
+      },
+      {
+        "part": "goggle_bridge",
+        "bone": "Head",
+        "at": [
+          0.14200000000000002,
+          0,
+          0.183
+        ],
+        "rot": [
+          0,
+          65,
+          0
+        ]
+      },
+      {
+        "part": "goggle_strap_m40",
+        "bone": "Head",
+        "at": [
+          0.01,
+          0,
+          0.181
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ]
       }
     ]
   },
@@ -1876,54 +2187,178 @@
       ]
     },
     "goggles": {
-      "source": "dust / motorcyclist goggles worn on the helmet front: round lenses about 45 mm across in a rubber frame, 76 mm apart (centres); the strap is left out (unreadable at play size)",
+      "source": "dust / motorcyclist goggles worn on the helmet front (reference photos: Fallschirmjäger and Feldgendarmerie portraits): rubber-and-leather cups about 54 mm across with a pressed-metal bezel, domed glass lenses about 35 mm across, 76 mm apart (centres), a strap tab on the outer side of each cup",
       "shapes": [
         {
           "lathe": [
             [
               0,
-              0.007
+              0.006
             ],
             [
-              0.026,
-              0.007
+              0.0235,
+              0.006
             ],
             [
-              0.028,
-              0.0
+              0.027,
+              0.002
             ],
             [
-              0.026,
-              -0.007
+              0.027,
+              -0.006
             ],
             [
               0,
-              -0.007
+              -0.006
             ]
           ],
-          "paint": "web"
+          "paint": "web",
+          "shade": 0.55
+        },
+        {
+          "lathe": [
+            [
+              0.0165,
+              0.0085
+            ],
+            [
+              0.0235,
+              0.0085
+            ],
+            [
+              0.0248,
+              0.0068
+            ],
+            [
+              0.0238,
+              0.0055
+            ],
+            [
+              0.0165,
+              0.0055
+            ]
+          ],
+          "paint": "metal",
+          "shade": 1.4,
+          "spec": 0.4
         },
         {
           "lathe": [
             [
               0,
-              0.0085
+              0.0105
             ],
             [
-              0.019,
-              0.0085
+              0.009,
+              0.0101
             ],
             [
-              0.019,
-              0.006
+              0.0175,
+              0.0082
+            ],
+            [
+              0.0175,
+              0.005
             ],
             [
               0,
-              0.006
+              0.005
             ]
           ],
-          "paint": "metal",
-          "shade": 1.5
+          "colour": "#9DA8A2",
+          "spec": 0.85
+        },
+        {
+          "box": [
+            0.007,
+            0.011,
+            0.007
+          ],
+          "round": 0.002,
+          "at": [
+            0,
+            0.029,
+            -0.002
+          ],
+          "paint": "web",
+          "shade": 0.55
+        }
+      ]
+    },
+    "goggle_bridge": {
+      "source": "the leather nose bridge between the goggle cups",
+      "shapes": [
+        {
+          "box": [
+            0.008,
+            0.026,
+            0.006
+          ],
+          "round": 0.002,
+          "paint": "web",
+          "shade": 0.55
+        }
+      ]
+    },
+    "goggle_strap_m1": {
+      "source": "the goggles' 22 mm elastic strap round the M1 shell at the goggles' height: a slight cone (half-axes 123 × 103 mm at its lower edge, 10 mm in at the top) that follows the dome",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0.093,
+              0.011
+            ],
+            [
+              0.0955,
+              0.011
+            ],
+            [
+              0.1055,
+              -0.011
+            ],
+            [
+              0.103,
+              -0.011
+            ]
+          ],
+          "squash": [
+            1.1942,
+            1
+          ],
+          "paint": "web",
+          "shade": 0.45
+        }
+      ]
+    },
+    "goggle_strap_m40": {
+      "source": "the goggles' 22 mm elastic strap round the M40 shell at the goggles' height: a slight cone (half-axes 124 × 112 mm at its lower edge, 4 mm in at the top) that follows the dome",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0.108,
+              0.011
+            ],
+            [
+              0.1105,
+              0.011
+            ],
+            [
+              0.1145,
+              -0.011
+            ],
+            [
+              0.112,
+              -0.011
+            ]
+          ],
+          "squash": [
+            1.1071,
+            1
+          ],
+          "paint": "web",
+          "shade": 0.45
         }
       ]
     }

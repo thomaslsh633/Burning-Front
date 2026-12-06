@@ -8,9 +8,13 @@ import { headgearShell } from './headgear.js';
 import { addGear } from './gear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-/** CIE L* of an sRGB hex colour. */
-const lightness = h => { const [r, g, b] = hex(h).map(c => { c /= 255; return c > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92; }), Y = 0.2126 * r + 0.7152 * g + 0.0722 * b; return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y; };
-/** The mark's tone that stands further in lightness from the colour under it (light tones on dark kit, deep on light). */
+/** CIE L*a*b* (D65) of an sRGB hex colour. */
+const lab = h => {
+  const [r, g, b] = hex(h).map(c => { c /= 255; return c > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92; }), f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const fx = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), fy = f(0.2126 * r + 0.7152 * g + 0.0722 * b), fz = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+};
+const dE = (p, q) => { const a = lab(p), b = lab(q); return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
 const tiles = new WeakMap();
 /** A pattern of data/art/patterns.json as a material texture (bake.js Mesh.mat tex), decoded once. */
 const texOf = p => {
@@ -24,7 +28,8 @@ const planeUV = (P, a, b, c) => {
   const [i, j] = n[0] >= n[1] && n[0] >= n[2] ? [1, 2] : n[1] >= n[2] ? [0, 2] : [0, 1];
   return [A[i], A[j], B[i], B[j], C[i], C[j]];
 };
-export const toneOn = (mark, under) => (Math.abs(lightness(mark.light) - lightness(under)) >= Math.abs(lightness(mark.deep) - lightness(under)) ? mark.light : mark.deep);
+/** The mark's shade that stands further (CIE ΔE) from the colour under it: the light one on dark kit, the deep one on light kit. */
+export const toneOn = (mark, under) => (dE(mark.light, under) >= dE(mark.deep, under) ? mark.light : mark.deep);
 const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] + R[r * 3 + 2] * v[2]);
 
 /**

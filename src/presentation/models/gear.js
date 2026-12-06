@@ -152,6 +152,7 @@ export function strapOn(cloth, path, { width = 0.045, thick = 0.004, lift = 0.00
  * Kit item `id` of wardrobe.gear: its parts (wardrobe.parts) placed on their bones, in the outfit's paint, added to
  * mesh M (G: posed bones as in dressedMesh, k: height scale). A placement { part, bone, at, rot, mirror } puts the
  * part's centre at `at` from the bone head (bind space) turned by `rot` (Euler degrees); mirror adds its left-right twin.
+ * A shape takes the outfit's paint[shape.paint], or its own fixed `colour`; `spec` overrides its shine.
  */
 export function addGear(M, fig, wardrobe, outfit, id, G, k) {
   const kit = wardrobe.gear?.[id];
@@ -163,10 +164,10 @@ export function addGear(M, fig, wardrobe, outfit, id, G, k) {
     const { R, h } = G[b], head = fig.bones[b].head, PR = euler(pl.rot), at = pl.at ?? [0, 0, 0];
     for (const sh of part.shapes) {
       if (!sh.box && !sh.lathe && !sh.prism && !sh.strap) throw new Error(`gear ${id}: a shape of ${pl.part} is no box, lathe or strap`);
-      const hex = outfit.paint?.[sh.paint];
+      const hex = sh.colour ?? outfit.paint?.[sh.paint], spec = sh.spec ?? (sh.paint === 'metal' ? 0.25 : 0.05);   // colour: the same on every outfit (glass)
       if (!hex) throw new Error(`gear ${id}: ${pl.part} has no paint ${sh.paint} in this outfit`);
       const col = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) * (sh.shade ?? 1)), SR = euler(sh.rot);
-      const mat = (mats[sh.paint] ??= M.mat([128, 128, 128], { spec: sh.paint === 'metal' ? 0.25 : 0.05, noise: 0.25, dirt: 0.2 }));
+      const mat = (mats[`${sh.paint ?? hex}:${spec}`] ??= M.mat([128, 128, 128], { spec, noise: 0.25, dirt: 0.2 }));
       for (const y of pl.mirror || sh.mirror ? [1, -1] : [1]) {
         const fl = v => [v[0], v[1] * y, v[2]];   // the left-right twin
         // shape → part → bind space, relative to the bone head

@@ -332,12 +332,30 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1.5
+                },
+                "colour": {
+                  "$ref": "#/$defs/Hex",
+                  "description": "a fixed colour instead of the outfit paint (glass)"
+                },
+                "spec": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
                 }
               },
-              "required": [
-                "paint"
-              ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "paint"
+                  ]
+                },
+                {
+                  "required": [
+                    "colour"
+                  ]
+                }
+              ]
             }
           }
         },

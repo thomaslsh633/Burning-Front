@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dressedMesh, figureMesh, toneOn, headgearShell, Mesh, renderMesh, viewFor, lightFor } from '../../../src/presentation/models/index.js';
+import { dressedMesh, figureMesh, toneOn, headgearShell, Mesh, renderMesh, viewFor, lightFor, lathe, euler } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), patterns = read('patterns.json').patterns, wardrobe = { ...read('outfits.json'), patterns };
@@ -99,9 +99,9 @@ test('dressed: a mark paints the whole helmet or only its band, a cap worn inste
 });
 
 test('toneOn: the light shade on dark kit, the deep shade on light kit', () => {
-  const m = { light: '#C9AD6C', deep: '#6A5A22' };
-  assert.equal(toneOn(m, '#545A3A'), '#C9AD6C', 'US M1 olive');
-  assert.equal(toneOn(m, '#A8915E'), '#6A5A22', 'DAK sand');
+  const m = { light: '#B49A44', deep: '#574408' };
+  assert.equal(toneOn(m, '#545A3A'), '#B49A44', 'US M1 olive');
+  assert.equal(toneOn(m, '#A8915E'), '#574408', 'DAK sand');
 });
 
 test('patterns: each tile is w × h indices into its colours, with a source, author and licence; every printed zone names one', () => {
@@ -137,4 +137,24 @@ test('renderMesh: a textured face shows its pattern colours, repeated across the
   let red = 0, blue = 0;
   for (let k = 0; k < r.BW * r.BH; k++) if (r.img[k * 4 + 3]) { const [R, , B] = r.img.slice(k * 4, k * 4 + 3); if (R > 2 * B) red++; else if (B > 2 * R) blue++; }
   assert.ok(red > 20 && blue > 20, `red ${red}, blue ${blue}`);
+});
+
+test('goggles: the glass keeps its own colour on every outfit; each helmet\'s strap lies just outside its shell (≤ 8 mm off)', () => {
+  const glass = wardrobe.parts.goggles.shapes.find(sh => sh.colour), want = [1, 3, 5].map(i => parseInt(glass.colour.slice(i, i + 2), 16));
+  for (const id of ['wh_m40', 'dak_tropical']) {
+    const M = dressedMesh(fig, look, wardrobe, id, { kit: ['goggles_m40'] });
+    let n = 0; for (let i = 0; i < M.C.length; i += 3) if (want.every((c, e) => Math.abs(M.C[i + e] - c) < 1e-6)) n++;
+    assert.ok(n > 50, `${id}: ${n} glass vertices`);
+  }
+  const mul = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] + R[r * 3 + 2] * v[2]);
+  for (const shape of ['m1', 'm40']) {
+    const hg = wardrobe.headgear[shape], pl = wardrobe.gear[`goggles_${shape}`].find(p => p.part.startsWith('goggle_strap')), sh = wardrobe.parts[pl.part].shapes[0];
+    const g = lathe(sh.lathe, sh.squash), t = hg.pitch ?? 0, Ti = [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];   // the inverse of the shell's tilt
+    const shell = (c, s, z) => { const e = c >= 0 ? hg.front : hg.back, p = e.map((q, i) => [q[0] * c * c + hg.side[i][0] * s * s, q[1] * c * c + hg.side[i][1] * s * s]);
+      for (let i = 0; i + 1 < p.length; i++) if (z <= p[i][1] && z >= p[i + 1][1]) return p[i][0] + ((p[i + 1][0] - p[i][0]) * (z - p[i][1])) / (p[i + 1][1] - p[i][1]); return NaN; };
+    for (let i = 0; i < g.P.length; i += 3) {
+      const v = mul(euler(pl.rot), [g.P[i], g.P[i + 1], g.P[i + 2]]).map((x, e) => x + pl.at[e] - hg.at[e]), [x, y, z] = mul(Ti, v), r = Math.hypot(x, y), R = shell(x / r, y / r, z);
+      assert.ok(r >= R - 0.001 && r <= R + 0.008, `${shape}: strap at ${r.toFixed(3)} m, shell ${R.toFixed(3)} m`);
+    }
+  }
 });

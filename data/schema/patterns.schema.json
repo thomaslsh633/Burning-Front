@@ -74,6 +74,10 @@
               "type": "string",
               "pattern": "^[0-9]+$"
             }
+          },
+          "period": {
+            "type": "string",
+            "description": "years in use; a pattern with a period is a WWII dye reference for the mark palette"
           }
         }
       }

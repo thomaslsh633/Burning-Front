@@ -1,21 +1,26 @@
 # Squad-type colour plan (draft, 2026-12-05)
 
-Status: **in the game since 2026-12-06** (user answers in §7). It replaces the first set of squad-type marks, which the
+Status: **in the game since 2026-12-06** (user answers in §7); palette replaced the same day by WWII camouflage dyes (§1, §3). It replaces the first set of squad-type marks, which the
 user reverted on 2026-12-05 because the bright colours read as neon / rainbow. Data: `data/art/infantry.json`
 `mark_palette` and `marks`; band segments in `data/art/outfits.json` headgear `band`.
 
-## 1. Rules (user decision 2026-12-05)
+## 1. Rules (user decisions 2026-12-05 and 2026-12-06)
 
-- **No neon and no rainbow.** Marks use high-tone military colours: chalk, brass, khaki, sage, brick, maroon, slate.
-- **Chroma:** every mark colour is CIE C* ≤ 38. Above C* 12, a colour must be in one of these hue families:
-  - red-brown, ochre or olive (h ≤ 135° or ≥ 345°);
-  - slate blue, only up to C* 16 (h 250–280°).
-- **Count:** at most 14 colours in all (7 families × a light and a deep tone).
-- **Enforced** by the test `marks: … in a military tone` in `tests/presentation/models/infantry.test.js`. The test
-  also checks that the reverted set fails and this palette passes.
-- **Visibility comes from value, not saturation.** On the outfit's headgear, a mark must stand ≥ 20 L* away from the
-  colour it sits on. Light tones are L* ≥ 57 for the dark kits (US, Wehrmacht, British BD: helmets L* 35–43). Deep
-  tones are for the light kits (DAK sand, khaki drill, pagri: L* 61–80).
+- **No neon and no rainbow** (2026-12-05).
+- **No desaturated pinks, sky blues or purples; no low-saturation colours; colours from WWII camouflage patterns**
+  (2026-12-06). The tones are sampled near the dye colours of the WWII patterns in `data/art/patterns.json` (splinter,
+  telo mimetico, marsh, Denison).
+- **The camouflage-dye rule** (CIE L*C*h, D65); every light and deep shade must pass it:
+  - chroma C* 30–50: below 30 is washed out, above 50 is neon;
+  - hue 30°–140°: oxide red, orange tan, ochre, sand, olive and leaf green; pink, purple and blue are out;
+  - a red-to-orange hue (below 60°) only at L* ≤ 52: a light red reads pink or salmon;
+  - within ΔE 25 of a colour of a WWII pattern (a pattern with a `period`);
+  - the one exception is a neutral (C* ≤ 6) that is chalk white (L* ≥ 85) or black (L* ≤ 22): officer stripes.
+- **Count:** at most 7 tones, each a light and a deep shade.
+- **Visibility:** each mark stands ≥ 30 ΔE from the headgear it is worn on (the shade `toneOn` picks: the one further
+  in ΔE). Saturated reds read by hue on olive kit, so contrast is measured in ΔE, not only in lightness.
+- **Enforced** by the tests in `tests/presentation/models/infantry.test.js`. They also check that the reverted bright set
+  and the washed-out set of 2026-12-06 fail the rule.
 - Unchanged from §7.4: line squads, team-weapon crews and the side colour.
   - Line squads have no mark.
   - Team-weapon crews have no mark.
@@ -28,7 +33,7 @@ skin are left out. The numbers below are CIE Lab.
 
 | | coh3stats icons | reverted marks | this plan |
 | --- | --- | --- | --- |
-| Chroma C*, median | 14 (pixels) | 57 | 22 |
+| Chroma C*, median | 14 (pixels) | 57 | 22 (first set; the camouflage-dye palette: 47) |
 | Chroma C*, high end | 95 % of pixels ≤ 37; 1.8 % above 48 | min 12, max 76; floor was 48 | max 37 |
 | Accent per icon (top 5 % chroma) | mostly C* 25–45: brick and oxblood reds, rust, brass, khaki-gold, dusty slate | — | the same families |
 | Hue bands (30° each) | reds, oranges, ochres, olives; a few dusty blues | 12 (cyan, lime, violet, magenta …) | 6 |
@@ -49,75 +54,85 @@ Sheet: `palette-compare.png` in the session scratchpad (not committed). It shows
 - the icon accents, the reverted set and this palette;
 - the tone each family would get on every helmet colour of §7.1.
 
-## 3. Palette: 7 tones, a light and a deep shade each
+## 3. Palette: 6 tones, a light and a deep shade each (2026-12-06, second version)
 
-Tuned on 2026-12-06 so that every rule of §1 and §5 holds (the tests check them):
+The first military-tone set (chalk, brick, maroon, slate, rust, sage, brass; light shades C* 13–26) read as pink,
+sky blue and purple on the sheets and was replaced the same day.
 
-| Tone | Light shade (dark kit) | Deep shade (light kit) | Role and reference |
+| Tone | Light shade (dark kit) | Deep shade (light kit) | Role and dye reference |
 | --- | --- | --- | --- |
-| chalk | #E2DDCB (L* 88) | #2B2824 (16) | command: white officer / NCO helmet stripes, rank bars in the icons |
-| brick | #D58C80 (65) | #5A201C (21) | engineers: engineer scarlet, sapper red-brown in the icons |
-| maroon | #C08C97 (64) | #4E2436 (21) | airborne: the maroon beret, paratrooper red patch |
-| slate | #94A3B4 (66) | #33435A (28) | Luftwaffe blue-grey; French bleu horizon; SAS wings |
-| rust | #C29A78 (66) | #4C361F (25) | assault: the Ranger diamond toned down, rust accents in the icons |
-| sage | #A7B28A (71) | #36412D (26) | recon and snipers: hoods and scrim |
-| brass | #C9AD6C (72) | #6A5A22 (39) | anti-tank: tank-hunter yellow toned to brass; Brazilian gold |
+| chalk | #E4E2D8 | #24221E | command: officer stripes; the neutral exception |
+| brick | #963C2A (L* 38, C* 47) | #7A1E14 | engineers, Polish red: telo mimetico red-brown |
+| tan | #C47C3E (59, 50) | #8E4A24 | assault: marsh-pattern orange tan, Denison red-brown |
+| ochre | #B49A44 (64, 48) | #574408 | anti-tank, Guards brass, Brazilian gold: telo mimetico yellow |
+| green | #72923F (57, 47) | #3E5A22 | recon, snipers, observers: splinter, telo and Denison greens |
+| sand | #D8B880 (76, 33) | #50280A | airborne (SAS sand beret): Denison and marsh sand; chocolate on light kit |
 
 - Every two tones are at least 15 ΔE apart in each shade.
-- Each mark takes the shade further in L* from what it covers (`toneOn`): the headgear for the helmet or band, the
-  uniform under the armband. Against every headgear colour of the outfits the difference is ≥ 20 L*.
 
-## 4. Who wears what (45 squads)
+## 4. Who wears what (44 squads)
 
 `on: band` paints the headgear's `band` segments (the middle of the dome on a helmet, the hat band on a cap) and keeps
 the faction's helmet colour; `on: helmet` paints the whole helmet or cap. Both also colour the armbands.
 
 | Faction | Whole helmet | Band |
 | --- | --- | --- |
-| US | slate: artillery observers; sage: snipers ×2 | chalk: captains, Brazilian lieutenant; brick: engineers, assault engineers; maroon: paratroopers, pathfinders; rust: Rangers, SSF ×2; sage: scouts; brass: bazooka teams ×2; national: slate French, brass Brazilian |
-| Wehrmacht | slate: Fallschirmjäger; sage: sniper | chalk: coastal officer; brick: pioneers, Sturmpioneers, Guastatori; rust: stormtroopers, panzergrenadiers; brass: tank hunters; slate: Fallschirmpioneers |
-| Afrikakorps | — | brick: Guastatori, panzerpioneers; rust: assault panzergrenadiers; brass: panzerjäger; maroon: Folgore |
-| British | sage: snipers ×2 | chalk: officers; brick: sappers ×2; maroon: Guards ×2 (national: Guards red), Polish lancers (national: crimson); rust: commandos ×2, SSB; slate: SAS |
+| US | green: artillery observers, snipers ×2 | chalk: captains, Brazilian lieutenant; brick: engineers, assault engineers; sand: paratroopers, pathfinders; tan: Rangers, SSF ×2; green: scouts; ochre: bazooka teams ×2, Brazilians |
+| Wehrmacht | green: sniper | chalk: coastal officer; brick: pioneers, Sturmpioneers, Guastatori; tan: stormtroopers, panzergrenadiers; ochre: tank hunters; sand: Fallschirmjäger, Fallschirmpioneers |
+| Afrikakorps | — | brick: Guastatori, panzerpioneers; tan: assault panzergrenadiers; ochre: panzerjäger; sand: Folgore |
+| British | green: snipers ×2 | chalk: officers; brick: sappers ×2, Polish lancers; ochre: Guards ×2; tan: commandos ×2, SSB; sand: SAS |
 
 No mark:
 - line squads;
 - crews;
 - squads whose dress already sets them apart: Jäger, Bersaglieri, Kriegsmarine, Gurkhas, Indians, Australians,
-  Canadians, partisans and saboteurs.
+  Canadians, partisans and saboteurs;
+- the French infantry (their slate band was a sky blue; no camouflage dye stands for them).
 
 ## 5. Helmet or band: why
 
-- **Whole helmet only in tones far from skin.** A whole helmet in brick, maroon, rust, brass or chalk read as a bare
-  head on the first sheet; those tones are bands. The test requires a whole-helmet tone to be ≥ 20 ΔE from every skin
+- **Whole helmet only in tones far from skin.** A whole helmet in brick, tan, ochre, sand or chalk reads as a bare
+  head; those tones are bands. Only green is worn as a whole helmet. The test requires a whole-helmet tone to be ≥ 20 ΔE from every skin
   tone in `body.json`.
 - **Bands sit on the middle of the dome.** The map camera looks down at 35°, so a band low on the dome hardly shows.
   The bands are M1 segments 5–10, M40 and Brodie 5–9, cap 3–5. They read at the closest zoom and faintly at the
   default one.
 - **Squads that share a tone and style in one faction** are told apart by gear (§6): engineers / assault engineers,
   paratroopers / pathfinders, Rangers / SSF, pioneers / Sturmpioneers / Guastatori, stormtroopers / panzergrenadiers,
-  Guards / Polish lancers, commandos / SSB.
+  Fallschirmjäger / Fallschirmpioneers, sappers / Polish lancers, commandos / SSB.
 
 ## 6. Gear and camouflage (user 2026-12-06: differences may come from gear, not only colour)
 
 In the game (D7-2k, `data/art/infantry.json` `squads`):
-- **Goggles on the helmet:** Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers and
-  panzerpioneers.
+- **Goggles on the helmet** (`goggles_m1`, `goggles_m40`: rubber cups, metal bezels, domed glass, a nose bridge, strap
+  tabs and a strap round the helmet): Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers
+  and panzerpioneers.
 - **Helmet netting:** paratroopers, SSF ×2, snipers ×4, SSB.
-- **Heer splinter 31 smock** (`splinter_31` in `data/art/patterns.json`, from a Commons scan of a Zeltbahn): stormtroopers,
-  the German sniper.
+- **Camouflage smocks printed from pattern images** (`data/art/patterns.json`):
 
-Still to do (the Commons downloads were rate-limited, HTTP 429):
-- Luftwaffe splinter 41: Fallschirmjäger, Fallschirmpioneers;
-- telo mimetico: Guastatori, Folgore;
-- Denison brushstroke: commandos (a wartime source is still to be found);
-- web gear / harness parts.
+  | Pattern | Source | Squads |
+  | --- | --- | --- |
+  | Heer splinter 31 | Commons scan of a Zeltbahn, CC BY-SA 3.0 | stormtroopers, the German sniper |
+  | splinter with rain strokes | user sheet, panel 1 | Fallschirmjäger |
+  | tan marsh pattern | user sheet, panel 5 | Fallschirmpioneers |
+  | telo mimetico | user sheet, panel 4 | Guastatori ×2, Folgore |
+  | Denison | Airborne Museum Hartenstein photo (Europeana), CC BY-SA 4.0 | commandos ×2 |
 
-  Each pattern keeps its source, author and licence. The Wikimedia Commons swatches found so far are CC BY-SA 3.0 /
-  4.0, so each derived pattern file carries that licence.
+  The user sheet (2026-12-06) came without a source or licence, so its three patterns say so and must be replaced
+  with licensed swatches before release. Wikimedia Commons refuses scripted downloads from the build machine
+  (robot policy, HTTP 429).
+- Not used from the sheet:
+  - Flecktarn: postwar (1990);
+  - Erbsenmuster: Waffen-SS only, which no faction has;
+  - panel 3 (Heer marsh 43) and panel 6 (Leibermuster): no squad needs them yet.
+
+Still to do: web gear / harness parts.
 
 ## 7. User answers (2026-12-06)
 
 1. Both whole-helmet paint and bands, chosen per squad (§4, §5).
-2. The faction's palette first, with muted national tones in part: French slate, Brazilian brass, Guards and Polish
-   maroon. All are bands, except the Polish lancers', and all are in the same military palette.
-3. Wehrmacht panzergrenadiers take the assault tone (rust band).
+2. The faction's palette first, with muted national tones in part: Brazilian gold and Guards brass (ochre), Polish red
+   (brick). All are bands. The French slate band was dropped with the sky blues.
+3. Wehrmacht panzergrenadiers take the assault tone (tan band since the second palette; rust before).
+4. Second answer of 2026-12-06: no desaturated pinks, sky blues or purples; no low-saturation colours; use the colours
+   of WWII camouflage patterns (§1). Goggles in more detail; camouflage printed from pattern images (§6).
