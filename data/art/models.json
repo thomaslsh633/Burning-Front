@@ -43,7 +43,7 @@
         { "at": [-1.05, -0.6], "pose": "gun-loader", "turn": -11 },
         { "at": [-0.8, 2.56], "pose": "ready", "turn": -93, "armed": true },
         { "at": [-0.8, -2.56], "pose": "crouch", "turn": 93, "armed": true },
-        { "at": [-4.65, 0.4], "pose": "crouch", "turn": -174, "armed": true }
+        { "at": [-2.75, 2.0], "pose": "crouch", "turn": -131, "armed": true }
       ],
       "packed": [
         { "at": [-3.6, 1.43], "pose": "push-trail", "turn": 21 },
@@ -66,8 +66,8 @@
         { "at": [-1.85, 0.05], "pose": "gun-loader-stand", "turn": -6 },
         { "at": [-0.8, 2.85], "pose": "ready", "turn": -92, "armed": true },
         { "at": [-0.8, -2.85], "pose": "crouch", "turn": 92, "armed": true },
-        { "at": [-5.17, 0.4], "pose": "crouch", "turn": -175, "armed": true },
-        { "at": [-2.18, -2.85], "pose": "ready", "turn": 117, "armed": true }
+        { "at": [-2.6, 2.25], "pose": "crouch", "turn": -125, "armed": true },
+        { "at": [-2.3, -2.45], "pose": "ready", "turn": 118, "armed": true }
       ],
       "packed": [
         { "at": [-4.02, 1.68], "pose": "push-trail", "turn": 22 },
@@ -144,7 +144,7 @@
         { "at": [-0.8, -1.6], "pose": "ready", "turn": 117, "armed": true },
         { "at": [1.5, 0.4], "pose": "ready", "armed": true }
       ],
-      "carry_turn": [0, 55, 0],
+      "carry_turn": [-60, 55, 0],
       "squads": ["mortar_81mm_us", "mortar_81mm_uk", "mortar_81mm_africa_uk", "mortar_81mm_recrew_uk", "mortar_81mm_africa_recrew_uk", "mortar_heavy_4_2_uk", "mortar_heavy_4_2_africa_uk"]
     },
     "grw34": {
@@ -165,7 +165,7 @@
         { "at": [-0.8, 1.6], "pose": "ready", "turn": -117, "armed": true },
         { "at": [-0.8, -1.6], "pose": "ready", "turn": 117, "armed": true }
       ],
-      "carry_turn": [0, 55, 0],
+      "carry_turn": [-60, 55, 0],
       "squads": ["mortar_81mm_ger", "mortar_team_ak"]
     },
     "m1919": {
@@ -259,14 +259,14 @@
         { "at": [-1.12, -0.6], "pose": "gun-loader", "turn": -11 },
         { "at": [-0.8, 2.72], "pose": "ready", "turn": -100, "armed": true },
         { "at": [-0.8, -2.72], "pose": "crouch", "turn": 100, "armed": true },
-        { "at": [-4.68, 0.4], "pose": "crouch", "turn": -175, "armed": true }
+        { "at": [-2.7, 2.15], "pose": "crouch", "turn": -128, "armed": true }
       ],
       "packed": [
         { "at": [-3.73, 1.61], "pose": "push-trail", "turn": 23 },
         { "at": [-3.73, -1.61], "pose": "push-trail", "turn": -23 },
         { "at": [-0.8, 2.72], "pose": "ready", "turn": -100, "armed": true },
         { "at": [-0.8, -2.72], "pose": "ready", "turn": 100, "armed": true },
-        { "at": [3.83, 0.4], "pose": "ready", "armed": true }
+        { "at": [3.3, 0.9], "pose": "ready", "armed": true }
       ],
       "tow": { "axle": [0, 0.4], "pitch": 6.5 },
       "squads": ["at_gun_75mm_ger", "at_gun_50mm_pak_38_ak"]
@@ -283,7 +283,7 @@
         { "at": [-0.55, 1, 0.75], "pose": "gun-layer-stand", "turn": 90 },
         { "at": [-1.3, -1.25], "pose": "gun-loader", "turn": -23 },
         { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
-        { "at": [-4.32, 0.4], "pose": "crouch", "turn": -176, "armed": true },
+        { "at": [-2.6, 2.2], "pose": "crouch", "turn": -126, "armed": true },
         { "at": [-1.72, -2.42], "pose": "ready", "turn": 141, "armed": true }
       ],
       "packed": [

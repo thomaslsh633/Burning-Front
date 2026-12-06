@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — gun crews stay in their hex (2026-12-06)
+- The guards behind the 57 mm, 3-inch, Pak 40 and 88 now stand at the gun's rear quarter instead of in the next hex.
+- The mortar is carried with its bipod hanging clear of the man carrying it.
+
 ## rewrite — guns left behind, captured by two men, towed by any truck (2026-12-06)
 - A gun that loses its crew while falling back is left behind without a crew; the survivors keep running. Anyone can
   shoot the empty gun or capture it.

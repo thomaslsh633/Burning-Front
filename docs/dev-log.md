@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (D7-2h: 8-direction render check of the team weapons)
+- **Done:** all 13 models set up / packed / moving at 8 directions (scratch render, not committed). Set-up slots past
+  the 3.5 m hex edge moved in (models.json): the rear guard of the 57 mm, 3-inch, Pak 40 and 88 to the rear quarter
+  (~3.4 m, ≥ 0.7 m clear of the open trails, facing out), the 3-inch's rear-right guard, the Pak 40's lead man when packed.
+  Mortar `carry_turn` [0, 55, 0] → [-60, 55, 0]: the bipod no longer crosses the carrier (gun vertices in his torso / leg
+  column: 10.8 % → 0 %, all walk frames). MG tripods: no vertex inside the carrier (MG 42 lowest 0.86 m); they hang open
+  because the v214 MG builders have no folded state.
+- **Next:** trail-end pushers stay 3.6–4.4 m out (the trails are that long); folded MG tripods need builder code.
+
 ## 2026-12-06 (crew rules: guns left on retreat, recrew by min_crew, all towed guns ride)
 - **Done:** user's answers. `retreatWalk`: a crew that can no longer move its gun (`validateCrewMove`) leaves it
   (`validateAbandon(…, manual = false)`, shared `steps.abandonGun`), the gun's morale is reset (DECREWED, no owner) and the

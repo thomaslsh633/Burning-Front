@@ -90,11 +90,12 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
    recrew takes the gun's CoH3 `min_crew` men from a squad; every towed gun rides vehicles (light 1 slot, heavy 2).
 
 **Medium**
-5. **Render check:** all 13 models at 8 directions, set up, packed and moving. Things to look for:
+5. **Render check — done 2026-12-06** (dev log): guards moved inside the hex, mortar carry turned; left: trail-end
+   pushers 3.6–4.4 m out (real trail length), MG tripods carried open (no folded state in the v214 builders). Was:
    - MG 42 tripod legs passing through the man carrying it;
    - wheel pushers' hands at fixed `[-0.46, ±(w + 0.28)]` rather than on the real wheels;
    - big guns placing men up to about 5 m from the centre, past the 3.5 m edge of their hex.
-6. **Move UI:** whether the move highlight hides moves for a gun refused with `too_few_crew`. The command is refused either way.
+6. **Move UI — answered:** the highlight runs one Move check, so a refused gun shows no move tiles.
 7. **Spotters:** the binocular spotters on the LG 40, Flak 36 and Flak 38 became guards; the user may want them back.
 
 **Low**
