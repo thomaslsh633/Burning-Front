@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (no ammunition belts)
+- **Done (user: "remove link-ammunition representation"):** the brass belt meshes are gone from `m1919`, `vickers`,
+  `m2hb` and `lafette34` (MG 42 / MG 34); the ammunition boxes stay. The mortar bomb and the Bofors clip are not belts
+  and stay. The feeder pose `mg-belt` keeps its name and hands.
+
 ## 2026-12-06 (MG 34 model)
 - **Done:** the MG 42 builder split into `lafette34(paint, o, body)` (tripod, periscope sight, belt; the MG 42's mesh is
   unchanged, checked vertex for vertex) and the gun bodies `mg42Body` / `mg34Body`; `mg34` (published dimensions, no

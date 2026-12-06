@@ -283,7 +283,7 @@
     "mg34": {
       "class": "team_weapon",
       "name": "MG 34 on Lafette 34",
-      "source": "the MG 42's Lafette 34, sight and belt (v214 buildMG42); the MG 34 from published dimensions (1.22 m long, barrel .63 m), no drawing traced",
+      "source": "the MG 42's Lafette 34, sight and ammunition boxes (v214 buildMG42); the MG 34 from published dimensions (1.22 m long, barrel .63 m), no drawing traced",
       "builder": "mg34",
       "barrel": 0.6,
       "crew": [

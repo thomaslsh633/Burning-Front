@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — no ammunition belts on the machine guns (2026-12-06)
+- The machine guns no longer show a belt of linked rounds running into the gun (M1919, Vickers, M2HB, MG 42, MG 34);
+  their ammunition boxes stay.
+
 ## rewrite — the MG 34 gets its own model (2026-12-06)
 - The Afrika Korps MG 34 is now drawn as itself on the same Lafette tripod as the MG 42: a round barrel jacket with
   rows of holes, a conical muzzle booster, a round receiver and a solid butt stock. It used to borrow the MG 42.

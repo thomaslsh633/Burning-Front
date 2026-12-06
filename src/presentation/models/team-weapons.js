@@ -329,19 +329,18 @@ function m1919(paint, o = {}) {
   for (const sy of [-1, 1]) leg(M, [.02, sy * .03, .20], [.22, sy * .30, .02], .018, K.hull, [.18, .28, sy * .30 - .05, sy * .30 + .05, 0, .015], F);
   leg(M, [-.02, 0, .20], [-.53, 0, .03], .02, K.hull, [-.60, -.48, -.06, .06, 0, .02], F);
   M.box(-.30, -.24, -.02, .02, .10, .26, K.dark); L('z', [-.27, 0, .17], [[0, 0], [0, .05], [.012, .05], [.012, 0]], 12, K.dark);   // T&E screw + handwheel
-  // gun: receiver, buffer, pistol grip, perforated jacket, front sight, rear sight, belt and box
+  // gun: receiver, buffer, pistol grip, perforated jacket, front sight, rear sight
   M.box(-.35, .03, -.045, .045, .26, .38, gun); M.box(-.43, -.35, -.03, .03, .29, .35, gun);
   M.hex8([[-.47, -.018, .21], [-.40, -.018, .21], [-.37, -.018, .29], [-.42, -.018, .29], [-.47, .018, .21], [-.40, .018, .21], [-.37, .018, .29], [-.42, .018, .29]], gun);
   L('x', [.03, 0, .32], [[0, 0], [0, .031], [.55, .031], [.55, 0]], 12, gun);
   for (let k = 0; k < 9; k++) for (const a of [0, 2.1, 4.2]) { const x = .07 + k * .055; L('x', [x, .032 * Math.cos(a), .32 + .032 * Math.sin(a)], [[0, 0], [0, .008], [.012, .008], [.012, 0]], 6, K.black); }
   L('x', [.58, 0, .32], [[0, 0], [0, .018], [.05, .018], [.05, 0]], 8, gun); M.box(.02, .03, -.006, .006, .35, .40, gun); M.box(-.33, -.30, -.012, .012, .38, .42, gun);
-  M.box(-.20, -.08, .045, .07, .30, .34, M.mat([176, 138, 64], { spec: .5, noise: .3 }));                                // belt entering the feed
   return M;
 }
 // ---------- Vickers Mk I on Tripod Mk IV — built from published dimensions, no drawing traced: gun 1.16 m, barrel .72 m in the
 //   water jacket (Ø .12, fluted), conical muzzle booster, receiver with the spade grips behind it and the crank handle on the
 //   right; tripod of one front leg and two rear legs splayed for the seated gunner, crosshead Z .30, bore Z .44. Set up:
-//   the belt from its box on the right, the condenser hose from the jacket to its can on the ground (left) ----------
+//   the ammunition box on the right, the condenser hose from the jacket to its can on the ground (left) ----------
 function vickers(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
   const F = o.spread === 0, BZ = .44;
@@ -362,7 +361,6 @@ function vickers(paint, o = {}) {
   L('z', [.60, 0, BZ - .085], [[0, 0], [0, .014], [.03, .014], [.03, 0]], 6, gun);                                    // steam outlet
   if (!F) {
     M.box(-.22, .10, -.46, -.32, 0, .20, K.dark); M.box(-.08, -.02, -.40, -.38, .20, .23, K.dark);                    // belt box, handle
-    slab(M, [[-.11, -.10, BZ + .02], [-.04, -.10, BZ + .02], [-.04, -.36, .20], [-.11, -.36, .20]], [0, 0, -.008], M.mat([176, 138, 64], { spec: .5, noise: .3 }));   // belt
     L('z', [.30, .34, 0], [[0, 0], [0, .08], [.26, .08], [.28, .03], [.32, .03], [.32, 0]], 14, K.dark);              // condenser can
     polyline(M, [[.60, 0, BZ - .11], [.58, .10, .22], [.46, .28, .06], [.34, .36, .10], [.30, .34, .32]], .012, K.tyre, 6);   // condenser hose
   }
@@ -386,15 +384,14 @@ function m2hb(paint, o = {}) {
   for (let k = 0; k < 4; k++) for (const a of [.3, 2.4, 4.5]) { const x = .05 + k * .055; L('x', [x, .051 * Math.cos(a), .36 + .051 * Math.sin(a)], [[0, 0], [0, .012], [.018, .012], [.018, 0]], 6, K.black); }
   L('x', [.28, 0, .36], [[0, 0], [0, .024], [.70, .022], [.70, .03], [.74, .03], [.74, 0]], 10, gun);
   polyline(M, [[.30, -.02, .38], [.32, -.02, .45], [.46, -.02, .45], [.48, -.02, .38]], .01, gun, 4);
-  M.box(-.36, -.20, .06, .085, .38, .42, M.mat([176, 138, 64], { spec: .5, noise: .3 }));
   return M;
 }
-// The Lafette 34 (the MG 34's and MG 42's tripod) with its periscope sight and the belt, carrying the gun `body` drawn by
+// The Lafette 34 (the MG 34's and MG 42's tripod) with its periscope sight and ammunition boxes, carrying the gun `body` drawn by
 // body(M, L, { gun, wood, grip, K }, BZ) with its bore at Z BZ, receiver at X −.38 … .09.
 function lafette34(paint, o, body) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
   const gun = M.mat([46, 48, 50], { spec: .35, noise: .4 }), wood = M.mat([104, 62, 36], { spec: .15, noise: .9 }), grip = M.mat([58, 40, 30], { spec: .25, noise: .5 });
-  const pad = M.mat([60, 50, 40], { spec: .08, noise: 1 }), brass = M.mat([168, 132, 60], { spec: .5, noise: .3 }), BZ = .95;
+  const pad = M.mat([60, 50, 40], { spec: .08, noise: 1 }), BZ = .95;
   // --- Lafette 34: cradle rail, buffer, front head + leg with carrying pad, rear hub + two splayed legs, brace, diagonal with cushion, elevating post + handwheel
   M.box(-.42, .14, -.035, .035, .855, .885, K.hull); M.box(-.10, .12, -.03, .03, .80, .855, K.dark);
   rod(M, [.14, 0, .86], [.17, 0, .73], .02, K.hull, 6);
@@ -412,10 +409,9 @@ function lafette34(paint, o, body) {
   M.box(-.33, -.27, .05, .09, .86, 1.01, K.dark); M.box(-.42, -.24, .06, .13, 1.01, 1.09, K.dark);
   L('x', [-.42, .095, 1.05], [[0, 0], [0, .024], [-.05, .024], [-.05, 0]], 10, K.dark); M.box(-.24, -.23, .07, .12, 1.03, 1.07, K.glass);
   body(M, L, { gun, wood, grip, K }, BZ);
-  // --- belt from the ammunition boxes (left front) up to the feed, held by the assistant
+  // --- the ammunition boxes (left front), by the assistant
   if ((o.crew == null ? 4 : o.crew) >= 2) {
     for (const [x, y] of [[.05, .50], [.24, .62]]) M.box(x - .13, x + .13, y - .055, y + .055, 0, .19, K.gun);
-    polyline(M, [[.05, .50, .20], [-.08, .36, .44], [-.15, .25, .74], [-.02, .07, .93], [-.03, .045, BZ]], .011, brass, 4);
   }
   return M;
 }
