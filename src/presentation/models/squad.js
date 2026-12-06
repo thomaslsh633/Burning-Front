@@ -123,7 +123,7 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
     const s = slots[k], stride = moving && !art.poses.poses[s.pose].frames;   // a walking man, not one at a push or a carry
     const model = (s.armed || stride) && weapons[i] ? weaponFor(art.arms, weapons[i]) : null, cls = model ? art.arms.models[model].class : 'U';
     const pose = (stride && walk.find(n => holds(art.poses, n, cls))) || s.pose, n = art.poses.poses[pose].frames?.length ?? 1;
-    return { member: i, slot: [s.at[0], s.at[1]], z: s.at[2] ?? 0, turn: s.turn ?? 0, ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit),
+    return { member: i, slot: [s.at[0], s.at[1]], z: s.at[2] ?? 0, turn: stride ? 0 : s.turn ?? 0, ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit),
       model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: moving ? Math.min(n - 1, Math.floor(act.move * n)) : 0,
       ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction } } : {}) };
   });

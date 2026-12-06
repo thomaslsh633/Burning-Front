@@ -38,7 +38,7 @@ test('crewFigures: set up, the living soldiers man the slots in order in their c
   const gun = data.art.models.mg42, u0 = createUnit({ id: 'u3', team: 'red', sbps: 'hmg_mg42_ger', pos: { q: 0, r: 0 } }, data), u = { ...u0, fsm: { ...u0.fsm, stance: 'EMPLACED' } };
   const f = crewFigures(u, data.units, data.art, 'german', gun);
   assert.deepEqual(f.map(x => [x.slot, x.pose, x.turn]), gun.crew.map(s => [[s.at[0], s.at[1]], s.pose, s.turn ?? 0]));
-  assert.deepEqual(f.map(x => x.pose).slice(0, 2), ['mg-gunner-kneel', 'mg-belt'], 'v214\'s MG 42 crew: gunner on the Lafette, belt feeder');
+  assert.deepEqual(f.map(x => x.pose).slice(0, 2), ['mg-gunner-kneel', 'mg-belt'], 'two men on the gun (v214\'s gunner on the Lafette, belt feeder), the rest on guard');
   assert.ok(f[0].model === null && f[0].cls === 'U' && f[2].model && f[2].cls !== 'U', 'gunner unarmed, cover man armed');
   assert.ok(variantsOf(data.art.poses, f[2].pose, f[2].cls).includes(f[2].variant));
   const less = crewFigures({ ...u, members: u.members.map((m, i) => (i === 0 ? { ...m, hp: 0 } : m)) }, data.units, data.art, 'german', gun);
@@ -55,8 +55,11 @@ test('crewFigures: packed (MOBILE), a machine gun is carried on the shoulder and
   assert.deepEqual([idle[0].pose, idle[0].frame, idle[0].carry], ['carry-heavy', 0, { builder: 'mg42', de: false, turn: [0, 0, 0], faction: 'german' }]);
   assert.deepEqual(walking.map(x => [x.pose, x.frame]), [['carry-heavy', 2], ['walk', 2], ['walk', 2], ['walk', 2]]);
   assert.ok(walking.slice(1).every(x => x.model && !x.carry), 'the others carry their own weapons');
+  assert.ok(idle.slice(2).every(x => x.turn !== 0) && walking.every(x => x.turn === 0), 'guards face out at a halt, ahead on the move');
   const at = createUnit({ id: 'u5', team: 'blue', sbps: 'at_gun_57mm_us', pos: { q: 0, r: 0 } }, data);
-  assert.deepEqual(crewFigures(at, data.units, data.art, 'american', data.art.models.g57, { move: 0.3 }).map(x => x.pose), ['push', 'push', 'push-trail', 'push-trail', 'walk']);
+  assert.deepEqual(crewFigures(at, data.units, data.art, 'american', data.art.models.g57, { move: 0.3 }).map(x => x.pose), ['push-trail', 'push-trail', 'walk', 'walk', 'walk'], 'two men move an AT gun');
+  const how = createUnit({ id: 'u6', team: 'blue', sbps: 'pack_howitzer_75mm_us', pos: { q: 0, r: 0 } }, data);
+  assert.deepEqual(crewFigures(how, data.units, data.art, 'american', data.art.models.g75p, { move: 0.3 }).map(x => x.pose), ['push', 'push', 'push-trail', 'push-trail', 'walk'], 'four move a howitzer');
 });
 
 test('team weapons: packed formations seat every man; machine guns and mortars are carried by their first man, towed guns pushed', () => {
@@ -65,6 +68,15 @@ test('team weapons: packed formations seat every man; machine guns and mortars a
     const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
     assert.deepEqual(carry, ['m81', 'm1919', 'm2hb', 'mg42'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
     for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
+  }
+});
+
+test('team weapons (CoH3): two men work the gun, four a howitzer; the rest guard it with their weapons, facing out from it', () => {
+  const out = (s, c) => { const a = Math.atan2(s.at[1], s.at[0] - c), t = (-(s.turn ?? 0) * Math.PI) / 180; return Math.cos(a - t) > 0.5; };   // turn: degrees clockwise
+  for (const [id, m] of models) {
+    const n = ['g105', 'g75p'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
+    assert.ok(m.crew.slice(0, n).every(s => !s.armed) && guards.every(s => s.armed), `${id}: ${n} on the gun, then guards`);
+    for (const s of guards) assert.ok(out(s, -1) && Math.hypot(...s.at) > 1.4, `${id}: guard at ${s.at} faces out`);
   }
 });
 

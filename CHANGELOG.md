@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — gun crews guard their guns (2026-12-06)
+- Two men now work an anti-tank gun, machine gun or mortar (four on a howitzer); the others stand or kneel around it as
+  guards, rifles ready, facing outward.
+- Two men push an anti-tank gun by its trail (four on a howitzer) while the rest guard its flanks and lead the way.
+
 ## rewrite — gun crews at work and on the move (2026-12-06)
 - Gun crews now man their guns in their own positions: the layer at the sight, loaders at the breech or the mortar
   muzzle, machine gunners behind the gun with a belt feeder, the Flak 38 gunner in his seat.

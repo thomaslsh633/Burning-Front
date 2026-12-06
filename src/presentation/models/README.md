@@ -35,7 +35,7 @@
   what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit, kneel at work; one man throws a
   grenade, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
   draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1, crew?)` a fallen man (`fall` frames while k < 1, then `dead`; at his gun slot for a crew),
-  `crewSlots(gun, unit)` a team weapon's slots now (`packed` while MOBILE, else `crew`), `crewFigures(unit, units, art, faction, gun, act)` its living soldiers at those slots in order (slot pose, own weapon if `armed`; walking along a step, the push and carry cycles keep their pose; the `carry` slot shoulders the packed gun, `carry_turn`)
+  `crewSlots(gun, unit)` a team weapon's slots now (`packed` while MOBILE, else `crew`), `crewFigures(unit, units, art, faction, gun, act)` its living soldiers at those slots in order (slot pose, own weapon if `armed`; walking along a step (guards then face ahead instead of their slot's `turn`), the push and carry cycles keep their pose; the `carry` slot shoulders the packed gun, `carry_turn`)
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)

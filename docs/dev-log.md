@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (D7-2h: gun workers and perimeter guards)
+- **Done:** user (CoH3 screenshots): a team weapon is worked by two men, a howitzer by four, the others are perimeter
+  security with their weapons. `models.json` crews: the gun slots first (v214's), then guards on a ring outside the
+  gun's footprint (flanks, rear) facing out, standing or kneeling; packed: two trail pushers (four for the 105 mm and
+  75 mm howitzers), MG / mortar carrier plus assistant, guards on the flanks and ahead. Guards walk facing ahead.
+  Test: workers then guards, guards face out.
+- **Next:** the 105 mm squads have 4 men, so no guards there; the Flak 36 (88) counts as a gun, not a howitzer.
+
 ## 2026-12-06 (D7-2f / D7-2h: crew poses and formations)
 - **Done:** user: crew poses and formations after the legacy files and CoH3's emplacements. `poseFor` `reach` (palms
   on targets in the figure's frame from the ground; IK plus three wrist corrections, < 1 cm). 14 crew poses (v214's
