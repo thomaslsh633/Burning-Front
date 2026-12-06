@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { TEAM_WEAPONS, paletteOf, build, crewFigures, casualtyFigure, soldierFor, variantsOf } from '../../../src/presentation/models/index.js';
+import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, casualtyFigure, soldierFor, variantsOf } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), models = Object.entries(data.art.models).filter(([, m]) => m.class === 'team_weapon');
 const soldiers = sq => data.units.sbps[sq].members.reduce((t, m) => t + (soldierFor(data.art.infantry, 'american', m.entity) ? m.count : 0), 0);
@@ -26,7 +26,7 @@ test('team weapons: every team-weapon squad has a model whose crew slots seat al
       assert.equal(data.units.sbps[sq]?.kind, 'team_weapon', `${id}: ${sq}`);
       assert.ok(soldiers(sq) <= m.crew.length, `${id}: a slot for each of ${sq}'s ${soldiers(sq)} men`);
     }
-    for (const s of m.crew) {
+    for (const s of [...m.crew, ...m.packed]) {
       const p = data.art.poses.poses[s.pose], hold = p?.hold ?? p?.frames?.[0]?.hold;
       assert.ok(p, `${id}: pose ${s.pose}`);
       assert.ok(s.armed ? hold && Object.keys(hold).some(c => c !== 'U') : !hold || 'U' in hold, `${id}: ${s.pose} ${s.armed ? 'holds a weapon' : 'needs no weapon'}`);
@@ -34,17 +34,44 @@ test('team weapons: every team-weapon squad has a model whose crew slots seat al
   }
 });
 
-test('crewFigures: the living soldiers man the slots in order; a cover man keeps his weapon; they walk along a step', () => {
-  const crew = data.art.models.mg42.crew, u = createUnit({ id: 'u3', team: 'red', sbps: 'hmg_mg42_ger', pos: { q: 0, r: 0 } }, data);
-  const f = crewFigures(u, data.units, data.art, 'german', crew);
-  assert.deepEqual(f.map(x => [x.slot, x.pose, x.turn]), crew.map(s => [[s.at[0], s.at[1]], s.pose, s.turn ?? 0]));
+test('crewFigures: set up, the living soldiers man the slots in order in their crew poses; a cover man keeps his weapon', () => {
+  const gun = data.art.models.mg42, u0 = createUnit({ id: 'u3', team: 'red', sbps: 'hmg_mg42_ger', pos: { q: 0, r: 0 } }, data), u = { ...u0, fsm: { ...u0.fsm, stance: 'EMPLACED' } };
+  const f = crewFigures(u, data.units, data.art, 'german', gun);
+  assert.deepEqual(f.map(x => [x.slot, x.pose, x.turn]), gun.crew.map(s => [[s.at[0], s.at[1]], s.pose, s.turn ?? 0]));
+  assert.deepEqual(f.map(x => x.pose).slice(0, 2), ['mg-gunner-kneel', 'mg-belt'], 'v214\'s MG 42 crew: gunner on the Lafette, belt feeder');
   assert.ok(f[0].model === null && f[0].cls === 'U' && f[2].model && f[2].cls !== 'U', 'gunner unarmed, cover man armed');
   assert.ok(variantsOf(data.art.poses, f[2].pose, f[2].cls).includes(f[2].variant));
-  const less = crewFigures({ ...u, members: u.members.map((m, i) => (i === 0 ? { ...m, hp: 0 } : m)) }, data.units, data.art, 'german', crew);
+  const less = crewFigures({ ...u, members: u.members.map((m, i) => (i === 0 ? { ...m, hp: 0 } : m)) }, data.units, data.art, 'german', gun);
   assert.deepEqual(less.map(x => [x.member, x.slot]), [[1, f[0].slot], [2, f[1].slot], [3, f[2].slot]], 'the next man takes the gun');
-  assert.ok(crewFigures(u, data.units, data.art, 'german', crew, { move: 0.5 }).every(x => x.pose === 'walk' && x.frame === 2));
-  const flak = createUnit({ id: 'u4', team: 'red', sbps: 'at_gun_88mm_pak43_ger', pos: { q: 0, r: 0 } }, data), on = s => crewFigures({ ...flak, fsm: { ...flak.fsm, stance: s } }, data.units, data.art, 'german', data.art.models.flak36.crew)[0].z;
+  const dead = casualtyFigure(u, 1, data.art, 'german', 1, crewSlots(gun, u));
+  assert.deepEqual([dead.slot, dead.pose], [[gun.crew[1].at[0], gun.crew[1].at[1]], 'dead'], 'a crewman lies at his slot');
+  const flak = createUnit({ id: 'u4', team: 'red', sbps: 'at_gun_88mm_pak43_ger', pos: { q: 0, r: 0 } }, data), on = st => crewFigures({ ...flak, fsm: { ...flak.fsm, stance: st } }, data.units, data.art, 'german', data.art.models.flak36)[0].z;
   assert.deepEqual([on('EMPLACED'), on('MOBILE')], [0.75, 0], 'on the platform only while set up');
-  const dead = casualtyFigure(u, 1, data.art, 'german', 1, crew);
-  assert.deepEqual([dead.slot, dead.pose], [[crew[1].at[0], crew[1].at[1]], 'dead'], 'a crewman lies at his slot');
+});
+
+test('crewFigures: packed (MOBILE), a machine gun is carried on the shoulder and a towed gun pushed, the rest walk with their weapons', () => {
+  const mg = createUnit({ id: 'u3', team: 'red', sbps: 'hmg_mg42_ger', pos: { q: 0, r: 0 } }, data), gun = data.art.models.mg42;
+  const idle = crewFigures(mg, data.units, data.art, 'german', gun), walking = crewFigures(mg, data.units, data.art, 'german', gun, { move: 0.5 });
+  assert.deepEqual([idle[0].pose, idle[0].frame, idle[0].carry], ['carry-heavy', 0, { builder: 'mg42', de: false, turn: [0, 0, 0], faction: 'german' }]);
+  assert.deepEqual(walking.map(x => [x.pose, x.frame]), [['carry-heavy', 2], ['walk', 2], ['walk', 2], ['walk', 2]]);
+  assert.ok(walking.slice(1).every(x => x.model && !x.carry), 'the others carry their own weapons');
+  const at = createUnit({ id: 'u5', team: 'blue', sbps: 'at_gun_57mm_us', pos: { q: 0, r: 0 } }, data);
+  assert.deepEqual(crewFigures(at, data.units, data.art, 'american', data.art.models.g57, { move: 0.3 }).map(x => x.pose), ['push', 'push', 'push-trail', 'push-trail', 'walk']);
+});
+
+test('team weapons: packed formations seat every man; machine guns and mortars are carried by their first man, towed guns pushed', () => {
+  for (const [id, m] of models) {
+    for (const sq of m.squads) assert.ok(soldiers(sq) <= m.packed.length, `${id}: a packed slot for each of ${sq}'s men`);
+    const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
+    assert.deepEqual(carry, ['m81', 'm1919', 'm2hb', 'mg42'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
+    for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
+  }
+});
+
+test('Mesh.add: another mesh\'s triangles turned and moved, with its materials', () => {
+  const a = new Mesh(), b = new Mesh();
+  a.box(0, 1, 0, 1, 0, 1, a.mat([1, 2, 3])); b.box(0, 1, 0, 1, 0, 1, b.mat([4, 5, 6]));
+  a.add(b, [0, -1, 0, 1, 0, 0, 0, 0, 1], [10, 0, 0]);   // 90° about z, then 10 m along x
+  assert.deepEqual([a.M.length, a.mats.length, a.M.at(-1)], [24, 2, 1]);
+  assert.deepEqual(a.P.slice(108, 111).map(v => Math.round(v * 1e9) / 1e9), [10 - b.P[1], b.P[0], b.P[2]]);
 });

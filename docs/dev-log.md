@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (D7-2f / D7-2h: crew poses and formations)
+- **Done:** user: crew poses and formations after the legacy files and CoH3's emplacements. `poseFor` `reach` (palms
+  on targets in the figure's frame from the ground; IK plus three wrist corrections, < 1 cm). 14 crew poses (v214's
+  kgun, kload, kdrop, kfeed, kmg, kbelt, sgun, sload, sit19, sit50, f38sit, plus push, push-trail, carry-heavy) with
+  `from` notes; the set-up slots use them, packed slots per model (towed: pushers at the wheels and trail; MGs and
+  mortars: carried by the first man, `Mesh.add` puts the gun on his `load` frame, `carry_turn` 55° for the mortar tube).
+  test32 p95 2.4 ms ×1 / 9–10 ms ×4, the same as the last commit on this machine (2.8 / 9.4).
+- **Next:** own models for the stand-ins; a render check that MG tripod legs clear the carrier at every direction.
+
 ## 2026-12-05 (D7-2j squad-type marks)
 - **Done:** user asked for high-visibility colours per special unit type, from the coh3stats icons, visibility over
   history. 28 missing icons fetched by the `icon_name` in `data/source/coh3/sbps` (6 are CoH3 placeholders). A scratch

@@ -35,6 +35,18 @@ test('poses: every held weapon has each hand\'s palm within 2 cm of its anchor, 
   }
 });
 
+test('poses: a crew pose puts each palm within 2 cm of its reach point (from the ground), holding nothing', () => {
+  for (const [name, def] of Object.entries(poses.poses)) for (let f = 0; f < (def.frames?.length ?? 1); f++) {
+    if (!def.reach) continue;
+    const { p, X } = posed([name, 'U', f, 0]);
+    assert.equal(p.weapon, null, name);
+    for (const [hand, r] of Object.entries(def.reach)) {
+      const s = hand.slice(-2), w = X[ix(hand)].h, m = X[ix(`middle_01${s}`)].h, R = X[ix(hand)].R, palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);
+      assert.ok(dist(palm, r.at) < 0.02, `${name} ${f}: ${hand} ${dist(palm, r.at).toFixed(3)} m off`);
+    }
+  }
+});
+
 test('poses: the figure stands on the ground (lowest skinned point at 0) and no joint is below it', () => {
   for (const pc of every) {
     const { X } = posed(pc);

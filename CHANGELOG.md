@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — gun crews at work and on the move (2026-12-06)
+- Gun crews now man their guns in their own positions: the layer at the sight, loaders at the breech or the mortar
+  muzzle, machine gunners behind the gun with a belt feeder, the Flak 38 gunner in his seat.
+- A gun being moved is pushed by its crew at the wheels and the trail; a machine gun or mortar is carried on a man's
+  shoulder while the others follow with their weapons.
+
 ## rewrite — team weapons on the map (2026-12-06)
 - Machine guns, mortars, anti-tank guns, howitzers and flak guns now appear as their guns (the models of v214) with the
   crew kneeling around them; a gun that is not set up is shown packed for travel. Crewmen who fall lie at their gun.

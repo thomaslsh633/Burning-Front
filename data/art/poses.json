@@ -1,5 +1,5 @@
 {
-  "about": "Key poses (D7-2f, docs/character-plan.md §3; src/presentation/models/poses.js). reference: stand-in weapons per handling class (L long gun, T shoulder tube, P pistol, F flamethrower) until the small arms (D7-2g), in the weapon frame of §4.1: x along the bore, origin at the grip, z up, metres; `anchors` are where hands, shoulder and cheek go, `radius` how far the palm sits off the anchor, `length` [rear, front] for drawing. poses: `body` turns bones by Euler degrees [x, y, z] (relative to the parent, about the model axes x forward, y left, z up, applied x first), `hold` per class: the weapon's `anchor` (default grip) pinned at `at` m from `bone`'s head (bind space, moving with the bone), its bore along `aim` and its top toward `up` (model space); `hands`: hand_r / hand_l on an anchor `on`, fingers and palm directions in the weapon frame, `curl` of the fingers (degrees), `elbow` the direction the elbow bends toward (model space). A class without a hold has no weapon in hand; the figure is always set down so its lowest point is on the ground. `variants` (D7-2h): other ways to stand in a pose, CoH3-style (some men kneel, some stand, low ready): `body` angles over the pose's, `hold` fields (bone, at, anchor, aim, up) over the class's hold, `only` the handling classes it suits; each squad member keeps one, picked by unit id and slot.",
+  "about": "Key poses (D7-2f, docs/character-plan.md §3; src/presentation/models/poses.js). reference: stand-in weapons per handling class (L long gun, T shoulder tube, P pistol, F flamethrower) until the small arms (D7-2g), in the weapon frame of §4.1: x along the bore, origin at the grip, z up, metres; `anchors` are where hands, shoulder and cheek go, `radius` how far the palm sits off the anchor, `length` [rear, front] for drawing. poses: `body` turns bones by Euler degrees [x, y, z] (relative to the parent, about the model axes x forward, y left, z up, applied x first), `hold` per class: the weapon's `anchor` (default grip) pinned at `at` m from `bone`'s head (bind space, moving with the bone), its bore along `aim` and its top toward `up` (model space); `hands`: hand_r / hand_l on an anchor `on`, fingers and palm directions in the weapon frame, `curl` of the fingers (degrees), `elbow` the direction the elbow bends toward (model space). A class without a hold has no weapon in hand; the figure is always set down so its lowest point is on the ground. `variants` (D7-2h): other ways to stand in a pose, CoH3-style (some men kneel, some stand, low ready): `body` angles over the pose's, `hold` fields (bone, at, anchor, aim, up) over the class's hold, `only` the handling classes it suits; each squad member keeps one, picked by unit id and slot. `reach` { hand: { at, elbow? } }: crew poses at a team weapon put that palm by IK on `at` (metres in the figure's frame, from the ground under the pelvis), no weapon held. `from`: where the pose comes from.",
   "reference": {
     "L": {
       "source": "M1 Garand, 1.107 m overall (en.wikipedia.org/wiki/M1_Garand)",
@@ -178,6 +178,26 @@
           0.7,
           0,
           0.04
+        ]
+      }
+    },
+    "load": {
+      "source": "a crew-served weapon carried on the right shoulder (no single item: its own mesh is drawn on this frame)",
+      "length": [
+        -0.3,
+        0.3
+      ],
+      "radius": 0.04,
+      "anchors": {
+        "grip": [
+          0,
+          0,
+          0
+        ],
+        "front": [
+          0.2,
+          0,
+          -0.06
         ]
       }
     }
@@ -4217,6 +4237,1235 @@
               20,
               0,
               -30
+            ]
+          }
+        }
+      ]
+    },
+    "gun-layer": {
+      "from": "v214 crew pose kgun: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          10,
+          0
+        ],
+        "spine_02": [
+          0,
+          6,
+          0
+        ],
+        "neck_01": [
+          0,
+          -6,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.3,
+            -0.09,
+            0.8
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.32,
+            0.09,
+            0.84
+          ]
+        }
+      }
+    },
+    "gun-loader": {
+      "from": "v214 crew pose kload: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          4,
+          0
+        ],
+        "spine_02": [
+          0,
+          2,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.3,
+            -0.06,
+            0.92
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.3,
+            0.08,
+            0.92
+          ]
+        }
+      }
+    },
+    "mortar-loader": {
+      "from": "v214 crew pose kdrop: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          14,
+          0
+        ],
+        "spine_02": [
+          0,
+          8,
+          0
+        ],
+        "neck_01": [
+          0,
+          -18,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.52,
+            -0.05,
+            1.12
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.52,
+            0.07,
+            1.14
+          ]
+        }
+      }
+    },
+    "mg-feeder": {
+      "from": "v214 crew pose kfeed: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          30,
+          0
+        ],
+        "spine_02": [
+          0,
+          22,
+          0
+        ],
+        "neck_01": [
+          0,
+          -26,
+          0
+        ],
+        "thigh_l": [
+          6,
+          -8,
+          0
+        ],
+        "calf_l": [
+          0,
+          98,
+          0
+        ],
+        "foot_l": [
+          0,
+          30,
+          0
+        ],
+        "thigh_r": [
+          -6,
+          -8,
+          0
+        ],
+        "calf_r": [
+          0,
+          98,
+          0
+        ],
+        "foot_r": [
+          0,
+          30,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.42,
+            -0.04,
+            0.44
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.42,
+            0.1,
+            0.44
+          ]
+        }
+      }
+    },
+    "mg-gunner-kneel": {
+      "from": "v214 crew pose kmg (MG 42): hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          16,
+          0
+        ],
+        "spine_02": [
+          0,
+          12,
+          0
+        ],
+        "neck_01": [
+          0,
+          -14,
+          0
+        ],
+        "Head": [
+          0,
+          -8,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.53,
+            -0.1,
+            0.79
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.56,
+            0.05,
+            0.93
+          ]
+        }
+      }
+    },
+    "mg-belt": {
+      "from": "v214 crew pose kbelt (MG 42): hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          10,
+          0
+        ],
+        "spine_02": [
+          0,
+          8,
+          0
+        ],
+        "neck_01": [
+          0,
+          -8,
+          0
+        ],
+        "thigh_l": [
+          4,
+          -110,
+          0
+        ],
+        "calf_l": [
+          0,
+          130,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -4,
+          -60,
+          0
+        ],
+        "calf_r": [
+          0,
+          140,
+          0
+        ],
+        "foot_r": [
+          0,
+          10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.5,
+            -0.25,
+            0.93
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.33,
+            -0.12,
+            0.74
+          ]
+        }
+      }
+    },
+    "gun-layer-stand": {
+      "from": "v214 crew pose sgun: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          6,
+          0
+        ],
+        "spine_02": [
+          0,
+          4,
+          0
+        ],
+        "thigh_l": [
+          0,
+          -8,
+          0
+        ],
+        "calf_l": [
+          0,
+          12,
+          0
+        ],
+        "thigh_r": [
+          0,
+          6,
+          0
+        ],
+        "calf_r": [
+          0,
+          6,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.34,
+            -0.1,
+            0.98
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.36,
+            0.1,
+            1.02
+          ]
+        }
+      }
+    },
+    "gun-loader-stand": {
+      "from": "v214 crew pose sload: hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          3,
+          0
+        ],
+        "spine_02": [
+          0,
+          2,
+          0
+        ],
+        "thigh_l": [
+          0,
+          -8,
+          0
+        ],
+        "calf_l": [
+          0,
+          12,
+          0
+        ],
+        "thigh_r": [
+          0,
+          6,
+          0
+        ],
+        "calf_r": [
+          0,
+          6,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.3,
+            -0.06,
+            1.08
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.3,
+            0.08,
+            1.08
+          ]
+        }
+      }
+    },
+    "mg-gunner-sit": {
+      "from": "v214 crew pose sit19 (M1919A4): hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          14,
+          0
+        ],
+        "spine_02": [
+          0,
+          10,
+          0
+        ],
+        "neck_01": [
+          0,
+          -14,
+          0
+        ],
+        "thigh_l": [
+          8,
+          -92,
+          0
+        ],
+        "calf_l": [
+          0,
+          8,
+          0
+        ],
+        "foot_l": [
+          0,
+          -10,
+          0
+        ],
+        "thigh_r": [
+          -8,
+          -92,
+          0
+        ],
+        "calf_r": [
+          0,
+          8,
+          0
+        ],
+        "foot_r": [
+          0,
+          -10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.44,
+            -0.03,
+            0.27
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.58,
+            0.09,
+            0.29
+          ]
+        }
+      }
+    },
+    "mg-gunner-sit50": {
+      "from": "v214 crew pose sit50 (M2HB): hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          14,
+          0
+        ],
+        "spine_02": [
+          0,
+          10,
+          0
+        ],
+        "neck_01": [
+          0,
+          -14,
+          0
+        ],
+        "thigh_l": [
+          8,
+          -92,
+          0
+        ],
+        "calf_l": [
+          0,
+          8,
+          0
+        ],
+        "foot_l": [
+          0,
+          -10,
+          0
+        ],
+        "thigh_r": [
+          -8,
+          -92,
+          0
+        ],
+        "calf_r": [
+          0,
+          8,
+          0
+        ],
+        "foot_r": [
+          0,
+          -10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.44,
+            -0.08,
+            0.37
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.44,
+            0.08,
+            0.37
+          ]
+        }
+      }
+    },
+    "gun-seat": {
+      "from": "v214 crew pose f38sit (Flak 38): hands where v214 put them (legacy/js/0400_17e_models-7-…), body after CoH3's emplaced crews",
+      "body": {
+        "spine_01": [
+          0,
+          6,
+          0
+        ],
+        "spine_02": [
+          0,
+          4,
+          0
+        ],
+        "thigh_l": [
+          8,
+          -90,
+          0
+        ],
+        "calf_l": [
+          0,
+          90,
+          0
+        ],
+        "foot_l": [
+          0,
+          -6,
+          0
+        ],
+        "thigh_r": [
+          -8,
+          -90,
+          0
+        ],
+        "calf_r": [
+          0,
+          90,
+          0
+        ],
+        "foot_r": [
+          0,
+          -6,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.4,
+            -0.16,
+            0.62
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.4,
+            0.16,
+            0.64
+          ]
+        }
+      }
+    },
+    "push": {
+      "from": "CoH3: the crew pushes a towed gun by its shield and wheels when it moves",
+      "body": {
+        "spine_01": [
+          0,
+          28,
+          0
+        ],
+        "spine_02": [
+          0,
+          14,
+          0
+        ],
+        "neck_01": [
+          0,
+          -26,
+          0
+        ],
+        "Head": [
+          0,
+          -10,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.46,
+            -0.2,
+            0.86
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.46,
+            0.2,
+            0.86
+          ]
+        }
+      },
+      "frames": [
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              -7,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_r": [
+              0,
+              33,
+              0
+            ],
+            "calf_r": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              18,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              0,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -2,
+              0
+            ],
+            "calf_r": [
+              0,
+              45,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              -7,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_l": [
+              0,
+              33,
+              0
+            ],
+            "calf_l": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              18,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              0,
+              0
+            ],
+            "thigh_l": [
+              0,
+              -2,
+              0
+            ],
+            "calf_l": [
+              0,
+              45,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "push-trail": {
+      "from": "CoH3: two men lift the closed trail end and push",
+      "body": {
+        "spine_01": [
+          0,
+          42,
+          0
+        ],
+        "spine_02": [
+          0,
+          26,
+          0
+        ],
+        "neck_01": [
+          0,
+          -36,
+          0
+        ],
+        "Head": [
+          0,
+          -14,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.5,
+            -0.14,
+            0.74
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.5,
+            0.14,
+            0.74
+          ]
+        }
+      },
+      "frames": [
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              -7,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_r": [
+              0,
+              33,
+              0
+            ],
+            "calf_r": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              18,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              0,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -2,
+              0
+            ],
+            "calf_r": [
+              0,
+              45,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              -7,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_l": [
+              0,
+              33,
+              0
+            ],
+            "calf_l": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              18,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              0,
+              0
+            ],
+            "thigh_l": [
+              0,
+              -2,
+              0
+            ],
+            "calf_l": [
+              0,
+              45,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "carry-heavy": {
+      "from": "CoH3: the gunner carries the machine gun or mortar on his shoulder when the team moves; the weapon's own mesh is drawn on the `load` frame",
+      "body": {
+        "clavicle_l": [
+          12,
+          0,
+          -12
+        ],
+        "upperarm_l": [
+          -90,
+          -6,
+          0
+        ],
+        "lowerarm_l": [
+          0,
+          0,
+          -18
+        ],
+        "spine_01": [
+          0,
+          6,
+          0
+        ],
+        "spine_02": [
+          0,
+          0,
+          4
+        ],
+        "neck_01": [
+          0,
+          0,
+          -4
+        ]
+      },
+      "hold": {
+        "U": {
+          "tool": "load",
+          "bone": "spine_03",
+          "at": [
+            -0.05,
+            -0.17,
+            0.25
+          ],
+          "aim": [
+            1,
+            0,
+            0.15
+          ],
+          "hands": {
+            "hand_r": {
+              "on": "front",
+              "fingers": [
+                0,
+                1,
+                0
+              ],
+              "palm": [
+                0,
+                0,
+                1
+              ],
+              "curl": 70,
+              "elbow": [
+                0,
+                -1,
+                -1
+              ]
+            }
+          }
+        }
+      },
+      "frames": [
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              -25,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_r": [
+              0,
+              15,
+              0
+            ],
+            "calf_r": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              0,
+              0
+            ],
+            "calf_l": [
+              0,
+              5,
+              0
+            ],
+            "foot_l": [
+              0,
+              0,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -20,
+              0
+            ],
+            "calf_r": [
+              0,
+              45,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              -25,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              -10,
+              0
+            ],
+            "thigh_l": [
+              0,
+              15,
+              0
+            ],
+            "calf_l": [
+              0,
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              0,
+              0
+            ],
+            "calf_r": [
+              0,
+              5,
+              0
+            ],
+            "foot_r": [
+              0,
+              0,
+              0
+            ],
+            "thigh_l": [
+              0,
+              -20,
+              0
+            ],
+            "calf_l": [
+              0,
+              45,
+              0
+            ],
+            "foot_l": [
+              0,
+              -10,
+              0
             ]
           }
         }

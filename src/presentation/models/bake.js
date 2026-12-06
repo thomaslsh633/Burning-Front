@@ -41,6 +41,12 @@ export class Mesh {
     this.quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], m, c); this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], m, c);
     this.quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], m, c); this.quad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], m, c);
   }
+  /** Append mesh m's triangles turned by R (3 × 3, row-major) and moved by t (a carried gun on a soldier). */
+  add(m, R, t) {
+    const k = this.mats.length, r = (A, i) => [0, 1, 2].map(e => R[e * 3] * A[i] + R[e * 3 + 1] * A[i + 1] + R[e * 3 + 2] * A[i + 2]), at = i => r(m.P, i).map((x, e) => x + t[e]);
+    this.mats.push(...m.mats);
+    for (let j = 0; j < m.M.length; j++) { const i = j * 9; this.tri(at(i), at(i + 3), at(i + 6), r(m.N, i), r(m.N, i + 3), r(m.N, i + 6), m.M[j] + k); }
+  }
   /** A six-sided solid from 8 corners: the bottom 4 around, then the top 4 in the same order (beams, tapered blocks). */
   hex8(p, m) {
     const c = [0, 1, 2].map(k => p.reduce((s, q) => s + q[k], 0) / 8);

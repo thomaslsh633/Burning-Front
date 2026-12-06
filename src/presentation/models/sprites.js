@@ -5,13 +5,17 @@ import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, crewFigures, casualtyFigure, leaderFigure } from './squad.js';
+import { squadFigures, crewFigures, crewSlots, casualtyFigure, leaderFigure } from './squad.js';
+import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
+import { euler } from './gear.js';
 import { poseBones } from './skin.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
 const FIGURE_FRAMES = 600, FIGURE_MESHES = 96;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
 
 /** get-or-make in a Map kept to `cap` entries, least recently used dropped first. */
+const mul3 = (a, b) => [0, 1, 2].flatMap(r => [0, 1, 2].map(c => a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c]));
+
 const cached = (map, cap, k, make) => {
   let v = map.get(k);
   if (v === undefined) { v = make(); if (map.size >= cap) map.delete(map.keys().next().value); } else map.delete(k);
@@ -47,12 +51,18 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
   const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map();
-  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame].join('|');
+  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : ''].join('|');
   /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
   const figureMesh = f => {
     const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
     const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
     if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
+    if (p.weapon && f.carry) {   // the packed gun on his shoulder: its middle on the load frame, turned by carry_turn
+      const c = f.carry, g = TEAM_WEAPONS[c.builder](paletteOf(art.paints[c.faction] ?? art.paints.default), { spread: 0, crew: 0, de: c.de });
+      const mid = [0, 1, 2].map(e => { const v = g.P.filter((_, i) => i % 3 === e); return (Math.min(...v) + Math.max(...v)) / 2; });
+      const R = mul3(p.weapon.R, euler(c.turn)), Rm = [0, 1, 2].map(e => R[e * 3] * mid[0] + R[e * 3 + 1] * mid[1] + R[e * 3 + 2] * mid[2]);
+      M.add(g, R, p.weapon.h.map((x, e) => x - Rm[e]));
+    }
     return { M, head: poseBones(art.figure, p.pose, art.look.build)[art.figure.bones.findIndex(b => b.name === 'Head')].h };
   };
   let spent = 0, baked = 0, deferred = false;
@@ -68,7 +78,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     return fr;
   };
   const isSquad = sbps => !!units && !!art.figure && ['squad', 'team_weapon'].includes(units.sbps[sbps]?.kind);
-  const crewOf = sbps => art.models[bySquad[sbps]]?.crew;
+
   return {
     startFrame() { spent = 0; baked = 0; deferred = false; },
     pending: () => deferred,
@@ -79,9 +89,9 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
-        const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull';
-        return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, crewOf(unit.sbps), act) : [], x, y, { angle, scale, pitch, alpha },
-          () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch), x, y); });
+        const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
+        return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
+          carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch), x, y); });
       }
       ctx.globalAlpha = alpha;
       blit(frame(id, faction, 'hull', a, pitch), x, y);
@@ -100,7 +110,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       return busts.get(k);
     },
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
-      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, crewOf(unit.sbps));
+      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, art.models[bySquad[unit.sbps]]?.crew && crewSlots(art.models[bySquad[unit.sbps]], unit));
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
     },
   };

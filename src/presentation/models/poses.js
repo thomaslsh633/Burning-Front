@@ -19,6 +19,15 @@ const ARM = { hand_r: ['upperarm_r', 'lowerarm_r', 'hand_r'], hand_l: ['upperarm
 const FINGERS = ['index', 'middle', 'ring', 'pinky'];
 const bone = (fig, n) => fig.bones.findIndex(b => b.name === n);
 
+/** The lowest skinned point of the posed figure (z, model space). */
+function lowest(fig, pose, build, girth) {
+  const X = poseBones(fig, pose, build, girth);
+  let lo = Infinity;
+  for (const m of fig.meshes) { const { P } = skinMesh(fig, m, X); for (let i = 2; i < P.length; i += 3) lo = Math.min(lo, P[i]); }
+  return lo;
+}
+const ELBOW = { hand_r: [-0.3, -0.9, -1], hand_l: [-0.3, 0.9, -1] };   // reach: elbows back, out and down unless the pose says
+
 /** The palm centre of `hand` (hand_r | hand_l) relative to its wrist in bind space, and the hand's bind fingers direction. */
 function palmOf(fig, hand) {
   const s = hand.slice(-2), w = fig.bones[bone(fig, hand)].head, m = fig.bones[bone(fig, `middle_01${s}`)].head;
@@ -33,7 +42,9 @@ function palmOf(fig, hand) {
  * { R, h } the weapon frame (x along the bore, origin at the grip) in model space or null, hands: { hand: [x, y, z]
  * where its palm centre must be } }; `variant` k > 0 takes the pose's variants[k − 1]: its body angles go over the pose's
  * (a cycle's frame still over both) and its hold fields (bone, at, anchor, aim, up) over the class's hold; `only` limits it to
- * those classes (variantsOf lists the ones a class may take).
+ * those classes (variantsOf lists the ones a class may take). `reach` { hand: { at, elbow? } } (a crewman at his gun, after
+ * v214's crew poses) puts that palm by IK on `at`, metres in the figure's frame from the ground under its pelvis (x forward,
+ * y left), with no weapon held.
  */
 export const variantsOf = (poses, name, cls) => [0, ...(poses.poses[name].variants ?? []).flatMap((v, k) => (!v.only || v.only.includes(cls) ? [k + 1] : []))];
 
@@ -72,11 +83,25 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
       for (const f of FINGERS) for (const j of ['01', '02', '03']) pose[`${f}_${j}${hand.slice(-2)}`] = curl;
     }
   }
+  const reach = fr.reach ?? def.reach;
+  if (reach) {
+    const lo0 = lowest(fig, pose, build, girth);   // the points are measured from the ground the legs put the figure on
+    for (const [hand, r] of Object.entries(reach)) {
+      if (!ARM[hand]) throw new Error(`pose ${name}: no hand ${hand}`);
+      const at = [r.at[0], r.at[1], r.at[2] + lo0], sh = poseBones(fig, pose, build, girth)[bone(fig, ARM[hand][0])].h, d = unit(sub(at, sh)), s = hand.slice(-2);
+      const curl = rotation(cross(palmOf(fig, hand).fingers, BIND_PALM), (60 * Math.PI) / 180);
+      for (const f of FINGERS) for (const j of ['01', '02', '03']) pose[`${f}_${j}${s}`] = curl;
+      let wrist = at.map((x, i) => x - d[i] * 0.05);   // first try: the wrist 5 cm short of the point, then moved by how far the palm missed
+      for (let k = 0; k < 3; k++) {
+        pose = solveLimb(fig, pose, ARM[hand], wrist, r.elbow ?? ELBOW[hand], build, girth);
+        const X = poseBones(fig, pose, build, girth), w = X[bone(fig, hand)].h, m = X[bone(fig, `middle_01${s}`)].h, R = X[bone(fig, hand)].R;
+        const palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);
+        wrist = wrist.map((x, i) => x + at[i] - palm[i]);
+      }
+    }
+  }
   // set the figure down: its lowest skinned point on the ground
-  const X = poseBones(fig, pose, build, girth);
-  let lo = Infinity;
-  for (const m of fig.meshes) { const { P } = skinMesh(fig, m, X); for (let i = 2; i < P.length; i += 3) lo = Math.min(lo, P[i]); }
-  const offset = [0, 0, -lo];
+  const lo = lowest(fig, pose, build, girth), offset = [0, 0, -lo];
   if (weapon) weapon.h[2] -= lo;
   for (const h of Object.values(hands)) h[2] -= lo;
   return { pose: { ...pose, offset }, weapon, hands };

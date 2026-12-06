@@ -36,6 +36,21 @@
         "palm"
       ],
       "additionalProperties": false
+    },
+    "Reach": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/V3"
+        },
+        "elbow": {
+          "$ref": "#/$defs/V3"
+        }
+      },
+      "required": [
+        "at"
+      ],
+      "additionalProperties": false
     }
   },
   "type": "object",
@@ -240,6 +255,22 @@
                 }
               }
             }
+          },
+          "from": {
+            "type": "string"
+          },
+          "reach": {
+            "type": "object",
+            "description": "crew poses: palm targets by IK in the figure's frame from the ground (hand_r, hand_l)",
+            "properties": {
+              "hand_r": {
+                "$ref": "#/$defs/Reach"
+              },
+              "hand_l": {
+                "$ref": "#/$defs/Reach"
+              }
+            },
+            "additionalProperties": false
           }
         }
       }

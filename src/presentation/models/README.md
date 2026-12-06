@@ -21,25 +21,25 @@
   recoloured with the vertex's own shade kept, skin under worn garments dropped (by ray at import and by covered
   bones), the garment's own head, hands or feet left out; the outfit's helmet (`headgear.js`, D7-2e) is a shell turned
   from front, side and back profiles traced from photos of the real helmet (`data/art/outfits.json` headgear), with a rim of real thickness, rigid on the head; a soft `cap` (officers, partisans) replaces it where the class says so; kit items (`gear.js`; `gear` in outfits.json: pack, radio, rocket bag, satchel) place reusable `parts` (canteen, haversack, entrenching tool, shoulder straps, sling …), each a few shapes sized from the real item: rounded boxes (`roundBox`), turned solids (`lathe`), side outlines extruded across with chamfered edges (`prism`; a part thinner than the chamfer keeps its plain outline) and straps pressed onto the uniform (`strapOn`), rigid on a bone in the outfit's `paint`
-- poses (`poses.js`, D7-2f): `poseFor(fig, poses, name, cls, { build, girth })` turns a key pose (or frame `frame` of a cycle) of `data/art/poses.json` into a pose for `dressedMesh`: body angles, the handling class's weapon (or a held `tool`: binoculars, mine detector) pinned by an anchor to a bone, hands on its anchors by two-bone IK (hand turned, fingers curled), the figure set on the ground (`pose.offset`); returns the weapon frame for the small-arms meshes; `ref` puts the hands on a small-arms model's anchors instead of the class's stand-in; `variant` takes one of the pose's
+- poses (`poses.js`, D7-2f): `poseFor(fig, poses, name, cls, { build, girth })` turns a key pose (or frame `frame` of a cycle) of `data/art/poses.json` into a pose for `dressedMesh`: body angles, the handling class's weapon (or a held `tool`: binoculars, mine detector) pinned by an anchor to a bone, hands on its anchors by two-bone IK (hand turned, fingers curled), the figure set on the ground (`pose.offset`); a crew pose's `reach` puts each palm on a point in the figure's frame from the ground (IK with three corrections, fingers curled, empty hands); returns the weapon frame for the small-arms meshes; `ref` puts the hands on a small-arms model's anchors instead of the class's stand-in; `variant` takes one of the pose's
   `variants` (body and hold changes; `variantsOf(poses, name, cls)` lists those a class may take)
 - small arms (`weapons.js`, D7-2g): `weaponFor(table, weaponId)` maps a unit-data weapon id to a model of `data/art/small-arms.json` (ordered regex rules); `addWeapon(M, table, model, weapon, k)` builds it from gear.js shapes and shared parts (butt stock, scope, bipod, pistol grip, box magazine) in poseFor's weapon frame
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
   per living soldier at its formation slot, each look baked on demand at the nearest of 8 directions (least recently used
-  dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE) with its crew sorted in depth around it
+  dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE; not drawn when a man carries it, the gun mesh then added to his figure on the `load` frame) with its crew sorted in depth around it
 - squads (`squad.js`, D7-2h): `formation(n, seed)` slots by squad size (pair, triangle / echelon, diamond / box, wedge /
   staggered line; seeded spacing, turn, jitter, men kept 0.8 m apart), `memberWeapons(unit, units)` the weapon each member
   carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit, act)` poses to try from morale and
   what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit, kneel at work; one man throws a
   grenade, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
   draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1, crew?)` a fallen man (`fall` frames while k < 1, then `dead`; at his gun slot for a crew),
-  `crewFigures(unit, units, art, faction, crew, act)` a team weapon's living soldiers at its `crew` slots in order (slot pose, own weapon if `armed`, walking along a step)
+  `crewSlots(gun, unit)` a team weapon's slots now (`packed` while MOBILE, else `crew`), `crewFigures(unit, units, art, faction, gun, act)` its living soldiers at those slots in order (slot pose, own weapon if `armed`; walking along a step, the push and carry cycles keep their pose; the `carry` slot shoulders the packed gun, `carry_turn`)
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
-- `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewFigures(…)`, `casualtyFigure(unit, member, art, faction, k, crew)`;
+- `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewSlots(gun, unit)`, `crewFigures(…)`, `casualtyFigure(unit, member, art, faction, k, crew)`;
   `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
@@ -52,7 +52,7 @@
 - gear parts: a shape takes the outfit's `paint`, or a fixed `colour` (goggle glass) and its own `spec`
 - outfit `kit`: the outfit's own webbing (belt pouches, basic pouches), worn before the class kit
 - per-squad looks: `data/art/infantry.json` `squads` { outfit, gear, net } (camouflage smock, goggles, helmet net), applied to every figure of the squad and to its portrait
-- `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `variantsOf(poses, name, cls)`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`
+- `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `variantsOf(poses, name, cls)`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`, `Mesh.add(m, R, t)` (another mesh's triangles turned and moved)
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
