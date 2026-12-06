@@ -11,6 +11,11 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2k: Fallschirmjäger bandolier)
+- **Done:** `bandolier_fj` (strap round the neck, 12 pockets 70 × 50 × 26 mm placed on the bind-pose chest by ray) on
+  both Fallschirmjäger squads via `squads` gear.
+- **Next:** the rest of D7-2h (team-weapon crews, work / sweep / fall poses); licensed swatches for the sheet patterns.
+
 ## 2026-12-06 (D7-2k: faction helmets; webbing)
 - **Done:** user: no white-toned helmets, faction-coloured ones; then the next step. Whole-helmet marks (snipers,
   observers) are bands now. Outfit `kit` (webbing every wearer carries): US M1923 belt pockets, German K98 3-cell

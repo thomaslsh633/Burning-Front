@@ -397,11 +397,17 @@
     },
     "fallschirmjagers_ger": {
       "outfit": "wh_fj_splinter",
-      "from": "airborne: Luftwaffe splinter smock"
+      "from": "airborne: Luftwaffe splinter smock; the Fallschirmjäger ammunition bandolier",
+      "gear": [
+        "bandolier_fj"
+      ]
     },
     "fallschirmpioneers_ger": {
       "outfit": "wh_fj_marsh",
-      "from": "airborne pioneers: tan marsh smock, apart from the Fallschirmjäger"
+      "from": "airborne pioneers: tan marsh smock, apart from the Fallschirmjäger; the Fallschirmjäger ammunition bandolier",
+      "gear": [
+        "bandolier_fj"
+      ]
     },
     "guastatori_ger": {
       "outfit": "wh_telo",

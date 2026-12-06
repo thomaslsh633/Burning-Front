@@ -139,7 +139,8 @@ In the game (D7-2k, `data/art/infantry.json` `squads`):
 
   Positions are measured by rays on the bind-pose uniform (a scratch script; values in the data).
 
-Still to do: squad harnesses (e.g. the Fallschirmjäger bandolier).
+- **Fallschirmjäger bandolier** (`bandolier_fj`: a band round the neck and six two-clip pockets down each side of the
+  chest): Fallschirmjäger and Fallschirmpioneers.
 
 ## 7. User answers (2026-12-06)
 

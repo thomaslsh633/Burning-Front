@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Fallschirmjäger bandolier (2026-12-06)
+- Fallschirmjäger and Fallschirmpioneers wear the paratroopers' ammunition bandolier: a band round the neck with six
+  pockets down each side of the chest.
+
 ## rewrite — faction-coloured helmets and belt webbing (2026-12-06)
 - Snipers and observers wear their faction's helmet again, with a grey band, instead of a whole pale helmet.
 - Every soldier now wears his army's webbing: US cartridge belt pockets, German black leather ammunition pouches,
