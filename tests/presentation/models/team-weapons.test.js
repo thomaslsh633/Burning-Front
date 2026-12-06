@@ -15,7 +15,7 @@ test('team weapons: every builder (ported from v214) builds a set-up and a packe
     assert.ok(Math.max(...ax(0).map(Math.abs)) < 7 && Math.max(...ax(1).map(Math.abs)) < 3 && Math.min(...ax(2)) > -0.6 && Math.max(...ax(2)) < 4.5, `${id}: within a gun's size`);
   }
   const { hull, packed } = build(data.art.models.g57, [93, 91, 58]);
-  assert.ok(hull.mats[0].c.join() === '93,91,58' && packed.P.length === hull.P.length && packed.P.some((v, i) => v !== hull.P[i]), 'packed: the trails closed');
+  assert.ok(hull.mats[0].c.join() === '93,91,58' && packed.P.length === hull.P.length && packed.P.some((v, i) => v !== hull.P[i]), 'packed: on the move (trails open, pitched)');
 });
 
 test('team weapons: every team-weapon squad has a model whose crew slots seat all its soldiers, in poses they can take', () => {
@@ -58,8 +58,8 @@ test('crewFigures: packed (MOBILE), a machine gun is carried on the shoulder and
   assert.ok(idle.slice(2).every(x => x.turn !== 0) && walking.every(x => x.turn === 0), 'guards face out at a halt, ahead on the move');
   const at = createUnit({ id: 'u5', team: 'blue', sbps: 'at_gun_57mm_us', pos: { q: 0, r: 0 } }, data);
   assert.deepEqual(crewFigures(at, data.units, data.art, 'american', data.art.models.g57, { move: 0.3 }).map(x => x.pose), ['push-trail', 'push-trail', 'walk', 'walk', 'walk'], 'two men move an AT gun');
-  const how = createUnit({ id: 'u6', team: 'blue', sbps: 'pack_howitzer_75mm_us', pos: { q: 0, r: 0 } }, data);
-  assert.deepEqual(crewFigures(how, data.units, data.art, 'american', data.art.models.g75p, { move: 0.3 }).map(x => x.pose), ['push', 'push', 'push-trail', 'push-trail', 'walk'], 'four move a howitzer');
+  const how = createUnit({ id: 'u6', team: 'red', sbps: 'howitzer_cannone_da_105_ger', pos: { q: 0, r: 0 } }, data);
+  assert.deepEqual(crewFigures(how, data.units, data.art, 'german', data.art.models.g105, { move: 0.3 }).map(x => x.pose), ['push-trail', 'push-trail', 'push', 'push'], 'a heavy gun: two at the trails, two at the wheels');
 });
 
 test('team weapons: packed formations seat every man; machine guns and mortars are carried by their first man, towed guns pushed', () => {
@@ -77,6 +77,21 @@ test('team weapons (CoH3): two men work the gun, four a howitzer; the rest guard
     const n = ['g105', 'g75p'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
     assert.ok(m.crew.slice(0, n).every(s => !s.armed) && guards.every(s => s.armed), `${id}: ${n} on the gun, then guards`);
     for (const s of guards) assert.ok(out(s, -1) && Math.hypot(...s.at) > 1.4, `${id}: guard at ${s.at} faces out`);
+  }
+});
+
+test('team weapons on the move: a towed gun keeps its trails open, pitched about its axle (rear up, muzzle down); one man per trail end', () => {
+  const ax = (P, k) => P.filter((_, i) => i % 3 === k);
+  for (const [id, m] of models.filter(([, m]) => m.tow)) {
+    const { hull, packed } = build(m, [90, 90, 90]), rear = P => { const x = ax(P, 0), lo = Math.min(...x); return Math.max(...ax(P, 2).filter((_, i) => x[i] < lo + 0.3)); };
+    assert.ok(Math.abs(Math.min(...ax(packed.P, 2))) < 0.03, `${id}: still on its wheels`);
+    assert.ok(rear(packed.P) > rear(hull.P) + 0.2 && Math.max(...ax(packed.P, 1)) > Math.max(...ax(hull.P, 1)) - 0.05, `${id}: trails open, lifted`);
+    const [a, b] = m.packed;
+    assert.ok(a.pose === 'push-trail' && b.pose === 'push-trail' && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
+  }
+  for (const [id, m] of models) if (!m.packed[0].carry) {
+    const heavy = ['g105', 'g3in', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => s.pose);
+    assert.deepEqual(movers, heavy ? ['push-trail', 'push-trail', 'push', 'push'] : ['push-trail', 'push-trail'], `${id}: ${heavy ? 'four' : 'two'} move it`);
   }
 });
 

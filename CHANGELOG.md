@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — moving guns (2026-12-06)
+- Towed guns are now moved with their trails open: the crew lift the trail ends and the barrel dips slightly forward.
+- A light gun is moved by two men, one on each trail; a heavy gun (105 mm howitzer, 3-inch gun, 88) by four, two at
+  the trails and two at the wheels.
+- A team weapon with fewer than two crew left cannot move or pack up; it stays where it is.
+
 ## rewrite — gun crews guard their guns (2026-12-06)
 - Two men now work an anti-tank gun, machine gun or mortar (four on a howitzer); the others stand or kneel around it as
   guards, rifles ready, facing outward.

@@ -187,6 +187,7 @@
     "reason.needs_doctrine": "Needs a doctrine",
     "reason.cannot_overwatch": "No overwatch weapon",
     "reason.fired_this_turn": "Fired this turn",
+    "reason.too_few_crew": "Too few crew to move the gun",
     "reason.already_fired": "Fired this turn",
     "reason.engaged": "In combat",
     "reason.already_upgraded": "Already fitted",

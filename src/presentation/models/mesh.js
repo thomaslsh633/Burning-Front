@@ -17,10 +17,14 @@ export function tank(m, paint) {
   return { hull, turret, pivot: [t.x ?? 0, 0, hh] };
 }
 
-/** A team weapon (team-weapons.js): { hull: set up, packed: trails closed for travelling }, in its side's paint. */
+/** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint. A gun with `tow` moves with its
+ *  trails open, lifted by the crew: the set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. */
 export function teamWeapon(m, paint) {
-  const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint);
-  return { hull: make(P, { de: m.de }), packed: make(P, { de: m.de, spread: 0 }) };
+  const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
+  if (!m.tow) return { hull, packed: make(P, { de: m.de, spread: 0 }) };
+  const a = (m.tow.pitch * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ax, az] = m.tow.axle, packed = new Mesh();
+  packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
+  return { hull, packed };
 }
 
 const TEMPLATES = { tank, team_weapon: teamWeapon };

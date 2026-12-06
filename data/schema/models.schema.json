@@ -48,6 +48,16 @@
         "crew": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },
         "packed": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },
         "carry_turn": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "tow": {
+          "type": "object",
+          "description": "moved with its trails open, lifted by the crew: pitched `pitch` degrees (muzzle down) about the axle [x, z] m",
+          "properties": {
+            "axle": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "pitch": { "type": "number", "minimum": 0, "maximum": 20 }
+          },
+          "required": ["axle", "pitch"],
+          "additionalProperties": false
+        },
         "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
       },
       "additionalProperties": false,

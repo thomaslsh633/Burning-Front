@@ -43,7 +43,7 @@ const moveCost = (s, c, d) => movement.reachable(s, d, c.unit, { reverse: !!c.re
 export const ROUTES = {
   Move: {
     unit: true, undoable: true,
-    validate: (s, c, d) => movement.validateMove(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Move', moveCost(s, c, d)),
+    validate: (s, c, d) => movement.validateMove(s, c, d) ?? crew.validateCrewMove(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Move', moveCost(s, c, d)),
     apply(s, c, d, rng) {
       let cost = 0;
       const reacted = { fired: 0 };
@@ -92,7 +92,7 @@ export const ROUTES = {
   },
   Pack: {
     unit: true,
-    validate: (s, c) => crew.validatePack(s, c) ?? turn.budgetCheck(s.units[c.unit], 'Pack'),
+    validate: (s, c, d) => crew.validatePack(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Pack'),
     apply: (s, c, d) => chain(s, [x => crew.pack(x, c.unit, d), x => turn.spend(x, c.unit, { action: 1 })]),
   },
   Hold: {

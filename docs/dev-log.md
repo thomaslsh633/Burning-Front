@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (D7-2h / crew rule: moving guns)
+- **Done:** user's movement spec. `tow` { axle, pitch } for the split-trail guns (57 mm, 3-inch, 105 mm, Pak 40) and
+  the 75 mm pack howitzer: the packed mesh is the set-up gun pitched about its axle (`Mesh.add`) so the handspikes reach
+  0.74 m; the first two packed slots stand at the trail ends (along each trail), heavy guns (105 mm, 3-inch, Flak 36)
+  add two pushers at the wheels. Rule (SPEC §5, `crew.validateCrewMove`, balance `crew.min_crew_to_move` 2): fewer
+  living crew (gun not counted) → Move and Pack fail with `too_few_crew`; Emplace still allowed.
+- **Next:** whether heavy guns need 4 living men to move (one number for now); retreat still walks a gun below the minimum.
+
 ## 2026-12-06 (D7-2h: gun workers and perimeter guards)
 - **Done:** user (CoH3 screenshots): a team weapon is worked by two men, a howitzer by four, the others are perimeter
   security with their weapons. `models.json` crews: the gun slots first (v214's), then guards on a ring outside the

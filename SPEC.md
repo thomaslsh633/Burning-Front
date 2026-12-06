@@ -169,6 +169,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 5. Crew weapons (MG, mortar, AT / AA / field guns, rockets)
 - Packed: can move and turn the arc, cannot fire. Emplaced: cannot move or turn, fires from the turn after emplacing (v159).
+- A team weapon with fewer living crew than `min_crew_to_move` (2, `data/balance/crew.json`; the gun itself not counted) cannot move or pack up: it stays where it is (user 2026-12-06).
 - Emplaced: received damage −10 %, suppression −20 %; emplacing spends the remaining move; a crew that fired cannot pack up; only MGs emplace inside buildings (v159).
 - Packed crews emplace by themselves at the end of their turn (v206). Crews at game start begin emplaced, new / unloaded crews begin packed (v159).
 - Watch fire (toggle, default on): an emplaced direct-fire crew with a limited arc fires once per enemy turn, without return fire, at a visible enemy moving into range and arc (v159).

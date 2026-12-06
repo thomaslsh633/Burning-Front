@@ -187,6 +187,7 @@
     "reason.needs_doctrine": "교리 필요",
     "reason.cannot_overwatch": "경계 화기 없음",
     "reason.fired_this_turn": "이번 턴 사격함",
+    "reason.too_few_crew": "승무원이 부족해 이동 불가",
     "reason.already_fired": "이번 턴 사격함",
     "reason.engaged": "교전 중",
     "reason.already_upgraded": "이미 장착",

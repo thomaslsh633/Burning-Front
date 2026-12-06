@@ -10,11 +10,16 @@
     },
     "emplace_spends_remaining_move": {
       "type": "boolean"
+    },
+    "min_crew_to_move": {
+      "type": "integer",
+      "minimum": 1
     }
   },
   "additionalProperties": false,
   "required": [
     "auto_emplace_at_turn_end",
-    "emplace_spends_remaining_move"
+    "emplace_spends_remaining_move",
+    "min_crew_to_move"
   ]
 }

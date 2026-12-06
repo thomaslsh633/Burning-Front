@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, CoH3's moving crew: an AT gun pushed by two men at the lifted trail, a howitzer by four at the wheels and trail, the rest guarding its flanks and leading; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -46,12 +46,13 @@
         { "at": [-4.65, 0.4], "pose": "crouch", "turn": -174, "armed": true }
       ],
       "packed": [
-        { "at": [-4.16, 0.28], "pose": "push-trail" },
-        { "at": [-4.16, -0.28], "pose": "push-trail" },
-        { "at": [-0.8, 2.11], "pose": "ready", "turn": -90, "armed": true },
-        { "at": [-0.8, -2.11], "pose": "ready", "turn": 90, "armed": true },
+        { "at": [-3.6, 1.43], "pose": "push-trail", "turn": 21 },
+        { "at": [-3.6, -1.43], "pose": "push-trail", "turn": -21 },
+        { "at": [-0.8, 2.56], "pose": "ready", "turn": -93, "armed": true },
+        { "at": [-0.8, -2.56], "pose": "ready", "turn": 93, "armed": true },
         { "at": [3.08, 0.4], "pose": "ready", "armed": true }
       ],
+      "tow": { "axle": [0, 0.37], "pitch": 6.2 },
       "squads": ["at_gun_57mm_us", "at_gun_57mm_paradrop_us", "at_gun_6pdr_uk", "at_gun_6pdr_africa_uk", "at_gun_6pdr_africa_recrew_uk", "at_gun_2pdr_uk", "at_gun_2pdr_africa_uk"]
     },
     "g3in": {
@@ -69,13 +70,14 @@
         { "at": [-2.18, -2.85], "pose": "ready", "turn": 117, "armed": true }
       ],
       "packed": [
-        { "at": [-4.73, 0.28], "pose": "push-trail" },
-        { "at": [-4.73, -0.28], "pose": "push-trail" },
-        { "at": [-0.8, 2.29], "pose": "ready", "turn": -89, "armed": true },
-        { "at": [-0.8, -2.29], "pose": "ready", "turn": 89, "armed": true },
-        { "at": [3.53, 0.4], "pose": "ready", "armed": true },
-        { "at": [-2.33, -2.29], "pose": "ready", "turn": 123, "armed": true }
+        { "at": [-4.02, 1.68], "pose": "push-trail", "turn": 22 },
+        { "at": [-4.02, -1.68], "pose": "push-trail", "turn": -22 },
+        { "at": [-0.46, 1.37], "pose": "push" },
+        { "at": [-0.46, -1.37], "pose": "push" },
+        { "at": [-0.8, 2.85], "pose": "ready", "turn": -92, "armed": true },
+        { "at": [-0.8, -2.85], "pose": "ready", "turn": 92, "armed": true }
       ],
+      "tow": { "axle": [0, 0.515], "pitch": 6.1 },
       "squads": ["at_gun_3in_m5_us", "at_gun_17pdr_mobile_uk", "at_gun_17pdr_mobile_africa_uk", "at_gun_17pdr_pheasant_uk"]
     },
     "g105": {
@@ -91,11 +93,12 @@
         { "at": [-0.35, 1.45], "pose": "gun-loader", "turn": 29 }
       ],
       "packed": [
+        { "at": [-3.7, 1.6], "pose": "push-trail", "turn": 23 },
+        { "at": [-3.7, -1.6], "pose": "push-trail", "turn": -23 },
         { "at": [-0.46, 1.43], "pose": "push" },
-        { "at": [-0.46, -1.43], "pose": "push" },
-        { "at": [-4.96, 0.28], "pose": "push-trail" },
-        { "at": [-4.96, -0.28], "pose": "push-trail" }
+        { "at": [-0.46, -1.43], "pose": "push" }
       ],
+      "tow": { "axle": [0, 0.52], "pitch": 5.1 },
       "squads": ["howitzer_cannone_da_105_ger", "howitzer_cannone_da_105_ak"]
     },
     "g75p": {
@@ -112,12 +115,13 @@
         { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true }
       ],
       "packed": [
-        { "at": [-0.46, 0.93], "pose": "push" },
-        { "at": [-0.46, -0.93], "pose": "push" },
-        { "at": [-3.42, 0.28], "pose": "push-trail" },
-        { "at": [-3.42, -0.28], "pose": "push-trail" },
-        { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true }
+        { "at": [-3.33, 0.28], "pose": "push-trail" },
+        { "at": [-3.33, -0.28], "pose": "push-trail" },
+        { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true },
+        { "at": [-0.8, -1.85], "pose": "ready", "turn": 86, "armed": true },
+        { "at": [2.08, 0.4], "pose": "ready", "armed": true }
       ],
+      "tow": { "axle": [0, 0.335], "pitch": 10 },
       "squads": ["pack_howitzer_75mm_us", "pack_howitzer_75mm_uk", "pack_howitzer_75mm_africa_uk", "leig_75mm_ger", "leig_75mm_ak"]
     },
     "m81": {
@@ -258,12 +262,13 @@
         { "at": [-4.68, 0.4], "pose": "crouch", "turn": -175, "armed": true }
       ],
       "packed": [
-        { "at": [-4.24, 0.28], "pose": "push-trail" },
-        { "at": [-4.24, -0.28], "pose": "push-trail" },
-        { "at": [-0.8, 2.13], "pose": "ready", "turn": -99, "armed": true },
-        { "at": [-0.8, -2.13], "pose": "ready", "turn": 99, "armed": true },
+        { "at": [-3.73, 1.61], "pose": "push-trail", "turn": 23 },
+        { "at": [-3.73, -1.61], "pose": "push-trail", "turn": -23 },
+        { "at": [-0.8, 2.72], "pose": "ready", "turn": -100, "armed": true },
+        { "at": [-0.8, -2.72], "pose": "ready", "turn": 100, "armed": true },
         { "at": [3.83, 0.4], "pose": "ready", "armed": true }
       ],
+      "tow": { "axle": [0, 0.4], "pitch": 6.5 },
       "squads": ["at_gun_75mm_ger", "at_gun_50mm_pak_38_ak"]
     },
     "flak36": {
@@ -283,10 +288,10 @@
       "packed": [
         { "at": [-3.62, 0.28], "pose": "push-trail" },
         { "at": [-3.62, -0.28], "pose": "push-trail" },
+        { "at": [-0.46, 1.5], "pose": "push" },
+        { "at": [-0.46, -1.5], "pose": "push" },
         { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
-        { "at": [-0.8, -2.42], "pose": "ready", "turn": 130, "armed": true },
-        { "at": [3.5, -2.42], "pose": "ready", "armed": true },
-        { "at": [-1.72, -2.42], "pose": "ready", "turn": 141, "armed": true }
+        { "at": [-0.8, -2.42], "pose": "ready", "turn": 130, "armed": true }
       ],
       "squads": ["at_gun_88mm_pak43_ger", "at_gun_88mm_mobile_ak"]
     },

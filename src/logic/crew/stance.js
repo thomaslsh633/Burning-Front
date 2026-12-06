@@ -37,9 +37,16 @@ export function emplace(state, unitId, data) {
   return { state: putUnit(state, t.unit), events: [ev('Emplacing', { unit: unitId }), ...t.events] };
 }
 
-/** A crew that fired this turn cannot pack up (SPEC §5). */
-export function validatePack(state, cmd) {
-  return state.units[cmd.unit].budget.fired ? 'fired_this_turn' : null;
+/** A team weapon with its gun and fewer living crew than balance crew.min_crew_to_move cannot move or pack up (SPEC §5). */
+export function validateCrewMove(state, cmd, data) {
+  const u = state.units[cmd.unit], gun = data.units.sbps[u.sbps]?.team_weapon?.weapon_entity;
+  if (u.kind !== 'team_weapon' || !crewWeapon(u, data)) return null;
+  return u.members.filter(m => m.hp > 0 && m.ebps !== gun).length < data.balance.crew.min_crew_to_move ? 'too_few_crew' : null;
+}
+
+/** A crew that fired this turn cannot pack up; nor can one too small to move its gun (SPEC §5). */
+export function validatePack(state, cmd, data) {
+  return state.units[cmd.unit].budget.fired ? 'fired_this_turn' : validateCrewMove(state, cmd, data);
 }
 
 export function pack(state, unitId, data) {

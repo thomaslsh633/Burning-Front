@@ -1,5 +1,6 @@
 {
-  "about": "Team weapon stance (SPEC §5, docs/unit-state.md §5.2). Setup and teardown turns come from the weapon's emplace data, else data/balance/scale.json emplace.",
+  "about": "Team weapon stance (SPEC §5, docs/unit-state.md §5.2). Setup and teardown turns come from the weapon's emplace data, else data/balance/scale.json emplace. min_crew_to_move: a team weapon with fewer living crew (its gun not counted) cannot move or pack up (user 2026-12-06).",
   "auto_emplace_at_turn_end": true,
-  "emplace_spends_remaining_move": true
+  "emplace_spends_remaining_move": true,
+  "min_crew_to_move": 2
 }

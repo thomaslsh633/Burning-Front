@@ -37,6 +37,20 @@ test('packed crews that must emplace set up by themselves at turn end; squads ca
   assert.equal(crew.setupTurns(state.units.u1, data), 1);
 });
 
+test('too few crew: a gun with fewer living crew than min_crew_to_move cannot move or pack up; its gun is not crew', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(3, 3) }, { team: 'blue', sbps: 'hmg_30cal_us', pos: H(6, 3), stance: 'EMPLACED' }]);
+  const gun = data.units.sbps.at_gun_57mm_us.team_weapon.weapon_entity, left = (id, n) => {
+    let k = 0;
+    return tweak(state, id, { members: state.units[id].members.map(m => (m.ebps === gun || k++ < n ? m : { ...m, hp: 0 })) });
+  };
+  const move = s => apply(s, { type: 'Move', side: 'blue', unit: 'u1', to: H(4, 3) }, data, null).error;
+  assert.equal(data.balance.crew.min_crew_to_move, 2);
+  assert.equal(move(left('u1', 1)), 'too_few_crew');
+  assert.notEqual(move(left('u1', 2)), 'too_few_crew', 'two men and the gun can move it');
+  assert.equal(apply(left('u2', 1), { type: 'Pack', side: 'blue', unit: 'u2' }, data, null).error, 'too_few_crew');
+  assert.equal(apply(left('u1', 1), { type: 'Emplace', side: 'blue', unit: 'u1' }, data, null).error, undefined, 'it may still set up where it is');
+});
+
 test('resetStance: a recrewed gun starts packed', () => {
   const { state } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(3, 3), stance: 'EMPLACED' }]);
   const r = crew.resetStance(state, 'u1');
