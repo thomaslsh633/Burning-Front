@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Cannone da 105/28 model)
+- **Done:** `c105` builder (published dimensions of the Schneider 105 mm Mle 1913 it was built from, no drawing traced:
+  wooden spoked wheels R .62 on ±.85, flat shield, trunnion (−.35, 1.10), L/28 barrel 3.0 m with the recoil sleigh
+  under it, single box trail to X −3.25 with spade and lunette); model `c105` with both Cannone squads (4 men: 2 layers,
+  2 loaders; packed: 2 lifting the trail (grips at .65 m) + 2 at the wheels, `tow` pitch 6). The M2A1 (`g105` model and
+  builder) is removed: no CoH3 squad used it once the Cannone moved off (the US has no 105 mm team weapon). Tests: the
+  4-man and heavy lists, the packed-poses test now on `c105`.
+- **Next:** the British mortars (ML 3-inch, ML 4.2-inch), then the 6-pdr.
+
 ## 2026-12-06 (Pak 43 removed, Pak 38 shield)
 - **Done (user: "there is no Pak 43 in CoH3, remove it"):** `at_gun_88mm_pak43_ger` added to `roster.json`
   `coh3stats.exclude` (in the CoH3 files it is spawned by nothing but its own gun entity, with the le.IG 18's icon: a

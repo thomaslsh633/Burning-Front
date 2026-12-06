@@ -107,27 +107,25 @@
       "tow": { "axle": [0, 0.45], "pitch": 6 },
       "squads": ["at_gun_17pdr_mobile_uk", "at_gun_17pdr_mobile_africa_uk", "at_gun_17pdr_pheasant_uk"]
     },
-    "g105": {
+    "c105": {
       "class": "team_weapon",
-      "name": "105 mm Howitzer M2A1",
-      "source": "v214 buildG105: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
-      "builder": "g105",
-      "barrel": 2.3,
-      "barrels": { "howitzer_cannone_da_105_ger": 3, "howitzer_cannone_da_105_ak": 3 },
-      "stands_in": "the Cannone da 105/28 until it has its own model",
+      "name": "Cannone da 105/28",
+      "source": "published dimensions (Schneider 105 mm Mle 1913: L/28 barrel 3.0 m, wooden spoked wheels, single box trail, flat shield); no drawing traced",
+      "builder": "c105",
+      "barrel": 3,
       "crew": [
-        { "at": [-1.05, 0.85], "pose": "gun-layer" },
-        { "at": [-1.05, -0.85], "pose": "gun-layer" },
-        { "at": [-1.95, 0.05], "pose": "gun-loader-stand", "turn": -6 },
-        { "at": [-0.35, 1.45], "pose": "gun-loader", "turn": 29 }
+        { "at": [-1.05, 0.7], "pose": "gun-layer" },
+        { "at": [-1.05, -0.7], "pose": "gun-layer" },
+        { "at": [-1.75, 0.35], "pose": "gun-loader-stand", "turn": 10 },
+        { "at": [-1.55, -0.6], "pose": "gun-loader", "turn": -20 }
       ],
       "packed": [
-        { "at": [-4.52, 1.96], "pose": "push-trail", "turn": 23, "grip": [[-4.09, 1.72, 1.07], [-4.03, 1.8, 1.07]] },
-        { "at": [-3.57, -1.52], "pose": "push-trail", "turn": -23, "grip": [[-3.2, -1.42, 0.75], [-3.21, -1.31, 0.73]] },
-        { "at": [-0.88, 0.99], "pose": "push", "grip": [[-0.38, 0.94, 0.93], [-0.37, 1.05, 0.92]] },
-        { "at": [-0.88, -0.99], "pose": "push", "grip": [[-0.37, -1.05, 0.92], [-0.38, -0.94, 0.93]] }
+        { "at": [-3.55, 0.37], "pose": "lift-trail", "turn": 25, "grip": [[-3.13, 0.1, 0.67], [-3.06, 0.21, 0.64]] },
+        { "at": [-3.56, -0.37], "pose": "lift-trail", "turn": -25, "grip": [[-3.07, -0.21, 0.64], [-3.14, -0.1, 0.67]] },
+        { "at": [-0.9, 0.85], "pose": "push", "grip": [[-0.4, 0.79, 0.95], [-0.4, 0.91, 0.95]] },
+        { "at": [-0.9, -0.85], "pose": "push", "grip": [[-0.4, -0.91, 0.95], [-0.4, -0.79, 0.95]] }
       ],
-      "tow": { "axle": [0, 0.52], "pitch": 5.1 },
+      "tow": { "axle": [0, 0.62], "pitch": 6 },
       "squads": ["howitzer_cannone_da_105_ger", "howitzer_cannone_da_105_ak"]
     },
     "g75p": {

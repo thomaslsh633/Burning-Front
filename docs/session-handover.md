@@ -39,14 +39,14 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
   - Pitch is chosen so the trail handspikes reach about 0.74 m.
   - Code: `mesh.js teamWeapon`, using `Mesh.add`.
 - **Light guns:** two men, one on each trail end, facing along the trail.
-- **Heavy guns (g105, g3in, flak36):** the same two, plus two pushing at the wheels.
+- **Heavy guns (c105, g3in, g17pdr, flak36):** the same two, plus two pushing at the wheels.
 - **Rule:** a team weapon that still has its gun and has fewer living crew than `crew.min_crew_to_move` (2; the gun itself is not counted) cannot Move or Pack.
   - The error is `too_few_crew`; Emplace is still allowed.
   - Code: `src/logic/crew/stance.js validateCrewMove`, wired in `src/logic/commands/routes.js`.
   - Also changed: SPEC §5, `data/balance/crew.json` and its schema, i18n `reason.too_few_crew` (en / ko).
 
 **`d158d6c` — crew roles**
-- **Set up:** two men work the gun (four on the g105 and g75p howitzers). The rest are armed guards on a ring outside the gun's footprint (flanks, rear), facing outward, standing (`ready`) or kneeling (`crouch`).
+- **Set up:** two men work the gun (four on the c105, g75p and le.IG 18 howitzers and the 88). The rest are armed guards on a ring outside the gun's footprint (flanks, rear), facing outward, standing (`ready`) or kneeling (`crouch`).
 - **Packed:** the men moving the gun come first, then guards on both flanks and one ahead.
 - **While walking:** guards face ahead (`turn` 0).
 
@@ -71,7 +71,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 | g57 | 57 mm M1 (6-pdr, 2-pdr) | 2 | 2 at the trails | tow axle [0, .37], pitch 6.2 |
 | g3in | 3-inch M5 | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .515], 6.1 |
 | g17pdr | 17-pdr Mk I | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .45], 6 |
-| g105 | 105 mm M2A1 (Cannone da 105) | 4 (the squad has 4 men, so no guards) | 2 at the trails + 2 at the wheels | tow [0, .52], 5.1 |
+| c105 | Cannone da 105/28 (Schneider pattern: wooden wheels, box trail) | 4 (the squad has 4 men, so no guards) | 2 at the trail (lift-trail) + 2 at the wheels | tow [0, .62], 6 |
 | g75p | 75 mm pack howitzer | 4 | 2 at the trail (box trail, y ±.28) | tow [0, .335], 10 |
 | pak40 | Pak 40 | 2 | 2 at the trails | tow [0, .40], 6.5 |
 | pak38 | Pak 38 | 2 | 2 at the trails (lift-trail) | tow [0, .37], 6.5 |
@@ -86,7 +86,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 **Key decisions and why**
 - **Gun slots come first in each list,** so when a gunner dies the next living man takes his place.
 - **Trail-end positions come from each builder's `trails()` parameters, not from the mesh vertices.** The towing eye on the left trail skews vertex-based ends.
-- **Heavy = g105, g3in, flak36.** This was my choice (by weight) and still needs the user's confirmation.
+- **Heavy = c105, g3in, g17pdr, flak36.** This was my choice (by weight) and still needs the user's confirmation.
 - **The minimum crew is one balance number (2).** A per-class threshold would need a unit-data field, because `src/logic/` may not name unit ids.
 
 ## 3. Open work
@@ -108,7 +108,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, Cannone da 105, British mortars). Bofors, le.IG 18, 17-pdr, Vickers, MG 34 and Pak 38 done 2026-12-06 (the Pak 43 is not in CoH3 and was removed); until then each is drawn at its own barrel length (`barrels`).
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, British mortars). Bofors, le.IG 18, 17-pdr, Vickers, MG 34, Pak 38 and Cannone da 105 done 2026-12-06 (the Pak 43 is not in CoH3 and was removed); until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):
@@ -229,7 +229,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 | File | What it holds |
 | --- | --- |
-| `team-weapons.js` | `TEAM_WEAPONS` (the 14 builders: g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
+| `team-weapons.js` | `TEAM_WEAPONS` (the 18 builders: g57, g3in, g17pdr, c105, g75p, m81, m1919, vickers, m2hb, mg42, mg34 (both on `lafette34`), lg40, pak38, pak40, flak36, flak38, bofors, leig18), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
 | `mesh.js` | `teamWeapon(m, paint) → { hull, packed }` (pitch from `tow`), `build(m, paint)` |
 | `bake.js` | `Mesh` with `.add(m, R, t)`, `.hex8`, `.box`, `.lathe` |
 | `poses.js` | `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `reach`, `lowest`, `ELBOW` |

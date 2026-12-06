@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the Cannone da 105/28 gets its own model (2026-12-06)
+- The Italian 105 mm gun is now drawn as itself: big wooden spoked wheels, a single box trail, a flat shield and a plain
+  barrel over its long recoil sleigh. It used to borrow the American 105 mm howitzer, which no unit uses any more and is
+  gone.
+
 ## rewrite — Pak 43 removed; Pak 38 shield clear of its wheels (2026-12-06)
 - The Pak 43 is gone from the German roster: it is not a unit in CoH3 (only a leftover record in its files), so it can
   no longer be fielded, and its model is gone too.
