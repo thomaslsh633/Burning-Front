@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the computer captures and tows guns (2026-12-06)
+- The computer's squads now walk to a crewless gun they see close by and capture it.
+- The computer's heavy guns are packed up and towed by its trucks and half-tracks, and unloaded near the front.
+
 ## rewrite — captured guns, folded machine-gun tripods (2026-12-06)
 - A captured gun becomes the capturing side's version of it (a British crew turns a 17-pounder into the Pheasant);
   a captured Pak 43 stays a Pak 43 for every side.

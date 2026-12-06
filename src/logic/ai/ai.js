@@ -6,7 +6,8 @@
 // what its side sees (vision). Goals: in capture mode the nearest point it does not own, a mission's player side its
 // primary objectives, otherwise the seen enemy; a mission's computer side follows its groups' orders (hold, defend an
 // area, attack toward an area and seen enemies; D5-2), a unit with no group holds where it stands. Weights in
-// data/balance/ai.json. It returns commands; the caller applies them (aiTurn yields one at a time on the fresh state).
+// data/balance/ai.json. Squads capture crewless guns close by; vehicles tow heavy guns (2026-12-06). It returns commands;
+// the caller applies them (aiTurn yields one at a time on the fresh state).
 import { validate } from '../commands/index.js';
 import { previewAttack, firingWeapons, arcOf } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';

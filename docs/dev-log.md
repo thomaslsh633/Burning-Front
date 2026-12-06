@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (AI: capture crewless guns, tow heavy guns)
+- **Done:** `unitCommand`: a unit on foot heads for the nearest crewless gun it sees within `team_weapon.capture_range`
+  (4, `ai.json`) and recrews it; an emplaced heavy gun packs only when an own vehicle can take it (`carriersFor`), waits
+  packed; an empty vehicle fetches the nearest waiting gun, the gun boards, the vehicle drives to the gun's goal and
+  unloads short of it (< `pack_goal_distance`) or once an enemy is within the gun's range + `setup_margin`.
+- **Next:** production does not yet buy a tow for a heavy gun it owns (the gun waits until a vehicle exists).
+
 ## 2026-12-06 (captured-gun blueprint, folded MG tripods)
 - **Done:** `recrewMembers` gives the gun member the capture blueprint's `weapon_entity` (HP kept, capped) as well as
   its crew, so a variant capture (17-pdr → Pheasant, 4.2-inch mortar, British 75 mm pack howitzer) is that gun; Pak 43
