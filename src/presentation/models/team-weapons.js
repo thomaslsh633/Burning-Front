@@ -322,6 +322,62 @@ function m81(paint, o = {}) {
   if ((o.crew == null ? 4 : o.crew) >= 2) { const m = at((o.de ? 1.14 : 1.26) - .04); rod(M, [m[0], m[1], m[2] + .06], [m[0], m[1], m[2] + .32], .04, M.mat([176, 138, 64], { spec: .5 }), 8); }   // bomb over the muzzle
   return M;
 }
+// ---------- ML 3-inch Mortar Mk II — built from published dimensions, no drawing traced: tube 1.2 m (thick breech piece, muzzle
+//   band) raised 60° from the socket of a rectangular base plate (.56 × .42, cross ribs, side handles); bipod with a chain
+//   between its legs, elevating screw, cross-levelling gear on the left leg, sight on the left ----------
+function ml3in(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const el = 60 * Math.PI / 180, c = Math.cos(el), s = Math.sin(el), Z0 = .06, at = t => [c * t, 0, Z0 + s * t], TL = 1.20;
+  M.box(-.28, .28, -.21, .21, 0, .025, K.gun); for (const sy of [-1, 1]) M.box(-.28, .28, sy * .21 - .012, sy * .21 + .012, 0, .06, K.gun);
+  for (const sy of [-1, 1]) { rod(M, [-.25, sy * .18, .035], [.25, -sy * .18, .035], .014, K.gun, 5); polyline(M, [[-.12, sy * .21, .05], [-.12, sy * .27, .08], [.12, sy * .27, .08], [.12, sy * .21, .05]], .011, K.dark, 4); }
+  L('z', [0, 0, .025], [[0, 0], [0, .08], [.04, .065], [.04, 0]], 14, K.dark);                                         // socket
+  const t0 = M.M.length;
+  L('x', [-.03, 0, 0], [[0, 0], [0, .062], [.16, .062], [.17, .052], [TL - .04, .050], [TL - .04, .056], [TL, .056], [TL, 0]], 16, K.gun); bore(M, K, TL - .03, 0, 0, .081);   // tube
+  L('x', [.78, 0, 0], [[0, 0], [0, .060], [.09, .060], [.09, 0]], 14, K.dark);                                         // bipod clamp collar
+  transform(M, t0, v7.ry(-el), [0, 0, Z0]);
+  const C = at(.82), Y = [C[0] + .09, 0, C[2] - .09];
+  M.box(Y[0] - .05, Y[0] + .05, -.11, .11, Y[2] - .05, Y[2] + .04, K.dark);                                           // yoke
+  for (const sy of [-1, 1]) { rod(M, [Y[0], sy * .09, Y[2]], [.80, sy * .32, .02], .019, K.gun, 6); L('z', [.80, sy * .32, 0], [[0, 0], [0, .05], [.02, .05], [.02, 0]], 10, K.dark); }
+  polyline(M, [[.70, -.27, .16], [.66, -.10, .12], [.66, .10, .12], [.70, .27, .16]], .007, K.black, 4);                  // chain between the legs
+  rod(M, Y, [.66, 0, .14], .022, K.gun, 6);                                                                           // elevating screw
+  M.box(.74, .80, .25, .31, .18, .26, K.dark);                                                                        // cross-levelling gear (left leg)
+  M.box(Y[0] - .07, Y[0] + .03, .11, .18, Y[2] + .02, Y[2] + .12, K.dark); M.box(Y[0] + .025, Y[0] + .035, .12, .17, Y[2] + .06, Y[2] + .10, K.glass);   // sight
+  if ((o.crew == null ? 4 : o.crew) >= 2) { const m = at(TL - .03); rod(M, [m[0], 0, m[2] + .06], [m[0], 0, m[2] + .32], .04, K.dark, 8); }   // bomb over the muzzle
+  return M;
+}
+// ---------- ML 4.2-inch Mortar Mk 1 — built from published dimensions, no drawing traced: tube 1.7 m (107 mm) raised 50° from a
+//   round dished base plate (Ø .92, eight ribs, two handles); bipod with its shock absorbers, elevating screw and sight.
+//   Packed (spread 0): carried on its two-wheeled cart (wheels R .32 on ±.55): base plate flat on the rails, tube and bipod
+//   strapped along them, T handle at the rear (X −1.35) for the men pushing it ----------
+function ml42(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const TL = 1.70, tube = (x, z) => { L('x', [x, 0, z], [[0, 0], [0, .078], [.22, .078], [.23, .066], [TL - .05, .064], [TL - .05, .072], [TL, .072], [TL, 0]], 18, K.gun); bore(M, K, x + TL - .03, 0, z, .107); };
+  const plate = z => { L('z', [0, 0, z], [[0, 0], [0, .46], [.03, .46], [.09, .32], [.11, .12], [.11, 0]], 28, K.gun);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; rod(M, [.12 * Math.cos(a), .12 * Math.sin(a), z + .10], [.44 * Math.cos(a), .44 * Math.sin(a), z + .03], .016, K.gun, 4); }
+    for (const sy of [-1, 1]) polyline(M, [[-.12, sy * .45, z + .02], [-.12, sy * .52, z + .06], [.12, sy * .52, z + .06], [.12, sy * .45, z + .02]], .012, K.dark, 4); };
+  if (o.spread === 0) {
+    for (const sy of [-1, 1]) { tyre(M, 0, sy * .55, .32, .32, .12, sy, K.tyre, K.wheel, K.dark, 18); M.box(-1.10, .45, sy * .30 - .03, sy * .30 + .03, .34, .42, K.hull); }
+    L('y', [0, -.50, .32], [[0, 0], [0, .035], [1.00, .035], [1.00, 0]], 10, K.dark);                                 // axle
+    plate(.42);
+    tube(-.62, .66); for (const sy of [-1, 1]) rod(M, [-.40, sy * .10, .56], [.70, sy * .10, .56], .018, K.gun, 5);    // tube and folded bipod legs
+    for (const x of [-.45, .55]) M.box(x - .03, x + .03, -.32, .32, .42, .76, K.canvas);                             // straps
+    for (const sy of [-1, 1]) rod(M, [-1.10, sy * .30, .40], [-1.35, sy * .06, .72], .022, K.dark, 6);                  // handle arms
+    rod(M, [-1.35, -.26, .74], [-1.35, .26, .74], .022, K.dark, 6);                                                    // T handle
+    return M;
+  }
+  const el = 50 * Math.PI / 180, c = Math.cos(el), s = Math.sin(el), Z0 = .12, at = t => [c * t, 0, Z0 + s * t];
+  plate(0);
+  const t0 = M.M.length; tube(-.03, 0); L('x', [1.10, 0, 0], [[0, 0], [0, .082], [.10, .082], [.10, 0]], 14, K.dark);   // tube, bipod collar
+  transform(M, t0, v7.ry(-el), [0, 0, Z0]);
+  const C = at(1.15), Y = [C[0] + .10, 0, C[2] - .12];
+  M.box(Y[0] - .06, Y[0] + .06, -.14, .14, Y[2] - .06, Y[2] + .05, K.dark);                                           // yoke
+  for (const sy of [-1, 1]) { rod(M, [Y[0], sy * .12, Y[2]], [1.30, sy * .44, .02], .024, K.gun, 6); L('z', [1.30, sy * .44, 0], [[0, 0], [0, .06], [.02, .06], [.02, 0]], 10, K.dark);
+    L('x', [C[0] - .05, sy * .12, C[2] + .02], [[0, 0], [0, .035], [.20, .035], [.20, 0]], 10, K.dark); }               // legs, shock absorbers
+  rod(M, Y, [1.05, 0, .26], .03, K.gun, 6); rod(M, [1.18, -.32, .22], [1.18, .32, .22], .012, K.black, 4);              // elevating screw, leg stay
+  M.box(Y[0] - .08, Y[0] + .04, .14, .23, Y[2] + .02, Y[2] + .15, K.dark); M.box(Y[0] + .035, Y[0] + .045, .15, .22, Y[2] + .07, Y[2] + .12, K.glass);   // sight
+  if ((o.crew == null ? 4 : o.crew) >= 2) { const m = at(TL - .03); rod(M, [m[0], 0, m[2] + .06], [m[0], 0, m[2] + .34], .053, K.dark, 8); }   // bomb over the muzzle
+  return M;
+}
 // ---------- Browning M1919A4 on Tripod Mount M2 — side drawing (426 px/m from the 1.044 m gun): bore Z .32, tripod head X 0 Z .22 ----------
 function m1919(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
@@ -745,4 +801,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g17pdr, c105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18 };

@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (British mortar models)
+- **Done:** `ml3in` (ML 3-inch Mk II, published dimensions, no drawing traced: tube 1.2 m at 60°, rectangular base
+  plate .56 × .42 with cross ribs and side handles, bipod with chain, elevating screw, cross-levelling gear, sight;
+  carried as the M1) and `ml42` (ML 4.2-inch Mk 1: tube 1.7 m / 107 mm at 50°, round dished base plate Ø .92 with eight
+  ribs, bipod with shock absorbers; packed (spread 0) on its two-wheeled cart with the plate on the rails, tube and
+  bipod strapped along them and a T handle at X −1.35). Models: `ml3in` with the four British 81 mm squads, `ml42` with
+  both 4.2-inch squads off `m81`; 4.2-inch loader standing beside the tube with his hands on the bomb (`grip`), two men
+  pushing the cart by the T handle (`grip` on the bar, spot solved by a scratch search). The gunScale test keeps only
+  the 2-pdr (the last squad that borrows a model).
+- **Next:** the 6-pdr / 2-pdr (on the 57 mm M1).
+
 ## 2026-12-06 (Cannone da 105/28 model)
 - **Done:** `c105` builder (published dimensions of the Schneider 105 mm Mle 1913 it was built from, no drawing traced:
   wooden spoked wheels R .62 on ±.85, flat shield, trunnion (−.35, 1.10), L/28 barrel 3.0 m with the recoil sleigh

@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the British mortars get their own models (2026-12-06)
+- The British 3-inch mortar is now drawn as itself (rectangular base plate, bipod with its chain), carried on the
+  shoulder like the other mortars.
+- The heavy 4.2-inch mortar has its own big model: a round base plate and a long tube; its loader stands to drop the
+  bomb in. On the move it rides its two-wheeled cart, pushed by two men at the handle.
+
 ## rewrite — the Cannone da 105/28 gets its own model (2026-12-06)
 - The Italian 105 mm gun is now drawn as itself: big wooden spoked wheels, a single box trail, a flat shield and a plain
   barrel over its long recoil sleigh. It used to borrow the American 105 mm howitzer, which no unit uses any more and is

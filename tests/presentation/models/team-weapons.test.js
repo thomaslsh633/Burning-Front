@@ -66,7 +66,7 @@ test('team weapons: packed formations seat every man; machine guns and mortars a
   for (const [id, m] of models) {
     for (const sq of m.squads) assert.ok(soldiers(sq) <= m.packed.length, `${id}: a packed slot for each of ${sq}'s men`);
     const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
-    assert.deepEqual(carry, ['m81', 'm1919', 'vickers', 'm2hb', 'mg42', 'mg34'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
+    assert.deepEqual(carry, ['m81', 'ml3in', 'm1919', 'vickers', 'm2hb', 'mg42', 'mg34'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
     for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
   }
 });
@@ -159,7 +159,6 @@ test('team weapons: a squad\'s gun is drawn at its barrel ÷ the builder\'s barr
   const g57 = data.art.models.g57, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_2pdr_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
   assert.equal(gunScale(g57, 'at_gun_2pdr_uk'), 2.1 / 2.8);
   assert.equal(gunScale(g57, g57.squads.find(sq => !(sq in g57.barrels))), 1);
-  assert.equal(gunScale(data.art.models.m81, 'mortar_81mm_uk'), 1.2 / 1.3);
   assert.deepEqual(crewSlots(g57, u0)[0].at, g57.packed[0].at.map(v => v * (2.1 / 2.8)));
   const P = build(g57, [90, 90, 90]).hull.P, Q = build(g57, [90, 90, 90], 2).hull.P;
   assert.ok(Q.every((v, i) => Math.abs(v - 2 * P[i]) < 1e-9));
