@@ -68,7 +68,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 | model | builder (borrowed for) | men at the gun (set up) | men moving it (packed) | carry / tow |
 | --- | --- | --- | --- | --- |
-| g57 | 57 mm M1 (6-pdr, 2-pdr) | 2 | 2 at the trails | tow axle [0, .37], pitch 6.2 |
+| g57 | 57 mm M1 (6-pdr) | 2 | 2 at the trails | tow axle [0, .37], pitch 6.2 |
+| g2pdr | 2-pdr: three legs set up, on its wheels packed | 2 | 2 at the handspike (lift-trail) | packed = spread 0 |
 | g3in | 3-inch M5 | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .515], 6.1 |
 | g17pdr | 17-pdr Mk I | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .45], 6 |
 | c105 | Cannone da 105/28 (Schneider pattern: wooden wheels, box trail) | 4 (the squad has 4 men, so no guards) | 2 at the trail (lift-trail) + 2 at the wheels | tow [0, .62], 6 |
@@ -110,7 +111,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, 2-pdr). Bofors, le.IG 18, 17-pdr, Vickers, MG 34, Pak 38, Cannone da 105 and the British 3-inch / 4.2-inch mortars done 2026-12-06 (the Pak 43 is not in CoH3 and was removed); until then each is drawn at its own barrel length (`barrels`).
+8. **Stand-in models:** done — every squad has its own model (the 6-pdr uses the 57 mm M1, its licence-built copy). Bofors, le.IG 18, 17-pdr, Vickers, MG 34, Pak 38, Cannone da 105 and the British 3-inch / 4.2-inch mortars done 2026-12-06 (the Pak 43 is not in CoH3 and was removed); until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):
@@ -231,7 +232,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 | File | What it holds |
 | --- | --- |
-| `team-weapons.js` | `TEAM_WEAPONS` (the 20 builders: g57, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34 (both on `lafette34`), lg40, pak38, pak40, flak36, flak38, bofors, leig18), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
+| `team-weapons.js` | `TEAM_WEAPONS` (the 21 builders: g57, g2pdr, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34 (both on `lafette34`), lg40, pak38, pak40, flak36, flak38, bofors, leig18), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
 | `mesh.js` | `teamWeapon(m, paint) → { hull, packed }` (pitch from `tow`), `build(m, paint)` |
 | `bake.js` | `Mesh` with `.add(m, R, t)`, `.hex8`, `.box`, `.lathe` |
 | `poses.js` | `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `reach`, `lowest`, `ELBOW` |

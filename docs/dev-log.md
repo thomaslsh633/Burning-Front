@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (2-pounder model)
+- **Done:** `g2pdr` builder (published dimensions, no drawing traced: 40 mm L/52 barrel 2.1 m, top carriage on a
+  three-legged platform; set up: wheels off, rear leg to X −1.85, front legs ±50° to 1.2 m, trunnion Z .95; packed:
+  wheels R .38 on ±.72, .12 m higher, rear leg as the trail with lunette and a handspike on brackets at Z .48, front legs
+  folded up; sloped shield, layer's shoulder pad). Model `g2pdr` with both 2-pdr squads off `g57` (the 57 mm keeps the
+  6-pdr: it is the licence-built 6-pdr). Movers: two at the handspike (`lift-trail`; at Z .36 their forearms met the
+  thighs, so the handspike was raised). No `barrels` left in models.json; the gunScale test uses a made-up entry.
+- **Next:** stand-in models are done (session-handover §3 item 8); the next open item in the handover.
+
 ## 2026-12-06 (British mortar models)
 - **Done:** `ml3in` (ML 3-inch Mk II, published dimensions, no drawing traced: tube 1.2 m at 60°, rectangular base
   plate .56 × .42 with cross ribs and side handles, bipod with chain, elevating screw, cross-levelling gear, sight;

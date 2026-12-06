@@ -42,7 +42,7 @@
         "class": { "const": "team_weapon" },
         "name": { "type": "string" },
         "source": { "type": "string" },
-        "builder": { "enum": ["g57", "g3in", "g17pdr", "c105", "g75p", "m81", "ml3in", "ml42", "m1919", "vickers", "m2hb", "mg42", "mg34", "lg40", "pak38", "pak40", "flak36", "flak38", "bofors", "leig18"] },
+        "builder": { "enum": ["g57", "g2pdr", "g3in", "g17pdr", "c105", "g75p", "m81", "ml3in", "ml42", "m1919", "vickers", "m2hb", "mg42", "mg34", "lg40", "pak38", "pak40", "flak36", "flak38", "bofors", "leig18"] },
         "barrel": { "type": "number", "exclusiveMinimum": 0, "description": "m: the barrel of the weapon the builder draws" },
         "barrels": { "type": "object", "description": "squad id → its weapon's barrel (m); that squad's gun and crew are drawn at barrels ÷ barrel", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
         "de": { "type": "boolean" },

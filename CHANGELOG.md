@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the 2-pounder gets its own model (2026-12-06)
+- The British 2-pounder is now drawn as itself: set up, it stands on its three-legged platform with the wheels off;
+  on the move it rides its two wheels with the rear leg as the trail, lifted by two men at the handspike. It used to be
+  a shrunken 57 mm gun. No unit borrows another unit's model any more.
+
 ## rewrite — the British mortars get their own models (2026-12-06)
 - The British 3-inch mortar is now drawn as itself (rectangular base plate, bipod with its chain), carried on the
   shoulder like the other mortars.

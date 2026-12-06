@@ -156,9 +156,9 @@ test('team weapons on the move: the men moving a gun grip it — palms on the tr
 });
 
 test('team weapons: a squad\'s gun is drawn at its barrel ÷ the builder\'s barrel, its crew spots with it', () => {
-  const g57 = data.art.models.g57, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_2pdr_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
-  assert.equal(gunScale(g57, 'at_gun_2pdr_uk'), 2.1 / 2.8);
-  assert.equal(gunScale(g57, g57.squads.find(sq => !(sq in g57.barrels))), 1);
+  const g57 = { ...data.art.models.g57, barrels: { at_gun_6pdr_uk: 2.1 } }, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_6pdr_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
+  assert.equal(gunScale(g57, 'at_gun_6pdr_uk'), 2.1 / 2.8);   // no squad borrows a model now: a made-up barrels entry
+  assert.equal(gunScale(data.art.models.g57, 'at_gun_6pdr_uk'), 1);
   assert.deepEqual(crewSlots(g57, u0)[0].at, g57.packed[0].at.map(v => v * (2.1 / 2.8)));
   const P = build(g57, [90, 90, 90]).hull.P, Q = build(g57, [90, 90, 90], 2).hull.P;
   assert.ok(Q.every((v, i) => Math.abs(v - 2 * P[i]) < 1e-9));
