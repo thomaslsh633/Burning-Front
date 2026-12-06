@@ -162,10 +162,10 @@ test('clearWreck: one turn of work at a time; a vehicle wreck goes after its cle
   const one = terrain.clearWreck(placed, data, H(4, 4));
   assert.deepEqual([one.cleared, one.state.map.changes.hexes['4,4'].wreck.work], [false, 1]);
   assert.equal(one.events[0].type, 'WreckClearing');
-  const two = terrain.clearWreck(one.state, data, H(4, 4));
+  const two = terrain.clearWreck(one.state, data, H(4, 4), 'u1');
   assert.equal(two.cleared, true);
   assert.equal(terrain.hexAt(two.state, data, H(4, 4)).featureKind, null);
-  assert.deepEqual(two.events, [{ type: 'WreckCleared', hex: H(4, 4), kind: 'vehicle' }]);
+  assert.deepEqual(two.events, [{ type: 'WreckCleared', hex: H(4, 4), kind: 'vehicle', by: 'u1' }]);
   assert.equal(terrain.clearWreck(state, data, H(4, 4)).state, state, 'no wreck: nothing');
 });
 

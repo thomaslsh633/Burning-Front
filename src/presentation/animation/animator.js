@@ -1,24 +1,26 @@
 // Event player (D3-4, docs/ui-ux-plan.md §4.5): the store has already applied a command; the player shows its events one
 // after another so the map catches up — a unit walks hex by hex (Moved), a shot flies from shooter to target and bursts
 // on a hit (Fired), a destroyed unit fades where it stood (UnitDestroyed), a killed man stands until his ModelKilled
-// plays and then lies where he fell (the last FALLEN casualties are kept). Events without a duration take effect at once.
+// plays, falls (FALL ms, alongside the next events) and lies where he fell (the last FALLEN casualties are kept), a squad
+// works while its build / repair / clearing event plays (WORK, the worker in `by`). Events without a duration take effect at once.
 // It keeps a view of its own (where a moving unit is shown, units already removed from the state) and never decides an
 // outcome: every result comes from the event. Time comes in through step(ms); the page drives it with services/clock.
-const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0 }, FALLEN = 60;
+const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared'];
+const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0, ...Object.fromEntries(WORK.map(t => [t, 600])) }, FALLEN = 60, FALL = 300;
 
 /** → { push(events, before), step(ms), frame(), busy(), skip(), speed(n?) } */
 export function createAnimator() {
   let queue = [], at = 0, speed = 1;
   let held = {};     // unit id → hex it is shown on until its queued moves play
   let ghosts = {};   // unit id → the unit as it was, shown until its UnitDestroyed plays
-  let fallen = [];   // [{ unit (as it was), member, hex, facing }], oldest first
+  let fallen = [];   // [{ unit (as it was), member, hex, facing, k (0–1 through his fall) }], oldest first
   const movesLeft = id => queue.some(e => e.type === 'Moved' && e.unit === id);
 
   function finish(e) {   // the event's lasting effect on the view
     if (e.type === 'Moved') { held[e.unit] = e.to; if (!movesLeft(e.unit)) delete held[e.unit]; }
     if (e.type === 'UnitDestroyed') delete ghosts[e.unit];
     if (e.type === 'ModelKilled' && ghosts[e.unit]) ghosts[e.unit] = { ...ghosts[e.unit], members: ghosts[e.unit].members.map((m, i) => (i === e.member ? { ...m, hp: 0 } : m)) };
-    if (e.type === 'ModelKilled' && e.body) fallen = [...fallen, { unit: e.body, member: e.member, hex: e.hex, facing: e.facing }].slice(-FALLEN);
+    if (e.type === 'ModelKilled' && e.body) fallen = [...fallen, { unit: e.body, member: e.member, hex: e.hex, facing: e.facing, k: 0 }].slice(-FALLEN);
   }
 
   return {
@@ -43,13 +45,15 @@ export function createAnimator() {
     },
     step(ms) {
       at += ms * speed;
+      for (const f of fallen) if (f.k < 1) f.k = Math.min(1, f.k + (ms * speed) / FALL);
       while (queue.length && at >= MS[queue[0].type]) { at -= MS[queue[0].type]; finish(queue.shift()); }
       if (!queue.length) at = 0;
     },
     /**
      * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
      * shot { unit, target (id) | at (hex), k, hit, weapon? (id) } or null, standing { unit: [member index] } (killed, shown alive until
-     * their ModelKilled plays), fallen [{ unit, member, hex, facing }] (casualties where they fell), focus { hex } | { unit }: where the current event happens
+     * their ModelKilled plays), fallen [{ unit, member, hex, facing, k }] (casualties where they fell; k < 1 while falling),
+     * work { unit, k } or null (the squad working now), focus { hex } | { unit }: where the current event happens
      * (the camera follows it), or null.
      */
     frame() {
@@ -60,12 +64,13 @@ export function createAnimator() {
       const ghostList = Object.values(ghosts).map(u => ({ unit: u, alpha: e?.type === 'UnitDestroyed' && e.unit === u.id ? 1 - k : 1 }));
       let shot = null;
       if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0, ...(e.weapon ? { weapon: e.weapon } : {}) };
-      const focus = !e ? null : e.type === 'Moved' ? { hex: e.to } : e.type === 'Fired' ? (e.target ? { unit: e.target } : { hex: e.at ?? e.hex }) : { unit: e.unit };
-      return { pos, ghosts: ghostList, shot, standing, fallen, focus };
+      const work = WORK.includes(e?.type) ? { unit: e.by, k } : null;
+      const focus = !e ? null : e.type === 'Moved' ? { hex: e.to } : e.type === 'Fired' ? (e.target ? { unit: e.target } : { hex: e.at ?? e.hex }) : { unit: work?.unit ?? e.unit };
+      return { pos, ghosts: ghostList, shot, standing, fallen, work, focus };
     },
-    busy: () => queue.length > 0,
+    busy: () => queue.length > 0 || fallen.some(f => f.k < 1),
     /** Jump to the end: everything shown where the state has it. */
-    skip() { for (const e of queue) if (e.type === 'ModelKilled') finish(e); queue = []; at = 0; held = {}; ghosts = {}; },
+    skip() { for (const e of queue) if (e.type === 'ModelKilled') finish(e); for (const f of fallen) f.k = 1; queue = []; at = 0; held = {}; ghosts = {}; },
     speed(n) { if (n) speed = n; return speed; },
   };
 }

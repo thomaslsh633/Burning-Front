@@ -39,7 +39,8 @@ test('an engineer builds a fighting position: a half-HP site for 2 turns, then a
 
 test('a site shot to nothing is gone without a wreck', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 3) }]);
-  const a = run(state, data, { type: 'Build', side: 'blue', unit: 'u1', sbps: 'fighting_position_us', hex: H(4, 3) }).state;
+  const built = run(state, data, { type: 'Build', side: 'blue', unit: 'u1', sbps: 'fighting_position_us', hex: H(4, 3) }), a = built.state;
+  assert.equal(built.events.find(e => e.type === 'ConstructionStarted').by, 'u1', 'the builder');
   const dead = { ...a, units: { ...a.units, u2: { ...a.units.u2, members: [{ ...a.units.u2.members[0], hp: 0 }] } } };
   const { checkDeaths } = lifecycle;
   assert.equal(checkDeaths(dead, 'u2', data).state.units.u2, undefined);

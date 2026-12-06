@@ -11,6 +11,13 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2h: work and fall poses)
+- **Done:** ClearWreck / Rebuild / Build events carry the worker (`by`); the animator plays them 600 ms as `work`, and
+  the squad kneels in the `work` cycle. A casualty falls (2 `fall` frames over 300 ms, running alongside later events)
+  before lying `dead`; the board keeps drawing until every fall ends.
+- **Not yet:** sweep (no mine laying or sweeping in the rules), team-weapon crews (no team-weapon models), per-class
+  formations; ambient site work at turn start (builders near a site) is not shown.
+
 ## 2026-12-06 (D7-2k: Fallschirmjäger bandolier)
 - **Done:** `bandolier_fj` (strap round the neck, 12 pockets 70 × 50 × 26 mm placed on the bind-pose chest by ray) on
   both Fallschirmjäger squads via `squads` gear.

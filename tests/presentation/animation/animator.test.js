@@ -50,11 +50,27 @@ test('a killed man stands until his ModelKilled plays, then lies where he fell; 
   assert.deepEqual(a.frame().fallen, []);
   a.step(380);   // the shot lands: u2's man falls on u2's hex
   assert.deepEqual(a.frame().standing, { u3: [0] });
-  assert.deepEqual(a.frame().fallen, [{ unit: before.units.u2, member: 1, hex: H(5, 5), facing: 2 }]);
+  assert.deepEqual(a.frame().fallen, [{ unit: before.units.u2, member: 1, hex: H(5, 5), facing: 2, k: 0 }]);
   a.step(170);   // u3 steps, then its last man falls on the hex it reached and its ghost shows no one left
-  assert.deepEqual(a.frame().fallen.at(-1), { unit: before.units.u3, member: 0, hex: H(2, 1), facing: 1 });
+  assert.deepEqual(a.frame().fallen.at(-1), { unit: before.units.u3, member: 0, hex: H(2, 1), facing: 1, k: 0 });
+  assert.ok(Math.abs(a.frame().fallen[0].k - 170 / 300) < 1e-9, 'u2\'s man is still falling while u3 steps');
   assert.deepEqual(a.frame().ghosts[0].unit.members, [m(0)]);
   a.push([{ type: 'Fired', unit: 'u1', target: 'u2', hits: 1 }, { type: 'ModelKilled', unit: 'u2', member: 0 }], before);
   a.skip();
   assert.equal(a.frame().fallen.length, 3, 'skip lays down the casualties still queued');
+  assert.ok(a.frame().fallen.every(f => f.k === 1) && !a.busy(), 'skip ends every fall');
+});
+
+test('a fall plays out after the queue empties; work plays for its worker and the camera follows him', () => {
+  const a = createAnimator(), before = { units: { u2: { id: 'u2', pos: H(5, 5), facing: 2, members: [{ ebps: 'e', hp: 80 }] } } };
+  a.push([{ type: 'ModelKilled', unit: 'u2', member: 0 }], before);
+  a.step(0);
+  assert.ok(a.busy(), 'still falling');
+  a.step(300);
+  assert.ok(!a.busy() && a.frame().fallen[0].k === 1, 'lying');
+  a.push([{ type: 'WreckClearing', hex: H(4, 4), kind: 'vehicle', work: 1, of: 2, by: 'u1' }]);
+  a.step(300);
+  assert.deepEqual([a.frame().work, a.frame().focus], [{ unit: 'u1', k: 0.5 }, { unit: 'u1' }]);
+  a.step(300);
+  assert.equal(a.frame().work, null);
 });

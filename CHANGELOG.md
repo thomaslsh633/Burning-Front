@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — soldiers at work and falling (2026-12-06)
+- Engineers kneel at work on the map while they build, rebuild a building or clear a wreck.
+- A killed soldier now falls before he lies on the ground.
+
 ## rewrite — Fallschirmjäger bandolier (2026-12-06)
 - Fallschirmjäger and Fallschirmpioneers wear the paratroopers' ammunition bandolier: a band round the neck with six
   pockets down each side of the chest.

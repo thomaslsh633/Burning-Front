@@ -200,7 +200,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       models?.startFrame();   // soldier looks are baked within a budget per frame (D7-2h)
       for (const f of fx?.fallen ?? []) {   // casualties lie where they fell, under the living (D7-2h)
         const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
-        models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch });
+        models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch, fall: f.k });
       }
       for (const { u, at } of units) {
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
@@ -208,11 +208,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
-          // flinches as a hit lands on it and walks along a step
+          // flinches as a hit lands on it, walks along a step and kneels at work while it builds or clears
           const standing = fx?.standing?.[u.id], step = fx?.pos[u.id], shot = fx?.shot, grenade = data.units.weapon[shot?.weapon]?.category === 'grenade';
           const shown = standing ? { ...u, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;
           const act = shot?.unit === u.id ? (grenade ? { throw: shot.k } : { fire: true }) : shot?.target === u.id && shot.hit && shot.k > 0.75 ? { flinch: true }
-            : step?.k > 0 ? { move: step.k } : undefined;
+            : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k } : undefined;
           models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1) });
           ctx.globalAlpha = alpha;

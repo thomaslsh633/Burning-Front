@@ -208,7 +208,8 @@ per capturing faction, the squad blueprint it becomes, `min_capture_crew_size` (
 | Upkeep and population | captured equipment counts for its new owner from the next turn |
 | Later (optional) | dropped weapons picked up by squads, CoH3 `unequip_weapons_on_death` + `entity_inventory_ext`: only weapons from upgrades / weapon slots (LMGs, launchers), never team weapons or a unit's base armament (decided 2026-11-26) |
 
-Events: `CrewWiped`, `Abandoned`, `Recrewed`, `Captured`, `Wrecked`, `WreckClearing`, `WreckCleared`.
+Events: `CrewWiped`, `Abandoned`, `Recrewed`, `Captured`, `Wrecked`, `WreckClearing`, `WreckCleared` (these two, StructureRebuilding / Rebuilt and
+ConstructionStarted carry the working unit in `by`, so the map shows it at work).
 
 Built in D2-7 (`logic/lifecycle/crewing.js`, routes `Recrew`, `Abandon`, `ClearWreck`):
 - Recrew of team weapons, own or enemy: the squad's living men become crewmen of the capturing faction's blueprint (HP kept,

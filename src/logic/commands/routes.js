@@ -138,7 +138,7 @@ export const ROUTES = {
   ClearWreck: {
     unit: true,
     validate: (s, c, d) => lifecycle.validateClearWreck(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'ClearWreck'),
-    apply: (s, c, d) => chain(s, [x => terrain.clearWreck(x, d, c.hex), x => turn.spend(x, c.unit, { action: 1 })]),
+    apply: (s, c, d) => chain(s, [x => terrain.clearWreck(x, d, c.hex, c.unit), x => turn.spend(x, c.unit, { action: 1 })]),
   },
   /** { side, building, sbps, hex }: the new unit stands beside the building and acts at once (fresh budget, 2026-11-28). */
   Produce: {
@@ -182,7 +182,7 @@ export const ROUTES = {
     validate: (s, c, d) => build.validateRebuild(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Rebuild'),
     apply: (s, c, d) => chain(s, [
       x => economy.pay(x, x.units[c.unit].team, build.rebuildCost(x, d, c.structure)),
-      x => terrain.rebuildStructure(x, d, c.structure, build.rebuildOf(x, d, c.structure)),
+      x => terrain.rebuildStructure(x, d, c.structure, build.rebuildOf(x, d, c.structure), c.unit),
       x => turn.spend(x, c.unit, { action: 1 }),
     ]),
   },
@@ -216,7 +216,7 @@ export const ROUTES = {
     apply(s, c, d) {
       const u = s.units[c.unit];
       const born = spawnUnit(economy.pay(s, u.team, economy.priceOf(c.sbps, d)).state, { team: u.team, sbps: c.sbps, pos: c.hex, facing: u.facing }, d), site = born.id;
-      const out = chain(born.state, [x => lifecycle.startConstruction(x, site), x => combat.setMembers(x, site, build.siteMembers(x.units[site], d, false)),
+      const out = chain(born.state, [x => lifecycle.startConstruction(x, site, c.unit), x => combat.setMembers(x, site, build.siteMembers(x.units[site], d, false)),
         x => build.startSite(x, site, d), x => finishSite(x, d, site), x => turn.spend(x, c.unit, { action: 1 })]);
       return { state: out.state, events: [ev('UnitCreated', { unit: site, from: c.unit }), ...out.events] };
     },

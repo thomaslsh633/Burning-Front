@@ -23,7 +23,8 @@ const cached = (map, cap, k, make) => {
  * art: data/art (models, paints, figure …); makeCanvas(w, h) → a canvas (offscreen); units: data.units, to draw squads as
  * one figure per living member (D7-2h; without it only vehicle models). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha, act (a squad's poseOf act) }
- * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y).
+ * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y)
+ * (opts.fall: 0–1 through his fall, 1 lying).
  * Soldier looks are baked within a time budget per frame (`budget` ms by `now()`, at least one look a frame): startFrame()
  * opens a frame; a man whose new look is not baked yet keeps his last one (or waits, the first time), and pending() says
  * another frame is needed to finish them.
@@ -91,8 +92,8 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       if (!busts.has(k)) { const { M, head } = figureMesh(f); busts.set(k, bakeBust(M, head, makeCanvas)); }
       return busts.get(k);
     },
-    drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1 }) {
-      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction);
+    drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
+      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall);
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
     },
   };

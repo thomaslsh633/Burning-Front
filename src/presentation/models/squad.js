@@ -60,8 +60,9 @@ export function memberWeapons(unit, units) {
 /**
  * Poses to try, best first, from the unit's state and what it is doing now (act: { fire: true } while its shot flies,
  * { throw: k } while its grenade flies (the thrower: squadFigures), { move: k } along a step, { flinch: true } as a hit
- * lands on it): firing men aim (kneeling when suppressed, prone when pinned), moving men walk (run when retreating), hit
- * men flinch, pinned men lie in cover, suppressed men crouch, the rest stand ready. A figure takes the first pose its
+ * lands on it, { work: k } while it builds, repairs or clears): firing men aim (kneeling when suppressed, prone when
+ * pinned), moving men walk (run when retreating), hit men flinch, working men kneel at work, pinned men lie in cover,
+ * suppressed men crouch, the rest stand ready. A figure takes the first pose its
  * weapon class has a hold for.
  */
 export function poseOf(unit, act = {}) {
@@ -70,6 +71,7 @@ export function poseOf(unit, act = {}) {
   if (act.fire) return [...(m === 'PINNED' ? ['aim-prone'] : m === 'SUPPRESSED' ? ['aim-kneel'] : ['aim-stand', 'hip-fire']), ...rest];
   if (act.move !== undefined) return [...(m === 'RETREATING' ? ['run'] : []), 'walk', ...rest];
   if (act.flinch && m !== 'PINNED') return ['flinch', ...rest];
+  if (act.work !== undefined) return ['work', ...rest];
   return rest;
 }
 
@@ -95,7 +97,7 @@ export function squadFigures(unit, units, art, faction, act = {}) {
   const thrower = act.throw !== undefined ? living.find(i => i > 0) ?? living[0] : -1;
   const lookout = !Object.keys(act).length && unit.fsm.morale === 'NORMAL' && hash(unit.id, 7) < LOOKOUT && new RegExp(art.infantry.leader).test(unit.members[0].ebps) ? 0 : -1;
   return living.map(i => {
-    const dress = dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), t = i === thrower ? act.throw : act.move;
+    const dress = dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), t = i === thrower ? act.throw : act.move ?? act.work;
     const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
     const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
     const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
@@ -103,10 +105,15 @@ export function squadFigures(unit, units, art, faction, act = {}) {
   });
 }
 
-/** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
-export function casualtyFigure(unit, i, art, faction) {
+/**
+ * The casualty of member i where he fell: his slot and dress, unarmed, falling (k 0–1 through the `fall` frames) and then
+ * in his variant of the `dead` pose (k 1); null if he is no soldier.
+ */
+export function casualtyFigure(unit, i, art, faction, k = 1) {
   const worn = soldierFor(art.infantry, faction, unit.members[i].ebps), dress = worn && dressOf(art, unit, worn);
-  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
+  const n = art.poses.poses.fall.frames.length, pose = k < 1 ? 'fall' : 'dead';
+  return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose,
+    variant: variantOf(art.poses, pose, 'L', unit, i), frame: k < 1 ? Math.floor(k * n) : 0 };
 }
 
 /**

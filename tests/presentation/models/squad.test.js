@@ -42,6 +42,12 @@ test('poseOf: firing men aim, moving men walk, pinned lie in cover, suppressed c
   assert.deepEqual(poseOf(as('RETREATING'), { move: 0.3 }), ['run', 'walk', 'ready']);
   assert.deepEqual(poseOf(u, { flinch: true }), ['flinch', 'ready']);
   assert.deepEqual(poseOf(as('PINNED'), { flinch: true }), ['prone-cover'], 'pinned men are already down');
+  assert.deepEqual(poseOf(u, { work: 0.2 }), ['work', 'ready']);
+});
+
+test('squadFigures: a working squad kneels at work, every man through the cycle with the work', () => {
+  const t = squadFigures(rifles(), data.units, data.art, 'american', { work: 0.6 });
+  assert.ok(t.every(f => f.pose === 'work' && f.frame === 1));
 });
 
 test('squadFigures: while the squad throws, one man (not the leader) goes through the throw unarmed; at rest some leaders use binoculars', () => {
@@ -72,6 +78,7 @@ test('casualtyFigure: the fallen man in his slot, dressed, unarmed, in the dead 
   const u = kill(rifles(), 2), f = casualtyFigure(u, 2, data.art, 'american');
   assert.deepEqual([f.slot, f.outfit, f.model, f.pose], [formation(6, u.id)[2], 'us_m41', null, 'dead']);
   assert.ok(variantsOf(data.art.poses, 'dead', 'L').includes(f.variant));
+  assert.deepEqual([0, 0.4, 0.6, 1].map(k => { const g = casualtyFigure(u, 2, data.art, 'american', k); return `${g.pose}${g.frame}`; }), ['fall0', 'fall0', 'fall1', 'dead0'], 'falls first');
 });
 
 test('squadFigures: a rifle squad that loses a man shows one figure fewer, the others keep their slots', () => {

@@ -105,27 +105,27 @@ export function placeWreck(state, data, h, kind) {
   return { state: next, events: [ev('WreckPlaced', { hex: { ...h }, kind })] };
 }
 
-/** One turn of clearing work on a wreck; gone after its clear_turns (data). → { state, events, cleared } */
-export function clearWreck(state, data, h) {
+/** One turn of clearing work on a wreck by unit `by`; gone after its clear_turns (data). → { state, events, cleared } */
+export function clearWreck(state, data, h, by) {
   const k = key(h), ch = state.map.changes.hexes[k] || {};
   if (!ch.wreck) return { state, events: [], cleared: false };
   const need = data.rules.terrain.wrecks[ch.wreck.kind].clear_turns ?? 1, work = (ch.wreck.work ?? 0) + 1;
   if (work >= need) {
     const { wreck, ...rest } = ch;
-    return { state: withChanges(state, c => ({ ...c, hexes: { ...c.hexes, [k]: rest } })), events: [ev('WreckCleared', { hex: { ...h }, kind: wreck.kind })], cleared: true };
+    return { state: withChanges(state, c => ({ ...c, hexes: { ...c.hexes, [k]: rest } })), events: [ev('WreckCleared', { hex: { ...h }, kind: wreck.kind, by })], cleared: true };
   }
   return { state: withChanges(state, c => ({ ...c, hexes: { ...c.hexes, [k]: { ...ch, wreck: { ...ch.wreck, work } } } })),
-    events: [ev('WreckClearing', { hex: { ...h }, kind: ch.wreck.kind, work, of: need })], cleared: false };
+    events: [ev('WreckClearing', { hex: { ...h }, kind: ch.wreck.kind, work, of: need, by })], cleared: false };
 }
 
 /**
  * One turn of rebuilding work on a collapsed building whose kind can be rebuilt (the HQ): it stands again after its
- * rebuild.turns at rebuild.hp_share of its HP. → { state, events, done }
+ * rebuild.turns at rebuild.hp_share of its HP; by: the working unit. → { state, events, done }
  */
-export function rebuildStructure(state, data, id, r = data.rules.terrain.structures[mapOf(state, data).structures[id].kind].rebuild) {
+export function rebuildStructure(state, data, id, r = data.rules.terrain.structures[mapOf(state, data).structures[id].kind].rebuild, by) {
   const s = mapOf(state, data).structures[id], ch = state.map.changes.structures[id];
   const work = (ch.work ?? 0) + 1, done = work >= r.turns;
   const next = done ? { hp: Math.round(data.rules.terrain.structures[s.kind].hp * r.hp_share) } : { ...ch, work };
   return { state: withChanges(state, c => ({ ...c, structures: { ...c.structures, [id]: next } })), done,
-    events: [ev(done ? 'StructureRebuilt' : 'StructureRebuilding', { feature: id, kind: s.kind, work, of: r.turns })] };
+    events: [ev(done ? 'StructureRebuilt' : 'StructureRebuilding', { feature: id, kind: s.kind, work, of: r.turns, by })] };
 }

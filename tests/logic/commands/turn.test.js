@@ -208,6 +208,7 @@ test('ClearWreck: an engineer clears a vehicle wreck in two turns of work', () =
   const own = endTurn(endTurn(one.state, data).state, data).state;
   const two = run(own, data, { type: 'ClearWreck', side: 'blue', unit: 'u1', hex: H(4, 4) });
   assert.ok(types(two.events).includes('WreckCleared'));
+  assert.deepEqual([...one.events, ...two.events].filter(e => e.type.startsWith('Wreck')).map(e => e.by), ['u1', 'u1'], 'the worker (the map shows him working)');
   assert.equal(two.state.map.changes.hexes['4,4'].wreck, undefined);
 });
 
@@ -310,6 +311,7 @@ test('Rebuild: an engineer rebuilds its destroyed HQ on the footprint (paid once
   const two = run(own, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'hq' });
   assert.equal(two.state.teams.blue.resources.manpower, own.teams.blue.resources.manpower, 'paid only when work starts');
   assert.ok(types(two.events).includes('StructureRebuilt'));
+  assert.equal(two.events.find(e => e.type === 'StructureRebuilt').by, 'u1', 'the worker');
   assert.equal(two.state.map.changes.structures.hq.hp, 1000);
 });
 

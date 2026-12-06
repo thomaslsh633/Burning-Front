@@ -68,10 +68,10 @@ export function killGarrison(state, data, unitIds) {
   return { state: s, events };
 }
 
-/** A structure placed by a builder becomes a site (it keeps its team). */
-export function startConstruction(state, unitId) {
+/** A structure placed by builder `by` becomes a site (it keeps its team). */
+export function startConstruction(state, unitId, by) {
   const t = transition(LIFE, state.units[unitId], 'CONSTRUCTING');
-  return { state: putUnit(state, t.unit), events: [ev('ConstructionStarted', { unit: unitId }), ...t.events] };
+  return { state: putUnit(state, t.unit), events: [ev('ConstructionStarted', { unit: unitId, by }), ...t.events] };
 }
 
 /** The site's work is done: the structure is ACTIVE from its side's next turn. */

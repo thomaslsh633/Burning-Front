@@ -29,9 +29,9 @@
 - squads (`squad.js`, D7-2h): `formation(n, seed)` slots by squad size (pair, triangle / echelon, diamond / box, wedge /
   staggered line; seeded spacing, turn, jitter, men kept 0.8 m apart), `memberWeapons(unit, units)` the weapon each member
   carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit, act)` poses to try from morale and
-  what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit; one man throws a
+  what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit, kneel at work; one man throws a
   grenade, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
-  draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction)` a fallen man
+  draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1)` a fallen man (`fall` frames while k < 1, then `dead`)
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
