@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the Pak 38 gets its own model (2026-12-06)
+- The Afrika Korps 5 cm Pak 38 is now drawn as itself: a curved double shield, pressed disc wheels, light trails and
+  the long thin barrel with a small muzzle brake. It used to be a scaled-down Pak 40. Its crew lift the low trails
+  with bent knees.
+
 ## rewrite — no ammunition belts on the machine guns (2026-12-06)
 - The machine guns no longer show a belt of linked rounds running into the gun (M1919, Vickers, M2HB, MG 42, MG 34);
   their ammunition boxes stay.

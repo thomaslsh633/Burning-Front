@@ -480,6 +480,38 @@ function lg40(paint, o = {}) {
   elevate(M, t0, th, [0, 0, .66]);
   return M;
 }
+// ---------- 5 cm Pak 38 — built from published dimensions, no drawing traced: 4.75 m long, 1.85 m wide, shield top 1.05 m;
+//   pressed disc wheels R .37 on ±.78, axle Z .37; spaced double shield curved round the front (top view), leaning back,
+//   outer top corners cut, a slot for the barrel; lower apron slung forward; trunnion (−.25, .82); L/60 barrel 3.0 m from
+//   the breech ring (X −.70) with its double-baffle muzzle brake to X 2.25; light split trails 2.15 m ----------
+function pak38(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .40 : o.spread, th = o.elev == null ? 0 : o.elev;
+  for (const sy of [-1, 1]) discWheel(M, K, 0, sy * .78, .37, .37, .12, sy, 6, .05);
+  L('y', [0, -.72, .37], [[0, 0], [0, .04], [1.44, .04], [1.44, 0]], 10, K.dark);                                  // axle
+  M.box(-.40, .20, -.25, .25, .32, .52, K.hull); for (const sy of [-1, 1]) M.box(-.42, -.08, sy * .14 - .03, sy * .14 + .03, .50, .86, K.hull);   // carriage, trunnion cheeks
+  // shield: strips along an arc (radius 1.5, front at X .32), leaning back .25 per metre of height, top Z 1.05 cut to .93 at the edge
+  const sx = (y, z, back) => .32 - (1.5 - Math.sqrt(1.5 * 1.5 - y * y)) - (z - .42) * .25 - back, top = y => (Math.abs(y) < .66 ? 1.05 : 1.05 - (Math.abs(y) - .66) * .63);
+  const Y = [.05, .20, .35, .50, .66, .85];
+  for (const sy of [-1, 1]) for (const back of [0, .03]) for (let i = 0; i + 1 < Y.length; i++) {
+    const [a, b] = [Y[i] * sy, Y[i + 1] * sy];
+    slab(M, [[sx(a, .42, back), a, .42], [sx(b, .42, back), b, .42], [sx(b, top(b), back), b, top(b)], [sx(a, top(a), back), a, top(a)]], [-.008, 0, 0], K.hull);
+  }
+  for (const sy of [-1, 1]) M.box(.04, .18, sy * .50 - .025, sy * .50 + .025, .34, .46, K.dark);                    // shield brackets
+  slab(M, [[sx(.30, .92, -.004), .30, .92], [sx(.44, .92, -.004), .44, .92], [sx(.44, .98, -.004), .44, .98], [sx(.30, .98, -.004), .30, .98]], [.004, 0, 0], K.black);   // sight window (left)
+  slab(M, [[.30, -.60, .42], [.30, .60, .42], [.40, .60, .14], [.40, -.60, .14]], [-.010, 0, -.005], K.hull);       // lower apron, slung forward
+  trails(M, K, -.30, .18, .40, 2.15, .22, .15, .11, .11, 1.85, .30, .17, sp, null);
+  const t0 = M.M.length;
+  // gun group about the trunnion (local X = drawing X + .25)
+  M.box(-.45, -.20, -.10, .10, -.10, .10, K.gun);                                                                    // breech ring (X −.70 … −.45)
+  L('x', [-.20, 0, 0], [[0, 0], [0, .065], [.40, .060], [.42, .048], [2.48, .040], [2.50, .040], [2.50, 0]], 16, K.gun);   // L/60 tube
+  L('x', [2.30, 0, 0], [[0, 0], [0, .045], [.02, .058], [.07, .058], [.08, .038], [.11, .038], [.12, .058], [.18, .058], [.20, .045], [.20, 0]], 14, K.gun); bore(M, K, 2.50, 0, 0, .05);   // double-baffle brake
+  M.box(-.15, 1.00, -.08, .08, -.14, -.05, K.hull); for (const sy of [-1, 1]) L('x', [-.10, sy * .045, -.10], [[0, 0], [0, .035], [1.05, .035], [1.05, 0]], 10, K.dark);   // cradle, recoil cylinders
+  M.box(-.40, -.12, .13, .20, .00, .20, K.dark); M.box(-.125, -.115, .14, .19, .12, .18, K.glass);                    // sight (left)
+  L('y', [-.30, .16, -.12], [[0, 0], [0, .09], [.02, .09], [.02, 0]], 14, K.dark); L('y', [-.32, -.16, -.12], [[0, 0], [0, .08], [-.02, .08], [-.02, 0]], 14, K.dark);   // handwheels
+  elevate(M, t0, th, [-.25, 0, .82]);
+  return M;
+}
 // ---------- 7.5 cm Pak 40 — J. L. Rue side (119.4 px/m from its foot scale: 6.27 m, shield 1.26) + 4-view / 5-view + photos ----------
 // spoked wheels R .40 on ±.81, axle Z .40; shield: two spaced plates (outer + inner, 30 mm apart) meeting in a V that points FORWARD (top view),
 //   crease X .30 at the bottom, outer edges swept back .40, leaning back .22 to the top Z 1.25, outer top corners chamfered, ±.05 slot for the gun,
@@ -710,4 +742,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18 };

@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Pak 38 model)
+- **Done:** `pak38` builder (published dimensions, no drawing traced: 4.75 m long, 1.85 m wide, shield top 1.05 m,
+  disc wheels R .37 on ±.78, spaced double shield curved round the front, L/60 barrel 3.0 m with a double-baffle
+  brake, split trails 2.15 m); model `pak38` with `at_gun_50mm_pak_38_ak` off `pak40`; trail grips at .6 m, so its
+  movers use `lift-trail`. The gunScale test now uses the British 81 mm mortar.
+- **Next:** Pak 43 (on the Flak 36), then Cannone da 105, British mortars, 6-pdr.
+
 ## 2026-12-06 (no ammunition belts)
 - **Done (user: "remove link-ammunition representation"):** the brass belt meshes are gone from `m1919`, `vickers`,
   `m2hb` and `lafette34` (MG 42 / MG 34); the ammunition boxes stay. The mortar bomb and the Bofors clip are not belts
