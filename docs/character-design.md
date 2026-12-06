@@ -270,4 +270,5 @@ Special squad types are told apart on the map by a mark colour on the helmet or 
   (Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers and panzerpioneers), helmet nets
   (paratroopers, SSF, snipers, SSB), and smocks printed from camouflage pattern images (`data/art/patterns.json`: Heer
   splinter 31, splinter with rain, tan marsh, telo mimetico, Denison; list in `docs/squad-colour-plan.md` §6). Each
-  pattern keeps its source, author and licence.
+  pattern keeps its source, author and licence. Every soldier wears his army's webbing (outfit `kit`): US M1923 belt
+  pockets, German K98 pouches, British 37 pattern basic pouches.

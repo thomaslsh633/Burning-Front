@@ -71,10 +71,13 @@ test('uniform sleeves (import --fit): each cuff reaches the wrist joint, is cent
   }
 });
 
-test('gear: a kit adds its parts, back loads sit on the uniform\'s back, an unknown item fails', () => {
+test('gear: a kit adds its parts, an outfit adds its webbing, back loads sit on the uniform\'s back, an unknown item fails', () => {
   const flat = { ...look, build: {} }, bare = dressedMesh(fig, flat, wardrobe, 'us_m41'), tris = M => M.P.length / 9;
   assert.ok(tris(dressedMesh(fig, flat, wardrobe, 'us_m41', { kit: ['pack', 'satchel'] })) - tris(bare) > 500);
   assert.throws(() => dressedMesh(fig, flat, wardrobe, 'us_m41', { kit: ['nope'] }), /no gear nope/);
+  const noWeb = { ...wardrobe, outfits: { ...wardrobe.outfits, us_m41: { ...wardrobe.outfits.us_m41, kit: [] } } };
+  assert.ok(tris(dressedMesh(fig, flat, wardrobe, 'us_m41')) - tris(dressedMesh(fig, flat, noWeb, 'us_m41')) > 300, 'the outfit\'s own webbing is worn without a class kit');
+  for (const [id, o] of Object.entries(wardrobe.outfits)) for (const g of o.kit ?? []) assert.ok(wardrobe.gear[g], `${id}: ${g}`);
   const uni = fig.meshes.filter(m => m.zones !== undefined), sp = fig.bones.find(b => b.name === 'spine_03');
   for (const id of ['pack', 'radio', 'rocket_bag']) {
     const pl = wardrobe.gear[id][0], sh = wardrobe.parts[pl.part].shapes[0];

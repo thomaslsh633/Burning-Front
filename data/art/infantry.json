@@ -77,8 +77,8 @@
     },
     "artillery_observers_us": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "observers: the whole helmet in grey"
+      "on": "band",
+      "from": "observers: grey band on the faction helmet"
     },
     "engineer_us": {
       "tone": "brick",
@@ -122,13 +122,13 @@
     },
     "sniper_us": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "recon: sniper's hood"
+      "on": "band",
+      "from": "recon: sniper: grey band on the faction helmet"
     },
     "ssb_sniper_africa_us": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "recon: sniper's hood"
+      "on": "band",
+      "from": "recon: sniper: grey band on the faction helmet"
     },
     "bazooka_team_us": {
       "tone": "ochre",
@@ -182,8 +182,8 @@
     },
     "sniper_ger": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "recon: sniper's hood"
+      "on": "band",
+      "from": "recon: sniper: grey band on the faction helmet"
     },
     "panzergrenadier_tankhunter_specialist_ger": {
       "tone": "ochre",
@@ -272,13 +272,13 @@
     },
     "sniper_africa_uk": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "recon: sniper's hood"
+      "on": "band",
+      "from": "recon: sniper: grey band on the faction helmet"
     },
     "ssb_sniper_africa_uk": {
       "tone": "grey",
-      "on": "helmet",
-      "from": "recon: sniper's hood"
+      "on": "band",
+      "from": "recon: sniper: grey band on the faction helmet"
     }
   },
   "mark_palette": {

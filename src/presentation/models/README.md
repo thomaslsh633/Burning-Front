@@ -46,6 +46,7 @@
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside
 - patterns: `Mesh.tri(…, uv)` stores per-triangle uv in metres (`Mesh.UV`); a material's `tex` { w, h, sx, sy, idx, pal } is sampled in `renderMesh` with mirrored repeat and scales the vertex colour by pal / 200
 - gear parts: a shape takes the outfit's `paint`, or a fixed `colour` (goggle glass) and its own `spec`
+- outfit `kit`: the outfit's own webbing (belt pouches, basic pouches), worn before the class kit
 - per-squad looks: `data/art/infantry.json` `squads` { outfit, gear, net } (camouflage smock, goggles, helmet net), applied to every figure of the squad and to its portrait
 - `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `variantsOf(poses, name, cls)`; `weaponFor(table, id)`, `addWeapon(M, table, model, { R, h }, k)`
 

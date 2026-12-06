@@ -11,6 +11,13 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2k: faction helmets; webbing)
+- **Done:** user: no white-toned helmets, faction-coloured ones; then the next step. Whole-helmet marks (snipers,
+  observers) are bands now. Outfit `kit` (webbing every wearer carries): US M1923 belt pockets, German K98 3-cell
+  pouches (also DAK), British 37 pattern basic pouches; real sizes, placed on the bind-pose uniform by ray (scratch
+  script). test32 load 1.07 s (was 0.9 s), frames within budget.
+- **Next:** squad harnesses (FJ bandolier), the rest of D7-2h (team-weapon crews, work / sweep / fall poses).
+
 ## 2026-12-06 (D7-2k: no green marks; military colour codes)
 - **Done:** user: khaki, brown or grey from military colour codes instead of the light / dark green on Allied helmets.
   `green` tone → `grey` (BS 381C 626 Camouflage grey / 499 Service brown); chalk light = BS 4800 22-B-15 Pearl grey,

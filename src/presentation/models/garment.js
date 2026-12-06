@@ -35,7 +35,7 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
 /**
  * The figure dressed in outfit `id` of `wardrobe` (data/art/outfits.json: garments { zones, drop }, outfits { wear:
  * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
- * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
+ * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }, outfit.kit: gear every wearer carries (webbing)); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
  * kit: gear ids of wardrobe.gear to carry (gear.js); cap: a headgear shape worn instead of the outfit's helmet, in the outfit's
  * paint.cap (soldierFor in infantry.js gives both); mark: the squad type's mark { light, deep, on: 'helmet' | 'band' }
  * (data/art/infantry.json marks and mark_palette): the whole helmet or cap, or the shape's `band` segments of it, and
@@ -76,7 +76,7 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap,
   }
   const hat = cap ? { shape: cap, colour: outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear;
   if (hat) addHeadgear(M, fig, wardrobe, hat, G, k, mark, net && texOf(pattern('net')));
-  for (const g of kit) addGear(M, fig, wardrobe, outfit, g, G, k);
+  for (const g of [...(outfit.kit ?? []), ...kit]) addGear(M, fig, wardrobe, outfit, g, G, k);   // the outfit's own webbing, then the class kit
   return M;
 }
 

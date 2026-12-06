@@ -82,10 +82,10 @@ the faction's helmet colour; `on: helmet` paints the whole helmet or cap. Both a
 
 | Faction | Whole helmet | Band |
 | --- | --- | --- |
-| US | grey: artillery observers, snipers ×2 | chalk: captains, Brazilian lieutenant; brick: engineers, assault engineers; sand: paratroopers, pathfinders; tan: Rangers, SSF ×2; grey: scouts; ochre: bazooka teams ×2, Brazilians |
-| Wehrmacht | grey: sniper | chalk: coastal officer; brick: pioneers, Sturmpioneers, Guastatori; tan: stormtroopers, panzergrenadiers; ochre: tank hunters; sand: Fallschirmjäger, Fallschirmpioneers |
+| US | — | grey: artillery observers, snipers ×2; chalk: captains, Brazilian lieutenant; brick: engineers, assault engineers; sand: paratroopers, pathfinders; tan: Rangers, SSF ×2; grey: scouts; ochre: bazooka teams ×2, Brazilians |
+| Wehrmacht | — | grey: sniper; chalk: coastal officer; brick: pioneers, Sturmpioneers, Guastatori; tan: stormtroopers, panzergrenadiers; ochre: tank hunters; sand: Fallschirmjäger, Fallschirmpioneers |
 | Afrikakorps | — | brick: Guastatori, panzerpioneers; tan: assault panzergrenadiers; ochre: panzerjäger; sand: Folgore |
-| British | grey (service brown on khaki drill): snipers ×2 | chalk: officers; brick: sappers ×2, Polish lancers; ochre: Guards ×2; tan: commandos ×2, SSB; sand: SAS |
+| British | — | grey (service brown on khaki drill): snipers ×2; chalk: officers; brick: sappers ×2, Polish lancers; ochre: Guards ×2; tan: commandos ×2, SSB; sand: SAS |
 
 No mark:
 - line squads;
@@ -97,7 +97,8 @@ No mark:
 ## 5. Helmet or band: why
 
 - **Whole helmet only in tones far from skin.** A whole helmet in brick, tan, ochre, sand or chalk reads as a bare
-  head; those tones are bands. Only grey (service brown on light kit) is worn as a whole helmet. The test requires a whole-helmet tone to be ≥ 20 ΔE from every skin
+  head, and a whole grey helmet read as white (user 2026-12-06: no white-toned helmets, keep the faction colour). Every
+  mark is a band now; `on: helmet` stays in the code but no squad uses it. The test requires a whole-helmet tone to be ≥ 20 ΔE from every skin
   tone in `body.json`.
 - **Bands sit on the middle of the dome.** The map camera looks down at 35°, so a band low on the dome hardly shows.
   The bands are M1 segments 5–10, M40 and Brodie 5–9, cap 3–5. They read at the closest zoom and faintly at the
@@ -131,7 +132,14 @@ In the game (D7-2k, `data/art/infantry.json` `squads`):
   - Erbsenmuster: Waffen-SS only, which no faction has;
   - panel 3 (Heer marsh 43) and panel 6 (Leibermuster): no squad needs them yet.
 
-Still to do: web gear / harness parts.
+- **Webbing per outfit** (`outfits.json` outfit `kit`, worn by every soldier in it):
+  - US: M1923 cartridge belt, eight pockets (`belt_us`);
+  - German and DAK: black leather three-cell K98 pouches each side of the buckle (`belt_wh`);
+  - British: 1937 pattern basic pouches on the chest (`webbing_37`).
+
+  Positions are measured by rays on the bind-pose uniform (a scratch script; values in the data).
+
+Still to do: squad harnesses (e.g. the Fallschirmjäger bandolier).
 
 ## 7. User answers (2026-12-06)
 
@@ -143,3 +151,5 @@ Still to do: web gear / harness parts.
    of WWII camouflage patterns (§1). Goggles in more detail; camouflage printed from pattern images (§6).
 5. Third answer of 2026-12-06: no light or dark green on helmets; khaki, brown or grey from military colour codes
    instead (the `grey` tone; codes in §3).
+6. Fourth answer of 2026-12-06: no white-toned helmets; helmets keep the faction colour (snipers and observers wear
+   the grey as a band).

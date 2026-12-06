@@ -108,6 +108,13 @@
             "additionalProperties": {
               "$ref": "#/$defs/Hex"
             }
+          },
+          "kit": {
+            "type": "array",
+            "description": "gear ids every wearer of this outfit carries (its webbing), before the class kit",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false,

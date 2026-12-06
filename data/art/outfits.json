@@ -798,7 +798,10 @@
         "metal": "#4B4C3C",
         "wood": "#5A4430",
         "cap": "#545A3A"
-      }
+      },
+      "kit": [
+        "belt_us"
+      ]
     },
     "wh_m40": {
       "name": "Wehrmacht field-grey tunic, breeches, black jackboots",
@@ -840,7 +843,10 @@
         "metal": "#3A3B37",
         "wood": "#5A4430",
         "cap": "#5E6355"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "uk_bd": {
       "name": "British battledress: blouse and trousers of one khaki serge, web anklets, black boots",
@@ -896,7 +902,10 @@
         "metal": "#4C4C3E",
         "wood": "#5A4430",
         "cap": "#605B44"
-      }
+      },
+      "kit": [
+        "webbing_37"
+      ]
     },
     "uk_kd": {
       "name": "British khaki drill (desert): KD tunic, trousers, puttees",
@@ -952,7 +961,10 @@
         "metal": "#4C4C3E",
         "wood": "#5A4430",
         "cap": "#BFA676"
-      }
+      },
+      "kit": [
+        "webbing_37"
+      ]
     },
     "dak_tropical": {
       "name": "Afrikakorps tropical: faded olive tunic, tan trousers, canvas-and-leather lace boots, sand M40",
@@ -1008,7 +1020,10 @@
         "metal": "#4A4A3C",
         "wood": "#5A4430",
         "cap": "#746C48"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "partisan": {
       "name": "partisan / resistance: dark civilian jacket, grey trousers, boots, cap",
@@ -1092,7 +1107,10 @@
         "metal": "#3A3B37",
         "wood": "#5A4430",
         "cap": "#5E6355"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "wh_fj_splinter": {
       "name": "Fallschirmjäger smock in splinter with rain strokes over the field-grey uniform",
@@ -1134,7 +1152,10 @@
         "metal": "#3A3B37",
         "wood": "#5A4430",
         "cap": "#5E6355"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "wh_fj_marsh": {
       "name": "Fallschirmjäger smock in the tan marsh pattern over the field-grey uniform",
@@ -1176,7 +1197,10 @@
         "metal": "#3A3B37",
         "wood": "#5A4430",
         "cap": "#5E6355"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "wh_telo": {
       "name": "Italian telo mimetico smock over the field-grey uniform",
@@ -1218,7 +1242,10 @@
         "metal": "#3A3B37",
         "wood": "#5A4430",
         "cap": "#5E6355"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "dak_telo": {
       "name": "Italian telo mimetico smock over the tropical uniform",
@@ -1274,7 +1301,10 @@
         "metal": "#4A4A3C",
         "wood": "#5A4430",
         "cap": "#746C48"
-      }
+      },
+      "kit": [
+        "belt_wh"
+      ]
     },
     "uk_denison": {
       "name": "Denison smock over khaki drill",
@@ -1330,7 +1360,10 @@
         "metal": "#4C4C3E",
         "wood": "#5A4430",
         "cap": "#BFA676"
-      }
+      },
+      "kit": [
+        "webbing_37"
+      ]
     }
   },
   "gear": {
@@ -1537,6 +1570,236 @@
           0,
           0,
           0
+        ]
+      }
+    ],
+    "belt_us": [
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.131,
+          0.055,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          20
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.114,
+          0.13,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          44
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.051,
+          0.177,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          68
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          -0.027,
+          0.186,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          92
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.128,
+          -0.054,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -20
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.115,
+          -0.132,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -44
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          0.05,
+          -0.175,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -68
+        ]
+      },
+      {
+        "part": "pouch_m1923",
+        "bone": "spine_01",
+        "at": [
+          -0.027,
+          -0.184,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -92
+        ]
+      }
+    ],
+    "belt_wh": [
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.132,
+          0.062,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          22
+        ]
+      },
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.112,
+          0.138,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          46
+        ]
+      },
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.045,
+          0.181,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          70
+        ]
+      },
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.131,
+          -0.061,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -22
+        ]
+      },
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.114,
+          -0.14,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -46
+        ]
+      },
+      {
+        "part": "pouch_k98",
+        "bone": "spine_01",
+        "at": [
+          0.044,
+          -0.179,
+          0.065
+        ],
+        "rot": [
+          0,
+          0,
+          -70
+        ]
+      }
+    ],
+    "webbing_37": [
+      {
+        "part": "pouch_37",
+        "bone": "spine_02",
+        "at": [
+          0.126,
+          0.091,
+          0.093
+        ],
+        "rot": [
+          0,
+          0,
+          30
+        ]
+      },
+      {
+        "part": "pouch_37",
+        "bone": "spine_02",
+        "at": [
+          0.124,
+          -0.09,
+          0.093
+        ],
+        "rot": [
+          0,
+          0,
+          -30
         ]
       }
     ]
@@ -2359,6 +2622,140 @@
           ],
           "paint": "web",
           "shade": 0.45
+        }
+      ]
+    },
+    "pouch_m1923": {
+      "source": "US M1923 cartridge belt pocket: two 8-round clips, about 2.5 × 3.5 × 1.25 in (64 × 89 × 32 mm), lift-the-dot flap; belt height from the uniform's belt zone",
+      "shapes": [
+        {
+          "box": [
+            0.032,
+            0.06,
+            0.075
+          ],
+          "round": 0.006,
+          "paint": "web"
+        },
+        {
+          "box": [
+            0.035,
+            0.063,
+            0.026
+          ],
+          "round": 0.005,
+          "at": [
+            0.001,
+            0,
+            0.026
+          ],
+          "paint": "web",
+          "shade": 0.88
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.002
+            ],
+            [
+              0.004,
+              0.002
+            ],
+            [
+              0.004,
+              -0.002
+            ],
+            [
+              0,
+              -0.002
+            ]
+          ],
+          "rot": [
+            0,
+            90,
+            0
+          ],
+          "at": [
+            0.019,
+            0,
+            0.018
+          ],
+          "paint": "metal",
+          "shade": 1.3
+        }
+      ]
+    },
+    "pouch_k98": {
+      "source": "German Patronentasche 33/40 cell: one of three 10-round cells, each about 65 × 90 × 40 mm, black leather with a strap-and-stud flap",
+      "shapes": [
+        {
+          "box": [
+            0.038,
+            0.062,
+            0.085
+          ],
+          "round": 0.008,
+          "paint": "web"
+        },
+        {
+          "box": [
+            0.042,
+            0.064,
+            0.03
+          ],
+          "round": 0.008,
+          "at": [
+            0.001,
+            0,
+            0.03
+          ],
+          "paint": "web",
+          "shade": 1.15
+        },
+        {
+          "box": [
+            0.006,
+            0.012,
+            0.045
+          ],
+          "round": 0.002,
+          "at": [
+            0.022,
+            0,
+            0
+          ],
+          "paint": "web",
+          "shade": 1.3
+        }
+      ]
+    },
+    "pouch_37": {
+      "source": "British 1937 pattern basic pouch: 7.5 × 6 × 2.5 in (190 × 150 × 65 mm), worn on the chest from the belt to the braces, flap with a press stud",
+      "shapes": [
+        {
+          "box": [
+            0.06,
+            0.145,
+            0.185
+          ],
+          "round": 0.012,
+          "paint": "web"
+        },
+        {
+          "box": [
+            0.064,
+            0.149,
+            0.06
+          ],
+          "round": 0.01,
+          "at": [
+            0.001,
+            0,
+            0.065
+          ],
+          "paint": "web",
+          "shade": 0.9
         }
       ]
     }
