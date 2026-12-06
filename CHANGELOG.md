@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Pak 43 removed; Pak 38 shield clear of its wheels (2026-12-06)
+- The Pak 43 is gone from the German roster: it is not a unit in CoH3 (only a leftover record in its files), so it can
+  no longer be fielded, and its model is gone too.
+- The Pak 38's shield no longer cuts into its wheels: its outer parts start above the tyres.
+
 ## rewrite — the Pak 43 gets its own model (2026-12-06)
 - The German 8.8 cm Pak 43 is now drawn as itself: set up, it sits low on its cross-shaped base on the ground behind a
   wide sloped shield, with the very long barrel and its muzzle brake; on the move it rides the same two carts as the

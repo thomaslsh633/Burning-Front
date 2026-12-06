@@ -71,7 +71,7 @@ test('heavy guns (no CoH3 move on the gun entity: 88 mm, 105 mm, 3-inch, 17-pdr)
   const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(3, 3) }, { team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(6, 6), stance: 'EMPLACED' }]);
   const heavy = Object.keys(data.units.sbps).filter(id => data.units.sbps[id].team_weapon && crew.towedOnly({ sbps: id, members: [{ ebps: data.units.sbps[id].team_weapon.weapon_entity, hp: 1 }] }, data));
   assert.deepEqual(heavy.sort(), ['at_gun_17pdr_mobile_africa_uk', 'at_gun_17pdr_mobile_uk', 'at_gun_17pdr_pheasant_uk', 'at_gun_3in_m5_us', 'at_gun_88mm_mobile_ak',
-    'at_gun_88mm_pak43_ger', 'howitzer_cannone_da_105_ak', 'howitzer_cannone_da_105_ger']);
+    'howitzer_cannone_da_105_ak', 'howitzer_cannone_da_105_ger']);
   assert.equal(apply(state, { type: 'Move', side: 'blue', unit: 'u1', to: H(4, 3) }, data, null).error, 'towed_only');
   assert.equal(apply(state, { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).error, 'towed_only');
   assert.equal(apply(state, { type: 'Pack', side: 'blue', unit: 'u2' }, data, null).error, undefined, 'packs to be towed');

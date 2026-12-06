@@ -2,6 +2,19 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Pak 43 removed, Pak 38 shield)
+- **Done (user: "there is no Pak 43 in CoH3, remove it"):** `at_gun_88mm_pak43_ger` added to `roster.json`
+  `coh3stats.exclude` (in the CoH3 files it is spawned by nothing but its own gun entity, with the le.IG 18's icon: a
+  leftover record); German import re-run (`data/base/german/at_gun_88mm_pak43_ger/` gone, nothing else changed), its
+  override folder in `data/units/german/` deleted, `build:data` (294 squads). The `pak43` model and builder are gone and
+  the Flak 36's carts are back inline (mesh as before). Tests that used it: the heavy-gun list (stance), the capture
+  test (crewing: the Pak 43 recrew part dropped), the platform-height test now uses the DAK 88. SPEC heavy-gun line
+  updated. Not regenerated: `data/generated/power.json` keeps a stale Pak 43 entry (nothing can buy it; the table is
+  rewritten by the 100-seed duel report), `reports/catalog/` (already stale in other ways).
+- **Done (user: Pak 38 shield and wheels overlap):** 72 shield vertices were inside the wheels; the outer shield strips
+  (|y| > .68) now start at Z .80 above the tyres (top .74), checked by a scratch overlap count (0).
+- **Next:** Cannone da 105, then the British mortars, 6-pdr.
+
 ## 2026-12-06 (Pak 43 model)
 - **Done:** the Flak 36's carts split out as `bogies202(M, K, wood)` (Flak 36 mesh unchanged, checked vertex for vertex);
   `pak43` builder (published dimensions, no drawing traced: L/71 barrel 6.6 m with a double-baffle brake, height

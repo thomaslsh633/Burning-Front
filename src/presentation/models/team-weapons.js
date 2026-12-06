@@ -482,7 +482,7 @@ function lg40(paint, o = {}) {
 }
 // ---------- 5 cm Pak 38 — built from published dimensions, no drawing traced: 4.75 m long, 1.85 m wide, shield top 1.05 m;
 //   pressed disc wheels R .37 on ±.78, axle Z .37; spaced double shield curved round the front (top view), leaning back,
-//   outer top corners cut, a slot for the barrel; lower apron slung forward; trunnion (−.25, .82); L/60 barrel 3.0 m from
+//   over the wheels from Z .80, outer top corners cut, a slot for the barrel; lower apron slung forward; trunnion (−.25, .82); L/60 barrel 3.0 m from
 //   the breech ring (X −.70) with its double-baffle muzzle brake to X 2.25; light split trails 2.15 m ----------
 function pak38(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
@@ -490,12 +490,13 @@ function pak38(paint, o = {}) {
   for (const sy of [-1, 1]) discWheel(M, K, 0, sy * .78, .37, .37, .12, sy, 6, .05);
   L('y', [0, -.72, .37], [[0, 0], [0, .04], [1.44, .04], [1.44, 0]], 10, K.dark);                                  // axle
   M.box(-.40, .20, -.25, .25, .32, .52, K.hull); for (const sy of [-1, 1]) M.box(-.42, -.08, sy * .14 - .03, sy * .14 + .03, .50, .86, K.hull);   // carriage, trunnion cheeks
-  // shield: strips along an arc (radius 1.5, front at X .32), leaning back .25 per metre of height, top Z 1.05 cut to .93 at the edge
-  const sx = (y, z, back) => .32 - (1.5 - Math.sqrt(1.5 * 1.5 - y * y)) - (z - .42) * .25 - back, top = y => (Math.abs(y) < .66 ? 1.05 : 1.05 - (Math.abs(y) - .66) * .63);
-  const Y = [.05, .20, .35, .50, .66, .85];
+  // shield: strips along an arc (radius 1.5, front at X .32), leaning back .25 per metre of height, top Z 1.05 cut to .93 at the edge;
+  // between the wheels from Z .42, over them (|y| > .68) from Z .80, clear of the tyres (top Z .74)
+  const sx = (y, z, back) => .32 - (1.5 - Math.sqrt(1.5 * 1.5 - y * y)) - (z - .42) * .25 - back, top = y => (Math.abs(y) < .68 ? 1.05 : 1.05 - (Math.abs(y) - .68) * .7);
+  const Y = [.05, .20, .35, .50, .68, .85];
   for (const sy of [-1, 1]) for (const back of [0, .03]) for (let i = 0; i + 1 < Y.length; i++) {
-    const [a, b] = [Y[i] * sy, Y[i + 1] * sy];
-    slab(M, [[sx(a, .42, back), a, .42], [sx(b, .42, back), b, .42], [sx(b, top(b), back), b, top(b)], [sx(a, top(a), back), a, top(a)]], [-.008, 0, 0], K.hull);
+    const [a, b] = [Y[i] * sy, Y[i + 1] * sy], z0 = Y[i] >= .68 ? .80 : .42;
+    slab(M, [[sx(a, z0, back), a, z0], [sx(b, z0, back), b, z0], [sx(b, top(b), back), b, top(b)], [sx(a, top(a), back), a, top(a)]], [-.008, 0, 0], K.hull);
   }
   for (const sy of [-1, 1]) M.box(.04, .18, sy * .50 - .025, sy * .50 + .025, .34, .46, K.dark);                    // shield brackets
   slab(M, [[sx(.30, .92, -.004), .30, .92], [sx(.44, .92, -.004), .44, .92], [sx(.44, .98, -.004), .44, .98], [sx(.30, .98, -.004), .30, .98]], [.004, 0, 0], K.black);   // sight window (left)
@@ -552,13 +553,17 @@ function pak40(paint, o = {}) {
   elevate(M, t0, th, [-.30, 0, .96]);
   return M;
 }
-// The two single-axle carts (Sd.Anh. 202) an 88 travels on, at X +2.11 / −2.39: wheels R .49, mudguards with side skirts,
-// frame, two winch drums each (wood: the drums' rims), axle; drawbar with its eye to X 5.53
-function bogies202(M, K, wood) {
-  const L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+// ---------- 8.8 cm Flak 36 with shield on the Sd.Anh. 202 — lower part traced on the Trumpeter side (44 px/m from the 4.938 m barrel, ground y 255):
+//   bogies X +2.11 / −2.39, wheels R .49; cruciform main beam LOW between the bogies (Z .52 … .75) with the rear arm to X −3.1; cone pedestal from the platform
+//   (R .50 at Z .75) to the top carriage (R .27 at Z 1.82); upper part from the Flak 18 drawing + model photo: stepped barrel (thin L/56 tube, cone step, thick
+//   jacket, ring, cradle), recuperator above, two cylinders under the barrel; V shield on the top carriage, its lower edge (Z 1.12) clear of the bogies ----------
+function flak36(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const th = o.elev == null ? .10 : o.elev, wood = M.mat([118, 76, 44], { spec: .15, noise: .8 }), B0 = .52, B1 = .75;
   const drum = (x, y, z) => { const s = Math.sign(y); L('y', [x, y - s * .11, z], [[0, 0], [0, .25], [s * .22, .25], [s * .22, 0]], 22, K.dark); L('y', [x, y + s * .11, z], [[0, .20], [0, .24], [s * .03, .24], [s * .03, .20], [0, .20]], 20, wood);
     for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; rod(M, [x, y + s * .125, z], [x + .21 * Math.cos(a), y + s * .125, z + .21 * Math.sin(a)], .01, K.dark, 4); } };
-  for (const bx of [2.11, -2.39]) {
+  // --- bogies: wheels, mudguards with side skirts, frame, two winch drums each, axle
+  for (const [bx, front] of [[2.11, 1], [-2.39, 0]]) {
     for (const sy of [-1, 1]) { discWheel(M, K, bx, sy * .86, .49, .49, .24, sy, 5, .045); fender(M, bx, sy * .86, .49, .57, .30, -Math.PI * .02, Math.PI * 1.02, K.hull);
       M.box(bx - .58, bx + .58, sy > 0 ? 1.01 : -1.03, sy > 0 ? 1.03 : -1.01, .52, .74, K.hull); }
     L('y', [bx, -.76, .49], [[0, 0], [0, .06], [1.52, .06], [1.52, 0]], 10, K.dark);
@@ -566,61 +571,6 @@ function bogies202(M, K, wood) {
     for (const sy of [-1, 1]) drum(bx, sy * .36, 1.35);                                                                  // winch drums above the wheels, both sides
   }
   rod(M, [2.73, 0, .70], [5.45, 0, .70], .045, K.dark, 6); L('y', [5.53, -.03, .70], [[0, .05], [0, .09], [.06, .09], [.06, .05], [0, .05]], 14, K.dark);   // drawbar + eye
-}
-// ---------- 8.8 cm Pak 43 on its cruciform mount — built from published dimensions, no drawing traced: L/71 barrel 6.6 m with
-//   its double-baffle muzzle brake, overall height 2.05 m; set up (spread ≠ 0): the cross flat on the ground, four arms
-//   with their jack pads, the gun low behind a wide shield sloped back 30° (V creased forward); packed: the same gun lifted
-//   .52 m onto the two Sd.Anh. 202 carts (as the Flak 36), the side arms folded up ----------
-function pak43(paint, o = {}) {
-  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), wood = M.mat([118, 76, 44], { spec: .15, noise: .8 });
-  const set = o.spread !== 0, zb = set ? 0 : .52, th = o.elev == null ? (set ? .03 : 0) : o.elev, B1 = zb + .23;
-  if (set) {
-    M.box(-2.60, 2.50, -.16, .16, 0, .22, K.hull); for (const sy of [-1, 1]) M.box(-.14, .14, sy > 0 ? .16 : -2.20, sy > 0 ? 2.20 : -.16, 0, .20, K.hull);   // the cross on the ground
-    for (const [x, y] of [[-2.45, 0], [2.35, 0], [0, 2.05], [0, -2.05]]) L('z', [x, y, 0], [[0, 0], [0, .15], [.05, .13], [.05, 0]], 14, K.dark);   // jack pads
-  } else {
-    bogies202(M, K, wood);
-    M.box(-3.10, 2.75, -.16, .16, zb, B1, K.hull);
-    for (const x of [-3.0, 2.68]) { M.box(x - .06, x + .06, -.05, .05, .30, zb, K.dark); L('z', [x, 0, .26], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 14, K.dark); }   // arm jacks (raised)
-    for (const sy of [-1, 1]) beam(M, [.02, sy * .40, B1 + .02], [.12, sy * .46, B1 + 1.25], .18, .13, .24, .18, K.hull);   // side arms folded up
-  }
-  // --- centre plate, pedestal, traverse ring, top carriage with its cheeks, equilibrators, handwheels
-  L('z', [0, 0, B1], [[0, 0], [0, .55], [.06, .55], [.06, 0]], 28, K.hull);
-  L('z', [0, 0, B1 + .06], [[0, 0], [0, .45], [.08, .44], [.56, .28], [.56, 0]], 24, K.hull);
-  L('z', [0, 0, zb + .85], [[0, 0], [0, .40], [.06, .40], [.06, 0]], 24, K.dark);
-  M.box(-.80, .40, -.34, .34, zb + .91, zb + 1.02, K.hull);
-  for (const sy of [-1, 1]) { extrudeXZ(M, [[.40, zb + .98], [.25, zb + 1.30], [-.30, zb + 1.36], [-.70, zb + 1.22], [-.80, zb + .98]], sy > 0 ? .28 : -.34, sy > 0 ? .34 : -.28, K.hull);
-    L('z', [.28, sy * .44, zb + .95], [[0, 0], [0, .075], [.55, .075], [.55, .05], [.62, .05], [.62, 0]], 12, K.dark); }   // equilibrator cylinders
-  L('y', [-.20, .35, zb + 1.05], [[0, 0], [0, .15], [.02, .15], [.02, 0]], 18, K.dark); L('y', [-.50, -.35, zb + 1.05], [[0, 0], [0, .13], [-.02, .13], [-.02, 0]], 18, K.dark);   // handwheels
-  // --- shield: two panels creased forward, sloped back 30°, lower edge Z .55 above the cross, a slot for the cradle
-  const SZ0 = zb + .55, SZ1 = zb + 1.90, cx = z => .95 - (z - SZ0) * .58, hw = z => 1.18 - (z - SZ0) * .10, T = .012;
-  const sp = (sy, f, z) => [cx(z) - f * .30, sy * (.17 + f * (hw(z) - .17)), z];
-  for (const sy of [-1, 1]) {
-    slab(M, [sp(sy, 0, SZ0), sp(sy, 1, SZ0), sp(sy, 1, SZ1 - .18), sp(sy, .80, SZ1), sp(sy, 0, SZ1)], [-T, -sy * T * .3, -T * .5], K.hull);
-    for (const [f, z] of [[.3, SZ0 + .08], [.7, SZ0 + .08], [.3, SZ1 - .08], [.7, SZ1 - .08], [.95, (SZ0 + SZ1) / 2]]) { const q = sp(sy, f, z); M.box(q[0] + .002, q[0] + .016, q[1] - .015, q[1] + .015, z - .015, z + .015, K.dark); }
-    rod(M, [.30, sy * .31, zb + 1.10], [cx(zb + 1.10) - .30 * .4 - .03, sy * .55, zb + 1.10], .035, K.dark, 6);         // support arm to the cheek
-  }
-  slab(M, [sp(-1, 0, SZ0), sp(1, 0, SZ0), sp(1, 0, zb + 1.05), sp(-1, 0, zb + 1.05)], [-T, 0, -T * .5], K.hull);              // under the gun slot
-  M.box(cx(zb + 1.55) - .30 * .30 - .01, cx(zb + 1.55) - .30 * .30 + .005, .40, .56, zb + 1.50, zb + 1.58, K.black);          // sight window (left)
-  // --- gun group about the trunnion (−.25, zb + 1.22): breech ring, cradle, recuperator above, buffer below, L/71 tube, muzzle brake, sight
-  const t0 = M.M.length;
-  M.box(-.85, -.45, -.18, .18, -.18, .18, K.gun);                                                                    // breech ring
-  M.box(-.45, 1.60, -.16, .16, -.16, .16, K.hull);                                                                  // cradle
-  L('x', [-.40, 0, .25], [[0, 0], [0, .09], [1.85, .09], [1.88, .06], [1.88, 0]], 14, K.gun);                         // recuperator above
-  L('x', [-.20, 0, -.25], [[0, 0], [0, .08], [1.75, .08], [1.78, .06], [1.78, 0]], 14, K.gun);                         // buffer below
-  L('x', [-.45, 0, 0], [[0, 0], [0, .15], [2.05, .15], [2.10, .12], [3.30, .105], [5.86, .085], [5.88, .092], [5.88, 0]], 20, K.gun);   // L/71 tube to X 5.43
-  L('x', [5.43, 0, 0], [[0, 0], [0, .09], [.03, .13], [.14, .13], [.15, .09], [.21, .09], [.22, .13], [.34, .13], [.37, .09], [.37, 0]], 16, K.gun); bore(M, K, 5.80, 0, 0, .088);   // double-baffle brake
-  M.box(-.30, .05, .20, .32, .06, .26, K.dark); M.box(.045, .055, .22, .30, .12, .22, K.glass);                       // sight (left)
-  elevate(M, t0, th, [-.25, 0, zb + 1.22]);
-  return M;
-}
-// ---------- 8.8 cm Flak 36 with shield on the Sd.Anh. 202 — lower part traced on the Trumpeter side (44 px/m from the 4.938 m barrel, ground y 255):
-//   bogies X +2.11 / −2.39, wheels R .49; cruciform main beam LOW between the bogies (Z .52 … .75) with the rear arm to X −3.1; cone pedestal from the platform
-//   (R .50 at Z .75) to the top carriage (R .27 at Z 1.82); upper part from the Flak 18 drawing + model photo: stepped barrel (thin L/56 tube, cone step, thick
-//   jacket, ring, cradle), recuperator above, two cylinders under the barrel; V shield on the top carriage, its lower edge (Z 1.12) clear of the bogies ----------
-function flak36(paint, o = {}) {
-  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
-  const th = o.elev == null ? .10 : o.elev, B0 = .52, B1 = .75;
-  bogies202(M, K, M.mat([118, 76, 44], { spec: .15, noise: .8 }));
   // --- cruciform: low main beam between the bogies, rear arm end, centre plate, arm jacks (raised), side outriggers folded up
   M.box(-3.10, 2.75, -.18, .18, B0, B1, K.hull);
   for (const x of [-3.0, 2.68]) { M.box(x - .06, x + .06, -.05, .05, .30, B0, K.dark); L('z', [x, 0, .26], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 14, K.dark); }
@@ -793,4 +743,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, pak43, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18 };

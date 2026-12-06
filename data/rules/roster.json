@@ -70,7 +70,8 @@
   "coh3stats": {
     "include_named_units": true,
     "exclude": [
-      "team_weapon_parent_ger"
+      "team_weapon_parent_ger",
+      "at_gun_88mm_pak43_ger"
     ],
     "squad_price_from_coh3stats": true
   },

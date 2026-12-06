@@ -109,12 +109,9 @@ test('convert writes the blueprint only', () => {
   assertOwnsOnly('lifecycle', state, r.state);
 });
 
-test('captured as the capturer\'s variant: the gun becomes that blueprint\'s gun; the Pak 43 stays a Pak 43 (CoH3 names the 57 mm)', () => {
-  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 4) }, { team: 'red', sbps: 'at_gun_17pdr_pheasant_uk', pos: H(4, 4) },
-    { team: 'red', sbps: 'at_gun_88mm_pak43_ger', pos: H(6, 6) }]);
-  const s = life.checkDeaths(killCrew(killCrew(s0, 'u2'), 'u3'), 'u2', data).state, both = life.checkDeaths(s, 'u3', data).state;
-  const gun = life.recrewMembers(both, 'u2', 'u1', data).gun[0], sq = data.units.ebps.tw_at_gun_17pdr_pheasant_uk.recrew.by_faction.american;
+test('captured as the capturer\'s variant: the gun becomes that blueprint\'s gun', () => {
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 4) }, { team: 'red', sbps: 'at_gun_17pdr_pheasant_uk', pos: H(4, 4) }]);
+  const s = life.checkDeaths(killCrew(s0, 'u2'), 'u2', data).state;
+  const gun = life.recrewMembers(s, 'u2', 'u1', data).gun[0], sq = data.units.ebps.tw_at_gun_17pdr_pheasant_uk.recrew.by_faction.american;
   assert.deepEqual([gun.ebps, gun.hp > 0], [data.units.sbps[sq].team_weapon.weapon_entity, true]);
-  assert.equal(life.recrewMembers(both, 'u3', 'u1', data).gun[0].ebps, 'tw_at_gun_88mm_pak43_ger');
-  assert.equal(data.units.ebps.tw_at_gun_88mm_pak43_ger.recrew.by_faction.american, 'at_gun_88mm_pak43_ger');
 });

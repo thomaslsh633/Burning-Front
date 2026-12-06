@@ -77,7 +77,6 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 | pak38 | Pak 38 | 2 | 2 at the trails (lift-trail) | tow [0, .37], 6.5 |
 | lg40 | LG 40 | 2 | 2 at the trail | none |
 | flak36 | 8.8 cm Flak 36 (DAK 88); crew on the platform at z .75 | 2 (slots 0, 2) | 2 at the trail + 2 at the wheels | none |
-| pak43 | 8.8 cm Pak 43; cross on the ground, layers grip the handwheels | 4 | 2 at the rear arm + 2 at the rear cart | none (carts drawn when packed) |
 | flak38 | 2 cm Flak 38 | 2 (seat, loader) | 2 at the trail | none |
 | bofors | Bofors 40 mm (own model, 2026-12-06) | 2 (two seated layers) | 2 at the towbar | none |
 | leig18 | 7.5 cm le.IG 18 (own model, 2026-12-06) | 4 (two layers, two loaders) | 2 at the trail end | pitch 10° |
@@ -93,7 +92,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 ## 3. Open work
 
 **High — answered by the user 2026-12-06, applied (see the dev log)**
-1. Heavy guns (88 mm Flak 36 / Pak 43, Cannone da 105, 3-inch, 17-pdr) never move on their crew: only a vehicle tows them, in 2 hold slots.
+1. Heavy guns (88 mm Flak 36, Cannone da 105, 3-inch, 17-pdr) never move on their crew: only a vehicle tows them, in 2 hold slots.
 2. The 88 is heavy and has four men at the gun.
 3. The 75 mm pack howitzer stays as it is (4 at the gun, 2 moving it).
 4. A gun with too few crew cannot retreat; a retreating towed gun that loses its crew is left DECREWED and the crew runs on;
@@ -109,7 +108,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, Cannone da 105, British mortars). Bofors, le.IG 18, 17-pdr, Vickers, MG 34, Pak 38 and Pak 43 done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, Cannone da 105, British mortars). Bofors, le.IG 18, 17-pdr, Vickers, MG 34 and Pak 38 done 2026-12-06 (the Pak 43 is not in CoH3 and was removed); until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):
@@ -344,7 +343,7 @@ const [dir, port] = process.argv.slice(2);
 
 Other squads to try:
 - `at_gun_3in_m5_us`, `pack_howitzer_75mm_us`, `at_gun_75mm_ger`, `at_gun_lg40_ger`;
-- `at_gun_88mm_pak43_ger`, `aa_gun_20mm_ger`;
+- `at_gun_88mm_mobile_ak`, `aa_gun_20mm_ger`;
 - `mortar_81mm_us`, `mortar_81mm_ger`, `hmg_30cal_us`, `hmg_50cal_us`.
 
 ## 8. Quick-start instruction for the next session

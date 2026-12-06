@@ -175,7 +175,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   or retreat: it stays where it is. A retreating towed gun that falls below it is left `DECREWED` on its hex (capturable, destroyable) and its
   crew retreats on as its own unit; with no free hex beside it, or a carried MG / mortar, it stops where it is (user 2026-12-06).
 - Towed guns go on vehicles only (an own vehicle whose hold takes heavy weapons; packed): `towed_gun_slots` light 1, heavy 2. Heavy guns (the gun
-  entity has no CoH3 move: 88 mm Flak 36 and Pak 43, Cannone da 105, 3-inch M5, 17-pdr) never move or retreat on their crew (user 2026-12-06).
+  entity has no CoH3 move: 88 mm Flak 36, Cannone da 105, 3-inch M5, 17-pdr) never move or retreat on their crew (user 2026-12-06).
 - Emplaced: received damage −10 %, suppression −20 %; emplacing spends the remaining move; a crew that fired cannot pack up; only MGs emplace inside buildings (v159).
 - Packed crews emplace by themselves at the end of their turn (v206). Crews at game start begin emplaced, new / unloaded crews begin packed (v159).
 - Watch fire (toggle, default on): an emplaced direct-fire crew with a limited arc fires once per enemy turn, without return fire, at a visible enemy moving into range and arc (v159).
