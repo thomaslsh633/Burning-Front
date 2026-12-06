@@ -18,20 +18,37 @@ import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
 import { rebuildOf, tierReady } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
-import { validateCrewMove } from '../crew/index.js';
+import { validateCrewMove, towedOnly } from '../crew/index.js';
+import { passengers, validateEnter } from '../transport/index.js';
+import { validateRecrew } from '../lifecycle/index.js';
 import { distance, direction, fromKey, neighbour, neighbours, key, arcContains } from '../hex/index.js';
 
-const seenCache = new WeakMap();   // state → { team: seen enemies }: a turn asks the same state many times
-/** Enemy units the team sees now (no hidden information). */
-function seenEnemies(state, data, team) {
+const seenCache = new WeakMap();   // state → { team: { hexes, enemies } }: a turn asks the same state many times
+function seenBy(state, data, team) {
   let memo = seenCache.get(state);
   if (!memo) seenCache.set(state, (memo = {}));
-  if (!memo[team]) {
-    const seen = visibleHexes(state, data, team);
-    memo[team] = Object.values(state.units).filter(u => u.team && u.team !== team && u.fsm.life === 'ACTIVE' && u.fsm.location !== 'LOADED' && canSee(state, data, team, u, seen));
-  }
-  return memo[team];
+  return (memo[team] ??= { hexes: visibleHexes(state, data, team) });
 }
+/** Enemy units the team sees now (no hidden information). */
+function seenEnemies(state, data, team) {
+  const m = seenBy(state, data, team);
+  return (m.enemies ??= Object.values(state.units).filter(u => u.team && u.team !== team && u.fsm.life === 'ACTIVE' && u.fsm.location !== 'LOADED' && canSee(state, data, team, u, m.hexes)));
+}
+
+/** Crewless guns the team sees within capture_range that this unit could recrew once next to them, nearest first. */
+function prizesFor(state, data, team, u) {
+  const range = data.balance.ai.team_weapon.capture_range, guns = Object.values(state.units).filter(g => g.fsm.life === 'DECREWED' && distance(g.pos, u.pos) <= range);
+  return guns.filter(g => seenBy(state, data, team).hexes.has(key(g.pos)) && [null, 'too_far'].includes(validateRecrew(state, { unit: u.id, target: g.id }, data)))
+    .sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos));
+}
+
+const goalDistance = (goals, h) => (goals?.length ? Math.min(...goals.map(g => distance(g, h))) : 0);
+/** Own vehicles that can take this gun aboard (room, a hold for heavy weapons), wherever they stand. */
+const carriersFor = (state, data, team, g) => unitsOf(state, team).filter(v => v.kind === 'vehicle' && v.fsm.location === 'ON_MAP'
+  && [null, 'too_far', 'no_move_left'].includes(validateEnter(state, { unit: g.id, into: v.id }, data)));
+/** A heavy gun (its crew cannot move it) packed and waiting for a tow: no enemy in sight, its goal past pack_goal_distance. */
+const waitsForTow = (state, data, team, g) => g.kind === 'team_weapon' && g.fsm.life === 'ACTIVE' && g.fsm.stance === 'MOBILE' && g.fsm.location === 'ON_MAP'
+  && towedOnly(g, data) && !seenEnemies(state, data, team).length && goalDistance(goalOf(state, data, team, g), g.pos) > data.balance.ai.team_weapon.pack_goal_distance;
 
 /** The longest reach of the unit's weapons now, in hexes. */
 export const maxRange = (unit, data) => Math.max(0, ...firingWeapons(unit, data).map(w => w.weapon.attack?.range_hex?.max ?? 0));
@@ -151,7 +168,19 @@ export function unitCommand(state, team, data, id) {
   if (validate(state, { type: 'Reinforce', side: team, unit: id }, data) === 'no_action_left') return null;   // stay to reinforce next turn
   const site = siteFor(state, data, team, u);   // engineers build the next tier first (D6)
   if (site) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: site.b.id }); if (c) return c; }
-  const urgent = mustReach(state, data, team, id), goals = site ? siteSides(site.b) : goalOf(state, data, team, u);
+  const prize = !site && prizesFor(state, data, team, u)[0];   // a crewless gun close by: capture it (2026-12-06)
+  if (prize) { const c = ok({ type: 'Recrew', side: team, unit: id, target: prize.id }); if (c) return c; }
+  // towing (2026-12-06): a vehicle with a gun aboard heads for the gun's goal and unloads it short of there or once an
+  // enemy is within the gun's range + setup_margin; an empty one fetches the nearest heavy gun waiting for a tow
+  const tw = w.team_weapon, towing = u.kind === 'vehicle' && passengers(state, id).find(p => p.kind === 'team_weapon');
+  const pickup = u.kind === 'vehicle' && !towing && unitsOf(state, team).filter(g => waitsForTow(state, data, team, g) && carriersFor(state, data, team, g).some(v => v.id === id))
+    .sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
+  const urgent = mustReach(state, data, team, id);
+  const goals = site ? siteSides(site.b) : prize ? [prize.pos] : towing ? goalOf(state, data, team, towing) : pickup ? [pickup.pos] : goalOf(state, data, team, u);
+  if (towing && (goalDistance(goals, u.pos) < tw.pack_goal_distance || enemies.some(e => distance(e.pos, u.pos) <= maxRange(towing, data) + tw.setup_margin))) {
+    const c = ok({ type: 'Unload', side: team, unit: id });
+    if (c) return c;
+  }
   const first = urgent && bestMove(state, data, u, enemies, goals, true);
   if (first) return first;
   const attack = bestAttack(state, data, u, enemies);
@@ -159,8 +188,8 @@ export function unitCommand(state, team, data, id) {
   // team weapons (2026-12-03): set up facing the nearest seen enemy before it is in range (range + setup_margin); a gun set
   // up facing away from it, or far from its goal with no enemy in sight, packs up (not under a mission hold order); it turns to the front before its turn
   // ends (it sets up where it stops, facing its last step)
-  const tw = u.kind === 'team_weapon' && w.team_weapon, near = tw && [...enemies].sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
-  if (tw) {
+  const gun = u.kind === 'team_weapon', near = gun && [...enemies].sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
+  if (gun) {
     const close = near && distance(near.pos, u.pos) <= maxRange(u, data) + tw.setup_margin;
     if (u.fsm.stance === 'MOBILE' && close) {
       const face = direction(u.pos, near.pos), turn = face !== u.facing && ok({ type: 'Turn', side: team, unit: id, facing: face });
@@ -169,14 +198,15 @@ export function unitCommand(state, team, data, id) {
       if (set) return set;
     }
     if (u.fsm.stance === 'EMPLACED' && orderOf(state, data, id)?.order !== 'hold') {   // a mission's hold order keeps its guns as placed
-      const gun = firingWeapons(u, data)[0], facing = gun && near && arcContains(u.pos, u.facing, arcOf(u, gun, data), near.pos);
-      const far = !near && goals?.length && Math.min(...goals.map(g => distance(g, u.pos))) > tw.pack_goal_distance && !validateCrewMove(state, { unit: id }, data);   // a heavy gun stays
+      const wpn = firingWeapons(u, data)[0], facing = wpn && near && arcContains(u.pos, u.facing, arcOf(u, wpn, data), near.pos);
+      const far = !near && goalDistance(goals, u.pos) > tw.pack_goal_distance && (!validateCrewMove(state, { unit: id }, data) || carriersFor(state, data, team, u).length);   // a heavy gun packs only for a tow
       if ((close && !facing) || far) { const c = ok({ type: 'Pack', side: team, unit: id }); if (c) return c; }
     }
+    if (waitsForTow(state, data, team, u)) for (const v of carriersFor(state, data, team, u)) { const c = ok({ type: 'Board', side: team, unit: id, vehicle: v.id }); if (c) return c; }
   }
   const move = bestMove(state, data, u, enemies, goals, urgent);
   if (move) return move;
-  if (tw && u.fsm.stance === 'MOBILE' && orderOf(state, data, id)?.order !== 'hold') {
+  if (gun && u.fsm.stance === 'MOBILE' && orderOf(state, data, id)?.order !== 'hold') {
     const face = direction(u.pos, near?.pos ?? state.teams[enemyOf(state, team)]?.rally ?? u.pos), turn = face !== u.facing && ok({ type: 'Turn', side: team, unit: id, facing: face });
     if (turn) return turn;
   }

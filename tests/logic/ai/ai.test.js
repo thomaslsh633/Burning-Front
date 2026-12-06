@@ -7,6 +7,8 @@ import { createMatch } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
 import { distance, key, fromKey } from '../../../src/logic/hex/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
+import { apply } from '../../../src/logic/commands/index.js';
+import { checkDeaths } from '../../../src/logic/lifecycle/index.js';
 import { gameData } from '../../helpers/game-data.js';
 
 const H = (c, r) => ({ c, r });
@@ -125,4 +127,30 @@ test('machine guns: set up facing an enemy before it is in range; one set up fac
   const hq = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 3) }], { mode: 'annihilation', structures: [{ id: 'hq', kind: 'hq', team: 'blue', hexes: ['2,2'] }] });
   const hurt = tweak(hq.state, 'u1', { members: hq.state.units.u1.members.map((m, i) => (i ? m : { ...m, hp: 0 })) });
   assert.deepEqual(unitCommand(hurt, 'blue', hq.data, 'u1'), { type: 'Reinforce', side: 'blue', unit: 'u1' });
+});
+
+test('a squad walks to a crewless gun it sees close by and captures it', () => {
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 4) }, { team: 'red', sbps: 'at_gun_75mm_ger', pos: H(5, 4) }], { mode: 'annihilation' });
+  const s1 = checkDeaths(tweak(s0, 'u2', { members: s0.units.u2.members.map(m => (m.ebps.startsWith('crew_') ? { ...m, hp: 0 } : m)) }), 'u2', data).state;
+  const move = unitCommand(s1, 'blue', data, 'u1');
+  assert.equal(move.type, 'Move');
+  assert.ok(distance(move.to, H(5, 4)) <= 1, 'next to the gun');
+  const s2 = apply(s1, move, data, createRng(1)).state;
+  assert.deepEqual(unitCommand(s2, 'blue', data, 'u1'), { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' });
+});
+
+test('towing: a heavy gun packs only for a tow; the half-track fetches it, it boards, and it is unloaded near an enemy', () => {
+  const gunOnly = testMatch([{ team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(2, 4), stance: 'EMPLACED' }]);
+  assert.equal(unitCommand(gunOnly.state, 'blue', gunOnly.data, 'u1')?.type ?? null, null, 'no vehicle: it stays set up');
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'at_gun_3in_m5_us', pos: H(2, 4), stance: 'EMPLACED' }, { team: 'blue', sbps: 'halftrack_us', pos: H(6, 4) }]);
+  assert.deepEqual(unitCommand(s0, 'blue', data, 'u1'), { type: 'Pack', side: 'blue', unit: 'u1' });
+  const s1 = tweak(s0, 'u1', { fsm: { ...s0.units.u1.fsm, stance: 'MOBILE' } });
+  const fetch = unitCommand(s1, 'blue', data, 'u2');
+  assert.equal(fetch.type, 'Move');
+  assert.ok(distance(fetch.to, H(2, 4)) <= 1, 'drives up to the gun');
+  const s2 = apply(s1, fetch, data, createRng(1)).state;
+  assert.deepEqual(unitCommand(s2, 'blue', data, 'u1'), { type: 'Board', side: 'blue', unit: 'u1', vehicle: 'u2' });
+  const s3 = apply(s2, { type: 'Board', side: 'blue', unit: 'u1', vehicle: 'u2' }, data, createRng(1)).state;
+  const near = { ...s3, units: { ...s3.units, ...testMatch([{ team: 'red', sbps: 'riflemen_us', pos: { c: fetch.to.c + 4, r: fetch.to.r }, id: 'r1' }]).state.units } };
+  assert.deepEqual(unitCommand(near, 'blue', data, 'u2'), { type: 'Unload', side: 'blue', unit: 'u2' });
 });

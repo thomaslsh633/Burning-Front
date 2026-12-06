@@ -60,6 +60,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   turn), the fighting unit with the most combat power for its price against the enemy it sees (√(fire × life) / price from
   simulated duels, `data/generated/power.json`, 2026-12-01 D6), none under half the building's dearest fighting unit, and
   nothing while a clearly better unit on offer is not yet affordable (it saves instead).
+  Guns (2026-12-06): a squad walks to a crewless gun it sees within `capture_range` hexes and captures it; a heavy gun
+  packs up only when an own vehicle can take it aboard, that vehicle fetches it and unloads it near its goal or an enemy.
   Goals: capture mode the nearest point it does not own; a mission's player side its primary objectives (an escorted unit
   moves before it fires); a mission's enemy follows its groups' orders — hold, defend an area, attack toward an area and
   seen enemies (`groups` and `group` in mission data; triggers change orders) — and a unit with no group holds. Skirmish

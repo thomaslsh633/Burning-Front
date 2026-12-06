@@ -162,12 +162,17 @@
         "pack_goal_distance": {
           "type": "integer",
           "minimum": 0
+        },
+        "capture_range": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false,
       "required": [
         "setup_margin",
-        "pack_goal_distance"
+        "pack_goal_distance",
+        "capture_range"
       ]
     }
   },
