@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (captured-gun blueprint, folded MG tripods)
+- **Done:** `recrewMembers` gives the gun member the capture blueprint's `weapon_entity` (HP kept, capped) as well as
+  its crew, so a variant capture (17-pdr → Pheasant, 4.2-inch mortar, British 75 mm pack howitzer) is that gun; Pak 43
+  `recrew.by_faction` was missing (override in `data/units/german/at_gun_88mm_pak43_ger/ebps.json`, all four → itself).
+  MG builders (m1919, m2hb, mg42): `spread: 0` folds each tripod leg along the gun (`leg()`), set-up vertices unchanged;
+  carried lowest points 1.16–1.25 m (was 0.86 m).
+- **Next:** the AI neither tows guns nor captures crewless ones.
+
 ## 2026-12-06 (D7-2h: 8-direction render check of the team weapons)
 - **Done:** all 13 models set up / packed / moving at 8 directions (scratch render, not committed). Set-up slots past
   the 3.5 m hex edge moved in (models.json): the rear guard of the 57 mm, 3-inch, Pak 40 and 88 to the rear quarter

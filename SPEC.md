@@ -460,6 +460,7 @@ Confirmed 2026-11-25 (rewrite):
   onto a free neighbouring hex as its own unit, the gun stays decrewed. A crew whose gun is gone fights with its small arms
   and may recrew. Recrew: an infantry squad on or next to the gun gives the gun's CoH3 `min_crew` men (2–3, its last ones; fewer: all, and the
   squad is gone) and keeps the rest, who can reinforce the men who left; a crew on foot gives all its men (user 2026-12-06).
+  The gun becomes the capturing faction's blueprint from CoH3 `recrew.by_faction` (17-pdr → Pheasant for the British).
 - Garrisons and transports (2026-11-28, `logic/transport`): capacity counts squads, an infantry squad takes 1 slot, a carried
   (small) team weapon (HMG, mortar) 1 as well; a towed gun 1, a heavy gun 2, on vehicles only (§5); vehicles never go inside. Garrison / Board: from a hex next to the
   building or own transport, ends the unit's move. A building holds its `garrison` slots (data/rules/terrain.json), takes

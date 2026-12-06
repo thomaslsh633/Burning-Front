@@ -215,7 +215,8 @@ Built in D2-7 (`logic/lifecycle/crewing.js`, routes `Recrew`, `Abandon`, `ClearW
 - Recrew of team weapons, own or enemy: the squad's living men become crewmen of the capturing faction's blueprint (HP kept,
   capped at the crew entity's HP); a squad gives `recrew.min_crew` men and keeps the rest (those who left are lost men it may
   reinforce), it is removed only when no man is left. A crew without its gun counts as men on foot and gives all its men.
-  `Recrewed` is emitted for both cases (the previous owner is not stored).
+  `Recrewed` is emitted for both cases (the previous owner is not stored). The gun member becomes that blueprint's
+  `weapon_entity` too (HP kept, capped), so a variant capture is that variant's gun.
 - Abandon: the living crew steps onto the first free neighbouring hex as a new unit of the same blueprint without the gun
   (`state.spawnUnit`); without a free hex the order is refused (`no_room`). A crew whose gun is gone (abandoned or
   destroyed) fights with its own small arms, cannot emplace and leaves no wreck when it dies.

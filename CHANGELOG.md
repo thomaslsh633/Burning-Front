@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — captured guns, folded machine-gun tripods (2026-12-06)
+- A captured gun becomes the capturing side's version of it (a British crew turns a 17-pounder into the Pheasant);
+  a captured Pak 43 stays a Pak 43 for every side.
+- Machine guns are carried with their tripod legs folded instead of hanging open.
+
 ## rewrite — gun crews stay in their hex (2026-12-06)
 - The guards behind the 57 mm, 3-inch, Pak 40 and 88 now stand at the gun's rear quarter instead of in the next hex.
 - The mortar is carried with its bipod hanging clear of the man carrying it.

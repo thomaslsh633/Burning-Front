@@ -42,13 +42,15 @@ export function validateRecrew(state, cmd, data) {
 /**
  * Members after a recrew → { gun, squad }. An infantry squad gives the gun's CoH3 min_crew men (its last ones: the leader
  * stays), a crew on foot all its men (user 2026-12-06); they become crewmen of the new blueprint (HP kept, capped). The
- * squad keeps its other men; the men who left count as lost (hp 0), so it can reinforce them.
+ * squad keeps its other men; the men who left count as lost (hp 0), so it can reinforce them. The gun becomes the new
+ * blueprint's gun (CoH3 captures some guns as the capturer's own variant), HP kept, capped.
  */
 export function recrewMembers(state, gunId, squadId, data) {
   const gun = state.units[gunId], squad = state.units[squadId], r = recrewable(gun, data);
-  const crewEntity = teamWeapon({ sbps: r.recrew.by_faction[state.teams[squad.team].faction] }, data).crew_entity, cap = data.units.ebps[crewEntity].hp;
+  const tw = teamWeapon({ sbps: r.recrew.by_faction[state.teams[squad.team].faction] }, data), cap = e => data.units.ebps[e].hp;
   const living = squad.members.filter(alive), going = new Set(squad.kind === 'squad' ? living.slice(-r.recrew.min_crew) : living);
-  return { gun: [r.member, ...[...going].map(m => ({ ebps: crewEntity, hp: Math.min(m.hp, cap) }))], squad: squad.members.map(m => (going.has(m) ? { ...m, hp: 0 } : m)) };
+  return { gun: [{ ebps: tw.weapon_entity, hp: Math.min(r.member.hp, cap(tw.weapon_entity)) }, ...[...going].map(m => ({ ebps: tw.crew_entity, hp: Math.min(m.hp, cap(tw.crew_entity)) }))],
+    squad: squad.members.map(m => (going.has(m) ? { ...m, hp: 0 } : m)) };
 }
 
 /** The men take over: the gun turns ACTIVE under the squad's side as its faction's blueprint; a squad with no man left is gone. */

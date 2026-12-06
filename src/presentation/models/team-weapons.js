@@ -33,6 +33,12 @@ function pnRadial(M, cx, cz, a, r0, r1, w0, w1, y0, y1, m) {   // tapered tooth 
   M.hex8([P(r0, -w0 / 2, y0), P(r1, -w1 / 2, y0), P(r1, w1 / 2, y0), P(r0, w0 / 2, y0), P(r0, -w0 / 2, y1), P(r1, -w1 / 2, y1), P(r1, w1 / 2, y1), P(r0, w0 / 2, y1)], m);
 }
 // round rod (n-sided prism) between two arbitrary points
+/** A tripod leg from its hinge h to its foot f with its foot pad box [x0, x1, y0, y1, z0, z1]; folded (spread 0, carried):
+ *  swung in along the gun and lifted to just under the hinge, the pad moved with the foot. */
+function leg(M, h, f, r, m, pad, fold) {
+  const q = fold ? [f[0], f[1] * .15, h[2] - .08] : f, d = sub(q, f);
+  rod(M, h, q, r, m, 6); M.box(pad[0] + d[0], pad[1] + d[0], pad[2] + d[1], pad[3] + d[1], pad[4] + d[2], pad[5] + d[2], m);
+}
 function rod(M, p, q, r, m, n = 6) {
   const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], l = Math.hypot(...d) || 1, a = d.map(t => t / l);
   let u = Math.abs(a[2]) < .9 ? [0, 0, 1] : [1, 0, 0]; u = [a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0]]; const lu = Math.hypot(...u); u = u.map(t => t / lu);
@@ -279,8 +285,9 @@ function m1919(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
   // tripod: two splayed front legs, one long rear leg with the T&E sleeve, pintle head
   L('z', [0, 0, .17], [[0, 0], [0, .05], [.08, .05], [.08, 0]], 10, K.dark);
-  for (const sy of [-1, 1]) { rod(M, [.02, sy * .03, .20], [.22, sy * .30, .02], .018, K.hull, 6); M.box(.18, .28, sy * .30 - .05, sy * .30 + .05, 0, .015, K.hull); }
-  rod(M, [-.02, 0, .20], [-.53, 0, .03], .02, K.hull, 6); M.box(-.60, -.48, -.06, .06, 0, .02, K.hull);
+  const F = o.spread === 0;
+  for (const sy of [-1, 1]) leg(M, [.02, sy * .03, .20], [.22, sy * .30, .02], .018, K.hull, [.18, .28, sy * .30 - .05, sy * .30 + .05, 0, .015], F);
+  leg(M, [-.02, 0, .20], [-.53, 0, .03], .02, K.hull, [-.60, -.48, -.06, .06, 0, .02], F);
   M.box(-.30, -.24, -.02, .02, .10, .26, K.dark); L('z', [-.27, 0, .17], [[0, 0], [0, .05], [.012, .05], [.012, 0]], 12, K.dark);   // T&E screw + handwheel
   // gun: receiver, buffer, pistol grip, perforated jacket, front sight, rear sight, belt and box
   M.box(-.35, .03, -.045, .045, .26, .38, gun); M.box(-.43, -.35, -.03, .03, .29, .35, gun);
@@ -296,9 +303,10 @@ function m2hb(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m), gun = M.mat([58, 60, 58], { spec: .3, noise: .4 });
   // tripod: front leg forward, two rear legs splayed back, traversing bar, T&E mechanism, head
   M.box(-.06, .06, -.07, .07, .24, .31, K.hull);
-  rod(M, [.03, 0, .27], [.38, 0, .02], .022, K.hull, 6); M.box(.34, .44, -.06, .06, 0, .02, K.hull);
-  for (const sy of [-1, 1]) { rod(M, [-.03, sy * .04, .27], [-.93, sy * .55, .02], .022, K.hull, 6); M.box(-.98, -.88, sy * .55 - .05, sy * .55 + .05, 0, .02, K.hull); }
-  rod(M, [-.40, -.24, .14], [-.40, .24, .14], .015, K.dark, 5);                                                     // traversing bar
+  const F = o.spread === 0;
+  leg(M, [.03, 0, .27], [.38, 0, .02], .022, K.hull, [.34, .44, -.06, .06, 0, .02], F);
+  for (const sy of [-1, 1]) leg(M, [-.03, sy * .04, .27], [-.93, sy * .55, .02], .022, K.hull, [-.98, -.88, sy * .55 - .05, sy * .55 + .05, 0, .02], F);
+  if (!F) rod(M, [-.40, -.24, .14], [-.40, .24, .14], .015, K.dark, 5);                                             // traversing bar
   M.box(-.38, -.32, -.03, .03, .14, .28, K.dark); L('z', [-.35, 0, .19], [[0, 0], [0, .05], [.012, .05], [.012, 0]], 12, K.dark);
   // gun: receiver with backplate and spade grips, barrel support with the vent holes, carrying handle, heavy barrel, flash hider
   M.box(-.60, .02, -.06, .06, .28, .43, gun); M.box(-.66, -.60, -.08, .08, .30, .42, gun);
@@ -318,10 +326,11 @@ function mg42(paint, o = {}) {
   // --- Lafette 34: cradle rail, buffer, front head + leg with carrying pad, rear hub + two splayed legs, brace, diagonal with cushion, elevating post + handwheel
   M.box(-.42, .14, -.035, .035, .855, .885, K.hull); M.box(-.10, .12, -.03, .03, .80, .855, K.dark);
   rod(M, [.14, 0, .86], [.17, 0, .73], .02, K.hull, 6);
-  rod(M, [.17, 0, .73], [.39, 0, .02], .017, K.hull, 6); M.box(.33, .46, -.05, .05, 0, .02, K.hull);
+  const F = o.spread === 0;
+  leg(M, [.17, 0, .73], [.39, 0, .02], .017, K.hull, [.33, .46, -.05, .05, 0, .02], F);
   M.box(.22, .31, -.05, .05, .36, .48, pad); M.box(.24, .32, -.048, .048, .30, .36, pad);
   L('y', [-.31, -.05, .56], [[0, 0], [0, .045], [.10, .045], [.10, 0]], 12, K.dark);
-  for (const sy of [-1, 1]) { rod(M, [-.31, sy * .04, .56], [-.68, sy * .42, .02], .017, K.hull, 6); M.box(-.74, -.62, sy * .42 - .05, sy * .42 + .05, 0, .02, K.hull); }
+  for (const sy of [-1, 1]) leg(M, [-.31, sy * .04, .56], [-.68, sy * .42, .02], .017, K.hull, [-.74, -.62, sy * .42 - .05, sy * .42 + .05, 0, .02], F);
   rod(M, [.23, 0, .52], [-.29, 0, .52], .012, K.hull, 5);
   rod(M, [.17, 0, .73], [-.29, 0, .58], .015, K.hull, 5); M.box(-.22, -.05, -.045, .045, .62, .71, pad);
   M.box(-.40, -.31, -.04, .04, .56, .86, K.dark); M.box(-.42, -.30, -.045, .045, .62, .72, K.hull);

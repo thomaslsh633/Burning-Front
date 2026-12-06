@@ -1,1 +1,2 @@
-{ "team_weapons": { "tw_at_gun_88mm_pak43_ger": { "move": null } } }
+{ "team_weapons": { "tw_at_gun_88mm_pak43_ger": { "move": null,
+  "recrew": { "by_faction": { "american": "at_gun_88mm_pak43_ger", "german": "at_gun_88mm_pak43_ger", "british": "at_gun_88mm_pak43_ger", "afrika_korps": "at_gun_88mm_pak43_ger" } } } } }

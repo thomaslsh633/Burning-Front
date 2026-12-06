@@ -95,6 +95,15 @@ test('team weapons on the move: a towed gun keeps its trails open, pitched about
   }
 });
 
+test('machine guns carried (spread 0): the tripod legs fold in along the gun and off the ground; set up they stand open', () => {
+  for (const id of ['m1919', 'm2hb', 'mg42']) {
+    const P = o => TEAM_WEAPONS[id](paletteOf([90, 90, 90]), { crew: 0, ...o }).P, ax = (Q, k) => Q.filter((_, i) => i % 3 === k);
+    const open = P({}), folded = P({ spread: 0 }), wide = Q => Math.max(...ax(Q, 1).map(Math.abs));
+    assert.ok(Math.min(...ax(open, 2)) < 0.01 && Math.min(...ax(folded, 2)) > 0.08, `${id}: feet on the ground set up, lifted when carried`);
+    assert.ok(wide(folded) < wide(open) * 0.6, `${id}: legs swung in`);
+  }
+});
+
 test('Mesh.add: another mesh\'s triangles turned and moved, with its materials', () => {
   const a = new Mesh(), b = new Mesh();
   a.box(0, 1, 0, 1, 0, 1, a.mat([1, 2, 3])); b.box(0, 1, 0, 1, 0, 1, b.mat([4, 5, 6]));

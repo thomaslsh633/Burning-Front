@@ -76874,10 +76874,10 @@
       },
       "recrew": {
        "by_faction": {
-        "american": "at_gun_57mm_us",
-        "german": "at_gun_57mm_us",
-        "british": "at_gun_57mm_us",
-        "afrika_korps": "at_gun_57mm_us"
+        "american": "at_gun_88mm_pak43_ger",
+        "german": "at_gun_88mm_pak43_ger",
+        "british": "at_gun_88mm_pak43_ger",
+        "afrika_korps": "at_gun_88mm_pak43_ger"
        },
        "min_crew": 2,
        "max_squad": 4,
