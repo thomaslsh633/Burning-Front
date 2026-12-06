@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — grey and brown instead of green on snipers' helmets (2026-12-06)
+- Snipers, observers and scouts now wear grey helmets or bands (British camouflage grey), or service brown on desert
+  uniforms, instead of green. Officer white and the airborne sand now match British Standard paint colours.
+
 ## rewrite — camouflage colours and smocks (2026-12-06)
 - Special-squad helmet bands now use colours taken from WWII camouflage: brick red, orange tan, ochre, leaf green and
   sand, plus white for officers. The pale pink, sky-blue and purple tones are gone.

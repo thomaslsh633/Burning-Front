@@ -35,7 +35,8 @@ test('every produced soldier entity is dressed: its outfit, kit and cap exist an
 });
 
 // Mark colours are WWII camouflage dyes (docs/squad-colour-plan.md §1; user 2026-12-05: no neon, no rainbow; 2026-12-06: no
-// desaturated pinks, sky blues or purples, no low-saturation colours, take them from WWII camouflage patterns). CIE Lab (D65).
+// desaturated pinks, sky blues or purples, no low-saturation colours, take them from WWII camouflage patterns; then: khaki,
+// brown or grey from military colour codes instead of green on helmets). CIE Lab (D65).
 const lab = hex => {
   const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c > 0.04045 ? ((c + 0.055) / 1.055) ** 2.4 : c / 12.92; });
   const f = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
@@ -45,23 +46,31 @@ const lab = hex => {
 const lch = hex => { const [L, a, b] = lab(hex); return { L, C: Math.hypot(a, b), h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360 }; };
 const dE = (p, q) => Math.hypot(...lab(p).map((x, e) => x - lab(q)[e]));
 const dyes = Object.values(read('art/patterns.json').patterns).filter(p => p.period).flatMap(p => p.colours);
-/** Why a colour is no WWII camouflage dye, or null. */
-const notDye = hex => {
+/** Why a mark shade is no WWII camouflage dye, or null. code: the military colour code it is named by (colour_codes), if any:
+ * a coded khaki, brown or grey (C* ≤ 20, warm hue when tinted) is allowed though its chroma is low (user 2026-12-06). */
+const notDye = (hex, code) => {
   const { L, C, h } = lch(hex);
-  if (C <= 6) return L >= 85 || L <= 22 ? null : `grey L* ${L.toFixed(0)}: low saturation (only chalk white or black)`;
+  if (code) {
+    const c = table.colour_codes[code];
+    if (!c || c.hex !== hex) return `${hex} is not the colour of code ${code}`;
+    if (C <= 20 && (C <= 6 || (h >= 40 && h <= 100))) return null;   // otherwise a coded colour still has to be a dye
+  }
+  if (C <= 6) return L >= 85 || L <= 22 ? null : `grey L* ${L.toFixed(0)}: low saturation (only chalk white, black or a coded grey)`;
   if (C < 30) return `C* ${C.toFixed(0)} < 30: low saturation, washed out`;
   if (C > 50) return `C* ${C.toFixed(0)} > 50: neon`;
-  if (h < 30 || h > 140) return `hue ${h.toFixed(0)}°: pink, purple or blue, no camouflage dye`;
+  if (h < 30 || h > 100) return `hue ${h.toFixed(0)}°: pink, purple, blue or green, no helmet-mark dye`;
   if (h < 60 && L > 52) return `light red (L* ${L.toFixed(0)}, h ${h.toFixed(0)}°) reads pink / salmon`;
   const near = Math.min(...dyes.map(d => dE(hex, d)));
   return near > 25 ? `ΔE ${near.toFixed(0)} from every WWII pattern colour` : null;
 };
 
-test('mark colours: the reverted bright set and the washed-out set fail the camouflage-dye rule, the palette passes', () => {
+test('mark colours: the reverted bright set, the washed-out set and the greens fail the camouflage-dye rule, the palette passes', () => {
   assert.ok(dyes.length >= 12, 'WWII pattern colours to compare against');
   for (const hex of ['#E0782E', '#4DB84A', '#2FC0D8', '#8E5BD8', '#D94FA0', '#3B74D8', '#22B39A']) assert.ok(notDye(hex), `bright ${hex}`);
   for (const hex of ['#D58C80', '#C08C97', '#4E2436', '#94A3B4', '#33435A', '#C29A78', '#A7B28A', '#36412D']) assert.ok(notDye(hex), `washed-out ${hex}`);
-  for (const p of Object.values(table.mark_palette)) for (const hex of [p.light, p.deep]) assert.equal(notDye(hex), null, hex);
+  for (const hex of ['#72923F', '#3E5A22', '#6A8A3A']) assert.ok(notDye(hex), `green ${hex}`);
+  assert.ok(notDye('#909A92', 'BS 381C 694'), 'a code must be in colour_codes');
+  for (const p of Object.values(table.mark_palette)) for (const s of ['light', 'deep']) assert.equal(notDye(p[s], p.codes?.[s]), null, p[s]);
 });
 
 test('marks: each names a produced infantry squad and a tone of the palette, worn on the whole helmet or its band; at most 7 tones; the line squads stay plain', () => {
@@ -71,12 +80,25 @@ test('marks: each names a produced infantry squad and a tone of the palette, wor
   for (const id of ['riflemen_us', 'grenadier_ger', 'panzergrenadier_ak', 'tommy_uk', 'tommy_africa_uk']) assert.equal(table.marks[id], undefined, id);
 });
 
-test('mark_palette: every two tones stand 15 ΔE apart; each mark stands ≥ 30 ΔE from the helmet it is worn on; whole helmets are never skin-coloured', () => {
+test('mark_palette: every two tones stand 15 ΔE apart; each mark stands ≥ 30 ΔE from the helmet or cap its men wear; whole helmets are never skin-coloured', () => {
   const P = Object.entries(table.mark_palette);
   for (const shade of ['light', 'deep']) for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++)
     assert.ok(dE(P[i][1][shade], P[j][1][shade]) >= 15, `${shade} ${P[i][0]} / ${P[j][0]}`);
-  for (const o of Object.values(wardrobe.outfits)) for (const under of [o.headgear?.colour, o.paint?.cap].filter(Boolean))
-    for (const [tone, p] of P) assert.ok(dE(toneOn(p, under), under) >= 30, `${tone} on ${under}`);
+  const units = read('generated/units.json');
+  let worn = 0;
+  for (const [f, fac] of Object.entries(units.factions)) for (const [id, sq] of Object.entries(fac.sbps?.infantry ?? {})) {
+    const m = table.marks[id];
+    if (!m) continue;
+    for (const { entity } of sq.members ?? []) {
+      const s = soldierFor(table, f, entity);
+      if (!s) continue;
+      const o = wardrobe.outfits[table.squads?.[id]?.outfit ?? s.outfit], under = s.cap ? o.paint?.cap ?? o.headgear?.colour : o.headgear?.colour;
+      if (!under) continue;
+      worn++;
+      assert.ok(dE(toneOn(table.mark_palette[m.tone], under), under) >= 30, `${id}: ${m.tone} on ${under}`);
+    }
+  }
+  assert.ok(worn > 40, `${worn} marked soldiers checked`);
   // a whole helmet in a skin-like tone reads as a bare head at map size: those tones go on bands only
   const skins = read('art/body.json').variation.skin.map(c => `#${c.map(x => x.toString(16).padStart(2, '0')).join('')}`);
   for (const [id, m] of Object.entries(table.marks)) if (m.on === 'helmet') for (const shade of ['light', 'deep']) for (const sk of skins)

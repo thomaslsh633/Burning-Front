@@ -11,6 +11,14 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2k: no green marks; military colour codes)
+- **Done:** user: khaki, brown or grey from military colour codes instead of the light / dark green on Allied helmets.
+  `green` tone → `grey` (BS 381C 626 Camouflage grey / 499 Service brown); chalk light = BS 4800 22-B-15 Pearl grey,
+  sand light = BS 381C 361 Light stone; `colour_codes` table in infantry.json (W3Schools approximations). Rule: hue
+  30–100° (green out); a coded khaki / brown / grey may be low-chroma but must be its code's colour. Contrast now
+  tested on the headgear each marked squad's men actually wear (≥ 30 ΔE).
+- **Next:** harnesses; licensed swatches for the sheet patterns.
+
 ## 2026-12-06 (D7-2k second pass: camouflage dyes, more patterns, goggles)
 - **Done:** user: no desaturated pinks, sky blues or purples, no low-saturation colours, colours from WWII camouflage;
   download and apply camouflage images; more goggle detail. New rule and test (C* 30–50, hue 30–140°, no light reds,

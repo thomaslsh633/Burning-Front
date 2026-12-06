@@ -262,8 +262,8 @@ Special squad types are told apart on the map by a mark colour on the helmet or 
   was reverted the same day. Since 2026-12-06: 6 tones (`mark_palette`), each a light and a deep shade, worn on the whole
   helmet or on a band (`on`), 44 squads.
 - **WWII camouflage dyes only** (user, 2026-12-06: no desaturated pinks, sky blues or purples, no low-saturation colours):
-  C* 30–50, hue 30°–140°, no light reds, each shade within ΔE 25 of a WWII pattern colour; chalk white / black the one
-  neutral. The infantry test enforces it (rule in `docs/squad-colour-plan.md` §1).
+  C* 30–50, hue 30°–100° (no green on helmets), no light reds, each shade within ΔE 25 of a WWII pattern colour;
+  chalk white / black, and khaki, brown or grey named by a military colour code (BS 381C …), the exceptions. The infantry test enforces it (rule in `docs/squad-colour-plan.md` §1).
 - Palette, comparison with the coh3stats icons, the squad assignment and the helmet-or-band rules: `docs/squad-colour-plan.md`.
 - Line squads, team-weapon crews and the side colour are as before: no mark on line squads or crews, side colour on plates only.
 - **Gear and camouflage tell squads apart too** (user, 2026-12-06; `infantry.json` `squads`): goggles on the helmet

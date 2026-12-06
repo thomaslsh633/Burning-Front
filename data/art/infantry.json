@@ -1,5 +1,5 @@
 {
-  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: per special squad type (sbps id) a `tone` of `mark_palette` worn on the whole helmet or cap (`on: helmet`) or on its band (`on: band`, outfits.json headgear `band`) and on the armbands; `mark_palette`: six tones, each a light and a deep shade (the one further in CIE ΔE from the kit under it is used). WWII camouflage dyes only: no neon or rainbow, no pinks, sky blues, purples or low-saturation colours (user 2026-12-05 and 2026-12-06; docs/squad-colour-plan.md; tests/presentation/models/infantry.test.js enforces it). `squads`: per squad type (sbps id) its own look on top of the faction's: an `outfit` (a camouflage smock), `gear` added to every man's kit (goggles), `net` (a helmet net); squads sharing a mark in one faction are told apart this way (user 2026-12-06: gear as well as colour).",
+  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: per special squad type (sbps id) a `tone` of `mark_palette` worn on the whole helmet or cap (`on: helmet`) or on its band (`on: band`, outfits.json headgear `band`) and on the armbands; `mark_palette`: six tones, each a light and a deep shade (some named by a military colour code in colour_codes) (the one further in CIE ΔE from the kit under it is used). WWII camouflage dyes only: no neon or rainbow, no pinks, sky blues, purples or greens, no low-saturation colours except military-code khaki, brown and grey (user 2026-12-05 and 2026-12-06; docs/squad-colour-plan.md; tests/presentation/models/infantry.test.js enforces it). `squads`: per squad type (sbps id) its own look on top of the faction's: an `outfit` (a camouflage smock), `gear` added to every man's kit (goggles), `net` (a helmet net); squads sharing a mark in one faction are told apart this way (user 2026-12-06: gear as well as colour).",
   "outfits": {
     "american": "us_m41",
     "german": "wh_m40",
@@ -76,9 +76,9 @@
       "from": "command: officer's helmet stripe"
     },
     "artillery_observers_us": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
-      "from": "observers: the whole helmet in leaf green"
+      "from": "observers: the whole helmet in grey"
     },
     "engineer_us": {
       "tone": "brick",
@@ -116,17 +116,17 @@
       "from": "assault: SSF, tan band (netted helmets apart from the Rangers)"
     },
     "scout_us": {
-      "tone": "green",
+      "tone": "grey",
       "on": "band",
-      "from": "recon: green scrim band"
+      "from": "recon: grey scrim band"
     },
     "sniper_us": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
       "from": "recon: sniper's hood"
     },
     "ssb_sniper_africa_us": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
       "from": "recon: sniper's hood"
     },
@@ -181,7 +181,7 @@
       "from": "assault: band (user 2026-12-06)"
     },
     "sniper_ger": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
       "from": "recon: sniper's hood"
     },
@@ -271,20 +271,23 @@
       "from": "national: Polish red, as a band (the sappers carry satchels)"
     },
     "sniper_africa_uk": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
       "from": "recon: sniper's hood"
     },
     "ssb_sniper_africa_uk": {
-      "tone": "green",
+      "tone": "grey",
       "on": "helmet",
       "from": "recon: sniper's hood"
     }
   },
   "mark_palette": {
     "chalk": {
-      "light": "#E4E2D8",
+      "light": "#F8F6EE",
       "deep": "#24221E",
+      "codes": {
+        "light": "BS 4800 22-B-15"
+      },
       "role": "command: white officer / NCO helmet stripes; the white and black of WWII camouflage (the one neutral tone)"
     },
     "brick": {
@@ -302,15 +305,22 @@
       "deep": "#574408",
       "role": "anti-tank, Guards brass, Brazilian gold: the yellow ochre of telo mimetico"
     },
-    "green": {
-      "light": "#72923F",
-      "deep": "#3E5A22",
-      "role": "recon, snipers, observers: the leaf greens of splinter, telo mimetico and Denison"
-    },
     "sand": {
-      "light": "#D8B880",
+      "light": "#D4B97D",
       "deep": "#50280A",
+      "codes": {
+        "light": "BS 381C 361"
+      },
       "role": "airborne (US paratroopers, Fallschirmjäger, Folgore, SAS sand beret): the sand of Denison and the marsh patterns, chocolate on light kit"
+    },
+    "grey": {
+      "light": "#A0A9AA",
+      "deep": "#59493E",
+      "codes": {
+        "light": "BS 381C 626",
+        "deep": "BS 381C 499"
+      },
+      "role": "recon, snipers, observers: grey on dark kit, service brown on light kit (user 2026-12-06: khaki, brown or grey, not green, on helmets)"
     }
   },
   "squads": {
@@ -412,6 +422,28 @@
     "commando_lmg_africa_uk": {
       "outfit": "uk_denison",
       "from": "commandos: Denison smock"
+    }
+  },
+  "colour_codes": {
+    "BS 4800 22-B-15": {
+      "name": "Pearl grey",
+      "hex": "#F8F6EE",
+      "source": "https://www.w3schools.com/colors/colors_british.asp (screen approximation of the standard chip)"
+    },
+    "BS 381C 361": {
+      "name": "Light stone",
+      "hex": "#D4B97D",
+      "source": "https://www.w3schools.com/colors/colors_british.asp (screen approximation of the standard chip)"
+    },
+    "BS 381C 499": {
+      "name": "Service brown",
+      "hex": "#59493E",
+      "source": "https://www.w3schools.com/colors/colors_british.asp (screen approximation of the standard chip)"
+    },
+    "BS 381C 626": {
+      "name": "Camouflage grey",
+      "hex": "#A0A9AA",
+      "source": "https://www.w3schools.com/colors/colors_british.asp (screen approximation of the standard chip)"
     }
   }
 }

@@ -92,7 +92,7 @@
     },
     "mark_palette": {
       "type": "object",
-      "description": "military tones for squad-type marks: a light shade (dark kit) and a deep shade (light kit)",
+      "description": "squad-type mark tones (WWII camouflage dyes or military colour codes): a light shade (dark kit) and a deep shade (light kit)",
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -106,6 +106,19 @@
           },
           "role": {
             "type": "string"
+          },
+          "codes": {
+            "type": "object",
+            "description": "military colour code of a shade (a key of colour_codes); the shade is that code's colour",
+            "properties": {
+              "light": {
+                "type": "string"
+              },
+              "deep": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -140,6 +153,31 @@
         },
         "required": [
           "from"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "colour_codes": {
+      "type": "object",
+      "description": "military colour codes the palette refers to (BS 381C, BS 4800, FS 595, RAL), with a source for each colour",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "hex": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "hex",
+          "source"
         ],
         "additionalProperties": false
       }
