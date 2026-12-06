@@ -10,8 +10,8 @@
 ## Public API (exported from `index.js`)
 - `LIFE` machine, `checkDeaths` (squad removed, crewless gun DECREWED, vehicle / structure / gun WRECKED), `applyCriticals` — done
 - `lifeTurnEnd` (a served crew shock is cleared) — done (D2-7)
-- `validateRecrew`, `recrewMembers`, `recrew` (team weapons; own or enemy guns alike) — done (D2-7)
-- `validateAbandon`, `freeNeighbour`, `splitCrew`, `abandon` (the crew becomes a separate unit beside its gun) — done (D2-7)
+- `validateRecrew`, `recrewMembers` (→ { gun, squad }: a squad gives `recrew.min_crew` men), `recrew` (team weapons; own or enemy guns alike) — done (D2-7)
+- `validateAbandon` (`manual` false: a retreating crew that cannot move its gun leaves it), `freeNeighbour`, `splitCrew`, `abandon` (the crew becomes a separate unit beside its gun) — done (D2-7)
 - `convertedMembers`, `convert` (field conversion: the new blueprint, members' HP share) — done
 - `validateClearWreck` (who may clear; `logic/terrain` `clearWreck` applies the work) — done (D2-7)
 

@@ -86,7 +86,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 1. Heavy guns (88 mm Flak 36 / Pak 43, Cannone da 105, 3-inch, 17-pdr) never move on their crew: only a vehicle tows them, in 2 hold slots.
 2. The 88 is heavy and has four men at the gun.
 3. The 75 mm pack howitzer stays as it is (4 at the gun, 2 moving it).
-4. A gun with too few crew cannot retreat; a retreating one that loses its crew stops (it stays RETREATING: open question).
+4. A gun with too few crew cannot retreat; a retreating towed gun that loses its crew is left DECREWED and the crew runs on;
+   recrew takes the gun's CoH3 `min_crew` men from a squad; every towed gun rides vehicles (light 1 slot, heavy 2).
 
 **Medium**
 5. **Render check:** all 13 models at 8 directions, set up, packed and moving. Things to look for:

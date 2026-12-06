@@ -170,9 +170,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 ## 5. Crew weapons (MG, mortar, AT / AA / field guns, rockets)
 - Packed: can move and turn the arc, cannot fire. Emplaced: cannot move or turn, fires from the turn after emplacing (v159).
 - A team weapon with fewer living crew than `min_crew_to_move` (2, `data/balance/crew.json`; the gun itself not counted) cannot move, pack up
-  or retreat: it stays where it is; a retreating gun that falls below it stops where it is (user 2026-12-06).
-- Heavy guns (the gun entity has no CoH3 move: 88 mm Flak 36 and Pak 43, Cannone da 105, 3-inch M5, 17-pdr) never move or retreat on their
-  crew; they pack up and board an own vehicle that takes heavy weapons, in `towed_gun_slots` (2) of its hold (user 2026-12-06).
+  or retreat: it stays where it is. A retreating towed gun that falls below it is left `DECREWED` on its hex (capturable, destroyable) and its
+  crew retreats on as its own unit; with no free hex beside it, or a carried MG / mortar, it stops where it is (user 2026-12-06).
+- Towed guns go on vehicles only (an own vehicle whose hold takes heavy weapons; packed): `towed_gun_slots` light 1, heavy 2. Heavy guns (the gun
+  entity has no CoH3 move: 88 mm Flak 36 and Pak 43, Cannone da 105, 3-inch M5, 17-pdr) never move or retreat on their crew (user 2026-12-06).
 - Emplaced: received damage −10 %, suppression −20 %; emplacing spends the remaining move; a crew that fired cannot pack up; only MGs emplace inside buildings (v159).
 - Packed crews emplace by themselves at the end of their turn (v206). Crews at game start begin emplaced, new / unloaded crews begin packed (v159).
 - Watch fire (toggle, default on): an emplaced direct-fire crew with a limited arc fires once per enemy turn, without return fire, at a visible enemy moving into range and arc (v159).
@@ -457,9 +458,10 @@ Confirmed 2026-11-25 (rewrite):
   suppression pinned it (only the steps taken are paid). Such a move cannot be undone.
 - Abandon and crews without guns (D2-7): a towed-gun crew may abandon its gun (CoH3 `can_manual_abandon`): the crew steps
   onto a free neighbouring hex as its own unit, the gun stays decrewed. A crew whose gun is gone fights with its small arms
-  and may recrew. Recrew takes any squad on foot, whatever its size (2026-11-28: capacity counts squads, not men).
+  and may recrew. Recrew: an infantry squad on or next to the gun gives the gun's CoH3 `min_crew` men (2–3, its last ones; fewer: all, and the
+  squad is gone) and keeps the rest, who can reinforce the men who left; a crew on foot gives all its men (user 2026-12-06).
 - Garrisons and transports (2026-11-28, `logic/transport`): capacity counts squads, an infantry squad takes 1 slot, a carried
-  (small) team weapon (HMG, mortar) 1 as well; a heavy gun 2, on vehicles only (§5); light towed guns and vehicles never go inside. Garrison / Board: from a hex next to the
+  (small) team weapon (HMG, mortar) 1 as well; a towed gun 1, a heavy gun 2, on vehicles only (§5); vehicles never go inside. Garrison / Board: from a hex next to the
   building or own transport, ends the unit's move. A building holds its `garrison` slots (data/rules/terrain.json), takes
   squads and MG teams (an MG may set up inside), never units of both sides; garrisoned units fire all round with garrison
   cover and can be shot. A transport holds its CoH3 hold slots (heavy weapon teams only if CoH3 accepts them); passengers

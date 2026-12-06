@@ -11,6 +11,7 @@ import * as terrain from '../terrain/index.js';
 import * as transport from '../transport/index.js';
 import * as movement from '../movement/index.js';
 import { permits } from '../fsm/index.js';
+import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
 
 /** Unit axes in hierarchy order: lifecycle first (docs/unit-state.md §3). */
@@ -32,6 +33,14 @@ export const ifUnit = (id, step) => x => (x.units[id] ? step(x) : NONE(x));
 /** A site whose work is done: full HP (damage kept), then active (logic/build, combat, lifecycle). */
 export const finishSite = (state, d, id) => (build.isBuilt(state, id)
   ? chain(state, [y => combat.setMembers(y, id, build.siteMembers(y.units[id], d, true)), y => lifecycle.finishConstruction(y, id)]) : NONE(state));
+
+/** The crew leaves its gun: the living crew steps beside it as its own unit, the gun stays DECREWED. → { state, events, crew } */
+export function abandonGun(state, d, id) {
+  const u = state.units[id], { gun, crew: men } = lifecycle.splitCrew(state, id, d);
+  const born = spawnUnit(state, { team: u.team, sbps: u.sbps, pos: lifecycle.freeNeighbour(state, d, id), facing: u.facing, members: men }, d);
+  const out = chain(born.state, [x => combat.setMembers(x, id, gun), x => turn.exhaust(x, id), x => lifecycle.abandon(x, id)]);
+  return { state: out.state, events: [ev('UnitCreated', { unit: born.id, from: id }), ...out.events], crew: born.id };
+}
 
 /** Feature hits from combat → terrain damage; a collapsing building kills its garrison (lifecycle). */
 export const featureSteps = (hits, d) => hits.map(h => x => {

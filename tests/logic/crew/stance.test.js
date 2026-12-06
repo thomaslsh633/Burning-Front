@@ -52,15 +52,19 @@ test('too few crew: a gun with fewer living crew than min_crew_to_move cannot mo
   assert.equal(apply(left('u1', 1), { type: 'Emplace', side: 'blue', unit: 'u1' }, data, null).error, undefined, 'it may still set up where it is');
 });
 
-test('too few crew: no retreat either; a retreating gun that loses its crew stops where it is', () => {
-  const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(5, 5) }]);
+test('too few crew: no retreat order; a retreating gun that loses its crew is left decrewed and the crew runs on', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(9, 7) }, { team: 'blue', sbps: 'hmg_30cal_us', pos: H(9, 3) }]);
   const gun = data.units.sbps.at_gun_57mm_us.team_weapon.weapon_entity;
-  const one = s => tweak(s, 'u1', { members: s.units.u1.members.map((m, i) => (m.ebps === gun || i < 2 ? m : { ...m, hp: 0 })) });
-  assert.equal(apply(one(state), { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).error, 'too_few_crew');
-  let s = one(startRetreat(state, 'u1').state);
+  const one = (s, id) => tweak(s, id, { members: s.units[id].members.map((m, i) => (m.ebps === gun || i < 2 - (id === 'u2') ? m : { ...m, hp: 0 })) });
+  assert.equal(apply(one(state, 'u1'), { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).error, 'too_few_crew');
+  let s = one(one(startRetreat(startRetreat(state, 'u1').state, 'u2').state, 'u1'), 'u2');
   for (const side of ['blue', 'red']) s = apply(s, { type: 'EndTurn', side }, data, null).state;
-  assert.deepEqual([s.units.u1.fsm.morale, s.units.u1.pos], ['RETREATING', H(5, 5)]);
-  assert.notDeepEqual(apply(state, { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).state.units.u1.pos, H(5, 5), 'a full crew walks back');
+  const left = s.units.u1, men = s.units.u3;
+  assert.deepEqual([left.fsm.life, left.team, left.fsm.morale, left.pos], ['DECREWED', null, 'NORMAL', H(9, 7)]);
+  assert.deepEqual([men.team, men.fsm.morale, men.members.filter(m => m.hp > 0).length], ['blue', 'RETREATING', 1]);
+  assert.ok(men.pos.c + men.pos.r < 14, 'the crewman walks back toward the rally point');
+  assert.deepEqual([s.units.u2.fsm.morale, s.units.u2.pos], ['RETREATING', H(9, 3)], 'a carried MG has nothing to leave: it stops');
+  assert.notDeepEqual(apply(state, { type: 'Retreat', side: 'blue', unit: 'u1' }, data, null).state.units.u1.pos, H(9, 7), 'a full crew walks back');
 });
 
 test('heavy guns (no CoH3 move on the gun entity: 88 mm, 105 mm, 3-inch, 17-pdr) never walk or retreat; they still pack up', () => {

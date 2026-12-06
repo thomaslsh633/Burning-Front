@@ -1,7 +1,7 @@
 {
-  "about": "Team weapon stance (SPEC §5, docs/unit-state.md §5.2). Setup and teardown turns come from the weapon's emplace data, else data/balance/scale.json emplace. min_crew_to_move: a team weapon with fewer living crew (its gun not counted) cannot move, pack up or retreat (user 2026-12-06). towed_gun_slots: a heavy gun (its gun entity has no CoH3 move: 88 mm, 105 mm, 3-inch, 17-pdr) never walks; a vehicle carries it in this many hold slots (user 2026-12-06).",
+  "about": "Team weapon stance (SPEC §5, docs/unit-state.md §5.2). Setup and teardown turns come from the weapon's emplace data, else data/balance/scale.json emplace. min_crew_to_move: a team weapon with fewer living crew (its gun not counted) cannot move, pack up or retreat (user 2026-12-06). towed_gun_slots: hold slots a towed gun takes on a vehicle (towed guns go on vehicles only); heavy = its gun entity has no CoH3 move (88 mm, 105 mm, 3-inch, 17-pdr) and never walks (user 2026-12-06).",
   "auto_emplace_at_turn_end": true,
   "emplace_spends_remaining_move": true,
   "min_crew_to_move": 2,
-  "towed_gun_slots": 2
+  "towed_gun_slots": { "light": 1, "heavy": 2 }
 }

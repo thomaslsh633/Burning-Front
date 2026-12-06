@@ -19,7 +19,7 @@ import * as skills from '../skills/index.js';
 import * as mission from '../mission/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep, finishSite } from './steps.js';
+import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep, finishSite, abandonGun } from './steps.js';
 import { startTurn, endTurn, retreatWalk } from './phases.js';
 
 export { MACHINES };
@@ -108,12 +108,17 @@ export const ROUTES = {
   Recrew: {
     unit: true,
     validate: (s, c, d) => lifecycle.validateRecrew(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Recrew'),
-    apply: (s, c, d) => chain(s, [
-      x => combat.setMembers(x, c.target, lifecycle.recrewMembers(x, c.target, c.unit, d)),
-      x => lifecycle.recrew(x, c.target, c.unit, d),
-      x => crew.resetStance(x, c.target),
-      x => status.resetMorale(x, c.target),
-    ]),
+    apply(s, c, d) {
+      const men = lifecycle.recrewMembers(s, c.target, c.unit, d);
+      return chain(s, [
+        x => combat.setMembers(x, c.target, men.gun),
+        x => combat.setMembers(x, c.unit, men.squad),
+        x => lifecycle.recrew(x, c.target, c.unit, d),
+        x => crew.resetStance(x, c.target),
+        x => status.resetMorale(x, c.target),
+        ifUnit(c.unit, x => turn.spend(x, c.unit, { action: 1 })),
+      ]);
+    },
   },
   /** { unit }: buy back one lost man near the own HQ (CoH3 price); spends the action. */
   Reinforce: {
@@ -128,12 +133,7 @@ export const ROUTES = {
   Abandon: {
     unit: true,
     validate: (s, c, d) => lifecycle.validateAbandon(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Abandon'),
-    apply(s, c, d) {
-      const u = s.units[c.unit], { gun, crew: men } = lifecycle.splitCrew(s, c.unit, d);
-      const born = spawnUnit(s, { team: u.team, sbps: u.sbps, pos: lifecycle.freeNeighbour(s, d, c.unit), facing: u.facing, members: men }, d);
-      const out = chain(born.state, [x => combat.setMembers(x, c.unit, gun), x => turn.exhaust(x, c.unit), x => lifecycle.abandon(x, c.unit)]);
-      return { state: out.state, events: [ev('UnitCreated', { unit: born.id, from: c.unit }), ...out.events] };
-    },
+    apply: (s, c, d) => abandonGun(s, d, c.unit),
   },
   ClearWreck: {
     unit: true,

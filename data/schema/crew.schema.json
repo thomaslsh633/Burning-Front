@@ -16,8 +16,13 @@
       "minimum": 1
     },
     "towed_gun_slots": {
-      "type": "integer",
-      "minimum": 1
+      "type": "object",
+      "properties": {
+        "light": { "type": "integer", "minimum": 1 },
+        "heavy": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false,
+      "required": ["light", "heavy"]
     }
   },
   "additionalProperties": false,

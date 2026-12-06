@@ -15,9 +15,15 @@ const red = (sbps, pos, x = {}) => ({ team: 'red', sbps, pos, ...x });
 const HOUSE = { structures: [{ id: 'h', kind: 'house', hexes: ['5,5'] }] };
 const run = (s, d, cmd) => { const r = apply(s, cmd, d, createRng(1)); if (r.error) throw new Error(`${cmd.type}: ${r.error}`); for (const u of Object.values(r.state.units)) assert.deepEqual(checkUnit(u), [], u.id); return r; };
 
-test('slots: a squad 1, a carried (small) team weapon 1, a heavy gun 2, light towed guns and vehicles none', () => {
+test('slots: a squad 1, a carried (small) team weapon 1, a light towed gun 1, a heavy gun 2, vehicles none', () => {
   const { state, data } = testMatch([blue('riflemen_us', H(1, 1)), blue('hmg_30cal_us', H(2, 1)), blue('at_gun_57mm_us', H(3, 1)), blue('sherman_us', H(4, 1)), blue('at_gun_3in_m5_us', H(5, 1))]);
-  assert.deepEqual(['u1', 'u2', 'u3', 'u4', 'u5'].map(id => transport.slotsOf(state.units[id], data)), [1, 1, null, null, 2]);
+  assert.deepEqual(['u1', 'u2', 'u3', 'u4', 'u5'].map(id => transport.slotsOf(state.units[id], data)), [1, 1, 1, null, 2]);
+});
+
+test('a light towed gun rides a vehicle in one slot, never a position', () => {
+  const { state, data } = testMatch([blue('at_gun_57mm_us', H(4, 4)), blue('m29_weasal_us', H(5, 4)), blue('fighting_position_us', H(4, 3))]);
+  assert.equal(apply(state, { type: 'Board', side: 'blue', unit: 'u1', vehicle: 'u3' }, data, createRng(1)).error, 'cannot_go_inside');
+  assert.equal(run(state, data, { type: 'Board', side: 'blue', unit: 'u1', vehicle: 'u2' }).state.units.u1.container, 'u2');
 });
 
 test('a heavy gun is towed: it boards a 2-slot vehicle that takes heavy weapons, never a smaller one or a position', () => {

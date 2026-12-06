@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (crew rules: guns left on retreat, recrew by min_crew, all towed guns ride)
+- **Done:** user's answers. `retreatWalk`: a crew that can no longer move its gun (`validateCrewMove`) leaves it
+  (`validateAbandon(…, manual = false)`, shared `steps.abandonGun`), the gun's morale is reset (DECREWED, no owner) and the
+  crew retreats on (`startRetreat` + walk); no free hex or a carried MG / mortar: stops (RETREATING). Recrew: a squad gives
+  CoH3 `recrew.min_crew` men (its last ones; they become hp 0 in the squad, so Reinforce buys them back), a crew on foot
+  all its men; the squad spends its action. Transport: every towed gun (gun standing) boards vehicles only,
+  `crew.towed_gun_slots` { light 1, heavy 2 }.
+- **Next:** a 1-man MG / mortar stuck retreating; the AI neither tows nor recrews; Pak 43's CoH3 recrew blueprint is the 57 mm (data).
+
 ## 2026-12-06 (crew rule: heavy guns are towed)
 - **Done:** user's answers. `crew.towedOnly` (living gun entity without CoH3 `move`: Flak 36 88, Cannone da 105,
   3-inch, 17-pdr ×3; Pak 43 by an override in `data/units/german/at_gun_88mm_pak43_ger/ebps.json`): Move and Retreat fail

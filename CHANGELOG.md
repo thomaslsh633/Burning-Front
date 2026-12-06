@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — guns left behind, captured by two men, towed by any truck (2026-12-06)
+- A gun that loses its crew while falling back is left behind without a crew; the survivors keep running. Anyone can
+  shoot the empty gun or capture it.
+- Capturing a gun now takes two men from the squad (three for a few guns); the rest of the squad carries on and can be
+  reinforced back to full strength.
+- Every towed gun can now ride on a truck or half-track: a light gun takes one place, a heavy gun two.
+
 ## rewrite — heavy guns are towed (2026-12-06)
 - The 88 mm guns, the 105 mm howitzer, the 3-inch gun and the 17-pounder can no longer be moved by their crews: pack
   them up and load them onto a truck or half-track, where they take two places.

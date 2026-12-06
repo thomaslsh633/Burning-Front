@@ -39,20 +39,26 @@ export function validateRecrew(state, cmd, data) {
   return distance(squad.pos, gun.pos) > 1 ? 'too_far' : null;
 }
 
-/** The gun's members after a recrew: the gun, then every man of the squad as a crewman of the new blueprint (HP kept, capped). */
+/**
+ * Members after a recrew → { gun, squad }. An infantry squad gives the gun's CoH3 min_crew men (its last ones: the leader
+ * stays), a crew on foot all its men (user 2026-12-06); they become crewmen of the new blueprint (HP kept, capped). The
+ * squad keeps its other men; the men who left count as lost (hp 0), so it can reinforce them.
+ */
 export function recrewMembers(state, gunId, squadId, data) {
   const gun = state.units[gunId], squad = state.units[squadId], r = recrewable(gun, data);
   const crewEntity = teamWeapon({ sbps: r.recrew.by_faction[state.teams[squad.team].faction] }, data).crew_entity, cap = data.units.ebps[crewEntity].hp;
-  return [r.member, ...squad.members.filter(alive).map(m => ({ ebps: crewEntity, hp: Math.min(m.hp, cap) }))];
+  const living = squad.members.filter(alive), going = new Set(squad.kind === 'squad' ? living.slice(-r.recrew.min_crew) : living);
+  return { gun: [r.member, ...[...going].map(m => ({ ebps: crewEntity, hp: Math.min(m.hp, cap) }))], squad: squad.members.map(m => (going.has(m) ? { ...m, hp: 0 } : m)) };
 }
 
-/** The squad becomes the crew: the gun turns ACTIVE under the squad's side as its faction's blueprint; the squad is gone. */
+/** The men take over: the gun turns ACTIVE under the squad's side as its faction's blueprint; a squad with no man left is gone. */
 export function recrew(state, gunId, squadId, data) {
   const gun = state.units[gunId], squad = state.units[squadId];
   const sbps = recrewable(gun, data).recrew.by_faction[state.teams[squad.team].faction];
-  const t = transition(LIFE, { ...gun, team: squad.team, sbps }, 'ACTIVE');
-  const { [squadId]: gone, ...units } = putUnit(state, t.unit).units;
-  return { state: { ...state, units }, events: [ev('Recrewed', { unit: gunId, by: squadId, team: squad.team, sbps }), ...t.events, ev('UnitRemoved', { unit: squadId })] };
+  const t = transition(LIFE, { ...gun, team: squad.team, sbps }, 'ACTIVE'), done = putUnit(state, t.unit), events = [ev('Recrewed', { unit: gunId, by: squadId, team: squad.team, sbps }), ...t.events];
+  if (squad.members.some(alive)) return { state: done, events };
+  const { [squadId]: gone, ...units } = done.units;
+  return { state: { ...done, units }, events: [...events, ev('UnitRemoved', { unit: squadId })] };
 }
 
 /**
@@ -80,10 +86,13 @@ export function freeNeighbour(state, data, unitId) {
   return neighbours(u.pos).find(h => inside(h, state.map.cols, state.map.rows) && !unitAt(state, h) && stepCost(state, data, u.pos, h, 'infantry') != null) ?? null;
 }
 
-/** Manual abandon (CoH3 can_manual_abandon): a towed gun with a living crew and a free hex beside it. → reason or null */
-export function validateAbandon(state, cmd, data) {
+/**
+ * Abandon: a towed gun with a living crew and a free hex beside it. → reason or null. manual (the Abandon command) also
+ * needs CoH3 can_manual_abandon; a retreating crew that can no longer move its gun leaves it without (SPEC §5).
+ */
+export function validateAbandon(state, cmd, data, manual = true) {
   const u = state.units[cmd.unit], r = recrewable(u, data), tw = teamWeapon(u, data);
-  if (!r?.recrew.manual_abandon || !tw?.weapon_entity || !alive(r.member)) return 'cannot_abandon';
+  if (!r || (manual && !r.recrew.manual_abandon) || !tw?.weapon_entity || !alive(r.member)) return 'cannot_abandon';
   if (!u.members.some(m => m.ebps === tw.crew_entity && alive(m))) return 'cannot_abandon';
   return freeNeighbour(state, data, cmd.unit) ? null : 'no_room';
 }

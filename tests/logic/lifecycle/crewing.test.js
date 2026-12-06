@@ -35,18 +35,22 @@ test('only men on foot recrew: squads, or a crew that lost its gun', () => {
   assert.equal(life.validateRecrew(s, { unit: 'u1', target: 'u2' }, data), 'cannot_recrew');
 });
 
-test('recrew: the gun turns ACTIVE for the squad\'s side as its blueprint, the squad becomes the crew', () => {
+test('recrew: a squad gives the gun\'s CoH3 min_crew men (its last ones) and keeps the rest; the gun turns ACTIVE for its side', () => {
   const { state: s0, data } = decrewed();
-  const state = fiveMen(s0, 'u1');
-  const members = life.recrewMembers(state, 'u2', 'u1', data);
-  assert.equal(members[0].ebps, 'tw_at_gun_75mm_ger');
-  assert.deepEqual(members.slice(1).map(m => m.ebps), Array(5).fill('crew_at_gun_75mm_ger'));
-  assert.ok(members.slice(1).every(m => m.hp <= data.units.ebps.crew_at_gun_75mm_ger.hp));
-  const r = life.recrew(state, 'u2', 'u1', data), gun = r.state.units.u2;
+  const state = fiveMen(s0, 'u1'), men = life.recrewMembers(state, 'u2', 'u1', data);
+  assert.equal(data.units.ebps.tw_at_gun_75mm_ger.recrew.min_crew, 2);
+  assert.deepEqual(men.gun.map(m => m.ebps), ['tw_at_gun_75mm_ger', 'crew_at_gun_75mm_ger', 'crew_at_gun_75mm_ger']);
+  assert.ok(men.gun.slice(1).every(m => m.hp > 0 && m.hp <= data.units.ebps.crew_at_gun_75mm_ger.hp));
+  assert.deepEqual(men.squad.map(m => m.hp > 0), [false, true, true, true, false, false], 'the leader stays; the two who left count as lost');
+  const split = tweak(state, 'u1', { members: men.squad }), r = life.recrew(split, 'u2', 'u1', data), gun = r.state.units.u2;
   assert.deepEqual([gun.team, gun.sbps, gun.fsm.life], ['blue', 'at_gun_75mm_ger', 'ACTIVE']);
-  assert.equal(r.state.units.u1, undefined);
-  assert.deepEqual(r.events.map(e => e.type), ['Recrewed', 'StateChanged', 'UnitRemoved']);
-  assertOwnsOnly('lifecycle', state, r.state);
+  assert.ok(r.state.units.u1, 'the squad goes on with three men');
+  assert.deepEqual(r.events.map(e => e.type), ['Recrewed', 'StateChanged']);
+  const two = tweak(state, 'u1', { members: state.units.u1.members.map((m, i) => (i < 4 ? { ...m, hp: 0 } : m)) });
+  const all = life.recrew(tweak(two, 'u1', { members: life.recrewMembers(two, 'u2', 'u1', data).squad }), 'u2', 'u1', data);
+  assert.equal(all.state.units.u1, undefined, 'two men: both go, the squad is gone');
+  assert.deepEqual(all.events.map(e => e.type), ['Recrewed', 'StateChanged', 'UnitRemoved']);
+  assertOwnsOnly('lifecycle', split, r.state);
 });
 
 test('abandon: a towed gun with crew and room beside it; the gun is left DECREWED', () => {

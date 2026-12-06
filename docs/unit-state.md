@@ -201,8 +201,8 @@ per capturing faction, the squad blueprint it becomes, `min_capture_crew_size` (
 | --- | --- |
 | Decrew (team weapon) | when the crew's last member dies, the gun stays on its hex as `DECREWED`, owner none, HP / ammo / stance kept. If the gun itself is destroyed first, surviving crew become a small infantry squad |
 | Manual abandon | a crew may abandon its gun (action) where the data allows it (`can_manual_abandon`): the gun becomes `DECREWED`, the crew a small infantry squad |
-| Recrew / capture | an infantry squad, `IDLE` with its action left, not PINNED or RETREATING, on or next to the hex, spends its action; any squad size (2026-11-28: capacity counts squads, not men; CoH3 `min_capture_crew_size` / `recrew_max_squad_size` are not used). Own or enemy equipment alike: capturing is recrewing |
-| Result: team weapon | the squad becomes the crew (all its members); the gun turns `ACTIVE` under the squad's side as that faction's capture blueprint; stance `MOBILE` (must set up again); veterancy reset; ammo kept |
+| Recrew / capture | an infantry squad, `IDLE` with its action left, not PINNED or RETREATING, on or next to the hex, spends its action; any squad size (2026-11-28: capacity counts squads, not men). It gives CoH3 `min_capture_crew_size` men (user 2026-12-06; `recrew_max_squad_size` not used). Own or enemy equipment alike: capturing is recrewing |
+| Result: team weapon | an infantry squad gives `min_capture_crew_size` men (its last ones) and keeps the rest; a crew on foot gives all its men (user 2026-12-06); the gun turns `ACTIVE` under the squad's side as that faction's capture blueprint; stance `MOBILE` (must set up again); veterancy reset; ammo kept |
 | Wrecks | `WRECKED` vehicles become terrain: heavy cover (green) for infantry, as a wreck object in the map change overlay (2026-11-26), block vehicle movement, infantry may pass; engineers clear them (action, `clear_turns` from data); a recovery vehicle may tow them |
 | Denial | as in CoH3, a `DECREWED` gun is an ownerless target: any side (its old owner too) may attack it; at 0 HP it is removed and leaves a wreck |
 | Upkeep and population | captured equipment counts for its new owner from the next turn |
@@ -213,7 +213,8 @@ ConstructionStarted carry the working unit in `by`, so the map shows it at work)
 
 Built in D2-7 (`logic/lifecycle/crewing.js`, routes `Recrew`, `Abandon`, `ClearWreck`):
 - Recrew of team weapons, own or enemy: the squad's living men become crewmen of the capturing faction's blueprint (HP kept,
-  capped at the crew entity's HP); the squad unit is removed. A crew without its gun counts as men on foot and may recrew.
+  capped at the crew entity's HP); a squad gives `recrew.min_crew` men and keeps the rest (those who left are lost men it may
+  reinforce), it is removed only when no man is left. A crew without its gun counts as men on foot and gives all its men.
   `Recrewed` is emitted for both cases (the previous owner is not stored).
 - Abandon: the living crew steps onto the first free neighbouring hex as a new unit of the same blueprint without the gun
   (`state.spawnUnit`); without a free hex the order is refused (`no_room`). A crew whose gun is gone (abandoned or

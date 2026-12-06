@@ -2,8 +2,8 @@
 // position). Owns fsm.location and container. Capacity counts squads: an infantry squad takes 1 slot, a carried heavy weapon
 // team (HMG, mortar) 1 as well (2026-11-28); towed guns and vehicles never go inside. Buildings hold their `garrison` slots
 // (data/rules/terrain.json) and take squads and MG teams (SPEC §5); a unit with a `hold` (CoH3 hold_ext: transports,
-// bunkers, fighting positions) holds its `slots` and takes heavy weapon teams only when `heavy_weapons`. A heavy gun (crew
-// towedOnly) goes only on a vehicle, in balance crew.towed_gun_slots (user 2026-12-06); light towed guns walk.
+// bunkers, fighting positions) holds its `slots` and takes heavy weapon teams only when `heavy_weapons`. A towed gun goes
+// only on a vehicle, in balance crew.towed_gun_slots: light 1, heavy (crew towedOnly) 2 (user 2026-12-06).
 import { defineMachine, transition } from '../fsm/index.js';
 import { putUnit, unitAt } from '../state/index.js';
 import { ev } from '../events/index.js';
@@ -22,13 +22,19 @@ export const LOCATION = defineMachine('location', 'ON_MAP', {
 const alive = m => m.hp > 0;
 const holdOf = (unit, data) => data.units.ebps[unit.members[0]?.ebps]?.hold ?? null;
 
-/** Slots a unit takes inside, or null when it cannot go in (vehicles, structures, light towed guns). */
+/** A team weapon with its towed gun standing (not a crew that lost it). */
+const towedGun = (unit, data) => {
+  const gun = data.units.sbps[unit.sbps]?.team_weapon?.weapon_entity;
+  return !!gun && unit.members.some(m => m.ebps === gun && alive(m));
+};
+
+/** Slots a unit takes inside, or null when it cannot go in (vehicles, structures, a crew without its gun). */
 export function slotsOf(unit, data) {
   if (unit.kind === 'squad') return 1;
   const tw = data.units.sbps[unit.sbps].team_weapon;
   if (unit.kind !== 'team_weapon' || !tw) return null;
   if (tw.weapon && !tw.weapon_entity) return 1;   // a carried (small) team weapon: one slot
-  return towedOnly(unit, data) ? data.balance.crew.towed_gun_slots : null;
+  return towedGun(unit, data) ? data.balance.crew.towed_gun_slots[towedOnly(unit, data) ? 'heavy' : 'light'] : null;
 }
 const isMgTeam = (unit, data) => data.units.weapon[data.units.sbps[unit.sbps].team_weapon?.weapon]?.class === 'hmg';
 
@@ -43,7 +49,7 @@ export function containerOf(state, data, id) {
   const u = state.units[id], hold = u && u.fsm.life === 'ACTIVE' && holdOf(u, data);
   if (!hold) return null;
   return { id, kind: 'unit', slots: hold.slots, hexes: [u.pos], team: u.team,
-    accepts: x => (x.kind === 'squad' || hold.heavy_weapons) && (u.kind === 'vehicle' || !towedOnly(x, data)) };
+    accepts: x => (x.kind === 'squad' || hold.heavy_weapons) && (u.kind === 'vehicle' || !towedGun(x, data)) };
 }
 
 export const passengers = (state, id) => Object.values(state.units).filter(u => u.container === id);

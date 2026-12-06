@@ -172,16 +172,16 @@ test('a crew shock costs the next turn\'s action, then clears', () => {
   assert.deepEqual([next.state.units.u1.criticals, next.state.units.u1.budget.action], [[], 1]);
 });
 
-test('Recrew: a five-man squad takes over an enemy gun; it is ours, packed, green and spent this turn', () => {
+test('Recrew: two men of a five-man squad take over an enemy gun; it is ours, packed, green; the squad keeps three and is spent', () => {
   const { state: s0, data } = testMatch([blue('riflemen_us', H(3, 4)), red('at_gun_75mm_ger', H(4, 4), { stance: 'EMPLACED' })]);
   let state = tweak(s0, 'u2', { members: s0.units.u2.members.map(m => (m.ebps.startsWith('crew_') ? { ...m, hp: 0 } : m)), xp: 300, rank: 1 });
   state = tweak(state, 'u1', { members: state.units.u1.members.map((m, i) => (i === 0 ? { ...m, hp: 0 } : m)) });
   state = { ...state, units: { ...state.units, u2: { ...state.units.u2, team: null, fsm: { ...state.units.u2.fsm, life: 'DECREWED', action: 'EXHAUSTED' }, budget: { move: 0, action: 0, counter: 0 } } } };
   const r = run(state, data, { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' });
-  const gun = r.state.units.u2;
-  assert.equal(r.state.units.u1, undefined);
+  const gun = r.state.units.u2, squad = r.state.units.u1;
+  assert.deepEqual([squad.members.filter(m => m.hp > 0).length, squad.budget.action], [3, 0]);
   assert.deepEqual([gun.team, gun.fsm.life, gun.fsm.stance, gun.xp, gun.rank, gun.fsm.action], ['blue', 'ACTIVE', 'MOBILE', 0, 0, 'EXHAUSTED']);
-  assert.equal(gun.members.filter(m => m.hp > 0).length, 6, 'gun + five crew');
+  assert.equal(gun.members.filter(m => m.hp > 0).length, 3, 'gun + two crew');
   const next = endTurn(endTurn(r.state, data).state, data);
   assert.equal(next.state.units.u2.fsm.action, 'IDLE', 'it acts from the next own turn');
 });

@@ -13,17 +13,28 @@ import * as skills from '../skills/index.js';
 import * as combat from '../combat/index.js';
 import { distance } from '../hex/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { chain, ifUnit, overwatchStep, finishSite } from './steps.js';
+import { chain, ifUnit, overwatchStep, finishSite, abandonGun } from './steps.js';
 import * as build from '../build/index.js';
 import * as mission from '../mission/index.js';
 
 /**
  * A retreating unit walks on toward its rally point (×1.6 move, SPEC §4); enemy overwatch may fire. Its turn is spent,
  * unless the walk at its turn start brings it within reach of the rally point: then it keeps its action (2026-11-28).
- * A gun whose crew can no longer move it stays where it is (SPEC §5). Shared by the Retreat command and the turn start.
+ * A crew that can no longer move its gun leaves it DECREWED and retreats on as its own unit; with no room beside the gun
+ * (or a gun that cannot be left) it stays where it is (SPEC §5). Shared by the Retreat command and the turn start.
  */
-export const retreatWalk = (s, d, rng, id, atTurnStart = false) => chain(s, [
-  x => movement.moveToward(x, d, id, x.units[id].retreatTo, crew.validateCrewMove(x, { unit: id }, d) ? 0 : movement.movePoints(x.units[id], d), overwatchStep(d, rng)),
+export const retreatWalk = (s, d, rng, id, atTurnStart = false) => {
+  const stuck = crew.validateCrewMove(s, { unit: id }, d);
+  if (stuck && !lifecycle.validateAbandon(s, { unit: id }, d, false)) {
+    const left = abandonGun(s, d, id);
+    const run = chain(left.state, [x => status.resetMorale(x, id), x => status.startRetreat(x, left.crew), x => retreatWalk(x, d, rng, left.crew, atTurnStart)]);
+    return { state: run.state, events: [...left.events, ...run.events] };
+  }
+  return retreatSteps(s, d, rng, id, atTurnStart, stuck ? 0 : movement.movePoints(s.units[id], d));
+};
+
+const retreatSteps = (s, d, rng, id, atTurnStart, points) => chain(s, [
+  x => movement.moveToward(x, d, id, x.units[id].retreatTo, points, overwatchStep(d, rng)),
   ifUnit(id, x => vision.revealOnMove(x, id)),
   ifUnit(id, x => status.arriveIfNear(x, id, d, distance(x.units[id].pos, x.units[id].retreatTo ?? x.units[id].pos))),
   ifUnit(id, x => (atTurnStart && x.units[id].fsm.morale !== 'RETREATING'
