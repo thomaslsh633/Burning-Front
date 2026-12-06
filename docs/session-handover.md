@@ -71,7 +71,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 | pak40 | Pak 40 (Pak 38) | 2 | 2 at the trails | tow [0, .40], 6.5 |
 | lg40 | LG 40 | 2 | 2 at the trail | none |
 | flak36 | 8.8 cm Flak 36 (Pak 43); crew on the platform at z .75 | 2 (slots 0, 2) | 2 at the trail + 2 at the wheels | none |
-| flak38 | 2 cm Flak 38 (Bofors) | 2 (seat, loader) | 2 at the trail | none |
+| flak38 | 2 cm Flak 38 | 2 (seat, loader) | 2 at the trail | none |
+| bofors | Bofors 40 mm (own model, 2026-12-06) | 2 (two seated layers) | 2 at the towbar | none |
 | m81 / grw34 | 81 mm mortars (`de: true` = GrW 34) | 2 | carrier + assistant | carry_turn [0, 55, 0] |
 | m1919 / m2hb / mg42 | MGs (Vickers → m1919, MG 34 → mg42) | 2 | carrier + assistant | carry_turn default (flat, barrel forward) |
 
@@ -97,10 +98,10 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
    - wheel pushers' hands at fixed `[-0.46, ±(w + 0.28)]` rather than on the real wheels;
    - big guns placing men up to about 5 m from the centre, past the 3.5 m edge of their hex.
 6. **Move UI — answered:** the highlight runs one Move check, so a refused gun shows no move tiles.
-7. **Spotters:** the binocular spotters on the LG 40, Flak 36 and Flak 38 became guards; the user may want them back.
+7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, 17-pdr, Vickers, MG 34, Pak 38, Pak 43, Bofors, le.IG 18, Cannone da 105, British mortars).
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, 17-pdr, Vickers, MG 34, Pak 38, Pak 43, le.IG 18, Cannone da 105, British mortars). Bofors done 2026-12-06.
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):
@@ -221,7 +222,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 
 | File | What it holds |
 | --- | --- |
-| `team-weapons.js` | `TEAM_WEAPONS` (the 12 builders: g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
+| `team-weapons.js` | `TEAM_WEAPONS` (the 13 builders: g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors), `paletteOf`, `trails(M, K, hx, hy, hz, len, ez, …, sp, lunette)` |
 | `mesh.js` | `teamWeapon(m, paint) → { hull, packed }` (pitch from `tow`), `build(m, paint)` |
 | `bake.js` | `Mesh` with `.add(m, R, t)`, `.hex8`, `.box`, `.lathe` |
 | `poses.js` | `poseFor(fig, poses, name, cls, { build, girth, frame, variant, ref })`, `reach`, `lowest`, `ELBOW` |

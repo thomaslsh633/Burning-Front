@@ -301,7 +301,6 @@
       "name": "2 cm Flak 38",
       "source": "v214 buildFlak38: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "flak38",
-      "stands_in": "the Bofors 40 mm until it has its own model",
       "crew": [
         { "at": [-0.58, 0.28], "pose": "gun-seat" },
         { "at": [-0.25, -0.85], "pose": "gun-loader-stand", "turn": -29 },
@@ -316,7 +315,28 @@
         { "at": [-0.8, -2.05], "pose": "ready", "turn": 116, "armed": true },
         { "at": [2.29, 0.4], "pose": "ready", "armed": true }
       ],
-      "squads": ["aa_gun_20mm_ger", "bofors_towed_uk", "bofors_towed_africa_uk"]
+      "squads": ["aa_gun_20mm_ger"]
+    },
+    "bofors": {
+      "class": "team_weapon",
+      "name": "Bofors 40 mm L/60 on Carriage Mk III",
+      "source": "published dimensions (barrel 2.25 m + flash hider, wheels R .45 on a 1.56 m track, axles ±1.25 m, outriggers to ±1.75 m); no drawing traced",
+      "builder": "bofors",
+      "crew": [
+        { "at": [-0.58, 0.72, 0.55], "pose": "gun-seat" },
+        { "at": [-0.58, -0.72, 0.55], "pose": "gun-seat" },
+        { "at": [-0.8, 2.35], "pose": "ready", "turn": -100, "armed": true },
+        { "at": [-0.8, -2.35], "pose": "crouch", "turn": 100, "armed": true },
+        { "at": [-2.4, 1.1], "pose": "crouch", "turn": -142, "armed": true }
+      ],
+      "packed": [
+        { "at": [-3.05, 0.28], "pose": "push-trail" },
+        { "at": [-3.05, -0.28], "pose": "push-trail" },
+        { "at": [-0.8, 1.6], "pose": "ready", "turn": -100, "armed": true },
+        { "at": [-0.8, -1.6], "pose": "ready", "turn": 100, "armed": true },
+        { "at": [3.3, 0.6], "pose": "ready", "armed": true }
+      ],
+      "squads": ["bofors_towed_uk", "bofors_towed_africa_uk"]
     }
   }
 }

@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Bofors 40 mm model)
+- **Done:** `bofors` builder in `team-weapons.js` from published dimensions (no drawing traced: barrel 2.25 m + flash
+  hider, wheels R .45 on a 1.56 m track, axles ±1.25, outriggers to ±1.75; set up: outriggers out, four jacks down,
+  barrel at .30 rad; packed: outriggers folded, jacks up, barrel level); `models.json` `bofors` (two seated layers at
+  Z .55, three guards; packed: two at the towbar, three guards) serves `bofors_towed_uk` / `_africa_uk`; the Flak 38
+  keeps only the German 20 mm. Render check at 4 directions (scratch). Spotters stay guards (user).
+- **Next:** the other stand-ins: le.IG 18, 17-pounder, then the rest (session-handover §3 item 8).
+
 ## 2026-12-06 (AI: capture crewless guns, tow heavy guns)
 - **Done:** `unitCommand`: a unit on foot heads for the nearest crewless gun it sees within `team_weapon.capture_range`
   (4, `ai.json`) and recrews it; an emplaced heavy gun packs only when an own vehicle can take it (`carriersFor`), waits

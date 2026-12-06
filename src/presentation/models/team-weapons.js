@@ -530,8 +530,57 @@ function flak38(paint, o = {}) {
   elevate(M, t0, th, [0, 0, .54]);
   return M;
 }
+// ---------- Bofors 40 mm L/60 on the British four-wheeled carriage (Mk III) — built from published dimensions, no drawing traced:
+//   barrel 2.25 m from the receiver plus the conical flash hider, wheels R .45 on a 1.56 m track, axles ±1.25, towbar to X −2.6;
+//   set up: side outriggers swung out to ±1.75 and four levelling jacks down (cruciform), barrel raised; packed (spread 0): outriggers
+//   folded up, jacks raised, barrel level in its travel lock. Two layers sit left and right of the gun (seat pans Z .81 … .85, footrests Z .55),
+//   handwheels and ring sights in front of them; 4-round clips stand in the auto-loader above the receiver; no shield ----------
+function bofors(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const set = o.spread !== 0, th = o.elev ?? (set ? .30 : 0), brass = M.mat([156, 124, 64], { spec: .5 }), seat = M.mat([60, 50, 42], { spec: .1, noise: .8 });
+  const pad = (x, y, z) => { L('z', [x, y, 0], [[0, 0], [0, .12], [.03, .12], [.04, .05], [.04, 0]], 16, K.dark); rod(M, [x, y, .03], [x, y, z], .03, K.dark, 8); };
+  // chassis: two side members, cross members, axles with mudguarded wheels, towbar A-frame with its eye at the rear
+  for (const sy of [-1, 1]) M.box(-1.60, 1.60, sy * .32 - .06, sy * .32 + .06, .42, .62, K.hull);
+  for (const x of [-1.55, -.45, .45, 1.55]) M.box(x - .06, x + .06, -.32, .32, .44, .60, K.hull);
+  for (const ax of [-1.25, 1.25]) {
+    L('y', [ax, -.72, .45], [[0, 0], [0, .05], [1.44, .05], [1.44, 0]], 10, K.dark);
+    for (const sy of [-1, 1]) { discWheel(M, K, ax, sy * .78, .45, .45, .20, sy, 6, .04); fender(M, ax, sy * .78, .45, .52, .26, -Math.PI * .02, Math.PI * 1.02, K.hull); }
+  }
+  for (const sy of [-1, 1]) rod(M, [-1.60, sy * .30, .52], [-2.50, sy * .04, .52], .04, K.hull, 6);
+  L('y', [-2.62, -.02, .52], [[0, .05], [0, .09], [.04, .09], [.04, .05], [0, .05]], 14, K.dark);                          // towing eye
+  // levelling jacks at both chassis ends; side outriggers out to ±1.75 with their jacks, or folded up beside the mount
+  for (const x of [-1.75, 1.75]) { M.box(x - .15, x + .15, -.10, .10, .44, .58, K.hull); set ? pad(x, 0, .46) : rod(M, [x, 0, .30], [x, 0, .80], .03, K.dark, 8); }
+  for (const sy of [-1, 1]) {
+    const tip = set ? [0, sy * 1.75, .50] : [0, sy * .46, 1.45];
+    beam(M, [0, sy * .38, .52], tip, .14, .09, .20, .14, K.hull);
+    if (set) pad(0, sy * 1.75, .46);
+  }
+  // pedestal, traverse ring, top carriage with trunnion cheeks, layers' platforms: seat pans with backrests, footrests, handwheels, ring sights
+  L('z', [0, 0, .62], [[0, 0], [0, .46], [.08, .46], [.08, .40], [.18, .40], [.18, 0]], 32, K.hull);
+  M.box(-.75, .45, -.42, .42, .80, .98, K.hull);
+  for (const sy of [-1, 1]) {
+    extrudeXZ(M, [[.35, .98], [.30, 1.42], [-.10, 1.50], [-.40, 1.40], [-.45, .98]], sy > 0 ? .17 : -.23, sy > 0 ? .23 : -.17, K.hull);
+    const y = sy * .72;
+    M.box(-.70, -.20, y - .18, y + .18, .80, .86, K.hull);                                                                  // platform arm
+    M.box(-.62, -.30, y - .15, y + .15, .81, .85, seat); for (const yy of [y - .10, y + .10]) rod(M, [-.62, yy, .85], [-.70, yy, 1.20], .012, K.dark, 5); M.box(-.74, -.68, y - .14, y + .14, 1.08, 1.20, seat);
+    M.box(-.30, .05, y - .17, y + .17, .53, .56, K.dark); rod(M, [-.25, y, .56], [-.45, y, .80], .02, K.dark, 5);        // footrest on its strut
+    rod(M, [-.18, sy * .25, 1.17], [-.18, y, 1.17], .02, K.dark, 5); L('x', [-.18, y, 1.17], [[0, 0], [0, .16], [.02, .16], [.02, .14], [0, .14]], 18, K.dark);   // handwheel
+    rod(M, [.05, sy * .25, 1.30], [.05, y, 1.30], .015, K.dark, 5); rod(M, [.05, y, 1.30], [.05, y, 1.40], .015, K.dark, 5);
+    polyline(M, Array.from({ length: 13 }, (_, k) => { const a = k * Math.PI / 6; return [.05, y + .12 * Math.cos(a), 1.52 + .12 * Math.sin(a)]; }), .006, K.dark, 4);   // ring sight
+  }
+  // gun group about the trunnion (0, 1.35) = bore: receiver, auto-loader guides with a clip, recoil spring sleeve, barrel, flash hider
+  const t0 = M.M.length;
+  M.box(-.85, .25, -.14, .14, -.15, .18, K.gun);
+  for (const sy of [-1, 1]) M.box(-.55, .05, sy * .09 - .015, sy * .09 + .015, .18, .44, K.gun);
+  for (let k = 0; k < 4; k++) L('z', [-.36 + k * .065, 0, .18], [[0, 0], [0, .025], [.26, .022], [.30, .012], [.30, 0]], 10, brass);   // a clip of four rounds
+  M.box(-.85, -.55, -.10, .10, -.38, -.15, K.dark);                                                                         // ejection chute
+  L('x', [.25, 0, 0], [[0, 0], [0, .085], [.70, .085], [.72, .05], [2.25, .042], [2.25, 0]], 16, K.gun);                     // spring sleeve + barrel
+  L('x', [2.50, 0, 0], [[0, 0], [0, .048], [.32, .085], [.34, .085], [.34, 0]], 16, K.gun); bore(M, K, 2.85, 0, 0, .04);  // conical flash hider
+  elevate(M, t0, th, [0, 0, 1.35]);
+  return M;
+}
 /** Elevate the part built since triangle t0 by th (radians) about the trunnion T. */
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38 };
+export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors };
