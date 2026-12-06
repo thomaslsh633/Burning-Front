@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the Pak 43 gets its own model (2026-12-06)
+- The German 8.8 cm Pak 43 is now drawn as itself: set up, it sits low on its cross-shaped base on the ground behind a
+  wide sloped shield, with the very long barrel and its muzzle brake; on the move it rides the same two carts as the
+  88 Flak. It used to borrow the Flak 36. The two men laying it hold its handwheels.
+
 ## rewrite — the Pak 38 gets its own model (2026-12-06)
 - The Afrika Korps 5 cm Pak 38 is now drawn as itself: a curved double shield, pressed disc wheels, light trails and
   the long thin barrel with a small muzzle brake. It used to be a scaled-down Pak 40. Its crew lift the low trails

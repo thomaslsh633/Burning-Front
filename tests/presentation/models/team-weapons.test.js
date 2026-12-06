@@ -74,7 +74,7 @@ test('team weapons: packed formations seat every man; machine guns and mortars a
 test('team weapons (CoH3): two men work the gun, four a howitzer or the 88; the rest guard it with their weapons, facing out from it', () => {
   const out = (s, c) => { const a = Math.atan2(s.at[1], s.at[0] - c), t = (-(s.turn ?? 0) * Math.PI) / 180; return Math.cos(a - t) > 0.5; };   // turn: degrees clockwise
   for (const [id, m] of models) {
-    const n = ['g105', 'g75p', 'leig18', 'flak36'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
+    const n = ['g105', 'g75p', 'leig18', 'flak36', 'pak43'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
     assert.ok(m.crew.slice(0, n).every(s => !s.armed) && guards.every(s => s.armed), `${id}: ${n} on the gun, then guards`);
     for (const s of guards) assert.ok(out(s, -1) && Math.hypot(...s.at) > 1.4, `${id}: guard at ${s.at} faces out`);
   }
@@ -90,7 +90,7 @@ test('team weapons on the move: a towed gun keeps its trails open, pitched about
     assert.ok(trail(a) && trail(b) && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
   }
   for (const [id, m] of models) if (!m.packed[0].carry) {
-    const heavy = ['g105', 'g3in', 'g17pdr', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
+    const heavy = ['g105', 'g3in', 'g17pdr', 'flak36', 'pak43'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
     assert.deepEqual(movers, heavy ? ['push-trail', 'push-trail', 'push', 'push'] : ['push-trail', 'push-trail'], `${id}: ${heavy ? 'four' : 'two'} move it`);
   }
 });

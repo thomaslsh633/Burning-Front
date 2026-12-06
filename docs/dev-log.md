@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (Pak 43 model)
+- **Done:** the Flak 36's carts split out as `bogies202(M, K, wood)` (Flak 36 mesh unchanged, checked vertex for vertex);
+  `pak43` builder (published dimensions, no drawing traced: L/71 barrel 6.6 m with a double-baffle brake, height
+  2.05 m): set up, the cross flat on the ground with four arms and jack pads, the gun low (trunnion Z 1.22) behind a
+  wide V shield sloped back 30°; packed, the same gun .52 m up on the two carts, side arms folded. Model `pak43`
+  (`barrel` 6.6: the Pak 43 is not in the user's CoH3 table, published L/71 + brake) with `at_gun_88mm_pak43_ger` off
+  `flak36` (the DAK 88 stays a Flak 36). Four men work it; both layers' hands on the handwheels (`grip` on set-up
+  slots); packed: two at the rear arm, two at the rear cart, as the Flak 36.
+- **Next:** Cannone da 105, then the British mortars, 6-pdr.
+
 ## 2026-12-06 (Pak 38 model)
 - **Done:** `pak38` builder (published dimensions, no drawing traced: 4.75 m long, 1.85 m wide, shield top 1.05 m,
   disc wheels R .37 on ±.78, spaced double shield curved round the front, L/60 barrel 3.0 m with a double-baffle

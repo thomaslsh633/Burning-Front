@@ -374,7 +374,6 @@
       "source": "v214 buildFlak36: drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "flak36",
       "barrel": 4.9,
-      "stands_in": "the Pak 43 until it has its own model",
       "crew": [
         { "at": [-0.1, 1.05, 0.75], "pose": "gun-layer-stand", "turn": 90 },
         { "at": [-1.45, 0.1, 0.75], "pose": "gun-loader-stand", "turn": -6 },
@@ -392,7 +391,32 @@
         { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
         { "at": [-0.8, -2.42], "pose": "ready", "turn": 130, "armed": true }
       ],
-      "squads": ["at_gun_88mm_pak43_ger", "at_gun_88mm_mobile_ak"]
+      "squads": ["at_gun_88mm_mobile_ak"]
+    },
+    "pak43": {
+      "class": "team_weapon",
+      "name": "8.8 cm Pak 43 on its cruciform mount",
+      "source": "published dimensions (L/71 barrel 6.6 m with its muzzle brake, height 2.05 m, cruciform mount, carried on two Sd.Anh. 202 carts as the Flak 36); no drawing traced",
+      "builder": "pak43",
+      "barrel": 6.6,
+      "crew": [
+        { "at": [-0.2, 0.87], "pose": "gun-layer-stand", "turn": 90, "grip": [[-0.275, 0.37, 1.18], [-0.125, 0.37, 1.18]] },
+        { "at": [-1.55, -0.1], "pose": "gun-loader-stand", "turn": -6 },
+        { "at": [-0.5, -0.87], "pose": "gun-layer-stand", "turn": -90, "grip": [[-0.425, -0.37, 1.18], [-0.575, -0.37, 1.18]] },
+        { "at": [-1.4, -1.35], "pose": "gun-loader", "turn": -23 },
+        { "at": [-0.8, 2.6], "pose": "ready", "turn": -130, "armed": true },
+        { "at": [-2.9, 1.6], "pose": "crouch", "turn": -126, "armed": true },
+        { "at": [-1.72, -2.6], "pose": "ready", "turn": 141, "armed": true }
+      ],
+      "packed": [
+        { "at": [-3.41, 0.35], "pose": "push-trail", "turn": 25, "grip": [[-3.04, 0.14, 0.75], [-2.97, 0.18, 0.75]] },
+        { "at": [-3.42, -0.35], "pose": "push-trail", "turn": -25, "grip": [[-2.97, -0.18, 0.75], [-3.05, -0.14, 0.75]] },
+        { "at": [-3.29, 0.93], "pose": "push", "grip": [[-2.79, 0.85, 0.95], [-2.79, 1.01, 0.95]] },
+        { "at": [-3.29, -0.93], "pose": "push", "grip": [[-2.79, -1.01, 0.95], [-2.79, -0.85, 0.95]] },
+        { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
+        { "at": [-0.8, -2.42], "pose": "ready", "turn": 130, "armed": true }
+      ],
+      "squads": ["at_gun_88mm_pak43_ger"]
     },
     "flak38": {
       "class": "team_weapon",
