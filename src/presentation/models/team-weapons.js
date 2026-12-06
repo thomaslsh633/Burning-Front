@@ -389,7 +389,9 @@ function m2hb(paint, o = {}) {
   M.box(-.36, -.20, .06, .085, .38, .42, M.mat([176, 138, 64], { spec: .5, noise: .3 }));
   return M;
 }
-function mg42(paint, o = {}) {
+// The Lafette 34 (the MG 34's and MG 42's tripod) with its periscope sight and the belt, carrying the gun `body` drawn by
+// body(M, L, { gun, wood, grip, K }, BZ) with its bore at Z BZ, receiver at X −.38 … .09.
+function lafette34(paint, o, body) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
   const gun = M.mat([46, 48, 50], { spec: .35, noise: .4 }), wood = M.mat([104, 62, 36], { spec: .15, noise: .9 }), grip = M.mat([58, 40, 30], { spec: .25, noise: .5 });
   const pad = M.mat([60, 50, 40], { spec: .08, noise: 1 }), brass = M.mat([168, 132, 60], { spec: .5, noise: .3 }), BZ = .95;
@@ -409,7 +411,16 @@ function mg42(paint, o = {}) {
   // MGZ 34 periscope sight on its bracket (left rear), eyepiece facing the gunner
   M.box(-.33, -.27, .05, .09, .86, 1.01, K.dark); M.box(-.42, -.24, .06, .13, 1.01, 1.09, K.dark);
   L('x', [-.42, .095, 1.05], [[0, 0], [0, .024], [-.05, .024], [-.05, 0]], 10, K.dark); M.box(-.24, -.23, .07, .12, 1.03, 1.07, K.glass);
-  // --- MG 42
+  body(M, L, { gun, wood, grip, K }, BZ);
+  // --- belt from the ammunition boxes (left front) up to the feed, held by the assistant
+  if ((o.crew == null ? 4 : o.crew) >= 2) {
+    for (const [x, y] of [[.05, .50], [.24, .62]]) M.box(x - .13, x + .13, y - .055, y + .055, 0, .19, K.gun);
+    polyline(M, [[.05, .50, .20], [-.08, .36, .44], [-.15, .25, .74], [-.02, .07, .93], [-.03, .045, BZ]], .011, brass, 4);
+  }
+  return M;
+}
+// MG 42: stamped square jacket with its cooling slots, muzzle booster, fishtail stock, bipod folded under the jacket
+function mg42Body(M, L, { gun, wood, grip, K }, BZ) {
   L('x', [.562, 0, BZ], [[0, 0], [0, .016], [.008, .016], [.010, .022], [.053, .022], [.055, .012], [.098, .011], [.098, 0]], 14, gun);   // muzzle booster + cap
   for (let k = 0; k < 5; k++) L('x', [.578 + k * .008, 0, BZ], [[0, .0215], [0, .0235], [.003, .0235], [.003, .0215]], 14, K.black);   // booster ribs
   M.hex8([[.54, -.023, BZ - .030], [.562, -.016, BZ - .016], [.562, .016, BZ - .016], [.54, .023, BZ - .030], [.54, -.023, BZ + .016], [.562, -.016, BZ + .012], [.562, .016, BZ + .012], [.54, .023, BZ + .016]], gun);   // jacket nose
@@ -429,13 +440,28 @@ function mg42(paint, o = {}) {
   extrudeXZ(M, [[-.379, BZ + .016], [-.44, BZ + .016], [-.53, BZ + .037], [-.555, BZ + .037], [-.56, BZ + .02], [-.56, BZ - .106], [-.529, BZ - .106], [-.454, BZ - .081], [-.454, BZ - .051], [-.379, BZ - .051]], -.022, .022, wood);   // fishtail stock
   for (const sy of [-1, 1]) rod(M, [.53, sy * .016, BZ - .040], [.25, sy * .016, BZ - .046], .006, gun, 4);       // bipod folded back under the jacket
   M.box(.50, .545, -.02, .02, BZ - .046, BZ - .030, gun);                                                           // bipod hinge
-  // --- belt from the ammunition boxes (left front) up to the feed, held by the assistant
-  if ((o.crew == null ? 4 : o.crew) >= 2) {
-    for (const [x, y] of [[.05, .50], [.24, .62]]) M.box(x - .13, x + .13, y - .055, y + .055, 0, .19, K.gun);
-    polyline(M, [[.05, .50, .20], [-.08, .36, .44], [-.15, .25, .74], [-.02, .07, .93], [-.03, .045, BZ]], .011, brass, 4);
-  }
-  return M;
 }
+// MG 34 — built from published dimensions, no drawing traced (1.22 m long, barrel .63 m): round receiver with the raised
+// feed cover, round barrel jacket with rows of holes, conical muzzle booster, pistol grip with its double trigger, solid
+// butt stock, bipod folded under the jacket
+function mg34Body(M, L, { gun, wood, grip, K }, BZ) {
+  L('x', [.56, 0, BZ], [[0, 0], [0, .028], [.04, .020], [.045, .020], [.05, .026], [.09, .022], [.11, .016], [.11, 0]], 14, gun);   // jacket nose, muzzle booster
+  L('x', [.10, 0, BZ], [[0, 0], [0, .028], [.46, .028], [.46, 0]], 14, gun);                                         // barrel jacket
+  for (let k = 0; k < 8; k++) for (const a of [.55, 1.57, 2.59, -.55, -1.57, -2.59]) L('x', [.13 + k * .053, .028 * Math.cos(a), BZ + .028 * Math.sin(a)], [[0, 0], [0, .007], [.014, .007], [.014, 0]], 6, K.black);   // holes
+  M.box(.52, .535, -.004, .004, BZ + .026, BZ + .060, gun);                                                         // front sight
+  L('x', [-.30, 0, BZ], [[0, 0], [0, .031], [.40, .031], [.40, 0]], 14, gun);                                        // round receiver
+  M.box(-.13, .07, -.034, .034, BZ + .018, BZ + .046, gun); M.box(.04, .09, -.012, .012, BZ + .030, BZ + .060, gun);   // feed cover · rear sight leaf
+  M.box(-.06, .03, .030, .060, BZ - .018, BZ + .020, gun);                                                          // feed tray (left)
+  M.box(-.05, -.01, -.048, -.030, BZ - .008, BZ + .008, gun);                                                       // cocking handle (right)
+  M.box(-.26, -.10, -.020, .020, BZ - .050, BZ - .028, gun);                                                        // trigger housing
+  M.hex8([[-.130, -.016, BZ - .045], [-.195, -.016, BZ - .045], [-.245, -.016, BZ - .160], [-.208, -.016, BZ - .160],
+    [-.130, .016, BZ - .045], [-.195, .016, BZ - .045], [-.245, .016, BZ - .160], [-.208, .016, BZ - .160]], grip);   // pistol grip
+  polyline(M, Array.from({ length: 9 }, (_, k) => { const a = Math.PI * (.15 + k * .19); return [-.138 + .026 * Math.cos(a), 0, BZ - .066 - .026 * Math.sin(a)]; }), .004, gun, 4);   // trigger guard
+  extrudeXZ(M, [[-.30, BZ + .018], [-.58, BZ - .010], [-.585, BZ - .105], [-.30, BZ - .040]], -.020, .020, grip);     // butt stock
+  for (const sy of [-1, 1]) rod(M, [.54, sy * .016, BZ - .036], [.26, sy * .016, BZ - .044], .006, gun, 4);       // bipod folded back under the jacket
+}
+function mg42(paint, o = {}) { return lafette34(paint, o, mg42Body); }
+function mg34(paint, o = {}) { return lafette34(paint, o, mg34Body); }
 // ---------- 7.5 cm Leichtgeschütz 40 — TTT drawing + photos (45 in overall, 29.5 in barrel): spoked wheels on the axletree in front, tripod of a front leg
 //   and two rear legs on the base ring, pedestal, cradle on the trunnion (.0, .66): barrel to X .87, breech ring, Venturi tube back to X −.40 ----------
 function lg40(paint, o = {}) {
@@ -688,4 +714,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, vickers, m2hb, mg42, mg34, lg40, pak40, flak36, flak38, bofors, leig18 };

@@ -66,7 +66,7 @@ test('team weapons: packed formations seat every man; machine guns and mortars a
   for (const [id, m] of models) {
     for (const sq of m.squads) assert.ok(soldiers(sq) <= m.packed.length, `${id}: a packed slot for each of ${sq}'s men`);
     const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
-    assert.deepEqual(carry, ['m81', 'm1919', 'vickers', 'm2hb', 'mg42'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
+    assert.deepEqual(carry, ['m81', 'm1919', 'vickers', 'm2hb', 'mg42', 'mg34'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
     for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
   }
 });

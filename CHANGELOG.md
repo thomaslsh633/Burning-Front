@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the MG 34 gets its own model (2026-12-06)
+- The Afrika Korps MG 34 is now drawn as itself on the same Lafette tripod as the MG 42: a round barrel jacket with
+  rows of holes, a conical muzzle booster, a round receiver and a solid butt stock. It used to borrow the MG 42.
+
 ## rewrite — the Vickers gets its own model (2026-12-06)
 - The British Vickers machine gun is now drawn as itself: the fluted water jacket with its muzzle booster, the spade
   grips the seated gunner holds, a tripod with one front and two rear legs, the belt box beside it and the condenser hose

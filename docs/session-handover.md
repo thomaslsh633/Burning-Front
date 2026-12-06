@@ -80,7 +80,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 | bofors | Bofors 40 mm (own model, 2026-12-06) | 2 (two seated layers) | 2 at the towbar | none |
 | leig18 | 7.5 cm le.IG 18 (own model, 2026-12-06) | 4 (two layers, two loaders) | 2 at the trail end | pitch 10° |
 | m81 / grw34 | 81 mm mortars (`de: true` = GrW 34) | 2 | carrier + assistant | carry_turn [0, 55, 0] |
-| m1919 / vickers / m2hb / mg42 | MGs (MG 34 → mg42); the Vickers gunner holds the spade grips (`grip`) | 2 | carrier + assistant | carry_turn default (flat, barrel forward) |
+| m1919 / vickers / m2hb / mg42 / mg34 | MGs (mg42 and mg34 share the Lafette 34); the Vickers gunner holds the spade grips (`grip`) | 2 | carrier + assistant | carry_turn default (flat, barrel forward) |
 
 **Key decisions and why**
 - **Gun slots come first in each list,** so when a gunner dies the next living man takes his place.
@@ -107,7 +107,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors, le.IG 18, 17-pdr and Vickers done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors, le.IG 18, 17-pdr, Vickers and MG 34 done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):

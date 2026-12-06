@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (MG 34 model)
+- **Done:** the MG 42 builder split into `lafette34(paint, o, body)` (tripod, periscope sight, belt; the MG 42's mesh is
+  unchanged, checked vertex for vertex) and the gun bodies `mg42Body` / `mg34Body`; `mg34` (published dimensions, no
+  drawing traced: 1.22 m, round perforated jacket, conical booster, round receiver with raised feed cover, solid butt
+  stock). Model `mg34` with `hmg_mg34_ak` off `mg42`.
+- **Next:** Pak 38 (on the Pak 40), then Pak 43, Cannone da 105, British mortars, 6-pdr.
+
 ## 2026-12-06 (Vickers model)
 - **Done:** `vickers` builder (published dimensions, no drawing traced: gun 1.16 m, barrel .72 m in a fluted water
   jacket Ø .12, muzzle booster, receiver with spade grips and crank handle (right), tripod Mk IV of one front and two rear
