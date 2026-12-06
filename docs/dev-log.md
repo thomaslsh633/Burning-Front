@@ -11,6 +11,17 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Next:** user review of the colours; hues that repeat across battlegroups in one faction (e.g. stormtroopers and the
   saboteurs' red) may need a second pass once it is known which squads meet in one match.
 
+## 2026-12-06 (D7-2k gear tells and camouflage)
+- **Done:** user: tell squads apart by gear too (goggles, nets, camouflage from real pattern files). `infantry.json`
+  `squads` (outfit / gear / net per sbps, applied by `dressOf` to figures, casualties and the portrait); goggles part;
+  `Mesh` uv per triangle and material `tex` sampled with mirrored repeat in `renderMesh`; `'@pattern'` outfit zones and
+  `net`; `data/art/patterns.json` (`splinter_31` from the Commons Buntfarbenmuster 31 scan, CC BY-SA 3.0, k-means to 4
+  colours; `net` own work). Tests: pattern integrity, printed zones and net, sampling, the `squads` table.
+- **Next:** Luftwaffe splinter 41, telo mimetico, Denison: Commons answered 429 to every image download, so they are
+  not in yet. Light brick / maroon / rust bands read a little pink up close; a redder light tone breaks C* ≤ 38 or the
+  20 L* rule, so it stays.
+- **Blocked:** Commons image downloads (rate limit).
+
 ## 2026-12-06 (D7-2j military-tone marks)
 - **Done:** user approved the plan with both styles, national tones in part, and panzergrenadiers in the assault tone.
   `mark_palette` (7 tones × light / deep), `marks` { tone, on: helmet | band, from } for 45 squads; `toneOn` picks the shade

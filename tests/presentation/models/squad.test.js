@@ -148,3 +148,16 @@ test('squadFigures: every man of a marked squad wears its tone and style, other 
   assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => f.mark === undefined));
   assert.deepEqual(leaderFigure(ranger, data.units, data.art, 'american').mark, want);
 });
+
+test('squads: every entry names a squad, outfit and gear that exist; its men wear the outfit, carry the gear and a net', () => {
+  const { infantry, wardrobe: outfits } = data.art;
+  for (const [id, s] of Object.entries(infantry.squads)) {
+    assert.ok(data.units.sbps[id], id);
+    if (s.outfit) assert.ok(outfits.outfits[s.outfit], `${id}: ${s.outfit}`);
+    for (const g of s.gear ?? []) assert.ok(outfits.gear[g], `${id}: ${g}`);
+  }
+  const men = sbps => squadFigures(createUnit({ id: 's1', team: 'red', sbps, pos: { q: 0, r: 0 } }, data), data.units, data.art, 'german');
+  assert.ok(men('stormtrooper_ger').every(f => f.outfit === 'wh_splinter' && !f.net));
+  assert.ok(men('sniper_ger').every(f => f.outfit === 'wh_splinter' && f.net));
+  assert.ok(men('sturmpioneer_ger').every(f => f.kit.includes('goggles')) && men('pioneer_ger').every(f => !f.kit.includes('goggles') && f.outfit !== 'wh_splinter'));
+});

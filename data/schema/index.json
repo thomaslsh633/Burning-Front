@@ -33,6 +33,7 @@
     "data/art/outfits.json": "outfits.schema.json",
     "data/art/infantry.json": "infantry.schema.json",
     "data/art/poses.json": "poses.schema.json",
-    "data/art/small-arms.json": "small-arms.schema.json"
+    "data/art/small-arms.json": "small-arms.schema.json",
+    "data/art/patterns.json": "patterns.schema.json"
   }
 }

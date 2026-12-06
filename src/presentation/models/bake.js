@@ -14,12 +14,17 @@ const neg = a => [-a[0], -a[1], -a[2]];
 
 /** A triangle mesh: positions, per-vertex normals, optional per-vertex colours (C, -1 = the material's) and a material per triangle. */
 export class Mesh {
-  constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.mats = []; }
-  /** A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes cast shadows and AO) }. */
+  constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.mats = []; this.UV = []; }
+  /**
+   * A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes
+   * cast shadows and AO), tex? }. tex = { w, h, sx, sy (metres per tile), idx (colour index per pixel), pal ([r, g, b] per
+   * index) }: a pattern repeated mirrored over the triangles' uv (metres), the pixel's colour × pal / 200.
+   */
   mat(rgb, o) { this.mats.push({ c: rgb, spec: 0, dirt: 1, shadow: true, noise: 1, ...o }); return this.mats.length - 1; }
-  /** ca, cb, cc: optional vertex colours [r, g, b] (imported figures); without them the material's colour is used. */
-  tri(a, b, c, na, nb, nc, m, ca, cb, cc) {   // plain pushes: spreading is the slowest part of building a figure
+  /** ca, cb, cc: optional vertex colours [r, g, b] (imported figures); without them the material's colour is used. uv: [u, v] × 3 in metres, for a patterned material. */
+  tri(a, b, c, na, nb, nc, m, ca, cb, cc, uv) {   // plain pushes: spreading is the slowest part of building a figure
     const { P, N, C } = this;
+    if (uv) this.UV[this.M.length] = uv;
     P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); N.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
     if (ca) C.push(ca[0], ca[1], ca[2], cb[0], cb[1], cb[2], cc[0], cc[1], cc[2]); else C.push(-1, -1, -1, -1, -1, -1, -1, -1, -1);
     this.M.push(m);
@@ -71,6 +76,9 @@ export function lightFor(az) {
   const ca = Math.cos(az), sa = Math.sin(az), lr = -0.62, lv = 0.26, lz = 0.74;
   return nrm([lr * ca + lv * sa, -lr * sa + lv * ca, lz]);
 }
+
+/** Pixel of a tile n px across at x tiles, the tile mirrored every other repeat. */
+const mirror = (x, n) => { const k = ((Math.floor(x * n) % (2 * n)) + 2 * n) % (2 * n); return k < n ? k : 2 * n - 1 - k; };
 
 function raster(SC, nt, w, h, zb, idb) {
   for (let t = 0; t < nt; t++) {
@@ -146,6 +154,11 @@ export function renderMesh(mesh, o) {
     const f = 1 + ((vnoise(mX * 7, mY * 7, wz * 7) - 0.5) * 0.2 + (vnoise(mX * 23, mY * 23, wz * 23) - 0.5) * 0.12) * m.noise;
     const C = mesh.C, vc = C[i] >= 0;
     let r = (vc ? w0 * C[i] + w1 * C[i + 3] + w2 * C[i + 6] : m.c[0]) * f, g = (vc ? w0 * C[i + 1] + w1 * C[i + 4] + w2 * C[i + 7] : m.c[1]) * f, b = (vc ? w0 * C[i + 2] + w1 * C[i + 5] + w2 * C[i + 8] : m.c[2]) * f;
+    const uv = m.tex && mesh.UV[t];
+    if (uv) {   // the pattern's pixel, repeated mirrored so the tile has no seams
+      const T = m.tex, p = T.pal[T.idx[mirror((w0 * uv[1] + w1 * uv[3] + w2 * uv[5]) / T.sy, T.h) * T.w + mirror((w0 * uv[0] + w1 * uv[2] + w2 * uv[4]) / T.sx, T.w)]];
+      r *= p[0] / 200; g *= p[1] / 200; b *= p[2] / 200;
+    }
     const dirt = Math.max(0, Math.min(1, (0.95 - wz) / 0.95)) * 0.42 * m.dirt;
     r += (92 - r) * dirt; g += (78 - g) * dirt; b += (60 - b) * dirt;
     const sp = m.spec ? Math.pow(Math.max(0, nx * Hh[0] + ny * Hh[1] + nz * Hh[2]), 28) * m.spec * vis : 0, o4 = k * 4;

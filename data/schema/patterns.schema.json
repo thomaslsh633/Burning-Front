@@ -1,0 +1,82 @@
+{
+  "about": "data/art/patterns.json: camouflage prints and helmet nets as indexed tiles (src/presentation/models/garment.js, bake.js).",
+  "type": "object",
+  "required": [
+    "about",
+    "patterns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "patterns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "tile_m",
+          "source",
+          "author",
+          "licence",
+          "w",
+          "h",
+          "colours",
+          "rows"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tile_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0.001
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "minItems": 2,
+            "maxItems": 10
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

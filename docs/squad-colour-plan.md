@@ -99,15 +99,18 @@ No mark:
 
 ## 6. Gear and camouflage (user 2026-12-06: differences may come from gear, not only colour)
 
-Next slices:
+In the game (D7-2k, `data/art/infantry.json` `squads`):
 - **Goggles on the helmet:** Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers and
   panzerpioneers.
-- **Helmet netting:** paratroopers, SSF, snipers, SSB.
-- **Camouflage smocks from real pattern swatches:**
-  - Heer splinter 31: stormtroopers, the German sniper;
-  - Luftwaffe splinter 41: Fallschirmjäger, Fallschirmpioneers;
-  - telo mimetico: Guastatori, Folgore;
-  - Denison brushstroke: commandos.
+- **Helmet netting:** paratroopers, SSF ×2, snipers ×4, SSB.
+- **Heer splinter 31 smock** (`splinter_31` in `data/art/patterns.json`, from a Commons scan of a Zeltbahn): stormtroopers,
+  the German sniper.
+
+Still to do (the Commons downloads were rate-limited, HTTP 429):
+- Luftwaffe splinter 41: Fallschirmjäger, Fallschirmpioneers;
+- telo mimetico: Guastatori, Folgore;
+- Denison brushstroke: commandos (a wartime source is still to be found);
+- web gear / harness parts.
 
   Each pattern keeps its source, author and licence. The Wikimedia Commons swatches found so far are CC BY-SA 3.0 /
   4.0, so each derived pattern file carries that licence.

@@ -63,7 +63,16 @@
             "additionalProperties": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/Hex"
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Hex"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^@[a-z0-9_]+$"
+                  }
+                ],
+                "description": "zone colour, or '@<pattern id>' of data/art/patterns.json"
               },
               "minItems": 1
             }

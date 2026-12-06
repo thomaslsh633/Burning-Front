@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — special squads told apart by their kit (2026-12-06)
+- Stormtroopers and the German sniper wear a splinter-camouflage smock printed from a scan of a real wartime pattern.
+- Assault engineers, Sturmpioneers, pathfinders and the DAK assault squads wear goggles on the helmet; paratroopers,
+  commandos, SSB and snipers have netted helmets.
+
 ## rewrite — special squads stand out by colour (2026-12-05)
 - Special squads now wear a bright colour on their helmets or caps and armbands, taken from their CoH3 icons where
   possible: Guards blue, commandos red, Rangers orange, Fallschirmjäger sky blue, officers cream, snipers green, tank

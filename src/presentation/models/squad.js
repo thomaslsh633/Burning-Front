@@ -7,6 +7,12 @@ import { variantsOf } from './poses.js';
 
 const alive = m => m.hp > 0;
 
+/** A member's dress with his squad type's own look (data/art/infantry.json squads): its outfit, its gear added, a helmet net. */
+const dressOf = (art, unit, dress) => {
+  const s = art.infantry.squads?.[unit.sbps];
+  return s ? { ...dress, ...(s.outfit && { outfit: s.outfit }), kit: [...dress.kit, ...(s.gear ?? [])], ...(s.net && { net: true }) } : dress;
+};
+
 /** The squad type's mark (data/art/infantry.json marks, mark_palette) as a figure field: { mark: { light, deep, on } } or nothing. */
 const markOf = (art, unit) => { const m = art.infantry.marks?.[unit.sbps], p = m && art.infantry.mark_palette[m.tone]; return p ? { mark: { light: p.light, deep: p.deep, on: m.on } } : {}; };
 
@@ -89,7 +95,7 @@ export function squadFigures(unit, units, art, faction, act = {}) {
   const thrower = act.throw !== undefined ? living.find(i => i > 0) ?? living[0] : -1;
   const lookout = !Object.keys(act).length && unit.fsm.morale === 'NORMAL' && hash(unit.id, 7) < LOOKOUT && new RegExp(art.infantry.leader).test(unit.members[0].ebps) ? 0 : -1;
   return living.map(i => {
-    const dress = soldierFor(art.infantry, faction, unit.members[i].ebps), t = i === thrower ? act.throw : act.move;
+    const dress = dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), t = i === thrower ? act.throw : act.move;
     const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
     const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
     const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
@@ -99,7 +105,7 @@ export function squadFigures(unit, units, art, faction, act = {}) {
 
 /** The casualty of member i where he fell: his slot and dress in his variant of the `dead` pose, unarmed; null if he is no soldier. */
 export function casualtyFigure(unit, i, art, faction) {
-  const dress = soldierFor(art.infantry, faction, unit.members[i].ebps);
+  const worn = soldierFor(art.infantry, faction, unit.members[i].ebps), dress = worn && dressOf(art, unit, worn);
   return dress && { member: i, slot: formation(unit.members.length, unit.id)[i], ...dress, ...markOf(art, unit), model: null, cls: 'L', pose: 'dead', variant: variantOf(art.poses, 'dead', 'L', unit, i), frame: 0 };
 }
 
@@ -113,6 +119,6 @@ export function leaderFigure(unit, units, art, faction) {
   if (i < 0) return null;
   const w = memberWeapons({ ...unit, upgrades: [], members: unit.members.map(m => ({ ...m, hp: 1 })) }, units)[i];
   const model = w ? weaponFor(art.arms, w) : null, cls = model ? art.arms.models[model].class : 'L';
-  return { member: i, slot: [0, 0], ...soldierFor(art.infantry, faction, unit.members[i].ebps), ...markOf(art, unit), model, cls,
+  return { member: i, slot: [0, 0], ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit), model, cls,
     pose: ['ready', 'crouch', 'aim-stand'].find(n => holds(art.poses, n, cls)), variant: 0, frame: 0 };
 }

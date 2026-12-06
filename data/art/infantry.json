@@ -1,5 +1,5 @@
 {
-  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: per special squad type (sbps id) a `tone` of `mark_palette` worn on the whole helmet or cap (`on: helmet`) or on its band (`on: band`, outfits.json headgear `band`) and on the armbands; `mark_palette`: seven military tones, each a light and a deep shade (the one contrasting more with the kit under it is used). Military tones only, no neon or rainbow (user 2026-12-05; docs/squad-colour-plan.md; tests/presentation/models/infantry.test.js enforces it).",
+  "about": "Which outfit, kit and cap each soldier wears (D7-2e, docs/character-plan.md §10.2; src/presentation/models/infantry.js). Keyed by the unit data's member entity ids (data/generated/units.json, sbps members), so every produced squad is dressed without a table per squad: `outfits` gives each faction's outfit (data/art/outfits.json), `outfit_rules` change it where an entity id matches (regular expression; first match wins), `classes` give the class kit (gear ids of outfits.json) and, with `cap`, a soft cap instead of the helmet (first match wins; the last rule matches every id). `skip`: member entities that are not soldiers (the guns of team weapons). Only the essentials that read at play size: the back load, the hip satchel and cap against helmet. `leader`: member entities that lead the squad (the first member): at rest some leaders scan with binoculars. `marks`: per special squad type (sbps id) a `tone` of `mark_palette` worn on the whole helmet or cap (`on: helmet`) or on its band (`on: band`, outfits.json headgear `band`) and on the armbands; `mark_palette`: seven military tones, each a light and a deep shade (the one contrasting more with the kit under it is used). Military tones only, no neon or rainbow (user 2026-12-05; docs/squad-colour-plan.md; tests/presentation/models/infantry.test.js enforces it). `squads`: per squad type (sbps id) its own look on top of the faction's: an `outfit` (a camouflage smock), `gear` added to every man's kit (goggles), `net` (a helmet net); squads sharing a mark in one faction are told apart this way (user 2026-12-06: gear as well as colour).",
   "outfits": {
     "american": "us_m41",
     "german": "wh_m40",
@@ -321,6 +321,79 @@
       "light": "#C9AD6C",
       "deep": "#6A5A22",
       "role": "anti-tank: tank-hunter yellow toned to brass; Brazilian gold"
+    }
+  },
+  "squads": {
+    "stormtrooper_ger": {
+      "outfit": "wh_splinter",
+      "from": "assault: Heer splinter smock (CoH3 stormtroopers wear camouflage smocks)"
+    },
+    "sniper_ger": {
+      "outfit": "wh_splinter",
+      "net": true,
+      "from": "recon: splinter smock and a netted helmet"
+    },
+    "sturmpioneer_ger": {
+      "gear": [
+        "goggles"
+      ],
+      "from": "assault pioneers: goggles, apart from the pioneers"
+    },
+    "assault_engineer_us": {
+      "gear": [
+        "goggles"
+      ],
+      "from": "assault engineers: goggles, apart from the engineers"
+    },
+    "pathfinder_us": {
+      "gear": [
+        "goggles"
+      ],
+      "from": "pathfinders: goggles, apart from the paratroopers"
+    },
+    "paratrooper_us": {
+      "net": true,
+      "from": "airborne: netted helmet"
+    },
+    "assault_panzergrenadier_ak": {
+      "gear": [
+        "goggles"
+      ],
+      "from": "DAK: dust goggles on the helmet"
+    },
+    "panzerpioneer_ak": {
+      "gear": [
+        "goggles"
+      ],
+      "from": "DAK pioneers: dust goggles"
+    },
+    "ssf_commandos_us": {
+      "net": true,
+      "from": "SSF: netted helmet, apart from the Rangers"
+    },
+    "stealth_ssf_commandos_torch": {
+      "net": true,
+      "from": "SSF: netted helmet, apart from the Rangers"
+    },
+    "sniper_us": {
+      "net": true,
+      "from": "recon: netted helmet"
+    },
+    "ssb_sniper_africa_us": {
+      "net": true,
+      "from": "recon: netted helmet"
+    },
+    "sniper_africa_uk": {
+      "net": true,
+      "from": "recon: netted helmet"
+    },
+    "ssb_sniper_africa_uk": {
+      "net": true,
+      "from": "recon: netted helmet"
+    },
+    "ssb_africa_uk": {
+      "net": true,
+      "from": "Special Service Brigade: netted helmet, apart from the commandos"
     }
   }
 }

@@ -265,3 +265,7 @@ Special squad types are told apart on the map by a mark colour on the helmet or 
   infantry test enforces them.
 - Palette, comparison with the coh3stats icons, the squad assignment and the helmet-or-band rules: `docs/squad-colour-plan.md`.
 - Line squads, team-weapon crews and the side colour are as before: no mark on line squads or crews, side colour on plates only.
+- **Gear and camouflage tell squads apart too** (user, 2026-12-06; `infantry.json` `squads`): goggles on the helmet
+  (Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers and panzerpioneers), helmet nets
+  (paratroopers, SSF, snipers, SSB), and smocks printed from a real camouflage swatch (`data/art/patterns.json`; Heer
+  splinter 31 on stormtroopers and the German sniper). Swatches keep their source, author and licence.

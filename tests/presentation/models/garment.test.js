@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dressedMesh, figureMesh, toneOn } from '../../../src/presentation/models/index.js';
+import { dressedMesh, figureMesh, toneOn, headgearShell, Mesh, renderMesh, viewFor, lightFor } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
-const look = read('body.json'), fig = read(`figure/${look.figure}.json`), wardrobe = read('outfits.json');
+const look = read('body.json'), fig = read(`figure/${look.figure}.json`), patterns = read('patterns.json').patterns, wardrobe = { ...read('outfits.json'), patterns };
 const zoneCount = g => Math.max(...fig.meshes.filter(m => m.part === g).flatMap(m => m.Z)) + 1;
 
 test('outfits: every garment is in the figure with one named zone per imported zone; every outfit gives each worn garment a colour per zone', () => {
@@ -102,4 +102,39 @@ test('toneOn: the light shade on dark kit, the deep shade on light kit', () => {
   const m = { light: '#C9AD6C', deep: '#6A5A22' };
   assert.equal(toneOn(m, '#545A3A'), '#C9AD6C', 'US M1 olive');
   assert.equal(toneOn(m, '#A8915E'), '#6A5A22', 'DAK sand');
+});
+
+test('patterns: each tile is w × h indices into its colours, with a source, author and licence; every printed zone names one', () => {
+  for (const [id, p] of Object.entries(patterns)) {
+    assert.ok(p.source && p.author && p.licence, id);
+    assert.equal(p.rows.length, p.h, `${id}: rows`);
+    assert.ok(p.rows.every(r => r.length === p.w && [...r].every(ch => +ch < p.colours.length)), `${id}: row width and indices`);
+  }
+  for (const [id, o] of Object.entries(wardrobe.outfits))
+    for (const c of Object.values(o.wear).flat()) if (c[0] === '@') assert.ok(patterns[c.slice(1)], `${id}: ${c}`);
+  assert.throws(() => dressedMesh(fig, look, { ...wardrobe, patterns: {} }, 'wh_splinter'), /no pattern splinter_31/);
+});
+
+test('dressed: a printed zone becomes textured triangles with uv, shaded #C8C8C8 × fold; a net textures the helmet outside only', () => {
+  const textured = M => M.M.reduce((n, m, t) => n + (M.mats[m].tex ? 1 : 0), 0), withUV = M => M.UV.filter(Boolean).length;
+  const plain = dressedMesh(fig, look, wardrobe, 'wh_m40'), camo = dressedMesh(fig, look, wardrobe, 'wh_splinter');
+  assert.equal(textured(plain), 0);
+  assert.ok(textured(camo) > 1000 && withUV(camo) === textured(camo), `${textured(camo)} printed triangles`);
+  const t = camo.M.findIndex(m => camo.mats[m].tex), grey = camo.C.slice(t * 9, t * 9 + 3);
+  assert.ok(grey[0] === grey[1] && grey[1] === grey[2] && grey[0] > 50, `printed vertex ${grey}`);
+  assert.equal(camo.mats[camo.M[t]].tex.pal.length, patterns.splinter_31.colours.length);
+  const net = dressedMesh(fig, look, wardrobe, 'wh_m40', { net: true }), seg = headgearShell(wardrobe.headgear[wardrobe.outfits.wh_m40.headgear.shape]).seg;
+  assert.equal(textured(net), seg.filter(s => s >= 0).length, 'the outer shell is netted');
+  assert.ok(seg.some(s => s < 0), 'the inside is not');
+  assert.equal(net.M.length, plain.M.length, 'the net retextures the shell, it adds no triangles');
+});
+
+test('renderMesh: a textured face shows its pattern colours, repeated across the face', () => {
+  const box = new Mesh(), tex = { w: 2, h: 1, sx: 0.5, sy: 1, idx: Uint8Array.from([0, 1]), pal: [[200, 0, 0], [0, 0, 200]] };
+  const m = box.mat([128, 128, 128], { noise: 0, dirt: 0, shadow: false, tex });
+  box.tri([0, -2, 0], [0, 2, 0], [0, 2, 2], [-1, 0, 0], [-1, 0, 0], [-1, 0, 0], m, [200, 200, 200], [200, 200, 200], [200, 200, 200], [-2, 0, 2, 0, 2, 2]);
+  const view = viewFor(0, (35 * Math.PI) / 180), r = renderMesh(box, { yaw: Math.PI / 2, S: 10, ss: 1, W: 60, H: 60, px: 30, py: 45, view, L: lightFor(0) });
+  let red = 0, blue = 0;
+  for (let k = 0; k < r.BW * r.BH; k++) if (r.img[k * 4 + 3]) { const [R, , B] = r.img.slice(k * 4, k * 4 + 3); if (R > 2 * B) red++; else if (B > 2 * R) blue++; }
+  assert.ok(red > 20 && blue > 20, `red ${red}, blue ${blue}`);
 });

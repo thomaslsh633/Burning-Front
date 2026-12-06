@@ -115,6 +115,34 @@
         ],
         "additionalProperties": false
       }
+    },
+    "squads": {
+      "type": "object",
+      "description": "squad type (sbps id) → its own look: outfit (camouflage), gear added to every man, a helmet net",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "outfit": {
+            "type": "string"
+          },
+          "gear": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "net": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

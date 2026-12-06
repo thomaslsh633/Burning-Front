@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Colours are the game palette of docs/character-design.md §7 (chosen for readability on the map, not taken from photos). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). parts: reusable kit pieces (src/presentation/models/gear.js), each a few shapes sized from the real item (`source`): `box` [x, y, z] m with edges rounded by `round`, `lathe` [[r, z], …] turned about z (top first) with `squash` [sx, sy], or `strap`: a bind-space path from the bone head pressed onto the uniform, `width` m; a shape sits at `at` (m) turned by `rot` (Euler degrees) in the part, `mirror` adds its left-right twin, `paint` is a key of the wearing outfit's `paint` (canvas, web, metal, wood) times `shade`. gear: class kit items, each a list of parts placed at `at` from a bone head (bind space, x forward, y left, z up) turned by `rot`; several kits share the same parts. `paint.cap`: the colour of the soft cap a class wears instead of the helmet. Which soldier wears which outfit, kit and cap: data/art/infantry.json. headgear `band`: the outer profile segments [from, to) a squad-type band mark paints (data/art/infantry.json marks with on: band), the lower dome of a helmet or a cap's hat band.",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Colours are the game palette of docs/character-design.md §7 (chosen for readability on the map, not taken from photos). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). parts: reusable kit pieces (src/presentation/models/gear.js), each a few shapes sized from the real item (`source`): `box` [x, y, z] m with edges rounded by `round`, `lathe` [[r, z], …] turned about z (top first) with `squash` [sx, sy], or `strap`: a bind-space path from the bone head pressed onto the uniform, `width` m; a shape sits at `at` (m) turned by `rot` (Euler degrees) in the part, `mirror` adds its left-right twin, `paint` is a key of the wearing outfit's `paint` (canvas, web, metal, wood) times `shade`. gear: class kit items, each a list of parts placed at `at` from a bone head (bind space, x forward, y left, z up) turned by `rot`; several kits share the same parts. `paint.cap`: the colour of the soft cap a class wears instead of the helmet. Which soldier wears which outfit, kit and cap: data/art/infantry.json. headgear `band`: the outer profile segments [from, to) a squad-type band mark paints (data/art/infantry.json marks with on: band), the lower dome of a helmet or a cap's hat band. A wear colour '@<pattern>' prints that pattern of data/art/patterns.json on the zone (camouflage smocks: the skirt and jacket bands' cloth zones).",
   "garments": {
     "uniform": {
       "zones": [
@@ -1051,6 +1051,48 @@
         "wood": "#5A4430",
         "cap": "#2F2C29"
       }
+    },
+    "wh_splinter": {
+      "name": "Wehrmacht splinter smock (Buntfarbenmuster 31) over the field-grey uniform",
+      "wear": {
+        "uniform": [
+          "#DEAE90",
+          "#3A2A1E",
+          "#2B2A28",
+          "#2B2A28",
+          "#252422",
+          "#1E1D1C",
+          "#DEAE90",
+          "#3A2A1E",
+          "#565A4E",
+          "#565A4E",
+          "#4B4F44",
+          "#4B4F44",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@splinter_31",
+          "@splinter_31",
+          "#2A2826",
+          "#DEAE90",
+          "#3A2A1E",
+          "#5E6355",
+          "@splinter_31",
+          "@splinter_31",
+          "#2A2826"
+        ]
+      },
+      "headgear": {
+        "shape": "m40",
+        "colour": "#50544F"
+      },
+      "paint": {
+        "canvas": "#6B5E45",
+        "web": "#2A2826",
+        "metal": "#3A3B37",
+        "wood": "#5A4430",
+        "cap": "#5E6355"
+      }
     }
   },
   "gear": {
@@ -1168,6 +1210,23 @@
       {
         "part": "sling",
         "bone": "spine_03"
+      }
+    ],
+    "goggles": [
+      {
+        "part": "goggles",
+        "bone": "Head",
+        "at": [
+          0.144,
+          0.038,
+          0.181
+        ],
+        "rot": [
+          0,
+          65,
+          0
+        ],
+        "mirror": true
       }
     ]
   },
@@ -1813,6 +1872,58 @@
             0.12
           ],
           "paint": "web"
+        }
+      ]
+    },
+    "goggles": {
+      "source": "dust / motorcyclist goggles worn on the helmet front: round lenses about 45 mm across in a rubber frame, 76 mm apart (centres); the strap is left out (unreadable at play size)",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.007
+            ],
+            [
+              0.026,
+              0.007
+            ],
+            [
+              0.028,
+              0.0
+            ],
+            [
+              0.026,
+              -0.007
+            ],
+            [
+              0,
+              -0.007
+            ]
+          ],
+          "paint": "web"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.0085
+            ],
+            [
+              0.019,
+              0.0085
+            ],
+            [
+              0.019,
+              0.006
+            ],
+            [
+              0,
+              0.006
+            ]
+          ],
+          "paint": "metal",
+          "shade": 1.5
         }
       ]
     }
