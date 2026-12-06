@@ -90,7 +90,7 @@ test('team weapons on the move: a towed gun keeps its trails open, pitched about
     assert.ok(trail(a) && trail(b) && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
   }
   for (const [id, m] of models) if (!m.packed[0].carry) {
-    const heavy = ['g105', 'g3in', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
+    const heavy = ['g105', 'g3in', 'g17pdr', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
     assert.deepEqual(movers, heavy ? ['push-trail', 'push-trail', 'push', 'push'] : ['push-trail', 'push-trail'], `${id}: ${heavy ? 'four' : 'two'} move it`);
   }
 });
@@ -156,11 +156,11 @@ test('team weapons on the move: the men moving a gun grip it — palms on the tr
 });
 
 test('team weapons: a squad\'s gun is drawn at its barrel ÷ the builder\'s barrel, its crew spots with it', () => {
-  const g3in = data.art.models.g3in, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_17pdr_mobile_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
-  assert.equal(gunScale(g3in, 'at_gun_17pdr_mobile_uk'), 4.2 / 3.4);
-  assert.equal(gunScale(g3in, g3in.squads.find(sq => !(sq in g3in.barrels))), 1);
+  const g57 = data.art.models.g57, u = createUnit({ id: 'u1', team: 'blue', sbps: 'at_gun_2pdr_uk', pos: { q: 0, r: 0 } }, data), u0 = { ...u, fsm: { ...u.fsm, stance: 'MOBILE' } };
+  assert.equal(gunScale(g57, 'at_gun_2pdr_uk'), 2.1 / 2.8);
+  assert.equal(gunScale(g57, g57.squads.find(sq => !(sq in g57.barrels))), 1);
   assert.equal(gunScale(data.art.models.pak40, 'at_gun_50mm_pak_38_ak'), 3 / 3.5);
-  assert.deepEqual(crewSlots(g3in, u0)[0].at, g3in.packed[0].at.map(v => (v * 4.2) / 3.4));
-  const P = build(g3in, [90, 90, 90]).hull.P, Q = build(g3in, [90, 90, 90], 2).hull.P;
+  assert.deepEqual(crewSlots(g57, u0)[0].at, g57.packed[0].at.map(v => v * (2.1 / 2.8)));
+  const P = build(g57, [90, 90, 90]).hull.P, Q = build(g57, [90, 90, 90], 2).hull.P;
   assert.ok(Q.every((v, i) => Math.abs(v - 2 * P[i]) < 1e-9));
 });

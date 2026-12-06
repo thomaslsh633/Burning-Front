@@ -69,7 +69,8 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 | model | builder (borrowed for) | men at the gun (set up) | men moving it (packed) | carry / tow |
 | --- | --- | --- | --- | --- |
 | g57 | 57 mm M1 (6-pdr, 2-pdr) | 2 | 2 at the trails | tow axle [0, .37], pitch 6.2 |
-| g3in | 3-inch M5 (17-pdr) | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .515], 6.1 |
+| g3in | 3-inch M5 | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .515], 6.1 |
+| g17pdr | 17-pdr Mk I | 2 (slots 0, 2) | 2 at the trails + 2 at the wheels | tow [0, .45], 6 |
 | g105 | 105 mm M2A1 (Cannone da 105) | 4 (the squad has 4 men, so no guards) | 2 at the trails + 2 at the wheels | tow [0, .52], 5.1 |
 | g75p | 75 mm pack howitzer | 4 | 2 at the trail (box trail, y ±.28) | tow [0, .335], 10 |
 | pak40 | Pak 40 (Pak 38) | 2 | 2 at the trails | tow [0, .40], 6.5 |
@@ -106,7 +107,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 7. **Spotters — decided (user 2026-12-06):** the binocular spotters stay guards; do not bring them back.
 
 **Low**
-8. **Stand-in models:** own models for the borrowed ones (6-pdr, 17-pdr, Vickers, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors and le.IG 18 done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
+8. **Stand-in models:** own models for the borrowed ones (6-pdr, Vickers, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars). Bofors, le.IG 18 and 17-pdr done 2026-12-06; until then each is drawn at its own barrel length (`barrels`).
 9. **Smock patterns:** licensed swatches for the three patterns from the user's sheet, before release.
 10. **Sweep:** wire the sweep pose once mine rules exist.
 11. **Project-level next steps** (`docs/handover.md`):

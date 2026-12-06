@@ -63,8 +63,6 @@
       "source": "v214 buildG3in: side drawing and photos (legacy/js/04x0_17e_models-*), ported to src/presentation/models/team-weapons.js",
       "builder": "g3in",
       "barrel": 3.4,
-      "barrels": { "at_gun_17pdr_mobile_uk": 4.2, "at_gun_17pdr_mobile_africa_uk": 4.2, "at_gun_17pdr_pheasant_uk": 4.2 },
-      "stands_in": "the 17-pounder until it has its own model",
       "crew": [
         { "at": [-1.2, 0.8], "pose": "gun-layer" },
         { "at": [-1.85, 0.05], "pose": "gun-loader-stand", "turn": -6 },
@@ -82,7 +80,32 @@
         { "at": [-0.8, -2.85], "pose": "ready", "turn": 92, "armed": true }
       ],
       "tow": { "axle": [0, 0.515], "pitch": 6.1 },
-      "squads": ["at_gun_3in_m5_us", "at_gun_17pdr_mobile_uk", "at_gun_17pdr_mobile_africa_uk", "at_gun_17pdr_pheasant_uk"]
+      "squads": ["at_gun_3in_m5_us"]
+    },
+    "g17pdr": {
+      "class": "team_weapon",
+      "name": "Ordnance QF 17-pounder Mk I on Carriage Mk I",
+      "source": "published dimensions (7.4 m long, 2.25 m wide, shield top 1.55 m, L/55 barrel 4.2 m with its muzzle brake, split trails 3.9 m); no drawing traced",
+      "builder": "g17pdr",
+      "barrel": 4.2,
+      "crew": [
+        { "at": [-1.2, 0.8], "pose": "gun-layer" },
+        { "at": [-1.95, 0.05], "pose": "gun-loader-stand", "turn": -6 },
+        { "at": [-0.8, 2.85], "pose": "ready", "turn": -92, "armed": true },
+        { "at": [-0.8, -2.85], "pose": "crouch", "turn": 92, "armed": true },
+        { "at": [-2.7, 2.35], "pose": "crouch", "turn": -125, "armed": true },
+        { "at": [-2.4, -2.55], "pose": "ready", "turn": 118, "armed": true }
+      ],
+      "packed": [
+        { "at": [-4.73, 2.09], "pose": "push-trail", "turn": 22, "grip": [[-4.29, 1.86, 1], [-4.24, 1.94, 0.99]] },
+        { "at": [-4.47, -1.97], "pose": "push-trail", "turn": -22, "grip": [[-4, -1.81, 0.84], [-4.02, -1.75, 0.85]] },
+        { "at": [-0.65, 0.94], "pose": "push", "grip": [[-0.3, 0.89, 0.83], [-0.3, 0.99, 0.83]] },
+        { "at": [-0.65, -0.94], "pose": "push", "grip": [[-0.3, -0.99, 0.83], [-0.3, -0.89, 0.83]] },
+        { "at": [-0.8, 2.85], "pose": "ready", "turn": -92, "armed": true },
+        { "at": [-0.8, -2.85], "pose": "ready", "turn": 92, "armed": true }
+      ],
+      "tow": { "axle": [0, 0.45], "pitch": 6 },
+      "squads": ["at_gun_17pdr_mobile_uk", "at_gun_17pdr_mobile_africa_uk", "at_gun_17pdr_pheasant_uk"]
     },
     "g105": {
       "class": "team_weapon",

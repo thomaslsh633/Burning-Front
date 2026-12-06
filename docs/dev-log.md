@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (17-pounder model)
+- **Done:** `g17pdr` builder (published dimensions, no drawing traced: 7.4 m long, 2.25 m wide, shield top 1.55 m,
+  wheels R .45 on ±.90, spaced double shield over the wheels, L/55 barrel 4.2 m with a double-baffle brake, square
+  breech ring, split trails 3.9 m with lunette); its own `g17pdr` model in models.json (the three 17-pdr squads off
+  `g3in`, `barrel` 4.2, crew slots as the 3-inch, `tow` pitch 6, grips from the scratch grip script). Heavy: four movers.
+  Decided (user: "choose recommended"): Pak 43 stays at the Flak 36 size until its own model, 4.2-inch 1.7 m, 6-pdr 2.8 m,
+  borrowed MG and mortar models scale whole.
+- **Next:** the next stand-in (session-handover §3 item 8): Vickers, MG 34, Pak 38, Pak 43, Cannone da 105, British mortars, 6-pdr.
+
 ## 2026-12-06 (guns scaled by barrel length)
 - **Done (user: "scale is applied based on the length of the gun barrel", with a CoH3 rounded-barrel table):**
   `models.json` `barrel` per team-weapon model (the builder's weapon) and `barrels` per squad whose weapon differs

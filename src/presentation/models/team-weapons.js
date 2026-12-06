@@ -191,6 +191,46 @@ function g3in(paint, o = {}) {
   rod(M, [-.40, .30, 1.02], [-.40, .30, 1.56], .022, K.dark, 6); M.box(-.50, -.28, .25, .35, 1.56, 1.68, K.dark); M.box(-.285, -.275, .27, .33, 1.60, 1.65, K.glass);   // panoramic sight
   return M;
 }
+// ---------- Ordnance QF 17-pounder Mk I on Carriage Mk I — built from published dimensions, no drawing traced: 7.4 m long,
+//   2.25 m wide, shield top 1.55 m; wheels R .45 on ±.90, axle Z .45; double (spaced) shield leaning back, over the wheels
+//   from Z .95, outer top corners cut, a slot for the barrel sleeve; lower apron slung forward; trunnion (−.40, 1.05);
+//   L/55 barrel 4.2 m from the square breech ring (X −1.35) with its double-baffle muzzle brake to X 3.00; cradle and
+//   recoil cylinders below, armoured sleeve through the shield; split box trails 3.9 m, spades at 3.1 m, lunette ----------
+function g17pdr(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .40 : o.spread, th = o.elev == null ? 0 : o.elev;
+  for (const sy of [-1, 1]) { tyre(M, 0, sy * .90, .45, .45, .24, sy, K.tyre, K.wheel, K.dark, 24); M.box(-.10, .10, sy > 0 ? .30 : -.78, sy > 0 ? .78 : -.30, .40, .50, K.dark); }
+  L('y', [0, -.78, .45], [[0, 0], [0, .05], [1.56, .05], [1.56, 0]], 10, K.dark);                                  // axle
+  M.box(-.65, .15, -.32, .32, .40, .66, K.hull); M.box(-.62, -.12, -.22, .22, .66, .78, K.hull);                     // lower carriage, saddle
+  for (const sy of [-1, 1]) { M.box(-.62, -.20, sy * .20 - .03, sy * .20 + .03, .76, 1.14, K.hull); spring(M, K, .18, sy * .27, .55, .88, .045); }   // trunnion cheeks, equilibrators
+  const sx = z => .42 - (z - .60) * .20, T = .012;                                                                // shield face leans back 11°
+  const plate = (pts, back) => slab(M, pts.map(([y, z]) => [sx(z) - back, y, z]), [-T, 0, 0], K.hull);
+  for (const sy of [-1, 1]) {
+    for (const back of [0, .045]) {                                                                                  // outer + inner plate, 45 mm apart
+      plate([[sy * .15, .60], [sy * .70, .60], [sy * .70, .96], [sy * .15, .96]], back);                             // between the wheels
+      plate([[sy * .15, .95], [sy * 1.10, .95], [sy * 1.10, 1.35], [sy * .90, 1.55], [sy * .15, 1.55]], back);       // over the wheel, corner cut
+    }
+    for (const [y, z] of [[.30, .66], [.62, .66], [.30, 1.49], [.70, 1.49], [1.04, 1.00], [1.04, 1.30]]) M.box(sx(z) - .01, sx(z) + .012, sy * y - .012, sy * y + .012, z - .012, z + .012, K.dark);   // bolts
+    M.box(.14, .30, sy * .58 - .03, sy * .58 + .03, .45, .62, K.dark);                                                // shield bracket to the axle
+  }
+  slab(M, [[sx(1.32) + .004, .36, 1.32], [sx(1.32) + .004, .52, 1.32], [sx(1.40) + .004, .52, 1.40], [sx(1.40) + .004, .36, 1.40]], [.004, 0, 0], K.black);   // sight window (left)
+  slab(M, [[.42, -.70, .60], [.42, .70, .60], [.56, .70, .22], [.56, -.70, .22]], [-.012, 0, -.006], K.hull);       // lower apron, slung forward
+  trails(M, K, -.40, .24, .45, 3.90, .28, .25, .16, .16, 3.10, .40, .23, sp, [.30, .48]);
+  const t0 = M.M.length;
+  // gun group about the trunnion (local X = drawing X + .40): breech ring, tube, muzzle brake, cradle, recoil cylinders, sleeve, sight
+  M.box(-.95, -.55, -.17, .17, -.17, .17, K.gun);                                                                    // square breech ring (X −1.35 … −.95)
+  M.box(-1.30, -.95, -.11, .11, -.14, -.02, K.dark);                                                                 // recoil guard behind it
+  L('x', [-.55, 0, 0], [[0, 0], [0, .095], [.50, .09], [.52, .075], [3.58, .060], [3.60, .068], [3.62, .068], [3.62, 0]], 16, K.gun);   // L/55 tube
+  L('x', [3.05, 0, 0], [[0, 0], [0, .07], [.03, .10], [.12, .10], [.13, .065], [.20, .065], [.21, .10], [.32, .10], [.35, .07], [.35, 0]], 16, K.gun); bore(M, K, 3.40, 0, 0, .0762);   // double-baffle brake
+  M.box(-.45, 1.20, -.12, .12, -.25, -.08, K.hull);                                                                  // cradle
+  for (const sy of [-1, 1]) L('x', [-.40, sy * .07, -.17], [[0, 0], [0, .05], [1.50, .05], [1.50, 0]], 12, K.dark);  // recoil cylinders
+  L('x', [.55, 0, 0], [[0, 0], [0, .13], [.36, .13], [.36, .11], [.40, .11], [.40, 0]], 14, K.hull);                 // armoured sleeve through the shield
+  M.box(-.75, -.30, .18, .26, .04, .30, K.dark); M.box(-.305, -.295, .19, .25, .20, .27, K.glass);                    // sight (left)
+  M.box(-.70, -.30, .17, .25, -.20, .02, K.dark); L('y', [-.55, .25, -.18], [[0, 0], [0, .12], [.02, .12], [.02, 0]], 16, K.dark);   // elevating gear + handwheel
+  L('y', [-.62, -.26, -.18], [[0, 0], [0, .11], [-.02, .11], [-.02, 0]], 16, K.dark);                                 // traversing handwheel (right)
+  elevate(M, t0, th, [-.40, 0, 1.05]);
+  return M;
+}
 // ---------- 105 mm Howitzer M2A1 on Carriage M2A2 — colour 3-view (99 px/m from the 9.00-20 tyres R .52; shield top 1.71, width 2.30) + photos for the structure ----------
 // track ±.95; split shield at X .43: halves ±.17 → ±.66 and wings to ±1.15, the cradle between them, upper flaps hinged at Z 1.45 and folded back; lower shield slung forward;
 // howitzer elevated 16.6° as drawn on its trunnion (−.30, 1.18): tube to 2.38 m with its bearing ring, ONE recuperator cylinder above it (to 1.62 m, clamped to the tube),
@@ -618,4 +658,4 @@ function leig18(paint, o = {}) {
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g3in, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g3in, g17pdr, g105, g75p, m81, m1919, m2hb, mg42, lg40, pak40, flak36, flak38, bofors, leig18 };

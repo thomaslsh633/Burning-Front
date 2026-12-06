@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the 17-pounder gets its own model (2026-12-06)
+- The British 17-pounder is now drawn as itself: the long L/55 barrel with its double-baffle muzzle brake, the double
+  shield reaching over the wheels and the long split trails. It used to borrow the American 3-inch gun. Four men move
+  it, as the other heavy guns.
+
 ## rewrite — each gun drawn at its own barrel length (2026-12-06)
 - A gun that borrows another weapon's model is now drawn at its own size, scaled by its barrel length (CoH3): the
   17-pounder is bigger than the 3-inch, the 2-pounder and Pak 38 smaller than the gun they borrow, the Cannone da 105
