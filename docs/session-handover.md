@@ -56,7 +56,9 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 - 14 crew poses after v214's crew poses:
   - gun-layer, gun-loader (kneeling and standing), mortar-loader, mg-feeder;
   - mg-gunner-kneel / -sit / -sit50, mg-belt, gun-seat;
-  - push (4 frames), push-trail (4), carry-heavy (4, `load` reference).
+  - push (4 frames), push-trail (4), lift-trail (4, knees bent, for grips under .7 m), carry-heavy (4, `load` reference).
+  - Men moving a gun hold it: each packed mover slot has `grip` [right, left] on the packed mesh (trail end, towbar, wheel),
+    `crewFigures` turns it into the pose's `reach` (2026-12-06, user: hands must grip the trail, never float).
 - MGs and mortars are carried on the first man's shoulder: the gun mesh is added to his figure and not drawn on the ground. The mortar uses `carry_turn [0, 55, 0]`.
 - `crewSlots(gun, unit)` gives `packed` while the stance is MOBILE, otherwise `crew`.
 

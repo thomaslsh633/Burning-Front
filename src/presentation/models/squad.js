@@ -108,13 +108,20 @@ export function squadFigures(unit, units, art, faction, act = {}) {
 /** A team weapon's crew slots now (data/art/models.json): `packed` while the unit is MOBILE, the set-up `crew` otherwise. */
 export const crewSlots = (gun, unit) => (unit.fsm.stance === 'MOBILE' && gun.packed) || gun.crew;
 
+/** A slot's `grip` (its hands' points on the gun, gun frame: [right, left]) in the man's own frame, as a pose's `reach`. */
+function gripReach(s) {
+  const t = ((s.turn ?? 0) * Math.PI) / 180, c = Math.cos(t), si = Math.sin(t), z0 = s.at[2] ?? 0;   // turn: clockwise on the map
+  const own = ([x, y, z]) => { const dx = x - s.at[0], dy = y - s.at[1]; return [+(dx * c - dy * si).toFixed(3), +(dx * si + dy * c).toFixed(3), +(z - z0).toFixed(3)]; };
+  return { hand_r: { at: own(s.grip[0]) }, hand_l: { at: own(s.grip[1]) } };
+}
+
 /**
  * The crew of a team weapon (gun: its data/art/models.json record): its living soldiers in member order take the slots of
  * crewSlots in order (so the gunner's place is manned first), each at the slot's spot, turn and height, in the slot's pose
  * (CoH3's emplaced crew: layer, loader, belt feeder, seated gunner …) — unarmed, or with his own weapon when the slot is
  * `armed`. Along a step (act as in poseOf) a slot whose pose is a cycle (pushing, carrying) goes through it, the others walk
  * with their weapons; the `carry` slot's man has the gun on his shoulder (`carry`: what sprites draws on his load frame).
- * Figures as squadFigures, plus `turn` (degrees), `z` (m) and `carry`.
+ * Figures as squadFigures, plus `turn` (degrees), `z` (m), `carry`, and `reach` for a slot with a `grip` (its hands on the gun).
  */
 export function crewFigures(unit, units, art, faction, gun, act = {}) {
   const slots = crewSlots(gun, unit), weapons = memberWeapons(unit, units), moving = act.move !== undefined, walk = moving ? poseOf(unit, act) : null;
@@ -125,7 +132,8 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
     const pose = (stride && walk.find(n => holds(art.poses, n, cls))) || s.pose, n = art.poses.poses[pose].frames?.length ?? 1;
     return { member: i, slot: [s.at[0], s.at[1]], z: s.at[2] ?? 0, turn: stride ? 0 : s.turn ?? 0, ...dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps)), ...markOf(art, unit),
       model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: moving ? Math.min(n - 1, Math.floor(act.move * n)) : 0,
-      ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction } } : {}) };
+      ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction } } : {}),
+      ...(s.grip ? { reach: gripReach(s) } : {}) };
   });
 }
 

@@ -24,6 +24,7 @@ const segments = (p1, q1, p2, q2) => {
 test('poses: every held weapon has each hand\'s palm within 2 cm of its anchor, the hand turned as the pose says', () => {
   for (const pc of every) {
     const { p, X } = posed(pc);
+    if (!p.weapon) continue;   // a crew pose's hands: its reach test
     for (const [hand, at] of Object.entries(p.hands)) {
       const s = hand.slice(-2), w = X[ix(hand)].h, m = X[ix(`middle_01${s}`)].h, R = X[ix(hand)].R;
       const palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);   // the bind palm faces −z

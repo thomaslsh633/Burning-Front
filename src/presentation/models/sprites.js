@@ -51,10 +51,10 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
   const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map();
-  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : ''].join('|');
+  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : '', f.reach ? JSON.stringify(f.reach) : ''].join('|');
   /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
   const figureMesh = f => {
-    const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined });
+    const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined, reach: f.reach });
     const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
     if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
     if (p.weapon && f.carry) {   // the packed gun on his shoulder: its middle on the load frame, turned by carry_turn

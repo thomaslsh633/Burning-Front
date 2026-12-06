@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — gun crews hold the guns they move (2026-12-06)
+- The men moving a towed gun now hold it: their hands are on the trail ends, the towbar or the wheels instead of in the
+  air in front of them. Low trails are lifted with bent knees.
+
 ## rewrite — the le.IG 18 gets its own model (2026-12-06)
 - The German 7.5 cm infantry gun is now drawn as itself: a single box trail, spoked wheels, a small flat shield and the
   short barrel in its square breech block. It used to borrow the American 75 mm pack howitzer.

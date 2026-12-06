@@ -44,11 +44,11 @@ function palmOf(fig, hand) {
  * (a cycle's frame still over both) and its hold fields (bone, at, anchor, aim, up) over the class's hold; `only` limits it to
  * those classes (variantsOf lists the ones a class may take). `reach` { hand: { at, elbow? } } (a crewman at his gun, after
  * v214's crew poses) puts that palm by IK on `at`, metres in the figure's frame from the ground under its pelvis (x forward,
- * y left), with no weapon held.
+ * y left), with no weapon held; the `reach` option replaces the pose's (a slot's grip on its gun, crewFigures).
  */
 export const variantsOf = (poses, name, cls) => [0, ...(poses.poses[name].variants ?? []).flatMap((v, k) => (!v.only || v.only.includes(cls) ? [k + 1] : []))];
 
-export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0, variant = 0, ref: model } = {}) {
+export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 0, variant = 0, ref: model, reach: grip } = {}) {
   const def = poses.poses[name];
   if (!def) throw new Error(`no pose ${name}`);
   const fr = def.frames ? def.frames[frame] : frame === 0 ? {} : undefined;
@@ -83,7 +83,7 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
       for (const f of FINGERS) for (const j of ['01', '02', '03']) pose[`${f}_${j}${hand.slice(-2)}`] = curl;
     }
   }
-  const reach = fr.reach ?? def.reach;
+  const reach = grip ?? fr.reach ?? def.reach;
   if (reach) {
     const lo0 = lowest(fig, pose, build, girth);   // the points are measured from the ground the legs put the figure on
     for (const [hand, r] of Object.entries(reach)) {
@@ -98,6 +98,8 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
         const palm = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);
         wrist = wrist.map((x, i) => x + at[i] - palm[i]);
       }
+      const X = poseBones(fig, pose, build, girth), w = X[bone(fig, hand)].h, m = X[bone(fig, `middle_01${s}`)].h, R = X[bone(fig, hand)].R;
+      hands[hand] = w.map((x, i) => (x + m[i]) / 2 - [R[2], R[5], R[8]][i] * 0.015);   // where the palm ended up
     }
   }
   // set the figure down: its lowest skinned point on the ground

@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -46,8 +46,8 @@
         { "at": [-2.75, 2.0], "pose": "crouch", "turn": -131, "armed": true }
       ],
       "packed": [
-        { "at": [-3.6, 1.43], "pose": "push-trail", "turn": 21 },
-        { "at": [-3.6, -1.43], "pose": "push-trail", "turn": -21 },
+        { "at": [-3.78, 1.51], "pose": "push-trail", "turn": 21, "grip": [[-3.33, 1.29, 0.83], [-3.3, 1.37, 0.82]] },
+        { "at": [-3.58, -1.43], "pose": "push-trail", "turn": -21, "grip": [[-3.11, -1.28, 0.76], [-3.12, -1.23, 0.76]] },
         { "at": [-0.8, 2.56], "pose": "ready", "turn": -93, "armed": true },
         { "at": [-0.8, -2.56], "pose": "ready", "turn": 93, "armed": true },
         { "at": [3.08, 0.4], "pose": "ready", "armed": true }
@@ -70,10 +70,10 @@
         { "at": [-2.3, -2.45], "pose": "ready", "turn": 118, "armed": true }
       ],
       "packed": [
-        { "at": [-4.02, 1.68], "pose": "push-trail", "turn": 22 },
-        { "at": [-4.02, -1.68], "pose": "push-trail", "turn": -22 },
-        { "at": [-0.46, 1.37], "pose": "push" },
-        { "at": [-0.46, -1.37], "pose": "push" },
+        { "at": [-4.31, 1.81], "pose": "push-trail", "turn": 22, "grip": [[-3.87, 1.59, 0.98], [-3.82, 1.66, 0.97]] },
+        { "at": [-4.05, -1.67], "pose": "push-trail", "turn": -22, "grip": [[-3.58, -1.54, 0.78], [-3.59, -1.43, 0.75]] },
+        { "at": [-0.87, 0.97], "pose": "push", "grip": [[-0.37, 0.9, 0.92], [-0.37, 1.04, 0.92]] },
+        { "at": [-0.87, -0.97], "pose": "push", "grip": [[-0.37, -1.04, 0.92], [-0.37, -0.9, 0.92]] },
         { "at": [-0.8, 2.85], "pose": "ready", "turn": -92, "armed": true },
         { "at": [-0.8, -2.85], "pose": "ready", "turn": 92, "armed": true }
       ],
@@ -93,10 +93,10 @@
         { "at": [-0.35, 1.45], "pose": "gun-loader", "turn": 29 }
       ],
       "packed": [
-        { "at": [-3.7, 1.6], "pose": "push-trail", "turn": 23 },
-        { "at": [-3.7, -1.6], "pose": "push-trail", "turn": -23 },
-        { "at": [-0.46, 1.43], "pose": "push" },
-        { "at": [-0.46, -1.43], "pose": "push" }
+        { "at": [-4.52, 1.96], "pose": "push-trail", "turn": 23, "grip": [[-4.09, 1.72, 1.07], [-4.03, 1.8, 1.07]] },
+        { "at": [-3.57, -1.52], "pose": "push-trail", "turn": -23, "grip": [[-3.2, -1.42, 0.75], [-3.21, -1.31, 0.73]] },
+        { "at": [-0.88, 0.99], "pose": "push", "grip": [[-0.38, 0.94, 0.93], [-0.37, 1.05, 0.92]] },
+        { "at": [-0.88, -0.99], "pose": "push", "grip": [[-0.37, -1.05, 0.92], [-0.38, -0.94, 0.93]] }
       ],
       "tow": { "axle": [0, 0.52], "pitch": 5.1 },
       "squads": ["howitzer_cannone_da_105_ger", "howitzer_cannone_da_105_ak"]
@@ -114,8 +114,8 @@
         { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true }
       ],
       "packed": [
-        { "at": [-3.33, 0.28], "pose": "push-trail" },
-        { "at": [-3.33, -0.28], "pose": "push-trail" },
+        { "at": [-2.85, 0.37], "pose": "lift-trail", "turn": 25, "grip": [[-2.4, 0.11, 0.65], [-2.4, 0.2, 0.68]] },
+        { "at": [-2.85, -0.37], "pose": "lift-trail", "turn": -25, "grip": [[-2.4, -0.2, 0.68], [-2.4, -0.11, 0.65]] },
         { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true },
         { "at": [-0.8, -1.85], "pose": "ready", "turn": 86, "armed": true },
         { "at": [2.08, 0.4], "pose": "ready", "armed": true }
@@ -239,8 +239,8 @@
         { "at": [-2.06, 0.4], "pose": "crouch", "turn": -169, "armed": true }
       ],
       "packed": [
-        { "at": [-1.36, 0.28], "pose": "push-trail" },
-        { "at": [-1.36, -0.28], "pose": "push-trail" },
+        { "at": [-0.59, 0.35], "pose": "push-trail", "turn": 25, "grip": [[-0.17, 0.09, 0.75], [-0.11, 0.19, 0.81]] },
+        { "at": [-0.37, -0.25], "pose": "push-trail", "turn": -25, "grip": [[-0.06, -0.17, 0.71], [-0.14, -0.08, 0.74]] },
         { "at": [-0.8, 1.97], "pose": "ready", "turn": -112, "armed": true },
         { "at": [-0.8, -1.97], "pose": "ready", "turn": 112, "armed": true },
         { "at": [1.87, 0.4], "pose": "ready", "armed": true }
@@ -261,8 +261,8 @@
         { "at": [-2.7, 2.15], "pose": "crouch", "turn": -128, "armed": true }
       ],
       "packed": [
-        { "at": [-3.73, 1.61], "pose": "push-trail", "turn": 23 },
-        { "at": [-3.73, -1.61], "pose": "push-trail", "turn": -23 },
+        { "at": [-3.61, 1.53], "pose": "push-trail", "turn": 23, "grip": [[-3.25, 1.33, 0.73], [-3.24, 1.42, 0.77]] },
+        { "at": [-3.61, -1.54], "pose": "push-trail", "turn": -23, "grip": [[-3.24, -1.43, 0.76], [-3.25, -1.33, 0.73]] },
         { "at": [-0.8, 2.72], "pose": "ready", "turn": -100, "armed": true },
         { "at": [-0.8, -2.72], "pose": "ready", "turn": 100, "armed": true },
         { "at": [3.3, 0.9], "pose": "ready", "armed": true }
@@ -286,10 +286,10 @@
         { "at": [-1.72, -2.42], "pose": "ready", "turn": 141, "armed": true }
       ],
       "packed": [
-        { "at": [-3.62, 0.28], "pose": "push-trail" },
-        { "at": [-3.62, -0.28], "pose": "push-trail" },
-        { "at": [-0.46, 1.5], "pose": "push" },
-        { "at": [-0.46, -1.5], "pose": "push" },
+        { "at": [-3.41, 0.35], "pose": "push-trail", "turn": 25, "grip": [[-3.04, 0.16, 0.75], [-2.97, 0.16, 0.75]] },
+        { "at": [-3.42, -0.35], "pose": "push-trail", "turn": -25, "grip": [[-2.97, -0.16, 0.75], [-3.05, -0.16, 0.75]] },
+        { "at": [-3.29, 0.93], "pose": "push", "grip": [[-2.79, 0.85, 0.95], [-2.79, 1.01, 0.95]] },
+        { "at": [-3.29, -0.93], "pose": "push", "grip": [[-2.79, -1.01, 0.95], [-2.79, -0.85, 0.95]] },
         { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
         { "at": [-0.8, -2.42], "pose": "ready", "turn": 130, "armed": true }
       ],
@@ -308,8 +308,8 @@
         { "at": [-2.13, 0.4], "pose": "crouch", "turn": -170, "armed": true }
       ],
       "packed": [
-        { "at": [-1.43, 0.28], "pose": "push-trail" },
-        { "at": [-1.43, -0.28], "pose": "push-trail" },
+        { "at": [-1.15, 0.49], "pose": "lift-trail", "turn": 25, "grip": [[-0.72, 0.2, 0.62], [-0.68, 0.36, 0.62]] },
+        { "at": [-0.73, -0.44], "pose": "lift-trail", "turn": -25, "grip": [[-0.26, -0.29, 0.52], [-0.29, -0.16, 0.53]] },
         { "at": [-0.8, 2.05], "pose": "ready", "turn": -116, "armed": true },
         { "at": [-0.8, -2.05], "pose": "ready", "turn": 116, "armed": true },
         { "at": [2.29, 0.4], "pose": "ready", "armed": true }
@@ -329,8 +329,8 @@
         { "at": [-2.4, 1.1], "pose": "crouch", "turn": -142, "armed": true }
       ],
       "packed": [
-        { "at": [-3.05, 0.28], "pose": "push-trail" },
-        { "at": [-3.05, -0.28], "pose": "push-trail" },
+        { "at": [-2.94, 0.29], "pose": "lift-trail", "turn": 25, "grip": [[-2.51, 0.04, 0.55], [-2.46, 0.11, 0.53]] },
+        { "at": [-2.94, -0.29], "pose": "lift-trail", "turn": -25, "grip": [[-2.46, -0.11, 0.53], [-2.51, -0.04, 0.55]] },
         { "at": [-0.8, 1.6], "pose": "ready", "turn": -100, "armed": true },
         { "at": [-0.8, -1.6], "pose": "ready", "turn": 100, "armed": true },
         { "at": [3.3, 0.6], "pose": "ready", "armed": true }
@@ -350,8 +350,8 @@
         { "at": [-0.8, 1.85], "pose": "ready", "turn": -86, "armed": true }
       ],
       "packed": [
-        { "at": [-2.8, 0.28], "pose": "push-trail" },
-        { "at": [-2.8, -0.28], "pose": "push-trail" },
+        { "at": [-2.43, 0.37], "pose": "lift-trail", "turn": 25, "grip": [[-2.01, 0.09, 0.61], [-1.95, 0.22, 0.65]] },
+        { "at": [-2.43, -0.37], "pose": "lift-trail", "turn": -25, "grip": [[-1.95, -0.22, 0.65], [-2.01, -0.09, 0.61]] },
         { "at": [-0.8, 1.75], "pose": "ready", "turn": -86, "armed": true },
         { "at": [-0.8, -1.75], "pose": "ready", "turn": 86, "armed": true },
         { "at": [1.6, 0.4], "pose": "ready", "armed": true }

@@ -5271,6 +5271,185 @@
         }
       ]
     },
+    "lift-trail": {
+      "from": "CoH3: two men lift a low trail end or towbar, knees bent, and push (2026-12-06: the slot grip sets the hands)",
+      "body": {
+        "spine_01": [
+          0,
+          55,
+          0
+        ],
+        "spine_02": [
+          0,
+          30,
+          0
+        ],
+        "neck_01": [
+          0,
+          -49,
+          0
+        ],
+        "Head": [
+          0,
+          -14,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.5,
+            -0.17,
+            0.45
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.5,
+            0.17,
+            0.45
+          ]
+        }
+      },
+      "frames": [
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              -70,
+              0
+            ],
+            "calf_l": [
+              0,
+              104,
+              0
+            ],
+            "foot_l": [
+              0,
+              -46,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -30,
+              0
+            ],
+            "calf_r": [
+              0,
+              119,
+              0
+            ],
+            "foot_r": [
+              0,
+              -36,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_l": [
+              0,
+              -45,
+              0
+            ],
+            "calf_l": [
+              0,
+              104,
+              0
+            ],
+            "foot_l": [
+              0,
+              -36,
+              0
+            ],
+            "thigh_r": [
+              0,
+              -65,
+              0
+            ],
+            "calf_r": [
+              0,
+              144,
+              0
+            ],
+            "foot_r": [
+              0,
+              -46,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              -70,
+              0
+            ],
+            "calf_r": [
+              0,
+              104,
+              0
+            ],
+            "foot_r": [
+              0,
+              -46,
+              0
+            ],
+            "thigh_l": [
+              0,
+              -30,
+              0
+            ],
+            "calf_l": [
+              0,
+              119,
+              0
+            ],
+            "foot_l": [
+              0,
+              -36,
+              0
+            ]
+          }
+        },
+        {
+          "body": {
+            "thigh_r": [
+              0,
+              -45,
+              0
+            ],
+            "calf_r": [
+              0,
+              104,
+              0
+            ],
+            "foot_r": [
+              0,
+              -36,
+              0
+            ],
+            "thigh_l": [
+              0,
+              -65,
+              0
+            ],
+            "calf_l": [
+              0,
+              144,
+              0
+            ],
+            "foot_l": [
+              0,
+              -46,
+              0
+            ]
+          }
+        }
+      ]
+    },
     "carry-heavy": {
       "from": "CoH3: the gunner carries the machine gun or mortar on his shoulder when the team moves; the weapon's own mesh is drawn on the `load` frame",
       "body": {

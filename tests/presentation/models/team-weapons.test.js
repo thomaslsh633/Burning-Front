@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, casualtyFigure, soldierFor, variantsOf } from '../../../src/presentation/models/index.js';
+import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, casualtyFigure, soldierFor, variantsOf, poseFor, poseBones } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), models = Object.entries(data.art.models).filter(([, m]) => m.class === 'team_weapon');
 const soldiers = sq => data.units.sbps[sq].members.reduce((t, m) => t + (soldierFor(data.art.infantry, 'american', m.entity) ? m.count : 0), 0);
@@ -86,11 +86,11 @@ test('team weapons on the move: a towed gun keeps its trails open, pitched about
     const { hull, packed } = build(m, [90, 90, 90]), rear = P => { const x = ax(P, 0), lo = Math.min(...x); return Math.max(...ax(P, 2).filter((_, i) => x[i] < lo + 0.3)); };
     assert.ok(Math.abs(Math.min(...ax(packed.P, 2))) < 0.03, `${id}: still on its wheels`);
     assert.ok(rear(packed.P) > rear(hull.P) + 0.2 && Math.max(...ax(packed.P, 1)) > Math.max(...ax(hull.P, 1)) - 0.05, `${id}: trails open, lifted`);
-    const [a, b] = m.packed;
-    assert.ok(a.pose === 'push-trail' && b.pose === 'push-trail' && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
+    const [a, b] = m.packed, trail = s => ['push-trail', 'lift-trail'].includes(s.pose);
+    assert.ok(trail(a) && trail(b) && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
   }
   for (const [id, m] of models) if (!m.packed[0].carry) {
-    const heavy = ['g105', 'g3in', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => s.pose);
+    const heavy = ['g105', 'g3in', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
     assert.deepEqual(movers, heavy ? ['push-trail', 'push-trail', 'push', 'push'] : ['push-trail', 'push-trail'], `${id}: ${heavy ? 'four' : 'two'} move it`);
   }
 });
@@ -110,4 +110,44 @@ test('Mesh.add: another mesh\'s triangles turned and moved, with its materials',
   a.add(b, [0, -1, 0, 1, 0, 0, 0, 0, 1], [10, 0, 0]);   // 90° about z, then 10 m along x
   assert.deepEqual([a.M.length, a.mats.length, a.M.at(-1)], [24, 2, 1]);
   assert.deepEqual(a.P.slice(108, 111).map(v => Math.round(v * 1e9) / 1e9), [10 - b.P[1], b.P[0], b.P[2]]);
+});
+
+/** Distance from p to the nearest triangle of a flat triangle list (Ericson 5.1.5). */
+function toMesh(P, p) {
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], at = (a, u, s) => a.map((x, i) => x + u[i] * s);
+  let best = Infinity;
+  for (let i = 0; i < P.length; i += 9) {
+    const a = P.slice(i, i + 3), b = P.slice(i + 3, i + 6), c = P.slice(i + 6, i + 9), ab = sub(b, a), ac = sub(c, a), ap = sub(p, a), d1 = dot(ab, ap), d2 = dot(ac, ap);
+    const bp = sub(p, b), d3 = dot(ab, bp), d4 = dot(ac, bp), cp = sub(p, c), d5 = dot(ab, cp), d6 = dot(ac, cp), vc = d1 * d4 - d3 * d2, vb = d5 * d2 - d1 * d6, va = d3 * d6 - d5 * d4;
+    const q = d1 <= 0 && d2 <= 0 ? a : d3 >= 0 && d4 <= d3 ? b : vc <= 0 && d1 >= 0 && d3 <= 0 ? at(a, ab, d1 / (d1 - d3)) : d6 >= 0 && d5 <= d6 ? c
+      : vb <= 0 && d2 >= 0 && d6 <= 0 ? at(a, ac, d2 / (d2 - d6)) : va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0 ? at(b, sub(c, b), (d4 - d3) / (d4 - d3 + (d5 - d6)))
+        : at(at(a, ab, vb / (va + vb + vc)), ac, vc / (va + vb + vc));
+    best = Math.min(best, Math.hypot(...sub(p, q)));
+  }
+  return best;
+}
+
+test('team weapons on the move: the men moving a gun grip it — palms on the trail end, towbar or wheel, not in the air', () => {
+  const movers = ['push', 'push-trail', 'lift-trail'], art = data.art, X0 = n => art.figure.bones.findIndex(b => b.name === n);
+  for (const [id, m] of models) {
+    if (m.packed[0].carry) continue;
+    const P = build(m, [90, 90, 90]).packed.P, xmin = Math.min(...P.filter((_, i) => i % 3 === 0));
+    const u0 = createUnit({ id: 'u1', team: 'blue', sbps: m.squads[0], pos: { q: 0, r: 0 } }, data), u = { ...u0, members: u0.members.map(x => ({ ...x, hp: 1 })) };
+    const figs = crewFigures(u, data.units, art, 'german', m, { move: 0 });
+    for (const [k, s] of m.packed.entries()) {
+      if (!movers.includes(s.pose)) continue;
+      assert.ok(s.grip, `${id}: slot ${k} has a grip`);
+      for (const g of s.grip) assert.ok(toMesh(P, g) < 0.03, `${id}: slot ${k} grip ${g} on the gun (${toMesh(P, g).toFixed(3)} m)`);
+      if (s.pose !== 'push') assert.ok(s.grip.every(g => g[0] < xmin + 1.0), `${id}: slot ${k} holds the rear end`);
+      const f = figs[k];
+      assert.ok(f && f.reach, `${id}: slot ${k} posed with its grip`);
+      const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, reach: f.reach }), B = poseBones(art.figure, p.pose, art.look.build);
+      for (const h of ['hand_r', 'hand_l']) { const want = f.reach[h].at, got = p.hands[h]; assert.ok(Math.hypot(got[0] - want[0], got[1] - want[1], got[2] - want[2]) < 0.02, `${id}: slot ${k} ${h} reaches its grip`); }
+      const seg = (a, b) => Array.from({ length: 11 }, (_, i) => B[X0(a)].h.map((x, e) => x + (B[X0(b)].h[e] - x) * i / 10));
+      for (const [fa, th] of [[seg('lowerarm_l', 'hand_l'), seg('thigh_l', 'calf_l')], [seg('lowerarm_r', 'hand_r'), seg('thigh_r', 'calf_r')]]) {
+        const d = Math.min(...fa.flatMap(a => th.map(b => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]))));
+        assert.ok(d > 0.08, `${id}: slot ${k} forearm clear of the thigh (${d.toFixed(3)} m)`);
+      }
+    }
+  }
 });

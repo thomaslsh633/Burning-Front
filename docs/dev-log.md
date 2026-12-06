@@ -2,6 +2,18 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-06 (crews grip the guns they move)
+- **Done (user: hands must grip the trail, not float):** measured the push / push-trail hands against the packed meshes:
+  0.02–0.96 m in the air. Each mover slot in `models.json` `packed` now has `grip` [right, left] (packed-mesh frame):
+  split trails at each trail end, a box trail / towbar / rear arm from both sides (men turned 25° in), the heavy guns'
+  wheel pushers at the rear of the wheel (the 88: rear bogie), the Flak 38 (no trail) at the seat back and cradle; the
+  slot `at` moved so both palms reach. `crewFigures` gives the grip to `poseFor` as `reach` (new option; it now also
+  returns where a reaching palm ended up); sprites key the bake on it. New pose `lift-trail` (knees bent, lean 55°) for
+  grips under .7 m (le.IG 18, pack howitzer, Bofors, LG 40… where low). Test: every mover's grips within 3 cm of the
+  packed mesh, at the rear for trails, palms within 2 cm of them, forearms clear of the thighs. Grips were computed by a
+  scratch script (nearest surface point to the hands' aim, not committed); the test catches a builder change that moves them.
+- **Next:** the 17-pounder model.
+
 ## 2026-12-06 (le.IG 18 model)
 - **Done:** `leig18` builder from published dimensions (no drawing traced: barrel .885 m in the square breech casing,
   spoked wheels R .41 on ±.58, flat shield ±.62, box trail to the spade at X −2.05, howitzer at .15 rad); `models.json`
