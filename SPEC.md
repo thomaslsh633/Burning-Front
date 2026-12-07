@@ -27,7 +27,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Removed units: M22 Locust (v191).
 
 ## 2. Match setup and victory
-- Fairness (2026-12-02, D6): a skirmish map is a 180° turn of itself and the rules and the computer player break every tie
+- Map kinds (2026-12-07): every map is `balanced` or `historical` (map `meta.kind`). A balanced map is a 180° turn of itself
+  (the build refuses one that is not); balance runs (AI self-play) use balanced maps only; skirmish setup lists balanced maps
+  first, each kind under its own heading. Historical maps (Faymonville) keep a real, uneven layout.
+- Fairness (2026-12-02, D6): a balanced skirmish map is a 180° turn of itself and the rules and the computer player break every tie
   the same way on both halves (no compass-direction tie-breaks: paths try the unit's front first, new units face the
   enemy); `tests/logic/ai` plays a mirrored position on both halves and expects the same turn.
 - Flow: lobby → setup → (briefing) → play → turn curtain (pass & play) or flash banner (skirmish) → AAR; autosave, also on leaving the app; move undo (v202).
@@ -69,6 +72,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Two players on one screen (v202), or against the computer player (2026-12-01).
 - Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).
+  Skirmish was made symmetric (balanced, 2026-12-07); Faymonville is historical.
 - Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350). No turn limit, no HQ-kill or resource win (v59).
   Settlement at every side's turn start (D2-9, `data/balance/victory.json`, v214 values): the side behind on VPs loses
   2 / 5 / 10 tickets for a lead of 1 / 2 / 3+, +1 per 6 consecutive settlements with the same leader (a shrinking lead halves

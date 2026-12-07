@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-07 (map kinds, user)
+- **Done:** map `meta.kind` (`balanced` | `historical`, required in the schema). Compiled maps and
+  `data/generated/maps/index.json` carry it. Build: a balanced map must pass `mapSymmetry` (error); point fairness only for
+  balanced maps (faymonville's four warnings gone). `tools/greybox/selfplay.js` `balancedOnly` refuses other maps. Skirmish
+  setup: `mapGroups` (menu.js) puts the map select into optgroups, balanced first (en / ko labels); checked in the real page.
+  Legacy converter marks converted maps historical. SPEC §2, map-design, maps README updated. Tests: maps, compile,
+  selfplay, menu.
+- **Next:** handover §3 item 11 (D6 paused; per-squad overrides; portrait review).
+
 ## 2026-12-07 (legacy maps' symmetry)
 - **Done:** `skirmish` made 180° symmetric from its west half (ground: the road now steps from row 7 to row 6 at the
   centre; red HQ, buildings, deploy zone, rally and starting placements mirrored; VP twin centre 11,6); its three

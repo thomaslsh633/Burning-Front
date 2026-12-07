@@ -102,10 +102,17 @@ export function markdown(results, missions, data, args) {
   return L.join('\n') + '\n';
 }
 
+/** Balance is measured on balanced maps only (historical maps are uneven by design): throws naming any other map. */
+export function balancedOnly(data, maps) {
+  const uneven = maps.filter(m => data.maps[m]?.kind !== 'balanced');
+  if (uneven.length) throw new Error(`selfplay measures balance on balanced maps only; not balanced: ${uneven.map(m => `${m} (${data.maps[m]?.kind ?? 'no such map'})`).join(', ')}`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), data = loadGameData(root);
   const seeds = Number(process.argv[2] ?? 2), maps = (process.argv[3] ?? 'greybox,test32').split(','), missionSeeds = Number(process.argv[4] ?? 7);
   const results = [];
+  balancedOnly(data, maps);
   for (const map of maps) for (const blue of FACTIONS) for (const red of FACTIONS) for (let seed = 1; seed <= seeds; seed++) {   // mirrors too: they measure the first move
     const r = selfplayMatch(data, { blue, red, map, seed });
     results.push(r);

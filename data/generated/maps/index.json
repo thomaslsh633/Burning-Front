@@ -1,24 +1,28 @@
 [
  {
   "id": "faymonville",
+  "kind": "historical",
   "name": "map.faymonville.name",
   "cols": 48,
   "rows": 48
  },
  {
   "id": "greybox",
+  "kind": "balanced",
   "name": "map.greybox.name",
   "cols": 20,
   "rows": 12
  },
  {
   "id": "skirmish",
+  "kind": "balanced",
   "name": "map.skirmish.name",
   "cols": 22,
   "rows": 14
  },
  {
   "id": "test32",
+  "kind": "balanced",
   "name": "map.test32.name",
   "cols": 32,
   "rows": 24

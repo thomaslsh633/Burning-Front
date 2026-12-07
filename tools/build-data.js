@@ -126,6 +126,24 @@ export function buildMissions(rootDir, ctx, maps, factions) {
  * Fairness (D6-2): for each kind of capture point, the distances from each side's HQ to each point's nearest zone hex must
  * match as sets — a point one hex nearer one side decided AI matches (greybox: 86 % for the side it favoured). → warnings
  */
+/**
+ * What keeps a compiled map from being the same turned 180° about its centre, (c, r) → (cols − 1 − c, rows − 1 − r) with
+ * blue and red swapped (docs/map-design.md): terrain, structures, tier sites, point zones, deploy zones and rally. → [problem]
+ */
+export function mapSymmetry(m) {
+  const mk = k => { const [c, r] = k.split(',').map(Number); return `${m.cols - 1 - c},${m.rows - 1 - r}`; }, sw = t => ({ blue: 'red', red: 'blue' })[t] ?? t;
+  const same = (a, b) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
+  const sites = (list, f) => { const a = new Set(list.map(x => f(x, false))); return list.filter(x => !a.has(f(x, true))); };
+  const where = (s, t) => s.hexes.map(h => (t ? mk(h) : h)).sort().join(' ');
+  return [
+    ...Object.keys(m.hexes).filter(k => !same(m.hexes[k], m.hexes[mk(k)])).slice(0, 5).map(k => `hex ${k} differs from ${mk(k)}`),
+    ...sites(Object.values(m.structures), (s, t) => `${s.kind}|${t ? sw(s.team) : s.team}|${where(s, t)}`).map(s => `structure ${s.kind} at ${s.hexes.join(' ')} has no mirror`),
+    ...sites(m.production, (s, t) => `${s.type}|${t ? sw(s.team) : s.team}|${where(s, t)}`).map(s => `tier site ${s.id} has no mirror`),
+    ...sites(m.points, (p, t) => `${p.kind}|${p.zone.map(h => (t ? mk(h) : h)).sort().join(' ')}`).map(p => `point ${p.id} has no mirror`),
+    ...(m.deploy.blue && m.deploy.red && same(m.deploy.blue.zone.map(mk).sort(), [...m.deploy.red.zone].sort()) && mk(m.deploy.blue.rally) === m.deploy.red.rally ? [] : ['deploy zones or rally points are not mirrored']),
+  ];
+}
+
 export function pointFairness(id, def) {
   const hq = t => (def.structures ?? []).filter(s => s.kind === 'hq' && s.team === t).flatMap(s => s.hexes).map(fromKey);
   if (!hq('blue').length || !hq('red').length) return [];
@@ -201,7 +219,10 @@ export function buildData(rootDir = root) {
   const maps = buildMaps(rootDir, ctx, out.factions), missions = buildMissions(rootDir, ctx, maps.maps, out.factions);
   errors.push(...maps.errors, ...missions.errors);
   warnings.push(...checkI18n(out.factions, text.i18n, [...maps.textKeys, ...missions.textKeys]).warnings);
-  for (const id of Object.keys(maps.maps)) warnings.push(...pointFairness(id, readJson(path.join(rootDir, 'data/maps', id, 'map.json'))));
+  for (const [id, m] of Object.entries(maps.maps)) if (m.kind === 'balanced') {   // historical maps are uneven by design
+    errors.push(...mapSymmetry(m).map(e => `map ${id} (balanced): ${e}`));
+    warnings.push(...pointFairness(id, readJson(path.join(rootDir, 'data/maps', id, 'map.json'))));
+  }
   return { out, i18n: text.i18n, maps: maps.maps, missions: missions.missions, errors, warnings, overrides };
 }
 
@@ -224,7 +245,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const outputs = { 'data/generated/units.json': JSON.stringify(out, null, 1) + '\n', 'data/generated/i18n.json': JSON.stringify(i18n, null, 1) + '\n',
     ...Object.fromEntries(Object.entries(maps).map(([id, m]) => [`data/generated/maps/${id}.json`, JSON.stringify(m) + '\n'])),
     // the map list for the skirmish setup screen
-    'data/generated/maps/index.json': JSON.stringify(Object.values(maps).map(m => ({ id: m.id, name: m.name, cols: m.cols, rows: m.rows })), null, 1) + '\n',
+    'data/generated/maps/index.json': JSON.stringify(Object.values(maps).map(m => ({ id: m.id, kind: m.kind, name: m.name, cols: m.cols, rows: m.rows })), null, 1) + '\n',
     ...Object.fromEntries(Object.entries(missions).map(([id, m]) => [`data/generated/missions/${id}.json`, JSON.stringify(m, null, 1) + '\n'])),
     // the mission list for the mission select screen
     'data/generated/missions/index.json': JSON.stringify(Object.values(missions).map(m => ({ id: m.id, name: m.name, map: m.map, player: m.player })), null, 1) + '\n' };

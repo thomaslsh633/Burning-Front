@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { convert } from '../../tools/maps/import-legacy.js';
-import { buildData } from '../../tools/build-data.js';
+import { buildData, mapSymmetry } from '../../tools/build-data.js';
 import { createMatch } from '../../src/logic/state/index.js';
 import { hexAt, structureAt } from '../../src/logic/terrain/index.js';
 import { reachable } from '../../src/logic/movement/index.js';
@@ -39,7 +39,7 @@ test('a broken map is rejected: schema, unknown kinds, unknown squads, wrong fol
     placements: [{ team: 'blue', sbps: 'nope_us', hex: '1,1' }] });
   const { errors } = buildData(root);
   assert.ok(errors.includes('map bad: meta.id "other" must match the folder name'));
-  writeJson(root, 'data/maps/bad/map.json', { meta: { id: 'bad', cols: 6, rows: 4 }, lines: [{ id: 'l', kind: 'laser', points: [[0, 0], [2, 2]] }],
+  writeJson(root, 'data/maps/bad/map.json', { meta: { id: 'bad', kind: 'historical', cols: 6, rows: 4 }, lines: [{ id: 'l', kind: 'laser', points: [[0, 0], [2, 2]] }],
     placements: [{ team: 'blue', sbps: 'nope_us', hex: '1,1' }] });
   const second = buildData(root).errors;
   assert.ok(second.includes('map bad: line l: unknown kind "laser"'));
@@ -62,19 +62,19 @@ test('a match on the converted Skirmish map: placements become units, buildings 
   for (const k of reach.keys()) assert.equal(hexAt(s, data, { c: +k.split(',')[0], r: +k.split(',')[1] }).featureKind === 'structure', false);
 });
 
-test('skirmish maps are the same turned 180° (terrain, HQs, tier sites, points, deploy zones); faymonville is a historical map and is not', () => {
+test('map kinds: balanced maps are the same turned 180° (a build error otherwise), historical ones need not be; the map list carries the kind', () => {
   const data = gameData();
-  const sym = m => {
-    const mk = k => { const [c, r] = k.split(',').map(Number); return `${m.cols - 1 - c},${m.rows - 1 - r}`; }, sw = t => ({ blue: 'red', red: 'blue' })[t] ?? t;
-    const same = (a, b) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
-    const hexes = Object.entries(m.hexes).every(([k, h]) => same(h, m.hexes[mk(k)]));
-    const sites = (list, f) => { const a = new Set(list.map(x => f(x, false))); return list.every(x => a.has(f(x, true))); };
-    const st = sites(Object.values(m.structures), (s, t) => `${s.kind}|${t ? sw(s.team) : s.team}|${s.hexes.map(h => (t ? mk(h) : h)).sort()}`);
-    const pr = sites(m.production, (s, t) => `${s.type}|${t ? sw(s.team) : s.team}|${s.hexes.map(h => (t ? mk(h) : h)).sort()}`);
-    const pt = sites(m.points, (p, t) => `${p.kind}|${p.zone.map(h => (t ? mk(h) : h)).sort()}`);
-    const dz = same(m.deploy.blue.zone.map(mk).sort(), [...m.deploy.red.zone].sort()) && mk(m.deploy.blue.rally) === m.deploy.red.rally;
-    return hexes && st && pr && pt && dz;
-  };
-  for (const id of ['greybox', 'test32', 'skirmish']) assert.ok(sym(data.maps[id]), id);
-  assert.ok(!sym(data.maps.faymonville));
+  for (const id of ['greybox', 'test32', 'skirmish']) assert.deepEqual([data.maps[id].kind, mapSymmetry(data.maps[id])], ['balanced', []], id);
+  assert.equal(data.maps.faymonville.kind, 'historical');
+  assert.ok(mapSymmetry(data.maps.faymonville).length, 'faymonville is uneven: allowed, it is historical');
+  const list = JSON.parse(fs.readFileSync(new URL('../../data/generated/maps/index.json', import.meta.url), 'utf8'));
+  assert.deepEqual(Object.fromEntries(list.map(m => [m.id, m.kind])), { faymonville: 'historical', greybox: 'balanced', skirmish: 'balanced', test32: 'balanced' });
+  const root = tempRoot(), map = kind => ({ meta: { id: 'lop', kind, cols: 6, rows: 4 }, hexes: { '0,0': { ground: 'road' } },
+    deploy: { blue: { zone: ['1,1'], rally: '1,1' }, red: { zone: ['4,2'], rally: '4,2' } } });
+  writeJson(root, 'data/maps/lop/map.json', map('balanced'));
+  assert.ok(buildData(root).errors.includes('map lop (balanced): hex 0,0 differs from 5,3'));
+  writeJson(root, 'data/maps/lop/map.json', map('historical'));
+  assert.deepEqual(buildData(root).errors.filter(e => e.startsWith('map lop')), []);
+  writeJson(root, 'data/maps/lop/map.json', { ...map(), meta: { id: 'lop', cols: 6, rows: 4 } });
+  assert.ok(buildData(root).errors.some(e => e.startsWith('map lop') && e.includes('kind')), 'every map names its kind');
 });

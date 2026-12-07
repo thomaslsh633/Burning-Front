@@ -48,7 +48,7 @@ export function convert(legacy, sbpsOf, importedSquads) {
   const buildingHexes = [];
   const def = {
     about: `Converted from the v214 map "${id}" by tools/maps/import-legacy.js; edit freely.`,
-    meta: { id, cols, rows, name: `map.${id}.name`, source: `legacy v214 ${id}` },
+    meta: { id, kind: 'historical', cols, rows, name: `map.${id}.name`, source: `legacy v214 ${id}` },
     legend: { ground: Object.fromEntries(Object.entries(GROUND_CODES).map(([k, v]) => [v, k])), objects: { '.': null, ...Object.fromEntries(Object.entries(OBJECT_CODES).map(([k, v]) => [v, k])) } },
     ground: grid(cell => GROUND_CODES[split(cell).ground]),
     objects: grid((cell, c, r) => {

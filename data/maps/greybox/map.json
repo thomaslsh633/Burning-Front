@@ -2,6 +2,7 @@
  "about": "Greybox test ground (stage G): each side has an HQ and every tier slot (t1, t2, t2a, t2b, t3, t3a, t3b); a faction produces from the slots it has (data/rules/production.json). Made from scratch, mirrored.",
  "meta": {
   "id": "greybox",
+  "kind": "balanced",
   "cols": 20,
   "rows": 12,
   "name": "map.greybox.name"

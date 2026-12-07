@@ -2,6 +2,7 @@
  "about": "D3 test map (D3-6): 32×24, mirrored, for the frame-rate gate and phone play; HQs, tier slots t1, t2, t2a, t2b, t3, a VP, two of each resource point, houses, a church, a hill, woods; 12 units per side.",
  "meta": {
   "id": "test32",
+  "kind": "balanced",
   "cols": 32,
   "rows": 24,
   "name": "map.test32.name"

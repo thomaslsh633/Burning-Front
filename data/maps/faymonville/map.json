@@ -2,6 +2,7 @@
  "about": "Converted from the v214 map \"faymonville\" by tools/maps/import-legacy.js; edit freely. Historical layout, not symmetric: not used for balance runs.",
  "meta": {
   "id": "faymonville",
+  "kind": "historical",
   "cols": 48,
   "rows": 48,
   "name": "map.faymonville.name",

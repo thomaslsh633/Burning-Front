@@ -2,6 +2,7 @@
  "about": "Converted from the v214 map \"skirmish\" by tools/maps/import-legacy.js; edit freely. Made 180° symmetric from its blue (west) half (2026-12-07): ground, HQ, buildings, deployment, a twin centre for the VP.",
  "meta": {
   "id": "skirmish",
+  "kind": "balanced",
   "cols": 22,
   "rows": 14,
   "name": "map.skirmish.name",

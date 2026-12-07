@@ -51,6 +51,8 @@
     "ui.menu.load": "불러오기",
     "ui.menu.back": "뒤로",
     "ui.menu.map": "지도",
+    "ui.menu.map_kind.balanced": "균형 — 양측 동일",
+    "ui.menu.map_kind.historical": "역사 — 양측 불균등",
     "ui.menu.mode": "방식",
     "ui.menu.mode.capture": "승점",
     "ui.menu.mode.annihilation": "섬멸",

@@ -7,10 +7,16 @@ import { mountSettings } from './settings.js';
 import { nameOf } from './card.js';
 import { briefingModel } from './mission.js';
 
-const FACTIONS = ['american', 'british', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'];
+const FACTIONS = ['american', 'british', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'], MAP_KINDS = ['balanced', 'historical'];
+
+/** The skirmish map list in groups, balanced maps first: [{ kind, label, maps: [[id, name]] }] (empty groups left out). */
+export function mapGroups(maps, t) {
+  return MAP_KINDS.map(kind => ({ kind, label: t(`ui.menu.map_kind.${kind}`), maps: maps.filter(m => m.kind === kind).map(m => [m.id, nameOf(t, m.name, m.id)]) }))
+    .filter(g => g.maps.length);
+}
 
 /**
- * root: the screen layer. maps: [{ id, name, cols, rows }]; missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;
+ * root: the screen layer. maps: [{ id, kind, name, cols, rows }] (kind: balanced | historical, shown as groups); missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;
  * saves: [{ slot, meta }]; storageOk: false shows that saving is off. onStart({ map, mode, blue, red, ai, seed } | { mission }),
  * onLoad(slot), onSettings(settings). → { show(screen, arg?) }
  */
@@ -31,16 +37,17 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, saves, se
       button(t('ui.menu.load'), () => show('load'), { disabled: !saves.length }),
       button(t('ui.settings'), () => show('settings'))],
     skirmish() {
-      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1 };
-      const select = (key, options) => {
+      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps.find(m => m.kind === 'balanced')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1 };
+      const option = key => ([v, text]) => el('option', '', { value: v, textContent: text, selected: v === pick[key] });
+      const select = (key, options, groups) => {
         const s = el('select', '', { onchange: () => { pick[key] = s.value; } });
-        s.append(...options.map(([v, text]) => el('option', '', { value: v, textContent: text, selected: v === pick[key] })));
+        s.append(...(groups ? groups.map(g => { const o = el('optgroup', '', { label: g.label }); o.append(...g.maps.map(option(key))); return o; }) : options.map(option(key))));
         return s;
       };
       const row = (label, control) => { const r = el('label', 'set-row'); r.append(el('span', '', { textContent: label }), control); return r; };
       const seed = el('input', '', { type: 'number', min: 1, value: pick.seed, onchange: () => { pick.seed = Math.max(1, Math.floor(Number(seed.value)) || 1); } });
       return [el('h2', 'menu-head', { textContent: t('ui.menu.skirmish') }),
-        row(t('ui.menu.map'), select('map', maps.map(m => [m.id, nameOf(t, m.name, m.id)]))),
+        row(t('ui.menu.map'), select('map', null, mapGroups(maps, t))),
         row(t('ui.menu.mode'), select('mode', MODES.map(m => [m, t(`ui.menu.mode.${m}`)]))),
         row(t('ui.side.blue'), select('blue', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
         row(t('ui.side.red'), select('red', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),

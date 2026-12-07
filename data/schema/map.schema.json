@@ -13,6 +13,7 @@
       "type": "object",
       "properties": {
         "id": { "$ref": "types.schema.json#/$defs/Id" },
+        "kind": { "enum": ["balanced", "historical"], "description": "balanced: a 180° turn of itself (checked by the build), offered first in skirmish setup and the only kind balance runs (selfplay) use; historical: a real or scenario layout, not symmetric" },
         "cols": { "type": "integer", "minimum": 4, "maximum": 96 },
         "rows": { "type": "integer", "minimum": 4, "maximum": 96 },
         "theatre": { "type": "string", "vocab": "theatre" },
@@ -21,7 +22,7 @@
         "source": { "type": "string" }
       },
       "additionalProperties": false,
-      "required": ["id", "cols", "rows"]
+      "required": ["id", "kind", "cols", "rows"]
     },
     "legend": {
       "type": "object",

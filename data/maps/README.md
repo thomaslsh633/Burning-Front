@@ -7,7 +7,7 @@ One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.js
 
 | Layer | Form | Notes |
 | --- | --- | --- |
-| `meta` | `{ id, cols, rows, theatre?, name, briefing? }` | `id` = folder name; `name` / `briefing` are i18n keys |
+| `meta` | `{ id, kind, cols, rows, theatre?, name, briefing? }` | `id` = folder name; `kind`: `balanced` (a 180° turn of itself, checked by the build; the only kind balance runs use) or `historical` (real layout, uneven); `name` / `briefing` are i18n keys |
 | `legend` | `{ ground: { code: id }, objects: { code: id \| null } }` | one character per hex in the row layers |
 | `ground`, `objects` | rows of codes | ground ids and hex objects from `data/rules/terrain.json` |
 | `elevation` | rows of digits | one step = `elevation_height` (data/balance/vision.json) |

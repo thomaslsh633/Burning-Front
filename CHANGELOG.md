@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — balanced and historical maps (2026-12-07)
+- Every map is now marked balanced (the same for both sides) or historical (a real, uneven layout). The skirmish setup
+  lists the balanced maps first and Faymonville under its own "Historical — uneven sides" heading.
+- The data build refuses a balanced map that is not the same for both sides, and the AI balance runs refuse
+  historical maps.
+
 ## rewrite — the small skirmish map is fair to both sides (2026-12-07)
 - The old "skirmish" map is now the same for both sides when turned around: the HQs, buildings, deployment areas and the
   road match, and the middle victory point is centred between them. Faymonville keeps its real, uneven layout.

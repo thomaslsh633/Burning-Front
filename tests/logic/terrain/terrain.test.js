@@ -198,3 +198,7 @@ test("compile: a twin point (the middle of an even-sized map) takes both centres
   assert.deepEqual(errors, []);
   assert.deepEqual(map.points[0].zone, ['1,1', '2,2']);
 });
+
+test('compile: the map keeps its kind (balanced / historical) for the loader and the menus', () => {
+  assert.equal(terrain.compileMap({ meta: { id: 'm', kind: 'historical', cols: 4, rows: 4 } }, rules).map.kind, 'historical');
+});

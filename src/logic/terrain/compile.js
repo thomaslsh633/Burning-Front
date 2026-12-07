@@ -98,7 +98,7 @@ export function compileMap(def, rules) {
   }
   for (const p of def.placements || []) if (!passable(p.hex)) errors.push(`placement ${p.sbps} at ${p.hex}: not open ground`);
 
-  const map = { id, cols, rows, ...(def.meta.theatre ? { theatre: def.meta.theatre } : {}),
+  const map = { id, ...(def.meta.kind ? { kind: def.meta.kind } : {}), cols, rows, ...(def.meta.theatre ? { theatre: def.meta.theatre } : {}),
     ...(def.meta.name ? { name: def.meta.name } : {}), ...(def.meta.briefing ? { briefing: def.meta.briefing } : {}),
     hexes, edges, lines, structures, structureAt, points, sectors: def.sectors || [], deploy, placements: def.placements || [],
     production: def.production || [], mines: def.mines || [] };

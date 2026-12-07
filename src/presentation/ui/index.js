@@ -7,5 +7,5 @@ export { trayModel, itemName } from './tray.js';
 export { unitSummary, summaryLines } from './summary.js';
 export { resultModel } from './result.js';
 export { DEFAULT_SETTINGS, withDefaults, mountSettings } from './settings.js';
-export { mountMenu } from './menu.js';
+export { mountMenu, mapGroups } from './menu.js';
 export { objectiveLines, briefingModel, objectivesModel } from './mission.js';

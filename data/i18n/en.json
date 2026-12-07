@@ -51,6 +51,8 @@
     "ui.menu.load": "Load game",
     "ui.menu.back": "Back",
     "ui.menu.map": "Map",
+    "ui.menu.map_kind.balanced": "Balanced — the same for both sides",
+    "ui.menu.map_kind.historical": "Historical — uneven sides",
     "ui.menu.mode": "Mode",
     "ui.menu.mode.capture": "Victory points",
     "ui.menu.mode.annihilation": "Annihilation",
