@@ -61,3 +61,20 @@ test('a match on the converted Skirmish map: placements become units, buildings 
   assert.ok(reach.size > 10);
   for (const k of reach.keys()) assert.equal(hexAt(s, data, { c: +k.split(',')[0], r: +k.split(',')[1] }).featureKind === 'structure', false);
 });
+
+test('skirmish maps are the same turned 180° (terrain, HQs, tier sites, points, deploy zones); faymonville is a historical map and is not', () => {
+  const data = gameData();
+  const sym = m => {
+    const mk = k => { const [c, r] = k.split(',').map(Number); return `${m.cols - 1 - c},${m.rows - 1 - r}`; }, sw = t => ({ blue: 'red', red: 'blue' })[t] ?? t;
+    const same = (a, b) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
+    const hexes = Object.entries(m.hexes).every(([k, h]) => same(h, m.hexes[mk(k)]));
+    const sites = (list, f) => { const a = new Set(list.map(x => f(x, false))); return list.every(x => a.has(f(x, true))); };
+    const st = sites(Object.values(m.structures), (s, t) => `${s.kind}|${t ? sw(s.team) : s.team}|${s.hexes.map(h => (t ? mk(h) : h)).sort()}`);
+    const pr = sites(m.production, (s, t) => `${s.type}|${t ? sw(s.team) : s.team}|${s.hexes.map(h => (t ? mk(h) : h)).sort()}`);
+    const pt = sites(m.points, (p, t) => `${p.kind}|${p.zone.map(h => (t ? mk(h) : h)).sort()}`);
+    const dz = same(m.deploy.blue.zone.map(mk).sort(), [...m.deploy.red.zone].sort()) && mk(m.deploy.blue.rally) === m.deploy.red.rally;
+    return hexes && st && pr && pt && dz;
+  };
+  for (const id of ['greybox', 'test32', 'skirmish']) assert.ok(sym(data.maps[id]), id);
+  assert.ok(!sym(data.maps.faymonville));
+});

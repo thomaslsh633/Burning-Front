@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the small skirmish map is fair to both sides (2026-12-07)
+- The old "skirmish" map is now the same for both sides when turned around: the HQs, buildings, deployment areas and the
+  road match, and the middle victory point is centred between them. Faymonville keeps its real, uneven layout.
+
 ## rewrite — one hit rule for artillery (2026-12-07)
 - Every gun that hits by scatter (mortars, howitzers, the Stummel, the Scott, rocket launchers) now uses one rule: it hits
   when the game's own accuracy roll hits, or when a missed shell still lands on the target hex. Before, the Stummel and

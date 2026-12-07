@@ -24,5 +24,5 @@ One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.js
 | `mines` | `[{ team, hex }]` | |
 
 No display text in a map file: names live in `data/i18n` under `map.<id>.…`.
-`skirmish` and `faymonville` were converted from v214 by `node tools/maps/import-legacy.js` (what was left out:
+`skirmish` was made 180° symmetric (2026-12-07); `faymonville` keeps its historical, asymmetric layout. Both were converted from v214 by `node tools/maps/import-legacy.js` (what was left out:
 `reports/maps/legacy-import.md`).

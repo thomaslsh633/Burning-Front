@@ -182,6 +182,10 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
   matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). On an even-width odd-r map a single centre
   point cannot be mirror-symmetric: give it a `twin` centre (the mirror hex of `hex`, adjacent), so its zone is both
   disks and exactly symmetric (2026-12-02).
+- **Symmetry (2026-12-07; test `tests/tools/maps.test.js`):** skirmish maps (greybox, test32, skirmish) are the same turned
+  180° about the map centre, (c, r) → (cols − 1 − c, rows − 1 − r) with blue and red swapped: terrain, HQs, tier sites,
+  points and deployment zones. `faymonville` keeps its historical layout and is not symmetric; it is not used for
+  balance runs.
 - **Reports:** a map report (hex counts per terrain, derived edge count per line, sector graph) in `reports/maps/`.
 
 ### Tools and workflow

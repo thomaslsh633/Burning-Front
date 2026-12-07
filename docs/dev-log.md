@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-07 (legacy maps' symmetry)
+- **Done:** `skirmish` made 180° symmetric from its west half (ground: the road now steps from row 7 to row 6 at the
+  centre; red HQ, buildings, deploy zone, rally and starting placements mirrored; VP twin centre 11,6); its three
+  point-fairness warnings are gone. `faymonville` left as a historical, asymmetric map (map-design.md: not for balance
+  runs). Test: greybox, test32 and skirmish are 180° symmetric, faymonville is not.
+- **Skipped:** the legacy maps' v214 building types (barracks, doc_* …) still produce nothing; tier slots (t1–t3) would.
+- **Next:** handover §3 item 11: the US lead (D6, paused), per-squad overrides, portrait review.
+
 ## 2026-12-07 (scatter accuracy, user's pick)
 - **Done:** one accuracy rule for scatter weapons (`scatterAccuracy` in `tools/import-coh3/convert.js`, weapons and
   ability barrages): CoH3 accuracy a + (1 − a) × hex landing chance. Re-imported all four factions; only the Stummel,

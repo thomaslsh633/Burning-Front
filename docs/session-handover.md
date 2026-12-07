@@ -118,7 +118,7 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
 11. **Project-level next steps** (`docs/handover.md`):
     - the US win-rate lead (84 %);
     - the scatter-weapon accuracy model (done 2026-12-07: one rule, `scatterAccuracy`);
-    - symmetry of the legacy maps;
+    - symmetry of the legacy maps (done 2026-12-07: skirmish symmetric, faymonville historical);
     - per-squad overrides (`docs/ui-ux-plan.md` §13);
     - D6 balance (paused by the user);
     - review of the D7-2i portraits.
