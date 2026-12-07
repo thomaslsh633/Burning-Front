@@ -443,7 +443,7 @@
   },
   "halftrack_75mm_us": {
    "fire": {
-    "infantry": 12.44,
+    "infantry": 12.66,
     "armour": 75.94
    },
    "life": {
@@ -523,8 +523,8 @@
   },
   "scott_us": {
    "fire": {
-    "infantry": 82.53,
-    "armour": 36.36
+    "infantry": 94.76,
+    "armour": 22.44
    },
    "life": {
     "infantry": 34.19,
@@ -1741,16 +1741,6 @@
     "armour": 4.56
    }
   },
-  "at_gun_88mm_pak43_ger": {
-   "fire": {
-    "infantry": 4.45,
-    "armour": 81.19
-   },
-   "life": {
-    "infantry": 20.71,
-    "armour": 4.56
-   }
-  },
   "at_gun_lg40_ger": {
    "fire": {
     "infantry": 4.45,
@@ -1863,8 +1853,8 @@
   },
   "halftrack_stummel_ger": {
    "fire": {
-    "infantry": 61.36,
-    "armour": 40.63
+    "infantry": 133.57,
+    "armour": 54.61
    },
    "life": {
     "infantry": 14.24,

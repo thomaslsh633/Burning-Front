@@ -45,7 +45,7 @@ The Afrikakorps wins with the smallest army, fastest: it does not out-spend, it 
 | 3 | AI team weapons: set an MG up facing the enemy before it is in range; value suppression (time to pin) in the power table | `logic/ai`, `tools/greybox/report.js` | Vickers, MG 42, .30 cal worth their price | medium |
 | 4 | Reinforcing (CoH3 core rule): a squad near its HQ or a reinforcement vehicle buys back a lost model at its CoH3 cost, one action | new rule (`logic/lifecycle`), SPEC | losses no longer permanent; quality leads compound less | medium–large, needs your decision |
 | 5 | Then per-squad tuning (D6-4), with reasons: Panzergrenadier (DAK) price to its measured value, or limit it at the HQ | `data/units/afrika_korps/...` | DAK toward 50–60 % | small each |
-| 6 | Import rule for scatter weapons (one accuracy model) | `tools/import-coh3` | Brummbär / AVRE / StuG short in line | medium, needs your decision |
+| 6 | Import rule for scatter weapons (one accuracy model) — **done 2026-12-07** (balance log): CoH3 hit or a miss landing on the hex | `tools/import-coh3` | Stummel / Scott hit like the mortars; Brummbär / AVRE / StuG short stay 1.0 (tight scatter) | medium |
 
 Why this order: 1–3 fix the measurement and the AI (a fair test), 4 changes a rule that shapes every number, and only
 then are unit numbers tuned, so a price change is not compensating for an AI habit or a missing rule. Re-run

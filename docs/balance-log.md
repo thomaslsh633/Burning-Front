@@ -85,3 +85,13 @@ Standing (192 matches): British 74 %, Afrikakorps 63 %, US 56 %, Wehrmacht 7 %; 
 Three factions within 56–74 %; the Wehrmacht is last in every variant (7–15 %): it opens with an MG 42 and a mortar
 (turns 5, 9), Grenadiers only from turn 17, so it loses the race for the points; its Grenadiers trade 0.64 in play
 (Tommies 1.21) though their duels are alike. Next: the Wehrmacht specifically.
+
+## 2026-12-07 — one accuracy rule for scatter weapons (user)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Every weapon that hits by scatter (indirect fire, or direct fire with CoH3 accuracy 0): accuracy = CoH3 accuracy a + (1 − a) × chance a missed shell lands on the target hex. Scott accuracy override removed | `tools/import-coh3/convert.js` (`scatterAccuracy`), SPEC §10, `data/units/american/scott_us/weapon.json` | two models: artillery with CoH3 accuracy 0 used the landing chance (81 mm 1 / .88 / .24), artillery with a small CoH3 accuracy kept it (Stummel, Scott override .05) | changed: Stummel .05 → 1 / 1 / .89, Scott .05 → 1, US 75 mm halftrack .8 / .55 / .3 → 1 / .87 / .64, Tulip rockets .1 → 1 (and their barrages); TTK vs riflemen Stummel 8 → 4, Scott 8 → 3; 0 of 216 flagged; power vs infantry Stummel 61 → 134, Scott 83 → 95 |
+
+Not re-run: self-play (D6 paused). Brummbär, AVRE and StuG III short stay at 1.0: their CoH3 scatter is tighter than a hex,
+so every shell lands on it under either model.
+

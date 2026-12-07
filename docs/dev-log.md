@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-07 (scatter accuracy, user's pick)
+- **Done:** one accuracy rule for scatter weapons (`scatterAccuracy` in `tools/import-coh3/convert.js`, weapons and
+  ability barrages): CoH3 accuracy a + (1 − a) × hex landing chance. Re-imported all four factions; only the Stummel,
+  Scott, US 75 mm halftrack and Tulip rockets changed. Scott accuracy override dropped (now equal to the Stummel's by
+  rule). Power table and TTK report re-run (`docs/balance-log.md`); SPEC §10 updated; test in `tests/tools/import-coh3.test.js`.
+- **Next:** balance-analysis item 6 is done; the rest of D6 is paused (user). Open: smock swatches, mine rules, portraits review.
+
 ## 2026-12-07 (team weapons centred on the hex)
 - **Done:** `teamWeapon` (mesh.js) returns `centre`: the x on the gun's axis nearest every point of both meshes and every
   crew spot (+.25 m a man; ternary search, the farthest distance is convex). `sprites.js` `draw` and `drawFallen` move the
