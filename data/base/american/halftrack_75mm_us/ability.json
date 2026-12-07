@@ -6,9 +6,9 @@
    "weapon": "75mm_howitzer_halftrack_us",
    "shells": 2,
    "accuracy": {
-    "near": 0.54,
-    "mid": 0.37,
-    "far": 0.2
+    "near": 0.67,
+    "mid": 0.58,
+    "far": 0.43
    },
    "range_hex": {
     "min": 2,
@@ -24,9 +24,9 @@
    "weapon": "75mm_howitzer_halftrack_suppressing_airburst_us",
    "shells": 2,
    "accuracy": {
-    "near": 0.54,
-    "mid": 0.37,
-    "far": 0.2
+    "near": 0.67,
+    "mid": 0.56,
+    "far": 0.31
    },
    "range_hex": {
     "min": 2,

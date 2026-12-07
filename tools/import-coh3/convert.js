@@ -23,6 +23,10 @@ export function hexHitChance(scatter, d, metresPerHex) {
   return r2(Math.min(1, (r * r) / (a * b)));
 }
 
+/** The one accuracy rule for weapons that hit by scatter (SPEC §10): a CoH3 hit (accuracy a, 0 for most artillery), or a
+ *  miss whose scatter still lands on the target hex. */
+export const scatterAccuracy = (a, scatter, d, metresPerHex) => r2(Math.min(1, a + (1 - a) * hexHitChance(scatter, d, metresPerHex)));
+
 /** Keep only the modules the category profile allows; report the rest. */
 export function applyProfile(record, profiles, kind, category, notes) {
   const p = profiles[kind], prof = p.categories[category];
@@ -60,12 +64,12 @@ export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, fl
     const l = bag.tracking?.normal?.max_left ?? -180, r = bag.tracking?.normal?.max_right ?? 180;
     const vc = {};
     for (const [k, name] of Object.entries(COVER)) { const m = bag.cover_table?.[k]; if (m) { const mm = modsOf(m); if (Object.keys(mm).length) vc[name] = mm; } }
-    // CoH3 artillery, and direct HE guns with no accuracy (StuG III D short 75 mm …), hit by scatter: accuracy = chance to
-    // land on the target hex at each band's distance
+    // CoH3 artillery, and direct HE guns with no accuracy (StuG III D short 75 mm …), hit by scatter (scatterAccuracy at
+    // each band's distance)
     const dist = { near: bag.range?.distance?.near ?? 0, mid: bag.range?.distance?.mid ?? 0, far: (bag.range?.distance?.far ?? -1) < 0 ? maxM : bag.range.distance.far };
-    const byScatter = !((bag.accuracy?.near ?? 0) > 0) && !((bag.accuracy?.far ?? 0) > 0) && bag.scatter && (indirect || (bag.damage?.max ?? 0) > 0);
-    const acc = byScatter ? band(Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, hexHitChance(bag.scatter, d, scale.metres_per_hex)]))) : band(bag.accuracy);
-    if (byScatter) notes.push('accuracy derived from scatter (chance to land on the hex)');
+    const byScatter = bag.scatter && (indirect || (!((bag.accuracy?.near ?? 0) > 0) && !((bag.accuracy?.far ?? 0) > 0) && (bag.damage?.max ?? 0) > 0));
+    const acc = byScatter ? band(Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, scatterAccuracy(bag.accuracy?.[k] ?? 0, bag.scatter, d, scale.metres_per_hex)]))) : band(bag.accuracy);
+    if (byScatter) notes.push('accuracy from scatter (a CoH3 hit, or a miss that lands on the hex)');
     rec.attack = { fire_mode: indirect ? 'indirect' : 'direct', accuracy: acc, range_hex: range,
       shots_per_turn: fr.shots_per_turn, damage_per_shot: fr.damage_per_shot,
       ...(fr.multiplier && fr.multiplier !== 1 ? { shot_multiplier: fr.multiplier } : {}),
@@ -349,10 +353,12 @@ export function convertAbility(bag, ctx) {
     range = rangeOf(bag, maxM, cls, scale);
     notes.push(`barrage (${cls.id}): ${coh3Shells} CoH3 shells → ${shells} every ${cooldown} turns`);
   }
-  // accuracy: CoH3 accuracy at the band distances, or (none published: shells and thrown charges) the chance to land on the hex
+  // accuracy: CoH3 accuracy at the band distances; artillery and charges with none published hit by scatter (scatterAccuracy)
   const dist = { near: w.bag.range?.distance?.near ?? 0, mid: w.bag.range?.distance?.mid ?? 0, far: maxM };
-  const byScatter = !((w.bag.accuracy?.near ?? 0) > 0) && !((w.bag.accuracy?.far ?? 0) > 0);
-  const raw = byScatter ? Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, w.bag.scatter ? hexHitChance(w.bag.scatter, d, scale.metres_per_hex) : 1])) : w.bag.accuracy;
+  const none = !((w.bag.accuracy?.near ?? 0) > 0) && !((w.bag.accuracy?.far ?? 0) > 0);
+  const byScatter = w.bag.scatter && (none || INDIRECT_CATS.includes(w.category));
+  const raw = byScatter ? Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, scatterAccuracy(w.bag.accuracy?.[k] ?? 0, w.bag.scatter, d, scale.metres_per_hex)]))
+    : none ? { near: 1, mid: 1, far: 1 } : w.bag.accuracy;
   const accuracy = band(Object.fromEntries(['near', 'mid', 'far'].map(k => [k, Math.min(1, raw[k] ?? 1) * accScale])));   // CoH3 grenades list accuracy above 1
   return { group: 'weapon', notes, record: { coh3_ref: ctx.ref, target, weapon: w.id, shells, accuracy, range_hex: range, spread_hex: spread, cooldown_turns: cooldown, ...usage(bag, notes) } };
 }

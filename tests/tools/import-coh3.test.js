@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { importFaction } from '../../tools/import-coh3/import.js';
-import { hexHitChance } from '../../tools/import-coh3/convert.js';
+import { hexHitChance, scatterAccuracy } from '../../tools/import-coh3/convert.js';
 
-const { files, report } = importFaction('american', ['riflemen_us', 'sherman_us', 'at_gun_57mm_us', 'mortar_81mm_us', 'hmg_30cal_us']);
+const { files, report } = importFaction('american', ['riflemen_us', 'sherman_us', 'at_gun_57mm_us', 'mortar_81mm_us', 'hmg_30cal_us', 'halftrack_75mm_us']);
 const find = (k, id) => Object.values(files[k]).map(c => c[id]).find(Boolean);
 
 test('infantry moves 4 hexes (3.6 m/s), a Sherman 6 (5.5 m/s); sight = metres / 7 + 1', () => {
@@ -30,6 +30,15 @@ test('indirect accuracy = chance to land on the hex from the scatter ellipse', (
   assert.ok(m.near > 0 && m.near <= 1 && m.far <= m.near);
   assert.equal(hexHitChance({ angle_scatter: 0, distance_scatter_ratio: 0, distance_scatter_max: 0 }, 50, 7), 1);
   assert.ok(hexHitChance({ angle_scatter: 10, distance_scatter_ratio: 0.1, distance_scatter_max: 10 }, 80, 7) < 0.5);
+});
+
+test('one accuracy rule for scatter weapons: a CoH3 hit, or a miss that still lands on the hex', () => {
+  const sc = { angle_scatter: 10, distance_scatter_ratio: 0.1, distance_scatter_max: 10 }, land = hexHitChance(sc, 80, 7);
+  assert.equal(scatterAccuracy(0, sc, 80, 7), land, 'accuracy 0: the chance to land on the hex');
+  assert.equal(scatterAccuracy(0.05, sc, 80, 7), Math.round((0.05 + 0.95 * land) * 100) / 100);
+  assert.equal(scatterAccuracy(1, sc, 80, 7), 1);
+  const gun = find('weapon', '75mm_howitzer_halftrack_us').attack.accuracy, mortar = find('weapon', '81mm_mortar_us').attack.accuracy;
+  assert.ok(gun.far > 0.6 && mortar.far > 0.2, 'the 75 mm halftrack (CoH3 accuracy 0.3 far) and the mortar (0) both hit by scatter');
 });
 
 test('team weapons find their veterancy in the common file; upgrades keep only required player upgrades', () => {

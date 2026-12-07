@@ -93,20 +93,20 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | hmg_mg34_ak | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
 | hmg_mg34_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 105mm_howitzer_cannone_auto_ak | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_cannone_auto_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_howitzer_cannone_da_105_ak | entity · team_weapons | — |
 | carcano_bersaglieri_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | crew_bersaglieri_ak | entity · infantry | — |
 | howitzer_cannone_da_105_ak | squad · team_weapons | role "indirect" guessed from main weapon class artillery_medium |
 | howitzer_cannone_da_105_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_leig_ak | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_leig_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_howitzer_75mm_leig_ak | entity · team_weapons | — |
 | crew_leig_base_ak | entity · infantry | — |
 | leig_75mm_ak | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | leig_75mm_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | crew_mortar_ak | entity · infantry | — |
 | mortar_team_ak | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
 | mortar_team_ak | veterancy | veterancy record not found: custom_property_container/veterancy/german/team_weapon/mortar_81mm_ger/mortar_81mm_veterancy_3_ger |
@@ -151,7 +151,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 81mm_mortar_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | vampire_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_halftrack_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex) |
+| 81mm_mortar_halftrack_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | halftrack_250_mortar_ak | entity · vehicles | — |
 | halftrack_250_mortar_ak | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_mortar_ak | veterancy | — |
@@ -283,7 +283,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | mg42_stug_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_stug_iii_short_ak | weapon · tank_gun | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_stug_iii_short_ak | weapon · tank_gun | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | stug_iii_d_ak | entity · vehicles | — |
 | stug_iii_d_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stug_iii_d_ak | veterancy | — |
@@ -349,10 +349,10 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grenade_stun_panzerpioneer_ak | ability | — |
 | grenade_smoke_panzerpioneer_elite_forces_ak | ability | — |
 | grenade_smoke_demo_panzerpioneer_ak | ability | — |
-| 105mm_howitzer_cannone_barrage_ak | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_cannone_barrage_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_howitzer_cannone_105_ak | ability | barrage (heavy): 6 CoH3 shells → 3 every 2 turns |
 | smoke_howitzer_cannone_105_ak | ability | — |
-| 75mm_barrage_leig_ak | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_barrage_leig_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_howitzer_75mm_leig_ak | ability | barrage (light): 6 CoH3 shells → 3 every 1 turns |
 | barrage_smoke_75mm_leig_ak | ability | — |
 | smoke_discharge_8rad_ak | ability | requirement required_player_upgrade not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
@@ -361,7 +361,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grb_39_grenade_launcher_he_hold_250_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | panzerjager_kommand_grb_requisition_250_ak | ability | requirement required_player_upgrade not modelled (treated as met) |
 | barrage_smoke_mortar_halftrack_250_ak | ability | — |
-| 280mm_stukazufuss_rocket_ak | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 280mm_stukazufuss_rocket_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_150mm_stuka_ak | ability | barrage (rocket): 6 CoH3 shells → 2 every 2 turns |
 | smoke_barrage_panzer_iii_ak | ability | — |
 | sandbag_wall_ak | entity · buildings | — |

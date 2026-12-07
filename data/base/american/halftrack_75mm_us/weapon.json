@@ -152,9 +152,9 @@
    "attack": {
     "fire_mode": "indirect",
     "accuracy": {
-     "near": 0.8,
-     "mid": 0.55,
-     "far": 0.3
+     "near": 1,
+     "mid": 0.87,
+     "far": 0.64
     },
     "range_hex": {
      "min": 0,
@@ -280,9 +280,9 @@
    "attack": {
     "fire_mode": "indirect",
     "accuracy": {
-     "near": 0.8,
-     "mid": 0.55,
-     "far": 0.3
+     "near": 1,
+     "mid": 0.83,
+     "far": 0.47
     },
     "range_hex": {
      "min": 0,

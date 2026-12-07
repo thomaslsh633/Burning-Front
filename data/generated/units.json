@@ -23702,9 +23702,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.8,
-        "mid": 0.55,
-        "far": 0.3
+        "near": 1,
+        "mid": 0.87,
+        "far": 0.64
        },
        "range_hex": {
         "min": 0,
@@ -23830,9 +23830,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.8,
-        "mid": 0.55,
-        "far": 0.3
+        "near": 1,
+        "mid": 0.83,
+        "far": 0.47
        },
        "range_hex": {
         "min": 0,
@@ -24096,9 +24096,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.05,
-        "mid": 0.04,
-        "far": 0.03
+        "near": 1,
+        "mid": 1,
+        "far": 1
        },
        "range_hex": {
         "min": 0,
@@ -36145,9 +36145,9 @@
       "weapon": "75mm_howitzer_halftrack_us",
       "shells": 2,
       "accuracy": {
-       "near": 0.54,
-       "mid": 0.37,
-       "far": 0.2
+       "near": 0.67,
+       "mid": 0.58,
+       "far": 0.43
       },
       "range_hex": {
        "min": 2,
@@ -36163,9 +36163,9 @@
       "weapon": "75mm_howitzer_halftrack_suppressing_airburst_us",
       "shells": 2,
       "accuracy": {
-       "near": 0.54,
-       "mid": 0.37,
-       "far": 0.2
+       "near": 0.67,
+       "mid": 0.56,
+       "far": 0.31
       },
       "range_hex": {
        "min": 2,
@@ -51406,9 +51406,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.1,
-        "mid": 0.07,
-        "far": 0.05
+        "near": 1,
+        "mid": 1,
+        "far": 1
        },
        "range_hex": {
         "min": 3,
@@ -62579,9 +62579,9 @@
       "weapon": "tulip_rocket_coaxial_uk",
       "shells": 1,
       "accuracy": {
-       "near": 0.1,
-       "mid": 0.07,
-       "far": 0.05
+       "near": 1,
+       "mid": 1,
+       "far": 1
       },
       "range_hex": {
        "min": 1,
@@ -63081,9 +63081,9 @@
       "weapon": "tulip_rocket_coaxial_uk",
       "shells": 1,
       "accuracy": {
-       "near": 0.1,
-       "mid": 0.07,
-       "far": 0.05
+       "near": 1,
+       "mid": 1,
+       "far": 1
       },
       "range_hex": {
        "min": 1,
@@ -74964,9 +74964,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.05,
-        "mid": 0.04,
-        "far": 0.03
+        "near": 1,
+        "mid": 1,
+        "far": 0.89
        },
        "range_hex": {
         "min": 0,
@@ -75090,9 +75090,9 @@
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
-        "near": 0.05,
-        "mid": 0.04,
-        "far": 0.03
+        "near": 1,
+        "mid": 1,
+        "far": 0.89
        },
        "range_hex": {
         "min": 0,
@@ -84337,9 +84337,9 @@
       "weapon": "75mm_barrage_halftrack_stummel_ger",
       "shells": 3,
       "accuracy": {
-       "near": 0.05,
-       "mid": 0.04,
-       "far": 0.03
+       "near": 1,
+       "mid": 1,
+       "far": 1
       },
       "range_hex": {
        "min": 0,

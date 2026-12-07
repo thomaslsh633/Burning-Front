@@ -9,7 +9,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 30cal_fighting_position_base_defense_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | base_defense_us | entity · buildings | — |
 | base_defense_us | squad · emplacements | role "suppression" guessed from main weapon class hmg |
-| goon_gun_pit_us | weapon · mortar | accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar); missing module indirect |
+| goon_gun_pit_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
 | goon_gun_pit_us | entity · buildings | — |
 | goon_gun_pit_us | squad · emplacements | role "indirect" guessed from main weapon class mortar |
 | goon_gun_pit_us | veterancy | veterancy record not found: undefined; veterancy record not found: undefined; veterancy record not found: undefined |
@@ -19,11 +19,11 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 30cal_fighting_position_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | hmg_fighting_position_us | entity · buildings | dropped module stealth (not allowed for buildings) |
 | hmg_fighting_position_us | squad · emplacements | role "suppression" guessed from main weapon class hmg |
-| 105mm_howitzer_normal_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_normal_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_howitzer_105mm_us | entity · team_weapons | dropped module construction (not allowed for team_weapons); missing module crew |
 | howitzer_105mm_us | squad · emplacements | role "indirect" guessed from main weapon class artillery_medium |
 | howitzer_105mm_us | veterancy | — |
-| 81mm_mortar_pit_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_pit_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | mortar_pit_us | entity · buildings | — |
 | mortar_pit_81mm_us | squad · emplacements | role "indirect" guessed from main weapon class mortar |
 | mortar_pit_81mm_us | veterancy | — |
@@ -229,12 +229,12 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | hmg_50cal_us | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
 | hmg_50cal_us | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | crew_mortar_us | entity · infantry | — |
 | mortar_81mm_us | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
 | mortar_81mm_us | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_pack_howitzer_us | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_pack_howitzer_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_pack_howitzer_75mm_us | entity · team_weapons | — |
 | crew_howitzer_us | entity · infantry | — |
 | pack_howitzer_75mm_us | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
@@ -331,7 +331,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | recovery_vehicle_us | entity · vehicles | — |
 | recovery_vehicle_us | squad · vehicles | role "logistics" guessed from main weapon class none; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | recovery_vehicle_us | veterancy | — |
-| 75mm_howitzer_scott_us | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_howitzer_scott_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | scott_us | entity · vehicles | — |
 | scott_us | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | scott_us | veterancy | — |
@@ -406,23 +406,23 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | truck_6x6_us | entity · vehicles | — |
 | truck_6x6_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | truck_6x6_us | veterancy | — |
-| goon_gun_pit_barrage_us | weapon · mortar | accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar); missing module indirect |
+| goon_gun_pit_barrage_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
 | barrage_goon_gun_pit_us | ability | requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
 | smoke_goon_gun_pit_us | ability | requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
-| goon_gun_pit_airburst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar); missing module indirect |
+| goon_gun_pit_airburst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
 | veterancy_1a_air_burst_goon_gun_pit_us | ability | requirement required_any_in_list not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
-| goon_gun_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar); missing module indirect |
+| goon_gun_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
 | veterancy_1a_delayed_fuze_goon_gun_pit_us | ability | requirement required_any_in_list not modelled (treated as met) |
-| 105mm_howitzer_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_howitzer_105mm_us | ability | barrage (heavy): 6 CoH3 shells → 2 every 2 turns; requirement required_player_upgrade not modelled (treated as met) |
-| 81mm_mortar_pit_barrage_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_pit_barrage_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | barrage_81mm_mortar_pit_us | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns; requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
 | smoke_81mm_mortar_pit_us | ability | requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
-| 81mm_mortar_pit_timed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_pit_timed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | veterancy_1a_air_burst_mortar_pit_us | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns; requirement required_any_in_list not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
-| 81mm_mortar_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | veterancy_1a_delayed_fuze_mortar_pit_us | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns; requirement required_any_in_list not modelled (treated as met) |
-| 81mm_mortar_pit_suppressing_air_burst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_pit_suppressing_air_burst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | veterancy_1a_suppression_air_burst_mortar_pit_us | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns; requirement required_any_in_list not modelled (treated as met) |
 | smoke_rifle_grenade_scout_us | ability | requirement required_any_in_list not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
 | rifle_grenade_pathfinder_us | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
@@ -463,35 +463,35 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | veterancy_scout_smoke_drop_us | ability | — |
 | grenade_white_phosphorus_devils_brigade_us | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_white_phosphorus_devils_brigade_us | ability | — |
-| 3in_at_gun_barrage_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex); missing module indirect |
+| 3in_at_gun_barrage_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); missing module indirect |
 | barrage_at_gun_3in_m5_us | ability | — |
-| 81mm_mortar_barrage_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy derived from scatter (chance to land on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_barrage_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | barrage_81mm_mortar_us | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns |
 | smoke_81mm_mortar_us | ability | — |
 | smoke_shot_chaffee_us | ability | requirement required_ability_state not modelled (treated as met) |
 | 75mm_char_b1_rupture_round_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | french_char_b1_rupture_round_vet_us | ability | — |
-| 75mm_howitzer_halftrack_us | weapon · light_artillery | — |
+| 75mm_howitzer_halftrack_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_halftrack_75mm_us | ability | barrage (light): 6 CoH3 shells → 2 every 1 turns |
-| 75mm_howitzer_halftrack_suppressing_airburst_us | weapon · light_artillery | — |
+| 75mm_howitzer_halftrack_suppressing_airburst_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_halftrack_75mm_suppressing_airburst_us | ability | barrage (light): 6 CoH3 shells → 2 every 1 turns; requirement required_player_upgrade not modelled (treated as met) |
 | 90mm_pershing_hvap_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | hvap_shot_pershing_us | ability | requirement required_squad_upgrade not modelled (treated as met) |
 | 90mm_pershing_hvap_veteran_gunner_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | hvap_shot_pershing_veteran_gunner_us | ability | — |
-| 105mm_howitzer_priest_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_priest_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_priest_us | ability | barrage (spg): 7 CoH3 shells → 2 every 1 turns |
 | barrage_priest_smoke_us | ability | — |
-| 105mm_howitzer_priest_heat_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_priest_heat_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_priest_heat_us | ability | barrage (spg): 7 CoH3 shells → 2 every 1 turns |
-| 105mm_howitzer_priest_suppressing_airburst_us | weapon · heavy_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 105mm_howitzer_priest_suppressing_airburst_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_priest_suppressing_airburst_us | ability | barrage (spg): 7 CoH3 shells → 2 every 1 turns; requirement required_player_upgrade not modelled (treated as met) |
-| 75mm_howitzer_barrage_scott_us | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_howitzer_barrage_scott_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_scott_us | ability | barrage (assault): 6 CoH3 shells → 2 every 1 turns |
 | barrage_scott_smoke_us | ability | — |
-| 75mm_howitzer_barrage_bunker_buster_scott_us | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex) |
+| 75mm_howitzer_barrage_bunker_buster_scott_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_scott_bunker_buster_us | ability | barrage (assault): 6 CoH3 shells → 2 every 1 turns |
-| 75mm_howitzer_wp_shot_scott_us | weapon · light_artillery | accuracy derived from scatter (chance to land on the hex); scatter defaulted to 0 |
+| 75mm_howitzer_wp_shot_scott_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); scatter defaulted to 0 |
 | barrage_scott_white_phosphorus_us | ability | barrage (assault): 1 CoH3 shells → 1 every 1 turns; requirement required_any_in_list not modelled (treated as met) |
 | smoke_infantry_support_us | ability | — |
 | 105mm_sherman_bulldozer_bunker_buster_us | weapon · tank_gun | vs_target bridge dropped (not in vocab); deflection defaulted to 0 (CoH3: no deflection damage) |

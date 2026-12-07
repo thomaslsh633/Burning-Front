@@ -6,9 +6,9 @@
    "weapon": "75mm_barrage_halftrack_stummel_ger",
    "shells": 3,
    "accuracy": {
-    "near": 0.05,
-    "mid": 0.04,
-    "far": 0.03
+    "near": 1,
+    "mid": 1,
+    "far": 1
    },
    "range_hex": {
     "min": 0,

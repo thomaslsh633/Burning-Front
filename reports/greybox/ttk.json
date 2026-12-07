@@ -3453,39 +3453,39 @@
    "cost": 335,
    "ttk": {
     "riflemen_us": {
-     "median": 8,
-     "killRate": 0.96,
-     "pin": 8,
+     "median": 3,
+     "killRate": 1,
+     "pin": 3,
      "distance": 5,
-     "outOfAmmo": 4
+     "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 7,
+     "median": 3,
      "killRate": 1,
-     "pin": 7,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 3,
      "killRate": 1,
-     "pin": 6,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
+     "median": 3,
+     "killRate": 1,
+     "pin": 3,
+     "distance": 5,
+     "outOfAmmo": 0
+    },
+    "stuart_us": {
      "median": 6,
      "killRate": 1,
      "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
-    },
-    "stuart_us": {
-     "median": null,
-     "killRate": 0.17,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 83
     },
     "sherman_us": {
      "median": null,
@@ -3502,9 +3502,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 5,
+     "median": 2,
      "killRate": 1,
-     "pin": 5,
+     "pin": 2,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -11513,72 +11513,6 @@
    "flags": []
   },
   {
-   "id": "at_gun_88mm_pak43_ger",
-   "faction": "german",
-   "kind": "team_weapon",
-   "role": "anti_tank",
-   "cost": 340,
-   "ttk": {
-    "riflemen_us": {
-     "median": null,
-     "killRate": 0,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "grenadier_ger": {
-     "median": null,
-     "killRate": 0,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "tommy_africa_uk": {
-     "median": null,
-     "killRate": 0,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "panzergrenadier_ak": {
-     "median": null,
-     "killRate": 0,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "stuart_us": {
-     "median": 3,
-     "killRate": 1,
-     "pin": 3,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "sherman_us": {
-     "median": 5,
-     "killRate": 1,
-     "pin": 5,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "panzer_iv_ger": {
-     "median": 5,
-     "killRate": 1,
-     "pin": 5,
-     "distance": 5,
-     "outOfAmmo": 0
-    },
-    "hmg_mg42_ger": {
-     "median": null,
-     "killRate": 0,
-     "pin": null,
-     "distance": 5,
-     "outOfAmmo": 0
-    }
-   },
-   "flags": []
-  },
-  {
    "id": "at_gun_lg40_ger",
    "faction": "german",
    "kind": "team_weapon",
@@ -12313,39 +12247,39 @@
    "cost": 250,
    "ttk": {
     "riflemen_us": {
-     "median": 8,
-     "killRate": 0.96,
-     "pin": 8,
+     "median": 4,
+     "killRate": 1,
+     "pin": 4,
      "distance": 4,
-     "outOfAmmo": 4
+     "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 7,
+     "median": 4,
      "killRate": 1,
-     "pin": 7,
+     "pin": 4,
      "distance": 4,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 3,
      "killRate": 1,
-     "pin": 6,
+     "pin": 3,
      "distance": 4,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
+     "median": 3,
+     "killRate": 1,
+     "pin": 3,
+     "distance": 4,
+     "outOfAmmo": 0
+    },
+    "stuart_us": {
      "median": 6,
      "killRate": 1,
      "pin": 6,
      "distance": 4,
      "outOfAmmo": 0
-    },
-    "stuart_us": {
-     "median": null,
-     "killRate": 0.06,
-     "pin": null,
-     "distance": 4,
-     "outOfAmmo": 94
     },
     "sherman_us": {
      "median": null,
@@ -12362,9 +12296,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 5,
+     "median": 2,
      "killRate": 1,
-     "pin": 5,
+     "pin": 2,
      "distance": 4,
      "outOfAmmo": 0
     }

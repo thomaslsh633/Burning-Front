@@ -2,11 +2,6 @@
  "light_artillery": {
   "75mm_howitzer_scott_us": {
    "attack": {
-    "accuracy": {
-     "near": 0.05,
-     "mid": 0.04,
-     "far": 0.03
-    },
     "range_hex": {
      "max": 9
     }

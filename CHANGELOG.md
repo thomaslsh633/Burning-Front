@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — one hit rule for artillery (2026-12-07)
+- Every gun that hits by scatter (mortars, howitzers, the Stummel, the Scott, rocket launchers) now uses one rule: it hits
+  when the game's own accuracy roll hits, or when a missed shell still lands on the target hex. Before, the Stummel and
+  the Scott hit 3–5 % of the time while the same-calibre mortars and howitzers hit up to 100 %; now they hit like them.
+
 ## rewrite — guns sit in the middle of their hex (2026-12-07)
 - A gun and its crew are now drawn around the middle of the whole group, not around the gun's wheels, so the men at the
   end of a long trail no longer stand in the next hex. The longest guns (17-pounder, 3-inch, 88) are still a little
