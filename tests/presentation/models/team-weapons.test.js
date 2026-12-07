@@ -180,3 +180,13 @@ test('team weapons set up: a crew slot with a grip (the Vickers gunner on the sp
   }
   assert.ok(n > 0);
 });
+
+test('team weapons: centre is the spot on the gun\'s axis nearest its whole footprint (both meshes, every crew spot), so a long trail does not push the men off the hex', () => {
+  for (const [id, m] of models) {
+    const g = build(m, [90, 90, 90]), pts = [...m.crew, ...m.packed].map(s => [s.at[0], s.at[1], 0.25]);
+    for (const P of [g.hull.P, g.packed.P]) for (let i = 0; i < P.length; i += 3) pts.push([P[i], P[i + 1], 0]);
+    const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
+    assert.ok(far(g.centre) <= Math.min(far(0), far(g.centre - 0.05), far(g.centre + 0.05)) + 1e-6, `${id}: nearer than the axle or a step either way`);
+  }
+  assert.ok(build(data.art.models.g17pdr, [90, 90, 90]).centre < -1, '17-pdr: well behind the axle (a 3.9 m trail)');
+});

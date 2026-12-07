@@ -102,8 +102,9 @@ At that commit `npm test` gave 475 pass and `npm run check` was ok.
    recrew takes the gun's CoH3 `min_crew` men from a squad; every towed gun rides vehicles (light 1 slot, heavy 2).
 
 **Medium**
-5. **Render check — done 2026-12-06** (dev log): guards moved inside the hex, mortar carry turned; left: trail-end
-   pushers 3.6–4.4 m out (real trail length); MG tripods fold when carried (`leg()` in `team-weapons.js`, 2026-12-06). Was:
+5. **Render check — done 2026-12-06** (dev log): guards moved inside the hex, mortar carry turned; trail-end pushers
+   brought in by drawing each gun around the middle of its footprint (`centre`, 2026-12-07; the 17-pdr, 3-inch and 88
+   still reach 3.8–4.7 m, their real length); MG tripods fold when carried (`leg()` in `team-weapons.js`, 2026-12-06). Was:
    - MG 42 tripod legs passing through the man carrying it;
    - wheel pushers' hands at fixed `[-0.46, ±(w + 0.28)]` rather than on the real wheels;
    - big guns placing men up to about 5 m from the centre, past the 3.5 m edge of their hex.

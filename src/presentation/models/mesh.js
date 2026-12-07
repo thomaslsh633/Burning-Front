@@ -19,7 +19,8 @@ export function tank(m, paint) {
 
 /** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint, drawn k times its size (a
  *  squad's own gun by its barrel: squad.js gunScale). A gun with `tow` moves with its trails open, lifted by the crew: the
- *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. */
+ *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. centre: the x (metres) on the gun's axis
+ *  nearest to every point of both meshes and every crew spot (0.25 m a man), so the drawn unit can sit on its hex centre. */
 export function teamWeapon(m, paint, k = 1) {
   const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
   let packed = make(P, { de: m.de, spread: 0 });
@@ -29,7 +30,12 @@ export function teamWeapon(m, paint, k = 1) {
     packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
   }
   if (k !== 1) for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i++) g.P[i] *= k;   // uniform: normals unchanged
-  return { hull, packed };
+  const pts = [...m.crew, ...m.packed].map(s => [s.at[0] * k, s.at[1] * k, 0.25]);
+  for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i += 3) pts.push([g.P[i], g.P[i + 1], 0]);
+  const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
+  let [lo, hi] = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
+  for (let i = 0; i < 40; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (far(a) > far(b)) lo = a; else hi = b; }   // far() is convex
+  return { hull, packed, centre: (lo + hi) / 2 };
 }
 
 const TEMPLATES = { tank, team_weapon: teamWeapon };

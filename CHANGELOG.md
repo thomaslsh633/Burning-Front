@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — guns sit in the middle of their hex (2026-12-07)
+- A gun and its crew are now drawn around the middle of the whole group, not around the gun's wheels, so the men at the
+  end of a long trail no longer stand in the next hex. The longest guns (17-pounder, 3-inch, 88) are still a little
+  longer than a hex, as the real guns are over 7 m long.
+
 ## rewrite — the 2-pounder gets its own model (2026-12-06)
 - The British 2-pounder is now drawn as itself: set up, it stands on its three-legged platform with the wheels off;
   on the move it rides its two wheels with the rear leg as the trail, lifted by two men at the handspike. It used to be

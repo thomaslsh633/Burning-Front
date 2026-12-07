@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-07 (team weapons centred on the hex)
+- **Done:** `teamWeapon` (mesh.js) returns `centre`: the x on the gun's axis nearest every point of both meshes and every
+  crew spot (+.25 m a man; ternary search, the farthest distance is convex). `sprites.js` `draw` and `drawFallen` move the
+  model origin by −centre along the gun's facing, so the group's middle is on the unit's spot. Shifts: 17-pdr / 3-inch
+  −1.25 m, Cannone −.81, 57 mm −.50, MGs −.80, 88 +.97, Pak 38 0. Farthest point from the centre: 17-pdr 5.4 → 4.3 m,
+  3-inch 4.9 → 3.8, 88 5.6 → 4.7 (their real length). Render check at 0° and 30° (scratch `hexsheet.cjs`).
+- **Next:** session-handover §3 item 5 is done; the open items left wait on outside input (smock swatches, mine rules).
+
 ## 2026-12-06 (2-pounder model)
 - **Done:** `g2pdr` builder (published dimensions, no drawing traced: 40 mm L/52 barrel 2.1 m, top carriage on a
   three-legged platform; set up: wheels off, rear leg to X −1.85, front legs ±50° to 1.2 m, trunnion Z .95; packed:

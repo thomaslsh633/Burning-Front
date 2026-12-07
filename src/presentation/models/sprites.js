@@ -92,6 +92,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
         const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
         const size = gunScale(gun, unit.sbps);
+        [x, y] = centred(mesh(id, faction, size).centre, x, y, angle, scale, pitch);
         return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
           carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch, size), x, y); });
       }
@@ -112,10 +113,17 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       return busts.get(k);
     },
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
-      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, art.models[bySquad[unit.sbps]]?.crew && crewSlots(art.models[bySquad[unit.sbps]], unit));
+      const gun = art.models[bySquad[unit.sbps]]?.crew && art.models[bySquad[unit.sbps]];
+      const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, gun && crewSlots(gun, unit));
+      if (gun) [x, y] = centred(mesh(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps)).centre, x, y, angle, scale, pitch);
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
     },
   };
+  /** The screen spot of the model origin that puts a team weapon's footprint middle (model x `cx`) on (x, y). */
+  function centred(cx, x, y, angle, scale, pitch) {
+    const r = (angle * Math.PI) / 180;
+    return [x - cx * Math.cos(r) * scale, y - cx * Math.sin(r) * Math.sin((pitch * Math.PI) / 180) * scale];
+  }
   /**
    * Each figure at its slot (raised by its z) turned with the unit and by its own turn (model y is left: the map's y is its
    * negative), back to front; between() (a team weapon's gun) is drawn where the unit's centre falls in that order.

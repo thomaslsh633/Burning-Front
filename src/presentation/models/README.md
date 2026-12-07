@@ -7,7 +7,7 @@
 - the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
-- vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed) }
+- vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm
   Flak 38; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun shades from the side's paint
