@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — mortar shells no longer kill a soldier every time (2026-12-08)
+- A mortar or artillery shell that lands among a squad now hurts it by its blast, as in Company of Heroes 3, instead of
+  always killing one soldier outright. Shells still hit vehicles they land on.
+
 ## rewrite — the computer varies its openings (2026-12-08)
 - The computer opponent no longer builds the same units in the same order every game: each match plays a slightly
   different opening.

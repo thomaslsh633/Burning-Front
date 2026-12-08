@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-08 (D6: scatter shells hurt by blast)
+- **Done:** importer `direct_share` (CoH3 accuracy ÷ hex-landing chance) on scatter weapons and abilities; combat and
+  preview: a landed shell on a squad is a full hit only at that share, else blast to the member cap (tests in
+  `tests/logic/combat`, `tests/tools/import-coh3`). power.json regenerated. 192 matches: AK 67, British 68, US 42,
+  Wehrmacht 24 %; mirrors 50 % (`docs/balance-log.md`). Riflemen range checked: 6 hexes, as v214 (35 m ÷ 7 + 1).
+- **Next:** indirect fire still trades 3–9× (reach, not damage): leIG, indirect cadence, AI counter-battery.
+
 ## 2026-12-08 (D6: varied AI openings, 350 tickets)
 - **Done:** `ai.json` production.randomness 0.1 — seeded noise on buy scores (pure: from `state.rng`, turn, unit); test
   in `tests/logic/ai`. Self-play at the game's 350 tickets, 150-turn limit. 192 matches: British 76, US 58, AK 50,

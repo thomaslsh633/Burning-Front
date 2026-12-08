@@ -123,3 +123,17 @@ they split (13 of 24 to the second mover).
 Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
 the second-side bonus or that map (options 4 and 6).
 
+## 2026-12-08 — D6: scatter shells hurt squads by blast (mortar dominance, user)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| A shell that lands on a squad's hex strikes a man for full damage only at `attack.direct_share` (CoH3 accuracy ÷ landing chance; 0 for mortars and most artillery); otherwise blast falloff at the 2.5 m spread to up to the CoH3 member cap. Vehicles still take what lands on their hex. Preview counts the same | importer (`directShare`), `logic/combat` resolveAttack / previewAttack, SPEC §10 | every landed mortar shell killed a man (100 dmg vs 80 HP) and splashed 3 more: ~150 HP per landed shell vs ~66 in CoH3, where the 81 mm has accuracy 0 and hurts only by blast (25 % at the impact, 15 % at 4.5 m). Mortars traded 4.1–4.5, leIG 7.6 | power vs infantry: 81 mm 113 → 74, StuG III D short 53 → 32, Stummel 134 → 95, leIG 115 → 105 |
+
+192 matches: Afrikakorps 67 %, British 68 %, US 42 %, Wehrmacht 24 % (was 50 / 76 / 58 / 15); first mover 40 %, mirrors
+50 % (was 31 %); pairings with one winner on every seed 14 → 12. Damage per 100 cost: US mortar 354 → 302 (exchange 4.13 →
+3.06), British mortar 293 → 250 (4.46 → 3.80), leIG 442 → 290 but it is shot at less (9.48), Scott 6.07. Kept: the spread
+between factions narrowed (61 → 44 points) and mirrors are even. Indirect fire still trades 3–9× its cost: it now does
+CoH3 damage per shell, so what remains is reach — 10 hexes against 6 for rifles, every turn, beyond sight — and few
+units hunt it. Next: leIG (91 %, 9.5) and how often indirect weapons fire (`indirect.json` usage_turns, shells), or the
+AI's counter-battery.
+
