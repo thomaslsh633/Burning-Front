@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-08 (D6: varied AI openings, 350 tickets)
+- **Done:** `ai.json` production.randomness 0.1 — seeded noise on buy scores (pure: from `state.rng`, turn, unit); test
+  in `tests/logic/ai`. Self-play at the game's 350 tickets, 150-turn limit. 192 matches: British 76, US 58, AK 50,
+  Wehrmacht 15 %; first mover 39 %; identical end turns across seeds 11 → 3 pairings (`docs/balance-log.md`).
+- **Next:** Wehrmacht gap (now consistent across openings); greybox mirrors (AK, US, British) go to the second mover 17/18 — options 4 / 6
+  wait on the user.
+
 ## 2026-12-08 (D6 resumed: baseline, AI opening)
 - **Done:** baseline 192 matches (British 72, AK 61, US 56, Wehrmacht 11 %). Plan step 2: `opening_line` (ai.json) — the AI
   buys a line squad first in capture mode (test in `tests/logic/ai`). Result: British 76, AK 55, US 52, Wehrmacht 17 %;

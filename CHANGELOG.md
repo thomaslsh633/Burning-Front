@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the computer varies its openings (2026-12-08)
+- The computer opponent no longer builds the same units in the same order every game: each match plays a slightly
+  different opening.
+
 ## rewrite — the old maps can build an army (2026-12-08)
 - On the Skirmish and Faymonville maps the engineers can now build the tier buildings (barracks, support, motor pool,
   tank depot) like on the other maps; before, those maps only let you make units from the HQ.

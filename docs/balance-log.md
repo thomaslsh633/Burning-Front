@@ -108,3 +108,18 @@ how little the seeds vary a match: per faction the 12 mirror matches went all on
 opening, not the factions. Next: let the AI vary its opening by the match seed (pick among near-best buys), so self-play
 samples many openings, then measure again.
 
+## 2026-12-08 — D6: varied AI openings, self-play at 350 tickets (options 1 and 3, user)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Each buy's score × (1 + `randomness` · u), u in [0, 1) fixed by the match's dice state, the turn and the unit (Wesnoth's recruitment_randomness) | `logic/ai` production, `ai.json` production.randomness 0.1 | one opening per pairing: seeds did not vary the build order | Wehrmacht vs British, test32, seeds 1–4: Assault Grenadiers or Grenadiers on turn 3, mortar on turn 13 / 14 or none |
+| Self-play starts with the game's tickets (350, `victory.json`), turn limit 150 | `tools/greybox/selfplay.js` | 120 tickets ended matches in the opening race | 192 matches, all decided, average 47 turns |
+
+192 matches: British 76 %, US 58 %, Afrikakorps 50 %, Wehrmacht 15 %; first mover 39 % (mirrors 31 %). Seeds now vary the
+match: pairings with the same end turn on all 6 seeds 11 → 3 of 32. Pairings with the same winner on every seed 15 → 14,
+and they now look like real gaps: the Wehrmacht loses 7 of them, the British beat the US in 3 (both maps), 2 are greybox
+mirrors. Mirrors on greybox: the second mover won 17 of 18 for Afrikakorps, US and British (Wehrmacht 3/6); on test32
+they split (13 of 24 to the second mover).
+Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
+the second-side bonus or that map (options 4 and 6).
+

@@ -66,7 +66,7 @@ one scatter-accuracy rule (6).
    tickets drain only from VP lead (and, at VP parity, from resource-point control), never from losses. With seeds 1–4 the
    tickets at turns 5, 10, 15, 20 and 25 were identical while the damage dealt differed by up to 16 % (British vs US on
    greybox: 4273–4972 HP). Whoever's line squad holds the middle hex first bleeds the other side.
-3. **Short matches.** Self-play uses 120 tickets (SPEC default 350), so the opening race ends the match before armies
+3. **Short matches.** Self-play used 120 tickets (SPEC default 350; fixed 2026-12-08, option 3), so the opening race ends the match before armies
    matter. At 350 tickets some pairings start to vary by seed (US vs Afrikakorps: 2 wins each over 4 seeds, turns 42–64);
    others still end identically (British vs US: turn 39 on every seed).
 4. **So faction results measure how soon a faction fields a squad that can take and hold the centre**, which is why each
