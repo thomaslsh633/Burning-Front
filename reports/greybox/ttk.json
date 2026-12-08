@@ -349,30 +349,30 @@
    "cost": 260,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -398,9 +398,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -1537,30 +1537,30 @@
    "cost": 335,
    "ttk": {
     "riflemen_us": {
-     "median": 5,
+     "median": 9,
      "killRate": 1,
-     "pin": 5,
+     "pin": 9,
      "distance": 3,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 9,
      "killRate": 1,
-     "pin": 5,
+     "pin": 9,
      "distance": 3,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     },
@@ -1586,9 +1586,9 @@
      "outOfAmmo": 0
     },
     "hmg_mg42_ger": {
-     "median": 4,
+     "median": 7,
      "killRate": 1,
-     "pin": 4,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     }
@@ -2528,28 +2528,28 @@
    "ttk": {
     "riflemen_us": {
      "median": null,
-     "killRate": 0.15,
+     "killRate": 0.1,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
      "median": null,
-     "killRate": 0.15,
+     "killRate": 0.1,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
      "median": null,
-     "killRate": 0.21,
+     "killRate": 0.18,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
      "median": null,
-     "killRate": 0.21,
+     "killRate": 0.18,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
@@ -2577,7 +2577,7 @@
     },
     "hmg_mg42_ger": {
      "median": null,
-     "killRate": 0.45,
+     "killRate": 0.47,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
@@ -2594,30 +2594,30 @@
    "cost": 320,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 8,
      "killRate": 1,
-     "pin": 6,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -2660,30 +2660,30 @@
    "cost": 260,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -2709,9 +2709,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -3453,30 +3453,30 @@
    "cost": 335,
    "ttk": {
     "riflemen_us": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 4,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 4,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 4,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -3502,9 +3502,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -6367,30 +6367,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -6416,9 +6416,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -6433,30 +6433,30 @@
    "cost": 315,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 8,
      "killRate": 1,
-     "pin": 6,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9669,30 +9669,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9718,9 +9718,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -9735,30 +9735,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9784,9 +9784,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -9801,30 +9801,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9850,9 +9850,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -9867,30 +9867,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9916,9 +9916,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -9933,30 +9933,30 @@
    "cost": 315,
    "ttk": {
     "riflemen_us": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 6,
      "killRate": 1,
-     "pin": 5,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9999,30 +9999,30 @@
    "cost": 270,
    "ttk": {
     "riflemen_us": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 6,
      "killRate": 1,
-     "pin": 5,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -10065,30 +10065,30 @@
    "cost": 315,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 8,
      "killRate": 1,
-     "pin": 6,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -10131,30 +10131,30 @@
    "cost": 340,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 8,
      "killRate": 1,
-     "pin": 6,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 7,
      "killRate": 1,
-     "pin": 6,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -11653,28 +11653,28 @@
    "ttk": {
     "riflemen_us": {
      "median": null,
-     "killRate": 0.15,
+     "killRate": 0.1,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
      "median": null,
-     "killRate": 0.15,
+     "killRate": 0.1,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
      "median": null,
-     "killRate": 0.21,
+     "killRate": 0.18,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
      "median": null,
-     "killRate": 0.21,
+     "killRate": 0.18,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
@@ -11702,7 +11702,7 @@
     },
     "hmg_mg42_ger": {
      "median": null,
-     "killRate": 0.45,
+     "killRate": 0.47,
      "pin": null,
      "distance": 8,
      "outOfAmmo": 0
@@ -11719,30 +11719,30 @@
    "cost": 300,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 8,
      "killRate": 1,
-     "pin": 6,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -11785,30 +11785,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 6,
      "killRate": 1,
-     "pin": 3,
+     "pin": 6,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -11834,9 +11834,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 5,
      "outOfAmmo": 0
     }
@@ -12247,30 +12247,30 @@
    "cost": 250,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 5,
      "killRate": 1,
-     "pin": 4,
+     "pin": 5,
      "distance": 4,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 4,
+     "median": 5,
      "killRate": 1,
-     "pin": 4,
+     "pin": 5,
      "distance": 4,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 4,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 4,
      "outOfAmmo": 0
     },
@@ -12296,9 +12296,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 2,
+     "median": 3,
      "killRate": 1,
-     "pin": 2,
+     "pin": 3,
      "distance": 4,
      "outOfAmmo": 0
     }
@@ -12973,30 +12973,30 @@
    "cost": 335,
    "ttk": {
     "riflemen_us": {
-     "median": 5,
+     "median": 9,
      "killRate": 1,
-     "pin": 5,
+     "pin": 9,
      "distance": 3,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 9,
      "killRate": 1,
-     "pin": 5,
+     "pin": 9,
      "distance": 3,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 5,
+     "median": 7,
      "killRate": 1,
-     "pin": 5,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     },
@@ -13022,9 +13022,9 @@
      "outOfAmmo": 0
     },
     "hmg_mg42_ger": {
-     "median": 4,
+     "median": 7,
      "killRate": 1,
-     "pin": 4,
+     "pin": 7,
      "distance": 3,
      "outOfAmmo": 0
     }

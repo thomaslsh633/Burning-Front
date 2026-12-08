@@ -21,12 +21,12 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `panzer_iv_command_ak` | afrika_korps | all_round | 460 | 4 | 7 | 6 | 6 | 6 | 5 | 15 ⚠ammo | 13 ⚠ammo | 3 |  |
 | `semovente_75_18_ak` | afrika_korps | all_round | 325 | 4 | — (7 %) | — (43 %) | — (35 %) | — (35 %) | 3 | 6 | 5 | 13 ⚠ammo |  |
 | `stug_iii_ak` | afrika_korps | all_round | 360 | 4 | — (0 %) | — (2 %) | — (4 %) | — (3 %) | 3 | 5 | 5 | — (29 %) |  |
-| `stug_iii_d_ak` | afrika_korps | all_round | 335 | 3 | 5 | 5 | 5 | 5 | 4 | 10 | 9 | 4 |  |
+| `stug_iii_d_ak` | afrika_korps | all_round | 335 | 3 | 9 | 9 | 7 | 7 | 4 | 10 | 9 | 7 |  |
 | `assault_panzergrenadier_ak` | afrika_korps | anti_infantry | 300 | 3 | 7 | 6 | 6 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `bersaglieri_ak` | afrika_korps | anti_infantry | 260 | 3 | 6 | 5 | 5 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `folgore_paratroopers_ak` | afrika_korps | anti_infantry | 396 | 3 | 4 | 3 | 3 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `guastatori_ak` | afrika_korps | anti_infantry | 420 | 3 | 6 | 5 | 5 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
-| `halftrack_250_mortar_ak` | afrika_korps | anti_infantry | 260 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
+| `halftrack_250_mortar_ak` | afrika_korps | anti_infantry | 260 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
 | `l6_40_flame_ak` | afrika_korps | anti_infantry | 255 | 3 | 5 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `panzer_iii_flame_ak` | afrika_korps | anti_infantry | 365 | 3 | 4 | 3 | 3 | 3 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `panzergrenadier_ak` | afrika_korps | anti_infantry | 300 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
@@ -43,9 +43,9 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `tiger_ak` | afrika_korps | anti_tank | 920 | 4 | 3 | 2 | 3 | 3 | 3 | 4 | 4 | 2 |  |
 | `kriegsmarine_infantry_ak` | afrika_korps | engineer | 240 | 3 | 6 | 5 | 5 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `panzerpioneer_ak` | afrika_korps | engineer | 200 | 3 | 8 | 7 | 7 | 7 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
-| `howitzer_cannone_da_105_ak` | afrika_korps | indirect | 250 | 8 | — (15 %) | — (15 %) | — (21 %) | — (21 %) | — (20 %) | — (0 %) | — (0 %) | — (45 %) | accepted: field howitzer: one volley every 2 turns over 7 hexes, barrages not built |
-| `leig_75mm_ak` | afrika_korps | indirect | 320 | 5 | 6 | 6 | 6 | 6 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
-| `mortar_team_ak` | afrika_korps | indirect | 260 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
+| `howitzer_cannone_da_105_ak` | afrika_korps | indirect | 250 | 8 | — (10 %) | — (10 %) | — (18 %) | — (18 %) | — (20 %) | — (0 %) | — (0 %) | — (47 %) | accepted: field howitzer: one volley every 2 turns over 7 hexes, barrages not built |
+| `leig_75mm_ak` | afrika_korps | indirect | 320 | 5 | 8 | 7 | 7 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `mortar_team_ak` | afrika_korps | indirect | 260 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
 | `halftrack_250_ak` | afrika_korps | logistics | 230 | 3 | 10 | 8 | 8 | 9 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
 | `kradschutzen_motorcycle_ak` | afrika_korps | logistics | 180 | 3 | 12 | 10 | 10 | 11 | — (0 %) | — (0 %) | — (0 %) | 6 |  |
 | `armored_car_8_rad_command_ak` | afrika_korps | suppression | 245 | 3 | 10 | 9 | 9 | 9 | — (0 %) | — (0 %) | — (0 %) | 5 | accepted: command vehicle: its job is the command aura (abilities not built), light MG only |
@@ -80,7 +80,7 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `riflemen_us` | american | anti_infantry | 270 | 3 | 6 | 5 | 5 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `saboteurs_battlegroup_partisan` | american | anti_infantry | 210 | 2 | — (0 %) | — (0 %) | — (0 %) | — (0 %) | — (0 %) | — (0 %) | — (0 %) | 16 | accepted: sabotage / demolition squad (abilities not built) |
 | `saboteurs_partisan` | american | anti_infantry | 300 | 2 | 17 | 15 | 15 | 15 | — (0 %) | — (0 %) | — (0 %) | 8 | accepted: sabotage / demolition squad (abilities not built) |
-| `scott_us` | american | anti_infantry | 335 | 5 | 3 | 3 | 3 | 3 | 6 | — (0 %) | — (0 %) | 2 |  |
+| `scott_us` | american | anti_infantry | 335 | 5 | 5 | 4 | 4 | 4 | 6 | — (0 %) | — (0 %) | 3 |  |
 | `scout_us` | american | anti_infantry | 160 | 3 | 12 | 10 | 10 | 11 | — (0 %) | — (0 %) | — (0 %) | 7 | accepted: recon squad (carbines): role guessed from its main weapon |
 | `sherman_whizbang_us` | american | anti_infantry | 500 | 3 | 6 | 5 | 5 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `ssf_commandos_us` | american | anti_infantry | 360 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
@@ -94,8 +94,8 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `ssb_sniper_africa_us` | american | anti_tank | 340 | 4 | 12 | 12 | 10 | 10 | 8 | — (17 %) | — (31 %) | 8 | accepted: anti-tank sniper: kills light vehicles, slow against medium tanks by design |
 | `assault_engineer_us` | american | engineer | 280 | 3 | 7 | 6 | 6 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `engineer_us` | american | engineer | 180 | 3 | 11 | 9 | 9 | 10 | — (0 %) | — (0 %) | — (0 %) | 5 |  |
-| `mortar_81mm_us` | american | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
-| `pack_howitzer_75mm_us` | american | indirect | 315 | 5 | 6 | 6 | 6 | 6 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `mortar_81mm_us` | american | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
+| `pack_howitzer_75mm_us` | american | indirect | 315 | 5 | 8 | 7 | 7 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
 | `halftrack_assault_us` | american | logistics | 275 | 3 | 7 | 6 | 6 | 7 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
 | `halftrack_us` | american | logistics | 275 | 3 | 7 | 6 | 6 | 7 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
 | `priest_kangaroo_us` | american | logistics | 350 | 3 | 7 | 6 | 6 | 7 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
@@ -159,14 +159,14 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `sapper_africa_uk` | british | engineer | 210 | 3 | 13 | 11 | 11 | 12 | — (0 %) | — (0 %) | — (0 %) | 6 |  |
 | `sapper_uk` | british | engineer | 220 | 3 | 15 | 13 | 13 | 13 | — (0 %) | — (0 %) | — (0 %) | 7 |  |
 | `centaur_africa_uk` | british | indirect | 400 | 3 | 6 | 5 | 5 | 5 | 9 | — (26 %) | — (46 %) | 3 |  |
-| `mortar_81mm_africa_recrew_uk` | british | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
-| `mortar_81mm_africa_uk` | british | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
-| `mortar_81mm_recrew_uk` | british | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
-| `mortar_81mm_uk` | british | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
-| `mortar_heavy_4_2_africa_uk` | british | indirect | 315 | 5 | 5 | 5 | 4 | 5 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
-| `mortar_heavy_4_2_uk` | british | indirect | 270 | 5 | 5 | 5 | 4 | 5 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
-| `pack_howitzer_75mm_africa_uk` | british | indirect | 315 | 5 | 6 | 6 | 6 | 6 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
-| `pack_howitzer_75mm_uk` | british | indirect | 340 | 5 | 6 | 6 | 6 | 6 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `mortar_81mm_africa_recrew_uk` | british | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
+| `mortar_81mm_africa_uk` | british | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
+| `mortar_81mm_recrew_uk` | british | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
+| `mortar_81mm_uk` | british | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
+| `mortar_heavy_4_2_africa_uk` | british | indirect | 315 | 5 | 7 | 6 | 6 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `mortar_heavy_4_2_uk` | british | indirect | 270 | 5 | 7 | 6 | 6 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `pack_howitzer_75mm_africa_uk` | british | indirect | 315 | 5 | 8 | 7 | 7 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `pack_howitzer_75mm_uk` | british | indirect | 340 | 5 | 8 | 7 | 7 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
 | `cwt_lrdg_truck_2pdr_africa_uk` | british | logistics | 285 | 4 | 9 | 8 | 8 | 8 | 3 | 12 ⚠ammo | 10 ⚠ammo | 4 |  |
 | `cwt_lrdg_truck_africa_uk_uk` | british | logistics | 285 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `dingo_africa_uk` | british | logistics | 265 | 3 | 9 | 7 | 8 | 8 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
@@ -187,7 +187,7 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `panther_ger` | german | all_round | 575 | 4 | 5 | 4 | 5 | 5 | 3 | 4 | 4 | 4 |  |
 | `panzer_iv_cmd_ger` | german | all_round | 460 | 4 | 7 | 6 | 6 | 6 | 5 | 15 ⚠ammo | 13 ⚠ammo | 3 |  |
 | `panzer_iv_ger` | german | all_round | 460 | 4 | 4 | 3 | 3 | 3 | 4 | 5 | 5 | 2 |  |
-| `stug_iii_d_ger` | german | all_round | 335 | 3 | 5 | 5 | 5 | 5 | 4 | 10 | 9 | 4 |  |
+| `stug_iii_d_ger` | german | all_round | 335 | 3 | 9 | 9 | 7 | 7 | 4 | 10 | 9 | 7 |  |
 | `stug_iii_ger` | german | all_round | 380 | 4 | — (0 %) | — (2 %) | — (4 %) | — (3 %) | 3 | 5 | 5 | — (29 %) |  |
 | `assault_grenadier_ger` | german | anti_infantry | 250 | 3 | 7 | 6 | 6 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `brummbar_ger` | german | anti_infantry | 520 | 3 | 2 | 2 | 2 | 2 | 6 | — (41 %) | 15 ⚠ammo | 2 |  |
@@ -197,7 +197,7 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `grenadier_ger` | german | anti_infantry | 250 | 3 | 7 | 6 | 6 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `guastatori_ger` | german | anti_infantry | 380 | 3 | 6 | 5 | 5 | 6 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `halftrack_flame_ger` | german | anti_infantry | 295 | 3 | 4 | 3 | 3 | 3 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
-| `halftrack_stummel_ger` | german | anti_infantry | 250 | 4 | 4 | 4 | 3 | 3 | 6 | — (0 %) | — (0 %) | 2 |  |
+| `halftrack_stummel_ger` | german | anti_infantry | 250 | 4 | 5 | 5 | 5 | 5 | 6 | — (0 %) | — (0 %) | 3 |  |
 | `jaeger_ger` | german | anti_infantry | 340 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `panzergrenadier_ger` | german | anti_infantry | 340 | 3 | 3 | 3 | 3 | 3 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `panzergrenadier_tankhunter_specialist_ger` | german | anti_infantry | 288 | 3 | 4 | 3 | 3 | 3 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
@@ -217,9 +217,9 @@ Criteria: `data/balance/greybox.json`. 0 of 216 armed squads are flagged;
 | `fallschirmpioneers_ger` | german | engineer | 260 | 3 | 6 | 5 | 5 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `pioneer_ger` | german | engineer | 180 | 3 | — (38 %) | 18 | 18 | 18 | — (0 %) | — (0 %) | — (0 %) | 10 |  |
 | `sturmpioneer_ger` | german | engineer | 200 | 3 | 6 | 6 | 5 | 6 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
-| `howitzer_cannone_da_105_ger` | german | indirect | 300 | 8 | — (15 %) | — (15 %) | — (21 %) | — (21 %) | — (20 %) | — (0 %) | — (0 %) | — (45 %) | accepted: field howitzer: one volley every 2 turns over 7 hexes, barrages not built |
-| `leig_75mm_ger` | german | indirect | 300 | 5 | 6 | 5 | 5 | 5 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
-| `mortar_81mm_ger` | german | indirect | 240 | 5 | 4 | 3 | 3 | 3 | — (13 %) | — (0 %) | — (0 %) | 2 |  |
+| `howitzer_cannone_da_105_ger` | german | indirect | 300 | 8 | — (10 %) | — (10 %) | — (18 %) | — (18 %) | — (20 %) | — (0 %) | — (0 %) | — (47 %) | accepted: field howitzer: one volley every 2 turns over 7 hexes, barrages not built |
+| `leig_75mm_ger` | german | indirect | 300 | 5 | 8 | 7 | 7 | 7 | 13 ⚠ammo | — (0 %) | — (0 %) | 4 |  |
+| `mortar_81mm_ger` | german | indirect | 240 | 5 | 6 | 5 | 5 | 6 | — (13 %) | — (0 %) | — (0 %) | 3 |  |
 | `armored_car_ger` | german | logistics | 255 | 3 | 5 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `halftrack_ger` | german | logistics | 250 | 3 | 8 | 7 | 7 | 7 | — (0 %) | — (0 %) | — (0 %) | 4 |  |
 | `royal_engineers_armored_car_ger` | german | logistics | 255 | 3 | 5 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
