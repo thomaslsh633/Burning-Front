@@ -61,7 +61,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
   enemy fire and a shot from there, or holds (overwatch); production buys, best first across its buildings (one unit each a
   turn), the fighting unit with the most combat power for its price against the enemy it sees (√(fire × life) / price from
-  simulated duels, `data/generated/power.json`, 2026-12-01 D6), none under half the building's dearest fighting unit, and
+  simulated duels, `data/generated/power.json`, 2026-12-01 D6; the outranged side walks the range gap first and life
+  averages kill rates over the references, 2026-12-08), none under half the building's dearest fighting unit, and
   nothing while a clearly better unit on offer is not yet affordable (it saves instead). In capture mode it buys only line
   squads (infantry that captures, not engineers) until it has `opening_line` of them (2026-12-08). Each buy's score is
   raised by up to `randomness` (0.1) by a value the match's dice state, the turn and the unit fix, so another match seed

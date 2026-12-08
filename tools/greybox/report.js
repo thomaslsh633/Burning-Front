@@ -31,6 +31,23 @@ export function duelDistance(unit, data, band = 'mid') {
   return Math.max(1, min, band === 'near' ? Math.round(max / 6) : band === 'far' ? Math.round((max * 5) / 6) : Math.ceil(max / 2));
 }
 
+/** Reach of a squad: its longest weapon's range and the hexes it moves a turn (0: a structure, it cannot close). */
+export function reachOf(data, sbps) {
+  const cols = 24, map = compileMap({ meta: { id: 'duel', cols, rows: 3 } }, data.rules.terrain).map;
+  const d2 = { ...data, maps: { ...data.maps, duel: map } };
+  const u = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
+    units: [{ id: 'a', team: 'blue', sbps, pos: { c: 0, r: 1 }, stance: 'EMPLACED' }] }, d2).units.a;
+  const ws = firingWeapons(u, d2);
+  return { range: ws.length ? Math.max(...ws.map(w => w.weapon.attack.range_hex.max)) : 0,
+    move: Math.min(...data.units.sbps[sbps].members.map(m => data.units.ebps[m.entity]?.move?.hex ?? 0)) };
+}
+
+/** Own turns the outranged `shooter` walks before it can fire at `target` (a structure never closes: Infinity). */
+export function approachTurns(shooter, target) {
+  const gap = target.range - shooter.range;
+  return gap <= 0 ? 0 : shooter.move > 0 ? Math.ceil(gap / shooter.move) : Infinity;
+}
+
 /** A target is down when no member lives, or a team weapon's crew is gone. */
 const down = (u, data) => {
   const tw = data.units.sbps[u.sbps].team_weapon;
@@ -140,17 +157,22 @@ export function ttkTable(data, criteria, { seeds = 100, attackers } = {}) {
  * armour references, and over the near, mid and far thirds of the shooter's range: fights happen at every range, and the
  * mid-range duel alone overrated close-range squads, D6). A pair that kills in half the runs or fewer counts max_turns /
  * kill rate turns (at most 3 × max_turns); pinning the target in t turns counts as killing it in t × pinWeight (machine
- * guns, 2026-12-03). → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
+ * guns, 2026-12-03). Reach (2026-12-08, D6): the outranged side first walks the range gap (approachTurns), so a mortar
+ * outranging rifles lives longer and a squad an AT gun outranges kills later. Life averages kill rates (1 / turns) over
+ * the references, as fire does: a reference that cannot kill the squad (an AT gun against infantry) adds no losses instead
+ * of 60 turns that hid every other difference. → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
  */
 export function powerTable(data, { targets: ttkTargets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity, references } = {}) {
   const targets = (references ?? ttkTargets).filter(id => data.units.sbps[id]);   // armies field AT guns too (2026-12-03)
   const turns = c => Math.min(c.median ?? maxTurns / Math.max(c.killRate, 1 / 3), c.pin != null ? c.pin * pinWeight : Infinity);   // a pin counts as 1 / pinWeight of a kill
-  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band, skills: true })))));
-  const split = f => ({ infantry: r2(mean(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
-    armour: r2(mean(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
+  const reach = new Map([...targets, ...rows.map(r => r.id)].map(id => [id, reachOf(data, id)]));
+  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band, skills: true }))))) + approachTurns(reach.get(a), reach.get(t));
+  const split = (f, avg = mean) => ({ infantry: r2(avg(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
+    armour: r2(avg(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
+  const byRate = xs => 1 / mean(xs.map(x => 1 / x));   // mean kill rate → turns
   return Object.fromEntries(rows.map(row => [row.id, {
     fire: split(t => unitValue({ sbps: t }, data) / bands(row.id, t)),
-    life: split(t => bands(t, row.id)),
+    life: split(t => bands(t, row.id), byRate),
   }]));
 }
 

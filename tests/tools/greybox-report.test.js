@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { duel, ttkTable, markdown, powerTable, armedSquads } from '../../tools/greybox/report.js';
+import { duel, ttkTable, markdown, powerTable, armedSquads, reachOf, approachTurns } from '../../tools/greybox/report.js';
 import { gameData } from '../helpers/game-data.js';
 
 const data = gameData();
@@ -29,6 +29,13 @@ test('power: a 57 mm AT gun outguns riflemen against armour, riflemen it against
   assert.ok(p.at_gun_57mm_us.fire.armour > p.riflemen_us.fire.armour);
   assert.ok(p.riflemen_us.fire.infantry > p.at_gun_57mm_us.fire.infantry);
   assert.ok(p.sherman_us.life.infantry > p.riflemen_us.life.infantry);
+});
+
+test('reach: the outranged side walks the gap first; a structure never closes', () => {
+  assert.deepEqual(reachOf(data, 'mortar_81mm_us'), { range: 10, move: 4 });
+  assert.equal(approachTurns(reachOf(data, 'riflemen_us'), reachOf(data, 'mortar_81mm_us')), 1, 'rifles 6 → mortar 10: one turn of 4 hexes');
+  assert.equal(approachTurns(reachOf(data, 'mortar_81mm_us'), reachOf(data, 'riflemen_us')), 0);
+  assert.equal(approachTurns({ range: 6, move: 0 }, { range: 10, move: 4 }), Infinity);
 });
 
 test('data/generated/power.json covers every armed squad (rerun tools/greybox/report.js after adding units)', () => {
