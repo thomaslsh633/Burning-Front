@@ -3,7 +3,7 @@
  "squads": {
   "armored_car_8_rad_ak": {
    "fire": {
-    "infantry": 53.55,
+    "infantry": 53.49,
     "armour": 15.44
    },
    "life": {
@@ -34,7 +34,7 @@
   "halftrack_250_20mm_ak": {
    "fire": {
     "infantry": 48.18,
-    "armour": 8.75
+    "armour": 8.58
    },
    "life": {
     "infantry": 20.81,
@@ -47,17 +47,17 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.95,
+    "infantry": 5,
     "armour": 2.22
    }
   },
   "halftrack_250_mortar_ak": {
    "fire": {
-    "infantry": 47.86,
+    "infantry": 21.46,
     "armour": 6.69
    },
    "life": {
-    "infantry": 3.67,
+    "infantry": 3.71,
     "armour": 1.44
    }
   },
@@ -67,7 +67,7 @@
     "armour": 12.44
    },
    "life": {
-    "infantry": 14.48,
+    "infantry": 14.52,
     "armour": 2.78
    }
   },
@@ -87,17 +87,17 @@
     "armour": 19.19
    },
    "life": {
-    "infantry": 33.19,
+    "infantry": 33.24,
     "armour": 2.89
    }
   },
   "l6_40_flame_ak": {
    "fire": {
-    "infantry": 63.4,
+    "infantry": 61.98,
     "armour": 6.69
    },
    "life": {
-    "infantry": 33.19,
+    "infantry": 33.24,
     "armour": 2.89
    }
   },
@@ -107,7 +107,7 @@
     "armour": 39.71
    },
    "life": {
-    "infantry": 34.19,
+    "infantry": 35.23,
     "armour": 4.22
    }
   },
@@ -117,7 +117,7 @@
     "armour": 36.99
    },
    "life": {
-    "infantry": 34.19,
+    "infantry": 35.23,
     "armour": 4.22
    }
   },
@@ -127,7 +127,7 @@
     "armour": 99.96
    },
    "life": {
-    "infantry": 33.19,
+    "infantry": 33.33,
     "armour": 3.22
    }
   },
@@ -137,7 +137,7 @@
     "armour": 60.77
    },
    "life": {
-    "infantry": 37.43,
+    "infantry": 37.48,
     "armour": 13.2
    }
   },
@@ -147,7 +147,7 @@
     "armour": 17.06
    },
    "life": {
-    "infantry": 36.05,
+    "infantry": 36.1,
     "armour": 4.22
    }
   },
@@ -167,7 +167,7 @@
     "armour": 56.26
    },
    "life": {
-    "infantry": 37.43,
+    "infantry": 37.48,
     "armour": 8.56
    }
   },
@@ -177,7 +177,7 @@
     "armour": 30.95
    },
    "life": {
-    "infantry": 37.43,
+    "infantry": 37.48,
     "armour": 8.56
    }
   },
@@ -187,7 +187,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 37.1,
+    "infantry": 37.19,
     "armour": 7.89
    }
   },
@@ -197,7 +197,7 @@
     "armour": 80.29
    },
    "life": {
-    "infantry": 37.62,
+    "infantry": 37.71,
     "armour": 13.06
    }
   },
@@ -207,7 +207,7 @@
     "armour": 30.33
    },
    "life": {
-    "infantry": 37.62,
+    "infantry": 37.71,
     "armour": 13.06
    }
   },
@@ -217,7 +217,7 @@
     "armour": 80.06
    },
    "life": {
-    "infantry": 35.79,
+    "infantry": 36.14,
     "armour": 4.22
    }
   },
@@ -277,7 +277,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21,
+    "infantry": 20.9,
     "armour": 5.33
    }
   },
@@ -297,17 +297,17 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
   "guastatori_ak": {
    "fire": {
-    "infantry": 12.03,
+    "infantry": 11.98,
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -323,8 +323,8 @@
   },
   "panzergrenadier_ak": {
    "fire": {
-    "infantry": 54.86,
-    "armour": 9.07
+    "infantry": 51.31,
+    "armour": 9.02
    },
    "life": {
     "infantry": 20.67,
@@ -357,7 +357,7 @@
     "armour": 101.1
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -367,7 +367,7 @@
     "armour": 134
    },
    "life": {
-    "infantry": 21.62,
+    "infantry": 21.71,
     "armour": 6.11
    }
   },
@@ -377,17 +377,17 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
   "howitzer_cannone_da_105_ak": {
    "fire": {
-    "infantry": 6.89,
+    "infantry": 6.78,
     "armour": 7.5
    },
    "life": {
-    "infantry": 20.14,
+    "infantry": 20.29,
     "armour": 3.78
    }
   },
@@ -397,17 +397,17 @@
     "armour": 46.88
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.11
    }
   },
   "mortar_team_ak": {
    "fire": {
-    "infantry": 47.86,
+    "infantry": 21.46,
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -417,7 +417,7 @@
     "armour": 65.49
    },
    "life": {
-    "infantry": 34.19,
+    "infantry": 35.23,
     "armour": 4.22
    }
   },
@@ -447,7 +447,7 @@
     "armour": 75.94
    },
    "life": {
-    "infantry": 14.48,
+    "infantry": 14.52,
     "armour": 2.78
    }
   },
@@ -467,7 +467,7 @@
     "armour": 7.67
    },
    "life": {
-    "infantry": 14.48,
+    "infantry": 14.52,
     "armour": 2.78
    }
   },
@@ -477,7 +477,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 9.05,
+    "infantry": 9.19,
     "armour": 2.33
    }
   },
@@ -517,7 +517,7 @@
     "armour": 13.71
    },
    "life": {
-    "infantry": 35.76,
+    "infantry": 36.05,
     "armour": 3.78
    }
   },
@@ -657,7 +657,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.86,
+    "infantry": 19.81,
     "armour": 3.56
    }
   },
@@ -697,7 +697,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.14,
+    "infantry": 21.19,
     "armour": 5.44
    }
   },
@@ -737,7 +737,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.67
    }
   },
@@ -787,7 +787,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.86,
+    "infantry": 19.81,
     "armour": 3.56
    }
   },
@@ -827,7 +827,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.14,
+    "infantry": 21.19,
     "armour": 5.44
    }
   },
@@ -837,7 +837,7 @@
     "armour": 37.82
    },
    "life": {
-    "infantry": 19,
+    "infantry": 18.95,
     "armour": 2.78
    }
   },
@@ -887,7 +887,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -897,7 +897,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -907,7 +907,7 @@
     "armour": 109.17
    },
    "life": {
-    "infantry": 21.62,
+    "infantry": 21.71,
     "armour": 6.11
    }
   },
@@ -917,7 +917,7 @@
     "armour": 99.05
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -927,7 +927,7 @@
     "armour": 99.05
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -937,7 +937,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -947,7 +947,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -957,7 +957,7 @@
     "armour": 7.39
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -967,7 +967,7 @@
     "armour": 29.61
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -977,7 +977,7 @@
     "armour": 59.21
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.11
    }
   },
@@ -1007,7 +1007,7 @@
     "armour": 18.69
    },
    "life": {
-    "infantry": 37.38,
+    "infantry": 37.43,
     "armour": 9.11
    }
   },
@@ -1073,7 +1073,7 @@
   },
   "churchill_crocodile_africa_uk": {
    "fire": {
-    "infantry": 61.54,
+    "infantry": 60.83,
     "armour": 56.26
    },
    "life": {
@@ -1083,7 +1083,7 @@
   },
   "churchill_crocodile_uk": {
    "fire": {
-    "infantry": 61.54,
+    "infantry": 60.83,
     "armour": 56.26
    },
    "life": {
@@ -1157,7 +1157,7 @@
     "armour": 22.36
    },
    "life": {
-    "infantry": 8.96,
+    "infantry": 9.1,
     "armour": 2.22
    }
   },
@@ -1197,7 +1197,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 4.67,
+    "infantry": 4.71,
     "armour": 2.33
    }
   },
@@ -1207,7 +1207,7 @@
     "armour": 102.95
    },
    "life": {
-    "infantry": 38.19,
+    "infantry": 38.24,
     "armour": 15.78
    }
   },
@@ -1247,7 +1247,7 @@
     "armour": 41.5
    },
    "life": {
-    "infantry": 43.05,
+    "infantry": 43.38,
     "armour": 37.42
    }
   },
@@ -1267,7 +1267,7 @@
     "armour": 99.96
    },
    "life": {
-    "infantry": 37.43,
+    "infantry": 37.48,
     "armour": 12.09
    }
   },
@@ -1317,7 +1317,7 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 21.62,
+    "infantry": 21.71,
     "armour": 6.11
    }
   },
@@ -1327,7 +1327,7 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1337,7 +1337,7 @@
     "armour": 151.39
    },
    "life": {
-    "infantry": 19.19,
+    "infantry": 19.24,
     "armour": 2.56
    }
   },
@@ -1347,7 +1347,7 @@
     "armour": 71.54
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1357,7 +1357,7 @@
     "armour": 71.54
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1367,7 +1367,7 @@
     "armour": 103.46
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1377,7 +1377,7 @@
     "armour": 103.46
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1387,7 +1387,7 @@
     "armour": 103.46
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1397,7 +1397,7 @@
     "armour": 7.24
    },
    "life": {
-    "infantry": 20.14,
+    "infantry": 20.29,
     "armour": 3.78
    }
   },
@@ -1407,7 +1407,7 @@
     "armour": 7.24
    },
    "life": {
-    "infantry": 20.14,
+    "infantry": 20.29,
     "armour": 3.78
    }
   },
@@ -1417,7 +1417,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.57,
+    "infantry": 19.62,
     "armour": 3
    }
   },
@@ -1427,7 +1427,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -1437,7 +1437,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -1447,7 +1447,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -1457,7 +1457,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -1467,7 +1467,7 @@
     "armour": 29.61
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -1477,7 +1477,7 @@
     "armour": 29.61
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -1487,7 +1487,7 @@
     "armour": 29.61
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -1497,7 +1497,7 @@
     "armour": 29.61
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -1507,7 +1507,7 @@
     "armour": 46.88
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.11
    }
   },
@@ -1517,7 +1517,7 @@
     "armour": 46.88
    },
    "life": {
-    "infantry": 19.95,
+    "infantry": 20.05,
     "armour": 3.56
    }
   },
@@ -1527,7 +1527,7 @@
     "armour": 59.21
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1537,7 +1537,7 @@
     "armour": 59.21
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.11
    }
   },
@@ -1557,7 +1557,7 @@
     "armour": 6.78
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -1567,7 +1567,7 @@
     "armour": 9.07
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -1617,7 +1617,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.71,
+    "infantry": 19.76,
     "armour": 3.33
    }
   },
@@ -1707,7 +1707,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.67
    }
   },
@@ -1717,7 +1717,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 20.48,
+    "infantry": 20.52,
     "armour": 4.67
    }
   },
@@ -1727,7 +1727,7 @@
     "armour": 19.96
    },
    "life": {
-    "infantry": 20.86,
+    "infantry": 21.14,
     "armour": 5
    }
   },
@@ -1737,7 +1737,7 @@
     "armour": 103.46
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1747,7 +1747,7 @@
     "armour": 59.48
    },
    "life": {
-    "infantry": 20.71,
+    "infantry": 20.81,
     "armour": 4.56
    }
   },
@@ -1757,7 +1757,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.43,
+    "infantry": 19.48,
     "armour": 3
    }
   },
@@ -1767,27 +1767,27 @@
     "armour": 6.94
    },
    "life": {
-    "infantry": 20.14,
+    "infantry": 20.29,
     "armour": 3.78
    }
   },
   "leig_75mm_ger": {
    "fire": {
-    "infantry": 38.67,
+    "infantry": 37.32,
     "armour": 13.02
    },
    "life": {
-    "infantry": 19.95,
+    "infantry": 20.05,
     "armour": 3.56
    }
   },
   "mortar_81mm_ger": {
    "fire": {
-    "infantry": 47.86,
+    "infantry": 21.46,
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.29,
+    "infantry": 19.33,
     "armour": 2.89
    }
   },
@@ -1803,7 +1803,7 @@
   },
   "armored_car_8_rad_ger": {
    "fire": {
-    "infantry": 53.55,
+    "infantry": 53.49,
     "armour": 15.44
    },
    "life": {
@@ -1833,7 +1833,7 @@
   },
   "halftrack_flame_ger": {
    "fire": {
-    "infantry": 79.29,
+    "infantry": 51.24,
     "armour": 6.69
    },
    "life": {
@@ -1887,7 +1887,7 @@
     "armour": 99.96
    },
    "life": {
-    "infantry": 33.19,
+    "infantry": 33.33,
     "armour": 3.22
    }
   },
@@ -1907,7 +1907,7 @@
     "armour": 99.96
    },
    "life": {
-    "infantry": 43.35,
+    "infantry": 43.56,
     "armour": 40.74
    }
   },
@@ -1917,7 +1917,7 @@
     "armour": 30.33
    },
    "life": {
-    "infantry": 37.62,
+    "infantry": 37.71,
     "armour": 13.06
    }
   },
@@ -1927,7 +1927,7 @@
     "armour": 80.29
    },
    "life": {
-    "infantry": 37.62,
+    "infantry": 37.71,
     "armour": 13.06
    }
   },
@@ -2037,7 +2037,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 19.86,
+    "infantry": 19.81,
     "armour": 3.56
    }
   },
@@ -2083,11 +2083,11 @@
   },
   "guastatori_ger": {
    "fire": {
-    "infantry": 12.03,
+    "infantry": 11.98,
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.38,
+    "infantry": 21.43,
     "armour": 6.22
    }
   },
@@ -2097,7 +2097,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21,
+    "infantry": 20.9,
     "armour": 5.33
    }
   },
@@ -2107,7 +2107,7 @@
     "armour": 6.69
    },
    "life": {
-    "infantry": 21.14,
+    "infantry": 21.19,
     "armour": 5.44
    }
   },
@@ -2133,7 +2133,7 @@
   },
   "sniper_ger": {
    "fire": {
-    "infantry": 27.06,
+    "infantry": 24.09,
     "armour": 6.69
    },
    "life": {

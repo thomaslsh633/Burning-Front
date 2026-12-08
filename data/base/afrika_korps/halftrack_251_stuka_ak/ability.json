@@ -6,9 +6,9 @@
    "weapon": "280mm_stukazufuss_rocket_ak",
    "shells": 2,
    "accuracy": {
-    "near": 0.67,
-    "mid": 0.67,
-    "far": 0.05
+    "near": 0.64,
+    "mid": 0.64,
+    "far": 0.04
    },
    "direct_share": {
     "near": 0,

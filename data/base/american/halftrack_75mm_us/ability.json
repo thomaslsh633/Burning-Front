@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_us",
    "target": "hex",
    "weapon": "75mm_howitzer_halftrack_us",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.67,
-    "mid": 0.58,
-    "far": 0.43
+    "near": 0.8,
+    "mid": 0.7,
+    "far": 0.51
    },
    "direct_share": {
     "near": 0.8,
@@ -27,11 +27,11 @@
    "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_suppressing_airburst_us",
    "target": "hex",
    "weapon": "75mm_howitzer_halftrack_suppressing_airburst_us",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.67,
-    "mid": 0.56,
-    "far": 0.31
+    "near": 0.8,
+    "mid": 0.66,
+    "far": 0.38
    },
    "direct_share": {
     "near": 0.8,

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { classOf, rangeHex, minRangeHex, normalFire, barrageUse, blindFire } from '../../tools/import-coh3/indirect.js';
+import { numericProps } from '../../tools/coh3/barrages.js';
 
 const cfg = { classes: {
   mortar: { patterns: ['mortar'], usage_turns: 1, range_cap_hex: 12, spread_hex: 0, min_range_floor_hex: 2 },
@@ -37,6 +38,9 @@ test('barrage: CoH3 shells scaled to the new cadence, fewer shells for a faster 
   // Hummel barrage: 6 shells per 45 s → every turn (10 s) → 1.33 → 2 shells at ×0.67
   assert.deepEqual(barrageUse({ shells: 6, recharge_s: 45 }, classOf('barrage_hummel_ger', cfg)),
     { usage_turns: 1, shells: 2, accuracy_scale: 0.67, spread_hex: 1 });
+  // the firing time counts: 81 mm barrage 6 shells, 20 s recharge + 6 × 3.6 s firing → 1.44 a turn → 2 at ×0.72
+  assert.deepEqual(barrageUse({ shells: 6, recharge_s: 20, fire_s: 21.6 }, classOf('81mm_mortar_us', cfg)),
+    { usage_turns: 1, shells: 2, accuracy_scale: 0.72, spread_hex: 0 });
   // never more shells than CoH3 fires
   assert.equal(barrageUse({ shells: 3, recharge_s: 5 }, classOf('81mm_mortar_us', cfg)).shells, 3);
 });
@@ -60,4 +64,8 @@ test('blind fire: accuracy ÷ CoH3 fog multipliers, one hex more spread; sound-r
   assert.deepEqual(blindFire(bag, classOf('105mm_howitzer_us', cfg), cfg, false), { accuracy_scale: 0.64, spread_hex: 2 });
   assert.deepEqual(blindFire(bag, classOf('105mm_howitzer_us', cfg), cfg, true), { accuracy_scale: 1, spread_hex: 1 });
   assert.deepEqual(blindFire({}, classOf('81mm_mortar_us', cfg), cfg, false), { accuracy_scale: 0.64, spread_hex: 1 });   // default 1.25
+});
+
+test('ability numbers are read in either key order (the German 81 mm barrage lists value before id)', () => {
+  assert.deepEqual(numericProps({ a: [{ p: { id: 'NUM_SHOTS', value: 6 } }, { p: { value: 3, id: 'HARDPOINT_INDEX' } }] }), { NUM_SHOTS: 6, HARDPOINT_INDEX: 3 });
 });

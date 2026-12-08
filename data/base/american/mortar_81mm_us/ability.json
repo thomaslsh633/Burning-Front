@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/american/team_weapons/barrage_81mm_mortar_us",
    "target": "hex",
    "weapon": "81mm_mortar_barrage_us",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.53
+    "near": 0.72,
+    "mid": 0.72,
+    "far": 0.38
    },
    "direct_share": {
     "near": 0,
@@ -22,6 +22,98 @@
    "spread_hex": 0,
    "cooldown_turns": 1,
    "fog": true
+  },
+  "veterancy_1a_timed_fuze_mortar_81mm_us": {
+   "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1a_timed_fuze_mortar_81mm_us",
+   "target": "hex",
+   "weapon": "81mm_mortar_timed_fuze_us",
+   "shells": 1,
+   "accuracy": {
+    "near": 0.43,
+    "mid": 0.31,
+    "far": 0.06
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 3,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "cost": {
+    "munition": 35
+   },
+   "fog": true,
+   "requires": {
+    "rank": 1
+   }
+  },
+  "veterancy_1b_delayed_fuze_mortar_81mm_us": {
+   "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1b_delayed_fuze_mortar_81mm_us",
+   "target": "hex",
+   "weapon": "81mm_mortar_delayed_fuze_us",
+   "shells": 2,
+   "accuracy": {
+    "near": 0.56,
+    "mid": 0.56,
+    "far": 0.36
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 3,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "cost": {
+    "munition": 20
+   },
+   "fog": true,
+   "requires": {
+    "squad_upgrades": [
+     "veterancy_1_unlock_b"
+    ]
+   }
+  },
+  "veterancy_1a_suppression_airburst_mortar_81mm_us": {
+   "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1a_suppression_airburst_mortar_81mm_us",
+   "target": "hex",
+   "weapon": "81mm_mortar_suppressing_airburst_us",
+   "shells": 2,
+   "accuracy": {
+    "near": 0.79,
+    "mid": 0.58,
+    "far": 0.1
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 3,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "cost": {
+    "munition": 20
+   },
+   "fog": true,
+   "requires": {
+    "rank": 1,
+    "upgrades": [
+     "brazilian_fire_support_us"
+    ]
+   }
   }
  },
  "smoke": {

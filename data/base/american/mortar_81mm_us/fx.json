@@ -11,6 +11,24 @@
    "sound": {
     "fire": "mortar"
    }
+  },
+  "81mm_mortar_timed_fuze_us": {
+   "name": "weapon.81mm_mortar_timed_fuze_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "81mm_mortar_delayed_fuze_us": {
+   "name": "weapon.81mm_mortar_delayed_fuze_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "81mm_mortar_suppressing_airburst_us": {
+   "name": "weapon.81mm_mortar_suppressing_airburst_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
   }
  },
  "ebps": {

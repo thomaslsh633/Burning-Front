@@ -6,9 +6,9 @@
    "weapon": "hand_mortar_he_canadian_uk",
    "shells": 1,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.42
+    "near": 0.86,
+    "mid": 0.86,
+    "far": 0.36
    },
    "direct_share": {
     "near": 0,

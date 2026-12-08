@@ -20,10 +20,10 @@
    "coh3_ref": "abilities/british/team_weapons/barrage_observation_base_howitzer_25pdr_uk",
    "target": "hex",
    "weapon": "25pdr_base_howitzer_uk",
-   "shells": 8,
+   "shells": 6,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
+    "near": 0.92,
+    "mid": 0.92,
     "far": 0.04
    },
    "direct_share": {

@@ -6,9 +6,9 @@
    "weapon": "105mm_howitzer_cannone_barrage_ger",
    "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.1
+    "near": 0.68,
+    "mid": 0.68,
+    "far": 0.07
    },
    "direct_share": {
     "near": 0,

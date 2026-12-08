@@ -6,9 +6,9 @@
    "weapon": "bl_5_5_howitzer_precision_shot_uk",
    "shells": 1,
    "accuracy": {
-    "near": 0.33,
-    "mid": 0.33,
-    "far": 0.11
+    "near": 0.3,
+    "mid": 0.3,
+    "far": 0.1
    },
    "direct_share": {
     "near": 0,

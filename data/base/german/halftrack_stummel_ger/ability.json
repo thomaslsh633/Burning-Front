@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/german/vehicles/barrage_halftrack_stummel_ger",
    "target": "hex",
    "weapon": "75mm_barrage_halftrack_stummel_ger",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 1
+    "near": 0.69,
+    "mid": 0.69,
+    "far": 0.69
    },
    "direct_share": {
     "near": 0.05,

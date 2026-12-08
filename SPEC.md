@@ -384,11 +384,11 @@ Confirmed 2026-11-25 (rewrite):
 - Indirect fire for turn play (`data/balance/indirect.json`), normal fire and barrages alike: one volley every N turns —
   mortars 1, Priest / Hummel / Wespe (and Bishop) 1, light guns 1, 105 mm / 155-class howitzers and Obice 2, Nebelwerfer
   and other rockets 2. Shells per volley = CoH3 damage rate over N turns ÷ CoH3 damage per shell, rounded up (barrages:
-  CoH3 shells × N × 10 s ÷ CoH3 recharge, never more than CoH3), so a faster cadence fires fewer shells; shell damage stays
+  CoH3 shells × N × 10 s ÷ (CoH3 recharge + the time the shells take to fire, 2026-12-08), never more than CoH3), so a faster cadence fires fewer shells; shell damage stays
   CoH3; accuracy × carries the rounding. Range = CoH3 metres ÷ 7 capped (v214 ranges, 2026-11-28): mortar 10, light 10, SPG 14, rockets 12, heavy 15, assault 6.
   Spread: mortars and light guns land on the aimed hex; SPGs and heavy howitzers put each shell on a random hex within 1
   (7 hexes), rockets within 2 (19 hexes); on the hex where it lands the shell rolls accuracy against the units there.
-  Examples: 81 mm barrage 3 shells every turn; 105 mm barrage 2 shells every 2 turns over 7 hexes; Hummel barrage 2 shells
+  Examples: 81 mm barrage 2 shells every turn at ×0.72 (6 shells over 22 s firing + 20 s recharge); 105 mm barrage 2 shells every 2 turns over 7 hexes; Hummel barrage 2 shells
   every turn at accuracy ×0.67.
 - Minimum range: indirect weapons cannot fire at targets closer than round(CoH3 min ÷ CoH3 max × our range) hexes, at least
   the class floor (mortar 2, light 2, SPG 3, heavy 3, rocket 3); direct fire keeps CoH3 min ÷ 7 (almost always 0).

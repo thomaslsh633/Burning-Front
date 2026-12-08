@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/american/vehicles/barrage_priest_us",
    "target": "hex",
    "weapon": "105mm_howitzer_priest_us",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.58,
-    "mid": 0.58,
-    "far": 0.04
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.06
    },
    "direct_share": {
     "near": 0,
@@ -27,11 +27,11 @@
    "coh3_ref": "abilities/american/vehicles/barrage_priest_heat_us",
    "target": "hex",
    "weapon": "105mm_howitzer_priest_heat_us",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.58,
-    "mid": 0.58,
-    "far": 0.04
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.06
    },
    "direct_share": {
     "near": 0,
@@ -56,11 +56,11 @@
    "coh3_ref": "abilities/american/vehicles/barrage_priest_suppressing_airburst_us",
    "target": "hex",
    "weapon": "105mm_howitzer_priest_suppressing_airburst_us",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.58,
-    "mid": 0.58,
-    "far": 0.04
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.06
    },
    "direct_share": {
     "near": 0,

@@ -6,9 +6,9 @@
    "weapon": "105mm_howitzer_us",
    "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.06
+    "near": 0.66,
+    "mid": 0.66,
+    "far": 0.04
    },
    "direct_share": {
     "near": 0,

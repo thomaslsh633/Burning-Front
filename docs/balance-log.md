@@ -123,6 +123,17 @@ they split (13 of 24 to the second mover).
 Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
 the second-side bonus or that map (options 4 and 6).
 
+## 2026-12-08 — D6: fire rate counts the last cooldown; barrages count their firing time
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Magazine time = n × per-shot + (n − 1) × cooldown + max(reload, cooldown) | `tools/import-coh3/fire-rate.js` | the 81 mm mortar (no reload, 7 s cooldown) fired every 3.4 s instead of 10.4 s | 81 mm normal fire 2 shells × 0.89 → 1 × 0.58; vs coh3stats DPS no weapon moves away, 302 → 308 of 366 volley bands within 10 % (flamethrower halftrack +63 → +2 %) |
+| Barrage shells per turn = CoH3 shells × 10 s ÷ (recharge + shells × the barrage weapon's cycle) | `tools/import-coh3/indirect.js` barrageUse, convert.js, `tools/coh3/barrages.js` | a free barrage fired 3 shells at full accuracy every turn (6 shells ÷ 20 s recharge), about 5× normal fire, and the AI used it every turn | 81 mm barrage 3 → 2 shells (×0.72); leIG, pack howitzer barrages 2 |
+| Ability numbers read in either key order | `tools/coh3/barrages.js` numericProps | the German 81 mm barrage (NUM_SHOTS listed value first) was never imported: the same mortar traded 1.9 against 3.1–4.7 | German barrage, DAK mortar halftrack barrages, three US veteran mortar shells imported |
+
+After the fire-rate fix alone (192 matches): US 49 %, British 76 %, Wehrmacht 24 %, Afrikakorps 51 %; first mover 45 %
+(mirrors 48 %); British mortar still 4.7, leIG 9.9 — the barrage, not normal fire, carried them.
+
 ## 2026-12-08 — D6: scatter shells hurt squads by blast (mortar dominance, user)
 
 | Change | Where | Reason | Evidence |

@@ -25,11 +25,11 @@
    "coh3_ref": "abilities/german/team_weapons/barrage_81mm_mortar_bunker_ger",
    "target": "hex",
    "weapon": "81mm_mortar_bunker_barrage_ger",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.33
+    "near": 0.64,
+    "mid": 0.64,
+    "far": 0.21
    },
    "direct_share": {
     "near": 0,
@@ -201,11 +201,11 @@
    "coh3_ref": "abilities/german/team_weapons/barrage_howitzer_coordinated_obice_210_ger",
    "target": "hex",
    "weapon": "obice_210_howitzer_ger",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 0.89,
-    "mid": 0.89,
-    "far": 0.89
+    "near": 0.65,
+    "mid": 0.65,
+    "far": 0.65
    },
    "range_hex": {
     "min": 3,
@@ -221,9 +221,9 @@
    "weapon": "150mm_nebelwerfer_ger",
    "shells": 2,
    "accuracy": {
-    "near": 0.86,
-    "mid": 0.86,
-    "far": 0.86
+    "near": 0.75,
+    "mid": 0.75,
+    "far": 0.75
    },
    "range_hex": {
     "min": 5,
@@ -237,11 +237,11 @@
    "coh3_ref": "abilities/german/team_weapons/barrage_nebelwerfer_150mm_he_ger",
    "target": "hex",
    "weapon": "150mm_nebelwerfer_he_ger",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 0.8,
-    "mid": 0.8,
-    "far": 0.8
+    "near": 0.99,
+    "mid": 0.99,
+    "far": 0.99
    },
    "range_hex": {
     "min": 5,

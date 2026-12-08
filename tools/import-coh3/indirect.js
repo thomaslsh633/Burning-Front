@@ -34,8 +34,10 @@ export function normalFire(rawPerTurn, cls) {
   return { usage_turns: cls.usage_turns, reload_turns: cls.usage_turns - 1, shells, accuracy_scale: r2(Math.min(1, exact / shells)), spread_hex: cls.spread_hex };
 }
 
-export function barrageUse({ shells, recharge_s }, cls) {
-  const exact = recharge_s > 0 ? (shells * cls.usage_turns * cls.seconds_per_turn) / recharge_s : shells;
+/** fire_s: the time the barrage's shells take to fire (shells × the barrage weapon's cycle); the recharge follows it. */
+export function barrageUse({ shells, recharge_s, fire_s = 0 }, cls) {
+  const period = recharge_s + fire_s;
+  const exact = period > 0 ? (shells * cls.usage_turns * cls.seconds_per_turn) / period : shells;
   const n = Math.min(shells, Math.max(1, Math.ceil(exact - 0.02)));
   return { usage_turns: cls.usage_turns, shells: n, accuracy_scale: r2(Math.min(1, exact / n)), spread_hex: cls.spread_hex };
 }

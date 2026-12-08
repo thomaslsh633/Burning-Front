@@ -6316,6 +6316,269 @@
        "range_hex": 10
       }
      },
+     "81mm_mortar_halftrack_barrage_ak": {
+      "coh3_ref": "weapon/afrika_korps/explosive_weapon/light_artillery/81mm_mortar_halftrack_barrage_ak",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 100,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 20,
+       "mid": 20,
+       "far": 20
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.43
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 3,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 100,
+        "mid": 100,
+        "far": 100
+       },
+       "accuracy_scale": {
+        "near": 0.83,
+        "mid": 0.83,
+        "far": 0.83
+       },
+       "arc_deg": 0,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.25,
+        "mid": 0.18,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.5,
+        "far": 4.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6.5,
+       "distance_ratio": 0.05,
+       "distance_max_m": 6
+      },
+      "deflection": {
+       "damage_ratio": 0.2
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 1
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 3,
+       "range_hex": 10
+      }
+     },
+     "81mm_incendiary_mortar_halftrack_ak": {
+      "coh3_ref": "weapon/afrika_korps/explosive_weapon/light_artillery/81mm_incendiary_mortar_halftrack_ak",
+      "class": "flame",
+      "fire_rule": "artillery",
+      "damage": 30,
+      "damage_type": "flame",
+      "penetration": {
+       "near": 20,
+       "mid": 20,
+       "far": 20
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 2,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 2,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "range_hex": {
+        "min": 3,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 30,
+        "mid": 30,
+        "far": 30
+       },
+       "accuracy_scale": {
+        "near": 0.75,
+        "mid": 0.75,
+        "far": 0.75
+       },
+       "arc_deg": 0,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.25,
+        "mid": 0.25,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 1,
+        "mid": 2,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 12,
+       "distance_ratio": 0.18,
+       "distance_max_m": 12
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 1
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 3,
+       "range_hex": 10
+      }
+     },
      "75mm_leig_ak": {
       "coh3_ref": "weapon/afrika_korps/explosive_weapon/light_artillery/75mm_leig_ak",
       "class": "artillery_small",
@@ -14552,15 +14815,62 @@
        ]
       }
      },
+     "barrage_mortar_halftrack_250_ak": {
+      "coh3_ref": "abilities/afrika_korps/vehicles/barrage_mortar_halftrack_250_ak",
+      "target": "hex",
+      "weapon": "81mm_mortar_halftrack_barrage_ak",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.72,
+       "mid": 0.72,
+       "far": 0.38
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "incendiary_barrage_250_ak": {
+      "coh3_ref": "abilities/afrika_korps/vehicles/veterancy_abilities/incendiary_barrage_250_ak",
+      "target": "hex",
+      "weapon": "81mm_incendiary_mortar_halftrack_ak",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.68,
+       "mid": 0.68,
+       "far": 0.68
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 30
+      },
+      "fog": true,
+      "requires": {
+       "rank": 1
+      }
+     },
      "barrage_150mm_stuka_ak": {
       "coh3_ref": "abilities/afrika_korps/vehicles/barrage_150mm_stuka_ak",
       "target": "hex",
       "weapon": "280mm_stukazufuss_rocket_ak",
       "shells": 2,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.67,
-       "far": 0.05
+       "near": 0.64,
+       "mid": 0.64,
+       "far": 0.04
       },
       "direct_share": {
        "near": 0,
@@ -14579,10 +14889,10 @@
       "coh3_ref": "abilities/afrika_korps/team_weapons/barrage_howitzer_cannone_105_ak",
       "target": "hex",
       "weapon": "105mm_howitzer_cannone_barrage_ak",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 0.89,
-       "mid": 0.89,
+       "near": 0.86,
+       "mid": 0.86,
        "far": 0.05
       },
       "direct_share": {
@@ -14720,11 +15030,11 @@
       "coh3_ref": "abilities/afrika_korps/team_weapons/barrage_howitzer_75mm_leig_ak",
       "target": "hex",
       "weapon": "75mm_barrage_leig_ak",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 0.78,
-       "far": 0.08
+       "near": 0.63,
+       "mid": 0.49,
+       "far": 0.05
       },
       "direct_share": {
        "near": 0,
@@ -15973,6 +16283,18 @@
       "name": "weapon.81mm_mortar_halftrack_ak.name",
       "sound": {
        "fire": "mortar"
+      }
+     },
+     "81mm_mortar_halftrack_barrage_ak": {
+      "name": "weapon.81mm_mortar_halftrack_barrage_ak.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "81mm_incendiary_mortar_halftrack_ak": {
+      "name": "weapon.81mm_incendiary_mortar_halftrack_ak.name",
+      "sound": {
+       "fire": "flame"
       }
      },
      "280mm_stukazufuss_rocket_ak": {
@@ -25756,6 +26078,407 @@
       },
       "deflection": {
        "damage_ratio": 0.2
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 3,
+       "range_hex": 10
+      }
+     },
+     "81mm_mortar_timed_fuze_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/81mm_mortar_timed_fuze_us",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 100,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 10,
+       "mid": 10,
+       "far": 10
+      },
+      "vs_target": {
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "vehicle": {
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 0.73,
+        "far": 0.04
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 2,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 100,
+        "mid": 100,
+        "far": 100
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.25,
+        "mid": 0.25,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 9.5,
+        "mid": 9.5,
+        "far": 9.5
+       },
+       "suppression": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.75
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 12,
+       "distance_ratio": 0.1,
+       "distance_max_m": 10
+      },
+      "deflection": {
+       "damage_ratio": 0
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 2,
+       "range_hex": 10
+      }
+     },
+     "81mm_mortar_delayed_fuze_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/81mm_mortar_delayed_fuze_us",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 160,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
+      },
+      "vs_target": {
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.13
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 2,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 160,
+        "mid": 160,
+        "far": 160
+       },
+       "accuracy_scale": {
+        "near": 0.62,
+        "mid": 0.62,
+        "far": 0.62
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.25,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.5,
+        "far": 5
+       },
+       "suppression": {
+        "near": 0.1,
+        "mid": 0.1,
+        "far": 0.1
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6,
+       "distance_ratio": 0.04,
+       "distance_max_m": 6
+      },
+      "deflection": {
+       "damage_ratio": 0.2
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 2,
+       "range_hex": 10
+      }
+     },
+     "81mm_mortar_suppressing_airburst_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/81mm_mortar_suppressing_airburst_us",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 100,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 10,
+       "mid": 10,
+       "far": 10
+      },
+      "vs_target": {
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "vehicle": {
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 0.73,
+        "far": 0.13
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 3,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 100,
+        "mid": 100,
+        "far": 100
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.25,
+        "mid": 0.45,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 0.25,
+        "mid": 0.5,
+        "far": 4.5
+       },
+       "suppression": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "max_members": 5,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 12,
+       "distance_ratio": 0.1,
+       "distance_max_m": 10
+      },
+      "suppression": {
+       "amount": 0.4,
+       "nearby_mult": 0,
+       "nearby_radius_m": 0
+      },
+      "deflection": {
+       "damage_ratio": 0
       },
       "emplace": {
        "required": true,
@@ -36313,11 +37036,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_us",
       "target": "hex",
       "weapon": "75mm_howitzer_halftrack_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.58,
-       "far": 0.43
+       "near": 0.8,
+       "mid": 0.7,
+       "far": 0.51
       },
       "direct_share": {
        "near": 0.8,
@@ -36336,11 +37059,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_suppressing_airburst_us",
       "target": "hex",
       "weapon": "75mm_howitzer_halftrack_suppressing_airburst_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.56,
-       "far": 0.31
+       "near": 0.8,
+       "mid": 0.66,
+       "far": 0.38
       },
       "direct_share": {
        "near": 0.8,
@@ -36365,11 +37088,11 @@
       "coh3_ref": "abilities/american/team_weapons/barrage_81mm_mortar_us",
       "target": "hex",
       "weapon": "81mm_mortar_barrage_us",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.53
+       "near": 0.72,
+       "mid": 0.72,
+       "far": 0.38
       },
       "direct_share": {
        "near": 0,
@@ -36384,15 +37107,107 @@
       "cooldown_turns": 1,
       "fog": true
      },
+     "veterancy_1a_timed_fuze_mortar_81mm_us": {
+      "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1a_timed_fuze_mortar_81mm_us",
+      "target": "hex",
+      "weapon": "81mm_mortar_timed_fuze_us",
+      "shells": 1,
+      "accuracy": {
+       "near": 0.43,
+       "mid": 0.31,
+       "far": 0.06
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 35
+      },
+      "fog": true,
+      "requires": {
+       "rank": 1
+      }
+     },
+     "veterancy_1b_delayed_fuze_mortar_81mm_us": {
+      "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1b_delayed_fuze_mortar_81mm_us",
+      "target": "hex",
+      "weapon": "81mm_mortar_delayed_fuze_us",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.56,
+       "mid": 0.56,
+       "far": 0.36
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 20
+      },
+      "fog": true,
+      "requires": {
+       "squad_upgrades": [
+        "veterancy_1_unlock_b"
+       ]
+      }
+     },
+     "veterancy_1a_suppression_airburst_mortar_81mm_us": {
+      "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_81mm/veterancy_1a_suppression_airburst_mortar_81mm_us",
+      "target": "hex",
+      "weapon": "81mm_mortar_suppressing_airburst_us",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.79,
+       "mid": 0.58,
+       "far": 0.1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 20
+      },
+      "fog": true,
+      "requires": {
+       "rank": 1,
+       "upgrades": [
+        "brazilian_fire_support_us"
+       ]
+      }
+     },
      "barrage_81mm_mortar_pit_us": {
       "coh3_ref": "abilities/american/team_weapons/barrage_81mm_mortar_pit_us",
       "target": "hex",
       "weapon": "81mm_mortar_pit_barrage_us",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.36
+       "near": 0.72,
+       "mid": 0.72,
+       "far": 0.26
       },
       "direct_share": {
        "near": 0,
@@ -36411,11 +37226,11 @@
       "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_air_burst_mortar_pit_us",
       "target": "hex",
       "weapon": "81mm_mortar_pit_timed_fuze_us",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.2
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.16
       },
       "direct_share": {
        "near": 0,
@@ -36440,11 +37255,11 @@
       "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_delayed_fuze_mortar_pit_us",
       "target": "hex",
       "weapon": "81mm_mortar_pit_delayed_fuze_us",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.48
+       "near": 0.61,
+       "mid": 0.61,
+       "far": 0.29
       },
       "direct_share": {
        "near": 0,
@@ -36469,11 +37284,11 @@
       "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_suppression_air_burst_mortar_pit_us",
       "target": "hex",
       "weapon": "81mm_mortar_pit_suppressing_air_burst_us",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.2
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.16
       },
       "direct_share": {
        "near": 0,
@@ -36650,11 +37465,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_priest_us",
       "target": "hex",
       "weapon": "105mm_howitzer_priest_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.58,
-       "mid": 0.58,
-       "far": 0.04
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.06
       },
       "direct_share": {
        "near": 0,
@@ -36673,11 +37488,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_priest_heat_us",
       "target": "hex",
       "weapon": "105mm_howitzer_priest_heat_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.58,
-       "mid": 0.58,
-       "far": 0.04
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.06
       },
       "direct_share": {
        "near": 0,
@@ -36702,11 +37517,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_priest_suppressing_airburst_us",
       "target": "hex",
       "weapon": "105mm_howitzer_priest_suppressing_airburst_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.58,
-       "mid": 0.58,
-       "far": 0.04
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.06
       },
       "direct_share": {
        "near": 0,
@@ -36887,11 +37702,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_scott_us",
       "target": "hex",
       "weapon": "75mm_howitzer_barrage_scott_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.67,
-       "far": 0.3
+       "near": 0.89,
+       "mid": 0.89,
+       "far": 0.4
       },
       "direct_share": {
        "near": 0,
@@ -36910,11 +37725,11 @@
       "coh3_ref": "abilities/american/vehicles/barrage_scott_bunker_buster_us",
       "target": "hex",
       "weapon": "75mm_howitzer_barrage_bunker_buster_scott_us",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.47,
-       "mid": 0.39,
-       "far": 0.35
+       "near": 0.57,
+       "mid": 0.48,
+       "far": 0.43
       },
       "direct_share": {
        "near": 0,
@@ -36943,9 +37758,9 @@
       "weapon": "75mm_howitzer_wp_shot_scott_us",
       "shells": 1,
       "accuracy": {
-       "near": 0.22,
-       "mid": 0.22,
-       "far": 0.22
+       "near": 0.21,
+       "mid": 0.21,
+       "far": 0.21
       },
       "direct_share": {
        "near": 0,
@@ -36972,9 +37787,9 @@
       "weapon": "105mm_howitzer_us",
       "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.06
+       "near": 0.66,
+       "mid": 0.66,
+       "far": 0.04
       },
       "direct_share": {
        "near": 0,
@@ -40103,6 +40918,24 @@
      },
      "81mm_mortar_barrage_us": {
       "name": "weapon.81mm_mortar_barrage_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "81mm_mortar_timed_fuze_us": {
+      "name": "weapon.81mm_mortar_timed_fuze_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "81mm_mortar_delayed_fuze_us": {
+      "name": "weapon.81mm_mortar_delayed_fuze_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "81mm_mortar_suppressing_airburst_us": {
+      "name": "weapon.81mm_mortar_suppressing_airburst_us.name",
       "sound": {
        "fire": "mortar"
       }
@@ -62723,9 +63556,9 @@
       "weapon": "hand_mortar_he_canadian_uk",
       "shells": 1,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.42
+       "near": 0.86,
+       "mid": 0.86,
+       "far": 0.36
       },
       "direct_share": {
        "near": 0,
@@ -62884,10 +63717,10 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_observation_base_howitzer_25pdr_uk",
       "target": "hex",
       "weapon": "25pdr_base_howitzer_uk",
-      "shells": 8,
+      "shells": 6,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
+       "near": 0.92,
+       "mid": 0.92,
        "far": 0.04
       },
       "direct_share": {
@@ -62935,9 +63768,9 @@
       "weapon": "bl_5_5_howitzer_precision_shot_uk",
       "shells": 1,
       "accuracy": {
-       "near": 0.33,
-       "mid": 0.33,
-       "far": 0.11
+       "near": 0.3,
+       "mid": 0.3,
+       "far": 0.1
       },
       "direct_share": {
        "near": 0,
@@ -63064,11 +63897,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_howitzer_bl_5_5_uk",
       "target": "hex",
       "weapon": "bl_5_5_howitzer_uk",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 0.78,
-       "mid": 0.78,
-       "far": 0.04
+       "near": 0.64,
+       "mid": 0.64,
+       "far": 0.03
       },
       "direct_share": {
        "near": 0,
@@ -63155,11 +63988,11 @@
       "coh3_ref": "abilities/british_africa/team_weapons/barrage_land_mattress_rocket_africa_uk",
       "target": "hex",
       "weapon": "rocket_land_mattress_africa_uk",
-      "shells": 5,
+      "shells": 4,
       "accuracy": {
-       "near": 0.89,
-       "mid": 0.89,
-       "far": 0.89
+       "near": 0.97,
+       "mid": 0.97,
+       "far": 0.97
       },
       "range_hex": {
        "min": 5,
@@ -63175,9 +64008,9 @@
       "weapon": "rocket_land_mattress_africa_suppression_barrage_uk",
       "shells": 3,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
+       "near": 0.96,
+       "mid": 0.96,
+       "far": 0.96
       },
       "range_hex": {
        "min": 5,
@@ -63197,11 +64030,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_81mm_mortar_uk",
       "target": "hex",
       "weapon": "81mm_mortar_barrage_uk",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.53
+       "near": 0.72,
+       "mid": 0.72,
+       "far": 0.38
       },
       "direct_share": {
        "near": 0,
@@ -63220,11 +64053,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_4_2_heavy_mortar_airburst_uk",
       "target": "hex",
       "weapon": "4_2_inch_heavy_mortar_airburst_uk",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.08
+       "near": 0.68,
+       "mid": 0.68,
+       "far": 0.05
       },
       "direct_share": {
        "near": 0,
@@ -63249,11 +64082,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_4_2_heavy_mortar_uk",
       "target": "hex",
       "weapon": "4_2_inch_heavy_mortar_barrage_uk",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 0.83,
-       "mid": 0.83,
-       "far": 0.07
+       "near": 0.63,
+       "mid": 0.63,
+       "far": 0.05
       },
       "direct_share": {
        "near": 0,
@@ -63272,11 +64105,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_4_2_heavy_mortar_incendiary_uk",
       "target": "hex",
       "weapon": "4_2_inch_heavy_mortar_incendiary_uk",
-      "shells": 3,
+      "shells": 1,
       "accuracy": {
-       "near": 0.83,
-       "mid": 0.83,
-       "far": 0.07
+       "near": 0.92,
+       "mid": 0.92,
+       "far": 0.08
       },
       "direct_share": {
        "near": 0,
@@ -63300,11 +64133,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_75mm_pack_howitzer_uk",
       "target": "hex",
       "weapon": "75mm_pack_howitzer_barrage_us",
-      "shells": 4,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 0.78,
-       "far": 0.08
+       "near": 0.71,
+       "mid": 0.55,
+       "far": 0.06
       },
       "direct_share": {
        "near": 0,
@@ -63323,11 +64156,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_75mm_pack_howitzer_incendiary_uk",
       "target": "hex",
       "weapon": "75mm_pack_howitzer_incendiary_uk",
-      "shells": 4,
+      "shells": 2,
       "accuracy": {
-       "near": 0.83,
-       "mid": 0.42,
-       "far": 0.09
+       "near": 0.47,
+       "mid": 0.24,
+       "far": 0.05
       },
       "direct_share": {
        "near": 0,
@@ -63351,11 +64184,11 @@
       "coh3_ref": "abilities/british/team_weapons/barrage_75mm_pack_howitzer_white_phosphorus_uk",
       "target": "hex",
       "weapon": "75mm_pack_howitzer_white_phosphorus_uk",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.1
+       "near": 0.78,
+       "mid": 0.78,
+       "far": 0.08
       },
       "direct_share": {
        "near": 0,
@@ -63380,11 +64213,11 @@
       "coh3_ref": "abilities/british/vehicles/barrage_bishop_uk",
       "target": "hex",
       "weapon": "25pdr_bishop_uk",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.47,
-       "mid": 0.15,
-       "far": 0.06
+       "near": 0.57,
+       "mid": 0.18,
+       "far": 0.07
       },
       "direct_share": {
        "near": 0,
@@ -63405,9 +64238,9 @@
       "weapon": "25pdr_bishop_direct_round_uk",
       "shells": 1,
       "accuracy": {
-       "near": 0.86,
-       "mid": 0.31,
-       "far": 0.8
+       "near": 0.68,
+       "mid": 0.24,
+       "far": 0.63
       },
       "direct_share": {
        "near": 0,
@@ -76162,6 +76995,146 @@
        "range_hex": 10
       }
      },
+     "81mm_mortar_barrage_ger": {
+      "coh3_ref": "weapon/german/explosive_weapon/mortar/81mm_mortar_barrage_ger",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 100,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 20,
+       "mid": 20,
+       "far": 20
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.43
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 3,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 100,
+        "mid": 100,
+        "far": 100
+       },
+       "accuracy_scale": {
+        "near": 0.83,
+        "mid": 0.83,
+        "far": 0.83
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.25,
+        "mid": 0.18,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.5,
+        "far": 4.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6.5,
+       "distance_ratio": 0.05,
+       "distance_max_m": 6
+      },
+      "deflection": {
+       "damage_ratio": 0.2
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 3,
+       "range_hex": 10
+      }
+     },
      "81mm_mortar_bunker_ger": {
       "coh3_ref": "weapon/german/explosive_weapon/mortar/81mm_mortar_bunker_ger",
       "class": "mortar",
@@ -84870,11 +85843,11 @@
       "coh3_ref": "abilities/german/vehicles/barrage_halftrack_stummel_ger",
       "target": "hex",
       "weapon": "75mm_barrage_halftrack_stummel_ger",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
+       "near": 0.69,
+       "mid": 0.69,
+       "far": 0.69
       },
       "direct_share": {
        "near": 0.05,
@@ -84895,9 +85868,9 @@
       "weapon": "105mm_howitzer_cannone_barrage_ger",
       "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.1
+       "near": 0.68,
+       "mid": 0.68,
+       "far": 0.07
       },
       "direct_share": {
        "near": 0,
@@ -84916,11 +85889,11 @@
       "coh3_ref": "abilities/german/team_weapons/barrage_howitzer_obice_210_ger",
       "target": "hex",
       "weapon": "obice_210_howitzer_ger",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.67,
-       "far": 0.67
+       "near": 0.87,
+       "mid": 0.87,
+       "far": 0.87
       },
       "range_hex": {
        "min": 3,
@@ -84934,10 +85907,10 @@
       "coh3_ref": "abilities/german/vehicles/barrage_hummel_ger",
       "target": "hex",
       "weapon": "150mm_hummel_ger",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.67,
+       "near": 0.7,
+       "mid": 0.7,
        "far": 0.04
       },
       "direct_share": {
@@ -84985,6 +85958,29 @@
        ]
       }
      },
+     "barrage_81mm_mortar_ger": {
+      "coh3_ref": "abilities/german/team_weapons/barrage_81mm_mortar_ger",
+      "target": "hex",
+      "weapon": "81mm_mortar_barrage_ger",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.72,
+       "mid": 0.72,
+       "far": 0.38
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "fog": true
+     },
      "bundle_grenade_panzergrenadier_ger": {
       "coh3_ref": "abilities/german/infantry/bundle_grenade_panzergrenadier_ger",
       "target": "hex",
@@ -85031,11 +86027,11 @@
       "coh3_ref": "abilities/german/team_weapons/barrage_81mm_mortar_bunker_ger",
       "target": "hex",
       "weapon": "81mm_mortar_bunker_barrage_ger",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 0.33
+       "near": 0.64,
+       "mid": 0.64,
+       "far": 0.21
       },
       "direct_share": {
        "near": 0,
@@ -85207,11 +86203,11 @@
       "coh3_ref": "abilities/german/team_weapons/barrage_howitzer_coordinated_obice_210_ger",
       "target": "hex",
       "weapon": "obice_210_howitzer_ger",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 0.89,
-       "mid": 0.89,
-       "far": 0.89
+       "near": 0.65,
+       "mid": 0.65,
+       "far": 0.65
       },
       "range_hex": {
        "min": 3,
@@ -85227,9 +86223,9 @@
       "weapon": "150mm_nebelwerfer_ger",
       "shells": 2,
       "accuracy": {
-       "near": 0.86,
-       "mid": 0.86,
-       "far": 0.86
+       "near": 0.75,
+       "mid": 0.75,
+       "far": 0.75
       },
       "range_hex": {
        "min": 5,
@@ -85243,11 +86239,11 @@
       "coh3_ref": "abilities/german/team_weapons/barrage_nebelwerfer_150mm_he_ger",
       "target": "hex",
       "weapon": "150mm_nebelwerfer_he_ger",
-      "shells": 3,
+      "shells": 2,
       "accuracy": {
-       "near": 0.8,
-       "mid": 0.8,
-       "far": 0.8
+       "near": 0.99,
+       "mid": 0.99,
+       "far": 0.99
       },
       "range_hex": {
        "min": 5,
@@ -85357,11 +86353,11 @@
       "coh3_ref": "abilities/german/vehicles/barrage_wespe_ger",
       "target": "hex",
       "weapon": "105mm_wespe_ger",
-      "shells": 2,
+      "shells": 1,
       "accuracy": {
-       "near": 0.67,
-       "mid": 0.67,
-       "far": 0.67
+       "near": 0.88,
+       "mid": 0.88,
+       "far": 0.88
       },
       "range_hex": {
        "min": 3,
@@ -85377,9 +86373,9 @@
       "weapon": "105mm_tight_scatter_sp_wespe_ger",
       "shells": 1,
       "accuracy": {
-       "near": 0.17,
-       "mid": 0.17,
-       "far": 0.17
+       "near": 0.15,
+       "mid": 0.15,
+       "far": 0.15
       },
       "range_hex": {
        "min": 3,
@@ -85400,9 +86396,9 @@
       "weapon": "105mm_long_range_sp_wespe_ger",
       "shells": 1,
       "accuracy": {
-       "near": 0.83,
-       "mid": 0.83,
-       "far": 0.83
+       "near": 0.52,
+       "mid": 0.52,
+       "far": 0.52
       },
       "range_hex": {
        "min": 3,
@@ -86977,6 +87973,12 @@
      },
      "81mm_mortar_ger": {
       "name": "weapon.81mm_mortar_ger.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "81mm_mortar_barrage_ger": {
+      "name": "weapon.81mm_mortar_barrage_ger.name",
       "sound": {
        "fire": "mortar"
       }

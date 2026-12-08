@@ -17,10 +17,10 @@
    "coh3_ref": "abilities/afrika_korps/team_weapons/barrage_howitzer_cannone_105_ak",
    "target": "hex",
    "weapon": "105mm_howitzer_cannone_barrage_ak",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 0.89,
-    "mid": 0.89,
+    "near": 0.86,
+    "mid": 0.86,
     "far": 0.05
    },
    "direct_share": {

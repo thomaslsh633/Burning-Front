@@ -17,11 +17,11 @@
    "coh3_ref": "abilities/afrika_korps/team_weapons/barrage_howitzer_75mm_leig_ak",
    "target": "hex",
    "weapon": "75mm_barrage_leig_ak",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 0.78,
-    "far": 0.08
+    "near": 0.63,
+    "mid": 0.49,
+    "far": 0.05
    },
    "direct_share": {
     "near": 0,

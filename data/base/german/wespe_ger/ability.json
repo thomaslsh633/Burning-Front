@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/german/vehicles/barrage_wespe_ger",
    "target": "hex",
    "weapon": "105mm_wespe_ger",
-   "shells": 2,
+   "shells": 1,
    "accuracy": {
-    "near": 0.67,
-    "mid": 0.67,
-    "far": 0.67
+    "near": 0.88,
+    "mid": 0.88,
+    "far": 0.88
    },
    "range_hex": {
     "min": 3,
@@ -24,9 +24,9 @@
    "weapon": "105mm_tight_scatter_sp_wespe_ger",
    "shells": 1,
    "accuracy": {
-    "near": 0.17,
-    "mid": 0.17,
-    "far": 0.17
+    "near": 0.15,
+    "mid": 0.15,
+    "far": 0.15
    },
    "range_hex": {
     "min": 3,
@@ -47,9 +47,9 @@
    "weapon": "105mm_long_range_sp_wespe_ger",
    "shells": 1,
    "accuracy": {
-    "near": 0.83,
-    "mid": 0.83,
-    "far": 0.83
+    "near": 0.52,
+    "mid": 0.52,
+    "far": 0.52
    },
    "range_hex": {
     "min": 3,

@@ -63,7 +63,8 @@ test('requirements: the Riflemen grenade needs its CoH3 research; a barrage need
   assert.equal(skills.validateUseSkill(set, { ...b, hex: H(3, 3) }, data), 'too_close');
   const r = run(set, data, b);
   assert.equal(r.events.filter(e => e.type === 'Fired').length, 1);
-  assert.equal(r.events.find(e => e.type === 'Fired').shots, 3, 'CoH3 shells over the turn cadence');
+  assert.equal(r.events.find(e => e.type === 'Fired').shots, data.units.ability.barrage_81mm_mortar_us.shells, 'CoH3 shells over the turn cadence');
+  assert.equal(data.units.ability.barrage_81mm_mortar_us.shells, 2, '6 shells over 20 s recharge + 22 s firing → 1.4 a turn → 2');
 });
 
 test('smoke: a rifle smoke grenade blocks sight through its hex for 2 turns; a tank smokes its own hex', async () => {

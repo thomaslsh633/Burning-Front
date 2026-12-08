@@ -5,6 +5,18 @@
    "sound": {
     "fire": "mortar"
    }
+  },
+  "81mm_mortar_halftrack_barrage_ak": {
+   "name": "weapon.81mm_mortar_halftrack_barrage_ak.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "81mm_incendiary_mortar_halftrack_ak": {
+   "name": "weapon.81mm_incendiary_mortar_halftrack_ak.name",
+   "sound": {
+    "fire": "flame"
+   }
   }
  },
  "ebps": {

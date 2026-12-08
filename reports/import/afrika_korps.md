@@ -350,19 +350,23 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grenade_smoke_panzerpioneer_elite_forces_ak | ability | — |
 | grenade_smoke_demo_panzerpioneer_ak | ability | — |
 | 105mm_howitzer_cannone_barrage_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_cannone_105_ak | ability | barrage (heavy): 6 CoH3 shells → 3 every 2 turns |
+| barrage_howitzer_cannone_105_ak | ability | barrage (heavy): 6 CoH3 shells over 70 s → 2 every 2 turns |
 | smoke_howitzer_cannone_105_ak | ability | — |
 | 75mm_barrage_leig_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_75mm_leig_ak | ability | barrage (light): 6 CoH3 shells → 3 every 1 turns |
+| barrage_howitzer_75mm_leig_ak | ability | barrage (light): 6 CoH3 shells over 47 s → 2 every 1 turns |
 | barrage_smoke_75mm_leig_ak | ability | — |
 | smoke_discharge_8rad_ak | ability | requirement required_player_upgrade not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
 | smoke_discharge_ui_position_23_ak | ability | requirement required_player_upgrade not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
 | off_map_mortar_smoke_barrage_254_ak | ability | requirement required_statemodelbool not modelled (treated as met) |
 | grb_39_grenade_launcher_he_hold_250_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | panzerjager_kommand_grb_requisition_250_ak | ability | requirement required_player_upgrade not modelled (treated as met) |
+| 81mm_mortar_halftrack_barrage_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| barrage_mortar_halftrack_250_ak | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | barrage_smoke_mortar_halftrack_250_ak | ability | — |
+| 81mm_incendiary_mortar_halftrack_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| incendiary_barrage_250_ak | ability | barrage (mortar): 6 CoH3 shells over 44 s → 2 every 1 turns |
 | 280mm_stukazufuss_rocket_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_150mm_stuka_ak | ability | barrage (rocket): 6 CoH3 shells → 2 every 2 turns |
+| barrage_150mm_stuka_ak | ability | barrage (rocket): 6 CoH3 shells over 94 s → 2 every 2 turns |
 | smoke_barrage_panzer_iii_ak | ability | — |
 | sandbag_wall_ak | entity · buildings | — |
 | barbed_wire_fence_ak | entity · buildings | — |

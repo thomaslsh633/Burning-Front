@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RACES } from './fetch.js';
 import { classOf, rangeHex, minRangeHex, barrageUse } from '../import-coh3/indirect.js';
+import { magazineTime } from '../import-coh3/fire-rate.js';
 import { loadConfig } from '../lib/config.js';
 import { indexKind, EXT, avg } from '../lib/coh3.js';
 
@@ -24,7 +25,14 @@ export function* abilityRecords(node, p = []) {
 /** Named numeric custom properties anywhere in an ability record: { NUM_SHOTS: 6, … }. */
 export function numericProps(rec) {
   const out = {};
-  for (const m of JSON.stringify(rec).matchAll(/"id": ?"([A-Z0-9_]+)", ?"value": ?(-?[0-9.]+)/g)) out[m[1]] ??= Number(m[2]);
+  const walk = o => {   // { id, value } in either key order (the German 81 mm barrage lists value first)
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (o && typeof o === 'object') {
+      if (typeof o.id === 'string' && /^[A-Z0-9_]+$/.test(o.id) && typeof o.value === 'number') out[o.id] ??= o.value;
+      Object.values(o).forEach(walk);
+    }
+  };
+  walk(rec);
   return out;
 }
 
@@ -57,7 +65,8 @@ function build(dir) {
         const wb = w ? weapons.get(w)?.rec?.weapon_bag : null;
         if (!wb) { row.weapons.push({ item: item.split('/').pop(), weapon: null }); continue; }
         const ae = wb.area_effect || {};
-        row.weapons.push({ item: item.split('/').pop(), weapon: w.split('/').pop(), class: wb.weapon_class ?? '',
+        const mag = magazineTime(wb, 'mid');
+        row.weapons.push({ item: item.split('/').pop(), weapon: w.split('/').pop(), class: wb.weapon_class ?? '', cycle_s: mag.shots > 0 ? mag.time / mag.shots : 0,
           damage: ROUND(avg(wb.damage)), penetration: ROUND(wb.penetration?.near ?? 0),
           aoe_radius_m: ae.area_info?.outer_radius ?? 0, aoe_falloff: ae.damage ? [ae.damage.near, ae.damage.mid, ae.damage.far] : null,
           max_members: ae.damage_max_members_per_squad ?? null,
@@ -69,7 +78,7 @@ function build(dir) {
       // game values (data/balance/indirect.json): cadence, shells per use, range cap, spread
       const cls = classOf(id, indirect) ?? (main?.weapon ? classOf(main.weapon, indirect) : null);
       if (cls && row.shots) {
-        const g = barrageUse({ shells: row.shots, recharge_s: row.recharge_s }, cls);
+        const g = barrageUse({ shells: row.shots, recharge_s: row.recharge_s, fire_s: row.shots * main.cycle_s }, cls);
         row.game = { class: cls.id, ...g, damage_per_shell: main.damage, total_damage: main.damage * g.shells,
           range_hex: rangeHex(row.range_m || main.range_max_m, cls),
           min_range_hex: minRangeHex(row.min_range_m || 0, row.range_m || main.range_max_m, cls) };

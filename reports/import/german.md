@@ -385,9 +385,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 88mm_emplacement_at_gun_he_ger | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun) |
 | barrage_88mm_at_gun_emplacement_ger | ability | requirement required_constructionstate not modelled (treated as met) |
 | obice_210_howitzer_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_obice_210_ger | ability | barrage (heavy): 4 CoH3 shells → 2 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
+| barrage_howitzer_obice_210_ger | ability | barrage (heavy): 4 CoH3 shells over 92 s → 1 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | 81mm_mortar_bunker_barrage_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
-| barrage_81mm_mortar_bunker_ger | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns |
+| barrage_81mm_mortar_bunker_ger | ability | barrage (mortar): 6 CoH3 shells over 47 s → 2 every 1 turns |
 | barrage_smoke_81mm_mortar_bunker_ger | ability | — |
 | panzerfaust_grenadier_ger | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
 | panzerfaust_grenadier_ger | ability | requirement required_any_in_list not modelled (treated as met) |
@@ -421,32 +421,34 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grenade_pioneer_m39_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | sturmpioneer_grenade_assault_ger | ability | requirement required_any_in_list not modelled (treated as met) |
 | 105mm_howitzer_cannone_barrage_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_cannone_105_ger | ability | barrage (heavy): 6 CoH3 shells → 2 every 2 turns |
+| barrage_howitzer_cannone_105_ger | ability | barrage (heavy): 6 CoH3 shells over 88 s → 2 every 2 turns |
 | smoke_howitzer_cannone_105_ger | ability | — |
-| barrage_howitzer_coordinated_obice_210_ger | ability | barrage (heavy): 4 CoH3 shells → 3 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
+| barrage_howitzer_coordinated_obice_210_ger | ability | barrage (heavy): 4 CoH3 shells over 62 s → 2 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | barrage_smoke_75mm_leig_ger | ability | — |
+| 81mm_mortar_barrage_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| barrage_81mm_mortar_ger | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | smoke_81mm_mortar_ger | ability | — |
 | 150mm_nebelwerfer_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_nebelwerfer_150mm_ger | ability | barrage (rocket): 6 CoH3 shells → 2 every 2 turns |
+| barrage_nebelwerfer_150mm_ger | ability | barrage (rocket): 6 CoH3 shells over 81 s → 2 every 2 turns |
 | 150mm_nebelwerfer_he_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_nebelwerfer_150mm_he_ger | ability | barrage (rocket): 6 CoH3 shells → 3 every 2 turns |
+| barrage_nebelwerfer_150mm_he_ger | ability | barrage (rocket): 6 CoH3 shells over 61 s → 2 every 2 turns |
 | mechanized_smoke_canisters_ger | ability | — |
 | 88mm_borgward_iv_ger | weapon · tank_gun | — |
 | barrage_borgward_iv_ger | ability | — |
 | 75mm_barrage_halftrack_stummel_ger | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_halftrack_stummel_ger | ability | barrage (assault): 6 CoH3 shells → 3 every 1 turns |
+| barrage_halftrack_stummel_ger | ability | barrage (assault): 6 CoH3 shells over 43 s → 2 every 1 turns |
 | smoke_barrage_halftrack_stummel_ger | ability | — |
 | 150mm_hummel_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_hummel_ger | ability | barrage (spg): 6 CoH3 shells → 2 every 1 turns |
+| barrage_hummel_ger | ability | barrage (spg): 6 CoH3 shells over 86 s → 1 every 1 turns |
 | barrage_smoke_hummel_ger | ability | — |
 | 380mm_rocket_launcher_sturmtiger_ger | weapon · tank_gun | vs_target bridge dropped (not in vocab); vs_target ambient_building dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| siegebreakers_sturmtiger_shot_ger | ability | barrage (rocket): 1 CoH3 shells → 1 every 2 turns; requirement required_squad_upgrade not modelled (treated as met) |
+| siegebreakers_sturmtiger_shot_ger | ability | barrage (rocket): 1 CoH3 shells over 6 s → 1 every 2 turns; requirement required_squad_upgrade not modelled (treated as met) |
 | 105mm_wespe_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_wespe_ger | ability | barrage (spg): 6 CoH3 shells → 2 every 1 turns |
+| barrage_wespe_ger | ability | barrage (spg): 6 CoH3 shells over 68 s → 1 every 1 turns |
 | 105mm_tight_scatter_sp_wespe_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_tight_scatter_sp_wespe_ger | ability | barrage (spg): 1 CoH3 shells → 1 every 1 turns |
+| barrage_tight_scatter_sp_wespe_ger | ability | barrage (spg): 1 CoH3 shells over 67 s → 1 every 1 turns |
 | 105mm_long_range_sp_wespe_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_long_range_sp_wespe_ger | ability | barrage (spg): 5 CoH3 shells → 1 every 1 turns |
+| barrage_long_range_sp_wespe_ger | ability | barrage (spg): 5 CoH3 shells over 96 s → 1 every 1 turns |
 | 105mm_wespe_tracking_barrage_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_wespe_tracking_ger | ability | — |
 | barrage_wespe_tracking_veteran_ger | ability | — |

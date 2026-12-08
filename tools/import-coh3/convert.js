@@ -1,6 +1,6 @@
 // CoH3 records → Burning Front data forms (docs/data-labels.md). Pure functions: CoH3 record + settings in, record out,
 // plus `notes` describing every value that was guessed, defaulted or dropped. Used by tools/import-coh3/import.js.
-import { fireRate } from './fire-rate.js';
+import { fireRate, magazineTime } from './fire-rate.js';
 import { classOf, rangeHex, minRangeHex, barrageUse } from './indirect.js';
 import { EXT, avg, r2, isTrue, last } from '../lib/coh3.js';
 
@@ -358,10 +358,11 @@ export function convertAbility(bag, ctx) {
   let shells = coh3Shells, accScale = 1, cooldown = Math.max(1, turnsOf(bag.recharge_time, scale)), spread = 0;
   let range = rangeOf(bag, maxM, null, scale);
   if (cls && target === 'hex') {
-    const g = barrageUse({ shells: coh3Shells, recharge_s: bag.recharge_time ?? 0 }, cls);
+    const mag = magazineTime(w.bag, 'mid'), fire_s = mag.shots > 0 ? coh3Shells * mag.time / mag.shots : 0;
+    const g = barrageUse({ shells: coh3Shells, recharge_s: bag.recharge_time ?? 0, fire_s }, cls);
     shells = g.shells; accScale = g.accuracy_scale; cooldown = g.usage_turns; spread = g.spread_hex;
     range = rangeOf(bag, maxM, cls, scale);
-    notes.push(`barrage (${cls.id}): ${coh3Shells} CoH3 shells → ${shells} every ${cooldown} turns`);
+    notes.push(`barrage (${cls.id}): ${coh3Shells} CoH3 shells over ${Math.round(fire_s + (bag.recharge_time ?? 0))} s → ${shells} every ${cooldown} turns`);
   }
   // accuracy: CoH3 accuracy at the band distances; artillery and charges with none published hit by scatter (scatterAccuracy)
   const dist = { near: w.bag.range?.distance?.near ?? 0, mid: w.bag.range?.distance?.mid ?? 0, far: maxM };

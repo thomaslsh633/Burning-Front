@@ -4,11 +4,11 @@
    "coh3_ref": "abilities/american/team_weapons/barrage_81mm_mortar_pit_us",
    "target": "hex",
    "weapon": "81mm_mortar_pit_barrage_us",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.36
+    "near": 0.72,
+    "mid": 0.72,
+    "far": 0.26
    },
    "direct_share": {
     "near": 0,
@@ -27,11 +27,11 @@
    "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_air_burst_mortar_pit_us",
    "target": "hex",
    "weapon": "81mm_mortar_pit_timed_fuze_us",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.2
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.16
    },
    "direct_share": {
     "near": 0,
@@ -56,11 +56,11 @@
    "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_delayed_fuze_mortar_pit_us",
    "target": "hex",
    "weapon": "81mm_mortar_pit_delayed_fuze_us",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.48
+    "near": 0.61,
+    "mid": 0.61,
+    "far": 0.29
    },
    "direct_share": {
     "near": 0,
@@ -85,11 +85,11 @@
    "coh3_ref": "abilities/american/veterancy/team_weapons/mortar_pit/veterancy_1a_suppression_air_burst_mortar_pit_us",
    "target": "hex",
    "weapon": "81mm_mortar_pit_suppressing_air_burst_us",
-   "shells": 3,
+   "shells": 2,
    "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 0.2
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.16
    },
    "direct_share": {
     "near": 0,

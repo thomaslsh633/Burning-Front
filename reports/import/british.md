@@ -469,15 +469,15 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | valentine_uk | veterancy | — |
 | barrage_howitzer_creeping_smoke_uk | ability | requirement required_any_in_list not modelled (treated as met); requirement required_constructionstate not modelled (treated as met) |
 | 25pdr_base_howitzer_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_observation_base_howitzer_25pdr_uk | ability | barrage (heavy): 8 CoH3 shells → 8 every 2 turns |
+| barrage_observation_base_howitzer_25pdr_uk | ability | barrage (heavy): 8 CoH3 shells over 29 s → 6 every 2 turns |
 | bl_5_5_howitzer_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_bl_5_5_uk | ability | barrage (heavy): 7 CoH3 shells → 3 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
+| barrage_howitzer_bl_5_5_uk | ability | barrage (heavy): 7 CoH3 shells over 110 s → 2 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | bl_5_5_airburst_howitzer_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_observation_airburst_bl_5_5_uk | ability | barrage (heavy): 2 CoH3 shells → 2 every 2 turns |
+| barrage_observation_airburst_bl_5_5_uk | ability | barrage (heavy): 2 CoH3 shells over 12 s → 2 every 2 turns |
 | bl_5_5_howitzer_precision_shot_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_howitzer_bl_5_5_precision_vet_uk | ability | barrage (heavy): 1 CoH3 shells → 1 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
+| barrage_howitzer_bl_5_5_precision_vet_uk | ability | barrage (heavy): 1 CoH3 shells over 67 s → 1 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | hand_mortar_he_canadian_uk | weapon · grenade | dropped module moving (not allowed for grenade) |
-| hand_mortar_he_canadian_uk | ability | barrage (mortar): 6 CoH3 shells → 1 every 1 turns |
+| hand_mortar_he_canadian_uk | ability | barrage (mortar): 6 CoH3 shells over 70 s → 1 every 1 turns |
 | gammon_bomb_guards_africa_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | gammon_bomb_guards_africa_uk | ability | — |
 | piat_target_weakpoint_uk | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
@@ -516,30 +516,30 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | rifle_grenade_tommy_uk | ability | — |
 | smoke_rifle_greande_tommy_uk | ability | — |
 | rocket_land_mattress_africa_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_land_mattress_rocket_africa_uk | ability | barrage (rocket): 20 CoH3 shells → 5 every 2 turns |
+| barrage_land_mattress_rocket_africa_uk | ability | barrage (rocket): 20 CoH3 shells over 104 s → 4 every 2 turns |
 | rocket_land_mattress_africa_suppression_barrage_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_land_mattress_suppression_rocket_africa_uk | ability | barrage (rocket): 6 CoH3 shells → 3 every 2 turns |
+| barrage_land_mattress_suppression_rocket_africa_uk | ability | barrage (rocket): 6 CoH3 shells over 42 s → 3 every 2 turns |
 | 81mm_mortar_barrage_uk | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
-| barrage_81mm_mortar_uk | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns |
+| barrage_81mm_mortar_uk | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | barrage_81mm_mortar_smoke_uk | ability | — |
 | 4_2_inch_heavy_mortar_airburst_uk | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
-| barrage_4_2_heavy_mortar_airburst_uk | ability | barrage (mortar): 6 CoH3 shells → 3 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
+| barrage_4_2_heavy_mortar_airburst_uk | ability | barrage (mortar): 6 CoH3 shells over 44 s → 2 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
 | barrage_4_2_heavy_mortar_smoke_uk | ability | requirement required_all_in_list not modelled (treated as met) |
 | 4_2_inch_heavy_mortar_barrage_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
-| barrage_4_2_heavy_mortar_uk | ability | barrage (mortar): 5 CoH3 shells → 3 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
+| barrage_4_2_heavy_mortar_uk | ability | barrage (mortar): 5 CoH3 shells over 40 s → 2 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
 | 4_2_inch_heavy_mortar_incendiary_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
-| barrage_4_2_heavy_mortar_incendiary_uk | ability | barrage (mortar): 5 CoH3 shells → 3 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
+| barrage_4_2_heavy_mortar_incendiary_uk | ability | barrage (mortar): 5 CoH3 shells over 54 s → 1 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
 | 75mm_pack_howitzer_barrage_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_75mm_pack_howitzer_uk | ability | barrage (light): 8 CoH3 shells → 4 every 1 turns |
+| barrage_75mm_pack_howitzer_uk | ability | barrage (light): 8 CoH3 shells over 57 s → 2 every 1 turns |
 | barrage_75mm_pack_howitzer_smoke_uk | ability | — |
 | 75mm_pack_howitzer_incendiary_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_75mm_pack_howitzer_incendiary_uk | ability | barrage (light): 8 CoH3 shells → 4 every 1 turns |
+| barrage_75mm_pack_howitzer_incendiary_uk | ability | barrage (light): 8 CoH3 shells over 70 s → 2 every 1 turns |
 | 75mm_pack_howitzer_white_phosphorus_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_75mm_pack_howitzer_white_phosphorus_uk | ability | barrage (light): 6 CoH3 shells → 3 every 1 turns |
+| barrage_75mm_pack_howitzer_white_phosphorus_uk | ability | barrage (light): 6 CoH3 shells over 38 s → 2 every 1 turns |
 | 25pdr_bishop_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| barrage_bishop_uk | ability | barrage (spg): 6 CoH3 shells → 2 every 1 turns |
+| barrage_bishop_uk | ability | barrage (spg): 6 CoH3 shells over 73 s → 1 every 1 turns |
 | 25pdr_bishop_direct_round_uk | weapon · tank_gun | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
-| direct_fire_bishop_uk | ability | barrage (spg): 3 CoH3 shells → 1 every 1 turns |
+| direct_fire_bishop_uk | ability | barrage (spg): 3 CoH3 shells over 44 s → 1 every 1 turns |
 | smoke_shot_centaur_uk | ability | — |
 | infantry_support_smoke_churchill_uk | ability | — |
 | royal_engineers_smoke_curtain_uk | ability | — |

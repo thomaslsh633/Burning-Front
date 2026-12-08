@@ -349,30 +349,30 @@
    "cost": 260,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -398,14 +398,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "anti_infantry vs squad: best TTK 11 outside 2–6"
+   ]
   },
   {
    "id": "halftrack_7_flak_ak",
@@ -634,9 +636,9 @@
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 4,
+     "median": 5,
      "killRate": 1,
-     "pin": 4,
+     "pin": 5,
      "distance": 3,
      "outOfAmmo": 0
     },
@@ -2660,30 +2662,30 @@
    "cost": 260,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -2709,14 +2711,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "chaffee_us",
@@ -6367,30 +6371,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -6416,14 +6420,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "pack_howitzer_75mm_us",
@@ -9669,30 +9675,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9718,14 +9724,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "mortar_81mm_africa_uk",
@@ -9735,30 +9743,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9784,14 +9792,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "mortar_81mm_recrew_uk",
@@ -9801,30 +9811,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9850,14 +9860,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "mortar_81mm_uk",
@@ -9867,30 +9879,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -9916,14 +9928,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "mortar_heavy_4_2_africa_uk",
@@ -11785,30 +11799,30 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 6,
+     "median": 13,
      "killRate": 1,
-     "pin": 6,
+     "pin": 13,
      "distance": 5,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 5,
+     "median": 11,
      "killRate": 1,
-     "pin": 5,
+     "pin": 11,
      "distance": 5,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 5,
      "outOfAmmo": 0
     },
@@ -11834,14 +11848,16 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 8,
      "killRate": 1,
-     "pin": 3,
+     "pin": 8,
      "distance": 5,
      "outOfAmmo": 0
     }
    },
-   "flags": []
+   "flags": [
+    "indirect vs squad: best TTK 11 outside 2–10"
+   ]
   },
   {
    "id": "armored_car_222_specialist_ger",
@@ -12115,30 +12131,30 @@
    "cost": 295,
    "ttk": {
     "riflemen_us": {
-     "median": 4,
+     "median": 6,
      "killRate": 1,
-     "pin": 4,
+     "pin": 6,
      "distance": 3,
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 3,
      "outOfAmmo": 0
     },
     "tommy_africa_uk": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 3,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 3,
+     "median": 5,
      "killRate": 1,
-     "pin": 3,
+     "pin": 5,
      "distance": 3,
      "outOfAmmo": 0
     },
@@ -12164,9 +12180,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 3,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 4,
      "distance": 3,
      "outOfAmmo": 0
     }
@@ -14104,9 +14120,9 @@
      "outOfAmmo": 0
     },
     "grenadier_ger": {
-     "median": 6,
+     "median": 12,
      "killRate": 1,
-     "pin": 6,
+     "pin": 12,
      "distance": 4,
      "outOfAmmo": 0
     },
