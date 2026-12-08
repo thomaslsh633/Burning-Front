@@ -139,6 +139,10 @@
         "build_hold_hexes": {
           "type": "integer",
           "minimum": 0
+        },
+        "opening_line": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": false,
@@ -149,7 +153,8 @@
         "team_weapon_share",
         "save_ratio",
         "build_saving_turns",
-        "build_hold_hexes"
+        "build_hold_hexes",
+        "opening_line"
       ]
     },
     "team_weapon": {

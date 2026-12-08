@@ -76,6 +76,23 @@ test('production buys by combat power, and capturers first in capture mode', () 
   assert.ok(bought.every(id => data.power[id]), 'every unit bought fights');
 });
 
+test('opening (capture mode): the first fighting buy is a line squad — infantry that captures, not an engineer — before team weapons or vehicles', () => {
+  const base = gameData(), resources = { manpower: 600, munition: 30, fuel: 40 };
+  const first = (faction, opening) => {
+    const data = { ...base, balance: { ...base.balance, ai: { ...base.balance.ai, production: { ...base.balance.ai.production, opening_line: opening } } } };
+    const store = createStore(createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
+      teams: { blue: { faction, resources }, red: { faction: 'american', resources } } }, data), data, { rngFrom: x => createRng({ state: x }) });
+    store.dispatch({ type: 'StartMatch', side: null });
+    for (const cmd of aiTurn(store.getState, 'blue', data)) if (cmd.type === 'Produce') return cmd.sbps; else store.dispatch(cmd);
+    return null;
+  };
+  const line = id => base.units.sbps[id].kind === 'squad' && base.units.sbps[id].role !== 'engineer' && base.units.sbps[id].capture?.rate > 0;
+  for (const f of ['german', 'british']) {
+    assert.ok(line(first(f, 1)), `${f}: ${first(f, 1)} first`);
+    assert.ok(!line(first(f, 0)), `${f}: without the rule it opens with ${first(f, 0)}`);
+  }
+});
+
 test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, while it has the munitions', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'grenadier_ger', pos: H(3, 5) }, { team: 'red', sbps: 'stuart_us', pos: H(5, 5), facing: 3 }], { mode: 'annihilation' });
   const rich = { ...state, teams: { ...state.teams, blue: { ...state.teams.blue, resources: { ...state.teams.blue.resources, munition: 100 } } } };

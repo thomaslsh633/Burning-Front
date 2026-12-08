@@ -222,7 +222,8 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
  * Production (D6-3): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
  * fighting unit with the most combat power for its price against the enemy it sees — √(fire × life) / price, from the
  * simulated duels in data.power (data/generated/power.json; vs infantry and vs armour, mixed by the seen enemy's vehicle
- * share): by Lanchester's square law, two squads of half the price each with the same fire and life are worth one; in capture mode a
+ * share): by Lanchester's square law, two squads of half the price each with the same fire and life are worth one; in capture
+ * mode, until it has opening_line line squads (infantry that can capture, not engineers) it buys only those; in capture mode a
  * unit that cannot capture is not bought while capturers are capture_share of the army or fewer (it would hold nothing);
  * each copy it already has counts × repeat (a mixed army), and team
  * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
@@ -239,6 +240,8 @@ function* production(getState, team, data) {
     const reachable = id => Object.entries(priceOf(id, data)).every(([r, v]) => (have[r] ?? 0) >= v || income[r] > 0);
     const capturers = own.filter(u => canCapture(u.sbps, data)).length, needCapture = st.match.mode === 'capture' && capturers <= own.length * p.capture_share;
     const capture = id => (needCapture && !canCapture(id, data) ? 0 : 1);
+    const line = id => data.units.sbps[id].kind === 'squad' && data.units.sbps[id].role !== 'engineer' && canCapture(id, data);
+    const opening = st.match.mode === 'capture' && own.filter(u => line(u.sbps)).length < p.opening_line;   // line squads first
     const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
@@ -255,7 +258,7 @@ function* production(getState, team, data) {
     for (const b of producers(st, data).filter(x => x.team === team && !used.has(x.id))) {
       const fighters = offers(st, data, b.id).filter(id => data.power[id] && reachable(id)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
-        if (needBuilder ? !builder(id) : value(id) < top * p.save_share) continue;
+        if (needBuilder ? !builder(id) : value(id) < top * p.save_share || (opening && !line(id))) continue;
         const score = power(id) * capture(id) * repeat(id) * kindOk(id);
         wanted = Math.max(wanted, score);
         if (afford(id) && (!best || score > best.score)) best = { b, id, score };
