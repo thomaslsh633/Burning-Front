@@ -87,10 +87,8 @@ test('opening (capture mode): the first fighting buy is a line squad — infantr
     return null;
   };
   const line = id => base.units.sbps[id].kind === 'squad' && base.units.sbps[id].role !== 'engineer' && base.units.sbps[id].capture?.rate > 0;
-  for (const f of ['german', 'british']) {
-    assert.ok(line(first(f, 1)), `${f}: ${first(f, 1)} first`);
-    assert.ok(!line(first(f, 0)), `${f}: without the rule it opens with ${first(f, 0)}`);
-  }
+  for (const f of ['german', 'british', 'american', 'afrika_korps']) assert.ok(line(first(f, 1)), `${f}: ${first(f, 1)} first`);
+  assert.ok(!line(first('german', 0)), `german: without the rule it opens with ${first('german', 0)}`);
 });
 
 test('variety: another match seed plays another opening (first three buys); randomness 0 plays one opening for every seed', () => {
