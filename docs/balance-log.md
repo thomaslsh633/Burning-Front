@@ -123,6 +123,19 @@ they split (13 of 24 to the second mover).
 Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
 the second-side bonus or that map (options 4 and 6).
 
+## 2026-12-08 — D6: the AI's power table credits reach (user: "credit reach")
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Power duels: the outranged side first walks the range gap (⌈gap ÷ its move⌉ turns; structures never close); life averages kill rates over the references | `tools/greybox/report.js` powerTable, reachOf, approachTurns | life was ~20 for every infantry squad (two AT guns that never kill counted 60 turns each), and reach earned nothing, so the US AI stopped buying its mortar | per price: US mortar 6.8 now first among US T1 (Pathfinders 6.7, Scouts 6.6, .30 cal 6.4, Riflemen 6.3) |
+
+192 matches: British 72 %, Afrikakorps 61 %, Wehrmacht 42 %, US 25 %; first mover 51 % (mirrors 58 %); 8 of 32 pairings with
+one winner on every seed. The US buys its mortar again (28 → 89 matches) but it trades 1.97 (others 2.9–3.4) and takes
+120 per 100 cost (others ~52). Head-to-head (kill turns near / mid / far): Riflemen kill Grenadiers in 4 / 5 / 11, Grenadiers
+kill Riflemen in 5 / 7 / 7 — the Garand loses accuracy with range (CoH3), the Kar98k and Lee-Enfield do not; Pathfinders and
+Scouts lose to every line squad. Next: US infantry should close to its near band (AI positioning by the weapon's range
+profile), not stand at the edge of range.
+
 ## 2026-12-08 — D6: fire rate counts the last cooldown; barrages count their firing time
 
 | Change | Where | Reason | Evidence |
