@@ -1,6 +1,6 @@
 # data/maps/
 
-The maps `skirmish` and `faymonville` are converted from v214 for reference only (their old building types produce nothing); new maps are made from scratch: `greybox` (20×12, stage G test ground: an HQ and every tier slot per side, points, a hill, forest).
+The maps `skirmish` and `faymonville` are converted from v214 for reference (their buildings are tier sites since 2026-12-08: t1, t2a, t2b, t3; Faymonville had none and got four per side near each HQ); new maps are made from scratch: `greybox` (20×12, stage G test ground: an HQ and every tier slot per side, points, a hill, forest).
 
 One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.json`, design `docs/map-design.md`).
 `npm run build:data` checks and compiles every map into `data/generated/maps/<id>.json`; the game reads only the compiled map.
@@ -16,7 +16,7 @@ One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.js
 | `lines` | `[{ id, kind, points: [[x, row], …], team? }]` | walls, hedges, fences, sandbags, wire at any angle; a line takes the hex edge whose centre-to-centre segment it crosses. `x` is in hex columns (odd rows sit half a hex right), `row` in rows |
 | `edges` | `{ "c,r,d": kind }` | a line on exactly one edge (d = 0 E, 1 SE, 2 SW) |
 | `structures` | `[{ id, kind, hexes, team?, name? }]` | buildings (house_small … church, hq): HP by size, garrison, collapse |
-| `production` | `[{ id, type, team, hexes, kind? }]` | tier buildings: `type` is the tier slot `t1`–`t3`, a branch with a letter (`t2a`, `t2b`; each faction's CoH3 building per slot in `data/rules/production.json`); also structures of `kind` production (T1–T2, default) or production_heavy (T3), so they block movement and can be destroyed. The HQ is a `structures` entry of kind `hq`. No doctrine buildings |
+| `production` | `[{ id, type, team, hexes, kind? }]` | tier buildings: `type` is the tier slot `t1`–`t3`, a branch with a letter (`t2a`, `t2b`; any other type is a build error; each faction's CoH3 building per slot in `data/rules/production.json`); also structures of `kind` production (T1–T2, default) or production_heavy (T3), so they block movement and can be destroyed. The HQ is a `structures` entry of kind `hq`. No doctrine buildings |
 | `points` | `[{ id, kind: vp \| manpower \| munition \| fuel, hex, radius, sector?, name }]` | zones are the hexes within `radius` |
 | `sectors` | `[{ id, hexes }]` | supply areas |
 | `deploy` | `{ team: { zone: [hexes] \| { rows: [a, b] }, rally } }` | deployment zone and retreat point |

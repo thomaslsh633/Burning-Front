@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — the old maps can build an army (2026-12-08)
+- On the Skirmish and Faymonville maps the engineers can now build the tier buildings (barracks, support, motor pool,
+  tank depot) like on the other maps; before, those maps only let you make units from the HQ.
+
 ## rewrite — balanced and historical maps (2026-12-07)
 - Every map is now marked balanced (the same for both sides) or historical (a real, uneven layout). The skirmish setup
   lists the balanced maps first and Faymonville under its own "Historical — uneven sides" heading.

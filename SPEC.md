@@ -70,9 +70,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   seen enemies (`groups` and `group` in mission data; triggers change orders) — and a unit with no group holds. Skirmish
   setup chooses who plays red: the computer or a second player (hot-seat).
 - Two players on one screen (v202), or against the computer player (2026-12-01).
-- Maps: Skirmish 1v1 22×14 (every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
+- Maps: Skirmish 1v1 22×14 (v214: every tier building pre-built; modes capture, annihilation); Faymonville 48×48 at 0.9 scale (capture) (v162, v168, v169, v202).
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).
-  Skirmish was made symmetric (balanced, 2026-12-07); Faymonville is historical.
+  Skirmish was made symmetric (balanced, 2026-12-07); Faymonville is historical. Both use tier sites like every map (2026-12-08):
+  Skirmish's v214 buildings became t1 / t2a / t2b / t3 (doctrine buildings dropped); Faymonville got the four near each HQ.
 - Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350). No turn limit, no HQ-kill or resource win (v59).
   Settlement at every side's turn start (D2-9, `data/balance/victory.json`, v214 values): the side behind on VPs loses
   2 / 5 / 10 tickets for a lead of 1 / 2 / 3+, +1 per 6 consecutive settlements with the same leader (a shrinking lead halves

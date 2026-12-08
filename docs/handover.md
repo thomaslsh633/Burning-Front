@@ -125,8 +125,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   in the Tier 2 building (`tier2` in `data/rules/production.json`); `place` / `research` overrides by hand. The research
   command itself (cost, turns) is not built: it needs numbers.
 - The converted v214 maps are reference only; new maps will be made from scratch.
-- **Tier slots (decided 2026-11-28):** see SPEC §3 Production. The converted v214 maps still use the old building types
-  (barracks …), so their buildings produce nothing; new maps use `t1`–`t3`. Produced units still face east.
+- **Tier slots (decided 2026-11-28):** see SPEC §3 Production. Every map uses `t1`–`t3` (the map schema allows only
+  tier slots; the converted v214 maps were moved onto them 2026-12-08). Produced units still face east.
 - **Decided 2026-11-26 and done:** vehicles are never abandoned or captured (ABANDONED state removed); crewless guns are
   ownerless targets any side may destroy (CoH3); reloading units do not counter fire (`timers.reload`).
 - **Not built:** dropped weapon pickups (decided: upgrade / slot weapons only), `Captured` vs `Recrewed` (the previous

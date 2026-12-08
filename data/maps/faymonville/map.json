@@ -1,5 +1,5 @@
 {
- "about": "Converted from the v214 map \"faymonville\" by tools/maps/import-legacy.js; edit freely. Historical layout, not symmetric: not used for balance runs.",
+ "about": "Converted from the v214 map \"faymonville\" by tools/maps/import-legacy.js; edit freely. Historical layout, not symmetric: not used for balance runs. Tier sites t1 / t2a / t2b / t3 near each HQ added (2026-12-08; v214 had none).",
  "meta": {
   "id": "faymonville",
   "kind": "historical",
@@ -339,6 +339,74 @@
    "hexes": [
     "23,43"
    ]
+  }
+ ],
+ "production": [
+  {
+   "id": "blue_t1",
+   "type": "t1",
+   "team": "blue",
+   "hexes": [
+    "8,19"
+   ]
+  },
+  {
+   "id": "blue_t2a",
+   "type": "t2a",
+   "team": "blue",
+   "hexes": [
+    "8,26"
+   ]
+  },
+  {
+   "id": "blue_t2b",
+   "type": "t2b",
+   "team": "blue",
+   "hexes": [
+    "10,26"
+   ]
+  },
+  {
+   "id": "blue_t3",
+   "type": "t3",
+   "team": "blue",
+   "hexes": [
+    "10,19"
+   ],
+   "kind": "production_heavy"
+  },
+  {
+   "id": "red_t1",
+   "type": "t1",
+   "team": "red",
+   "hexes": [
+    "40,30"
+   ]
+  },
+  {
+   "id": "red_t2a",
+   "type": "t2a",
+   "team": "red",
+   "hexes": [
+    "40,26"
+   ]
+  },
+  {
+   "id": "red_t2b",
+   "type": "t2b",
+   "team": "red",
+   "hexes": [
+    "38,31"
+   ]
+  },
+  {
+   "id": "red_t3",
+   "type": "t3",
+   "team": "red",
+   "hexes": [
+    "38,25"
+   ],
+   "kind": "production_heavy"
   }
  ],
  "points": [

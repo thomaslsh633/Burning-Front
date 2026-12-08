@@ -8,6 +8,7 @@ import { createMatch } from '../../src/logic/state/index.js';
 import { hexAt, structureAt } from '../../src/logic/terrain/index.js';
 import { reachable } from '../../src/logic/movement/index.js';
 import { refreshUnit } from '../../src/logic/turn/index.js';
+import { slotBuilding } from '../../src/logic/economy/index.js';
 import { gameData } from '../helpers/game-data.js';
 import { repo, tempRoot, writeJson } from '../helpers/temp-root.js';
 
@@ -23,6 +24,18 @@ test('legacy conversion: rows per layer, buildings grouped into structures, text
   assert.equal(text.ko['map.skirmish.point.cp_0'], '중앙 교차로');
   assert.ok(!JSON.stringify(def).match(/[가-힣]/), 'no Korean text in the map file');
   assert.deepEqual([...new Set(def.placements.map(p => p.sbps))].sort(), ['grenadier_ger', 'riflemen_us']);
+  assert.deepEqual([...new Set(def.production.map(b => b.type))].sort(), ['t1', 't2a', 't2b', 't3'], 'v214 buildings become tier sites; doctrine buildings are dropped');
+});
+
+test('every map\'s tier sites give every faction a real building to build (no v214 building types left)', () => {
+  const data = gameData();
+  for (const [id, m] of Object.entries(data.maps)) {
+    assert.ok(m.production.some(b => b.team === 'blue') && m.production.some(b => b.team === 'red'), `${id}: tier sites on both sides`);
+    for (const b of m.production) for (const f of Object.keys(data.rules.production.factions)) {
+      const building = slotBuilding(data, f, b.type);
+      assert.ok(building && data.rules.production.factions[f].buildings[building]?.build, `${id} ${b.id} (${b.type}): ${f} has a building to build`);
+    }
+  }
 });
 
 test('the repo maps compile through the build step with no errors', () => {

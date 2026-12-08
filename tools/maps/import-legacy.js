@@ -1,6 +1,6 @@
 // Converts the v214 maps (data/legacy-snapshot/maps) into map definitions (data/maps/<id>/map.json, docs/map-design.md §3).
 // Display text leaves the map: point and map names go to data/i18n (only keys that are missing; Hangul → ko, Latin → en).
-// Building hexes become structures (connected groups, kind by size); HQs keep their team; production buildings are kept
+// Building hexes become structures (connected groups, kind by size); HQs keep their team; production buildings become tier sites (SLOT)
 // for the economy; legacy units become placements when their CoH3 squad is imported, else they are listed in the report.
 //
 // usage: node tools/maps/import-legacy.js   → data/maps/{skirmish,faymonville}/map.json, reports/maps/legacy-import.md
@@ -11,6 +11,8 @@ import { key, fromKey, neighbours, inside, distance } from '../../src/logic/hex/
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = rel => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+// v214 building types → tier slots (data/rules/production.json); doctrine buildings (doc_*) have no slot and are dropped
+const SLOT = { barracks: 't1', support_center: 't2a', air_coy: 't2a', motor_pool: 't2b', tank_depot: 't3' };
 
 export const GROUND_CODES = { plains: '.', road: '=', cobblestone: '+', field: ',', shallow_water: '~', deep_water: 'W', snow: '*', ice: 'i', desert: 'd' };
 export const OBJECT_CODES = { forest: 'f', forest_dense: 'F', forest_light: 'l', bush: 'b', crater: 'c', rubble: 'r', trench: 't', rock: 'R', dune: 'D', debris: 'x', tank_trap: 'T' };
@@ -69,7 +71,7 @@ export function convert(legacy, sbpsOf, importedSquads) {
   for (const b of legacy.buildings) {
     const hexes = (b.cells || [[b.c, b.r]]).map(([c, r]) => `${c},${r}`);
     if (b.type === 'hq') def.structures.push({ id: b.id, kind: 'hq', hexes, team: b.team });
-    else def.production.push({ id: b.id, type: b.type, team: b.team, hexes });
+    else if (SLOT[b.type]) def.production.push({ id: b.id, type: SLOT[b.type], team: b.team, hexes, ...(SLOT[b.type] === 't3' ? { kind: 'production_heavy' } : {}) });
   }
   groups(buildingHexes.filter(k => !hqHexes.has(k))).forEach((g, i) => {
     def.structures.push({ id: `building_${i + 1}`, kind: g.length === 1 ? 'house_small' : g.length === 2 ? 'house' : 'house_large', hexes: g });

@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-08 (legacy maps get tier sites)
+- **Done:** skirmish: v214 buildings → tier sites (barracks t1, support_center t2a, motor_pool t2b, tank_depot t3 heavy;
+  doc_inf / doc_mech / doc_air dropped), still symmetric. faymonville: tier sites t1 / t2a / t2b / t3 on open plains in
+  each deploy zone (blue 8,19 · 8,26 · 10,26 · 10,19; red 40,30 · 40,26 · 38,31 · 38,25). Map schema: production `type`
+  is a tier-slot enum. Legacy converter maps v214 types the same way. Test: every map's sites give every faction a
+  buildable building. AI vs AI, 40 turns, both maps × 2 pairings: tier units fielded, no errors or invariant failures.
+- **Next:** D6 (paused) or the portrait review — both wait on the user.
+
 ## 2026-12-07 (map kinds, user)
 - **Done:** map `meta.kind` (`balanced` | `historical`, required in the schema). Compiled maps and
   `data/generated/maps/index.json` carry it. Build: a balanced map must pass `mapSymmetry` (error); point fairness only for

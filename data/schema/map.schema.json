@@ -68,7 +68,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "type": { "type": "string" }, "team": { "$ref": "#/$defs/Team" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" } },
+        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "type": { "enum": ["t1", "t2", "t2a", "t2b", "t3", "t3a", "t3b"], "description": "the tier slot; each faction's building for it is in data/rules/production.json slots" }, "team": { "$ref": "#/$defs/Team" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" } },
           "kind": { "enum": ["production", "production_heavy"] } },
         "additionalProperties": false,
         "required": ["id", "type", "team", "hexes"]

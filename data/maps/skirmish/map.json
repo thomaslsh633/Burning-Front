@@ -1,5 +1,5 @@
 {
- "about": "Converted from the v214 map \"skirmish\" by tools/maps/import-legacy.js; edit freely. Made 180° symmetric from its blue (west) half (2026-12-07): ground, HQ, buildings, deployment, a twin centre for the VP.",
+ "about": "Converted from the v214 map \"skirmish\" by tools/maps/import-legacy.js; edit freely. Made 180° symmetric from its blue (west) half (2026-12-07): ground, HQ, buildings, deployment, a twin centre for the VP. v214 buildings turned into tier sites t1 / t2a / t2b / t3; doctrine buildings dropped (2026-12-08).",
  "meta": {
   "id": "skirmish",
   "kind": "balanced",
@@ -120,7 +120,7 @@
  "production": [
   {
    "id": "b24",
-   "type": "barracks",
+   "type": "t1",
    "team": "blue",
    "hexes": [
     "3,4",
@@ -129,7 +129,7 @@
   },
   {
    "id": "b25",
-   "type": "support_center",
+   "type": "t2a",
    "team": "blue",
    "hexes": [
     "4,6",
@@ -138,7 +138,7 @@
   },
   {
    "id": "b26",
-   "type": "motor_pool",
+   "type": "t2b",
    "team": "blue",
    "hexes": [
     "0,3",
@@ -147,41 +147,18 @@
   },
   {
    "id": "b27",
-   "type": "tank_depot",
+   "type": "t3",
    "team": "blue",
    "hexes": [
     "1,8",
     "2,8",
     "1,9"
-   ]
-  },
-  {
-   "id": "b28",
-   "type": "doc_inf",
-   "team": "blue",
-   "hexes": [
-    "3,9"
-   ]
-  },
-  {
-   "id": "b29",
-   "type": "doc_mech",
-   "team": "blue",
-   "hexes": [
-    "0,10"
-   ]
-  },
-  {
-   "id": "b30",
-   "type": "doc_air",
-   "team": "blue",
-   "hexes": [
-    "3,2"
-   ]
+   ],
+   "kind": "production_heavy"
   },
   {
    "id": "b24_red",
-   "type": "barracks",
+   "type": "t1",
    "team": "red",
    "hexes": [
     "18,9",
@@ -190,7 +167,7 @@
   },
   {
    "id": "b25_red",
-   "type": "support_center",
+   "type": "t2a",
    "team": "red",
    "hexes": [
     "17,7",
@@ -199,7 +176,7 @@
   },
   {
    "id": "b26_red",
-   "type": "motor_pool",
+   "type": "t2b",
    "team": "red",
    "hexes": [
     "21,10",
@@ -208,37 +185,14 @@
   },
   {
    "id": "b27_red",
-   "type": "tank_depot",
+   "type": "t3",
    "team": "red",
    "hexes": [
     "20,5",
     "19,5",
     "20,4"
-   ]
-  },
-  {
-   "id": "b28_red",
-   "type": "doc_inf",
-   "team": "red",
-   "hexes": [
-    "18,4"
-   ]
-  },
-  {
-   "id": "b29_red",
-   "type": "doc_mech",
-   "team": "red",
-   "hexes": [
-    "21,3"
-   ]
-  },
-  {
-   "id": "b30_red",
-   "type": "doc_air",
-   "team": "red",
-   "hexes": [
-    "18,11"
-   ]
+   ],
+   "kind": "production_heavy"
   }
  ],
  "points": [
