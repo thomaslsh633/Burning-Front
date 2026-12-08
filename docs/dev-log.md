@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-08 (D6: fire-rate cooldown, barrage firing time)
+- **Done:** fire-rate formula counts the last cooldown (81 mm 2 → 1 shell a turn); barrages count their firing time
+  (3 → 2 shells); ability numbers read in either key order (German 81 mm barrage imported). Self-play: British 81, AK 57,
+  Wehrmacht 53, US 10 % — the US AI stopped buying its mortar (power table ignores reach).
+- **Next:** credit reach in the AI's power table, or a buy rule for support weapons (user choice).
+
 ## 2026-12-08 (D6: scatter shells hurt by blast)
 - **Done:** importer `direct_share` (CoH3 accuracy ÷ hex-landing chance) on scatter weapons and abilities; combat and
   preview: a landed shell on a squad is a full hit only at that share, else blast to the member cap (tests in

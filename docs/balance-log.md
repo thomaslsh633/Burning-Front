@@ -134,6 +134,13 @@ the second-side bonus or that map (options 4 and 6).
 After the fire-rate fix alone (192 matches): US 49 %, British 76 %, Wehrmacht 24 %, Afrikakorps 51 %; first mover 45 %
 (mirrors 48 %); British mortar still 4.7, leIG 9.9 — the barrage, not normal fire, carried them.
 
+After the barrage fix (192 matches): British 81 %, Afrikakorps 57 %, Wehrmacht 53 %, US 10 %; first mover 52 % (mirrors
+48 %); 9 of 32 pairings with one winner on every seed. Mortars trade 4.0–4.9 (Wehrmacht 1.9 → 4.05 with its barrage),
+leIG 9.9 → 5.7. Not kept as a balance result: every 81 mm mortar now has power 49 (US was 74 on its overstated barrage),
+which ranks it under the US Scouts, Pathfinders and .30 cal per price, so the US AI stopped buying it (91 → 28 matches)
+and lost the unit that carried it. The power table's life duels have the references shoot from their own range, so
+reach (mortars 10 hexes, rifles 6) earns nothing; in play mortars take the least damage per cost of any squad.
+
 ## 2026-12-08 — D6: scatter shells hurt squads by blast (mortar dominance, user)
 
 | Change | Where | Reason | Evidence |
