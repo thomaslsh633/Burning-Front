@@ -53,9 +53,9 @@
      "max": 10
     },
     "shots_per_turn": {
-     "near": 2,
-     "mid": 2,
-     "far": 2
+     "near": 1,
+     "mid": 1,
+     "far": 1
     },
     "damage_per_shot": {
      "near": 100,
@@ -63,9 +63,9 @@
      "far": 100
     },
     "accuracy_scale": {
-     "near": 0.89,
-     "mid": 0.89,
-     "far": 0.89
+     "near": 0.58,
+     "mid": 0.58,
+     "far": 0.58
     },
     "arc_deg": 0,
     "vs_cover": {

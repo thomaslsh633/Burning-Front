@@ -62,9 +62,9 @@
      "far": 120
     },
     "accuracy_scale": {
-     "near": 0.72,
-     "mid": 0.72,
-     "far": 0.72
+     "near": 0.68,
+     "mid": 0.68,
+     "far": 0.68
     },
     "arc_deg": 60,
     "vs_cover": {

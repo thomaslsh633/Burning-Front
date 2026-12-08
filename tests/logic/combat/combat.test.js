@@ -111,9 +111,9 @@ test('mortar: indirect shells splash the squad; ammo per shell', () => {
   for (let seed = 0; seed < 50; seed++) {
     const r = combat.resolveAttack(state, data, 'u1', 'u2', createRng(seed));
     if (hp(r.state.units.u2) < hp(state.units.u2)) hurt++;
-    assert.equal(r.state.units.u1.ammo, state.units.u1.ammo - 2, '2 shells');
+    assert.equal(r.state.units.u1.ammo, state.units.u1.ammo - data.units.weapon['81mm_mortar_us'].attack.shots_per_turn.mid, 'one per shell');
   }
-  assert.ok(hurt > 10);
+  assert.ok(hurt > 5);
 });
 
 test('mortar shells (CoH3 accuracy 0) land among a squad and hurt it by blast only; the preview counts the same', () => {

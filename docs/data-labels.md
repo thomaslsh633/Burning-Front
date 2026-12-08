@@ -115,7 +115,7 @@ Implemented in `tools/import-coh3/fire-rate.js` (tested), settings in `data/bala
 full result for all 878 weapons in `reports/fire-rate.md`.
 
 - One CoH3 magazine: `n = frequency + 1` shots (a burst counts every bullet);
-  `time = n × (aim × aim multiplier + wind-up + wind-down + burst) + (n − 1) × cooldown + reload`, per band;
+  `time = n × (aim × aim multiplier + wind-up + wind-down + burst) + (n − 1) × cooldown + max(reload, cooldown)`, per band;
   `raw = shots per magazine / time × 6 s`. Ready-aim time is not counted (sustained rate).
 - Expected damage per turn stays the CoH3 rate in every rule:
 

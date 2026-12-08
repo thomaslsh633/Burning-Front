@@ -128,9 +128,9 @@
      "far": 1
     },
     "damage_per_shot": {
-     "near": 163,
-     "mid": 155,
-     "far": 155
+     "near": 140,
+     "mid": 133,
+     "far": 133
     },
     "arc_deg": 120,
     "vs_cover": {

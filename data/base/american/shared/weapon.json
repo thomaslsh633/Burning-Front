@@ -1841,16 +1841,16 @@
      "max": 6
     },
     "shots_per_turn": {
-     "near": 115,
-     "mid": 48,
-     "far": 13
+     "near": 29,
+     "mid": 12,
+     "far": 3
     },
     "damage_per_shot": {
-     "near": 1,
-     "mid": 1,
-     "far": 1
+     "near": 4,
+     "mid": 4,
+     "far": 4
     },
-    "shot_multiplier": 4.5,
+    "shot_multiplier": 1.13,
     "arc_deg": 180,
     "vs_cover": {
      "light": {
@@ -1938,9 +1938,9 @@
      "max": 4
     },
     "shots_per_turn": {
-     "near": 17,
-     "mid": 17,
-     "far": 17
+     "near": 15,
+     "mid": 15,
+     "far": 15
     },
     "damage_per_shot": {
      "near": 2,

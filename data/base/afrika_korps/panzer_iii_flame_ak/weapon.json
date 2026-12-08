@@ -42,9 +42,9 @@
      "max": 5
     },
     "shots_per_turn": {
-     "near": 30,
-     "mid": 30,
-     "far": 30
+     "near": 29,
+     "mid": 29,
+     "far": 29
     },
     "damage_per_shot": {
      "near": 3,

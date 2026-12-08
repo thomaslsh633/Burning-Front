@@ -29,6 +29,13 @@ test('magazine time follows the CoH3 cycle: shots, cooldowns between them, one r
   assert.ok(Math.abs(rawShots(bag(), 'near', 6) - 10 / 15.5625 * 6) < 1e-9);
 });
 
+test('the last shot waits out its cooldown when the reload is shorter (81 mm mortar: no reload, 7 s cooldown)', () => {
+  const mortar = bag({ aim: { fire_aim_time: { min: 0, max: 0 }, aim_time_multiplier: one }, fire: { wind_up: 1, wind_down: 2 },
+    cooldown: { duration: { min: 7, max: 7 }, duration_multiplier: one },
+    reload: { duration: { min: 0, max: 0 }, duration_multiplier: one, frequency: { min: 0, max: 0 } } });
+  assert.equal(magazineTime(mortar, 'mid').time, 10);
+});
+
 test('bursts count every bullet', () => {
   const mg = bag({ burst: { can_burst: 'True', duration: { min: 4, max: 5 }, rate_of_fire: { min: 8, max: 8 }, duration_multiplier: one, rate_of_fire_multiplier: one },
     reload: { duration: { min: 6, max: 6.5 }, duration_multiplier: one, frequency: { min: 0, max: 0 } } });

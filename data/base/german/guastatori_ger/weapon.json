@@ -28,16 +28,16 @@
      "max": 6
     },
     "shots_per_turn": {
-     "near": 118,
-     "mid": 54,
-     "far": 13
+     "near": 29,
+     "mid": 13,
+     "far": 3
     },
     "damage_per_shot": {
-     "near": 1,
-     "mid": 1,
-     "far": 1
+     "near": 4,
+     "mid": 4,
+     "far": 4
     },
-    "shot_multiplier": 5,
+    "shot_multiplier": 1.25,
     "arc_deg": 120,
     "vs_cover": {
      "light": {

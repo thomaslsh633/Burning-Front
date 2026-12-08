@@ -1,7 +1,8 @@
 // Fire rate: CoH3 weapon timings → whole shots per turn per range band (docs/data-labels.md §2.2).
 //
 // One CoH3 "magazine": n = frequency + 1 shots (a burst counts every bullet);
-// time = n × (aim × aim multiplier + wind-up + wind-down + burst duration) + (n − 1) × cooldown + reload.
+// time = n × (aim × aim multiplier + wind-up + wind-down + burst duration) + (n − 1) × cooldown + max(reload, cooldown)
+// (the last shot waits out its cooldown too: the 81 mm mortar has no reload and a 7 s cooldown, 2026-12-08).
 // raw = shots in a magazine / magazine time × fire window (6 s). Ready-aim time is not counted (sustained rate).
 //
 // Rules (groups in data/balance/fire-rate.json):
@@ -30,7 +31,7 @@ export function magazineTime(bag, band) {
   const cooldown = avg(bag.cooldown?.duration) * mult(bag.cooldown?.duration_multiplier, band);
   const reload = avg(bag.reload?.duration) * mult(bag.reload?.duration_multiplier, band);
   const bullets = isTrue(bag.burst?.can_burst) ? burst * avg(bag.burst.rate_of_fire) * mult(bag.burst.rate_of_fire_multiplier, band) : 1;
-  return { shots: n * bullets, time: n * perShot + (n - 1) * cooldown + reload };
+  return { shots: n * bullets, time: n * perShot + (n - 1) * cooldown + Math.max(reload, cooldown) };   // the last shot waits out its cooldown too when the reload is shorter (81 mm mortar: no reload, 7 s cooldown)
 }
 
 export function rawShots(bag, band, windowSeconds) {

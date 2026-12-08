@@ -86,7 +86,8 @@ export function previewAttack(state, data, attackerId, targetId, use = null) {
     const blastHp = blast ? m.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m) * cap / living.length : 0;   // per member, per blast
     for (const i of living) {
       const e = data.units.ebps[tgt.members[i].ebps], h = hitOn(m, w, e, face);
-      const per = m.shots * memberHit(m, e) * ((1 - blast) * (h.pen * h.dmg + (1 - h.pen) * h.deflect) / living.length + blast * blastHp);
+      const hit = memberHit(m, e), nearMiss = blast ? (1 - hit) * blastHp * c.aoe.miss_splash : 0;   // a shell off the hex splashes at half
+      const per = m.shots * (hit * ((1 - blast) * (h.pen * h.dmg + (1 - h.pen) * h.deflect) / living.length + blast * blastHp) + nearMiss);
       loss[i] += per; expected += per;
     }
     suppression += m.shots * m.suppressionPerShot;

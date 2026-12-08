@@ -326,13 +326,13 @@ Confirmed 2026-11-25 (rewrite):
 - Unit state: every unit is in one state on each of six axes (action, stance, location, morale, lifecycle, visibility);
   behaviour comes from these state machines (`docs/unit-state.md`). Critical conditions are a set on an active vehicle.
 - Fire rate (replaces the §1 fraction carry-over): the CoH3 rate per range band comes from CoH3 timings (aim, wind-up / down,
-  burst, cooldown, reload) over a 6 s fire window; the game uses whole shots, and expected damage per turn stays the CoH3 rate:
+  burst, cooldown, reload; the last shot of a magazine waits max(reload, cooldown), 2026-12-08) over a 6 s fire window; the game uses whole shots, and expected damage per turn stays the CoH3 rate:
   · small arms (volley): whole damage per shot (≥ CoH3 damage ÷ 6) and whole shots, the largest damage that keeps every
     band within 5 % where possible; suppression per shot scaled the same way (Kar98k: 5 / 4 / 4 shots at 5);
   · tank guns, AT guns, infantry AT (and small arms slower than one shot per turn): one shot per turn, damage × rate
     (Sherman 75 mm 120 → 125);
   · artillery (mortars, howitzers, heavy artillery): CoH3 damage per shell kept; rate rounded up as shells per turn or
-    reload turns, accuracy × (CoH3 rate ÷ game rate) (81 mm: 2 shells, accuracy ×0.89; 105 mm: 1 shell every 2 turns,
+    reload turns, accuracy × (CoH3 rate ÷ game rate) (81 mm: 1 shell, accuracy ×0.58 — its 7 s cooldown counted since 2026-12-08; 105 mm: 1 shell every 2 turns,
     accuracy ×0.83); further balance through reload, scatter and accuracy overrides. Artillery too slow for normal fire is
     fired by abilities only;
   · grenades and mines: one shot per use at CoH3 damage. Settings: `data/balance/fire-rate.json`.

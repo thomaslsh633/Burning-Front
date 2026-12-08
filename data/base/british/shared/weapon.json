@@ -1617,9 +1617,9 @@
      "far": 1
     },
     "damage_per_shot": {
-     "near": 163,
-     "mid": 155,
-     "far": 155
+     "near": 140,
+     "mid": 133,
+     "far": 133
     },
     "arc_deg": 120,
     "vs_cover": {
@@ -1838,16 +1838,16 @@
      "max": 6
     },
     "shots_per_turn": {
-     "near": 33,
-     "mid": 15,
-     "far": 6
+     "near": 42,
+     "mid": 19,
+     "far": 7
     },
     "damage_per_shot": {
-     "near": 5,
-     "mid": 5,
-     "far": 5
+     "near": 4,
+     "mid": 4,
+     "far": 4
     },
-    "shot_multiplier": 1.05,
+    "shot_multiplier": 1.31,
     "arc_deg": 120,
     "vs_cover": {
      "light": {
@@ -2890,9 +2890,9 @@
      "max": 5
     },
     "shots_per_turn": {
-     "near": 35,
-     "mid": 35,
-     "far": 35
+     "near": 33,
+     "mid": 33,
+     "far": 33
     },
     "damage_per_shot": {
      "near": 4,
@@ -3128,9 +3128,9 @@
      "max": 10
     },
     "shots_per_turn": {
-     "near": 2,
-     "mid": 2,
-     "far": 2
+     "near": 1,
+     "mid": 1,
+     "far": 1
     },
     "damage_per_shot": {
      "near": 100,
@@ -3138,9 +3138,9 @@
      "far": 100
     },
     "accuracy_scale": {
-     "near": 0.89,
-     "mid": 0.89,
-     "far": 0.89
+     "near": 0.58,
+     "mid": 0.58,
+     "far": 0.58
     },
     "arc_deg": 360,
     "vs_cover": {
@@ -3413,6 +3413,11 @@
      "near": 100,
      "mid": 100,
      "far": 100
+    },
+    "accuracy_scale": {
+     "near": 0.83,
+     "mid": 0.83,
+     "far": 0.83
     },
     "arc_deg": 360,
     "vs_cover": {
@@ -4752,14 +4757,19 @@
      "max": 6
     },
     "shots_per_turn": {
-     "near": 3,
-     "mid": 3,
-     "far": 3
+     "near": 1,
+     "mid": 1,
+     "far": 1
     },
     "damage_per_shot": {
      "near": 100,
      "mid": 100,
      "far": 100
+    },
+    "accuracy_scale": {
+     "near": 0.4,
+     "mid": 0.4,
+     "far": 0.4
     },
     "arc_deg": 0,
     "vs_cover": {
