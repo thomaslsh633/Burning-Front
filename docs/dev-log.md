@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-08 (D6 resumed: baseline, AI opening)
+- **Done:** baseline 192 matches (British 72, AK 61, US 56, Wehrmacht 11 %). Plan step 2: `opening_line` (ai.json) — the AI
+  buys a line squad first in capture mode (test in `tests/logic/ai`). Result: British 76, AK 55, US 52, Wehrmacht 17 %;
+  first mover 43 %. Mirror matches go all one way per faction: the seeds barely vary a match (`docs/balance-log.md`).
+- **Next:** seeded variety in the AI's buys so self-play samples many openings; then re-measure.
+
 ## 2026-12-08 (legacy maps get tier sites)
 - **Done:** skirmish: v214 buildings → tier sites (barracks t1, support_center t2a, motor_pool t2b, tank_depot t3 heavy;
   doc_inf / doc_mech / doc_air dropped), still symmetric. faymonville: tier sites t1 / t2a / t2b / t3 on open plains in

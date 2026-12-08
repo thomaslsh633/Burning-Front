@@ -95,3 +95,16 @@ Three factions within 56–74 %; the Wehrmacht is last in every variant (7–15 
 Not re-run: self-play (D6 paused). Brummbär, AVRE and StuG III short stay at 1.0: their CoH3 scatter is tighter than a hex,
 so every shell lands on it under either model.
 
+## 2026-12-08 — D6 resumed (user): baseline, AI opening (plan step 2)
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Baseline after the scatter-accuracy rule and the map work (no AI change) | — | D6 paused since 2026-12-03 | 192 matches: British 72 %, Afrikakorps 61 %, US 56 %, Wehrmacht 11 %; first mover 57 % (mirrors 63 %) |
+| AI opening: in capture mode, until the side has `opening_line` (1) line squads — infantry that captures, not an engineer — it buys only those (a builder still first) | `logic/ai` production, `ai.json` production.opening_line | the Wehrmacht opened Pioneers → MG 42 (turn 4–5) → mortar → Grenadiers on turn 13–17 and lost the point race; British opened Vickers + mortar | Grenadiers on turn 3; 192 matches: British 76 %, US 52 %, Afrikakorps 55 %, Wehrmacht 17 %; MG 42 exchange 0.56 → 0.95; first mover 43 % (mirrors 29 %) |
+
+Kept: the Wehrmacht's first gain since 2026-12-03 and the three others closer (52–76 %). The swing in first-move results shows
+how little the seeds vary a match: per faction the 12 mirror matches went all one way (British 11/12 → 1/12, Afrikakorps
+12/12 → 0/12). Each pairing plays almost one opening, so a small AI change flips whole rows; win rates measure that one
+opening, not the factions. Next: let the AI vary its opening by the match seed (pick among near-best buys), so self-play
+samples many openings, then measure again.
+
