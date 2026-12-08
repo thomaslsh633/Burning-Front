@@ -53,8 +53,8 @@
   },
   "halftrack_250_mortar_ak": {
    "fire": {
-    "infantry": 21.46,
-    "armour": 6.69
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 3.71,
@@ -383,8 +383,8 @@
   },
   "howitzer_cannone_da_105_ak": {
    "fire": {
-    "infantry": 6.78,
-    "armour": 7.5
+    "infantry": 5.14,
+    "armour": 6.86
    },
    "life": {
     "infantry": 20.29,
@@ -393,8 +393,8 @@
   },
   "leig_75mm_ak": {
    "fire": {
-    "infantry": 104.5,
-    "armour": 46.88
+    "infantry": 67.99,
+    "armour": 30.88
    },
    "life": {
     "infantry": 20.52,
@@ -403,8 +403,8 @@
   },
   "mortar_team_ak": {
    "fire": {
-    "infantry": 21.46,
-    "armour": 6.69
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -443,7 +443,7 @@
   },
   "halftrack_75mm_us": {
    "fire": {
-    "infantry": 12.58,
+    "infantry": 11.62,
     "armour": 75.94
    },
    "life": {
@@ -513,8 +513,8 @@
   },
   "priest_us": {
    "fire": {
-    "infantry": 37.74,
-    "armour": 13.71
+    "infantry": 22.48,
+    "armour": 8.3
    },
    "life": {
     "infantry": 36.05,
@@ -963,8 +963,8 @@
   },
   "mortar_81mm_us": {
    "fire": {
-    "infantry": 74.3,
-    "armour": 29.61
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -973,8 +973,8 @@
   },
   "pack_howitzer_75mm_us": {
    "fire": {
-    "infantry": 130.71,
-    "armour": 59.21
+    "infantry": 67.99,
+    "armour": 31.56
    },
    "life": {
     "infantry": 20.52,
@@ -1463,8 +1463,8 @@
   },
   "mortar_81mm_africa_recrew_uk": {
    "fire": {
-    "infantry": 74.3,
-    "armour": 29.61
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -1473,8 +1473,8 @@
   },
   "mortar_81mm_africa_uk": {
    "fire": {
-    "infantry": 74.3,
-    "armour": 29.61
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -1483,8 +1483,8 @@
   },
   "mortar_81mm_recrew_uk": {
    "fire": {
-    "infantry": 74.3,
-    "armour": 29.61
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -1493,8 +1493,8 @@
   },
   "mortar_81mm_uk": {
    "fire": {
-    "infantry": 74.3,
-    "armour": 29.61
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -1503,8 +1503,8 @@
   },
   "mortar_heavy_4_2_africa_uk": {
    "fire": {
-    "infantry": 102.32,
-    "armour": 46.88
+    "infantry": 71.64,
+    "armour": 30.88
    },
    "life": {
     "infantry": 20.52,
@@ -1513,8 +1513,8 @@
   },
   "mortar_heavy_4_2_uk": {
    "fire": {
-    "infantry": 102.32,
-    "armour": 46.88
+    "infantry": 71.64,
+    "armour": 30.88
    },
    "life": {
     "infantry": 20.05,
@@ -1523,8 +1523,8 @@
   },
   "pack_howitzer_75mm_africa_uk": {
    "fire": {
-    "infantry": 130.71,
-    "armour": 59.21
+    "infantry": 67.99,
+    "armour": 31.56
    },
    "life": {
     "infantry": 20.81,
@@ -1533,8 +1533,8 @@
   },
   "pack_howitzer_75mm_uk": {
    "fire": {
-    "infantry": 130.71,
-    "armour": 59.21
+    "infantry": 67.99,
+    "armour": 31.56
    },
    "life": {
     "infantry": 20.52,
@@ -1783,8 +1783,8 @@
   },
   "mortar_81mm_ger": {
    "fire": {
-    "infantry": 21.46,
-    "armour": 6.69
+    "infantry": 49.43,
+    "armour": 13.69
    },
    "life": {
     "infantry": 19.33,
@@ -1853,8 +1853,8 @@
   },
   "halftrack_stummel_ger": {
    "fire": {
-    "infantry": 94.76,
-    "armour": 54.61
+    "infantry": 63.79,
+    "armour": 22.44
    },
    "life": {
     "infantry": 14.24,
