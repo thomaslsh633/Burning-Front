@@ -57,6 +57,11 @@
     "mid": 1,
     "far": 1
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 0,
     "max": 1
@@ -77,6 +82,11 @@
     "near": 1,
     "mid": 1,
     "far": 1
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 0,

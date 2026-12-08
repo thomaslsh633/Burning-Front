@@ -10,6 +10,11 @@
     "mid": 1,
     "far": 1
    },
+   "direct_share": {
+    "near": 0.05,
+    "mid": 0.04,
+    "far": 0.03
+   },
    "range_hex": {
     "min": 0,
     "max": 7

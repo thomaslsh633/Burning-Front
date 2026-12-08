@@ -3316,6 +3316,11 @@
         "mid": 1,
         "far": 1
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 0,
         "max": 5
@@ -6218,6 +6223,11 @@
         "mid": 0.88,
         "far": 0.24
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -6347,6 +6357,11 @@
         "near": 1,
         "mid": 0.7,
         "far": 0.18
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -6483,6 +6498,11 @@
         "near": 1,
         "mid": 0.78,
         "far": 0.08
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -6622,6 +6642,11 @@
         "mid": 1,
         "far": 0.07
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 12
@@ -6747,6 +6772,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.12
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 5,
@@ -6884,6 +6914,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.06
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -7028,6 +7063,11 @@
         "near": 1,
         "mid": 0.88,
         "far": 0.24
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -14522,6 +14562,11 @@
        "mid": 0.67,
        "far": 0.05
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 12
@@ -14539,6 +14584,11 @@
        "near": 0.89,
        "mid": 0.89,
        "far": 0.05
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -14601,6 +14651,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -14671,6 +14726,11 @@
        "mid": 0.78,
        "far": 0.08
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -14730,6 +14790,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -23706,6 +23771,11 @@
         "mid": 0.87,
         "far": 0.64
        },
+       "direct_share": {
+        "near": 0.8,
+        "mid": 0.63,
+        "far": 0.47
+       },
        "range_hex": {
         "min": 0,
         "max": 10
@@ -23833,6 +23903,11 @@
         "near": 1,
         "mid": 0.83,
         "far": 0.47
+       },
+       "direct_share": {
+        "near": 0.8,
+        "mid": 0.66,
+        "far": 0.64
        },
        "range_hex": {
         "min": 0,
@@ -23973,6 +24048,11 @@
         "mid": 0.7,
         "far": 0.16
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -24100,6 +24180,11 @@
         "mid": 1,
         "far": 1
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 0,
         "max": 9
@@ -24220,6 +24305,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.13
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 0,
@@ -24342,6 +24432,11 @@
         "near": 0.7,
         "mid": 0.58,
         "far": 0.16
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 0,
@@ -24472,6 +24567,11 @@
         "near": 1,
         "mid": 1,
         "far": 1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 0,
@@ -25436,6 +25536,11 @@
         "mid": 0.88,
         "far": 0.24
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -25571,6 +25676,11 @@
         "mid": 1,
         "far": 0.43
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -25700,6 +25810,11 @@
         "near": 1,
         "mid": 0.66,
         "far": 0.22
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -25836,6 +25951,11 @@
         "mid": 1,
         "far": 0.12
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -25963,6 +26083,11 @@
         "mid": 1,
         "far": 0.07
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -26086,6 +26211,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.13
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -26218,6 +26348,11 @@
         "mid": 1,
         "far": 0.2
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -26342,6 +26477,11 @@
         "mid": 1,
         "far": 0.04
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 14
@@ -26463,6 +26603,11 @@
         "mid": 1,
         "far": 0.04
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 14
@@ -26583,6 +26728,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.04
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -26709,6 +26859,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.12
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 5,
@@ -26841,6 +26996,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.04
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -36149,6 +36309,11 @@
        "mid": 0.58,
        "far": 0.43
       },
+      "direct_share": {
+       "near": 0.8,
+       "mid": 0.63,
+       "far": 0.47
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -36166,6 +36331,11 @@
        "near": 0.67,
        "mid": 0.56,
        "far": 0.31
+      },
+      "direct_share": {
+       "near": 0.8,
+       "mid": 0.66,
+       "far": 0.64
       },
       "range_hex": {
        "min": 2,
@@ -36191,6 +36361,11 @@
        "mid": 1,
        "far": 0.53
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 10
@@ -36209,6 +36384,11 @@
        "mid": 1,
        "far": 0.36
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -36226,6 +36406,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.2
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -36251,6 +36436,11 @@
        "mid": 1,
        "far": 0.48
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -36274,6 +36464,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.2
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -36349,6 +36544,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 1
@@ -36369,6 +36569,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 0,
@@ -36441,6 +36646,11 @@
        "mid": 0.58,
        "far": 0.04
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 14
@@ -36458,6 +36668,11 @@
        "near": 0.58,
        "mid": 0.58,
        "far": 0.04
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -36482,6 +36697,11 @@
        "near": 0.58,
        "mid": 0.58,
        "far": 0.04
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -36663,6 +36883,11 @@
        "mid": 0.67,
        "far": 0.3
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 10
@@ -36680,6 +36905,11 @@
        "near": 0.47,
        "mid": 0.39,
        "far": 0.35
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 0,
@@ -36707,6 +36937,11 @@
        "mid": 0.22,
        "far": 0.22
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 6
@@ -36731,6 +36966,11 @@
        "mid": 1,
        "far": 0.06
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 15
@@ -36748,6 +36988,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -36774,6 +37019,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 0,
@@ -45477,6 +45727,11 @@
         "mid": 1,
         "far": 1
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 0,
         "max": 7
@@ -45593,6 +45848,11 @@
         "near": 1,
         "mid": 0.36,
         "far": 0.03
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 0,
@@ -48576,6 +48836,11 @@
         "mid": 1,
         "far": 0.04
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 15
@@ -48708,6 +48973,11 @@
         "mid": 1,
         "far": 0.02
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 15
@@ -48839,6 +49109,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -48976,6 +49251,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.02
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -49117,6 +49397,11 @@
         "near": 0.7,
         "mid": 0.22,
         "far": 0.03
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -49836,6 +50121,11 @@
         "mid": 0.88,
         "far": 0.24
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -49967,6 +50257,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.16
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -50103,6 +50398,11 @@
         "mid": 1,
         "far": 0.43
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -50230,6 +50530,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.06
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -50363,6 +50668,11 @@
         "mid": 1,
         "far": 0.06
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -50490,6 +50800,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.07
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -50622,6 +50937,11 @@
         "near": 1,
         "mid": 0.7,
         "far": 0.16
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -51030,6 +51350,11 @@
         "mid": 0.78,
         "far": 0.08
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -51162,6 +51487,11 @@
         "mid": 0.42,
         "far": 0.09
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -51284,6 +51614,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.09
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -51409,6 +51744,11 @@
         "near": 1,
         "mid": 1,
         "far": 1
+       },
+       "direct_share": {
+        "near": 0.1,
+        "mid": 0.07,
+        "far": 0.05
        },
        "range_hex": {
         "min": 3,
@@ -62367,6 +62707,11 @@
        "mid": 1,
        "far": 0.42
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 8
@@ -62418,6 +62763,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -62520,6 +62870,11 @@
        "mid": 1,
        "far": 0.04
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 15
@@ -62537,6 +62892,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.02
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -62558,6 +62918,11 @@
        "near": 0.33,
        "mid": 0.33,
        "far": 0.11
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -62582,6 +62947,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0.1,
+       "mid": 0.07,
+       "far": 0.05
       },
       "range_hex": {
        "min": 1,
@@ -62654,6 +63024,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 1
@@ -62674,6 +63049,11 @@
        "near": 0.78,
        "mid": 0.78,
        "far": 0.04
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -62803,6 +63183,11 @@
        "mid": 1,
        "far": 0.53
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 10
@@ -62820,6 +63205,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.08
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -62845,6 +63235,11 @@
        "mid": 0.83,
        "far": 0.07
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -62862,6 +63257,11 @@
        "near": 0.83,
        "mid": 0.83,
        "far": 0.07
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -62886,6 +63286,11 @@
        "mid": 0.78,
        "far": 0.08
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 2,
        "max": 10
@@ -62903,6 +63308,11 @@
        "near": 0.83,
        "mid": 0.42,
        "far": 0.09
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -62926,6 +63336,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -62951,6 +63366,11 @@
        "mid": 0.15,
        "far": 0.06
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 14
@@ -62968,6 +63388,11 @@
        "near": 0.86,
        "mid": 0.31,
        "far": 0.8
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,
@@ -63017,6 +63442,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 2
@@ -63037,6 +63467,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 0,
@@ -63085,6 +63520,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0.1,
+       "mid": 0.07,
+       "far": 0.05
+      },
       "range_hex": {
        "min": 1,
        "max": 4
@@ -63110,6 +63550,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -63175,6 +63620,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -69338,6 +69788,11 @@
         "mid": 1,
         "far": 1
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 0,
         "max": 5
@@ -69555,6 +70010,11 @@
         "near": 1,
         "mid": 1,
         "far": 1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 0,
@@ -71282,6 +71742,11 @@
         "mid": 1,
         "far": 1
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 0,
         "max": 6
@@ -71417,6 +71882,11 @@
         "mid": 1,
         "far": 0.12
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 5,
         "max": 15
@@ -71547,6 +72017,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.05
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -71820,6 +72295,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.05
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 3,
@@ -74968,6 +75448,11 @@
         "mid": 1,
         "far": 0.89
        },
+       "direct_share": {
+        "near": 0.05,
+        "mid": 0.04,
+        "far": 0.03
+       },
        "range_hex": {
         "min": 0,
         "max": 7
@@ -75093,6 +75578,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.89
+       },
+       "direct_share": {
+        "near": 0.05,
+        "mid": 0.04,
+        "far": 0.03
        },
        "range_hex": {
         "min": 0,
@@ -75225,6 +75715,11 @@
         "near": 1,
         "mid": 0.7,
         "far": 0.18
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -75552,6 +76047,11 @@
         "mid": 0.88,
         "far": 0.24
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 3,
         "max": 10
@@ -75680,6 +76180,11 @@
         "mid": 0.66,
         "far": 0.21
        },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
        "range_hex": {
         "min": 2,
         "max": 10
@@ -75807,6 +76312,11 @@
         "near": 1,
         "mid": 1,
         "far": 0.12
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
        },
        "range_hex": {
         "min": 2,
@@ -84341,6 +84851,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0.05,
+       "mid": 0.04,
+       "far": 0.03
+      },
       "range_hex": {
        "min": 0,
        "max": 7
@@ -84358,6 +84873,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 4,
@@ -84395,6 +84915,11 @@
        "mid": 0.67,
        "far": 0.04
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 3,
        "max": 14
@@ -84412,6 +84937,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -84481,6 +85011,11 @@
        "near": 1,
        "mid": 1,
        "far": 0.33
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 2,
@@ -84621,6 +85156,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 1
@@ -84750,6 +85290,11 @@
        "mid": 1,
        "far": 1
       },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
       "range_hex": {
        "min": 0,
        "max": 3
@@ -84769,6 +85314,11 @@
        "near": 1,
        "mid": 1,
        "far": 1
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
       },
       "range_hex": {
        "min": 3,

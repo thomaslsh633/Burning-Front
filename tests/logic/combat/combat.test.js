@@ -116,6 +116,17 @@ test('mortar: indirect shells splash the squad; ammo per shell', () => {
   assert.ok(hurt > 10);
 });
 
+test('mortar shells (CoH3 accuracy 0) land among a squad and hurt it by blast only; the preview counts the same', () => {
+  const { state, data } = testMatch([blue('mortar_81mm_us', H(1, 5), { stance: 'EMPLACED' }), red('grenadier_ger', H(6, 5))]);
+  const w = data.units.weapon['81mm_mortar_us'], blast = Math.round(w.attack.damage_per_shot.mid * combat.splashFactor(w.aoe, data.balance.combat.aoe.squad_spread_m));
+  let worst = 0, total = 0;
+  for (let seed = 0; seed < 50; seed++) for (const e of combat.resolveAttack(state, data, 'u1', 'u2', createRng(seed)).events)
+    if (e.type === 'Damaged') { worst = Math.max(worst, e.amount); total += e.amount; }
+  assert.ok(worst > 0 && worst <= blast, `no shell deals its full ${w.damage} to one man (worst ${worst}, blast ${blast})`);
+  const expected = combat.previewAttack(state, data, 'u1', 'u2').hpLoss.reduce((a, x) => a + x, 0);
+  assert.ok(Math.abs(total / 50 - expected) < expected * 0.35, `preview ${expected} ≈ mean ${total / 50}`);
+});
+
 test('a crew without its towed gun fights with its own small arms', () => {
   const { state, data } = testMatch([blue('at_gun_57mm_us', H(2, 2))]);
   const crewOnly = tweak(state, 'u1', { members: state.units.u1.members.filter(m => m.ebps !== 'tw_at_gun_57mm_us') });

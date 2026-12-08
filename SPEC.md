@@ -198,6 +198,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Raw HE rule: a direct hit lands on one man (at most his HP), the falloff splashes the others up to the member cap; a miss splashes half.
   Accuracy (one rule for every weapon that hits by scatter, 2026-12-07) = CoH3 accuracy a + (1 − a) × the chance a missed
   shell still lands on the target hex (scatter ellipse at each band's distance); CoH3 artillery mostly has a = 0.
+  Of the shells that land on a squad's hex only the share a ÷ that accuracy (weapon `attack.direct_share`) strikes a man
+  for full damage; the rest land among the squad and hurt up to the CoH3 member cap by blast (falloff at the 2.5 m spread)
+  only — a mortar shell no longer kills a man outright (2026-12-08, D6). Vehicles take whatever lands on their hex.
   Turn values — shells per attack / reload own turns / member cap: 81 mm 1/0/4 · 75 mm pack 1/0/4 · Scott 1/0/3 · 105 mm 1/1/4 · Priest 1/1/4 ·
   Whizbang 2/1/4 · 150 mm sFH 18 and Hummel 1/1/5 · Wespe 1/1/4 · 210 mm 1/2/3 · Nebelwerfer 2/2/5. A reloading unit cannot fire or return fire.
 - 105 mm concentrated barrage ability: 6 shells (CoH3 HE barrage), cooldown 4 turns (v214).

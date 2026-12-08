@@ -82,9 +82,11 @@ export function previewAttack(state, data, attackerId, targetId, use = null) {
     const m = volleyModel(state, data, att, w, tgt);
     const living = tgt.members.map((x, i) => i).filter(i => alive(tgt.members[i]));
     let expected = 0;
+    const blast = blastShare(w, tgt, m.band), cap = w.weapon.aoe ? Math.min(splashCap(w.weapon.aoe), living.length) : 0;
+    const blastHp = blast ? m.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m) * cap / living.length : 0;   // per member, per blast
     for (const i of living) {
       const e = data.units.ebps[tgt.members[i].ebps], h = hitOn(m, w, e, face);
-      const per = (m.shots / living.length) * memberHit(m, e) * (h.pen * h.dmg + (1 - h.pen) * h.deflect);
+      const per = m.shots * memberHit(m, e) * ((1 - blast) * (h.pen * h.dmg + (1 - h.pen) * h.deflect) / living.length + blast * blastHp);
       loss[i] += per; expected += per;
     }
     suppression += m.shots * m.suppressionPerShot;
@@ -105,6 +107,11 @@ function damageMember(unit, i, amount, events) {
   if (members[i].hp === 0) events.push(ev('ModelKilled', { unit: unit.id, member: i }));
   return { ...unit, members };
 }
+
+/** Blast share of a landed shell: weapons that hit by scatter land most shells among a squad, not on the aimed model
+ *  (attack.direct_share, CoH3 accuracy ÷ landing chance); vehicles are struck by whatever lands on their hex. */
+const blastShare = (w, unit, b) => (w.weapon.aoe && w.weapon.attack.direct_share && !isVehicle(unit) ? 1 - w.weapon.attack.direct_share[b] : 0);
+const blastOnly = (w, unit, b, rng) => { const p = blastShare(w, unit, b); return p > 0 && rng.next() < p; };
 
 /** Members one shell may hit: CoH3 damage_max_members_per_squad; −1 means no limit. */
 const splashCap = aoe => (aoe.max_members == null ? 1 : aoe.max_members < 0 ? Infinity : aoe.max_members);
@@ -160,7 +167,11 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
       if (takesSuppression(v) && (v.id === targetId || !targetId)) suppression[v.id] = (suppression[v.id] ?? 0) + mv.suppressionPerShot;
       const multi = w.weapon.aoe && v.members.length > 1 && !isVehicle(v);
       const sf = multi ? splashFactor(w.weapon.aoe, c.aoe.squad_spread_m) : 0;
-      if (rng.next() < memberHit(mv, e)) {
+      const landed = rng.next() < memberHit(mv, e);
+      if (landed && blastOnly(w, v, mv.band, rng)) {
+        hits++;   // the shell lands among the squad, on no one: its blast only (SPEC §10)
+        v = splash(v, mv.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m), splashCap(w.weapon.aoe), -1, rng, shotEvents);
+      } else if (landed) {
         hits++;
         const h = hitOn(mv, w, e, face);
         const penetrated = rng.next() < h.pen;

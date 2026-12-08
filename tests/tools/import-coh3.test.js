@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { importFaction } from '../../tools/import-coh3/import.js';
-import { hexHitChance, scatterAccuracy } from '../../tools/import-coh3/convert.js';
+import { hexHitChance, scatterAccuracy, directShare } from '../../tools/import-coh3/convert.js';
 
 const { files, report } = importFaction('american', ['riflemen_us', 'sherman_us', 'at_gun_57mm_us', 'mortar_81mm_us', 'hmg_30cal_us', 'halftrack_75mm_us']);
 const find = (k, id) => Object.values(files[k]).map(c => c[id]).find(Boolean);
@@ -39,6 +39,15 @@ test('one accuracy rule for scatter weapons: a CoH3 hit, or a miss that still la
   assert.equal(scatterAccuracy(1, sc, 80, 7), 1);
   const gun = find('weapon', '75mm_howitzer_halftrack_us').attack.accuracy, mortar = find('weapon', '81mm_mortar_us').attack.accuracy;
   assert.ok(gun.far > 0.6 && mortar.far > 0.2, 'the 75 mm halftrack (CoH3 accuracy 0.3 far) and the mortar (0) both hit by scatter');
+});
+
+test('direct share: of the shells that land on the hex, the CoH3 hits; mortars (accuracy 0) land all by scatter', () => {
+  const sc = { angle_scatter: 10, distance_scatter_ratio: 0.1, distance_scatter_max: 10 };
+  assert.equal(directShare(0, sc, 80, 7), 0);
+  assert.equal(directShare(1, sc, 80, 7), 1);
+  assert.ok(directShare(0.3, sc, 80, 7) > 0.3 && directShare(0.3, sc, 80, 7) < 1);
+  assert.deepEqual(find('weapon', '81mm_mortar_us').attack.direct_share, { near: 0, mid: 0, far: 0 });
+  assert.equal(find('weapon', 'garand_rifleman_us').attack.direct_share, undefined, 'aimed weapons: no share');
 });
 
 test('team weapons find their veterancy in the common file; upgrades keep only required player upgrades', () => {

@@ -115,6 +115,11 @@
     "mid": 0.78,
     "far": 0.04
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 3,
     "max": 15
@@ -243,6 +248,11 @@
     "mid": 1,
     "far": 0.53
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 3,
     "max": 10
@@ -260,6 +270,11 @@
     "near": 1,
     "mid": 1,
     "far": 0.08
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 2,
@@ -285,6 +300,11 @@
     "mid": 0.83,
     "far": 0.07
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 2,
     "max": 10
@@ -302,6 +322,11 @@
     "near": 0.83,
     "mid": 0.83,
     "far": 0.07
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 2,
@@ -326,6 +351,11 @@
     "mid": 0.78,
     "far": 0.08
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 2,
     "max": 10
@@ -343,6 +373,11 @@
     "near": 0.83,
     "mid": 0.42,
     "far": 0.09
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 2,
@@ -366,6 +401,11 @@
     "near": 1,
     "mid": 1,
     "far": 0.1
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 2,
@@ -391,6 +431,11 @@
     "mid": 0.15,
     "far": 0.06
    },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
    "range_hex": {
     "min": 3,
     "max": 14
@@ -408,6 +453,11 @@
     "near": 0.86,
     "mid": 0.31,
     "far": 0.8
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
    },
    "range_hex": {
     "min": 3,

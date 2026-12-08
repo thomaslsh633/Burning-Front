@@ -16,7 +16,7 @@ export function abilityWeapon(unit, abilityId, data) {
   const ab = data.units.ability[abilityId], w = data.units.weapon[ab.weapon], per = v => ({ near: v, mid: v, far: v });
   const own = unit.members.flatMap(m => data.units.ebps[m.ebps]?.weapons || []).find(x => x.weapon === ab.weapon);
   return { id: ab.weapon, mount: own?.mount ?? 'hull', weapon: { ...w,
-    attack: { fire_mode: ab.target === 'hex' ? 'indirect' : 'direct', accuracy: ab.accuracy, range_hex: ab.range_hex,
+    attack: { fire_mode: ab.target === 'hex' ? 'indirect' : 'direct', accuracy: ab.accuracy, ...(ab.direct_share ? { direct_share: ab.direct_share } : {}), range_hex: ab.range_hex,
       shots_per_turn: per(ab.shells), damage_per_shot: per(w.damage), ...(w.attack?.vs_cover ? { vs_cover: w.attack.vs_cover } : {}) },
     indirect: { ...(w.indirect || {}), spread_hex: ab.spread_hex } } };
 }

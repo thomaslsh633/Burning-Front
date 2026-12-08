@@ -26,6 +26,9 @@
         "accuracy": {
           "$ref": "types.schema.json#/$defs/Band3"
         },
+        "direct_share": {
+          "$ref": "types.schema.json#/$defs/Band3"
+        },
         "range_hex": {
           "type": "object",
           "properties": {

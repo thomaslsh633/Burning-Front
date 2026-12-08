@@ -27,6 +27,16 @@ export function hexHitChance(scatter, d, metresPerHex) {
  *  miss whose scatter still lands on the target hex. */
 export const scatterAccuracy = (a, scatter, d, metresPerHex) => r2(Math.min(1, a + (1 - a) * hexHitChance(scatter, d, metresPerHex)));
 
+/** Of the shells that land on the hex (scatterAccuracy), the share that is a CoH3 hit on the aimed model (accuracy a); the
+ *  rest land among the squad and hurt it only by their blast (SPEC §10). Mortars (a = 0): all blast. */
+export const directShare = (a, scatter, d, metresPerHex) => { const s = scatterAccuracy(a, scatter, d, metresPerHex); return s > 0 ? r2(Math.min(1, a / s)) : 0; };
+
+/** { direct_share } for a weapon that hits by scatter, when some band lands shells that are not CoH3 hits; else {}. */
+function shareOf(bag, dist, metresPerHex) {
+  const share = Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, directShare(bag.accuracy?.[k] ?? 0, bag.scatter, d, metresPerHex)]));
+  return Object.values(share).some(v => v < 1) ? { direct_share: band(share) } : {};
+}
+
 /** Keep only the modules the category profile allows; report the rest. */
 export function applyProfile(record, profiles, kind, category, notes) {
   const p = profiles[kind], prof = p.categories[category];
@@ -70,7 +80,7 @@ export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, fl
     const byScatter = bag.scatter && (indirect || (!((bag.accuracy?.near ?? 0) > 0) && !((bag.accuracy?.far ?? 0) > 0) && (bag.damage?.max ?? 0) > 0));
     const acc = byScatter ? band(Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, scatterAccuracy(bag.accuracy?.[k] ?? 0, bag.scatter, d, scale.metres_per_hex)]))) : band(bag.accuracy);
     if (byScatter) notes.push('accuracy from scatter (a CoH3 hit, or a miss that lands on the hex)');
-    rec.attack = { fire_mode: indirect ? 'indirect' : 'direct', accuracy: acc, range_hex: range,
+    rec.attack = { fire_mode: indirect ? 'indirect' : 'direct', accuracy: acc, ...(byScatter ? shareOf(bag, dist, scale.metres_per_hex) : {}), range_hex: range,
       shots_per_turn: fr.shots_per_turn, damage_per_shot: fr.damage_per_shot,
       ...(fr.multiplier && fr.multiplier !== 1 ? { shot_multiplier: fr.multiplier } : {}),
       ...(Object.values(fr.accuracy_scale || {}).some(v => v !== 1) ? { accuracy_scale: fr.accuracy_scale } : {}),
@@ -360,5 +370,5 @@ export function convertAbility(bag, ctx) {
   const raw = byScatter ? Object.fromEntries(Object.entries(dist).map(([k, d]) => [k, scatterAccuracy(w.bag.accuracy?.[k] ?? 0, w.bag.scatter, d, scale.metres_per_hex)]))
     : none ? { near: 1, mid: 1, far: 1 } : w.bag.accuracy;
   const accuracy = band(Object.fromEntries(['near', 'mid', 'far'].map(k => [k, Math.min(1, raw[k] ?? 1) * accScale])));   // CoH3 grenades list accuracy above 1
-  return { group: 'weapon', notes, record: { coh3_ref: ctx.ref, target, weapon: w.id, shells, accuracy, range_hex: range, spread_hex: spread, cooldown_turns: cooldown, ...usage(bag, notes) } };
+  return { group: 'weapon', notes, record: { coh3_ref: ctx.ref, target, weapon: w.id, shells, accuracy, ...(byScatter ? shareOf(w.bag, dist, scale.metres_per_hex) : {}), range_hex: range, spread_hex: spread, cooldown_turns: cooldown, ...usage(bag, notes) } };
 }
