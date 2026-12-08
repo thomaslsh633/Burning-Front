@@ -79,7 +79,7 @@ test('production buys by combat power, and capturers first in capture mode', () 
 test('opening (capture mode): the first fighting buy is a line squad — infantry that captures, not an engineer — before team weapons or vehicles', () => {
   const base = gameData(), resources = { manpower: 600, munition: 30, fuel: 40 };
   const first = (faction, opening) => {
-    const data = { ...base, balance: { ...base.balance, ai: { ...base.balance.ai, production: { ...base.balance.ai.production, opening_line: opening } } } };
+    const data = { ...base, balance: { ...base.balance, ai: { ...base.balance.ai, production: { ...base.balance.ai.production, opening_line: opening, randomness: 0 } } } };
     const store = createStore(createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
       teams: { blue: { faction, resources }, red: { faction: 'american', resources } } }, data), data, { rngFrom: x => createRng({ state: x }) });
     store.dispatch({ type: 'StartMatch', side: null });
@@ -91,6 +91,25 @@ test('opening (capture mode): the first fighting buy is a line squad — infantr
     assert.ok(line(first(f, 1)), `${f}: ${first(f, 1)} first`);
     assert.ok(!line(first(f, 0)), `${f}: without the rule it opens with ${first(f, 0)}`);
   }
+});
+
+test('variety: another match seed plays another opening (first three buys); randomness 0 plays one opening for every seed', () => {
+  const base = gameData(), resources = { manpower: 600, munition: 30, fuel: 40 };
+  const opening = (seed, randomness) => {
+    const data = { ...base, balance: { ...base.balance, ai: { ...base.balance.ai, production: { ...base.balance.ai.production, randomness } } } };
+    const store = createStore(createMatch({ map: { id: 'test32' }, mode: 'capture', order: ['blue', 'red'], rng: seed, units: [],
+      teams: { blue: { faction: 'german', resources }, red: { faction: 'british', resources } } }, data), data, { rngFrom: x => createRng({ state: x }) });
+    store.dispatch({ type: 'StartMatch', side: null });
+    const bought = [];
+    while (bought.length < 3) for (const cmd of aiTurn(store.getState, store.getState().match.side, data)) {
+      if (cmd.type === 'Produce' && cmd.side === 'blue') bought.push(cmd.sbps);
+      store.dispatch(cmd);
+    }
+    return bought.slice(0, 3).join();
+  };
+  const seeds = [1, 2, 3, 4, 5, 6];
+  assert.ok(new Set(seeds.map(s => opening(s, base.balance.ai.production.randomness))).size > 1, 'seeds differ');
+  assert.equal(new Set(seeds.map(s => opening(s, 0))).size, 1, 'no randomness: one opening');
 });
 
 test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, while it has the munitions', () => {

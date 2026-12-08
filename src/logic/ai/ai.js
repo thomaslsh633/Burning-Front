@@ -215,6 +215,15 @@ export function unitCommand(state, team, data, id) {
   return null;
 }
 
+/** A number in [0, 1) fixed by the match's dice state, the turn and the unit: the same state always gives the same value
+ *  (pure; a mirrored position on the other half gets the same one), another match seed another. */
+function jitter(state, id) {
+  let h = (state.rng ^ Math.imul(state.match.turn + 1, 0x9e3779b1)) >>> 0;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  return ((h ^ (h >>> 12)) >>> 0) / 2 ** 32;
+}
+
 /** Share of vehicles among the enemies the team sees (0 when it sees none: it expects infantry). */
 const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, data, team); return seen.length ? seen.filter(e => e.kind === 'vehicle').length / seen.length : 0; };
 
@@ -229,7 +238,8 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
  * weapons × repeat once they are team_weapon_share of the army. It buys nothing scoring under save_ratio of the best unit
  * on offer that it has or earns every resource for (it saves for that one; a mission without fuel income never waits for
  * fuel); in a mission (a fixed budget and a turn limit) it does not save. None under
- * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam.
+ * save_share of the building's dearest fighting unit: it saves for line units instead of cheap spam. Each score is raised by
+ * up to `randomness` (a share) by a value the match's dice state fixes, so another seed plays another opening.
  */
 function* production(getState, team, data) {
   const s = getState(), ids = Object.keys(doctrinesOf(s, data, team)), p = data.balance.ai.production;
@@ -259,7 +269,7 @@ function* production(getState, team, data) {
       const fighters = offers(st, data, b.id).filter(id => data.power[id] && reachable(id)), top = Math.max(0, ...fighters.map(value));
       for (const id of fighters) {
         if (needBuilder ? !builder(id) : value(id) < top * p.save_share || (opening && !line(id))) continue;
-        const score = power(id) * capture(id) * repeat(id) * kindOk(id);
+        const score = power(id) * capture(id) * repeat(id) * kindOk(id) * (1 + p.randomness * jitter(st, id));   // seeded variety (Wesnoth's recruitment_randomness)
         wanted = Math.max(wanted, score);
         if (afford(id) && (!best || score > best.score)) best = { b, id, score };
       }

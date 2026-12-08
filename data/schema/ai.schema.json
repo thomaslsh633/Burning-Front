@@ -143,6 +143,10 @@
         "opening_line": {
           "type": "integer",
           "minimum": 0
+        },
+        "randomness": {
+          "type": "number",
+          "minimum": 0
         }
       },
       "additionalProperties": false,
@@ -154,7 +158,8 @@
         "save_ratio",
         "build_saving_turns",
         "build_hold_hexes",
-        "opening_line"
+        "opening_line",
+        "randomness"
       ]
     },
     "team_weapon": {
