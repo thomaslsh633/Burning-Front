@@ -53,3 +53,47 @@ then are unit numbers tuned, so a price change is not compensating for an AI hab
 
 Decisions for the user: reinforcing (4) yes / no; Panzergrenadier (DAK) at the HQ — re-price, limit, or move to T1 (5);
 one scatter-accuracy rule (6).
+
+## Why self-play results are one opening per pairing, and what other games do (2026-12-08)
+
+### Causes, with evidence
+
+1. **The AI never varies.** It picks the best-scoring buy and move every time; the match seed only changes the dice. For
+   one pairing, seeds 1–4 give the same build order to the turn (Wehrmacht vs British on test32: Pioneers 1, Grenadiers 3,
+   MG 42 6 / Sappers 1, Tommies 3, mortar 4, Vickers 7 …). In the 192-match run, 15 of 32 pairings had the same winner on
+   all 6 seeds; each faction's 12 mirror matches went nearly all one way.
+2. **One victory point decides the match, and fighting does not move the tickets.** greybox and test32 have a single VP;
+   tickets drain only from VP lead (and, at VP parity, from resource-point control), never from losses. With seeds 1–4 the
+   tickets at turns 5, 10, 15, 20 and 25 were identical while the damage dealt differed by up to 16 % (British vs US on
+   greybox: 4273–4972 HP). Whoever's line squad holds the middle hex first bleeds the other side.
+3. **Short matches.** Self-play uses 120 tickets (SPEC default 350), so the opening race ends the match before armies
+   matter. At 350 tickets some pairings start to vary by seed (US vs Afrikakorps: 2 wins each over 4 seeds, turns 42–64);
+   others still end identically (British vs US: turn 39 on every seed).
+4. **So faction results measure how soon a faction fields a squad that can take and hold the centre**, which is why each
+   AI change reorders the factions and flips the first-move rate (57 → 43 % with the opening rule): the Wehrmacht HQ offers
+   only Pioneers, the British the Vickers + Sappers, the US Scouts.
+
+### What other games do
+
+| Game / field | What it does | What it suggests here |
+| --- | --- | --- |
+| Computer chess (TCEC) | Engines may not use their own books; every game starts from an organiser-chosen opening, and each opening is played with both colours ([TCEC openings FAQ](https://tcec-chess.com/articles/TCEC_Openings_FAQ.html)) | Self-play should start from many openings, each played from both sides (we already play both orders) |
+| Battle for Wesnoth AI | `recruitment_randomness` adds a random value to each recruit's score; `recruitment_diversity` favours units rare on the map; the Experimental AI's default noise is 0.1 ([AI Recruitment](https://wiki.wesnoth.org/AI_Recruitment), [Experimental AI](https://wiki.wesnoth.org/Experimental_AI), [config spec](https://wiki.wesnoth.org/User:Flixx/Configuration_Specifications)). Players report a random recruiter is not much weaker | Seeded noise on the AI's buy scores (small, like 0.1) |
+| AlphaStar (StarCraft II) | A league of main agents and exploiters keeps strategies diverse; plain self-play narrows onto easy strategies ([DeepMind](https://deepmind.google/discover/blog/alphastar-grandmaster-level-in-starcraft-ii-using-multi-agent-reinforcement-learning/)) | A few AI plans (capture rush, tech first, support weapons first) picked by the seed, so self-play samples different strategies |
+| Restricted play (Jaffe, U. Washington; AIIDE) | Balance measured by pitting agents that are barred from an option against normal agents ([thesis](https://digital.lib.washington.edu/researchworks/handle/1773/22797), [AIIDE](https://ojs.aaai.org/index.php/AIIDE/article/view/12513)) | Per-unit reports: win rate when a faction may not buy unit X shows how much X carries it |
+| Company of Heroes 2 / 3 | Most maps have three VPs; drain follows the difference in VPs held; VPs give no resources, resource points are separate ([coh2.org VP guide](https://coh2.org/guides/107552/know-your-map-victory-point-mechanics)); CoH3 drains faster per tick ([coh2.org](https://coh2.org/topic/111176/title/post/894523)) | Balanced maps with three VPs (centre + two flanks): no single hex race decides, and a side can trade one VP for another |
+| Go, Hearthstone, Advance Wars | Fixed compensation for the second player: komi (6.5–7.5 points, [Wikipedia](https://en.wikipedia.org/wiki/Komi_(Go))), The Coin ([wiki](https://hearthstone.wiki.gg/wiki/Coin-related)); Advance Wars map makers design against first-turn advantage, e.g. the first player's first income reduced ([AWBW guide](https://thegamerasd.github.io/AWBW-Mapmaking-Guide/beginner/introduction_to_fta.html), [TV Tropes](https://TVTropes.org/pmwiki/pmwiki.php/Main/FirstPlayerAdvantageMitigation)) | Keep the second-side bonus, but tune it only once results vary; until then it tips one deterministic line |
+| Card-game prototyping (Google, Chimera) | Re-run self-play after every rule change and compare ([Google Research](https://research.google/blog/leveraging-machine-learning-for-game-development/?m=1)) | What `selfplay.js` already does; it needs varied play to mean anything |
+
+### Options, in order
+
+| # | Change | Kind | Effect | Needs |
+| --- | --- | --- | --- | --- |
+| 1 | Seeded noise on the AI's buy scores (`ai.json` production.randomness, ~0.1), from the match rng | AI (players' opponent too) | different build orders per seed; mirror test still holds | your OK (opponent less predictable) |
+| 2 | AI plans chosen by seed: capture rush / tech first / support weapons first (weights on line squads, tier sites, team weapons) | AI | samples strategies, not just orders | 1 first |
+| 3 | Self-play at the real 350 tickets (or both 120 and 350) | measurement | the fight starts to count | nothing (slower runs) |
+| 4 | Three VPs on balanced maps (centre + two flanks, symmetric) | map / rule | no single-hex race; more turns of contest | your decision (map design) |
+| 5 | Restricted-play report: each faction without each unit | measurement | shows which units carry a faction | after 1–3 |
+| 6 | Re-tune the second-side bonus | rule value | first mover near 50 % | after 1–4 |
+
+Unit prices and stats stay as they are until 1–4 are in: tuning against one deterministic opening chases noise.
