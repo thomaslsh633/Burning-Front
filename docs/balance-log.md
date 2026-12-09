@@ -123,6 +123,18 @@ they split (13 of 24 to the second mover).
 Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
 the second-side bonus or that map (options 4 and 6).
 
+## 2026-12-09 — D6: the AI closes in before firing
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| A squad or vehicle that could fire moves first when a reachable hex nearer its target gives an attack worth `advance_gain` (1.3) × firing from here (moving accuracy counted); of those hexes, the safest by the move weights (cover, enemies in range) | `logic/ai` closeIn, `ai.json` move.advance_gain, SPEC §2 | US Riflemen kill Grenadiers in 4 / 5 / 11 turns near / mid / far and the AI fired from the edge of range | test: Riflemen and MP40 Pioneers close in, Grenadiers and Tommies fire from where they stand |
+
+192 matches. Hex by attack alone: British 86 %, Wehrmacht 49 %, Afrikakorps 44 %, US 21 % (squads walked into the open);
+by safety: British 82 %, Afrikakorps 50 %, Wehrmacht 35 %, US 33 %; first mover 50 % (mirrors 46 %); 9 of 32 pairings with
+one winner on every seed. Riflemen exchange 0.70 → 0.74, Pioneers 0.35 → 0.59. Kept (the AI plays its weapons' range).
+The US still fields Scouts and Pathfinders (96 matches each) over Riflemen (27): the power duels stand still, so they do
+not credit closing in. The British lead every run since the blast rule (68–86 %): next, why (Tommies 0.93, mortar 86 %).
+
 ## 2026-12-08 — D6: the AI's power table credits reach (user: "credit reach")
 
 | Change | Where | Reason | Evidence |

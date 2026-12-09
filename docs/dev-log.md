@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-09 (D6: AI closes in before firing)
+- **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,
+  AK 50, Wehrmacht 35, US 33 % (`docs/balance-log.md`).
+- **Next:** why the British lead every run; power duels do not credit closing in (US buys Scouts / Pathfinders over Riflemen).
+
 ## 2026-12-08 (D6: power table credits reach)
 - **Done:** powerTable reach (outranged side walks the gap) and rate-averaged life (tests in `tests/tools`). Self-play:
   British 72, AK 61, Wehrmacht 42, US 25 %; the US buys its mortar again. Opening test now checks that the rule changes
