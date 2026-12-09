@@ -118,7 +118,8 @@ function bestAttackOf(state, data, u, enemies, withSkills = true) {
 /**
  * Close in before firing (D6, 2026-12-08): a squad or vehicle that could fire now moves first when a reachable hex nearer its
  * target gives a weapon attack on it worth advance_gain × the best attack from here, moving-accuracy penalty included
- * (rifles that lose accuracy with range, SMGs, tank guns walk into their near band; flat-accuracy rifles stay).
+ * (rifles that lose accuracy with range, SMGs, tank guns walk into their near band; flat-accuracy rifles stay). Of the
+ * hexes worth it, the one with the best cover and fewest enemies in range.
  */
 function closeIn(state, data, u, enemies) {
   if (u.kind === 'team_weapon' || u.fsm.stance !== 'MOBILE' || u.container || u.budget.moved || u.budget.fired || u.budget.move <= 0 || u.budget.action <= 0) return null;
@@ -126,15 +127,19 @@ function closeIn(state, data, u, enemies) {
   if (!here) return null;
   const target = state.units[here.cmd.target ?? enemies.find(e => key(e.pos) === key(here.cmd.hex))?.id];
   if (!target) return null;
+  const w = data.balance.ai.move, cover = receivesCover(u, data), reach = enemies.map(e => ({ pos: e.pos, range: maxRange(e, data) }));
+  const safety = h => (cover ? w.cover[hexCover(state, data, h)] ?? 0 : 0) - w.threat * reach.filter(e => distance(e.pos, h) <= e.range).length;
   let best = null;
   for (const [k, v] of reachable(state, data, u.id)) {
     const h = fromKey(k);
     if (!v.stop || k === key(u.pos) || distance(h, target.pos) >= distance(u.pos, target.pos)) continue;
     const there = { ...state, units: { ...state.units, [u.id]: { ...u, pos: h, budget: { ...u.budget, moved: true } } } };
     const a = bestAttackOf(there, data, there.units[u.id], [target], false);
-    if (a && (!best || a.score > best.score)) best = { h, score: a.score };
+    if (!a || a.score < here.score * w.advance_gain) continue;   // of the hexes worth it, the safest (cover, fewer enemies in range)
+    const s = safety(h);
+    if (!best || s > best.s || (s === best.s && a.score > best.score)) best = { h, s, score: a.score };
   }
-  if (!best || best.score < here.score * data.balance.ai.move.advance_gain) return null;
+  if (!best) return null;
   const cmd = { type: 'Move', side: u.team, unit: u.id, to: best.h };
   return validate(state, cmd, data) ? null : cmd;
 }
