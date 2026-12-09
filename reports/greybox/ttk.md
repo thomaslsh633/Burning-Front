@@ -29,7 +29,7 @@ Criteria: `data/balance/greybox.json`. 8 of 216 armed squads are flagged;
 | `halftrack_250_mortar_ak` | afrika_korps | anti_infantry | 260 | 5 | 13 | 11 | 11 | 12 | — (13 %) | — (0 %) | — (0 %) | 8 | anti_infantry vs squad: best TTK 11 outside 2–6 |
 | `l6_40_flame_ak` | afrika_korps | anti_infantry | 255 | 3 | 5 | 4 | 4 | 5 | — (0 %) | — (0 %) | — (0 %) | 3 |  |
 | `panzer_iii_flame_ak` | afrika_korps | anti_infantry | 365 | 3 | 4 | 3 | 3 | 3 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
-| `panzergrenadier_ak` | afrika_korps | anti_infantry | 300 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
+| `panzergrenadier_ak` | afrika_korps | anti_infantry | 270 | 3 | 4 | 4 | 4 | 4 | — (0 %) | — (0 %) | — (0 %) | 2 |  |
 | `armored_car_8_rad_ak` | afrika_korps | anti_light_vehicle | 290 | 4 | 6 | 5 | 5 | 5 | 10 ⚠ammo | — (10 %) | — (12 %) | 3 |  |
 | `halftrack_250_20mm_ak` | afrika_korps | anti_light_vehicle | 245 | 4 | 7 | 6 | 6 | 6 | 18 ⚠ammo | — (0 %) | — (0 %) | 3 |  |
 | `halftrack_7_flak_ak` | afrika_korps | anti_light_vehicle | 310 | 4 | 8 ⚠ammo | 8 ⚠ammo | 7 | 7 | 14 ⚠ammo | — (2 %) | — (4 %) | 4 |  |

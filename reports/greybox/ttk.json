@@ -2130,7 +2130,7 @@
    "faction": "afrika_korps",
    "kind": "squad",
    "role": "anti_infantry",
-   "cost": 300,
+   "cost": 270,
    "ttk": {
     "riflemen_us": {
      "median": 4,
