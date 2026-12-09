@@ -148,6 +148,11 @@ Armoured cars are exempt too (user, 2026-12-09): they mix roles (MG, 20 mm, 37 m
 Power per 100 cost, infantry and armour together (geometric mean): Afrikakorps 8-Rad 4.42, Humber 3.40, German MG car
 3.30, 222 3.19, US Greyhound 2.93. The two Stuarts (US, British) match and form the `light_tank` group.
 
+Medium tanks (Sherman US 430, Panzer IV 460, Sherman British 470, Panzer III L 400 MP + fuel) and the two Marders
+(280–285) already pass with no change; tanks are scored on infantry and armour together (`against: both`, the geometric
+mean): 6.08 / 6.18 / 5.56 / 6.41 (Panzer III +15 % on infantry alone, within on both). Not grouped: Hellcat (T3, 380) and
+StuG III G (T2, 380), 5.69 and 7.16 against armour — different tiers.
+
 Class groups and the ±10 % tolerance are in `data/balance/greybox.json` (`classes`); AT guns (270–280 MP, plus the
 250 MP 2-pounder) and snipers already pass and are listed so they stay in. Note: the engine applies only accuracy,
 received accuracy and attack speed from veterancy ranks; HP, received damage, damage, suppression and range bonuses are

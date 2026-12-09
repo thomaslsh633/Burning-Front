@@ -34,7 +34,8 @@ test('heavy MGs (240 MP) have the same price, crew and veterancy ranks in every 
 
 test('every class group: power per cost (√(fire × life) ÷ cost, the AI production score) within the tolerance of the group mean', () => {
   for (const [name, g] of Object.entries(classes.groups)) {
-    const score = id => Math.sqrt(power[id].fire[g.against] * power[id].life[g.against]) / unitValue({ sbps: id }, d);
+    const one = (id, k) => Math.sqrt(power[id].fire[k] * power[id].life[k]) / unitValue({ sbps: id }, d);
+    const score = id => (g.against === 'both' ? Math.sqrt(one(id, 'infantry') * one(id, 'armour')) : one(id, g.against));
     const mean = g.squads.reduce((a, id) => a + score(id), 0) / g.squads.length;
     for (const id of g.squads) assert.ok(Math.abs(score(id) / mean - 1) <= classes.tolerance, `${name}: ${id} ${(100 * (score(id) / mean - 1)).toFixed(1)} % from the mean`);
   }

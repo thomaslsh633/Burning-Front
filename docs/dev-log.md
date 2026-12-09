@@ -12,7 +12,8 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Done (later):** line rifle squads: Afrikakorps Panzergrenadiers 300 → 270 MP (−12 % → −5 %); group `line_infantry`.
 - **Done (later):** engineers exempt from the class gate (user), reason in `docs/balance-log.md`.
 - **Done (later):** light vehicles: Stuarts grouped (`light_tank`), armoured cars exempt (user).
-- **Next:** medium tanks, tank destroyers.
+- **Done (later):** medium tanks and Marders grouped (pass unchanged); `against: both` for all-round tanks.
+- **Next:** D6 open items: upgrade and doctrine numbers, unit ammo, veterancy modifiers the engine does not apply yet.
 
 ## 2026-12-09 (D6: AI closes in before firing)
 - **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,
