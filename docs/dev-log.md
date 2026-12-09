@@ -9,7 +9,9 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Done (later):** class groups and tolerance in `data/balance/greybox.json` `classes`, checked against `power.json` by
   `tests/data/comparable.test.js`. Heavy MGs: the US .30 cal takes the Vickers' gun profile (was −13 %), one veterancy
   table for all four. AT guns and snipers already within ±10 %.
-- **Next:** line rifle squads, engineers, light vehicles.
+- **Done (later):** line rifle squads: Afrikakorps Panzergrenadiers 300 → 270 MP (−12 % → −5 %); group `line_infantry`.
+- **Done (later):** engineers exempt from the class gate (user), reason in `docs/balance-log.md`.
+- **Next:** light vehicles.
 
 ## 2026-12-09 (D6: AI closes in before firing)
 - **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,

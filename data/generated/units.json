@@ -13705,7 +13705,7 @@
       ],
       "price": {
        "cost": {
-        "manpower": 300
+        "manpower": 270
        },
        "from": "coh3stats"
       },

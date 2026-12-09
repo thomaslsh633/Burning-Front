@@ -137,6 +137,13 @@ target; units of one class, price and tier get comparable stats. Self-play stays
 | US .30 cal HMG gun takes the British Vickers' profile: accuracy 0.75/0.52/0.40 → 0.81/0.57/0.50, shots 58/41/30 → 62/46/33, arc 95° → 110°, suppression 0.015 → 0.0175 (damage, range, crew already equal) | `data/units/american/shared/weapon.json` (also the doctrine paradrop .30 cal) | the four 240 MP HMGs (MG42, MG34, Vickers, .30 cal) scored 8.22 / 7.25 / 7.97 / 6.51 power per 100 cost against infantry; the .30 cal was 13 % under the mean, last on damage and suppression per turn at every range. Accuracy or suppression alone gave 6.66 / 6.80 (power steps by whole turns to pin) | `tests/data/comparable.test.js` with `data/generated/power.json` |
 | The four HMGs share one veterancy table (the Vickers'): rank 1 +10 HP; rank 2 +15 HP, suppression ×1.4; rank 3 received damage ×0.8 | `data/units/{american/hmg_30cal_us,german/hmg_mg42_ger,afrika_korps/hmg_mg34_ak}/veterancy.json` | CoH3's rank 3 gave the MG42 attack ×0.8 (25 % more shots) and the MG34 accuracy ×1.2, the only rank bonuses the engine applies; the Vickers and .30 cal got none | same test: ranks equal |
 
+| Afrikakorps Panzergrenadiers 300 → 270 MP (reinforcing a man gets cheaper with it: price ÷ squad size × the reinforce ratio) | `data/units/afrika_korps/panzergrenadier_ak/sbps.json` | the four T1 line squads scored Riflemen 6.29, Grenadiers 7.13, Tommies 7.03, Panzergrenadiers 5.77 power per 100 cost (−12 % from the mean). Price, not weapons: 5 × 100 HP with Kar98k is the squad's CoH3 design. Watch: on 12-03 self-play rated this squad the strongest per cost (Afrikakorps 94 % while it came from the HQ) | 6.25 / 7.07 / 6.97 / 6.36 (−6 to +6 %); `tests/data/comparable.test.js` group `line_infantry` |
+
+Engineers are exempt from the class gate (user, 2026-12-09): they are the builders, so a price or weapon change moves
+each faction's opening. Power per 100 cost against infantry: Afrikakorps Panzerpioneers 6.8, US Engineers 4.3, British
+Sappers 4.0, Wehrmacht Pioneers 3.5. The gap is fire (38 against 9–13): CoH3 gives the Panzerpioneers accurate Kar98k
+rifles that work at mid and far range, the others SMGs that fall off.
+
 Class groups and the ±10 % tolerance are in `data/balance/greybox.json` (`classes`); AT guns (270–280 MP, plus the
 250 MP 2-pounder) and snipers already pass and are listed so they stay in. Note: the engine applies only accuracy,
 received accuracy and attack speed from veterancy ranks; HP, received damage, damage, suppression and range bonuses are

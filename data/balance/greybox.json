@@ -15,6 +15,7 @@
     "tolerance": 0.1,
     "groups": {
       "mortar_81mm": { "against": "infantry", "squads": ["mortar_81mm_us", "mortar_81mm_ger", "mortar_81mm_africa_uk"] },
+      "line_infantry": { "against": "infantry", "squads": ["riflemen_us", "grenadier_ger", "tommy_africa_uk", "panzergrenadier_ak"] },
       "heavy_machine_gun": { "against": "infantry", "squads": ["hmg_30cal_us", "hmg_mg42_ger", "hmg_mg34_ak", "hmg_vickers_africa_uk"] },
       "at_gun": { "against": "armour", "squads": ["at_gun_57mm_us", "at_gun_75mm_ger", "at_gun_50mm_pak_38_ak", "at_gun_6pdr_africa_uk", "at_gun_2pdr_uk"] },
       "sniper": { "against": "infantry", "squads": ["sniper_us", "sniper_ger", "sniper_africa_uk", "marksman_team_partisan"] }

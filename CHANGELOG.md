@@ -8,6 +8,7 @@ New entries go on top, one short block per delivered version.
 - Veteran mortars no longer fire dozens of shells a turn.
 - The American .30 cal machine gun now matches the other factions' heavy machine guns, and all four gain the same
   veterancy bonuses.
+- Afrikakorps Panzergrenadiers cost 270 manpower (was 300), in line with the other factions' rifle squads.
 
 ## rewrite — mortar shells no longer kill a soldier every time (2026-12-08)
 - A mortar or artillery shell that lands among a squad now hurts it by its blast, as in Company of Heroes 3, instead of
