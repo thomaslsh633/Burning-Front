@@ -161,6 +161,13 @@ data only for now.
 Crew small arms differ (carbine, MP40, Lee-Enfield) but never fire: the crew carries the mortar. Not in this class:
 Afrikakorps mortar team (260 MP, call-in only, not buildable), British 4.2-inch (270–315 MP), emplacements, halftracks.
 
+## 2026-12-09 — CoH3 data moved to the latest coh3-data commit
+
+`data/source/coh3` re-pinned from 49fc4dbc (2026-11-18) to 75191d88 (2026-12-03: game data 52564, 52755, 52954) and all
+four factions re-imported. One change reaches the roster: the Afrikakorps Panzergrenadier Kar98k's accuracy while
+moving 0.6 → 0.5 (power table unchanged: duels do not move). The rest is icons, the Hoff mode, battlegroup command
+costs and buildings or abilities not imported.
+
 ## 2026-12-09 — D6: the AI closes in before firing
 
 | Change | Where | Reason | Evidence |

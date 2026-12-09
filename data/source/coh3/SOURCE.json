@@ -1,37 +1,37 @@
 {
   "repo": "https://github.com/cohstats/coh3-data.git",
-  "commit": "49fc4dbcfb3c5f1bf84e920d96e46de3c0324d61",
-  "commit_date": "2026-11-18T20:42:17+01:00",
+  "commit": "75191d886c976bbf841c858c19f200ee8b185212",
+  "commit_date": "2026-12-03T22:46:50+01:00",
   "files": [
     {
       "source": "data/chunked/weapon/german.json",
       "target": "weapon/german.json",
-      "bytes": 8719219,
-      "sha256": "a0923827316505346559c55a26adb4c49cb0bf7630807b01e3c2514c469a0122"
+      "bytes": 8719267,
+      "sha256": "ad71ff0aa752d694fde1add7698c0f5158563538ed96cb1da940413aa4a9a03f"
     },
     {
       "source": "data/chunked/weapon/american.json",
       "target": "weapon/american.json",
-      "bytes": 8657768,
-      "sha256": "4f41154046b301f885f2acfdaeb87fcd4545b260a6c7bb761fa02187077ead9f"
+      "bytes": 8657815,
+      "sha256": "482865a45192eda7d9933052c71c8b9240163b4e4897efde6c6d8d4728e56156"
     },
     {
       "source": "data/chunked/weapon/afrika_korps.json",
       "target": "weapon/afrika_korps.json",
-      "bytes": 6268243,
-      "sha256": "88f7ebb4e797f6923b5b4699d9dfacf5f5e53e8d634c1f53b937f0c1ba277567"
+      "bytes": 6268290,
+      "sha256": "f9bad4a2a282dabac0da7c479cb588e7ccd0a65d09c269bdfc6c4e823ecb3917"
     },
     {
       "source": "data/chunked/weapon/british.json",
       "target": "weapon/british.json",
-      "bytes": 6712806,
-      "sha256": "d96e21324aa6ef061f6462aecdec5d0e8f8553dbab73bda6ac0766efcdcfc2f0"
+      "bytes": 6712928,
+      "sha256": "7cca5167f617ca48dad7e5875e51084728895979c7f8b40207a74d652bfa99f1"
     },
     {
       "source": "data/chunked/weapon/british_africa.json",
       "target": "weapon/british_africa.json",
-      "bytes": 1862589,
-      "sha256": "3be302261baa30466c356047aa7d2294f63cf863c11ab5d19d707d5e7c08b073"
+      "bytes": 1862636,
+      "sha256": "a6e28ba0dba0b15d46eb2ba0b6ce6dd1cc64eda5120822dd6e4f1089b91ae4c1"
     },
     {
       "source": "data/chunked/weapon/common.json",
@@ -42,14 +42,14 @@
     {
       "source": "data/chunked/ebps/races/german.json",
       "target": "ebps/german.json",
-      "bytes": 12247528,
-      "sha256": "3ba246eec427de65311c879553bbf82a4b47545f49aa594ddf41a9dca0930443"
+      "bytes": 12247529,
+      "sha256": "5db2a05c43bd7cb19ff983b2a34782e0717e95e8098dd09c1d1f4155d6d40cbc"
     },
     {
       "source": "data/chunked/ebps/races/american.json",
       "target": "ebps/american.json",
-      "bytes": 11923215,
-      "sha256": "3d59488363f80441c041efbc71e13f1312e2d664d5c2f53876b8bf5b95579e7e"
+      "bytes": 11923216,
+      "sha256": "ecf4f6ed20a0c9392466abebc0dd35e18414b2ce613ec9f3fdba6f64c7d84559"
     },
     {
       "source": "data/chunked/ebps/races/afrika_korps.json",
@@ -60,8 +60,8 @@
     {
       "source": "data/chunked/ebps/races/british.json",
       "target": "ebps/british.json",
-      "bytes": 7279943,
-      "sha256": "c6d044a02f55373c5acc7cbc5c44e0fb3da4ae4c18a651fdca93eec9ecf824ff"
+      "bytes": 7279944,
+      "sha256": "abddf3fa87bbdff007b6423f7824d2bb7973614c2f9ad39a29a2d4eefb06fb6c"
     },
     {
       "source": "data/chunked/ebps/races/british_africa.json",
@@ -78,32 +78,32 @@
     {
       "source": "data/chunked/sbps/races/german.json",
       "target": "sbps/german.json",
-      "bytes": 6748614,
-      "sha256": "459a7636e5c81693d22d6205c604ba1c6106e55ee2e3e6a3af017cef766e5601"
+      "bytes": 6748612,
+      "sha256": "9b3d3682c18463e3651ccb179782f1ff029926b461d574b864a07ce1137568a4"
     },
     {
       "source": "data/chunked/sbps/races/american.json",
       "target": "sbps/american.json",
-      "bytes": 7096090,
-      "sha256": "59787cf5c80a6dbca546c3c9eec581fd06425bcbfd8f7cc88462c6de2a8181a0"
+      "bytes": 7096063,
+      "sha256": "ed5f4fca480e0fce8beef11902f89899377a18a1a85e8d23704c29ee24a59078"
     },
     {
       "source": "data/chunked/sbps/races/afrika_korps.json",
       "target": "sbps/afrika_korps.json",
-      "bytes": 5050276,
-      "sha256": "9897b27d0801f59e34ef34437fee0b066857d26250f1a915f7622e83e6ea5ed6"
+      "bytes": 5050271,
+      "sha256": "d14060ba5e4198f2153f94832f8eeeaf4b73f9e96ed3d50185a3e60fb5254cba"
     },
     {
       "source": "data/chunked/sbps/races/british.json",
       "target": "sbps/british.json",
       "bytes": 4894241,
-      "sha256": "960ffcd8eab2944e5422d6784369c2f090e20dcfb27816d0c8fd62d861a3f9ec"
+      "sha256": "e16905b9dc8887b6621d8dd5f5ce19977e05404fbcbf89925dc9f7ec35020c1a"
     },
     {
       "source": "data/chunked/sbps/races/british_africa.json",
       "target": "sbps/british_africa.json",
-      "bytes": 4896643,
-      "sha256": "9f2338d1f8879e13fcfcb36e8696fd64aefa7ef147f788edbbfd697d77354ec6"
+      "bytes": 4896624,
+      "sha256": "df3525ddef3fccecc5f431c10e321dfefffbea6f0c4815cd11614f6f7069faf4"
     },
     {
       "source": "data/chunked/sbps/races/common.json",
@@ -114,26 +114,26 @@
     {
       "source": "data/chunked/upgrade/german.json",
       "target": "upgrade/german.json",
-      "bytes": 5006982,
-      "sha256": "b60f8778fc4baa159b1968565f2dce91a304d36bcc58de4586de6ed773b3dd89"
+      "bytes": 5006981,
+      "sha256": "9a68cd270930cce7afd20badeb973b9b9ae30f231acec301c98ec9da2e249486"
     },
     {
       "source": "data/chunked/upgrade/american.json",
       "target": "upgrade/american.json",
-      "bytes": 6297349,
-      "sha256": "9cea61dc47531f8e8d0538f56ca3659f2a6cbb347a3c44f68788ac8314977b54"
+      "bytes": 6297340,
+      "sha256": "1e3ede5bb8467d396f86abe0db6d74b401227f4417cabf303b38ab661c3ec418"
     },
     {
       "source": "data/chunked/upgrade/afrika_korps.json",
       "target": "upgrade/afrika_korps.json",
       "bytes": 6246224,
-      "sha256": "605c4e3df9f0ec14a9c714c4e787456b1196ad84abd5118edf2055ff4b494135"
+      "sha256": "11764d1e85a6fd9378eba46e189f1fb6201540fa8958ea63d144dbc0d3bca036"
     },
     {
       "source": "data/chunked/upgrade/british.json",
       "target": "upgrade/british.json",
-      "bytes": 3859523,
-      "sha256": "5c786bc2eb1867435742487ce2ca9d7497dc9d7c80023bcb6d7f538c25e7f2d6"
+      "bytes": 3859519,
+      "sha256": "ffcbf632a39b312bc8f8bfd905fea5eb27613ef25c67a6be2a2c28c649ff67c2"
     },
     {
       "source": "data/chunked/upgrade/british_africa.json",
@@ -162,8 +162,8 @@
     {
       "source": "data/chunked/veterancy/afrika_korps.json",
       "target": "veterancy/afrika_korps.json",
-      "bytes": 360949,
-      "sha256": "78e907115eee0250673dd021da63aac0c89c554cc5b62b790b13a23539537013"
+      "bytes": 361033,
+      "sha256": "ff97938c68990555cf22e0c1d366cc4a0b9110402adee0c9369007029ee614f8"
     },
     {
       "source": "data/chunked/veterancy/british.json",
@@ -181,31 +181,31 @@
       "source": "data/chunked/abilities/races/german.json",
       "target": "abilities/german.json",
       "bytes": 9815165,
-      "sha256": "54baa23b8e8716508613fe9111e59b9700e8cd4dee158538a21a22546c8e86aa"
+      "sha256": "9f8d46fbd2d86dbb2b7d033f707f341106aae93f9b72631671b58288983313d3"
     },
     {
       "source": "data/chunked/abilities/races/american.json",
       "target": "abilities/american.json",
-      "bytes": 15400344,
-      "sha256": "363c8e3e31fd7acff13c8ad8d4ac887b78547ab22ce453c6f4b550fabb289078"
+      "bytes": 15400335,
+      "sha256": "380b41c48db184bee66448bd0cceb5d43fc9033ea01e16d0abc14663854974e8"
     },
     {
       "source": "data/chunked/abilities/races/afrika_korps.json",
       "target": "abilities/afrika_korps.json",
       "bytes": 9733423,
-      "sha256": "1005c78e21a2e01a496fa6f2ef9f3d256dc20188173288c750d7698b5345ca70"
+      "sha256": "365a7d4262f9998ad12f17b808a9591db894c51511ccfacb34d32cc36806198b"
     },
     {
       "source": "data/chunked/abilities/races/british.json",
       "target": "abilities/british.json",
-      "bytes": 6370992,
-      "sha256": "da2c1539a8878ae6536c2c5ce5834b99f7ceb3ff89adfbaf4b8f7fd69322c464"
+      "bytes": 6370988,
+      "sha256": "449a0af60f6fdd811c33d196b216bc087f036fdcf54abee25761f7b03e82d79b"
     },
     {
       "source": "data/chunked/abilities/races/british_africa.json",
       "target": "abilities/british_africa.json",
       "bytes": 1931284,
-      "sha256": "474a4b93078475b886cc697b436a309fcc32113e4a02cccadf9b4f58acf0418e"
+      "sha256": "8b1af0008810297590125b320a00e4aa523b6fc2147f45999ac44e6530d808be"
     },
     {
       "source": "data/chunked/abilities/races/common.json",

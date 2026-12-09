@@ -4806,7 +4806,7 @@
       },
       "moving": {
        "can_fire": true,
-       "accuracy": 0.6
+       "accuracy": 0.5
       }
      },
      "kar98k_panzerjaeger_ak": {

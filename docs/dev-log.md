@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-09 (CoH3 source data to the latest commit)
+- **Done:** `node tools/coh3/fetch.js --latest` → coh3-data 75191d88; re-import changes one field (Afrikakorps Panzergrenadier
+  Kar98k moving accuracy 0.6 → 0.5). Class groups still pass.
+- **Next:** D6 open items: upgrade and doctrine numbers, unit ammo, veterancy modifiers the engine does not apply yet.
+
 ## 2026-12-09 (D6: scope to unit stats; comparable 81 mm mortars)
 - **Done:** D6 scope and gate rewritten (user: balance unit stats, not self-play win rates; `docs/dev-plan.ko.md`).
   Importer stores `*_MULT_ADD` veterancy values as multipliers (rank-3 mortars fired 20–40 shells). The three buildable
