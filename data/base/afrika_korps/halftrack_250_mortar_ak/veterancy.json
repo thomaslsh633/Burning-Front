@@ -8,7 +8,7 @@
   ],
   "ranks": [
    {
-    "attack_speed": -0.1
+    "attack_speed": 0.9
    },
    {
     "weapon_damage": 1.15,

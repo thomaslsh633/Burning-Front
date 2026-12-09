@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — mortar teams are equal across factions (2026-12-09)
+- The 81 mm mortar teams of every faction now gain the same veterancy bonuses and carry the same barrages.
+- Veteran mortars no longer fire dozens of shells a turn.
+
 ## rewrite — mortar shells no longer kill a soldier every time (2026-12-08)
 - A mortar or artillery shell that lands among a squad now hurts it by its blast, as in Company of Heroes 3, instead of
   always killing one soldier outright. Shells still hit vehicles they land on.

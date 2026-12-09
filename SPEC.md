@@ -427,7 +427,9 @@ Confirmed 2026-11-25 (rewrite):
   it decays at the own turn start, faster in cover. Values are tuned in data.
   D2 values (`data/balance/status.json`, 0–100): suppressed at 30, pinned at 80, back to normal below 20; decay 35 per own turn
   start, 50 in cover. Emplacing spends the rest of the move and the action; a packed crew that must emplace sets up by itself
-  at its turn end. Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds.
+  at its turn end. Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds; rank
+  modifiers are multipliers (CoH3 `*_MULT_ADD` −0.1 = ×0.9) and stack by product. Balance (D6): units of one class, price
+  and tier have comparable stats across factions (e.g. the three 81 mm mortar teams share gun, barrage, kit and ranks).
 - Edge cover is directional: hedges, walls, fences and sandbags on a hex edge protect only against fire that crosses that edge.
 - Vehicle criticals: a penetrating hit can roll engine damaged (move −50 %), immobilised, main gun damaged or crew shocked
   (no action next turn); chances from data.

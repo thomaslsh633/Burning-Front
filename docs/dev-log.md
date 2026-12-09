@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-09 (D6: scope to unit stats; comparable 81 mm mortars)
+- **Done:** D6 scope and gate rewritten (user: balance unit stats, not self-play win rates; `docs/dev-plan.ko.md`).
+  Importer stores `*_MULT_ADD` veterancy values as multipliers (rank-3 mortars fired 20–40 shells). The three buildable
+  81 mm mortar teams share one veterancy table and kit; `tests/data/comparable.test.js` keeps them equal.
+- **Next:** the next class comparison: line rifle squads, heavy MGs, AT guns, light vehicles (power ÷ price within ±10 %).
+
 ## 2026-12-09 (D6: AI closes in before firing)
 - **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,
   AK 50, Wehrmacht 35, US 33 % (`docs/balance-log.md`).

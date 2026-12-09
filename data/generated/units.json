@@ -15453,7 +15453,7 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
@@ -15496,12 +15496,12 @@
        "weapon_range": 1.2
       },
       {
-       "attack_speed": -0.2,
+       "attack_speed": 0.8,
        "ability_cooldown": 0.9
       },
       {
        "ability_cooldown": 0.85,
-       "attack_speed": -0.4,
+       "attack_speed": 0.6,
        "scatter": 0.8
       }
      ]
@@ -15778,7 +15778,7 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
@@ -35927,16 +35927,11 @@
        ]
       },
       "abilities": [
-       "veterancy_1_unlock_a_81mm_us",
-       "veterancy_1_unlock_b_81mm_us",
        "barrage_81mm_mortar_us",
        "smoke_81mm_mortar_us",
-       "veterancy_1a_timed_fuze_mortar_81mm_us",
-       "veterancy_1b_delayed_fuze_mortar_81mm_us",
        "hold_fire",
        "siegebreakers_siege_specialists_range_in_ger",
-       "brazilian_squad_counterbattery_us",
-       "veterancy_1a_suppression_airburst_mortar_81mm_us"
+       "brazilian_squad_counterbattery_us"
       ],
       "capture": {
        "rate": 1
@@ -38705,14 +38700,14 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.5,
+       "attack_speed": 0.75,
        "received_damage": 0.8
       }
      ]
@@ -39172,10 +39167,10 @@
       },
       {
        "ability_cooldown": 0.9,
-       "attack_speed": -0.2
+       "attack_speed": 0.8
       },
       {
-       "attack_speed": -0.3,
+       "attack_speed": 0.7,
        "ability_cooldown": 0.85
       }
      ]
@@ -65986,14 +65981,14 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.25,
+       "attack_speed": 0.75,
        "received_damage": 0.8,
        "ability_range": 15,
        "weapon_range": 15
@@ -66009,17 +66004,15 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.25,
-       "received_damage": 0.8,
-       "ability_range": 15,
-       "weapon_range": 15
+       "attack_speed": 0.75,
+       "received_damage": 0.8
       }
      ]
     },
@@ -66032,14 +66025,14 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.25,
+       "attack_speed": 0.75,
        "received_damage": 0.8,
        "ability_range": 15,
        "weapon_range": 15
@@ -66055,14 +66048,14 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.25,
+       "attack_speed": 0.75,
        "received_damage": 0.8,
        "ability_range": 15,
        "weapon_range": 15
@@ -87225,16 +87218,15 @@
      ],
      "ranks": [
       {
-       "attack_speed": -0.1
+       "attack_speed": 0.9
       },
       {
        "weapon_damage": 1.15,
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": -0.25,
-       "received_damage": 0.8,
-       "weapon_damage": 1.2
+       "attack_speed": 0.75,
+       "received_damage": 0.8
       }
      ]
     },

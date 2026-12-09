@@ -123,6 +123,20 @@ they split (13 of 24 to the second mover).
 Kept. Next: the Wehrmacht's weakness is now measured, not an artefact of one opening; greybox's second-mover lead points at
 the second-side bonus or that map (options 4 and 6).
 
+## 2026-12-09 — D6: balance by unit stats; 81 mm mortar teams made comparable (user)
+
+Scope (user): the AI is for Player vs. AI campaigns only, so self-play win rates on 1v1 capture maps are no longer the
+target; units of one class, price and tier get comparable stats. Self-play stays as a smoke / regression check.
+
+| Change | Where | Reason | Evidence |
+| --- | --- | --- | --- |
+| Importer: CoH3 `WEAPON_OVERALL_ATTACK_SPEED_MULT_ADD` (−0.1) is stored as the multiplier 1 + value (×0.9) | `tools/import-coh3/convert.js` convertVeterancy, re-imported veterancy | `rankMods` multiplies rank values, so −0.1 × −0.5 gave a rank-3 mortar an attack-speed factor of 0.05: 20 shells a turn (Wehrmacht 0.025, 40). Ten veterancy sets (mortars, Whizbang, Stuka halftrack) | `tests/tools/import-coh3.test.js` |
+| 81 mm mortar teams (US, Wehrmacht, British; all 240 MP, T1, 4 × 80 HP crew, same gun and barrage) share one veterancy table: rank 1 attack ×0.9; rank 2 damage ×1.15, ability recharge ×0.65; rank 3 attack ×0.75, received damage ×0.8 | `data/units/{american/mortar_81mm_us,german/mortar_81mm_ger,british/mortar_81mm_africa_uk}/veterancy.json` | CoH3 gives the US rank 3 attack ×0.5 (twice the others' rate), the Wehrmacht rank 3 damage ×1.2, the British +15 m range; same price and tier should fight the same | `tests/data/comparable.test.js` |
+| US 81 mm mortar loses its rank-1 munition barrages (timed fuze, delayed fuze, airburst) and their unlock entries | `data/units/american/mortar_81mm_us/sbps.json` | the other two teams have no weapon ability past barrage and smoke here (the Wehrmacht flare and British entrenchment are not in the game) | same test: abilities equal |
+
+Crew small arms differ (carbine, MP40, Lee-Enfield) but never fire: the crew carries the mortar. Not in this class:
+Afrikakorps mortar team (260 MP, call-in only, not buildable), British 4.2-inch (270–315 MP), emplacements, halftracks.
+
 ## 2026-12-09 — D6: the AI closes in before firing
 
 | Change | Where | Reason | Evidence |

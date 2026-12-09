@@ -12,10 +12,10 @@
    },
    {
     "ability_cooldown": 0.9,
-    "attack_speed": -0.2
+    "attack_speed": 0.8
    },
    {
-    "attack_speed": -0.3,
+    "attack_speed": 0.7,
     "ability_cooldown": 0.85
    }
   ]

@@ -55,6 +55,12 @@ test('team weapons find their veterancy in the common file; upgrades keep only r
   assert.deepEqual(find('upgrade', 'bar_rifleman_squad_us').requires?.upgrades, ['bar_riflemen_global_us']);
 });
 
+test('veterancy attack speed is a multiplier: CoH3 *_MULT_ADD -0.1 becomes ×0.9 (rank 3 mortar fires faster, never 20×)', () => {
+  const ranks = files.veterancy.mortar_81mm_us.ranks;
+  assert.equal(ranks[0].attack_speed, 0.9);
+  for (const r of ranks) if ('attack_speed' in r) assert.ok(r.attack_speed > 0 && r.attack_speed <= 1);
+});
+
 test('carried team weapon: crew members only, the crew carries the weapon', () => {
   const hmg = find('sbps', 'hmg_30cal_us');
   assert.deepEqual(hmg.members, [{ entity: 'crew_hmg_us', count: 4 }]);

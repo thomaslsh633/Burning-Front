@@ -1,5 +1,9 @@
 # Balance analysis (D6, 2026-12-03)
 
+> Scope changed 2026-12-09 (user): the AI plays only Player vs. AI campaigns, so D6 no longer tunes 1v1 capture-map win
+> rates from self-play. Balance is by unit stats: units of one class, price and tier get comparable stats across factions
+> (`docs/dev-plan.ko.md` D6). The self-play analysis below stays as a record.
+
 Why the four factions are unequal in AI self-play, and what to change, in order. Evidence: `reports/greybox/selfplay.md`
 (149 matches, both maps), a greybox sample of 64 matches, opening timelines on test32 (each faction against the Wehrmacht,
 3 seeds), the CoH3 source data. Changes made so far: `docs/balance-log.md`.

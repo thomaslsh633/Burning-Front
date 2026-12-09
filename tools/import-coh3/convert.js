@@ -278,7 +278,8 @@ export function convertVeterancy(rec, { vetIndex, vocab }) {
     const mods = {};
     for (const f of vrec?.custom_property_bag?.custom_float_properties || []) {
       const { id, value } = f.custom_float_property;
-      if (inv[id]) { if (inv[id] in mods) notes.push(`${id} folded into ${inv[id]}`); else mods[inv[id]] = value; }
+      // *_MULT_ADD is a change to the multiplier (-0.1 = ×0.9); rankMods multiplies, so store the multiplier
+      if (inv[id]) { if (inv[id] in mods) notes.push(`${id} folded into ${inv[id]}`); else mods[inv[id]] = id.endsWith('_MULT_ADD') ? r2(1 + value) : value; }
       else if (!vocab.veterancy_ignored.includes(id)) notes.push(`unknown veterancy modifier ${id}`);
     }
     if (!vrec) notes.push(`veterancy record not found: ${ref}`);
