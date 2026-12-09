@@ -933,7 +933,7 @@
   },
   "hmg_30cal_paradrop_us": {
    "fire": {
-    "infantry": 54.87,
+    "infantry": 82.14,
     "armour": 6.61
    },
    "life": {
@@ -943,7 +943,7 @@
   },
   "hmg_30cal_us": {
    "fire": {
-    "infantry": 54.87,
+    "infantry": 82.14,
     "armour": 6.61
    },
    "life": {

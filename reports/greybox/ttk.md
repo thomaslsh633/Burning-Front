@@ -104,8 +104,8 @@ Criteria: `data/balance/greybox.json`. 8 of 216 armed squads are flagged;
 | `marksman_team_partisan` | american | recon | 310 | 3 | 16 | 14 | 13 | 13 | — (0 %) | — (0 %) | — (0 %) | 8 |  |
 | `sniper_us` | american | recon | 320 | 4 | 12 | 6 | 10 | 10 | — (0 %) | — (0 %) | — (0 %) | 8 |  |
 | `halftrack_quad_us` | american | suppression | 275 | 4 | 3 | 3 | 3 | 3 | — (47 %) | — (0 %) | — (0 %) | 2 |  |
-| `hmg_30cal_paradrop_us` | american | suppression | 240 | 3 | 17 ⚠ammo · pin 2 | 14 ⚠ammo · pin 2 | 14 · pin 2 | 15 ⚠ammo · pin 2 | — (0 %) | — (0 %) | — (0 %) | 5 · pin 3 |  |
-| `hmg_30cal_us` | american | suppression | 240 | 3 | 17 ⚠ammo · pin 2 | 14 ⚠ammo · pin 2 | 14 · pin 2 | 15 ⚠ammo · pin 2 | — (0 %) | — (0 %) | — (0 %) | 5 · pin 3 |  |
+| `hmg_30cal_paradrop_us` | american | suppression | 240 | 3 | 14 · pin 1 | 11 · pin 1 | 11 · pin 1 | 12 · pin 1 | — (0 %) | — (0 %) | — (0 %) | 4 · pin 2 |  |
+| `hmg_30cal_us` | american | suppression | 240 | 3 | 14 · pin 1 | 11 · pin 1 | 11 · pin 1 | 12 · pin 1 | — (0 %) | — (0 %) | — (0 %) | 4 · pin 2 |  |
 | `hmg_50cal_us` | american | suppression | 240 | 3 | 12 · pin 1 | 10 · pin 1 | 10 · pin 1 | 11 · pin 1 | — (25 %) | — (0 %) | — (0 %) | 5 · pin 1 |  |
 | `archer_africa_uk` | british | all_round | 455 | 5 | — (0 %) | — (0 %) | — (0 %) | — (0 %) | 3 | 4 | 4 | — (6 %) |  |
 | `archer_uk` | british | all_round | 505 | 5 | — (0 %) | — (0 %) | — (0 %) | — (0 %) | 3 | 4 | 4 | — (6 %) |  |

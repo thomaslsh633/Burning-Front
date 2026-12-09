@@ -6,7 +6,10 @@ Newest first. One entry per finished task: done / next / blocked.
 - **Done:** D6 scope and gate rewritten (user: balance unit stats, not self-play win rates; `docs/dev-plan.ko.md`).
   Importer stores `*_MULT_ADD` veterancy values as multipliers (rank-3 mortars fired 20–40 shells). The three buildable
   81 mm mortar teams share one veterancy table and kit; `tests/data/comparable.test.js` keeps them equal.
-- **Next:** the next class comparison: line rifle squads, heavy MGs, AT guns, light vehicles (power ÷ price within ±10 %).
+- **Done (later):** class groups and tolerance in `data/balance/greybox.json` `classes`, checked against `power.json` by
+  `tests/data/comparable.test.js`. Heavy MGs: the US .30 cal takes the Vickers' gun profile (was −13 %), one veterancy
+  table for all four. AT guns and snipers already within ±10 %.
+- **Next:** line rifle squads, engineers, light vehicles.
 
 ## 2026-12-09 (D6: AI closes in before firing)
 - **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,

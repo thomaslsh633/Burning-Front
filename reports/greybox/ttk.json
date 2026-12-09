@@ -6173,32 +6173,32 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 17,
-     "killRate": 0.87,
-     "pin": 2,
-     "distance": 3,
-     "outOfAmmo": 13
-    },
-    "grenadier_ger": {
-     "median": 14,
-     "killRate": 0.99,
-     "pin": 2,
-     "distance": 3,
-     "outOfAmmo": 1
-    },
-    "tommy_africa_uk": {
      "median": 14,
      "killRate": 1,
-     "pin": 2,
+     "pin": 1,
+     "distance": 3,
+     "outOfAmmo": 0
+    },
+    "grenadier_ger": {
+     "median": 11,
+     "killRate": 1,
+     "pin": 1,
+     "distance": 3,
+     "outOfAmmo": 0
+    },
+    "tommy_africa_uk": {
+     "median": 11,
+     "killRate": 1,
+     "pin": 1,
      "distance": 3,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 15,
-     "killRate": 0.99,
-     "pin": 2,
+     "median": 12,
+     "killRate": 1,
+     "pin": 1,
      "distance": 3,
-     "outOfAmmo": 1
+     "outOfAmmo": 0
     },
     "stuart_us": {
      "median": null,
@@ -6222,9 +6222,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 5,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 2,
      "distance": 3,
      "outOfAmmo": 0
     }
@@ -6239,32 +6239,32 @@
    "cost": 240,
    "ttk": {
     "riflemen_us": {
-     "median": 17,
-     "killRate": 0.87,
-     "pin": 2,
-     "distance": 3,
-     "outOfAmmo": 13
-    },
-    "grenadier_ger": {
-     "median": 14,
-     "killRate": 0.99,
-     "pin": 2,
-     "distance": 3,
-     "outOfAmmo": 1
-    },
-    "tommy_africa_uk": {
      "median": 14,
      "killRate": 1,
-     "pin": 2,
+     "pin": 1,
+     "distance": 3,
+     "outOfAmmo": 0
+    },
+    "grenadier_ger": {
+     "median": 11,
+     "killRate": 1,
+     "pin": 1,
+     "distance": 3,
+     "outOfAmmo": 0
+    },
+    "tommy_africa_uk": {
+     "median": 11,
+     "killRate": 1,
+     "pin": 1,
      "distance": 3,
      "outOfAmmo": 0
     },
     "panzergrenadier_ak": {
-     "median": 15,
-     "killRate": 0.99,
-     "pin": 2,
+     "median": 12,
+     "killRate": 1,
+     "pin": 1,
      "distance": 3,
-     "outOfAmmo": 1
+     "outOfAmmo": 0
     },
     "stuart_us": {
      "median": null,
@@ -6288,9 +6288,9 @@
      "outOfAmmo": 100
     },
     "hmg_mg42_ger": {
-     "median": 5,
+     "median": 4,
      "killRate": 1,
-     "pin": 3,
+     "pin": 2,
      "distance": 3,
      "outOfAmmo": 0
     }

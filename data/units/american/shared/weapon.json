@@ -1,0 +1,8 @@
+{
+ "heavy_machine_gun": {
+  "30cal_hmg_us": {
+   "attack": { "accuracy": { "near": 0.81, "mid": 0.57, "far": 0.5 }, "shots_per_turn": { "near": 62, "mid": 46, "far": 33 }, "arc_deg": 110 },
+   "suppression": { "amount": 0.0175 }
+  }
+ }
+}

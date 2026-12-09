@@ -134,6 +134,14 @@ target; units of one class, price and tier get comparable stats. Self-play stays
 | 81 mm mortar teams (US, Wehrmacht, British; all 240 MP, T1, 4 × 80 HP crew, same gun and barrage) share one veterancy table: rank 1 attack ×0.9; rank 2 damage ×1.15, ability recharge ×0.65; rank 3 attack ×0.75, received damage ×0.8 | `data/units/{american/mortar_81mm_us,german/mortar_81mm_ger,british/mortar_81mm_africa_uk}/veterancy.json` | CoH3 gives the US rank 3 attack ×0.5 (twice the others' rate), the Wehrmacht rank 3 damage ×1.2, the British +15 m range; same price and tier should fight the same | `tests/data/comparable.test.js` |
 | US 81 mm mortar loses its rank-1 munition barrages (timed fuze, delayed fuze, airburst) and their unlock entries | `data/units/american/mortar_81mm_us/sbps.json` | the other two teams have no weapon ability past barrage and smoke here (the Wehrmacht flare and British entrenchment are not in the game) | same test: abilities equal |
 
+| US .30 cal HMG gun takes the British Vickers' profile: accuracy 0.75/0.52/0.40 → 0.81/0.57/0.50, shots 58/41/30 → 62/46/33, arc 95° → 110°, suppression 0.015 → 0.0175 (damage, range, crew already equal) | `data/units/american/shared/weapon.json` (also the doctrine paradrop .30 cal) | the four 240 MP HMGs (MG42, MG34, Vickers, .30 cal) scored 8.22 / 7.25 / 7.97 / 6.51 power per 100 cost against infantry; the .30 cal was 13 % under the mean, last on damage and suppression per turn at every range. Accuracy or suppression alone gave 6.66 / 6.80 (power steps by whole turns to pin) | `tests/data/comparable.test.js` with `data/generated/power.json` |
+| The four HMGs share one veterancy table (the Vickers'): rank 1 +10 HP; rank 2 +15 HP, suppression ×1.4; rank 3 received damage ×0.8 | `data/units/{american/hmg_30cal_us,german/hmg_mg42_ger,afrika_korps/hmg_mg34_ak}/veterancy.json` | CoH3's rank 3 gave the MG42 attack ×0.8 (25 % more shots) and the MG34 accuracy ×1.2, the only rank bonuses the engine applies; the Vickers and .30 cal got none | same test: ranks equal |
+
+Class groups and the ±10 % tolerance are in `data/balance/greybox.json` (`classes`); AT guns (270–280 MP, plus the
+250 MP 2-pounder) and snipers already pass and are listed so they stay in. Note: the engine applies only accuracy,
+received accuracy and attack speed from veterancy ranks; HP, received damage, damage, suppression and range bonuses are
+data only for now.
+
 Crew small arms differ (carbine, MP40, Lee-Enfield) but never fire: the crew carries the mortar. Not in this class:
 Afrikakorps mortar team (260 MP, call-in only, not buildable), British 4.2-inch (270–315 MP), emplacements, halftracks.
 

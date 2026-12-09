@@ -15572,8 +15572,7 @@
        "weapon_suppression": 1.4
       },
       {
-       "received_damage": 0.8,
-       "weapon_accuracy": 1.2
+       "received_damage": 0.8
       }
      ]
     },
@@ -18267,25 +18266,25 @@
       "attack": {
        "fire_mode": "direct",
        "accuracy": {
-        "near": 0.75,
-        "mid": 0.52,
-        "far": 0.4
+        "near": 0.81,
+        "mid": 0.57,
+        "far": 0.5
        },
        "range_hex": {
         "min": 0,
         "max": 6
        },
        "shots_per_turn": {
-        "near": 58,
-        "mid": 41,
-        "far": 30
+        "near": 62,
+        "mid": 46,
+        "far": 33
        },
        "damage_per_shot": {
         "near": 5,
         "mid": 5,
         "far": 5
        },
-       "arc_deg": 95,
+       "arc_deg": 110,
        "vs_cover": {
         "light": {
          "accuracy": 0.4,
@@ -18324,7 +18323,7 @@
        "per_shot": 1
       },
       "suppression": {
-       "amount": 0.015,
+       "amount": 0.0175,
        "nearby_mult": 1,
        "nearby_radius_m": 15
       },
@@ -38586,10 +38585,10 @@
       },
       {
        "hp_add": 15,
-       "weapon_suppression": 1.5
+       "weapon_suppression": 1.4
       },
       {
-       "received_damage": 0.7
+       "received_damage": 0.8
       }
      ]
     },
@@ -87032,8 +87031,7 @@
        "weapon_suppression": 1.4
       },
       {
-       "received_damage": 0.8,
-       "attack_speed": 0.8
+       "received_damage": 0.8
       }
      ]
     },

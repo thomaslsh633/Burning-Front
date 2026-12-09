@@ -1,0 +1,1 @@
+{ "hmg_30cal_us": { "ranks": [{ "hp_add": 10 }, { "hp_add": 15, "weapon_suppression": 1.4 }, { "received_damage": 0.8 }] } }

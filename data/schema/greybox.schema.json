@@ -6,6 +6,15 @@
     "targets": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 },
     "max_turns": { "type": "integer", "minimum": 1 },
     "power": { "type": "object", "properties": { "pin_weight": { "type": "number", "exclusiveMinimum": 0 }, "references": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 } }, "additionalProperties": false, "required": ["pin_weight"] },
+    "classes": {
+      "type": "object",
+      "properties": {
+        "tolerance": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "groups": { "type": "object", "additionalProperties": { "type": "object", "properties": { "against": { "enum": ["infantry", "armour"] }, "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 2 } }, "additionalProperties": false, "required": ["against", "squads"] } }
+      },
+      "additionalProperties": false,
+      "required": ["tolerance", "groups"]
+    },
     "exceptions": { "type": "object", "additionalProperties": { "type": "string" } },
     "ranges": {
       "type": "array",
