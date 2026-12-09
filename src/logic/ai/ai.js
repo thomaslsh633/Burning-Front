@@ -99,9 +99,11 @@ export function goalOf(state, data, team, u) {
  * ability aimed at the enemy's hex): expected HP loss share × target value / 100 + kills × kill_bonus, + point_bonus when
  * the target stands in a capture point's zone (cheap squads holding points are what decide capture mode), at least min_score.
  */
-function bestAttack(state, data, u, enemies) {
+function bestAttack(state, data, u, enemies) { return bestAttackOf(state, data, u, enemies)?.cmd ?? null; }
+
+function bestAttackOf(state, data, u, enemies, withSkills = true) {
   const w = data.balance.ai.attack, zones = new Set(mapOf(state, data).points.flatMap(pt => pt.zone ?? [pt.hex]));
-  const skills = abilitiesOf(u, data).filter(a => !isSmoke(data, a) && data.units.ability[a].target !== 'self');
+  const skills = withSkills ? abilitiesOf(u, data).filter(a => !isSmoke(data, a) && data.units.ability[a].target !== 'self') : [];
   let best = null;
   for (const e of enemies) for (const cmd of [{ type: 'Attack', side: u.team, unit: u.id, target: e.id },
     ...skills.map(a => ({ type: 'UseSkill', side: u.team, unit: u.id, ability: a, ...(data.units.ability[a].target === 'unit' ? { target: e.id } : { hex: e.pos }) }))]) {
@@ -110,7 +112,31 @@ function bestAttack(state, data, u, enemies) {
     const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0);
     if (score >= w.min_score && (!best || score > best.score)) best = { cmd, score };
   }
-  return best?.cmd ?? null;
+  return best;
+}
+
+/**
+ * Close in before firing (D6, 2026-12-08): a squad or vehicle that could fire now moves first when a reachable hex nearer its
+ * target gives a weapon attack on it worth advance_gain × the best attack from here, moving-accuracy penalty included
+ * (rifles that lose accuracy with range, SMGs, tank guns walk into their near band; flat-accuracy rifles stay).
+ */
+function closeIn(state, data, u, enemies) {
+  if (u.kind === 'team_weapon' || u.fsm.stance !== 'MOBILE' || u.container || u.budget.moved || u.budget.fired || u.budget.move <= 0 || u.budget.action <= 0) return null;
+  const here = bestAttackOf(state, data, u, enemies);
+  if (!here) return null;
+  const target = state.units[here.cmd.target ?? enemies.find(e => key(e.pos) === key(here.cmd.hex))?.id];
+  if (!target) return null;
+  let best = null;
+  for (const [k, v] of reachable(state, data, u.id)) {
+    const h = fromKey(k);
+    if (!v.stop || k === key(u.pos) || distance(h, target.pos) >= distance(u.pos, target.pos)) continue;
+    const there = { ...state, units: { ...state.units, [u.id]: { ...u, pos: h, budget: { ...u.budget, moved: true } } } };
+    const a = bestAttackOf(there, data, there.units[u.id], [target], false);
+    if (a && (!best || a.score > best.score)) best = { h, score: a.score };
+  }
+  if (!best || best.score < here.score * data.balance.ai.move.advance_gain) return null;
+  const cmd = { type: 'Move', side: u.team, unit: u.id, to: best.h };
+  return validate(state, cmd, data) ? null : cmd;
 }
 
 /**
@@ -184,6 +210,8 @@ export function unitCommand(state, team, data, id) {
   }
   const first = urgent && bestMove(state, data, u, enemies, goals, true);
   if (first) return first;
+  const advance = closeIn(state, data, u, enemies);
+  if (advance) return advance;
   const attack = bestAttack(state, data, u, enemies);
   if (attack) return attack;
   // team weapons (2026-12-03): set up facing the nearest seen enemy before it is in range (range + setup_margin); a gun set

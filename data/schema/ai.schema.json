@@ -74,6 +74,10 @@
         "urgent_progress": {
           "type": "number",
           "minimum": 1
+        },
+        "advance_gain": {
+          "type": "number",
+          "minimum": 1
         }
       },
       "additionalProperties": false,
@@ -83,7 +87,8 @@
         "threat",
         "can_fire",
         "min_gain",
-        "urgent_progress"
+        "urgent_progress",
+        "advance_gain"
       ]
     },
     "retreat": {

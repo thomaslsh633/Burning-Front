@@ -59,7 +59,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value (with
   its weapons or a weapon ability — grenades, anti-tank grenades, satchels — it can pay for), sets a
   team weapon up facing an enemy in range, moves to the reachable hex that best trades progress toward its goal, cover,
-  enemy fire and a shot from there, or holds (overwatch); production buys, best first across its buildings (one unit each a
+  enemy fire and a shot from there, or holds (overwatch); a squad or vehicle that could fire now first closes in when a
+  reachable hex nearer its target gives an attack worth `advance_gain` (1.3) × firing from here, moving-accuracy penalty
+  counted (2026-12-08: rifles that lose accuracy with range, SMGs, tank guns); production buys, best first across its buildings (one unit each a
   turn), the fighting unit with the most combat power for its price against the enemy it sees (√(fire × life) / price from
   simulated duels, `data/generated/power.json`, 2026-12-01 D6; the outranged side walks the range gap first and life
   averages kill rates over the references, 2026-12-08), none under half the building's dearest fighting unit, and

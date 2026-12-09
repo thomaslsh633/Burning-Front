@@ -111,6 +111,19 @@ test('variety: another match seed plays another opening (first three buys); rand
   assert.equal(new Set(seeds.map(s => opening(s, 0))).size, 1, 'no randomness: one opening');
 });
 
+test('close in: rifles that lose accuracy with range walk into their near band before firing; flat-accuracy rifles fire from where they stand', () => {
+  const at = (a, b, gain) => {
+    const { state, data } = testMatch([{ team: 'blue', sbps: a, pos: H(2, 5), facing: 0 }, { team: 'red', sbps: b, pos: H(8, 5), facing: 3 }], { mode: 'annihilation' });
+    const d = gain ? { ...data, balance: { ...data.balance, ai: { ...data.balance.ai, move: { ...data.balance.ai.move, advance_gain: gain } } } } : data;
+    return unitCommand(state, 'blue', d, 'u1');
+  };
+  const rifles = at('riflemen_us', 'grenadier_ger');
+  assert.equal(rifles.type, 'Move');
+  assert.ok(rifles.to.c > 2, 'toward the Grenadiers');
+  assert.equal(at('riflemen_us', 'grenadier_ger', 100).type, 'Attack', 'a high advance_gain: fire from here');
+  assert.equal(at('grenadier_ger', 'riflemen_us').type, 'Attack', 'the Kar98k keeps its accuracy at range');
+});
+
 test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, while it has the munitions', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'grenadier_ger', pos: H(3, 5) }, { team: 'red', sbps: 'stuart_us', pos: H(5, 5), facing: 3 }], { mode: 'annihilation' });
   const rich = { ...state, teams: { ...state.teams, blue: { ...state.teams.blue, resources: { ...state.teams.blue.resources, munition: 100 } } } };
