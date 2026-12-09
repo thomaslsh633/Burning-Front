@@ -11,7 +11,8 @@ Newest first. One entry per finished task: done / next / blocked.
   table for all four. AT guns and snipers already within ±10 %.
 - **Done (later):** line rifle squads: Afrikakorps Panzergrenadiers 300 → 270 MP (−12 % → −5 %); group `line_infantry`.
 - **Done (later):** engineers exempt from the class gate (user), reason in `docs/balance-log.md`.
-- **Next:** light vehicles.
+- **Done (later):** light vehicles: Stuarts grouped (`light_tank`), armoured cars exempt (user).
+- **Next:** medium tanks, tank destroyers.
 
 ## 2026-12-09 (D6: AI closes in before firing)
 - **Done:** `closeIn` in logic/ai (advance_gain 1.3, safest qualifying hex); test in `tests/logic/ai`. Self-play: British 82,

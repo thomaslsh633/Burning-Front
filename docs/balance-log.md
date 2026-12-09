@@ -144,6 +144,10 @@ each faction's opening. Power per 100 cost against infantry: Afrikakorps Panzerp
 Sappers 4.0, Wehrmacht Pioneers 3.5. The gap is fire (38 against 9–13): CoH3 gives the Panzerpioneers accurate Kar98k
 rifles that work at mid and far range, the others SMGs that fall off.
 
+Armoured cars are exempt too (user, 2026-12-09): they mix roles (MG, 20 mm, 37 mm), so one class score does not fit.
+Power per 100 cost, infantry and armour together (geometric mean): Afrikakorps 8-Rad 4.42, Humber 3.40, German MG car
+3.30, 222 3.19, US Greyhound 2.93. The two Stuarts (US, British) match and form the `light_tank` group.
+
 Class groups and the ±10 % tolerance are in `data/balance/greybox.json` (`classes`); AT guns (270–280 MP, plus the
 250 MP 2-pounder) and snipers already pass and are listed so they stay in. Note: the engine applies only accuracy,
 received accuracy and attack speed from veterancy ranks; HP, received damage, damage, suppression and range bonuses are
