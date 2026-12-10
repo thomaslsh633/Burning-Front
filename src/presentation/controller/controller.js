@@ -12,7 +12,7 @@
 // Rules are asked of logic (reachable, previewAttack, validate), never computed here.
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
-import { previewAttack, firingWeapons, arcOf } from '../../logic/combat/index.js';
+import { previewAttack, firingWeapons, weaponRange, arcOf } from '../../logic/combat/index.js';
 import { reinforceCost } from '../../logic/lifecycle/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { unitAt } from '../../logic/state/index.js';
@@ -152,7 +152,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       out.los = { from: sel.pos, to: tgt.pos, kind: line.block ? 'blocked' : line.obscured ? 'obscured' : 'clear' };
     }
     const arced = sel ? firingWeapons(sel, data).filter(w => w.weapon.attack && arcOf(sel, w, data) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
-    if (arced) out.arc = { pos: sel.pos, facing: m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arcOf(sel, arced, data), range: arced.weapon.attack.range_hex.max };
+    if (arced) out.arc = { pos: sel.pos, facing: m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arcOf(sel, arced, data), range: weaponRange(sel, arced, data) };
     else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2 };   // no arc: a short wedge shows the hull's new facing
     if (m?.kind === 'place' || m?.kind === 'exit') out.blue = keys(hexes(s).filter(h => ok(s, modeCommand(s, h))));
     else if (m?.kind === 'skill') {

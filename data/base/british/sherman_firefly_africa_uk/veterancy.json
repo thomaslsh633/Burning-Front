@@ -13,7 +13,7 @@
     "weapon_accuracy": 1.25
    },
    {
-    "weapon_range": 5,
+    "weapon_range_add": 0.71,
     "weapon_penetration": 1.5
    }
   ]

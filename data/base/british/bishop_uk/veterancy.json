@@ -12,7 +12,7 @@
    },
    {
     "ability_range": 1.2,
-    "weapon_range": 1.2,
+    "weapon_range_add": 0.17,
     "scatter": 0.8
    },
    {

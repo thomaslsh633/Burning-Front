@@ -17,8 +17,8 @@
    {
     "attack_speed": 0.75,
     "received_damage": 0.8,
-    "ability_range": 15,
-    "weapon_range": 15
+    "ability_range_add": 2.14,
+    "weapon_range_add": 2.14
    }
   ]
  }

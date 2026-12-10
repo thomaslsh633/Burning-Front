@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — veteran units get their full veterancy bonuses (2026-12-10)
+- Veteran units now gain the health, damage, damage resistance, suppression and range bonuses Company of Heroes 3 gives
+  them; before, only accuracy and rate of fire changed.
+- The US Barracks costs 100 manpower and the Wehrmacht Infanterie Kompanie 100 manpower, following the latest game patch.
+
 ## rewrite — mortar teams and machine guns are equal across factions (2026-12-09)
 - The 81 mm mortar teams of every faction now gain the same veterancy bonuses and carry the same barrages.
 - Veteran mortars no longer fire dozens of shells a turn.

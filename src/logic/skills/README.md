@@ -4,10 +4,10 @@
 
 ## Owns
 - `cooldowns` (own turns left per ability), who may use which ability now (requirements, cost)
-- the ability's weapon as combat fires it (`abilityWeapon`), the hexes a smoke ability covers (`smokeHexes`; terrain stores the smoke)
+- the ability's weapon as combat fires it (`abilityWeapon`, with its veteran reach `abilityRange`), the hexes a smoke ability covers (`smokeHexes`; terrain stores the smoke)
 
 ## Public API (`index.js`)
-- `abilitiesOf`, `abilityWeapon`, `useOf`, `isSmoke`, `smokeHexes`, `skillReady`, `validateUseSkill`, `startCooldown`, `tickCooldowns`
+- `abilitiesOf`, `abilityWeapon`, `abilityRange`, `useOf`, `isSmoke`, `smokeHexes`, `skillReady`, `validateUseSkill`, `startCooldown`, `tickCooldowns`
   (route `UseSkill`: pay, `steps.fire` with the use, cooldown, the action)
 
 ## Must not

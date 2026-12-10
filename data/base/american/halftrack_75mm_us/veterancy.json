@@ -16,8 +16,8 @@
    },
    {
     "hp_add": 80,
-    "weapon_range": 5,
-    "ability_range": 5,
+    "weapon_range_add": 0.71,
+    "ability_range_add": 0.71,
     "weapon_damage": 1.167
    }
   ]

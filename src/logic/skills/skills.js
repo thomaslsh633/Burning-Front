@@ -7,15 +7,23 @@ import { inside, key, disk, distance } from '../hex/index.js';
 import { canAttack, weaponReach } from '../combat/index.js';
 import { visibleHexes } from '../vision/index.js';
 import { canAfford, requirementsMet } from '../economy/index.js';
+import { rankMods } from '../status/index.js';
 
 /** Ability ids the unit has that the rules can play (an ability record exists). */
 export const abilitiesOf = (unit, data) => (data.units.sbps[unit.sbps].abilities || []).filter(id => data.units.ability[id]);
 
 /** The ability's weapon as combat fires it: the CoH3 weapon with the ability's shells, accuracy, range and spread. */
+/** An ability's maximum range in hexes with the unit's veterancy (CoH3 ability range ×, + metres stored as hexes), rounded. */
+export function abilityRange(unit, ab, data) {
+  const m = rankMods(unit, data);
+  return Math.round(ab.range_hex.max * (m.ability_range ?? 1) + (m.ability_range_add ?? 0));
+}
+
 export function abilityWeapon(unit, abilityId, data) {
   const ab = data.units.ability[abilityId], w = data.units.weapon[ab.weapon], per = v => ({ near: v, mid: v, far: v });
   const own = unit.members.flatMap(m => data.units.ebps[m.ebps]?.weapons || []).find(x => x.weapon === ab.weapon);
-  return { id: ab.weapon, mount: own?.mount ?? 'hull', weapon: { ...w,
+  // reach: the veteran ability range (combat's weaponRange uses it); bands stay on the base range
+  return { id: ab.weapon, mount: own?.mount ?? 'hull', reach: abilityRange(unit, ab, data), weapon: { ...w,
     attack: { fire_mode: ab.target === 'hex' ? 'indirect' : 'direct', accuracy: ab.accuracy, ...(ab.direct_share ? { direct_share: ab.direct_share } : {}), range_hex: ab.range_hex,
       shots_per_turn: per(ab.shells), damage_per_shot: per(w.damage), ...(w.attack?.vs_cover ? { vs_cover: w.attack.vs_cover } : {}) },
     indirect: { ...(w.indirect || {}), spread_hex: ab.spread_hex } } };
@@ -47,7 +55,7 @@ export function validateUseSkill(state, cmd, data) {
     if (!cmd.hex || !inside(cmd.hex, state.map.cols, state.map.rows)) return 'bad_hex';
     if (!ab.fog && !visibleHexes(state, data, u.team).has(key(cmd.hex))) return 'hex_not_seen';
     const d = distance(u.pos, cmd.hex);
-    return d > ab.range_hex.max ? 'out_of_range' : d < ab.range_hex.min ? 'too_close' : null;
+    return d > abilityRange(u, ab, data) ? 'out_of_range' : d < ab.range_hex.min ? 'too_close' : null;
   }
   const use = useOf(state, cmd, data);
   if (ab.target === 'unit') return cmd.target ? canAttack(state, data, cmd.unit, cmd.target, use) : 'no_target';

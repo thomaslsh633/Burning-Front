@@ -61,6 +61,12 @@ test('veterancy attack speed is a multiplier: CoH3 *_MULT_ADD -0.1 becomes ×0.9
   for (const r of ranks) if ('attack_speed' in r) assert.ok(r.attack_speed > 0 && r.attack_speed <= 1);
 });
 
+test('veterancy: additive CoH3 modifiers get their own _add keys; range additions are metres stored as hexes', () => {
+  const r3 = files.veterancy.halftrack_75mm_us.ranks[2];
+  assert.equal(r3.weapon_range_add, Math.round((5 / 7) * 100) / 100);   // CoH3 WEAPON_RANGE_MODIFIER +5 m, 7 m per hex
+  assert.equal(r3.weapon_range, undefined, 'the multiplier key holds only multipliers');
+});
+
 test('carried team weapon: crew members only, the crew carries the weapon', () => {
   const hmg = find('sbps', 'hmg_30cal_us');
   assert.deepEqual(hmg.members, [{ entity: 'crew_hmg_us', count: 4 }]);

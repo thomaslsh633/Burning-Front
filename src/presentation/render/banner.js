@@ -4,6 +4,7 @@
 // overwatch / retreating at the bottom-right; move points left at the bottom; extra weapons (kits) just below. The HP bar
 // is one continuous line in the faction colour (colours.js). The body is a 3:4 shield with a pointed bottom, no outlines,
 // dark parts slightly see-through. bannerModel reads state (no rules decided here); drawBanner only draws.
+import { fullHp } from '../../logic/status/index.js';
 import { maxAmmo } from '../../logic/combat/index.js';
 import { hexCover } from '../../logic/vision/index.js';
 import { teamColour } from './colours.js';
@@ -73,7 +74,7 @@ function iconOf(u, data) {
  * → { colour, kind: inf | sup | veh | str, icon, hp (0–1), men, rank, move, cover, action, deploy, status: [key], kits: n, dim }
  */
 export function bannerModel(u, state, data, own) {
-  const hp = u.members.reduce((n, m) => n + m.hp, 0), hpMax = u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
+  const hp = u.members.reduce((n, m) => n + m.hp, 0), hpMax = fullHp(u, data);
   const ammoMax = maxAmmo(u, data), status = [];
   if (u.fsm.life === 'CONSTRUCTING') status.push('building');
   if (u.fsm.visibility && u.fsm.visibility !== 'REVEALED') status.push('stealth');

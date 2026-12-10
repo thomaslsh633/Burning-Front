@@ -16,8 +16,8 @@
    {
     "received_damage": 0.8,
     "weapon_damage": 1.1667,
-    "weapon_range": 10,
-    "ability_range": 10
+    "weapon_range_add": 1.43,
+    "ability_range_add": 1.43
    }
   ]
  }

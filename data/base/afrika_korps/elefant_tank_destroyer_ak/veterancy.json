@@ -12,7 +12,7 @@
     "attack_speed": 0.8
    },
    {
-    "weapon_range": 10,
+    "weapon_range_add": 1.43,
     "weapon_accuracy": 1.3
    }
   ]

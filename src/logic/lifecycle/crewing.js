@@ -7,6 +7,7 @@ import { distance, neighbours, inside } from '../hex/index.js';
 import { hexAt } from '../terrain/index.js';
 import { stepCost } from '../movement/index.js';
 import { LIFE } from './life.js';
+import { maxHp } from '../status/index.js';
 
 const alive = m => m.hp > 0;
 const teamWeapon = (u, data) => data.units.sbps[u.sbps]?.team_weapon ?? null;
@@ -68,10 +69,10 @@ export function recrew(state, gunId, squadId, data) {
  * members the old blueprint did not have start at the unit's overall HP share.
  */
 export function convertedMembers(state, unitId, to, data) {
-  const u = state.units[unitId], max = m => data.units.ebps[m.ebps].hp;
+  const u = state.units[unitId], max = m => maxHp(u, m, data), next = { ...u, sbps: to };   // veterancy kept: full HP with its HP
   const share = u.members.reduce((s, m) => s + m.hp, 0) / u.members.reduce((s, m) => s + max(m), 0);
   return data.units.sbps[to].members.flatMap(m => Array(m.count).fill(m.entity)).map((ebps, i) => {
-    const old = u.members[i], hp = data.units.ebps[ebps].hp;
+    const old = u.members[i], hp = maxHp(next, { ebps }, data);
     return { ebps, hp: Math.round(hp * (old ? old.hp / max(old) : share)) };
   });
 }

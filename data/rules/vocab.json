@@ -428,7 +428,11 @@
       "weapon_damage",
       "weapon_penetration",
       "weapon_range",
-      "weapon_suppression"
+      "weapon_suppression",
+      "ability_range_add",
+      "weapon_damage_add",
+      "weapon_range_add",
+      "weapon_suppression_add"
     ],
     "upgrade_category": [
       "infantry",
@@ -477,16 +481,22 @@
       "ABILITY_RECHARGE_MODIFIER"
     ],
     "weapon_damage": [
-      "WEAPON_DAMAGE_MODIFIER",
+      "WEAPON_DAMAGE_MODIFIER"
+    ],
+    "weapon_damage_add": [
       "WEAPON_DAMAGE_ADDITION_MODIFIER"
     ],
     "ability_range": [
       "ABILITY_RANGE_MODIFIER",
-      "ABILITY_RANGE_ADDITION_MODIFIER",
       "GRENADE_ABILITY_RANGE_MODIFIER"
     ],
+    "ability_range_add": [
+      "ABILITY_RANGE_ADDITION_MODIFIER"
+    ],
     "weapon_suppression": [
-      "WEAPON_SUPPRESSION_MODIFIER",
+      "WEAPON_SUPPRESSION_MODIFIER"
+    ],
+    "weapon_suppression_add": [
       "WEAPON_SUPPRESSION_ADDITIVE_MODIFIER"
     ],
     "ability_cost": [
@@ -498,8 +508,10 @@
       "UNIT_SIGHT_MODIFIER"
     ],
     "weapon_range": [
-      "WEAPON_RANGE_MODIFIER",
       "WEAPON_RANGE_MULTIPLICATION_MODIFIER"
+    ],
+    "weapon_range_add": [
+      "WEAPON_RANGE_MODIFIER"
     ],
     "move": [
       "SPEED_MODIFIER"

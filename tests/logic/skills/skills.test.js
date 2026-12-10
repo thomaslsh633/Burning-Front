@@ -86,3 +86,17 @@ test('smoke: a rifle smoke grenade blocks sight through its hex for 2 turns; a t
   assert.ok(isSmoked(t.state, H(2, 8)));
   assert.equal(t.state.teams.blue.resources.munition, 175);
 });
+
+test('ability range with veterancy: base × ability_range + ability_range_add (hexes), rounded; the ability weapon carries it', async () => {
+  const { weaponRange } = await import('../../../src/logic/combat/index.js');
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'scott_us', pos: { c: 2, r: 5 } }]);
+  const u = state.units.u1, ab = data.units.ability.barrage_scott_us, vet = { ...u, rank: 3 };
+  const add = data.units.veterancy[data.units.sbps.scott_us.veterancy.set].ranks.reduce((a, r) => a + (r.ability_range_add ?? 0), 0);
+  assert.equal(skills.abilityRange(u, ab, data), ab.range_hex.max);
+  assert.equal(skills.abilityRange(vet, ab, data), Math.round(ab.range_hex.max + add));
+  assert.equal(skills.abilityRange(vet, ab, data), ab.range_hex.max + 1);   // CoH3 +5 m
+  const w = skills.abilityWeapon(vet, 'barrage_scott_us', data);
+  assert.equal(w.reach, ab.range_hex.max + 1);
+  assert.equal(weaponRange(vet, w, data), w.reach, 'the ability range, not the weapon range bonus');
+  assert.equal(w.weapon.attack.range_hex.max, ab.range_hex.max, 'bands stay on the base range');
+});

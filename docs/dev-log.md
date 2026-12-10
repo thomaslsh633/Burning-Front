@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-10 (D6: veterancy bonuses applied; CoH3 patch follow-up)
+- **Done:** coh3stats refreshed (no squad price changed); `production.js` → US Barracks 100 MP, Infanterie Kompanie 100 MP;
+  Wespe pinned to Mechanized; review of the skipped patch changes in `docs/balance-log.md`. Veterancy: the importer splits
+  additive CoH3 modifiers into `_add` keys (range metres → hexes); combat applies weapon / received damage, suppression and
+  range (`weaponRange`), skills the ability range (`abilityRange`), status `maxHp` / `fullHp`, combat `raiseRankHp` after a
+  rank-up (commands `fire`), reinforcing and conversions use the veteran full HP. Tests in `tests/logic/combat/veterancy.test.js`,
+  skills, status, `tests/logic/lifecycle/reinforce.test.js`, importer.
+- **Next:** remaining rank modifiers (penetration, scatter, sight, move, armour, cooldowns); upgrade and doctrine numbers; unit ammo.
+
 ## 2026-12-09 (CoH3 source data to the latest commit)
 - **Done:** `node tools/coh3/fetch.js --latest` → coh3-data 75191d88; re-import changes one field (Afrikakorps Panzergrenadier
   Kar98k moving accuracy 0.6 → 0.5). Class groups still pass.

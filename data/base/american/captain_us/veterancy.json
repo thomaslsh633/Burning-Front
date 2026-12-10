@@ -11,7 +11,7 @@
     "received_accuracy": 0.8
    },
    {
-    "ability_range": 10,
+    "ability_range_add": 1.43,
     "ability_cooldown": 0.65
    },
    {

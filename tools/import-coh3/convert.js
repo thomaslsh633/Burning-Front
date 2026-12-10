@@ -264,7 +264,7 @@ export function convertSquad(rec, ctx) {
 }
 
 /** sbps veterancy → { xp, ranks } with Burning Front modifier names. vetIndex: Map(path after custom_property_container/veterancy/ → record). */
-export function convertVeterancy(rec, { vetIndex, vocab }) {
+export function convertVeterancy(rec, { vetIndex, vocab, scale }) {
   const notes = [];
   const inv = {};
   for (const [ours, ids] of Object.entries(vocab.veterancy_modifiers)) for (const id of ids) inv[id] = ours;
@@ -278,8 +278,10 @@ export function convertVeterancy(rec, { vetIndex, vocab }) {
     const mods = {};
     for (const f of vrec?.custom_property_bag?.custom_float_properties || []) {
       const { id, value } = f.custom_float_property;
-      // *_MULT_ADD is a change to the multiplier (-0.1 = ×0.9); rankMods multiplies, so store the multiplier
-      if (inv[id]) { if (inv[id] in mods) notes.push(`${id} folded into ${inv[id]}`); else mods[inv[id]] = id.endsWith('_MULT_ADD') ? r2(1 + value) : value; }
+      // *_MULT_ADD is a change to the multiplier (-0.1 = ×0.9); rankMods multiplies, so store the multiplier.
+      // *_range_add keys are CoH3 metres, stored in hexes (data/balance/scale.json)
+      const ours = inv[id], v = id.endsWith('_MULT_ADD') ? r2(1 + value) : ours?.endsWith('range_add') ? r2(value / scale.metres_per_hex) : value;
+      if (ours) { if (ours in mods) notes.push(`${id} folded into ${ours}`); else mods[ours] = v; }
       else if (!vocab.veterancy_ignored.includes(id)) notes.push(`unknown veterancy modifier ${id}`);
     }
     if (!vrec) notes.push(`veterancy record not found: ${ref}`);

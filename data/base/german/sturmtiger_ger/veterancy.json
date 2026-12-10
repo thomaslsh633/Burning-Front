@@ -13,7 +13,7 @@
    },
    {
     "hp_add": 120,
-    "ability_range": 5
+    "ability_range_add": 0.71
    }
   ]
  }

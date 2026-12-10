@@ -68,6 +68,7 @@ export function fire(state, d, rng, attackerId, targetId, use = null) {
     x => lifecycle.applyCriticals(x, r.criticals),
     ...featureSteps(r.featureHits, d),
     x => status.gainXp(x, attackerId, enemyLoss, d),
+    ifUnit(attackerId, x => combat.raiseRankHp(x, attackerId, state.units[attackerId].rank, d)),
     ...hit.map(id => ifUnit(id, x => lifecycle.checkDeaths(x, id, d))),
     x => strandedSteps(x, state, d),
     ifUnit(attackerId, x => vision.revealOnFire(x, attackerId, d)),

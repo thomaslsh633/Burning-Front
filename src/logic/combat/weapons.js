@@ -1,6 +1,7 @@
 // Which weapons a unit fires and whether one can reach a target.
 import { distance, arcContains } from '../hex/index.js';
 import { hasLineOfSight } from '../vision/index.js';
+import { rankMods } from '../status/index.js';
 
 const SLOTS = ['main', 'secondary'];
 const alive = m => m.hp > 0;
@@ -55,10 +56,18 @@ export function arcOf(unit, w, data) {
   return unit.kind === 'vehicle' && w.mount === 'fixed' ? a.fixed_gun : 360;
 }
 
+/** Maximum range in hexes with the unit's veterancy (CoH3 range ×, + metres stored as hexes), rounded; an ability's
+ * weapon brings its own (`reach`, logic/skills). */
+export function weaponRange(unit, w, data) {
+  if (w.reach != null) return w.reach;
+  const m = rankMods(unit, data);
+  return Math.round(w.weapon.attack.range_hex.max * (m.weapon_range ?? 1) + (m.weapon_range_add ?? 0));
+}
+
 /** Can this weapon fire at that hex now? → reason or null. Range, minimum range, arc, line of sight, move and emplace rules. */
 export function weaponReach(state, data, unit, w, targetHex) {
   const a = w.weapon.attack, d = distance(unit.pos, targetHex);
-  if (d > a.range_hex.max) return 'out_of_range';
+  if (d > weaponRange(unit, w, data)) return 'out_of_range';
   if (d < (a.range_hex.min ?? 0)) return 'too_close';
   const facing = w.mount === 'turret' ? unit.turretFacing : unit.facing;
   if (unit.fsm.location !== 'GARRISONED' && !arcContains(unit.pos, facing, arcOf(unit, w, data), targetHex)) return 'out_of_arc';   // a building's windows face every way

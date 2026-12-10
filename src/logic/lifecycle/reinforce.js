@@ -3,6 +3,7 @@
 import { distance, fromKey } from '../hex/index.js';
 import { mapOf, isCollapsed } from '../terrain/index.js';
 import { canAfford, priceOf } from '../economy/index.js';
+import { maxHp } from '../status/index.js';
 
 const gunOf = (u, data) => data.units.sbps[u.sbps]?.team_weapon?.weapon_entity ?? null;
 
@@ -31,8 +32,8 @@ export function validateReinforce(state, cmd, data) {
   return canAfford(state, u.team, reinforceCost(u, data)) ? null : 'cannot_afford';
 }
 
-/** The members after one lost man is back at full HP. */
+/** The members after one lost man is back at full HP (with the squad's veterancy HP). */
 export function reinforcedMembers(state, unitId, data) {
   const u = state.units[unitId], i = lostMan(u, data);
-  return u.members.map((m, j) => (j === i ? { ...m, hp: data.units.ebps[m.ebps].hp } : m));
+  return u.members.map((m, j) => (j === i ? { ...m, hp: maxHp(u, m, data) } : m));
 }

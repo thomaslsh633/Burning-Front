@@ -9,10 +9,10 @@
 // data/balance/ai.json. Squads capture crewless guns close by; vehicles tow heavy guns (2026-12-06). It returns commands;
 // the caller applies them (aiTurn yields one at a time on the fresh state).
 import { validate } from '../commands/index.js';
-import { previewAttack, firingWeapons, arcOf } from '../combat/index.js';
+import { previewAttack, firingWeapons, weaponRange, arcOf } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';
 import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
-import { unitValue } from '../status/index.js';
+import { unitValue, fullHp } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome, slotBuilding } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
@@ -52,8 +52,8 @@ const waitsForTow = (state, data, team, g) => g.kind === 'team_weapon' && g.fsm.
   && towedOnly(g, data) && !seenEnemies(state, data, team).length && goalDistance(goalOf(state, data, team, g), g.pos) > data.balance.ai.team_weapon.pack_goal_distance;
 
 /** The longest reach of the unit's weapons now, in hexes. */
-export const maxRange = (unit, data) => Math.max(0, ...firingWeapons(unit, data).map(w => w.weapon.attack?.range_hex?.max ?? 0));
-const hpShare = (u, data) => { const max = u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0); return max ? u.members.reduce((n, m) => n + m.hp, 0) / max : 0; };
+export const maxRange = (unit, data) => Math.max(0, ...firingWeapons(unit, data).map(w => (w.weapon.attack?.range_hex ? weaponRange(unit, w, data) : 0)));
+const hpShare = (u, data) => { const max = fullHp(u, data); return max ? u.members.reduce((n, m) => n + m.hp, 0) / max : 0; };
 
 /** A capture point's centre hexes (two for a twin point: the middle of an even-sized map). */
 const centres = p => [p.hex, ...(p.twin ? [p.twin] : [])].map(fromKey);
@@ -108,7 +108,7 @@ function bestAttackOf(state, data, u, enemies, withSkills = true) {
   for (const e of enemies) for (const cmd of [{ type: 'Attack', side: u.team, unit: u.id, target: e.id },
     ...skills.map(a => ({ type: 'UseSkill', side: u.team, unit: u.id, ability: a, ...(data.units.ability[a].target === 'unit' ? { target: e.id } : { hex: e.pos }) }))]) {
     if (validate(state, cmd, data)) continue;
-    const p = previewAttack(state, data, u.id, e.id, cmd.ability ? useOf(state, cmd, data) : null), max = e.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0);
+    const p = previewAttack(state, data, u.id, e.id, cmd.ability ? useOf(state, cmd, data) : null), max = fullHp(e, data);
     const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0);
     if (score >= w.min_score && (!best || score > best.score)) best = { cmd, score };
   }

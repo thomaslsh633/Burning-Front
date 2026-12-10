@@ -12,7 +12,7 @@
    },
    {
     "received_accuracy": 0.8,
-    "ability_range": 10
+    "ability_range_add": 1.43
    },
    {
     "hp_add": 20

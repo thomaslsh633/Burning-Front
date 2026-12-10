@@ -3,6 +3,7 @@
 // a short summary (role, vs infantry / armour, best range; summary.js), rank and XP, criticals, upgrades, passengers,
 // ability cooldowns — not every weapon number (2026-11-28). An enemy card hides what the side cannot know (budget, ammo,
 // cooldowns). Rules and numbers come from logic; text from i18n.
+import { fullHp } from '../../logic/status/index.js';
 import { maxAmmo } from '../../logic/combat/index.js';
 import { hexCover } from '../../logic/vision/index.js';
 import { unitSummary, summaryLines } from './summary.js';
@@ -21,7 +22,7 @@ export function unitCardModel(state, ui, data, t) {
   if (!u) return null;
   const def = data.units.sbps[u.sbps], own = u.team === state.match.side;
   const card = { kind: 'unit', id: u.id, team: u.team, name: unitName(t, u.sbps), alive: u.members.filter(m => m.hp > 0).length, total: u.members.length,
-    hp: u.members.reduce((n, m) => n + m.hp, 0), hpMax: u.members.reduce((n, m) => n + (data.units.ebps[m.ebps]?.hp ?? m.hp), 0),
+    hp: u.members.reduce((n, m) => n + m.hp, 0), hpMax: fullHp(u, data),
     morale: t(`ui.morale.${u.fsm.morale.toLowerCase()}`), cover: t(`ui.cover.${hexCover(state, data, u.pos)}`), open: !!ui.cardOpen,
     ...(own ? { move: u.budget.move, action: u.budget.action, ammo: `${u.ammo}/${maxAmmo(u, data)}` } : {}) };
   if (!card.open) return card;

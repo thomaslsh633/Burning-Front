@@ -240,7 +240,7 @@ Built in D2-7 (`logic/lifecycle/crewing.js`, routes `Recrew`, `Abandon`, `ClearW
 | Visibility FSM | `logic/vision` | `fsm.visibility`, `timers.revealedUntil` | stealth data, sight |
 | Position and facing | `logic/movement` | `pos`, `facing`, `turretFacing` | move points, pass types, terrain costs |
 | Cover (derived) | `logic/vision` | — | terrain, edges, cover tables |
-| Damage, hits, crit rolls, weapon kits | `logic/combat` | `members[].hp`, `ammo` (via events), `upgrades` | weapons, armour, cover, upgrade kits |
+| Damage, hits, crit rolls, weapon kits, the HP a rank-up adds | `logic/combat` | `members[].hp`, `ammo` (via events), `upgrades` | weapons, armour, cover, upgrade kits |
 | Generic machine helper | `logic/fsm` | — | — |
 
 The "Stored in unit" column is also code: `src/logic/state/ownership.js` (`UNIT_FIELD_OWNERS`). Change both together.

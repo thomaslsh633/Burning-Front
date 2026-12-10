@@ -37,6 +37,7 @@ export function volleyModel(state, data, att, w, tgt) {
   const moraleMods = tgt.fsm.morale === 'SUPPRESSED' ? a.vs_suppressed || {} : tgt.fsm.morale === 'PINNED' ? a.vs_pinned || {} : {};
   const n = data.units.sbps[tgt.sbps].members.reduce((s, m) => s + m.count, 0), lost = tgt.members.filter(m => !alive(m)).length;
   const obscured = a.fire_mode !== 'indirect' && sightLine(state, data, att.pos, tgt.pos, eyeHeight(att, data)).obscured;
+  const am = rankMods(att, data), tm = rankMods(tgt, data);
   const factors = [
     a.accuracy[b], a.accuracy_scale?.[b] ?? 1,
     coverMods.accuracy ?? 1, moraleMods.accuracy ?? 1,
@@ -45,13 +46,15 @@ export function volleyModel(state, data, att, w, tgt) {
     tgt.kind === 'squad' && n > 1 ? 1 + (c.lost_men_received_accuracy * lost) / (n - 1) : 1,
     tgt.fsm.morale === 'RETREATING' ? c.retreating_received_accuracy : 1,
     obscured ? data.balance.vision.obscured_accuracy : 1,
-    rankMods(att, data).weapon_accuracy ?? 1, rankMods(tgt, data).received_accuracy ?? 1,
+    am.weapon_accuracy ?? 1, tm.received_accuracy ?? 1,
   ];
   const emplaced = tgt.fsm.stance === 'EMPLACED';
-  const supp = takesSuppression(tgt) ? ((wp.suppression?.amount ?? 0) * c.suppression_points) / (a.shot_multiplier ?? 1)
+  const supp = takesSuppression(tgt) ? (((wp.suppression?.amount ?? 0) + (am.weapon_suppression_add ?? 0)) * (am.weapon_suppression ?? 1) * c.suppression_points) / (a.shot_multiplier ?? 1)
     * (coverMods.suppression ?? 1) * (moraleMods.suppression ?? 1) * (emplaced ? c.emplaced_received.suppression : 1) : 0;
-  const shots = Math.max(1, Math.round(a.shots_per_turn[b] / (rankMods(att, data).attack_speed ?? 1)));   // faster cycle, more shots
-  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1),
+  const shots = Math.max(1, Math.round(a.shots_per_turn[b] / (am.attack_speed ?? 1)));   // faster cycle, more shots
+  // veterancy: the attacker's damage ×, the target's received damage × (CoH3 rank modifiers)
+  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1)
+    * (am.weapon_damage ?? 1) * (tm.received_damage ?? 1),
     suppressionPerShot: supp, indirect: a.fire_mode === 'indirect' };
 }
 
@@ -224,7 +227,7 @@ export function resolveFeatureAttack(state, data, attackerId, target, rng) {
     let hits = 0;
     for (let i = 0; i < shots; i++) if (rng.next() < Math.min(1, a.accuracy[b] * (a.accuracy_scale?.[b] ?? 1) * data.balance.combat.feature_target_size)) hits++;
     spent = Math.max(spent, (w.weapon.ammo?.per_shot ?? 1) * (a.fire_mode === 'indirect' ? shots : 1));
-    const hit = { amount: hits * a.damage_per_shot[b], pen: w.weapon.penetration[b], weapon: w.weapon };
+    const hit = { amount: hits * a.damage_per_shot[b] * (rankMods(att, data).weapon_damage ?? 1), pen: w.weapon.penetration[b], weapon: w.weapon };
     featureHits.push(target.from ? { ...hit, edge: [target.from, target.hex] } : { ...hit, hex: target.hex });
     events.push(ev('Fired', { unit: attackerId, target: null, at: target.hex, weapon: w.id, band: b, shots, hits, penetrations: hits }));
   }

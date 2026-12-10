@@ -17,7 +17,7 @@
     "hp_add": 80,
     "detection": 10,
     "sight": 10,
-    "weapon_range": 5
+    "weapon_range_add": 0.71
    }
   ]
  }

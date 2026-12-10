@@ -95,3 +95,12 @@ test('retreating units never counter fire', () => {
   const r = status.startRetreat(state, 'u1').state.units.u1;
   assert.equal(status.MORALE.states[r.fsm.morale].denies.Counter, 'retreating');
 });
+
+test('full HP per member: entity HP + the rank HP (summed over ranks); fullHp sums the unit', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_mg42_ger', pos: H(5, 5) }]);
+  const u = state.units.u1, m = u.members[0], base = data.units.ebps[m.ebps].hp;
+  const ranks = data.units.veterancy[data.units.sbps.hmg_mg42_ger.veterancy.set].ranks;
+  assert.equal(status.maxHp(u, m, data), base);
+  assert.equal(status.maxHp({ ...u, rank: 2 }, m, data), base + ranks[0].hp_add + ranks[1].hp_add);
+  assert.equal(status.fullHp({ ...u, rank: 1 }, data), u.members.reduce((n, x) => n + data.units.ebps[x.ebps].hp + ranks[0].hp_add, 0));
+});

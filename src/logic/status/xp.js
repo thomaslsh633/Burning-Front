@@ -1,5 +1,6 @@
 // Veterancy (CoH3 ranks, data/units veterancy sets): XP = share of the victim's HP destroyed × its price, then ranks at
-// the CoH3 thresholds. Owns xp and rank. Rank modifiers are read by combat (received / weapon accuracy, attack speed).
+// the CoH3 thresholds. Owns xp and rank. Rank modifiers are read by combat (accuracy, damage, received damage, suppression,
+// attack speed, range), skills (ability range) and maxHp (HP per model).
 import { putUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
 
@@ -28,3 +29,9 @@ export function rankMods(unit, data) {
   for (const r of (set?.ranks || []).slice(0, unit.rank)) for (const [k, v] of Object.entries(r)) out[k] = k.endsWith('_add') ? (out[k] ?? 0) + v : (out[k] ?? 1) * v;
   return out;
 }
+
+/** A member's full HP: its entity's HP plus the unit's veterancy HP (CoH3 HEALTH_MODIFIER_ADDITION, per model). */
+export const maxHp = (unit, member, data) => (data.units.ebps[member.ebps]?.hp ?? 0) + (rankMods(unit, data).hp_add ?? 0);
+
+/** A unit's full HP over all members (a member with no entity record counts its current HP). */
+export const fullHp = (unit, data) => unit.members.reduce((n, m) => n + (data.units.ebps[m.ebps] ? maxHp(unit, m, data) : m.hp), 0);

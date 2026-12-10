@@ -17,7 +17,7 @@
    },
    {
     "hp_add": 20,
-    "ability_range": 10,
+    "ability_range_add": 1.43,
     "ability_cooldown": 0.34
    }
   ]

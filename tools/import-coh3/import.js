@@ -123,7 +123,7 @@ export function importFaction(faction, squadIds) {
     files.fx.sbps[id] = { name: `unit.${id}.name`, short_name: `unit.${id}.short`, desc: `unit.${id}.desc`, icon: id, menu: { tab: category, order: 0 } };
     report.push({ id, kind: `squad · ${category}`, notes });
     if (record.veterancy) {
-      const v = convertVeterancy(s.rec, { vetIndex, vocab });
+      const v = convertVeterancy(s.rec, { vetIndex, vocab, scale });
       files.veterancy[id] = v.record;
       report.push({ id, kind: 'veterancy', notes: v.notes });
     }

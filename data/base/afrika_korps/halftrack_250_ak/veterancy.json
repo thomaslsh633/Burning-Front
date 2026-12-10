@@ -16,7 +16,7 @@
    {
     "hp_add": 80,
     "received_accuracy": 0.7,
-    "weapon_suppression": 0.0135
+    "weapon_suppression_add": 0.0135
    }
   ]
  }
