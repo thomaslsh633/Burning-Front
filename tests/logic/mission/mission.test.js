@@ -111,3 +111,14 @@ test('group orders (D5-2): units join their group, spawned ones too; a trigger c
   const there = { ...e0, units: { ...e0.units, sappers: { ...e0.units.sappers, pos: { c: 16, r: 14 } } } };
   assert.deepEqual(orderOf(missionTick(there, data).state, data, guard), { order: 'attack', area: esc.areas.bridge });
 });
+
+test('hold: an enemy in the area fails it only when none of the player\'s units are there; done at the turn given', () => {
+  const hold = data.missions.test_hold, s0 = startMission(hold, data, 1), village = hold.areas.village.map(k => { const [c, r] = k.split(',').map(Number); return { c, r }; });
+  const blue = Object.values(s0.units).filter(u => u.team === 'blue').map(u => u.id);
+  const inside = place(s0, 'forward_mg', village.find(h => !Object.values(s0.units).some(u => u.pos && u.pos.c === h.c && u.pos.r === h.r)));
+  assert.ok(blue.some(id => hold.areas.village.includes(`${inside.units[id].pos.c},${inside.units[id].pos.r}`)), 'the defenders start in the village');
+  assert.equal(missionTick(inside, data).state.mission.objectives.hold_village, 'active', 'contested: still held');
+  const left = blue.reduce((s, id, i) => place(s, id, { c: 2 + i, r: 2 }), inside);
+  assert.deepEqual(missionTick(left, data).state.match.over, { winner: 'red', reason: 'objective_failed' });
+  assert.equal(missionTick(atTurn(s0, 8), data).state.mission.objectives.hold_village, 'done');
+});

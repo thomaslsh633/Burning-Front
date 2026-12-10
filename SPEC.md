@@ -45,7 +45,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   eliminate, protect; primary, secondary or hidden until a trigger), failure conditions (turn limit, no units left) and
   triggers (when: turn N, an objective done, a unit destroyed, a team in an area, a point's owner; do: spawn units, a
   message, set an objective, give resources). All judged at each turn start (objectives, then triggers, then the outcome):
-  the player wins when every primary objective is done (protect objectives only fail), loses when one fails. Stars: 1 the
+  the player wins when every primary objective is done (protect objectives only fail), loses when one fails. A hold is
+  lost only when enemy units stand in the area and none of the player's do (contested, user 2026-12-10). Stars: 1 the
   win, 2 every secondary objective done, 3 also within the par turns. Deployment (D4-3): a mission whose player side has
   `allowed` units and a `deploy` area starts in deployment — the tray lists the allowed units at their prices, a pick
   shows the free zone hexes in blue, a tap buys and places one (undo takes it back), End starts the battle; deployed

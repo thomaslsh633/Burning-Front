@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-10 (alpha prep: contested hold)
+- **Done:** `test_hold` regression traced to 78a38e0 (AI closes in before firing): the attackers step into the village
+  edge, and `hold` failed on any enemy in the area. User: contested hold (lost when the enemy is in the area and the
+  player is not). AI defender 1/7 → 7/7; greybox player 3/3. Test in `tests/logic/mission/mission.test.js`; SPEC,
+  game-design (Hold decided), dev-plan §10 rewritten for the stages after D6.
+- **Next:** alpha check on a phone; D7 vehicles.
+
 ## 2026-12-10 (D6 closed)
 - **Done:** kit groups (`tools/greybox/kits.js`, `greybox.json` `classes.kits`: line-infantry LMGs within −8 … +6 %,
   unchanged); doctrines covered by unit and kit checks (they only unlock units, kits, conversions); unit ammo check

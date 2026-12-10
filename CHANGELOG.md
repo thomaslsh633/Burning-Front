@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — holding an area is contested (2026-12-10)
+- A "hold the area" objective is now lost only when the enemy stands in the area and none of your units do; one enemy
+  squad stepping into the village edge while your squads are still there no longer loses the mission.
+
 ## rewrite — veterancy by unit class (2026-12-10)
 - Veteran units of the same class now gain the same bonuses, and each class gains what it is good at: machine guns
   suppress harder, AT guns and tank destroyers penetrate and reach further, mortars and artillery scatter less and

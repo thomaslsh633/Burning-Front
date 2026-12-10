@@ -125,7 +125,8 @@ function judge(s, m, o) {
       const who = o.units ? o.units.filter(id => alive(s, id)).map(id => s.units[id]) : active(s, player);
       return who.some(u => inArea(m, u, o.area)) ? 'done' : o.units && !who.length ? 'failed' : 'active';
     }
-    case 'hold': return here(enemy).length ? 'failed' : s.match.turn >= o.until ? 'done' : 'active';
+    // contested (user 2026-12-10): lost only when the enemy stands in the area and none of the player's units do
+    case 'hold': return here(enemy).length && !here(player).length ? 'failed' : s.match.turn >= o.until ? 'done' : 'active';
     case 'survive': return (o.units ? !o.units.every(id => alive(s, id)) : !active(s, player).length) ? 'failed' : s.match.turn >= o.until ? 'done' : 'active';
     case 'eliminate': return active(s, enemy).length ? 'active' : 'done';
     case 'protect': return o.targets.every(id => alive(s, id)) ? 'active' : 'failed';

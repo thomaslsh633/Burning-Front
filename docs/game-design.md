@@ -128,7 +128,7 @@ Each side deploys from a starting budget, then plays to the mission's objectives
 | **Capture** [Decided] | own a point or area at a turn start | take the crossroads |
 | **Escort** [Decided] | a given unit reaches an area alive | bring the engineers to the bridge |
 | **Reach** [Decided] | any (or given) unit enters an area | recon patrol reaches the ridge |
-| Hold [Proposed] | keep an area free of the enemy until turn N | hold the village until relieved |
+| Hold [Decided] | keep the area until turn N: lost when the enemy stands in it and none of yours do (contested, 2026-12-10) | hold the village until relieved |
 | Survive [Proposed] | keep a unit or a share of the force alive until turn N | rearguard |
 | Eliminate [Proposed] | no enemy units left (annihilation) | clear the wadi |
 | Protect [Proposed] | a given unit or structure must not be destroyed (fails the mission when lost) | the field hospital |
