@@ -240,3 +240,20 @@ CoH3 damage per shell, so what remains is reach — 10 hexes against 6 for rifle
 units hunt it. Next: leIG (91 %, 9.5) and how often indirect weapons fire (`indirect.json` usage_turns, shells), or the
 AI's counter-battery.
 
+
+## 2026-12-10 — D6: veterancy by class
+
+Rank effects now come from 15 classes in `data/balance/veterancy.json` instead of each squad's CoH3 table (XP thresholds
+stay CoH3's). Gain = rank-3 power per cost with ÷ without the class effects (`node tools/greybox/veterancy.js 100` →
+`data/generated/veterancy-gain.json`). Check: class mean ≥ 1.1, every tested squad ≤ 1.35 (`tests/data/veterancy.test.js`).
+
+| Change | Reason | Evidence |
+| --- | --- | --- |
+| Heavy tanks rank 2 armour +30 → +20 | Churchill 1.37, above the cap: added armour cuts AT-gun penetration sharply on a heavily armoured hull | 1.29 after (Tiger 1.19) |
+| Snipers: accuracy and fire rate replaced by received accuracy ×0.8 / ×0.9 and +20 HP | one shot a turn at accuracy 2: accuracy and fire rate did nothing (1.03) | 1.12 |
+| Transports: received damage ×0.85, +60 HP, received accuracy ×0.9 | 1.06: their small MGs gain little; a transport's job is to survive | 1.22 |
+| Emplacements: fire rate replaced by received damage ×0.9 at rank 3 | 1.05: a 1-shot gun gains nothing from fire rate | 1.12 |
+| Gain measured at rank 3 both ways | rank alone made the mortar pit 1.32 (abilities CoH3 unlocks at a rank), so a rank-0 baseline blamed the class for them | mortar pit 1.41 → 1.11 with the same table |
+
+Not measured by the duels: sight, detection, move, cooldowns, ability costs, capture and build speed. Attack speed rounds
+shots per turn, so 1- and 2-shot weapons gain nothing from it.

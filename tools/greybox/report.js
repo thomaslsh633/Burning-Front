@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { loadGameData } from '../lib/game-data.js';
 import { compileMap } from '../../src/logic/terrain/index.js';
 import { createMatch, putUnit } from '../../src/logic/state/index.js';
-import { firingWeapons, resolveAttack, previewAttack } from '../../src/logic/combat/index.js';
+import { firingWeapons, resolveAttack, previewAttack, raiseRankHp, weaponRange } from '../../src/logic/combat/index.js';
 import { abilitiesOf, isSmoke, useOf, validateUseSkill, startCooldown, tickCooldowns } from '../../src/logic/skills/index.js';
 import { applySuppression, unitValue } from '../../src/logic/status/index.js';
 import { createRng } from '../../src/services/rng/index.js';
@@ -31,14 +31,14 @@ export function duelDistance(unit, data, band = 'mid') {
   return Math.max(1, min, band === 'near' ? Math.round(max / 6) : band === 'far' ? Math.round((max * 5) / 6) : Math.ceil(max / 2));
 }
 
-/** Reach of a squad: its longest weapon's range and the hexes it moves a turn (0: a structure, it cannot close). */
-export function reachOf(data, sbps) {
+/** Reach of a squad at a veterancy rank: its longest weapon's range and the hexes it moves a turn (0: a structure, it cannot close). */
+export function reachOf(data, sbps, rank = 0) {
   const cols = 24, map = compileMap({ meta: { id: 'duel', cols, rows: 3 } }, data.rules.terrain).map;
   const d2 = { ...data, maps: { ...data.maps, duel: map } };
   const u = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps, pos: { c: 0, r: 1 }, stance: 'EMPLACED' }] }, d2).units.a;
   const ws = firingWeapons(u, d2);
-  return { range: ws.length ? Math.max(...ws.map(w => w.weapon.attack.range_hex.max)) : 0,
+  return { range: ws.length ? Math.max(...ws.map(w => weaponRange({ ...u, rank }, w, d2))) : 0,
     move: Math.min(...data.units.sbps[sbps].members.map(m => data.units.ebps[m.entity]?.move?.hex ?? 0)) };
 }
 
@@ -73,19 +73,21 @@ function bestSkill(s, d) {
 }
 
 /**
- * One duel series: attacker vs target, `seeds` runs of at most `maxTurns` own turns.
+ * One duel series: attacker vs target, `seeds` runs of at most `maxTurns` own turns. ranks: { a, t } veterancy ranks (full
+ * HP at that rank; the duel distance stays on the base range).
  * → { distance, turns: [turns to kill or null], pins: [turns until the target is first pinned or null], outOfAmmo }
  */
-export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid', skills = false } = {}) {
+export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid', skills = false, ranks = {} } = {}) {
   const cols = 24;
   const map = compileMap({ meta: { id: 'duel', cols, rows: 3 } }, data.rules.terrain).map;
   const d2 = { ...data, maps: { ...data.maps, duel: map } };
   const probe = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, stance: 'EMPLACED' }] }, d2);
   const dist = Math.min(cols - 1, duelDistance(probe.units.a, d2, band));
-  const start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american', resources: { munition: 1e6 } }, red: { faction: 'german' } },
+  let start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american', resources: { munition: 1e6 } }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, facing: 0, stance: 'EMPLACED' },
       { id: 't', team: 'red', sbps: targetSbps, pos: { c: dist, r: 1 }, facing: 3, stance: 'EMPLACED' }] }, d2);
+  for (const [id, rank] of Object.entries(ranks)) if (rank) start = raiseRankHp(putUnit(start, { ...start.units[id], rank }), id, 0, d2).state;
   const reload = Math.max(0, ...firingWeapons(start.units.a, d2).map(w => (w.weapon.indirect?.usage_turns ?? 1) - 1));
   const turns = [], pins = [];
   let outOfAmmo = 0;
@@ -162,17 +164,19 @@ export function ttkTable(data, criteria, { seeds = 100, attackers } = {}) {
  * the references, as fire does: a reference that cannot kill the squad (an AT gun against infantry) adds no losses instead
  * of 60 turns that hid every other difference. → { <squad id>: { fire: { infantry, armour }, life: { infantry, armour } } }
  */
-export function powerTable(data, { targets: ttkTargets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity, references } = {}) {
+export function powerTable(data, { targets: ttkTargets, rows }, { seeds = 100, maxTurns = 20, pinWeight = Infinity, references, rank = 0 } = {}) {
   const targets = (references ?? ttkTargets).filter(id => data.units.sbps[id]);   // armies field AT guns too (2026-12-03)
   const turns = c => Math.min(c.median ?? maxTurns / Math.max(c.killRate, 1 / 3), c.pin != null ? c.pin * pinWeight : Infinity);   // a pin counts as 1 / pinWeight of a kill
-  const reach = new Map([...targets, ...rows.map(r => r.id)].map(id => [id, reachOf(data, id)]));
-  const bands = (a, t) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band, skills: true }))))) + approachTurns(reach.get(a), reach.get(t));
+  const memo = new Map(), reach = (id, r = 0) => memo.get(`${id}:${r}`) ?? memo.set(`${id}:${r}`, reachOf(data, id, r)).get(`${id}:${r}`);
+  // rank: the rows' veterancy (the references stay green)
+  const bands = (a, t, ranks) => mean(['near', 'mid', 'far'].map(band => turns(cellOf(duel(data, a, t, { seeds, maxTurns, band, skills: true, ranks })))))
+    + approachTurns(reach(a, ranks.a), reach(t, ranks.t));
   const split = (f, avg = mean) => ({ infantry: r2(avg(targets.filter(t => data.units.sbps[t].kind !== 'vehicle').map(f))),
     armour: r2(avg(targets.filter(t => data.units.sbps[t].kind === 'vehicle').map(f))) });
   const byRate = xs => 1 / mean(xs.map(x => 1 / x));   // mean kill rate → turns
   return Object.fromEntries(rows.map(row => [row.id, {
-    fire: split(t => unitValue({ sbps: t }, data) / bands(row.id, t)),
-    life: split(t => bands(t, row.id), byRate),
+    fire: split(t => unitValue({ sbps: t }, data) / bands(row.id, t, { a: rank })),
+    life: split(t => bands(t, row.id, { t: rank }), byRate),
   }]));
 }
 

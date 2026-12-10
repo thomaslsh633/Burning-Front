@@ -3,6 +3,16 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — veterancy by unit class (2026-12-10)
+- Veteran units of the same class now gain the same bonuses, and each class gains what it is good at: machine guns
+  suppress harder, AT guns and tank destroyers penetrate and reach further, mortars and artillery scatter less and
+  barrage more often, tanks gain armour and health, light vehicles see and move further, engineers build and capture
+  faster, snipers are harder to hit and spot further.
+- Veterancy now also improves penetration, armour, scatter, blast, sight, detection, speed, ability cooldowns and costs,
+  capture and building speed.
+- No class gains more than about a third in combat value at rank 3; heavy tanks gain a little less armour than in the
+  first tuning.
+
 ## rewrite — veteran units get their full veterancy bonuses (2026-12-10)
 - Veteran units now gain the health, damage, damage resistance, suppression and range bonuses Company of Heroes 3 gives
   them; before, only accuracy and rate of fire changed.

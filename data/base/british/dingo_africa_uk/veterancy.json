@@ -12,12 +12,12 @@
    },
    {
     "weapon_accuracy": 1.25,
-    "sight": 5
+    "sight_add": 0.71
    },
    {
     "hp_add": 80,
-    "detection": 10,
-    "sight": 10,
+    "detection_add": 1.43,
+    "sight_add": 1.43,
     "weapon_damage": 1.25
    }
   ]

@@ -4,7 +4,8 @@ import * as skills from '../../../src/logic/skills/index.js';
 import { apply } from '../../../src/logic/commands/index.js';
 import { checkUnit } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
-import { testMatch } from '../../helpers/match.js';
+import { testMatch, tweak } from '../../helpers/match.js';
+import { withVet } from '../../helpers/veterancy.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
 
 const H = (c, r) => ({ c, r });
@@ -89,14 +90,27 @@ test('smoke: a rifle smoke grenade blocks sight through its hex for 2 turns; a t
 
 test('ability range with veterancy: base × ability_range + ability_range_add (hexes), rounded; the ability weapon carries it', async () => {
   const { weaponRange } = await import('../../../src/logic/combat/index.js');
-  const { state, data } = testMatch([{ team: 'blue', sbps: 'scott_us', pos: { c: 2, r: 5 } }]);
+  const m = testMatch([{ team: 'blue', sbps: 'scott_us', pos: { c: 2, r: 5 } }]), state = m.state;
+  const data = withVet(m.data, [{}, { ability_range_add: 0.71 }, {}]);   // CoH3 +5 m
   const u = state.units.u1, ab = data.units.ability.barrage_scott_us, vet = { ...u, rank: 3 };
-  const add = data.units.veterancy[data.units.sbps.scott_us.veterancy.set].ranks.reduce((a, r) => a + (r.ability_range_add ?? 0), 0);
   assert.equal(skills.abilityRange(u, ab, data), ab.range_hex.max);
-  assert.equal(skills.abilityRange(vet, ab, data), Math.round(ab.range_hex.max + add));
-  assert.equal(skills.abilityRange(vet, ab, data), ab.range_hex.max + 1);   // CoH3 +5 m
+  assert.equal(skills.abilityRange({ ...u, rank: 1 }, ab, data), ab.range_hex.max);
+  assert.equal(skills.abilityRange(vet, ab, data), ab.range_hex.max + 1);
+  assert.equal(skills.abilityRange(vet, ab, withVet(data, [{ ability_range: 1.2 }, {}, {}])), Math.round(ab.range_hex.max * 1.2));
   const w = skills.abilityWeapon(vet, 'barrage_scott_us', data);
   assert.equal(w.reach, ab.range_hex.max + 1);
   assert.equal(weaponRange(vet, w, data), w.reach, 'the ability range, not the weapon range bonus');
   assert.equal(w.weapon.attack.range_hex.max, ab.range_hex.max, 'bands stay on the base range');
+});
+
+test('veterancy ability cost and cooldown: the price × ability_cost and the recharge × ability_cooldown, rounded', () => {
+  const t = testMatch([blue('grenadier_ger', H(3, 5), { facing: 0 }), red('riflemen_us', H(5, 5))]);
+  const data = withVet(t.data, [{ ability_cost: 0.5, ability_cooldown: 0.5 }, {}, {}]);
+  const xp = data.units.veterancy[data.units.sbps.grenadier_ger.veterancy.set].xp[0];   // gainXp ranks by XP
+  const state = rich(tweak(t.state, 'u1', { rank: 1, xp })), ab = data.units.ability.grenade_m24_stick_grenadier_ger;
+  assert.deepEqual(skills.abilityCost(state.units.u1, ab, data), { munition: 15 });
+  assert.deepEqual(skills.abilityCost(t.state.units.u1, ab, data), ab.cost, 'rank 0: the CoH3 price');
+  const r = run(state, data, { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'grenade_m24_stick_grenadier_ger', hex: H(5, 5) });
+  assert.equal(r.state.teams.blue.resources.munition, 185);
+  assert.equal(r.state.units.u1.cooldowns.grenade_m24_stick_grenadier_ger, 2, '3 × 0.5 = 1.5 → 2');
 });

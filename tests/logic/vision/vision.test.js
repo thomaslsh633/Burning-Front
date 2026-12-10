@@ -7,6 +7,7 @@ import { gameData } from '../../helpers/game-data.js';
 import { apply } from '../../../src/logic/commands/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
+import { withVet } from '../../helpers/veterancy.js';
 
 const H = (c, r) => ({ c, r });
 const blue = (sbps, pos, x = {}) => ({ team: 'blue', sbps, pos, ...x });
@@ -99,4 +100,18 @@ test('sight is the same on both halves of a map turned 180° (a line exactly bet
     const b = [...vision.visibleHexes(s, data, 'blue')].sort(), r = [...vision.visibleHexes(s, data, 'red')].map(k => key(mir(fromKey(k)))).sort();
     assert.deepEqual(b, r, `from ${key(p)}`);
   }
+});
+
+test('veterancy sight and detection: whole hexes added to the sight range and to how close a concealed unit is seen', () => {
+  const t = testMatch([blue('riflemen_us', H(2, 5)), red('grenadier_ger', H(5, 5))], { terrain: { '5,5': { object: 'bush' } } });
+  const data = withVet(t.data, [{ sight_add: 1 }, { detection_add: 1 }, {}]), state = t.state, u = state.units.u1;
+  assert.equal(vision.sightRange(u, state, data), 6);
+  assert.equal(vision.sightRange({ ...u, rank: 1 }, state, data), 7);
+  const k = vision.detectionRange(state, data, state.units.u2);
+  assert.equal(k, 2, 'bush: seen from 2 hexes');
+  assert.equal(vision.canSee(state, data, 'blue', state.units.u2), false, '3 hexes away');
+  const vet = tweak(state, 'u1', { rank: 2 });
+  assert.equal(vision.canSee(vet, data, 'blue', vet.units.u2), true, 'a rank-2 viewer detects one hex further');
+  assert.equal(vision.unitSees(vet, data, vet.units.u1, vet.units.u2), true);
+  assert.equal(vision.unitSees(state, data, state.units.u1, state.units.u2), false);
 });

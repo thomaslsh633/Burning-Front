@@ -47,14 +47,19 @@ export function volleyModel(state, data, att, w, tgt) {
     tgt.fsm.morale === 'RETREATING' ? c.retreating_received_accuracy : 1,
     obscured ? data.balance.vision.obscured_accuracy : 1,
     am.weapon_accuracy ?? 1, tm.received_accuracy ?? 1,
+    // tighter scatter: only the shells that land by scatter (1 − direct_share) gain, as the landing area ÷ scatter²
+    am.scatter && a.direct_share ? a.direct_share[b] + (1 - a.direct_share[b]) / am.scatter ** 2 : 1,
   ];
   const emplaced = tgt.fsm.stance === 'EMPLACED';
   const supp = takesSuppression(tgt) ? (((wp.suppression?.amount ?? 0) + (am.weapon_suppression_add ?? 0)) * (am.weapon_suppression ?? 1) * c.suppression_points) / (a.shot_multiplier ?? 1)
     * (coverMods.suppression ?? 1) * (moraleMods.suppression ?? 1) * (emplaced ? c.emplaced_received.suppression : 1) : 0;
   const shots = Math.max(1, Math.round(a.shots_per_turn[b] / (am.attack_speed ?? 1)));   // faster cycle, more shots
-  // veterancy: the attacker's damage ×, the target's received damage × (CoH3 rank modifiers)
-  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1)
+  // veterancy: the attacker's damage × and + (per CoH3 hit, scaled to our shot), penetration ×, splash members +;
+  // the target's received damage × and armour + (front and side)
+  const dmgAdd = am.weapon_damage_add && wp.damage ? 1 + am.weapon_damage_add / wp.damage : 1;
+  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * dmgAdd * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1)
     * (am.weapon_damage ?? 1) * (tm.received_damage ?? 1),
+    penetration: am.weapon_penetration ?? 1, armorAdd: tm.armor_add ?? 0, aoeAdd: am.aoe_member_cap ?? 0,
     suppressionPerShot: supp, indirect: a.fire_mode === 'indirect' };
 }
 
@@ -64,8 +69,8 @@ const memberHit = (model, ebps) => hitChance([...model.factors, ebps.target_size
 /** Damage a hit deals to one member, and whether it penetrated (or the chance, with rng absent). */
 function hitOn(model, w, ebps, face) {
   const mods = targetMods(w.weapon, ebps);
-  const armor = ebps.armor?.[face] ?? 1;   // infantry armour is 1: always penetrated
-  const pen = penChance(w.weapon.penetration[model.band] * (mods.penetration ?? 1), armor);
+  const armor = ebps.armor ? ebps.armor[face] + (face === 'rear' ? 0 : model.armorAdd) : 1;   // infantry armour is 1: always penetrated
+  const pen = penChance(w.weapon.penetration[model.band] * (mods.penetration ?? 1) * model.penetration, armor);
   const dmg = model.damage * (mods.damage ?? 1) * (ebps.directional_damage?.[face] ?? 1);
   return { pen, dmg, deflect: dmg * (w.weapon.deflection?.damage_ratio ?? 0) };
 }
@@ -85,7 +90,7 @@ export function previewAttack(state, data, attackerId, targetId, use = null) {
     const m = volleyModel(state, data, att, w, tgt);
     const living = tgt.members.map((x, i) => i).filter(i => alive(tgt.members[i]));
     let expected = 0;
-    const blast = blastShare(w, tgt, m.band), cap = w.weapon.aoe ? Math.min(splashCap(w.weapon.aoe), living.length) : 0;
+    const blast = blastShare(w, tgt, m.band), cap = w.weapon.aoe ? Math.min(splashCap(w.weapon.aoe) + m.aoeAdd, living.length) : 0;
     const blastHp = blast ? m.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m) * cap / living.length : 0;   // per member, per blast
     for (const i of living) {
       const e = data.units.ebps[tgt.members[i].ebps], h = hitOn(m, w, e, face);
@@ -149,7 +154,7 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
     const a = w.weapon.attack, b = m?.band ?? band(distance(att.pos, aim), a.range_hex.max), indirect = m ? m.indirect : true;
     const shots = m?.shots ?? a.shots_per_turn[b];
     let hits = 0, pens = 0, misses = 0;
-    const pen = w.weapon.penetration[b];
+    const pen = w.weapon.penetration[b] * (rankMods(att, data).weapon_penetration ?? 1);
     const shotEvents = [];
     if (!use) perShotAmmo = Math.max(perShotAmmo, (w.weapon.ammo?.per_shot ?? 1) * (indirect ? shots : 1));
     for (let shot = 0; shot < shots; shot++) {
@@ -174,7 +179,7 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
       const landed = rng.next() < memberHit(mv, e);
       if (landed && blastOnly(w, v, mv.band, rng)) {
         hits++;   // the shell lands among the squad, on no one: its blast only (SPEC §10)
-        v = splash(v, mv.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m), splashCap(w.weapon.aoe), -1, rng, shotEvents);
+        v = splash(v, mv.damage * splashFactor(w.weapon.aoe, c.aoe.squad_spread_m), splashCap(w.weapon.aoe) + mv.aoeAdd, -1, rng, shotEvents);
       } else if (landed) {
         hits++;
         const h = hitOn(mv, w, e, face);
@@ -187,10 +192,10 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
           shotEvents.push(ev('PenetrationFailed', { unit: v.id, member: i, weapon: w.id }));
           if (h.deflect > 0) v = damageMember(v, i, h.deflect, shotEvents);
         }
-        if (multi && sf > 0) v = splash(v, mv.damage * sf, splashCap(w.weapon.aoe) - 1, i, rng, shotEvents);
+        if (multi && sf > 0) v = splash(v, mv.damage * sf, splashCap(w.weapon.aoe) + mv.aoeAdd - 1, i, rng, shotEvents);
       } else {
         misses++;
-        if (multi && sf > 0) v = splash(v, mv.damage * sf * c.aoe.miss_splash, splashCap(w.weapon.aoe), -1, rng, shotEvents);
+        if (multi && sf > 0) v = splash(v, mv.damage * sf * c.aoe.miss_splash, splashCap(w.weapon.aoe) + mv.aoeAdd, -1, rng, shotEvents);
       }
       s = putUnit(s, v);
     }

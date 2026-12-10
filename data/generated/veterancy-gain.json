@@ -1,0 +1,369 @@
+{
+ "about": "Rank-3 power per cost with ÷ without the class effects, for each veterancy class's tested squads (tools/greybox/veterancy.js 100; never hand-edited). ranks: the class effects it was measured with.",
+ "classes": {
+  "emplacement": {
+   "ranks": [
+    {
+     "received_damage": 0.9
+    },
+    {
+     "weapon_accuracy": 1.15
+    },
+    {
+     "received_damage": 0.9
+    }
+   ],
+   "squads": {
+    "at_gun_88mm_emplacement_ger": {
+     "side": "infantry",
+     "gain": 1.12
+    },
+    "mortar_pit_81mm_us": {
+     "side": "armour",
+     "gain": 1.11
+    }
+   },
+   "gain": 1.12
+  },
+  "engineer": {
+   "ranks": [
+    {
+     "build_speed": 1.25,
+     "received_accuracy": 0.9
+    },
+    {
+     "capture_rate": 1.25,
+     "weapon_accuracy": 1.15
+    },
+    {
+     "hp_add": 15,
+     "ability_cost": 0.75
+    }
+   ],
+   "squads": {
+    "engineer_us": {
+     "side": "infantry",
+     "gain": 1.08
+    },
+    "pioneer_ger": {
+     "side": "infantry",
+     "gain": 1.21
+    }
+   },
+   "gain": 1.15
+  },
+  "sniper": {
+   "ranks": [
+    {
+     "received_accuracy": 0.8
+    },
+    {
+     "sight_add": 1,
+     "received_accuracy": 0.9
+    },
+    {
+     "hp_add": 20,
+     "detection_add": 1
+    }
+   ],
+   "squads": {
+    "sniper_us": {
+     "side": "infantry",
+     "gain": 1.12
+    },
+    "sniper_ger": {
+     "side": "infantry",
+     "gain": 1.12
+    }
+   },
+   "gain": 1.12
+  },
+  "anti_tank_infantry": {
+   "ranks": [
+    {
+     "received_accuracy": 0.9
+    },
+    {
+     "weapon_accuracy": 1.15,
+     "weapon_penetration": 1.15
+    },
+    {
+     "attack_speed": 0.85,
+     "hp_add": 15
+    }
+   ],
+   "squads": {
+    "bazooka_team_us": {
+     "side": "armour",
+     "gain": 1.16
+    },
+    "guards_uk": {
+     "side": "armour",
+     "gain": 1.17
+    }
+   },
+   "gain": 1.17
+  },
+  "infantry": {
+   "ranks": [
+    {
+     "received_accuracy": 0.9
+    },
+    {
+     "weapon_accuracy": 1.2,
+     "attack_speed": 0.9
+    },
+    {
+     "received_accuracy": 0.85,
+     "hp_add": 15
+    }
+   ],
+   "squads": {
+    "riflemen_us": {
+     "side": "infantry",
+     "gain": 1.21
+    },
+    "grenadier_ger": {
+     "side": "infantry",
+     "gain": 1.2
+    }
+   },
+   "gain": 1.21
+  },
+  "machine_gun": {
+   "ranks": [
+    {
+     "weapon_suppression": 1.2,
+     "hp_add": 10
+    },
+    {
+     "received_damage": 0.85,
+     "weapon_accuracy": 1.1
+    },
+    {
+     "weapon_suppression": 1.2,
+     "attack_speed": 0.85
+    }
+   ],
+   "squads": {
+    "hmg_30cal_us": {
+     "side": "infantry",
+     "gain": 1.32
+    },
+    "hmg_mg42_ger": {
+     "side": "infantry",
+     "gain": 1.34
+    }
+   },
+   "gain": 1.33
+  },
+  "indirect_team": {
+   "ranks": [
+    {
+     "scatter": 0.9,
+     "hp_add": 10
+    },
+    {
+     "ability_cooldown": 0.75,
+     "received_accuracy": 0.9
+    },
+    {
+     "scatter": 0.9,
+     "weapon_range_add": 1
+    }
+   ],
+   "squads": {
+    "mortar_81mm_us": {
+     "side": "infantry",
+     "gain": 1.25
+    },
+    "leig_75mm_ger": {
+     "side": "infantry",
+     "gain": 1.17
+    }
+   },
+   "gain": 1.21
+  },
+  "at_gun": {
+   "ranks": [
+    {
+     "weapon_accuracy": 1.15,
+     "hp_add": 10
+    },
+    {
+     "weapon_penetration": 1.15,
+     "received_damage": 0.9
+    },
+    {
+     "attack_speed": 0.85,
+     "weapon_range_add": 1
+    }
+   ],
+   "squads": {
+    "at_gun_57mm_us": {
+     "side": "armour",
+     "gain": 1.17
+    },
+    "at_gun_75mm_ger": {
+     "side": "armour",
+     "gain": 1.16
+    }
+   },
+   "gain": 1.17
+  },
+  "artillery_vehicle": {
+   "ranks": [
+    {
+     "scatter": 0.9
+    },
+    {
+     "ability_cooldown": 0.8,
+     "hp_add": 40
+    },
+    {
+     "scatter": 0.9,
+     "aoe_member_cap": 1
+    }
+   ],
+   "squads": {
+    "priest_us": {
+     "side": "infantry",
+     "gain": 1.2
+    },
+    "brummbar_ger": {
+     "side": "infantry",
+     "gain": 1.02
+    }
+   },
+   "gain": 1.11
+  },
+  "transport": {
+   "ranks": [
+    {
+     "received_damage": 0.85
+    },
+    {
+     "move": 1.2,
+     "ability_cooldown": 0.8
+    },
+    {
+     "hp_add": 60,
+     "received_accuracy": 0.9,
+     "ability_cost": 0.75
+    }
+   ],
+   "squads": {
+    "halftrack_250_ak": {
+     "side": "infantry",
+     "gain": 1.22
+    }
+   },
+   "gain": 1.22
+  },
+  "tank_destroyer": {
+   "ranks": [
+    {
+     "weapon_accuracy": 1.15
+    },
+    {
+     "weapon_penetration": 1.15,
+     "attack_speed": 0.9
+    },
+    {
+     "weapon_range_add": 1,
+     "hp_add": 60
+    }
+   ],
+   "squads": {
+    "marder_iii_ger": {
+     "side": "armour",
+     "gain": 1.1
+    },
+    "hellcat_us": {
+     "side": "armour",
+     "gain": 1.16
+    }
+   },
+   "gain": 1.13
+  },
+  "heavy_tank": {
+   "ranks": [
+    {
+     "received_damage": 0.9
+    },
+    {
+     "armor_add": 20,
+     "weapon_accuracy": 1.1
+    },
+    {
+     "hp_add": 100,
+     "attack_speed": 0.85
+    }
+   ],
+   "squads": {
+    "tiger_ak": {
+     "side": "armour",
+     "gain": 1.19
+    },
+    "churchill_uk": {
+     "side": "armour",
+     "gain": 1.29
+    }
+   },
+   "gain": 1.24
+  },
+  "medium_tank": {
+   "ranks": [
+    {
+     "weapon_accuracy": 1.1
+    },
+    {
+     "weapon_penetration": 1.15,
+     "armor_add": 20
+    },
+    {
+     "hp_add": 80,
+     "attack_speed": 0.85
+    }
+   ],
+   "squads": {
+    "sherman_us": {
+     "side": "infantry",
+     "gain": 1.22
+    },
+    "panzer_iv_ger": {
+     "side": "infantry",
+     "gain": 1.14
+    }
+   },
+   "gain": 1.18
+  },
+  "light_vehicle": {
+   "ranks": [
+    {
+     "weapon_accuracy": 1.1,
+     "sight_add": 1
+    },
+    {
+     "move": 1.2,
+     "received_accuracy": 0.9
+    },
+    {
+     "attack_speed": 0.85,
+     "hp_add": 30
+    }
+   ],
+   "squads": {
+    "stuart_us": {
+     "side": "infantry",
+     "gain": 1.21
+    },
+    "greyhound_us": {
+     "side": "infantry",
+     "gain": 1.29
+    }
+   },
+   "gain": 1.25
+  }
+ }
+}

@@ -201,7 +201,7 @@ export const ROUTES = {
     unit: true,
     validate: (s, c, d) => skills.validateUseSkill(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'UseSkill'),
     apply: (s, c, d, rng) => chain(s, [
-      x => economy.pay(x, x.units[c.unit].team, d.units.ability[c.ability].cost ?? {}),
+      x => economy.pay(x, x.units[c.unit].team, skills.abilityCost(x.units[c.unit], d.units.ability[c.ability], d)),
       x => (skills.isSmoke(d, c.ability) ? terrain.placeSmoke(x, skills.smokeHexes(x, c, d), d.balance.vision.smoke_turns)
         : fire(x, d, rng, c.unit, c.target ?? null, skills.useOf(x, c, d))),
       ifUnit(c.unit, x => skills.startCooldown(x, c.unit, c.ability, d)),

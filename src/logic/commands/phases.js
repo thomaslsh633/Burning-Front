@@ -44,7 +44,7 @@ const retreatSteps = (s, d, rng, id, atTurnStart, points) => chain(s, [
 
 /** A construction site's turn start (2026-11-30): one turn of work while an own unit that could build it stands within 2
  *  hexes (it keeps its action); work done → finished. */
-const siteWork = (s, d, id) => (s.units[id].fsm.life === 'CONSTRUCTING' && build.hasBuilder(s, id, d) ? finishSite(build.work(s, id).state, d, id) : { state: s, events: [] });
+const siteWork = (s, d, id) => (s.units[id].fsm.life === 'CONSTRUCTING' && build.hasBuilder(s, id, d) ? finishSite(build.work(s, id, d).state, d, id) : { state: s, events: [] });
 
 /** Per-unit hooks at the own turn start, in axis order (docs/unit-state.md §3). null: the axis has nothing to do yet. */
 export const UNIT_TURN_START = Object.freeze([

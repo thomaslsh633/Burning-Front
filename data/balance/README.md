@@ -11,6 +11,7 @@ Turn-based tuning, read by the tools through `tools/lib/config.js` (`loadConfig`
 - `economy.json` — capture points per step, income (base and per point kind), upkeep.
 - `victory.json` — Victory Meter tickets and bleed, annihilation rules.
 - `greybox.json` — TTK check criteria (reference targets, duel length, TTK / pin ranges per role).
+- `veterancy.json` — veterancy by class: which class a squad is in, each class's rank effects, the rank-3 gain limits.
 - `turn.json` — turn reactions: counter fire per enemy turn, which units overwatch and what stops a mover.
 
 - Format: JSON

@@ -5,6 +5,7 @@ import { distance, fromKey, inside } from '../hex/index.js';
 import { unitAt, putUnit } from '../state/index.js';
 import { mapOf, isCollapsed, isUnbuilt, hexAt, structureAt } from '../terrain/index.js';
 import { canAfford, priceOf, slotBuilding } from '../economy/index.js';
+import { rankMods } from '../status/index.js';
 
 /**
  * The rebuild rule of a structure's kind (data/rules/terrain.json structures.<kind>.rebuild), or null. A tier site not yet
@@ -79,17 +80,17 @@ export function startSite(state, siteId, data) {
   return { state: putUnit(state, { ...u, timers: { ...u.timers, build: (data.units.sbps[u.sbps].build_turns ?? 1) - 1 } }), events: [] };
 }
 
-/** Does an own unit on the map that could build this site stand within 2 hexes of it (SPEC §3 build range)? */
-export function hasBuilder(state, siteId, data) {
-  const site = state.units[siteId];
-  return Object.values(state.units).some(u => u.team === site.team && u.id !== siteId && u.fsm.life === 'ACTIVE' && u.fsm.location === 'ON_MAP'
-    && distance(u.pos, site.pos) <= 2 && buildable(u, data).includes(site.sbps));
-}
+/** Own units on the map that could build this site and stand within 2 hexes of it (SPEC §3 build range). */
+const builders = (state, site, data) => Object.values(state.units).filter(u => u.team === site.team && u.id !== site.id && u.fsm.life === 'ACTIVE'
+  && u.fsm.location === 'ON_MAP' && distance(u.pos, site.pos) <= 2 && buildable(u, data).includes(site.sbps));
 
-/** One more turn of work on a site. */
-export function work(state, siteId) {
-  const u = state.units[siteId];
-  return { state: putUnit(state, { ...u, timers: { ...u.timers, build: Math.max(0, u.timers.build - 1) } }), events: [] };
+/** Does a builder stand by this site? */
+export const hasBuilder = (state, siteId, data) => builders(state, state.units[siteId], data).length > 0;
+
+/** One more turn of work on a site: the fastest builder by it does 1 turn × its veterancy build speed (CoH3 BUILD_RATE). */
+export function work(state, siteId, data) {
+  const u = state.units[siteId], speed = Math.max(1, ...builders(state, u, data).map(b => rankMods(b, data).build_speed ?? 1));
+  return { state: putUnit(state, { ...u, timers: { ...u.timers, build: Math.max(0, u.timers.build - speed) } }), events: [] };
 }
 
 export const isBuilt = (state, siteId) => state.units[siteId]?.fsm.life === 'CONSTRUCTING' && state.units[siteId].timers.build <= 0;

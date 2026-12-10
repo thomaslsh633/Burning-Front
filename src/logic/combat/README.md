@@ -7,7 +7,8 @@
 - suppression amounts, counter fire, overwatch fire (MG teams only), critical rolls (applied by logic/lifecycle)
 - indirect fire, scatter, AoE falloff
 - attack preview (same formulas as resolve)
-- veterancy in combat: rank damage, received damage, suppression and range (`weaponRange`); the HP a rank-up adds (`raiseRankHp`)
+- veterancy in combat: rank accuracy, damage (× and +), received damage, suppression, penetration, armour, scatter, splash
+  members and range (`weaponRange`); the HP a rank-up adds (`raiseRankHp`)
 
 ## Public API (exported from `index.js`)
 - `band`, `armorFace`, `penChance`, `splashFactor`, `targetMods`, `hitChance`, `wholeDamage` — done

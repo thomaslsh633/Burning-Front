@@ -9,7 +9,7 @@
 - VP drain (D2-9)
 
 ## Public API (exported from `index.js`)
-- `capturePower`, `contests`, `captureTick(state, data, side)`, `suppliedPoints(state, data, team)` — done (D2-8)
+- `capturePower` (× veterancy capture rate), `contests`, `captureTick(state, data, side)`, `suppliedPoints(state, data, team)` — done (D2-8)
 - `vpDrain` — planned (D2-9)
 
 ## May import

@@ -2,6 +2,19 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-10 (D6: veterancy by class; every rank effect applied)
+- **Done:** rank effects come by class (`data/balance/veterancy.json`, 15 classes matched on kind, role and CoH3 tags;
+  `status.vetClass`), XP thresholds stay per squad. The per-squad mortar and HMG veterancy overrides are gone (one class
+  each). Applied: penetration and armour (combat `hitOn`), scatter (landing share ÷ scatter²), splash members, flat damage,
+  sight and detection (vision; importer stores them as hexes, `sight_add` / `detection_add`), move, ability cooldown and
+  cost (`skills.abilityCost`, paid by `UseSkill`), capture rate, build speed (`build.work` takes data). Gain check:
+  `tools/greybox/veterancy.js` (duels with a `ranks` option, `reachOf` with rank) → `data/generated/veterancy-gain.json`,
+  `tests/data/veterancy.test.js`. Rank alone made a mortar pit 1.32× (CoH3 rank-locked abilities), so the gain compares
+  rank 3 with and without the class effects. Toned down: heavy-tank armour +30 → +20 (Churchill 1.37); snipers, transports
+  and emplacements reworked toward survival (1.03–1.06 → 1.11–1.22). Tests use a fixed test class (`tests/helpers/veterancy.js`).
+- **Found:** attack speed rounds shots per turn, so it does nothing for 1- and 2-shot weapons (snipers, tank guns).
+- **Next:** upgrade and doctrine numbers; unit ammo.
+
 ## 2026-12-10 (D6: veterancy bonuses applied; CoH3 patch follow-up)
 - **Done:** coh3stats refreshed (no squad price changed); `production.js` → US Barracks 100 MP, Infanterie Kompanie 100 MP;
   Wespe pinned to Mechanized; review of the skipped patch changes in `docs/balance-log.md`. Veterancy: the importer splits

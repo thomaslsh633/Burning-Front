@@ -15251,8 +15251,8 @@
        "ability_cooldown": 0.85
       },
       {
-       "sight": 10,
-       "detection": 10
+       "sight_add": 1.43,
+       "detection_add": 1.43
       },
       {
        "ability_cooldown": 0.65
@@ -15572,7 +15572,8 @@
        "weapon_suppression": 1.4
       },
       {
-       "received_damage": 0.8
+       "received_damage": 0.8,
+       "weapon_accuracy": 1.2
       }
      ]
     },
@@ -15611,12 +15612,12 @@
       },
       {
        "weapon_accuracy": 1.25,
-       "detection": 5,
-       "sight": 5
+       "detection_add": 0.71,
+       "sight_add": 0.71
       },
       {
-       "detection": 5,
-       "sight": 5,
+       "detection_add": 0.71,
+       "sight_add": 0.71,
        "capture_rate": 1.5
       }
      ]
@@ -38147,8 +38148,8 @@
       },
       {
        "hp_add": 20,
-       "sight": 5,
-       "detection": 5,
+       "sight_add": 0.71,
+       "detection_add": 0.71,
        "attack_speed": 0.6
       }
      ]
@@ -38585,10 +38586,10 @@
       },
       {
        "hp_add": 15,
-       "weapon_suppression": 1.4
+       "weapon_suppression": 1.5
       },
       {
-       "received_damage": 0.8
+       "received_damage": 0.7
       }
      ]
     },
@@ -38659,15 +38660,15 @@
      ],
      "ranks": [
       {
-       "sight": 7
+       "sight_add": 1
       },
       {
        "capture_rate": 1.5
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10
+       "detection_add": 1.43,
+       "sight_add": 1.43
       }
      ]
     },
@@ -38706,7 +38707,7 @@
        "ability_cooldown": 0.65
       },
       {
-       "attack_speed": 0.75,
+       "attack_speed": 0.5,
        "received_damage": 0.8
       }
      ]
@@ -38793,8 +38794,8 @@
       },
       {
        "hp_add": 20,
-       "sight": 5,
-       "detection": 5,
+       "sight_add": 0.71,
+       "detection_add": 0.71,
        "attack_speed": 0.6
       }
      ]
@@ -39017,8 +39018,8 @@
       },
       {
        "capture_rate": 1.5,
-       "sight": 10,
-       "detection": 10
+       "sight_add": 1.43,
+       "detection_add": 1.43
       },
       {
        "hp_add": 20,
@@ -39190,7 +39191,7 @@
       },
       {
        "hp_add": 80,
-       "sight": 10
+       "sight_add": 1.43
       }
      ]
     },
@@ -39353,8 +39354,8 @@
       },
       {
        "hp_add": 60,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "received_accuracy": 0.4
       }
      ]
@@ -39375,8 +39376,8 @@
       },
       {
        "hp_add": 60,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "received_accuracy": 0.4
       }
      ]
@@ -65587,12 +65588,12 @@
       },
       {
        "weapon_accuracy": 1.25,
-       "sight": 5
+       "sight_add": 0.71
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "weapon_damage": 1.25
       }
      ]
@@ -65886,8 +65887,8 @@
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "weapon_range_add": 0.71
       }
      ]
@@ -65908,8 +65909,8 @@
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "weapon_range_add": 0.71
       }
      ]
@@ -66011,7 +66012,9 @@
       },
       {
        "attack_speed": 0.75,
-       "received_damage": 0.8
+       "received_damage": 0.8,
+       "ability_range_add": 2.14,
+       "weapon_range_add": 2.14
       }
      ]
     },
@@ -86602,7 +86605,7 @@
       {
        "received_damage": 0.8,
        "weapon_damage_add": 2.5,
-       "sight": 10
+       "sight_add": 1.43
       }
      ]
     },
@@ -86674,8 +86677,8 @@
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "attack_speed": 0.75
       }
      ]
@@ -87031,7 +87034,8 @@
        "weapon_suppression": 1.4
       },
       {
-       "received_damage": 0.8
+       "received_damage": 0.8,
+       "attack_speed": 0.8
       }
      ]
     },
@@ -87141,8 +87145,8 @@
      "ranks": [
       {},
       {
-       "sight": 5,
-       "detection": 5,
+       "sight_add": 0.71,
+       "detection_add": 0.71,
        "build_speed": 1.35
       },
       {
@@ -87224,7 +87228,8 @@
       },
       {
        "attack_speed": 0.75,
-       "received_damage": 0.8
+       "received_damage": 0.8,
+       "weapon_damage": 1.2
       }
      ]
     },
@@ -87454,8 +87459,8 @@
       },
       {
        "hp_add": 80,
-       "detection": 10,
-       "sight": 10,
+       "detection_add": 1.43,
+       "sight_add": 1.43,
        "attack_speed": 0.75
       }
      ]
@@ -87512,7 +87517,7 @@
        "attack_speed": 0.75
       },
       {
-       "sight": 10
+       "sight_add": 1.43
       }
      ]
     },

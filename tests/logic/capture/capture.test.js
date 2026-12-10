@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as capture from '../../../src/logic/capture/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
+import { withVet } from '../../helpers/veterancy.js';
 
 const H = (c, r) => ({ c, r });
 const POINT = { points: [{ id: 'p', kind: 'fuel', hex: '5,5', radius: 1 }] };
@@ -59,4 +60,9 @@ test('supply: without sectors every owned point pays; with sectors only those li
   assert.deepEqual([...capture.suppliedPoints(cut, data, 'blue')], [], 'b is cut off from the HQ');
   const { state: plain, data: d2 } = testMatch([], { points: map.points });
   assert.deepEqual([...capture.suppliedPoints({ ...plain, points: cut.points }, d2, 'blue')], ['b']);
+});
+
+test('veterancy capture rate multiplies capture power', () => {
+  const t = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(5, 5) }], POINT), data = withVet(t.data, [{ capture_rate: 1.2 }, {}, {}]);
+  assert.equal(capture.capturePower({ ...t.state.units.u1, rank: 1 }, data), 1.25 * 1.2);
 });

@@ -7,13 +7,14 @@ import { ev } from '../events/index.js';
 import { enemyOf } from '../state/index.js';
 import { mapOf, isCollapsed } from '../terrain/index.js';
 import { firingWeapons } from '../combat/index.js';
+import { rankMods } from '../status/index.js';
 
 const onMap = u => u.fsm.life === 'ACTIVE' && u.fsm.location === 'ON_MAP';
 
 /** Capture strength of a unit: its squad's CoH3 capture rate (riflemen 1.25) if armed, able to capture, not pinned or retreating. */
 export function capturePower(unit, data) {
   if (!data.units.sbps[unit.sbps].capture || !onMap(unit) || ['PINNED', 'RETREATING'].includes(unit.fsm.morale) || !firingWeapons(unit, data).length) return 0;
-  return data.units.sbps[unit.sbps].capture.rate;
+  return data.units.sbps[unit.sbps].capture.rate * (rankMods(unit, data).capture_rate ?? 1);
 }
 
 /** Contests a zone: any armed unit on the map that is not retreating (pinned infantry and armed vehicles too). */

@@ -9,8 +9,8 @@
   "ranks": [
    {},
    {
-    "sight": 5,
-    "detection": 5,
+    "sight_add": 0.71,
+    "detection_add": 0.71,
     "build_speed": 1.35
    },
    {

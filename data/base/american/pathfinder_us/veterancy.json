@@ -16,8 +16,8 @@
    },
    {
     "hp_add": 20,
-    "sight": 5,
-    "detection": 5,
+    "sight_add": 0.71,
+    "detection_add": 0.71,
     "attack_speed": 0.6
    }
   ]

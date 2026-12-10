@@ -15,8 +15,8 @@
    },
    {
     "hp_add": 60,
-    "detection": 10,
-    "sight": 10,
+    "detection_add": 1.43,
+    "sight_add": 1.43,
     "received_accuracy": 0.4
    }
   ]

@@ -6,6 +6,7 @@ import { apply } from '../../../src/logic/commands/index.js';
 import { distance } from '../../../src/logic/hex/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
+import { withVet } from '../../helpers/veterancy.js';
 
 const H = (c, r) => ({ c, r });
 const rifles = (x = {}) => testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(5, 5), ...x }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 5) }]);
@@ -97,10 +98,18 @@ test('retreating units never counter fire', () => {
 });
 
 test('full HP per member: entity HP + the rank HP (summed over ranks); fullHp sums the unit', () => {
-  const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_mg42_ger', pos: H(5, 5) }]);
-  const u = state.units.u1, m = u.members[0], base = data.units.ebps[m.ebps].hp;
-  const ranks = data.units.veterancy[data.units.sbps.hmg_mg42_ger.veterancy.set].ranks;
+  const t = testMatch([{ team: 'blue', sbps: 'hmg_mg42_ger', pos: H(5, 5) }]), ranks = [{ hp_add: 10 }, { hp_add: 15 }, {}];
+  const data = withVet(t.data, ranks), u = t.state.units.u1, m = u.members[0], base = data.units.ebps[m.ebps].hp;
   assert.equal(status.maxHp(u, m, data), base);
   assert.equal(status.maxHp({ ...u, rank: 2 }, m, data), base + ranks[0].hp_add + ranks[1].hp_add);
   assert.equal(status.fullHp({ ...u, rank: 1 }, data), u.members.reduce((n, x) => n + data.units.ebps[x.ebps].hp + ranks[0].hp_add, 0));
+});
+
+test('vetClass reads the balance table: the first class whose match fits kind, role and tags', () => {
+  const t = testMatch([]), data = withVet(t.data, [{}, {}, {}]);
+  const two = { ...data, balance: { ...data.balance, veterancy: { ...data.balance.veterancy, classes: [
+    { id: 'tank', match: [{ kind: ['vehicle'], tags_any: ['medium_armor'] }], tested: [], ranks: [{}, {}, {}] },
+    { id: 'mg', match: [{ kind: ['team_weapon'], role: ['suppression'] }], tested: [], ranks: [{}, {}, {}] },
+    { id: 'rest', match: [{}], tested: [], ranks: [{}, {}, {}] }] } } };
+  assert.deepEqual(['sherman_us', 'hmg_mg42_ger', 'riflemen_us', 'tiger_ak'].map(id => status.vetClass(id, two).id), ['tank', 'mg', 'rest', 'rest']);
 });

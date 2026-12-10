@@ -1,6 +1,6 @@
 // Veterancy (CoH3 ranks, data/units veterancy sets): XP = share of the victim's HP destroyed × its price, then ranks at
-// the CoH3 thresholds. Owns xp and rank. Rank modifiers are read by combat (accuracy, damage, received damage, suppression,
-// attack speed, range), skills (ability range) and maxHp (HP per model).
+// the CoH3 thresholds. Owns xp and rank. Rank effects come from the squad's class (data/balance/veterancy.json) and are read by
+// combat, skills, movement, vision, capture, build and maxHp (HP per model).
 import { putUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
 
@@ -22,11 +22,18 @@ export function gainXp(state, unitId, xp, data) {
   return { state: putUnit(state, { ...u, xp: total, rank }), events };
 }
 
-/** Modifiers of the unit's current rank, multiplied together ({ received_accuracy, weapon_accuracy, attack_speed, … }). */
+/** A squad's veterancy class (data/balance/veterancy.json): its hand placement, else the first class whose match fits its sbps. */
+export function vetClass(sbpsId, data) {
+  const v = data.balance.veterancy, sq = data.units.sbps[sbpsId] ?? {};
+  const fits = c => (!c.kind || c.kind.includes(sq.kind)) && (!c.role || c.role.includes(sq.role)) && (!c.tags_any || c.tags_any.some(t => sq.tags?.includes(t)));
+  return v.classes.find(c => (v.squads[sbpsId] ? c.id === v.squads[sbpsId] : c.match.some(fits)));
+}
+
+/** Effects of the unit's current rank from its class: *_add keys summed over ranks, the rest multiplied ({ received_accuracy, hp_add, … }). */
 export function rankMods(unit, data) {
-  const set = data.units.veterancy[data.units.sbps[unit.sbps]?.veterancy?.set];
   const out = {};
-  for (const r of (set?.ranks || []).slice(0, unit.rank)) for (const [k, v] of Object.entries(r)) out[k] = k.endsWith('_add') ? (out[k] ?? 0) + v : (out[k] ?? 1) * v;
+  if (!unit.rank) return out;
+  for (const r of vetClass(unit.sbps, data).ranks.slice(0, unit.rank)) for (const [k, v] of Object.entries(r)) out[k] = k.endsWith('_add') ? (out[k] ?? 0) + v : (out[k] ?? 1) * v;
   return out;
 }
 

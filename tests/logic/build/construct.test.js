@@ -5,7 +5,8 @@ import { apply } from '../../../src/logic/commands/index.js';
 import { canAttack } from '../../../src/logic/combat/index.js';
 import { checkUnit } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
-import { testMatch } from '../../helpers/match.js';
+import { testMatch, tweak } from '../../helpers/match.js';
+import { withVet } from '../../helpers/veterancy.js';
 import * as lifecycle from '../../../src/logic/lifecycle/index.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
 
@@ -34,7 +35,7 @@ test('an engineer builds a fighting position: a half-HP site for 2 turns, then a
   assert.equal(b.state.units.u1.budget.action, 1, 'the builder keeps its action');
   const c = run(b.state, data, { type: 'Board', side: 'blue', unit: 'u2', vehicle: 'u4' });
   assert.equal(c.state.units.u2.container, 'u4');
-  assertOwnsOnly('build', a.state, build.work(a.state, 'u4').state);
+  assertOwnsOnly('build', a.state, build.work(a.state, 'u4', data).state);
 });
 
 test('a site shot to nothing is gone without a wreck', () => {
@@ -54,4 +55,14 @@ test('a site with no builder nearby waits; work resumes when one comes back with
   assert.equal(nextOwnTurn(away, data).units.u3.timers.build, left, 'nobody within 2 hexes: no work');
   const near = nextOwnTurn(a, data);
   assert.deepEqual([near.units.u3.fsm.life, near.units.u3.timers.build], ['CONSTRUCTING', left - 1]);
+});
+
+test('veterancy build speed: the fastest builder by a site does 1 turn × its build speed of work', () => {
+  const t = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 3) }]);
+  const data = withVet(t.data, [{ build_speed: 1.5 }, {}, {}]);
+  const a = run(t.state, data, { type: 'Build', side: 'blue', unit: 'u1', sbps: 'fighting_position_us', hex: H(4, 3) });
+  const site = a.state.units.u2, slow = tweak(a.state, 'u2', { timers: { ...site.timers, build: 3 } }), fast = tweak(slow, 'u1', { rank: 1 });
+  assert.equal(build.work(slow, 'u2', data).state.units.u2.timers.build, 2);
+  assert.equal(build.work(fast, 'u2', data).state.units.u2.timers.build, 1.5);
+  assertOwnsOnly('build', fast, build.work(fast, 'u2', data).state);
 });

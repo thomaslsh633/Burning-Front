@@ -233,7 +233,7 @@ Built in D2-7 (`logic/lifecycle/crewing.js`, routes `Recrew`, `Abandon`, `ClearW
 | Action FSM, budgets, overwatch eligibility, reload | `logic/turn` | `fsm.action`, `budget`, `overwatch`, `timers.reload` | weapon classes, move points |
 | Stance FSM | `logic/crew` | `fsm.stance`, `timers.stance` | `setup_turns`, `teardown_turns`, arcs |
 | Location FSM | `logic/transport` | `fsm.location`, `container` | capacities, garrison rules |
-| Morale FSM, suppression points, veterancy, engaged | `logic/status` | `fsm.morale`, `suppression`, `retreatTo`, `xp`, `rank`, `engaged` | thresholds, decay, multipliers, veterancy sets |
+| Morale FSM, suppression points, veterancy, engaged | `logic/status` | `fsm.morale`, `suppression`, `retreatTo`, `xp`, `rank`, `engaged` | thresholds, decay, multipliers, veterancy sets (XP), veterancy classes (`data/balance/veterancy.json`, rank effects) |
 | Lifecycle FSM, criticals, recrew, wrecks | `logic/lifecycle` | `fsm.life`, `criticals`, `crew`, `team`, `sbps` (a captured gun takes its new blueprint) | recrewable data, crit chances, wreck rules |
 | Construction work | `logic/build` | `timers.build` | `build_turns`, build menus |
 | Ability cooldowns | `logic/skills` | `cooldowns` | ability records (`cooldown_turns`, cost, requirements) |

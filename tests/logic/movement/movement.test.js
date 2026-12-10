@@ -5,6 +5,7 @@ import { apply } from '../../../src/logic/commands/index.js';
 import { edgeKey } from '../../../src/logic/hex/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
 import { assertOwnsOnly } from '../../helpers/ownership.js';
+import { withVet } from '../../helpers/veterancy.js';
 
 const H = (c, r) => ({ c, r });
 const rifle = (pos, extra = {}) => ({ team: 'blue', sbps: 'riflemen_us', pos, ...extra });
@@ -121,4 +122,10 @@ test('turretReturn: an unengaged turret swings back to the hull at the turn end;
   assert.deepEqual(r.events, [{ type: 'TurretTurned', unit: 'u1', from: 2, to: 0 }]);
   assert.equal(mv.turretReturn(aimed, 'u1', true).state, aimed);
   assertOwnsOnly('movement', aimed, r.state);
+});
+
+test('veterancy move: move points × the rank move, rounded down', () => {
+  const t = testMatch([tank(H(5, 5))]), data = withVet(t.data, [{}, { move: 1.2 }, {}]), u = t.state.units.u1;
+  assert.equal(mv.movePoints({ ...u, rank: 1 }, data), 6);
+  assert.equal(mv.movePoints({ ...u, rank: 2 }, data), 7);   // 6 × 1.2 = 7.2
 });

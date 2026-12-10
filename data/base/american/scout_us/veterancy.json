@@ -12,8 +12,8 @@
    },
    {
     "capture_rate": 1.5,
-    "sight": 10,
-    "detection": 10
+    "sight_add": 1.43,
+    "detection_add": 1.43
    },
    {
     "hp_add": 20,

@@ -14,7 +14,7 @@
     "attack_speed": 0.75
    },
    {
-    "sight": 10
+    "sight_add": 1.43
    }
   ]
  }

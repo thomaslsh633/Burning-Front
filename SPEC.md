@@ -427,15 +427,20 @@ Confirmed 2026-11-25 (rewrite):
   it decays at the own turn start, faster in cover. Values are tuned in data.
   D2 values (`data/balance/status.json`, 0–100): suppressed at 30, pinned at 80, back to normal below 20; decay 35 per own turn
   start, 50 in cover. Emplacing spends the rest of the move and the action; a packed crew that must emplace sets up by itself
-  at its turn end. Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds; rank
-  modifiers are multipliers (CoH3 `*_MULT_ADD` −0.1 = ×0.9) and stack by product, `_add` keys (CoH3 additions) by sum.
-  Applied (2026-12-10): accuracy, received accuracy, attack speed, weapon damage, received damage, suppression (×, then +
-  per shot), weapon range and ability range (base × multiplier + metres ÷ 7 as hexes, rounded; accuracy bands stay on the
-  base range, so the extra reach fires at far accuracy) and HP (+ per model: a rank-up adds it to each living model, a
-  reinforced man arrives with it). Not applied yet: flat damage additions (two emplacements), penetration, scatter, sight,
-  detection, move, armour, cooldowns, costs, capture and build speed. Balance (D6): units of one class, price
+  at its turn end. Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds of each squad.
+  Rank effects come by class (2026-12-10, `data/balance/veterancy.json`): infantry, AT infantry, engineers, snipers, MGs,
+  indirect teams, AT guns, emplacements, artillery vehicles, transports, tank destroyers, heavy, medium and light vehicles
+  (kind, role and CoH3 tags; first match wins), each reinforcing what the class is for. Effects stack by product over
+  ranks, `_add` keys by sum: accuracy, received accuracy, attack speed (more shots, rounded), damage (× and + per CoH3 hit),
+  received damage, suppression (×, then + per shot), penetration (×), armour (+ front and side), scatter (only shells that
+  land by scatter: ÷ scatter²), splash members (+), weapon and ability range (base × multiplier + whole hexes, rounded;
+  accuracy bands stay on the base range), sight (+ hexes), detection (a concealed unit is seen from + hexes further), move
+  (×, rounded down), ability cooldown (×, rounded, at least 1 turn), ability cost (×, rounded), capture rate (×), build
+  speed (work per turn ×, the fastest builder by the site) and HP (+ per model: a rank-up adds it to each living model, a
+  reinforced man arrives with it). A rank-3 squad's power per cost stays within `power_gain` of its rank 0 (each class's
+  tested squads, `tools/greybox/veterancy.js`). Balance (D6): units of one class, price
   and tier have comparable stats across factions: power per cost within the tolerance of the class mean (class groups in
-  `data/balance/greybox.json`); the three 81 mm mortar teams share gun, barrage, kit and ranks, the four HMGs share ranks.
+  `data/balance/greybox.json`); the three 81 mm mortar teams share gun, barrage and kit.
 - Edge cover is directional: hedges, walls, fences and sandbags on a hex edge protect only against fire that crosses that edge.
 - Vehicle criticals: a penetrating hit can roll engine damaged (move −50 %), immobilised, main gun damaged or crew shocked
   (no action next turn); chances from data.

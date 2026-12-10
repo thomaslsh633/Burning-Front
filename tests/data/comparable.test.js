@@ -4,12 +4,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gameData } from '../helpers/game-data.js';
-import { unitValue } from '../../src/logic/status/index.js';
+import { unitValue, vetClass } from '../../src/logic/status/index.js';
 
 const d = gameData();
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
 const { classes } = json('data/balance/greybox.json'), power = json('data/generated/power.json').squads;
-// what decides a mortar team's fight: price, crew, gun, barrage, veterancy ranks, weapon abilities
+// what decides a mortar team's fight: price, crew, gun, barrage, veterancy class, weapon abilities
 function mortarStats(id) {
   const s = d.units.sbps[id], strip = o => { const { coh3_ref, id: _, ...rest } = o; return rest; };
   const weaponAbilities = s.abilities.map(a => d.units.ability[a]).filter(a => a?.weapon).map(a => ({ ...strip(a), weapon: strip(d.units.weapon[a.weapon]) }));
@@ -17,7 +17,7 @@ function mortarStats(id) {
     price: s.price.cost, pop: s.pop, build_turns: s.build_turns, ammo: s.supply.ammo,
     crew: s.members.map(m => ({ count: m.count, hp: d.units.ebps[m.entity].hp, target_size: d.units.ebps[m.entity].target_size })),
     gun: strip(d.units.weapon[s.team_weapon.weapon]),
-    abilities: weaponAbilities, ranks: d.units.veterancy[s.veterancy.set].ranks,
+    abilities: weaponAbilities, veterancy: vetClass(id, d).id,
   };
 }
 
@@ -26,8 +26,8 @@ test('81 mm mortar teams (240 MP, T1) have the same price, crew, gun, barrage an
   for (const o of others) assert.deepEqual(o, us);
 });
 
-test('heavy MGs (240 MP) have the same price, crew and veterancy ranks in every faction', () => {
-  const sameOf = id => { const s = d.units.sbps[id]; return { price: s.price.cost, crew: s.members.map(m => [m.count, d.units.ebps[m.entity].hp]), ranks: d.units.veterancy[s.veterancy.set].ranks }; };
+test('heavy MGs (240 MP) have the same price, crew and veterancy class in every faction', () => {
+  const sameOf = id => { const s = d.units.sbps[id]; return { price: s.price.cost, crew: s.members.map(m => [m.count, d.units.ebps[m.entity].hp]), veterancy: vetClass(id, d).id }; };
   const [first, ...others] = classes.groups.heavy_machine_gun.squads.map(sameOf);
   for (const o of others) assert.deepEqual(o, first);
 });

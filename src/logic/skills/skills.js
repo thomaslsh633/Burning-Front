@@ -72,13 +72,20 @@ export function skillReady(state, u, abilityId, data) {
   const r = ab.requires ?? {};
   if (!requirementsMet(state, data, u.team, { upgrades: r.upgrades }) || !(r.squad_upgrades || []).every(x => u.upgrades.includes(x))) return 'needs_unlock';
   if (u.rank < (r.rank ?? 0)) return 'needs_rank';
-  return canAfford(state, u.team, ab.cost ?? {}) ? null : 'cannot_afford';
+  return canAfford(state, u.team, abilityCost(u, ab, data)) ? null : 'cannot_afford';
 }
 
-/** After a use: the ability waits its cooldown (own turns). */
+/** An ability's price for this unit: its cost × the unit's veterancy ability cost, rounded. */
+export function abilityCost(unit, ab, data) {
+  const m = rankMods(unit, data).ability_cost ?? 1;
+  return Object.fromEntries(Object.entries(ab.cost ?? {}).map(([r, v]) => [r, Math.round(v * m)]));
+}
+
+/** After a use: the ability waits its cooldown (own turns) × the unit's veterancy cooldown, rounded, at least 1 turn. */
 export function startCooldown(state, unitId, abilityId, data) {
-  const u = state.units[unitId];
-  return { state: putUnit(state, { ...u, cooldowns: { ...u.cooldowns, [abilityId]: data.units.ability[abilityId].cooldown_turns } }), events: [] };
+  const u = state.units[unitId], t = data.units.ability[abilityId].cooldown_turns;
+  const turns = t ? Math.max(1, Math.round(t * (rankMods(u, data).ability_cooldown ?? 1))) : t;
+  return { state: putUnit(state, { ...u, cooldowns: { ...u.cooldowns, [abilityId]: turns } }), events: [] };
 }
 
 /** Own turn start: every cooldown one turn shorter (the one used last turn is ready after cooldown_turns turns). */

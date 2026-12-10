@@ -417,13 +417,13 @@
       "attack_speed",
       "build_speed",
       "capture_rate",
-      "detection",
+      "detection_add",
       "hp_add",
       "move",
       "received_accuracy",
       "received_damage",
       "scatter",
-      "sight",
+      "sight_add",
       "weapon_accuracy",
       "weapon_damage",
       "weapon_penetration",
@@ -504,7 +504,7 @@
       "GRENADE_COST_MODIFIER",
       "UPGRADE_MUNITION_COST_MODIFIER"
     ],
-    "sight": [
+    "sight_add": [
       "UNIT_SIGHT_MODIFIER"
     ],
     "weapon_range": [
@@ -522,7 +522,7 @@
     "scatter": [
       "WEAPON_SCATTER"
     ],
-    "detection": [
+    "detection_add": [
       "DETECTION_VISION_MODIFIER",
       "DETECTION_VISION_MODIFIER_SQUAD"
     ],
