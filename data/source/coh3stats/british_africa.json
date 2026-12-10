@@ -15241,7 +15241,7 @@
    },
    {
     "xp": 23740,
-    "text": "+30% rotation rate \\n+20% rate of fire \\n+120 health from Emergency Combat Repair ability",
+    "text": "+30% rotation rate \\n+20% rate of fire \\n+160 health from Emergency Combat Repair ability",
     "modifiers": [
      {
       "id": "WEAPON_OVERALL_ATTACK_SPEED",

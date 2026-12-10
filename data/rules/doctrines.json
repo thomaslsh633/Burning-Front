@@ -1,5 +1,5 @@
 {
-  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js; `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended) are hand-edited.",
+  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js; `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited.",
   "aliases": {
     "siege": "siegebreakers",
     "heavy_weapons": "special_weapons",
@@ -12,7 +12,8 @@
     "ssb_sniper_africa_us": "special_operations",
     "stuart_blade_us": "armored",
     "guastatori_ger": "breakthrough",
-    "jagdpanzer_iv_sdkfz_162_ger": "blocking_force"
+    "jagdpanzer_iv_sdkfz_162_ger": "blocking_force",
+    "wespe_ger": "mechanized"
   },
   "factions": {
     "american": {

@@ -52,7 +52,7 @@
           ],
           "build": {
             "cost": {
-              "manpower": 120,
+              "manpower": 100,
               "fuel": 15
             },
             "turns": 2
@@ -176,7 +176,7 @@
           "research": [],
           "build": {
             "cost": {
-              "manpower": 80,
+              "manpower": 100,
               "fuel": 15
             },
             "turns": 2

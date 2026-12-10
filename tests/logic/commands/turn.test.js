@@ -347,8 +347,9 @@ test('Tier sites (skirmish): engineers build T1 at its CoH3 price and turns, at 
   const site = { hp: 0, collapsed: true, unbuilt: true }, s = { ...s0, map: { ...s0.map, changes: { ...s0.map.changes, structures: { b1: site, b2: site } } } };
   assert.ok(apply(s, { type: 'Produce', side: 'blue', building: 'b1', sbps: 'riflemen_us', hex: H(4, 3) }, data, createRng(1)).error, 'an empty site produces nothing');
   assert.equal(apply(s, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b2' }, data, createRng(1)).error, 'needs_tier');
-  const one = run(s, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b1' });   // US Barracks: 120 MP, 15 fuel, 15 s = 2 turns
-  assert.deepEqual([one.state.teams.blue.resources.manpower, one.state.teams.blue.resources.fuel], [480, 5]);
+  const one = run(s, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b1' });   // US Barracks: CoH3 price, 15 s = 2 turns
+  const price = data.rules.production.factions.american.buildings.barracks_us.build.cost, before = s.teams.blue.resources;
+  assert.deepEqual([one.state.teams.blue.resources.manpower, one.state.teams.blue.resources.fuel], [before.manpower - price.manpower, before.fuel - price.fuel]);
   const two = run(endTurn(endTurn(one.state, data).state, data).state, data, { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'b1' });
   assert.ok(types(two.events).includes('StructureRebuilt'));
   assert.deepEqual(two.state.map.changes.structures.b1, { hp: 1000 });

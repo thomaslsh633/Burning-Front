@@ -168,6 +168,21 @@ four factions re-imported. One change reaches the roster: the Afrikakorps Panzer
 moving 0.6 → 0.5 (power table unchanged: duels do not move). The rest is icons, the Hoff mode, battlegroup command
 costs and buildings or abilities not imported.
 
+Follow-up review (2026-12-10) of all 66 changed values, including what the importer skips:
+
+| Change | Reaches our game? |
+| --- | --- |
+| US Barracks 120 → 100 MP; Wehrmacht Infanterie Kompanie 80 → 100 MP (and their auto-build abilities) | yes: `node tools/coh3/production.js` rewrote the tier build costs in `production.json`; SPEC example updated |
+| coh3stats refresh (`node tools/coh3stats/fetch.js`, build `ilbvAV2M…`): no squad price, population, upkeep, HP, armour, speed or weapon DPS changed | nothing to do; only the Black Prince's rank-3 text (+120 → +160 HP from its repair) |
+| Panzer IV Command's HE shell (`75mm_panzer_iv_he_ger`): penetration 35 → 65/55/50, AoE radius 6 → 5 m with less blast damage, reload 3.75–4 → 4–4.5 s | no: the importer keeps one weapon per hardpoint (AP); switchable ammo is not modelled |
+| BL 5.5-inch howitzer: +40 flat damage per shell now against vehicles as well as buildings | no: `conditional_table` (flat damage by target type) is not imported, so neither bonus applies |
+| Churchill / Black Prince combat self-repair 360 → 320 HP; Australian and Coastal Reserves building repair 6 → 8 | text and ability properties only; repairs are not modelled as these abilities |
+| Tiger Ace starting XP 3440 → 4470; battlegroup command costs (Bersaglieri bolster 1 → 2, Panzer IV Command 3 → 4) | no: doctrines are picked free here; Tiger Ace XP not imported |
+| Triage centre HP 600 → 1200 (US, British); Hoff-mode items; icons | no |
+
+`doctrines.js` placed the Wespe in Blocking Force too (CoH3 now shows the Wespe icon on that battlegroup's Hummel
+call-in); `assign` pins it to Mechanized.
+
 ## 2026-12-09 — D6: the AI closes in before firing
 
 | Change | Where | Reason | Evidence |
