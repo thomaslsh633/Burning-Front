@@ -40,3 +40,16 @@ test('every class group: power per cost (√(fire × life) ÷ cost, the AI produ
     for (const id of g.squads) assert.ok(Math.abs(score(id) / mean - 1) <= classes.tolerance, `${name}: ${id} ${(100 * (score(id) / mean - 1)).toFixed(1)} % from the mean`);
   }
 });
+
+test('every kit group: the squad with its kit, priced squad + kit, within the tolerance of the group mean (data/generated/kit-power.json)', () => {
+  const kitPower = json('data/generated/kit-power.json').groups;
+  for (const [name, g] of Object.entries(classes.kits)) {
+    const m = kitPower[name];
+    assert.deepEqual(m?.kits, g.kits, `${name}: measured with other kits (rerun tools/greybox/kits.js)`);
+    const score = ([id, up]) => { const p = m.power[`${id}:${up}`], cost = unitValue({ sbps: id }, d) + Object.values(d.units.upgrade[up].cost).reduce((a, b) => a + b, 0);
+      assert.ok(d.units.sbps[id].upgrades.list.includes(up), `${id} cannot take ${up}`);
+      return Math.sqrt(p.fire[g.against] * p.life[g.against]) / cost; };
+    const scores = Object.entries(g.kits).map(score), mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+    Object.keys(g.kits).forEach((id, i) => assert.ok(Math.abs(scores[i] / mean - 1) <= classes.tolerance, `${name}: ${id} ${(100 * (scores[i] / mean - 1)).toFixed(1)} % from the mean`));
+  }
+});

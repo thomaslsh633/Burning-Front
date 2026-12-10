@@ -1,0 +1,56 @@
+{
+ "about": "Power of squads with their weapon kits (tools/greybox/kits.js 100; never hand-edited): fire and life as in power.json, per kit group of data/balance/greybox.json classes.kits.",
+ "groups": {
+  "line_infantry_lmg": {
+   "against": "infantry",
+   "kits": {
+    "riflemen_us": "bar_rifleman_squad_us",
+    "tommy_africa_uk": "lmg_bren_tommy_africa_uk",
+    "tommy_uk": "lmg_bren_tommy_uk",
+    "panzergrenadier_ak": "lmg_panzergrenadier_ak"
+   },
+   "power": {
+    "riflemen_us:bar_rifleman_squad_us": {
+     "fire": {
+      "infantry": 53.53,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    },
+    "tommy_africa_uk:lmg_bren_tommy_africa_uk": {
+     "fire": {
+      "infantry": 70.36,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "tommy_uk:lmg_bren_tommy_uk": {
+     "fire": {
+      "infantry": 53.24,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "panzergrenadier_ak:lmg_panzergrenadier_ak": {
+     "fire": {
+      "infantry": 61.78,
+      "armour": 8.88
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    }
+   }
+  }
+ }
+}

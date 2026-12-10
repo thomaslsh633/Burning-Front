@@ -257,3 +257,12 @@ stay CoH3's). Gain = rank-3 power per cost with ÷ without the class effects (`n
 
 Not measured by the duels: sight, detection, move, cooldowns, ability costs, capture and build speed. Attack speed rounds
 shots per turn, so 1- and 2-shot weapons gain nothing from it.
+
+## 2026-12-10 — D6 closed: kits, doctrines, ammo, TTK flags
+
+| Item | Decision | Evidence |
+| --- | --- | --- |
+| Line-infantry LMG kits: BAR (US, 60), Bren (British and British North Africa, 90), LMG (Afrikakorps, 90) | unchanged; new kit group `classes.kits.line_infantry_lmg`, checked like the unit classes | kitted squad power per (squad + kit) cost within −8 % … +6 % of the mean (`tools/greybox/kits.js 100`). Grenadiers have no LMG kit in CoH3 |
+| Doctrine numbers | unchanged | doctrines only unlock CoH3 battlegroup units, kits and conversions (no call-ins or CP abilities yet, P2), so their numbers are their units' and kits', covered by the class and kit checks |
+| Unit ammo (`ammo.json`) | unchanged; `tests/data/ammo.test.js` | every armed squad (216) fires every own turn for at least its role's longest expected fight (TTK range top), the least 7.5 turns; duels that run dry are fights the unit cannot win (light guns against medium tanks) |
+| Indirect-fire TTK range 2–10 → 2–12 | `greybox.json` ranges | all 8 flagged squads were mortars at TTK 11, slowed on purpose by the blast rule (2026-12-08); the Afrikakorps mortar halftrack (CoH3 role anti_infantry) recorded as an exception |

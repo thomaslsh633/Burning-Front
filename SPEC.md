@@ -440,7 +440,9 @@ Confirmed 2026-11-25 (rewrite):
   reinforced man arrives with it). A rank-3 squad's power per cost stays within `power_gain` of its rank 0 (each class's
   tested squads, `tools/greybox/veterancy.js`). Balance (D6): units of one class, price
   and tier have comparable stats across factions: power per cost within the tolerance of the class mean (class groups in
-  `data/balance/greybox.json`); the three 81 mm mortar teams share gun, barrage and kit.
+  `data/balance/greybox.json`); the three 81 mm mortar teams share gun, barrage and kit. Weapon kits of one kind (the
+  line-infantry LMGs) keep the kitted squad's power per cost (squad + kit price) within the same tolerance. Unit ammo lasts
+  each role's longest expected fight (the top of its time-to-kill range, `greybox.json` `ranges`).
 - Edge cover is directional: hedges, walls, fences and sandbags on a hex edge protect only against fire that crosses that edge.
 - Vehicle criticals: a penetrating hit can roll engine damaged (move −50 %), immobilised, main gun damaged or crew shocked
   (no action next turn); chances from data.

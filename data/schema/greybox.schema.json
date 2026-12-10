@@ -10,7 +10,8 @@
       "type": "object",
       "properties": {
         "tolerance": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-        "groups": { "type": "object", "additionalProperties": { "type": "object", "properties": { "against": { "enum": ["infantry", "armour", "both"] }, "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 2 } }, "additionalProperties": false, "required": ["against", "squads"] } }
+        "groups": { "type": "object", "additionalProperties": { "type": "object", "properties": { "against": { "enum": ["infantry", "armour", "both"] }, "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 2 } }, "additionalProperties": false, "required": ["against", "squads"] } },
+        "kits": { "type": "object", "additionalProperties": { "type": "object", "properties": { "against": { "enum": ["infantry", "armour"] }, "kits": { "type": "object", "additionalProperties": { "$ref": "types.schema.json#/$defs/Id" }, "minProperties": 2 } }, "additionalProperties": false, "required": ["against", "kits"] } }
       },
       "additionalProperties": false,
       "required": ["tolerance", "groups"]

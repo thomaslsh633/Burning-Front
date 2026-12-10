@@ -405,9 +405,8 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "anti_infantry vs squad: best TTK 11 outside 2–6"
-   ]
+   "flags": [],
+   "accepted": "mortar carrier (CoH3 role anti_infantry): fires the 81 mm mortar, so it kills like the mortar teams (TTK 11, indirect range 2–12)"
   },
   {
    "id": "halftrack_7_flak_ak",
@@ -2718,9 +2717,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "chaffee_us",
@@ -6427,9 +6424,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "pack_howitzer_75mm_us",
@@ -9731,9 +9726,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "mortar_81mm_africa_uk",
@@ -9799,9 +9792,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "mortar_81mm_recrew_uk",
@@ -9867,9 +9858,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "mortar_81mm_uk",
@@ -9935,9 +9924,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "mortar_heavy_4_2_africa_uk",
@@ -11855,9 +11842,7 @@
      "outOfAmmo": 0
     }
    },
-   "flags": [
-    "indirect vs squad: best TTK 11 outside 2–10"
-   ]
+   "flags": []
   },
   {
    "id": "armored_car_222_specialist_ger",
