@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-10 (D6 closed)
+- **Done:** kit groups (`tools/greybox/kits.js`, `greybox.json` `classes.kits`: line-infantry LMGs within −8 … +6 %,
+  unchanged); doctrines covered by unit and kit checks (they only unlock units, kits, conversions); unit ammo check
+  (`tests/data/ammo.test.js`, unchanged); indirect TTK range 2–12 and the DAK mortar halftrack exception → TTK flags 0 / 216.
+  Gate: self-play 213 matches, 0 errors, 0 broken invariants (reference win rates: British 74 %, DAK 64 %, US 32 %,
+  Wehrmacht 31 %; mirror first mover 65 %). `test_hold` mission: the AI defender loses 6 of 7.
+- **Next:** next dev-plan stage after D6.
+
 ## 2026-12-10 (D6: veterancy by class; every rank effect applied)
 - **Done:** rank effects come by class (`data/balance/veterancy.json`, 15 classes matched on kind, role and CoH3 tags;
   `status.vetClass`), XP thresholds stay per squad. The per-squad mortar and HMG veterancy overrides are gone (one class
