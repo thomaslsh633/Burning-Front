@@ -45,6 +45,15 @@ test('conversion targets: only by conversion unless a building spawns them; lock
   assert.ok(!Object.values(out).some(v => [...v.base, ...v.doctrine, ...v.research].includes('m76_us')));
 });
 
+test('CoH3 requirements: a battlegroup-gated squad its building makes is doctrine; a campaign-only squad is left out unless pinned', () => {
+  const r = { american: { units: [...units, unit('easy8_us', 'vehicles', ['depot'], ['vehicle', 'medium_armor'], { gate: { unlock: 'doctrine', battlegroups: ['armored'] } }),
+    unit('light_us', 'vehicles', ['depot'], ['vehicle', 'light_armor'], { gate: { unlock: 'campaign' } })] } };
+  const out = buildProduction(r, prod).american;
+  assert.ok(out.depot.doctrine.includes('easy8_us') && !out.depot.base.includes('easy8_us'));
+  assert.ok(!Object.values(out).some(v => [...v.base, ...v.doctrine, ...v.research].includes('light_us')));
+  assert.ok(buildProduction(r, { ...prod, unlock: { light_us: 'base' } }).american.depot.base.includes('light_us'));
+});
+
 test('hand overrides: place and unlock', () => {
   const out = buildProduction(roster, { ...prod, place: { para_us: 'depot' }, unlock: { para_us: 'research', heavy_us: 'base' } }).american;
   assert.deepEqual(out.depot, { ...empty('t3'), base: ['heavy_us', 'lt_us', 'tank_us'], research: ['para_us', 'tank_cmd_us'] });

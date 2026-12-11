@@ -1,5 +1,5 @@
 {
-  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js; `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited.",
+  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited.",
   "aliases": {
     "siege": "siegebreakers",
     "heavy_weapons": "special_weapons",
@@ -41,7 +41,8 @@
       "armored": {
         "units": [
           "assault_engineer_us",
-          "stuart_blade_us"
+          "scott_us",
+          "sherman_easy_8_us"
         ],
         "upgrades": [
           "armored",
@@ -100,6 +101,7 @@
       },
       "french": {
         "units": [
+          "char_b1_us",
           "french_infantry_us"
         ],
         "upgrades": [
@@ -208,6 +210,7 @@
       "special_operations": {
         "units": [
           "m29_weasal_us",
+          "sherman_whizbang_us",
           "ssb_sniper_africa_us",
           "ssf_commandos_us"
         ],
@@ -259,6 +262,7 @@
           "assault_grenadier_ger",
           "hummel_ger",
           "jagdpanzer_iv_sdkfz_162_ger",
+          "nashorn_ger",
           "truck_2_5_cargo_ger",
           "truck_2_5_fuel_ger",
           "truck_2_5_ger",
@@ -410,6 +414,7 @@
       "mechanized": {
         "units": [
           "assault_grenadier_ger",
+          "panther_ger",
           "wespe_ger"
         ],
         "upgrades": [
@@ -432,7 +437,8 @@
       },
       "siegebreakers": {
         "units": [
-          "halftrack_flame_ger"
+          "halftrack_flame_ger",
+          "sturmtiger_ger"
         ],
         "upgrades": [
           "siegebreakers_buff_critical_location_ger",
@@ -552,7 +558,8 @@
       },
       "italian_airborne": {
         "units": [
-          "folgore_paratroopers_ak"
+          "folgore_paratroopers_ak",
+          "p26_40_ak"
         ],
         "upgrades": [
           "italian_airborne_airland_battle_buff_ak",
@@ -587,7 +594,9 @@
       "italian_combined_arms": {
         "units": [
           "bersaglieri_ak",
-          "m13_40_command_ak"
+          "m13_40_ak",
+          "m13_40_command_ak",
+          "semovente_75_18_ak"
         ],
         "upgrades": [
           "italian_combined_arms_ak",
@@ -734,6 +743,7 @@
       },
       "british_air_and_sea": {
         "units": [
+          "centaur_africa_uk",
           "commando_lmg_africa_uk"
         ],
         "upgrades": [
@@ -752,8 +762,10 @@
       },
       "british_armored": {
         "units": [
+          "churchill_africa_uk",
           "churchill_black_prince_africa_uk",
-          "churchill_crocodile_africa_uk"
+          "churchill_crocodile_africa_uk",
+          "crusader_aa_africa_uk"
         ],
         "upgrades": [
           "british_armored",
@@ -838,7 +850,8 @@
       },
       "polish_cavalry": {
         "units": [
-          "polish_lancer_africa_uk"
+          "polish_lancer_africa_uk",
+          "sherman_firefly_africa_uk"
         ],
         "upgrades": [
           "buff_sight_in_polish_lancer_uk",
@@ -871,7 +884,12 @@
       "royal_engineers": {
         "units": [
           "churchill_75mm_africa_uk",
-          "churchill_arv_africa_uk"
+          "churchill_arv_africa_uk",
+          "churchill_avre_africa_uk",
+          "churchill_na75_75mm_africa_uk",
+          "royal_engineers_armored_car_ger",
+          "royal_engineers_tiger_ger",
+          "royal_engineers_wirbelwind_ger"
         ],
         "upgrades": [
           "royal_engineers_bangalores_uk",
@@ -900,6 +918,7 @@
       },
       "special_services": {
         "units": [
+          "cwt_lrdg_truck_africa_uk_uk",
           "ssb_africa_uk",
           "ssb_sniper_africa_uk"
         ],

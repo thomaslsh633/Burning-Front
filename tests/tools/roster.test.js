@@ -25,7 +25,7 @@ const src = {
   sbps: index([
     [`${S}/infantry/riflemen_us`, sbp([[`${E}/infantry/rifleman_us`, 4]], [ext('squad_upgrade_ext', { upgrades: [{ upgrade: { instance_reference: 'upgrade/american/items/bar_us' } }] })])],
     [`${S}/team_weapons/hmg_bunker_us`, sbp([[`${E}/infantry/rifleman_us`, 2]])],
-    [`${S}/infantry/captain_us`, sbp([[`${E}/infantry/rifleman_us`, 1]], [ext('squad_requirement_ext', { req: 'upgrade/american/battlegroups/airborne/captain' })])],
+    [`${S}/infantry/captain_us`, sbp([[`${E}/infantry/rifleman_us`, 1]], [{ squadexts: { requirement_table: [{ required: { template_reference: { value: 'requirements\\required_player_upgrade' }, is_present: 'True', upgrade_name: { instance_reference: 'upgrade/american/battlegroups/airborne/captain' } } }] } }])],
     [`${S}/infantry/medic_us`, sbp([[`${E}/infantry/rifleman_us`, 3]])],
     [`${S}/infantry/rangers_us`, sbp([[`${E}/infantry/rifleman_us`, 5]])],
     [`${S}/infantry/orphan_us`, sbp([])],
@@ -75,6 +75,7 @@ test('price: coh3stats total when listed, else member entity costs', () => {
 
 test('battlegroup requirement marks a doctrine unit; roster.json heroes are flagged', () => {
   assert.equal(unit('captain_us').doctrine, true);
+  assert.deepEqual(unit('captain_us').gate, { unlock: 'doctrine', battlegroups: ['airborne'] });
   assert.equal(unit('captain_us').hero, true);
   assert.equal(unit('riflemen_us').doctrine, false);
 });

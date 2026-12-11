@@ -66,24 +66,22 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M8 Greyhound Armored Car ✓ | `greyhound_us` | Base |
 | M3 75 mm Gun Motor Carriage ✓ | `halftrack_75mm_us` | Base |
 | M16 Multiple Gun Motor Carriage ✓ | `halftrack_quad_us` | Base |
-| — ✓ | `stuart_us` | Base |
 
 ### T3 — `tank_depot_us`
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
-| Char B1 Heavy Tank ✓ | `char_b1_us` | Base |
 | M18 Hellcat Tank Destroyer ✓ | `hellcat_us` | Base |
-| M8 Scott SPG ✓ | `scott_us` | Base |
 | M4(105) Sherman Bulldozer ✓ | `sherman_bulldozer_us` | Base |
 | — ✓ | `sherman_bulldozer_x2_us` | Base |
-| M4A3E8 Sherman Easy Eight ✓ | `sherman_easy_8_us` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_us` | Base |
-| M4A1 Sherman Whizbang ✓ | `sherman_whizbang_us` | Base |
 | M1 Anti-tank Gun Team ✓ | `at_gun_57mm_paradrop_us` | Doctrine |
+| Char B1 Heavy Tank ✓ | `char_b1_us` | Doctrine |
 | Priest Kangaroo Carrier ✓ | `priest_kangaroo_us` | Doctrine |
 | M7 Priest SPG ✓ | `priest_us` | Doctrine |
-| M3 Stuart Light Tank ✓ | `stuart_blade_us` | Doctrine |
+| M8 Scott SPG ✓ | `scott_us` | Doctrine |
+| M4A3E8 Sherman Easy Eight ✓ | `sherman_easy_8_us` | Doctrine |
+| M4A1 Sherman Whizbang ✓ | `sherman_whizbang_us` | Doctrine |
 | M4A1(76) Sherman Medium Tank ✓ | `sherman_76mm_us` | Research |
 
 ### Field conversions (made from another unit, not in a building)
@@ -160,16 +158,16 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Unit | Id | Unlock |
 | --- | --- | --- |
 | Sturmpanzer IV Brummbär ✓ | `brummbar_ger` | Base |
-| — ✓ | `nashorn_ger` | Base |
-| Panther Heavy Tank ✓ | `panther_ger` | Base |
 | Panzer IV Medium Tank ✓ | `panzer_iv_ger` | Base |
 | Stoßtruppen Squad ✓ | `stormtrooper_ger` | Base |
-| Sturmtiger Heavy Tank ✓ | `sturmtiger_ger` | Base |
 | Borgward IV Wanze Demolition Vehicle ✓ | `borgward_iv_ger` | Doctrine |
 | Hummel Self-Propelled Artillery ✓ | `hummel_ger` | Doctrine |
 | StuG III G Assault Gun ✓ | `jagdpanzer_iv_sdkfz_162_ger` | Doctrine |
+| — ✓ | `nashorn_ger` | Doctrine |
+| Panther Heavy Tank ✓ | `panther_ger` | Doctrine |
 | Command Panzer IV Medium Tank ✓ | `panzer_iv_cmd_ger` | Doctrine |
 | StuG III D Assault Gun ✓ | `stug_iii_d_ger` | Doctrine |
+| Sturmtiger Heavy Tank ✓ | `sturmtiger_ger` | Doctrine |
 | Wespe Self-propelled Artillery ✓ | `wespe_ger` | Doctrine |
 | Tiger Heavy Tank ✓ | `tiger_boss_ger` | Research |
 
@@ -240,13 +238,13 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- |
 | Walking Stuka Rocket Launcher ✓ | `halftrack_251_stuka_ak` | Base |
 | Flak 36 Anti-tank Gun Team ✓ | `halftrack_towed_88mm_ak` | Base |
-| Carro Armato M13/40 Light Tank ✓ | `m13_40_ak` | Base |
-| P26/40 Medium Tank ✓ | `p26_40_ak` | Base |
 | Panzer III L Medium Tank ✓ | `panzer_iii_50mm_long_ak` | Base |
-| Semovente da 75/18 Assault Gun ✓ | `semovente_75_18_ak` | Base |
+| Carro Armato M13/40 Light Tank ✓ | `m13_40_ak` | Doctrine |
 | — ✓ | `m13_40_command_ak` | Doctrine |
+| P26/40 Medium Tank ✓ | `p26_40_ak` | Doctrine |
 | Panzer IV Medium Tank ✓ | `panzer_iv_ak` | Doctrine |
 | Command Panzer IV Medium Tank ✓ | `panzer_iv_command_ak` | Doctrine |
+| Semovente da 75/18 Assault Gun ✓ | `semovente_75_18_ak` | Doctrine |
 
 ### Field conversions (made from another unit, not in a building)
 
@@ -298,21 +296,16 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `cwt_15_flatbed_africa_uk` | Base |
 | CMP 15cwt Truck ✓ | `cwt_15_truck_africa_uk` | Base |
 | — ✓ | `cwt_15_truck_repair_resupply_africa_uk` | Base |
-| 30cwt LRDG Truck ✓ | `cwt_lrdg_truck_africa_uk_uk` | Base |
 | — ✓ | `hmg_commando_africa_uk` | Base |
 | Humber Armored Car ✓ | `humber_africa_uk` | Base |
 | M3 Stuart Light Tank ✓ | `stuart_africa_uk` | Base |
 | Canadian Shock Section ✓ | `canadian_heavy_infantry_africa_uk` | Doctrine |
+| 30cwt LRDG Truck ✓ | `cwt_lrdg_truck_africa_uk_uk` | Doctrine |
 
 ### T3 — `armoured_platoon_africa_uk`
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
-| Centaur IV Medium Tank ✓ | `centaur_africa_uk` | Base |
-| Churchill IV Heavy Tank ✓ | `churchill_africa_uk` | Base |
-| Churchill AVRE Heavy Tank ✓ | `churchill_avre_africa_uk` | Base |
-| — ✓ | `churchill_na75_75mm_africa_uk` | Base |
-| Crusader AA Medium Tank ✓ | `crusader_aa_africa_uk` | Base |
 | Crusader II Medium Tank ✓ | `crusader_africa_uk` | Base |
 | M3 Grant Medium Tank ✓ | `grant_africa_uk` | Base |
 | Foot Guards Section ✓ | `guards_africa_uk` | Base |
@@ -320,16 +313,21 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Matilda II Heavy Tank ✓ | `matilda_africa_uk` | Base |
 | 17-pounder Anti-tank Gun Team ✓ | `pheasant_halftrack_africa_uk` | Base |
 | M7B1 Priest Self-propelled Artillery ✓ | `priest_africa_uk` | Base |
-| 221 Scout Car ✓ | `royal_engineers_armored_car_ger` | Base |
-| Tiger Heavy Tank ✓ | `royal_engineers_tiger_ger` | Base |
-| Wirbelwind Flakpanzer ✓ | `royal_engineers_wirbelwind_ger` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_africa_uk` | Base |
-| Sherman VC Firefly Tank Destroyer ✓ | `sherman_firefly_africa_uk` | Base |
 | — ✓ | `valentine_uk` | Base |
 | Archer Tank Destroyer ✓ | `archer_africa_uk` | Doctrine |
+| Centaur IV Medium Tank ✓ | `centaur_africa_uk` | Doctrine |
 | — ✓ | `churchill_75mm_africa_uk` | Doctrine |
+| Churchill IV Heavy Tank ✓ | `churchill_africa_uk` | Doctrine |
 | Churchill ARV ✓ | `churchill_arv_africa_uk` | Doctrine |
+| Churchill AVRE Heavy Tank ✓ | `churchill_avre_africa_uk` | Doctrine |
 | Churchill Black Prince Heavy Tank ✓ | `churchill_black_prince_africa_uk` | Doctrine |
 | Churchill Crocodile Heavy Tank ✓ | `churchill_crocodile_africa_uk` | Doctrine |
+| — ✓ | `churchill_na75_75mm_africa_uk` | Doctrine |
+| Crusader AA Medium Tank ✓ | `crusader_aa_africa_uk` | Doctrine |
+| 221 Scout Car ✓ | `royal_engineers_armored_car_ger` | Doctrine |
+| Tiger Heavy Tank ✓ | `royal_engineers_tiger_ger` | Doctrine |
+| Wirbelwind Flakpanzer ✓ | `royal_engineers_wirbelwind_ger` | Doctrine |
+| Sherman VC Firefly Tank Destroyer ✓ | `sherman_firefly_africa_uk` | Doctrine |
 | — ✓ | `command_churchill_africa_uk` | Research |
 

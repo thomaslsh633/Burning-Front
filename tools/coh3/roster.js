@@ -7,6 +7,7 @@
 // Everything else (campaign, test, map objects, variants nobody spawns) is excluded with a reason.
 import { RACES } from './fetch.js';
 import { EXT, last, refsIn } from '../lib/coh3.js';
+import { gateOf } from './requirements.js';
 
 export const FACTIONS = RACES.filter(r => r !== 'common');
 const EXCLUDED_CATEGORIES = { aircraft: 'off-map aircraft', squad_size_variants: 'size variant' };
@@ -94,7 +95,7 @@ export function buildRoster(src, roster, races = FACTIONS) {
       });
       units.push({ id, category, source, producers: refs.produced.get(p) ?? [],
         tags: (EXT(s.rec, 'squad_type_ext')?.squad_type_list || []).map(t => t.squad_type).filter(Boolean),
-        doctrine: refsIn(EXT(s.rec, 'squad_requirement_ext'), 'upgrade/').some(r => r.includes('/battlegroups/')),
+        gate: gateOf(s.rec), doctrine: gateOf(s.rec).unlock === 'doctrine',   // CoH3 production requirements (requirements.js)
         clone: roster.clone?.[id] ?? null, members, upgrades: kits,
         name: cs?.name || null, hero: (roster.heroes?.units || []).includes(id),
         price: squadPrice(cs, members, ebpsById, csCfg), pop: cs?.cost?.popcap ?? cs?.pop ?? null, build_seconds: cs?.cost?.time_seconds ?? null });

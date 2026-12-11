@@ -418,8 +418,10 @@ Confirmed 2026-11-25 (rewrite):
   Goliath, Panzer IV for Afrikakorps); squad price, population and build time come from coh3stats where it has the unit.
 - No battlegroup call-ins and no doctrine buildings (2026-11-26, 2026-11-28): units no CoH3 production building makes
   (doctrine / battlegroup units, restored v214 units) join a tier building — of their CoH3 tier tag when they have one, the
-  most similar one otherwise. Doctrine-unlocked: CoH3 battlegroup units (only called in by an ability, or only listed on
-  coh3stats) and targets of doctrine conversions. Research-unlocked: heroes, heavy armour and pricier variants that no CoH3
+  most similar one otherwise. Doctrine-unlocked: CoH3 battlegroup units (only called in by an ability, only listed on
+  coh3stats, or a CoH3 building makes them only once a battlegroup is picked: the squad's production requirement names a
+  battlegroup upgrade, e.g. Easy 8, Panther, Churchill; 2026-12-11) and targets of doctrine conversions. Squads only a CoH3
+  campaign company unlocks are left out (M5 Stuart, Stuart "Blade"); the British 2-pounder is kept by hand (`unlock`). Research-unlocked: heroes, heavy armour and pricier variants that no CoH3
   building makes, and targets of research conversions. Everything else is base.
   Non-tank support vehicles (trucks, ambulances, medical and recovery vehicles) are produced in the faction's Tier 2 building.
   Research (2026-11-28, `data/rules/research.json`, `node tools/coh3/research.js`): a production building researches one item
@@ -432,7 +434,8 @@ Confirmed 2026-11-25 (rewrite):
   faction. A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
   tier building), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. No command
   points and no battlegroup tree: the whole battlegroup opens (recommended values). A unit CoH3 names in two battlegroups
-  comes with either; units CoH3 names in none are placed by hand (`assign`).
+  comes with either; a squad's production requirement names its battlegroup first, then the battlegroup whose
+  abilities or upgrades name it; units CoH3 names in none are placed by hand (`assign`).
 - Hero units (CoH3 unique units: Major Russo, SSF Commando "Torch", Tiger Ace, boss Tiger, Torch Obice) are in the roster;
   at most one of each per side (`data/rules/roster.json` heroes).
 - Abilities (2026-11-28, `logic/skills`): UseSkill fires the ability's CoH3 weapon `shells` times at a hex (each shell lands

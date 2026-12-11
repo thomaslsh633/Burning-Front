@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — base units and battlegroup units (2026-12-11)
+- Units CoH3 builds only after a battlegroup is picked (Easy 8, Whizbang, Panther, Nashorn, Sturmtiger, Churchills,
+  Firefly, P26/40, M13/40 …) now need that doctrine; they were available from the start.
+- The M5 Stuart and Stuart "Blade" (CoH3 campaign only) are no longer produced.
+
 ## rewrite — healing, fortifications, blind fire, bridges (2026-12-11)
 - At the start of your turn, squads and team weapons not in combat heal near your HQ (+20 HP) and medical vehicles (+15 HP
   each, within 3 hexes; at most 20 % of full health a turn).

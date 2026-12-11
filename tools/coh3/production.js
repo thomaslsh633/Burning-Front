@@ -32,9 +32,10 @@ export const UNLOCKS = ['base', 'doctrine', 'research'];
  * makes only base engineers and recon it spawns in CoH3, no elite squads (mid-game engineers go to tier buildings); every
  * other unit joins a tier building — of its CoH3 tier tag (capped at T3) if it has one, then the most similar. Squads
  * reached only by conversion are not produced.
- * How unlocked: doctrine — CoH3 battlegroup units (only called in, or only on coh3stats; not heroes) and targets of
- * doctrine-unlocked conversions; research — targets of research conversions, and for units no CoH3 building makes:
- * heroes, heavy armour, pricier variants of a squad the race already produces; base — the rest. `unlock` / `place` override.
+ * How unlocked: doctrine — CoH3 battlegroup units (only called in, only on coh3stats, or a battlegroup upgrade unlocks their
+ * production; not heroes) and targets of doctrine-unlocked conversions; research — targets of research conversions, and
+ * for units no CoH3 building makes: heroes, heavy armour, pricier variants of a squad the race already produces; base — the
+ * rest. Squads only a CoH3 campaign company unlocks are left out. `unlock` / `place` override (an `unlock` keeps a campaign squad).
  */
 export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }, conversions = []) {
   const convTo = Object.fromEntries(conversions.map(c => [c.to, c]));
@@ -47,19 +48,19 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
   const all = Object.values(rosterOut).flatMap(r => r.units);
   const byId = Object.fromEntries(all.map(u => [u.id, { ...u, tagSet: new Set(u.tags) }]));
   const put = (b, list, id) => { const v = out[home[b]][b]; if (!v[list].includes(id)) v[list].push(id); };
-  // battlegroup units: only called in by an ability, or only named on coh3stats (CoH3's battlegroup-requirement flag also
-  // marks base squads such as Scouts and the M3, so it is not used); heroes are research
+  // battlegroup units: only called in by an ability, only named on coh3stats, or a building makes them once a battlegroup is
+  // picked (CoH3 production requirements, requirements.js gateOf: Easy 8, Panther, Churchill …); heroes are research
   const doctrineUnit = u => ['called_in', 'coh3stats'].includes(u.source) && !u.hero;
   for (const [race, r0] of Object.entries(rosterOut)) {
     const f = factions[factionOf(race)], r = { ...r0, units: r0.units.filter(u => !(f?.exclude ?? []).includes(u.id)) };
     const slots = f ? Object.entries(f.slots).filter(([k]) => k !== 'hq').map(([k, b]) => ({ tier: Number(k[1]), b })) : [];
     const candidates = slots.map(x => x.b);
     const inTier = u => { const t = Math.min(3, Number(u.tags.find(x => /^tier\d$/.test(x))?.[4] ?? 0)); const l = slots.filter(x => x.tier === t).map(x => x.b); return l.length ? l : candidates; };
-    const fixedUnlock = u => unlock[u.id] ?? convTo[u.id]?.unlock ?? (doctrineUnit(u) ? 'doctrine' : null);
+    const fixedUnlock = u => unlock[u.id] ?? convTo[u.id]?.unlock ?? (doctrineUnit(u) || u.gate?.unlock === 'doctrine' ? 'doctrine' : null);
     const hqOk = (u, b) => isHqUnit(u) && !u.tags.includes('elite_infantry') && !fixedUnlock(u) && b === f?.slots.hq;
     const spawned = u => u.producers.filter(b => home[b] && (out[home[b]][b].slot !== 'hq' || hqOk(u, b)));
     const produced = r.units.filter(u => spawned(u).length);
-    const todo = r.units.filter(u => !SKIP(u) && (candidates.length || spawned(u).length));
+    const todo = r.units.filter(u => !SKIP(u) && (u.gate?.unlock !== 'campaign' || unlock[u.id]) && (candidates.length || spawned(u).length));   // campaign-only: out unless pinned
     for (const u of todo.filter(x => spawned(x).length)) {   // first what CoH3 buildings spawn, then the rest by resemblance
       const support = isSupportVehicle(u) && f?.tier2;
       for (const b of place[u.id] ? [place[u.id]] : support ? [f.tier2] : spawned(u)) put(b, fixedUnlock(u) ?? 'base', u.id);
@@ -70,7 +71,8 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
       // affinity: mean over the building's base squads; same category (infantry / team weapons / vehicles) first, then shared squad
       // types (support vehicles moved to Tier 2 do not count: they say nothing about what a building makes)
       const score = b => {
-        const own = out[factionOf(race)][b].base.filter(id => !isSupportVehicle(byId[id]));
+        const v = out[factionOf(race)][b];   // base squads and what a CoH3 building makes once a battlegroup is picked
+        const own = [...v.base, ...v.doctrine.filter(id => byId[id].gate?.unlock === 'doctrine')].filter(id => !isSupportVehicle(byId[id]));
         return own.reduce((sum, id) => sum + (byId[id].category === u.category ? 10 : 0) + u.tags.filter(t => byId[id].tagSet.has(t)).length, 0) / (own.length || 1);
       };
       const b = place[u.id] ?? (support || inTier(u).reduce((x, c) => (score(c) > score(x) ? c : x)));
