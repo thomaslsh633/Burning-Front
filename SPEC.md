@@ -179,6 +179,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   blown and crushed like the map's own. An enemy that steps onto a mine (a move or a retreat walk) sets it off and stops
   there: the two weakest men of a squad take 200 each, a vehicle's hull takes 200 and its engine is damaged; that move cannot be
   undone. Own mines never go off for their side. No mine sweeping yet; the AI does not fortify.
+- Bridges (2026-12-11, user; Burning Bridges): a `bridge` structure (`data/rules/terrain.json`) spans deep water; its deck
+  is open ground (cost 1 for infantry and vehicles, no cover). Only explosives damage it (1500 HP, armour 50; design
+  values). When it falls, everyone on the deck dies (passengers too) and the hexes are river again. An engineer of either
+  side within 2 hexes rebuilds it like the HQ: 150 MP / 30 munitions when work starts, 2 turns of work, back at 50 % HP.
+  A damaged bridge is not repaired. The AI never blows or rebuilds bridges. Map `river`: two bridges and a slow central ford.
 - CP milestones: CP2 field fortification (build −15 %), CP5 heavy tanks. The CP3 "2 counters" research is gone; every unit counters once per turn (v212).
 - Prices: 105 mm howitzer 320 MP / 60 fuel, 150 mm sFH 18 340 / 60 (v212).
 

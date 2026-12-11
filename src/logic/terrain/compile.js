@@ -67,7 +67,7 @@ export function compileMap(def, rules) {
     for (const k of s.hexes) {
       if (!isIn(k)) errors.push(`structure ${s.id}: hex ${k} outside the map`);
       else if (structureAt[k]) errors.push(`structure ${s.id}: hex ${k} already belongs to ${structureAt[k]}`);
-      else if (hexes[k]?.ground && rules.ground[hexes[k].ground]?.cost.infantry == null) errors.push(`structure ${s.id}: hex ${k} is water`);
+      else if (hexes[k]?.ground && rules.ground[hexes[k].ground]?.cost.infantry == null && !rules.structures[s.kind].deck) errors.push(`structure ${s.id}: hex ${k} is water`);   // bridges span it
       else structureAt[k] = s.id;
     }
     structures[s.id] = { kind: s.kind, hexes: [...s.hexes], ...(s.team ? { team: s.team } : {}) };

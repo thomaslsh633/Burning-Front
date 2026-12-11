@@ -1,6 +1,6 @@
 # data/maps/
 
-The maps `skirmish` and `faymonville` are converted from v214 for reference (their buildings are tier sites since 2026-12-08: t1, t2a, t2b, t3; Faymonville had none and got four per side near each HQ); new maps are made from scratch: `greybox` (20×12, stage G test ground: an HQ and every tier slot per side, points, a hill, forest).
+The maps `skirmish` and `faymonville` are converted from v214 for reference (their buildings are tier sites since 2026-12-08: t1, t2a, t2b, t3; Faymonville had none and got four per side near each HQ); new maps are made from scratch: `greybox` (20×12, stage G test ground: an HQ and every tier slot per side, points, a hill, forest) and `river` (22×14, 2026-12-11: a deep river with two bridges and a central ford; HQ, tier sites and deployment as skirmish).
 
 One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.json`, design `docs/map-design.md`).
 `npm run build:data` checks and compiles every map into `data/generated/maps/<id>.json`; the game reads only the compiled map.

@@ -33,12 +33,12 @@ export function tierReady(state, data, id) {
 const started = (state, id) => (state.map.changes.structures[id]?.work ?? 0) > 0;
 
 /**
- * Rebuild command: { unit, structure }. The side's own destroyed building of a rebuildable kind; a unit of a rebuild role
+ * Rebuild command: { unit, structure }. The side's own (or a neutral: a bridge) destroyed building of a rebuildable kind; a unit of a rebuild role
  * within 2 hexes of its footprint (SPEC §3 build range); the footprint clear of units; the cost in hand when work starts.
  */
 export function validateRebuild(state, cmd, data) {
   const u = state.units[cmd.unit], s = mapOf(state, data).structures[cmd.structure], r = rebuildOf(state, data, cmd.structure);
-  if (!s || !r || s.team !== u.team) return 'cannot_rebuild';
+  if (!s || !r || (s.team && s.team !== u.team)) return 'cannot_rebuild';   // a neutral structure (a bridge): either side
   if (!isCollapsed(state, cmd.structure)) return 'not_destroyed';
   if (!r.roles.includes(data.units.sbps[u.sbps].role)) return 'cannot_build';
   if (isUnbuilt(state, cmd.structure) && !tierReady(state, data, cmd.structure)) return 'needs_tier';

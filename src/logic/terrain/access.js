@@ -28,7 +28,7 @@ export function hexAt(state, data, h) {
   const ground = rules.ground[base.ground ?? rules.default_ground];
   const out = { ground, elev: base.elev ?? 0, oob: !!base.oob, feature: null, featureKind: null, featureId: null };
   const s = structureAt(state, data, h);
-  if (s) return { ...out, feature: { ...rules.structure_terrain, height: s.def.height }, featureKind: 'structure', featureId: s.id };
+  if (s) return { ...out, feature: s.def.deck ?? { ...rules.structure_terrain, height: s.def.height }, featureKind: 'structure', featureId: s.id };   // a bridge: its deck
   if (ch.wreck) return { ...out, feature: rules.wrecks[ch.wreck.kind], featureKind: 'wreck', featureId: ch.wreck.kind };
   const obj = 'object' in ch ? ch.object : base.object;
   return obj ? { ...out, feature: rules.objects[obj], featureKind: 'object', featureId: obj } : out;

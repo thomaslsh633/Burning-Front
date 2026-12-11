@@ -3,6 +3,16 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — healing, fortifications, blind fire, bridges (2026-12-11)
+- At the start of your turn, squads and team weapons not in combat heal near your HQ (+20 HP) and medical vehicles (+15 HP
+  each, within 3 hexes; at most 20 % of full health a turn).
+- Units with them on their build menu place sandbags, barbed wire, tank traps and mines 1–2 hexes away. Enemies never see
+  your mines; stepping on one wounds the squad or damages the vehicle and stops the move.
+- Mortars and other indirect guns can fire at hexes nobody sees: they scatter more and hit less.
+- The computer now repairs its damaged vehicles.
+- Bridges: only explosives destroy them, taking everyone on them down; engineers of either side rebuild them. New map
+  River Crossing: two bridges and a ford.
+
 ## rewrite — repair, range on long press, smooth sector lines (2026-12-11)
 - Engineers, pioneers, sappers and recovery vehicles can repair a damaged own vehicle next to them (a wrench tile in the
   tray). A repair fixes one critical (engine, gun, tracks) first, otherwise restores part of its health. Until your next

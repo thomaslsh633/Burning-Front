@@ -35,7 +35,8 @@ export function unitCardModel(state, ui, data, t) {
 /** A long-pressed hex (D3-3e): its terrain, cover, move cost for infantry and vehicles (— impassable), elevation, smoke left. */
 export function terrainModel(state, data, t, hex) {
   const k = key(hex), h = hexAt(state, data, hex);
-  const id = { structure: 'building', wreck: `wreck_${h.featureId}` }[h.featureKind] ?? h.featureId ?? mapOf(state, data).hexes[k]?.ground ?? data.rules.terrain.default_ground;
+  const kind = mapOf(state, data).structures[h.featureId]?.kind, deck = h.featureKind === 'structure' && data.rules.terrain.structures[kind]?.deck;
+  const id = { structure: deck ? kind : 'building', wreck: `wreck_${h.featureId}` }[h.featureKind] ?? h.featureId ?? mapOf(state, data).hexes[k]?.ground ?? data.rules.terrain.default_ground;
   const cost = (h.feature?.cost ?? h.ground.cost) || {}, smoke = (state.map.changes.smoke?.[k] ?? 0) - state.match.turn;
   return { kind: 'terrain', name: nameOf(t, `terrain.${id}`, id), rows: [
     { label: t('ui.card.cover'), value: t(`ui.cover.${hexCover(state, data, hex)}`) },

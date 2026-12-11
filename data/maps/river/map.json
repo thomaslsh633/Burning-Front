@@ -1,0 +1,354 @@
+{
+ "about": "River crossing (2026-12-11): a deep river splits the map; two bridges (destructible by explosives, rebuilt by engineers) and a slow ford in the centre are the only ways across. Made from scratch, mirrored 180°. HQ, tier sites, resource points and deployment follow skirmish.",
+ "meta": {
+  "id": "river",
+  "kind": "balanced",
+  "cols": 22,
+  "rows": 14,
+  "name": "map.river.name"
+ },
+ "legend": {
+  "ground": {
+   ".": "plains",
+   "=": "road",
+   "~": "shallow_water",
+   "W": "deep_water"
+  },
+  "objects": {
+   ".": null,
+   "f": "forest",
+   "l": "forest_light",
+   "b": "bush"
+  }
+ },
+ "ground": [
+  "..........WW..........",
+  "..........WW..........",
+  "..........WW..........",
+  "==========WW==========",
+  "..........WW..........",
+  "..........WW..........",
+  "..........~~..........",
+  "..........~~..........",
+  "..........WW..........",
+  "..........WW..........",
+  "==========WW==========",
+  "..........WW..........",
+  "..........WW..........",
+  "..........WW.........."
+ ],
+ "objects": [
+  "............l.........",
+  "......ffff..l..f......",
+  ".........f............",
+  "......................",
+  ".........b..b.........",
+  "......b..b..fff.......",
+  "........l.............",
+  ".............l........",
+  ".......fff..b..b......",
+  ".........b..b.........",
+  "......................",
+  "............f.........",
+  "......f..l..ffff......",
+  ".........l............"
+ ],
+ "structures": [
+  {
+   "id": "base_blue",
+   "kind": "hq",
+   "hexes": [
+    "2,6",
+    "1,6",
+    "1,5"
+   ],
+   "team": "blue"
+  },
+  {
+   "id": "base_red",
+   "kind": "hq",
+   "hexes": [
+    "19,7",
+    "20,7",
+    "20,8"
+   ],
+   "team": "red"
+  },
+  {
+   "id": "bridge_north",
+   "kind": "bridge",
+   "hexes": [
+    "10,3",
+    "11,3"
+   ]
+  },
+  {
+   "id": "bridge_south",
+   "kind": "bridge",
+   "hexes": [
+    "11,10",
+    "10,10"
+   ]
+  },
+  {
+   "id": "house_1",
+   "kind": "house_small",
+   "hexes": [
+    "7,2"
+   ]
+  },
+  {
+   "id": "house_2",
+   "kind": "house_small",
+   "hexes": [
+    "14,11"
+   ]
+  }
+ ],
+ "production": [
+  {
+   "id": "b24",
+   "type": "t1",
+   "team": "blue",
+   "hexes": [
+    "3,4",
+    "4,4"
+   ]
+  },
+  {
+   "id": "b25",
+   "type": "t2a",
+   "team": "blue",
+   "hexes": [
+    "4,6",
+    "5,6"
+   ]
+  },
+  {
+   "id": "b26",
+   "type": "t2b",
+   "team": "blue",
+   "hexes": [
+    "0,3",
+    "1,3"
+   ]
+  },
+  {
+   "id": "b27",
+   "type": "t3",
+   "team": "blue",
+   "hexes": [
+    "1,8",
+    "2,8",
+    "1,9"
+   ],
+   "kind": "production_heavy"
+  },
+  {
+   "id": "b24_red",
+   "type": "t1",
+   "team": "red",
+   "hexes": [
+    "18,9",
+    "17,9"
+   ]
+  },
+  {
+   "id": "b25_red",
+   "type": "t2a",
+   "team": "red",
+   "hexes": [
+    "17,7",
+    "16,7"
+   ]
+  },
+  {
+   "id": "b26_red",
+   "type": "t2b",
+   "team": "red",
+   "hexes": [
+    "21,10",
+    "20,10"
+   ]
+  },
+  {
+   "id": "b27_red",
+   "type": "t3",
+   "team": "red",
+   "hexes": [
+    "20,5",
+    "19,5",
+    "20,4"
+   ],
+   "kind": "production_heavy"
+  }
+ ],
+ "points": [
+  {
+   "id": "vp_north",
+   "kind": "vp",
+   "hex": "13,3",
+   "radius": 1,
+   "name": "map.river.point.vp_north"
+  },
+  {
+   "id": "vp_south",
+   "kind": "vp",
+   "hex": "8,10",
+   "radius": 1,
+   "name": "map.river.point.vp_south"
+  },
+  {
+   "id": "fuel_w",
+   "kind": "fuel",
+   "hex": "6,8",
+   "radius": 1,
+   "name": "map.river.point.fuel_w"
+  },
+  {
+   "id": "fuel_e",
+   "kind": "fuel",
+   "hex": "15,5",
+   "radius": 1,
+   "name": "map.river.point.fuel_e"
+  },
+  {
+   "id": "mun_w",
+   "kind": "munition",
+   "hex": "5,11",
+   "radius": 1,
+   "name": "map.river.point.mun_w"
+  },
+  {
+   "id": "mun_e",
+   "kind": "munition",
+   "hex": "16,2",
+   "radius": 1,
+   "name": "map.river.point.mun_e"
+  },
+  {
+   "id": "mp_w",
+   "kind": "manpower",
+   "hex": "4,1",
+   "radius": 1,
+   "name": "map.river.point.mp_w"
+  },
+  {
+   "id": "mp_e",
+   "kind": "manpower",
+   "hex": "17,12",
+   "radius": 1,
+   "name": "map.river.point.mp_e"
+  }
+ ],
+ "deploy": {
+  "blue": {
+   "zone": [
+    "1,4",
+    "2,4",
+    "0,5",
+    "2,5",
+    "0,6",
+    "3,6",
+    "0,7",
+    "1,7",
+    "2,7",
+    "2,3",
+    "0,4",
+    "3,5",
+    "3,7",
+    "0,8",
+    "3,8",
+    "0,2",
+    "1,2",
+    "2,2",
+    "3,3",
+    "4,5",
+    "4,7",
+    "4,8",
+    "0,9",
+    "2,9"
+   ],
+   "rally": "1,4"
+  },
+  "red": {
+   "zone": [
+    "20,9",
+    "19,9",
+    "21,8",
+    "19,8",
+    "21,7",
+    "18,7",
+    "21,6",
+    "20,6",
+    "19,6",
+    "19,10",
+    "21,9",
+    "18,8",
+    "18,6",
+    "21,5",
+    "18,5",
+    "21,11",
+    "20,11",
+    "19,11",
+    "18,10",
+    "17,8",
+    "17,6",
+    "17,5",
+    "21,4",
+    "19,4"
+   ],
+   "rally": "20,9"
+  }
+ },
+ "placements": [
+  {
+   "team": "blue",
+   "sbps": "riflemen_us",
+   "hex": "3,6",
+   "facing": 0
+  },
+  {
+   "team": "blue",
+   "sbps": "riflemen_us",
+   "hex": "1,7",
+   "facing": 0
+  },
+  {
+   "team": "blue",
+   "sbps": "sherman_us",
+   "hex": "0,5",
+   "facing": 0
+  },
+  {
+   "team": "red",
+   "sbps": "grenadier_ger",
+   "hex": "18,7",
+   "facing": 3
+  },
+  {
+   "team": "red",
+   "sbps": "grenadier_ger",
+   "hex": "20,6",
+   "facing": 3
+  },
+  {
+   "team": "red",
+   "sbps": "panzer_iv_ger",
+   "hex": "21,8",
+   "facing": 3
+  },
+  {
+   "team": "blue",
+   "sbps": "engineer_us",
+   "hex": "2,7",
+   "facing": 0
+  },
+  {
+   "team": "red",
+   "sbps": "pioneer_ger",
+   "hex": "19,6",
+   "facing": 3
+  }
+ ]
+}

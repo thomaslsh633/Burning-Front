@@ -56,18 +56,20 @@ export function crushEdge(state, data, a, b, moveClass) {
 }
 
 /**
- * Damage a building. A collapse turns its footprint to rubble and reports the units inside (container = building id):
+ * Damage a building. A collapse turns its footprint to rubble (a bridge: the water below) and reports the units inside
+ * (container = building id; on a bridge, everyone on its deck):
  * lifecycle kills them (SPEC §10). Every building can be destroyed, the HQ included (2026-11-26). → { state, events, collapsed, garrison }
  */
 export function damageStructure(state, data, id, hit) {
   const m = mapOf(state, data), s = m.structures[id], def = data.rules.terrain.structures[s.kind], ch = state.map.changes.structures[id] || {};
   const none = { state, events: [], collapsed: false, garrison: [] };
-  if (ch.collapsed || !canDamage(data, { group: 'building' }, hit.weapon)) return none;
+  if (ch.collapsed || !canDamage(data, { group: def.group ?? 'building' }, hit.weapon)) return none;
   const hp = Math.max(0, Math.round((ch.hp ?? def.hp) - effective(data, hit, def.armor)));
   if (hp > 0) {
     return { ...none, state: withChanges(state, c => ({ ...c, structures: { ...c.structures, [id]: { hp } } })), events: [ev('FeatureDamaged', { feature: id, kind: s.kind, hp })] };
   }
-  const garrison = Object.values(state.units).filter(u => u.container === id).map(u => u.id);
+  // the garrison, and on a bridge (deck) everyone on it, passengers included: they go down with it
+  const garrison = Object.values(state.units).filter(u => u.container === id || (def.deck && u.pos && s.hexes.includes(key(u.pos)))).map(u => u.id);
   const next = withChanges(state, c => ({
     ...c,
     structures: { ...c.structures, [id]: { hp: 0, collapsed: true } },

@@ -314,7 +314,20 @@
             "$ref": "types.schema.json#/$defs/Id"
           },
           "class": {
-            "enum": ["hq", "tier", "neutral"]
+            "enum": ["hq", "tier", "neutral", "bridge"]
+          },
+          "group": { "type": "string" },
+          "deck": {
+            "type": "object",
+            "description": "A walkable structure (a bridge): the terrain of its hexes while it stands; collapsed, its hexes are the ground below and units on it are lost.",
+            "properties": {
+              "cover": { "type": "string" },
+              "sight": { "enum": ["none", "partial", "block"] },
+              "height": { "type": "integer", "minimum": 0, "maximum": 3 },
+              "cost": { "type": "object", "additionalProperties": { "type": ["integer", "null"], "minimum": 0 } }
+            },
+            "additionalProperties": false,
+            "required": ["cover", "sight", "height", "cost"]
           },
           "rebuild": {
             "type": "object",

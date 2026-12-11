@@ -4,7 +4,7 @@
 
 ## Owns
 - who may build what, where, at what price (the map change itself is `logic/terrain`'s)
-- rebuilding a destroyed HQ on its footprint (one HQ per side at a time) — done
+- rebuilding a destroyed HQ on its footprint (one HQ per side at a time) — done; also neutral structures (bridges) by either side's engineers (2026-12-11)
 - building the unit-structures on a squad's build menu (fighting positions, bunkers, emplacements): where, price, site HP,
   `timers.build` (work turns left) — done; multi-hex footprints — later
 - field fortifications: sandbags, wire, tank traps and mines from the CoH3 build menus (`data/balance/fortify.json`) — done 2026-12-11

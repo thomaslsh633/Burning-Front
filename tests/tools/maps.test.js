@@ -41,7 +41,7 @@ test('every map\'s tier sites give every faction a real building to build (no v2
 test('the repo maps compile through the build step with no errors', () => {
   const { maps, errors } = buildData(repo);
   assert.deepEqual(errors, []);
-  assert.deepEqual(Object.keys(maps).sort(), ['faymonville', 'greybox', 'skirmish', 'test32']);
+  assert.deepEqual(Object.keys(maps).sort(), ['faymonville', 'greybox', 'river', 'skirmish', 'test32']);
   assert.equal(maps.faymonville.cols, 48);
   assert.ok(Object.values(maps.faymonville.hexes).some(h => h.oob), 'out-of-bounds border kept');
 });
@@ -81,7 +81,7 @@ test('map kinds: balanced maps are the same turned 180° (a build error otherwis
   assert.equal(data.maps.faymonville.kind, 'historical');
   assert.ok(mapSymmetry(data.maps.faymonville).length, 'faymonville is uneven: allowed, it is historical');
   const list = JSON.parse(fs.readFileSync(new URL('../../data/generated/maps/index.json', import.meta.url), 'utf8'));
-  assert.deepEqual(Object.fromEntries(list.map(m => [m.id, m.kind])), { faymonville: 'historical', greybox: 'balanced', skirmish: 'balanced', test32: 'balanced' });
+  assert.deepEqual(Object.fromEntries(list.map(m => [m.id, m.kind])), { faymonville: 'historical', greybox: 'balanced', river: 'balanced', skirmish: 'balanced', test32: 'balanced' });
   const root = tempRoot(), map = kind => ({ meta: { id: 'lop', kind, cols: 6, rows: 4 }, hexes: { '0,0': { ground: 'road' } },
     deploy: { blue: { zone: ['1,1'], rally: '1,1' }, red: { zone: ['4,2'], rally: '4,2' } } });
   writeJson(root, 'data/maps/lop/map.json', map('balanced'));

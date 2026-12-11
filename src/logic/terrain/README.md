@@ -9,7 +9,8 @@
 - the map compiler `compileMap(def, rules)` (pure; used by `tools/build-data.js` and tests), and the sector shapes a map leaves out
 - map lookups for every other system: `hexAt`, `edgeAt`, `elevation`, `structureAt`
 - the match's change overlay `GameState.map.changes`: feature HP, destroyed line segments, collapsed buildings, craters, wrecks,
-  placed fortifications (lines, objects, mines)
+  placed fortifications (lines, objects, mines); bridges (a structure with a `deck` over water: crossed while it stands, river again when it falls,
+  everyone on it lost)
 - feature durability: who may damage what (explosives, fire, AT weapons, crush), destruction and what it leaves
 
 ## Public API (exported from `index.js`)

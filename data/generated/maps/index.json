@@ -14,6 +14,13 @@
   "rows": 12
  },
  {
+  "id": "river",
+  "kind": "balanced",
+  "name": "map.river.name",
+  "cols": 22,
+  "rows": 14
+ },
+ {
   "id": "skirmish",
   "kind": "balanced",
   "name": "map.skirmish.name",
