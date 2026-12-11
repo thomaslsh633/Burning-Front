@@ -27,7 +27,8 @@ test('HUD model: top bar with resources and net income, the selected unit card, 
   assert.equal(ctl.ui().selected, 'u2', 'next cycles through units that can still act');
   ctl.onIntent({ type: 'tapButton', id: 'hold' });
   ctl.onIntent({ type: 'tapButton', id: 'hold' });
-  assert.ok(hudModel(store.getState(), ctl.ui(), data, t, ctl.actions()).toast, 'a refusal becomes the toast');
+  const { t: tr } = createI18n({ en: { 'reason.not_emplaced': 'Not set up' } }, 'en');
+  assert.equal(hudModel(store.getState(), ctl.ui(), data, tr, ctl.actions()).toast, 'Not set up', 'a refusal becomes the toast, in the player\'s language');
 });
 
 test('unit card: collapsed core state; expanded a short summary and rank; an enemy card hides budget and ammo', async () => {

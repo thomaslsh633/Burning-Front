@@ -62,3 +62,9 @@ export function hqDestroyed(state, data, team) {
   const hqs = Object.entries(mapOf(state, data).structures).filter(([, s]) => s.kind === 'hq' && s.team === team);
   return hqs.length > 0 && hqs.every(([id]) => isCollapsed(state, id));
 }
+
+/** A cover value as a cover class: water is negative cover, nothing is none. */
+export const asCover = c => (c === 'water' ? 'negative' : c ?? 'none');
+
+/** 'none' | 'light' | 'heavy' | 'negative': the cover of a hex's feature, else its ground, ignoring direction. */
+export const hexCover = (state, data, h) => { const t = hexAt(state, data, h); return asCover((t.feature ?? t.ground).cover); };

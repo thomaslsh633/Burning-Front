@@ -14,6 +14,8 @@ New entries go on top, one short block per delivered version.
 - The attack preview no longer blocks taps on the target under it.
 - Sound effects (shots, explosions, spotted enemies, new units, ranks, captures, turn start, taps) with a volume setting,
   and a full-screen button in the top bar.
+- When an order is refused, the message is now plain text in your language ("Out of range", "사격 각도 밖") instead of
+  an internal code.
 
 ## rewrite — holding an area is contested (2026-12-10)
 - A "hold the area" objective is now lost only when the enemy stands in the area and none of your units do; one enemy

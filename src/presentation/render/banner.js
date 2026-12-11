@@ -6,7 +6,7 @@
 // dark parts slightly see-through. bannerModel reads state (no rules decided here); drawBanner only draws.
 import { fullHp } from '../../logic/status/index.js';
 import { maxAmmo } from '../../logic/combat/index.js';
-import { hexCover } from '../../logic/vision/index.js';
+import { hexCover } from '../../logic/terrain/index.js';
 import { teamColour } from './colours.js';
 
 /** Vector icons on a 24 × 24 grid, centred on (12, 12): white fill, two values at most (art direction §6.2). */

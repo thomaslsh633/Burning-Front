@@ -5,11 +5,10 @@
 // cooldowns). Rules and numbers come from logic; text from i18n.
 import { fullHp } from '../../logic/status/index.js';
 import { maxAmmo } from '../../logic/combat/index.js';
-import { hexCover } from '../../logic/vision/index.js';
 import { unitSummary, summaryLines } from './summary.js';
 import { passengers } from '../../logic/transport/index.js';
 import { producers, incomeSources, upkeep, netIncome } from '../../logic/economy/index.js';
-import { hexAt, mapOf } from '../../logic/terrain/index.js';
+import { hexAt, mapOf, hexCover } from '../../logic/terrain/index.js';
 import { key } from '../../logic/hex/index.js';
 
 /** Text for a key, or the id made readable when the key has no text yet. */

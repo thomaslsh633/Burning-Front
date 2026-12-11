@@ -41,7 +41,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
-    set({ preview: null, mode: null, pick: null, message: r.error ? `${cmd.type}: ${r.error}` : null });
+    set({ preview: null, mode: null, pick: null, message: r.error ?? null });   // a reason code; the HUD shows its text (data/i18n reason.*)
     if (!store.getState().units[ui.selected]) set({ selected: null });
   };
   const ok = (s, cmd) => !validate(s, cmd, data);
@@ -80,7 +80,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (ui.mode?.kind === 'skill') {   // first tap: the area; a second tap on it casts
       if (same(ui.mode.at, hex)) return send(mc);
       const error = validate(s, mc, data);
-      return set({ mode: { ...ui.mode, at: error ? null : hex }, message: error ? `${ui.mode.ability}: ${error}` : null });   // SPEC §8: no "tap again" text
+      return set({ mode: { ...ui.mode, at: error ? null : hex }, message: error ?? null });   // SPEC §8: no "tap again" text
     }
     if (mc) return send(mc);
     const building = producers(s, data).find(b => b.team === side && b.hexes.includes(`${c},${r}`));
@@ -99,7 +99,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       const cmd = { type: 'Attack', side, unit: sel.id, target: here.id };
       if (ui.preview?.cmd?.type === 'Attack' && ui.preview.cmd.target === here.id) return send(cmd);
       const error = validate(s, cmd, data);
-      return set({ mode: { kind: 'attack' }, preview: error ? null : { cmd, attack: previewAttack(s, data, sel.id, here.id) }, message: error ? `Attack: ${error}` : null });
+      return set({ mode: { kind: 'attack' }, preview: error ? null : { cmd, attack: previewAttack(s, data, sel.id, here.id) }, message: error ?? null });
     }
     if (ui.mode) return set({ mode: null, preview: null, message: null, pick: null });   // an empty hex cancels the mode: back to moving
     const cmd = { type: 'Move', side, unit: sel.id, to: hex };

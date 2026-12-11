@@ -11,7 +11,7 @@
 
 ## Public API (exported from `index.js`)
 - `sightLine`, `sightRange` (+ veterancy sight), `hasLineOfSight`, `visibleHexes`, `detectionRange`, `canSee`, `unitSees` (one viewer, for overwatch; a viewer's veterancy detection widens the concealment range) — done
-- `coverAgainst(state, data, target, fromHex)`, `receivesCover`, `hexCover` — done
+- `coverAgainst(state, data, target, fromHex)`, `receivesCover` — done (a hex's own cover, `hexCover`, is a terrain lookup)
 - `VISIBILITY` machine, `revealOnFire`, `revealOnMove`, `visibilityTurnEnd` — done; smoke follows with skills
 
 ## May import

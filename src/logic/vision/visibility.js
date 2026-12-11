@@ -1,7 +1,7 @@
 // Visibility axis (docs/unit-state.md §5.6): REVEALED ↔ CONCEALED. Owns fsm.visibility and timers.revealedUntil.
 import { defineMachine, send, runHook } from '../fsm/index.js';
 import { putUnit } from '../state/index.js';
-import { hexCover } from './cover.js';
+import { hexCover } from '../terrain/index.js';
 
 /** May the unit conceal at its turn end? Did not fire or move, and either has CoH3 camouflage or is an emplaced crew in cover (SPEC §5). */
 function mayConceal(unit, { state, data }) {

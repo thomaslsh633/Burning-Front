@@ -49,6 +49,11 @@ test('another system is reached only through its index.js', () => {
   assert.deepEqual(rules(root), ['src/logic/combat/index.js internal']);
 });
 
+test('systems may not import each other in a circle', () => {
+  const root = fixture({ 'src/logic/vision/index.js': "import '../status/index.js';", 'src/logic/status/index.js': "import '../vision/index.js';" });
+  assert.deepEqual(checkLayers(root).filter(v => v.rule === 'cycle').map(v => v.message), ['import cycle: logic/status → logic/vision → logic/status']);
+});
+
 test('package imports are refused (offline, no dependencies)', () => {
   const root = fixture({ 'src/presentation/ui/index.js': "import React from 'react';" });
   assert.deepEqual(rules(root), ['src/presentation/ui/index.js external']);

@@ -14,7 +14,7 @@
 ## Public API (exported from `index.js`)
 - `hexCentre`, `segmentsCross`, `lineEdges` — geometry
 - `compileMap(def, rules) → { map, errors }`
-- `mapOf`, `hexAt`, `edgeAt`, `elevation`, `structureAt`
+- `mapOf`, `hexAt`, `edgeAt`, `elevation`, `structureAt`, `hexCover` (a hex's cover class, no direction), `asCover`
 - `canDamage`, `damageHex`, `damageEdge`, `damageStructure`, `crushEdge`, `placeWreck`, `clearWreck` (one turn of work; gone after the wreck's `clear_turns`), `rebuildStructure` (HQ rebuilding work)
 - `isCollapsed`, `hqDestroyed`
 

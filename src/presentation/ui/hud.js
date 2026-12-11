@@ -3,7 +3,7 @@
 // data (tested in Node); mountHud draws it into DOM nodes with textContent only and turns taps into tapButton intents.
 // Holds no game state; asks logic for rules (economy.netIncome) and the controller for actions.
 import { netIncome } from '../../logic/economy/index.js';
-import { unitCardModel, buildingModel, sheetModel, terrainModel } from './card.js';
+import { unitCardModel, buildingModel, sheetModel, terrainModel, nameOf } from './card.js';
 import { previewModel } from './preview.js';
 import { mountSettings } from './settings.js';
 import { objectivesModel } from './mission.js';
@@ -34,7 +34,7 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false, pl
     objectives: objectivesModel(state, data, t),
     sheet: sheetModel(state, ui, data, t),
     tray: trayModel(ui, data, t, actions),
-    toast: notice ?? ui.message ?? null,
+    toast: notice ?? (ui.message ? nameOf(t, `reason.${ui.message}`, ui.message) : null),   // ui.message: a refusal's reason code
     undo: canUndo && !playback.busy, playback, curtain, pause, result,
     next: side ? Object.values(state.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED').length : 0,
   };

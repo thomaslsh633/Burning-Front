@@ -3,7 +3,7 @@
 import { defineMachine, send, transition } from '../fsm/index.js';
 import { putUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { hexCover } from '../vision/index.js';
+import { hexCover } from '../terrain/index.js';
 
 const level = (u, ctx) => {
   const s = ctx.data.balance.status.suppression, p = u.suppression;

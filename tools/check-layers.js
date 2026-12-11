@@ -71,6 +71,7 @@ export function checkLayers(root) {
   const violations = [];
   const add = (file, line, rule, message) => violations.push({ file, line, rule, message });
   const ids = unitIds(root);
+  const deps = new Map();   // "layer/system" → Map(imported "layer/system" → first importing file)
 
   for (const abs of walk(path.join(root, 'src')).sort()) {
     const rel = path.relative(root, abs).split(path.sep).join('/');
@@ -89,6 +90,7 @@ export function checkLayers(root) {
         add(rel, line, 'layer', `${from.layer} may not import ${to.layer} ('${spec}')`); continue;
       }
       const sameSystem = from.layer === to.layer && from.system === to.system;
+      if (!sameSystem) { const a = `${from.layer}/${from.system}`, b = `${to.layer}/${to.system}`; if (!deps.has(a)) deps.set(a, new Map()); if (!deps.get(a).has(b)) deps.get(a).set(b, rel); }
       const entry = to.layer === 'app' ? 'src/app/index.js' : `src/${to.layer}/${to.system}/index.js`;
       if (!sameSystem && targetRel !== entry) add(rel, line, 'internal', `reach ${to.layer}/${to.system} through ${entry}, not '${spec}'`);
     }
@@ -103,6 +105,17 @@ export function checkLayers(root) {
       }
     }
   }
+  // systems must not import each other in a circle: each one has to be testable and replaceable on its own
+  const state = new Map();   // system → 1 visiting, 2 done
+  const visit = (s, trail) => {
+    state.set(s, 1);
+    for (const [t, file] of deps.get(s) ?? []) {
+      if (state.get(t) === 1) add(file, 0, 'cycle', `import cycle: ${[...trail.slice(trail.indexOf(t)), s, t].join(' → ')}`);
+      else if (!state.has(t)) visit(t, [...trail, s]);
+    }
+    state.set(s, 2);
+  };
+  for (const s of [...deps.keys()].sort()) if (!state.has(s)) visit(s, []);
   return violations;
 }
 

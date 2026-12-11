@@ -36,7 +36,7 @@ test('two-tap attack with the preview numbers; refusals become a message; end tu
   ctl.onIntent({ type: 'tapHex', ...H(5, 5) });
   assert.equal(store.getState().units.u1.budget.fired, true);
   ctl.onIntent({ type: 'tapButton', id: 'hold' });
-  assert.match(ctl.ui().message, /^Hold: /);
+  assert.equal(ctl.ui().message, 'not_emplaced', 'a refusal keeps its reason code');
   ctl.onIntent({ type: 'tapButton', id: 'end' });
   assert.equal(store.getState().match.side, 'red');
   assert.equal(ctl.ui().selected, null);

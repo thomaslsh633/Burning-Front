@@ -11,11 +11,11 @@
 import { validate } from '../commands/index.js';
 import { previewAttack, firingWeapons, weaponRange, arcOf } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';
-import { visibleHexes, canSee, hexCover, receivesCover } from '../vision/index.js';
+import { visibleHexes, canSee, receivesCover } from '../vision/index.js';
 import { unitValue, fullHp } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome, slotBuilding } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { mapOf, isUnbuilt, isCollapsed } from '../terrain/index.js';
+import { mapOf, isUnbuilt, isCollapsed, hexCover } from '../terrain/index.js';
 import { rebuildOf, tierReady } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
