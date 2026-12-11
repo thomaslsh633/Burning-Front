@@ -1,13 +1,6 @@
 {
-  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited. `merge` (hand, 2026-12-11, user): five doctrines per faction, each one or more CoH3 battlegroups taken together (themes: infantry, mechanized, airborne, anchor — holds a line: anti-tank, artillery, defences —, roamer — mobile flanking and raids —, special operations); the other CoH3 battlegroups (US French, Brazilian, Partisans) are dropped with their units (roster.json cut).",
-  "aliases": {
-    "siege": "siegebreakers",
-    "heavy_weapons": "special_weapons",
-    "advanced_infantry": "infantry",
-    "battlefield_espionage": "subterfuge",
-    "elite_troops": "elite_forces",
-    "special_missions": "special_services"
-  },
+  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited. `merge` (hand, 2026-12-11, user): four doctrines per faction, each one or more CoH3 battlegroups taken together (themes: infantry, mechanized, airborne, anchor — holds a line: anti-tank, artillery, defences —, roamer — mobile flanking and raids —, special operations); a doctrine brings units only: CoH3 battlegroup conversions are base and upgrade-only (conversions.json), battlegroup requirements on weapon kits and unit abilities are dropped at import; doctrines left with too few units are merged (US Heavy Weapons dropped, Siege into Mechanized, Subterfuge into Armoured, Canadian Shock into Commonwealth Defence); the US French, Brazilian and Partisans battlegroups are dropped with their units (roster.json cut). `aliases` mapped conversions.json battlegroup names to CoH3 ids (none left).",
+  "aliases": {},
   "assign": {
     "ssb_sniper_africa_us": "special_operations",
     "guastatori_ger": "breakthrough",
@@ -34,9 +27,6 @@
       "mechanized": [
         "armored"
       ],
-      "heavy_weapons": [
-        "special_weapons"
-      ],
       "special_operations": [
         "special_operations"
       ]
@@ -44,7 +34,9 @@
     "german": {
       "mechanized": [
         "mechanized",
-        "breakthrough"
+        "breakthrough",
+        "siegebreakers",
+        "terror"
       ],
       "blocking_force": [
         "blocking_force",
@@ -56,17 +48,14 @@
       ],
       "luftwaffe": [
         "luftwaffe"
-      ],
-      "siege": [
-        "siegebreakers",
-        "terror"
       ]
     },
     "afrika_korps": {
       "armoured": [
         "armored_support",
         "elite_forces",
-        "panzerjager_kommand"
+        "panzerjager_kommand",
+        "subterfuge"
       ],
       "italian_combined_arms": [
         "italian_combined_arms"
@@ -77,9 +66,6 @@
       ],
       "italian_airborne": [
         "italian_airborne"
-      ],
-      "subterfuge": [
-        "subterfuge"
       ]
     },
     "british": {
@@ -87,13 +73,11 @@
         "british_armored",
         "royal_engineers"
       ],
-      "canadian_shock": [
-        "canadian_shock",
-        "british_canadian_vanguard"
-      ],
       "commonwealth_defence": [
         "australian_defense",
-        "indian_artillery"
+        "indian_artillery",
+        "canadian_shock",
+        "british_canadian_vanguard"
       ],
       "polish_cavalry": [
         "polish_cavalry"
@@ -108,10 +92,8 @@
     "american": {
       "infantry": {
         "units": [
-          "artillery_observers_us",
           "infantry_assault_bazooka_team_us",
-          "infantry_assault_riflemen_us",
-          "ranger_us"
+          "infantry_assault_riflemen_us"
         ],
         "upgrades": [
           "ammo_storage_buff_us",
@@ -147,8 +129,7 @@
         "units": [
           "at_gun_57mm_paradrop_us",
           "hmg_30cal_paradrop_us",
-          "paratrooper_us",
-          "pathfinder_us"
+          "paratrooper_us"
         ],
         "upgrades": [
           "airborne",
@@ -166,7 +147,6 @@
       },
       "mechanized": {
         "units": [
-          "assault_engineer_us",
           "priest_kangaroo_us",
           "priest_us",
           "scott_us",
@@ -187,30 +167,6 @@
           "armored_right_3_sherman_easy_8_production_unlock_us",
           "armored_right_3_sherman_easy_8_us",
           "armored_vs_hellcat"
-        ]
-      },
-      "heavy_weapons": {
-        "units": [
-          "halftrack_assault_us"
-        ],
-        "upgrades": [
-          "special_weapons_240mm_heavy_barrage_us",
-          "special_weapons_50cal_mg_us",
-          "special_weapons_assault_halftrack_m3_us",
-          "special_weapons_at_gun_3in_m5_us",
-          "special_weapons_bolstered_fire_teams_us",
-          "special_weapons_buff_bolstered_fire_teams_loadout_us",
-          "special_weapons_buff_gallant_stand_us",
-          "special_weapons_buff_strongpoint_aura_target_us",
-          "special_weapons_debuff_strongpoint_caster_us",
-          "special_weapons_exchangeable_parts_done_conversion",
-          "special_weapons_exchangeable_parts_trigger_displayed",
-          "special_weapons_exchangeable_parts_us",
-          "special_weapons_gallant_stand_us",
-          "special_weapons_pershing_us",
-          "special_weapons_rapid_reposition_us",
-          "special_weapons_strongpoint_us",
-          "special_weapons_us"
         ]
       },
       "special_operations": {
@@ -245,6 +201,7 @@
           "guastatori_ger",
           "panther_ger",
           "panzer_iv_cmd_ger",
+          "sturmtiger_ger",
           "truck_2_5_cargo_ger",
           "truck_2_5_ger",
           "wespe_ger"
@@ -276,7 +233,47 @@
           "mechanized_right_2a_mechanized_assault",
           "mechanized_right_2b_encirclement_barrage",
           "mechanized_right_3a_stosstruppen_package",
-          "mechanized_right_3b_wespe"
+          "mechanized_right_3b_wespe",
+          "siegebreakers_buff_critical_location_ger",
+          "siegebreakers_buff_grinding_advance_ger",
+          "siegebreakers_buff_halftrack_flamethrower_range_ger",
+          "siegebreakers_buff_into_the_breach_ger",
+          "siegebreakers_buff_range_in_ger",
+          "siegebreakers_buff_siege_leader_ger",
+          "siegebreakers_buff_sturmtiger_siegebreaker_ger",
+          "siegebreakers_buff_sturmtiger_siegebreaker_precombat_ger",
+          "siegebreakers_clearing_gear_ger",
+          "siegebreakers_critical_location_ger",
+          "siegebreakers_debuff_sturmtiger_reloading_ger",
+          "siegebreakers_debuff_sturmtiger_reloading_veteran_ger",
+          "siegebreakers_designate_siege_leader_ger",
+          "siegebreakers_firestorm_doctrine_ger",
+          "siegebreakers_ger",
+          "siegebreakers_grinding_advance_ger",
+          "siegebreakers_into_the_breach_ger",
+          "siegebreakers_probing_barrage_ger",
+          "siegebreakers_siege_camp_buff_ger",
+          "siegebreakers_siege_camp_ger",
+          "siegebreakers_siege_leader_aura_buff_ger",
+          "siegebreakers_siege_specialists_ger",
+          "siegebreakers_sturmtiger_ger",
+          "sturmtiger_passive_trigger_displayed_ger",
+          "sturmtiger_reload_intent_ger",
+          "terror_ambush_camouflage_ger",
+          "terror_buff_contempt_for_the_weak_ger",
+          "terror_casualty_is_interrogated_ger",
+          "terror_contempt_for_the_weak_ger",
+          "terror_debuff_propaganda_war_ger",
+          "terror_defend_the_fatherland_ger",
+          "terror_fatherland_prototype_active",
+          "terror_ger",
+          "terror_heavy_gunnery_ger",
+          "terror_interrogate_ger",
+          "terror_jericho_trumpet_ger",
+          "terror_king_tiger_ger",
+          "terror_no_quarter_ger",
+          "terror_off_map_rocket_v1_ger",
+          "terror_propaganda_war_ger"
         ]
       },
       "blocking_force": {
@@ -337,8 +334,7 @@
           "borgward_iv_ger",
           "coastal_officer_ger",
           "coastal_reserves_ger",
-          "stug_iii_d_ger",
-          "sturmpioneer_ger"
+          "stug_iii_d_ger"
         ],
         "upgrades": [
           "buff_last_stand_final_battle_ger",
@@ -400,60 +396,13 @@
           "luftwaffe_right_3a_fragmentation_bombs",
           "luftwaffe_right_3b_attack_loiter"
         ]
-      },
-      "siege": {
-        "units": [
-          "halftrack_flame_ger",
-          "sturmtiger_ger"
-        ],
-        "upgrades": [
-          "siegebreakers_buff_critical_location_ger",
-          "siegebreakers_buff_grinding_advance_ger",
-          "siegebreakers_buff_halftrack_flamethrower_range_ger",
-          "siegebreakers_buff_into_the_breach_ger",
-          "siegebreakers_buff_range_in_ger",
-          "siegebreakers_buff_siege_leader_ger",
-          "siegebreakers_buff_sturmtiger_siegebreaker_ger",
-          "siegebreakers_buff_sturmtiger_siegebreaker_precombat_ger",
-          "siegebreakers_clearing_gear_ger",
-          "siegebreakers_critical_location_ger",
-          "siegebreakers_debuff_sturmtiger_reloading_ger",
-          "siegebreakers_debuff_sturmtiger_reloading_veteran_ger",
-          "siegebreakers_designate_siege_leader_ger",
-          "siegebreakers_firestorm_doctrine_ger",
-          "siegebreakers_ger",
-          "siegebreakers_grinding_advance_ger",
-          "siegebreakers_into_the_breach_ger",
-          "siegebreakers_probing_barrage_ger",
-          "siegebreakers_siege_camp_buff_ger",
-          "siegebreakers_siege_camp_ger",
-          "siegebreakers_siege_leader_aura_buff_ger",
-          "siegebreakers_siege_specialists_ger",
-          "siegebreakers_sturmtiger_ger",
-          "sturmtiger_passive_trigger_displayed_ger",
-          "sturmtiger_reload_intent_ger",
-          "terror_ambush_camouflage_ger",
-          "terror_buff_contempt_for_the_weak_ger",
-          "terror_casualty_is_interrogated_ger",
-          "terror_contempt_for_the_weak_ger",
-          "terror_debuff_propaganda_war_ger",
-          "terror_defend_the_fatherland_ger",
-          "terror_fatherland_prototype_active",
-          "terror_ger",
-          "terror_heavy_gunnery_ger",
-          "terror_interrogate_ger",
-          "terror_jericho_trumpet_ger",
-          "terror_king_tiger_ger",
-          "terror_no_quarter_ger",
-          "terror_off_map_rocket_v1_ger",
-          "terror_propaganda_war_ger"
-        ]
       }
     },
     "afrika_korps": {
       "armoured": {
         "units": [
           "armored_car_8_rad_command_ak",
+          "goliath_ak",
           "panzer_iii_flame_ak",
           "panzer_iv_ak",
           "panzer_iv_command_ak"
@@ -478,6 +427,7 @@
           "armored_support_vehicle_awareness_ak",
           "armored_support_vehicle_awareness_global_ak",
           "armored_support_veteran_gunners_ak",
+          "camouflage_from_aura_upgrade_ak",
           "elite_forces_aerial_spotter_ak",
           "elite_forces_aerial_spotter_combat_buff_ak",
           "elite_forces_ak",
@@ -508,6 +458,14 @@
           "elite_forces_tiger_ace_hunter_buff_ak",
           "elite_forces_tiger_ace_marauder_buff_ak",
           "elite_forces_veterancy_aura_buff_armored_car_8_rad_command_ak",
+          "infiltration_left_1_vampire_ht_goliath",
+          "infiltration_left_2a_anti_tank_specialists_ak",
+          "infiltration_left_2b_ambush_tactics_ak",
+          "infiltration_left_3_storm_operation_ak",
+          "infiltration_right_1_silent_running_ak",
+          "infiltration_right_2a_distraction_crate_ak",
+          "infiltration_right_2b_surprise_attack_ak",
+          "infiltration_right_3b_beutepanzer_reinforcement_ak",
           "panzerjager_kommand",
           "panzerjager_kommand_anti_tank_barrage_ak",
           "panzerjager_kommand_buff_early_warning_ak",
@@ -521,7 +479,19 @@
           "panzerjager_kommand_grb_requisition_ak",
           "panzerjager_kommand_mine_fields_ak",
           "panzerjager_kommand_road_blocks_ak",
-          "panzerjager_kommand_tank_busters_ak"
+          "panzerjager_kommand_tank_busters_ak",
+          "scorched_earth_left_1a_fire_grenades_ak",
+          "scorched_earth_left_1b_supply_heist_ak",
+          "scorched_earth_left_3b_burning_shells_ak",
+          "subterfuge_ak",
+          "subterfuge_black_market_fuel_player_ak",
+          "subterfuge_black_market_munitions_player_ak",
+          "subterfuge_right_1a_intel_radio_beacon",
+          "subterfuge_right_1b_siphon_radio_beacon",
+          "subterfuge_right_2a_plunder_ak",
+          "subterfuge_right_2b_black_market_ak",
+          "subterfuge_right_3a_disruption_ak",
+          "subterfuge_right_3b_firestorm_ak"
         ]
       },
       "italian_combined_arms": {
@@ -634,34 +604,6 @@
           "italian_airborne_weapon_canister_paradrop_ak",
           "italian_airborne_weapon_canisters_lmg_buff_ger"
         ]
-      },
-      "subterfuge": {
-        "units": [
-          "goliath_ak"
-        ],
-        "upgrades": [
-          "camouflage_from_aura_upgrade_ak",
-          "infiltration_left_1_vampire_ht_goliath",
-          "infiltration_left_2a_anti_tank_specialists_ak",
-          "infiltration_left_2b_ambush_tactics_ak",
-          "infiltration_left_3_storm_operation_ak",
-          "infiltration_right_1_silent_running_ak",
-          "infiltration_right_2a_distraction_crate_ak",
-          "infiltration_right_2b_surprise_attack_ak",
-          "infiltration_right_3b_beutepanzer_reinforcement_ak",
-          "scorched_earth_left_1a_fire_grenades_ak",
-          "scorched_earth_left_1b_supply_heist_ak",
-          "scorched_earth_left_3b_burning_shells_ak",
-          "subterfuge_ak",
-          "subterfuge_black_market_fuel_player_ak",
-          "subterfuge_black_market_munitions_player_ak",
-          "subterfuge_right_1a_intel_radio_beacon",
-          "subterfuge_right_1b_siphon_radio_beacon",
-          "subterfuge_right_2a_plunder_ak",
-          "subterfuge_right_2b_black_market_ak",
-          "subterfuge_right_3a_disruption_ak",
-          "subterfuge_right_3b_firestorm_ak"
-        ]
       }
     },
     "british": {
@@ -714,11 +656,35 @@
           "royal_engineers_vehicle_retrofits_uk"
         ]
       },
-      "canadian_shock": {
+      "commonwealth_defence": {
         "units": [
-          "canadian_heavy_infantry_africa_uk"
+          "archer_africa_uk",
+          "australian_light_infantry_africa_uk",
+          "canadian_heavy_infantry_africa_uk",
+          "gurkhas_africa_uk"
         ],
         "upgrades": [
+          "artillery_4_2_inch_heavy_mortar_uk",
+          "artillery_airburst_uk",
+          "artillery_artillery_saturation_uk",
+          "artillery_bl_5_5_heavy_artillery_uk",
+          "artillery_gurkhas_uk",
+          "artillery_perimeter_monitor_uk",
+          "artillery_pillage_uk",
+          "artillery_valour_uk",
+          "artillery_volunteer_infantry_uk",
+          "artillery_war_cry_uk",
+          "australian_defense_2pdr_at_gun_uk",
+          "australian_defense_archer_tank_destroyer_call_in_uk",
+          "australian_defense_australian_light_infantry_uk",
+          "australian_defense_bolster_defenses_uk",
+          "australian_defense_charged_creeping_barrage_off_map_uk",
+          "australian_defense_cwt_supply_truck_route_uk",
+          "australian_defense_defensive_tactics_uk",
+          "australian_defense_strengthen_economy_uk",
+          "australian_defense_tripwire_flares_uk",
+          "australian_defense_uk",
+          "australian_defense_vehicles_over_repair_uk",
           "british_canadian_vanguard",
           "british_canadian_vanguard_left_1a_fast_capture_uk",
           "british_canadian_vanguard_left_1b_spot_and_smoke_uk",
@@ -749,37 +715,7 @@
           "canadian_shock_pyrotechnics_aoe_cooldown_uk",
           "canadian_shock_pyrotechnics_uk",
           "canadian_shock_smoke_operation_uk",
-          "hoff_buff_attacking_spirit_uk"
-        ]
-      },
-      "commonwealth_defence": {
-        "units": [
-          "archer_africa_uk",
-          "australian_light_infantry_africa_uk",
-          "gurkhas_africa_uk"
-        ],
-        "upgrades": [
-          "artillery_4_2_inch_heavy_mortar_uk",
-          "artillery_airburst_uk",
-          "artillery_artillery_saturation_uk",
-          "artillery_bl_5_5_heavy_artillery_uk",
-          "artillery_gurkhas_uk",
-          "artillery_perimeter_monitor_uk",
-          "artillery_pillage_uk",
-          "artillery_valour_uk",
-          "artillery_volunteer_infantry_uk",
-          "artillery_war_cry_uk",
-          "australian_defense_2pdr_at_gun_uk",
-          "australian_defense_archer_tank_destroyer_call_in_uk",
-          "australian_defense_australian_light_infantry_uk",
-          "australian_defense_bolster_defenses_uk",
-          "australian_defense_charged_creeping_barrage_off_map_uk",
-          "australian_defense_cwt_supply_truck_route_uk",
-          "australian_defense_defensive_tactics_uk",
-          "australian_defense_strengthen_economy_uk",
-          "australian_defense_tripwire_flares_uk",
-          "australian_defense_uk",
-          "australian_defense_vehicles_over_repair_uk",
+          "hoff_buff_attacking_spirit_uk",
           "indian_artillery",
           "indian_artillery_buff_war_cry_uk"
         ]

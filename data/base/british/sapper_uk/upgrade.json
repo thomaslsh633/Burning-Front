@@ -22,11 +22,6 @@
     "munition": 75
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "british_canadian_vanguard_right_1_piats_uk"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

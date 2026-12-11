@@ -107,10 +107,7 @@
    },
    "fog": true,
    "requires": {
-    "rank": 1,
-    "upgrades": [
-     "brazilian_fire_support_us"
-    ]
+    "rank": 1
    }
   }
  },

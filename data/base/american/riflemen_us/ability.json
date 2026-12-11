@@ -22,7 +22,6 @@
    "fog": true,
    "requires": {
     "upgrades": [
-     "french_new_blood_us",
      "grenade_riflemen_us"
     ]
    }

@@ -15,13 +15,7 @@
     "max": 5
    },
    "spread_hex": 0,
-   "cooldown_turns": 1,
-   "requires": {
-    "upgrades": [
-     "panzerjager_kommand",
-     "panzerjager_kommand_grb_requisition_ak"
-    ]
-   }
+   "cooldown_turns": 1
   }
  }
 }

@@ -50,12 +50,7 @@
    "cost": {
     "munition": 35
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "special_services_rear_havoc_uk"
-    ]
-   }
+   "fog": true
   }
  }
 }

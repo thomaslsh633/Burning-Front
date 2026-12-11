@@ -8,12 +8,7 @@
     "min": 0,
     "max": 1
    },
-   "cooldown_turns": 1,
-   "requires": {
-    "upgrades": [
-     "special_services_buff_player_force_multiplier_uk"
-    ]
-   }
+   "cooldown_turns": 1
   },
   "barrage_81mm_mortar_smoke_uk": {
    "coh3_ref": "abilities/british/team_weapons/barrage_81mm_mortar_smoke_uk",
@@ -70,12 +65,7 @@
     "max": 4
    },
    "cooldown_turns": 12,
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "royal_engineers_vehicle_retrofits_uk"
-    ]
-   }
+   "fog": true
   },
   "smoke_barrage_humber_uk": {
    "coh3_ref": "abilities/british/vehicles/smoke_barrage_humber_uk",

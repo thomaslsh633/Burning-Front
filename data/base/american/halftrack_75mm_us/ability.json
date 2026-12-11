@@ -44,13 +44,7 @@
    },
    "spread_hex": 0,
    "cooldown_turns": 1,
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "brazilian_us",
-     "brazilian_fire_support_us"
-    ]
-   }
+   "fog": true
   }
  }
 }

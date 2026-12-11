@@ -7,11 +7,6 @@
     "munition": 50
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "breakthrough_right_1_assault_grenadiers_ger"
-    ]
-   },
    "limit": 1,
    "effects": [
     {
@@ -27,12 +22,6 @@
     "munition": 70
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "siegebreakers_firestorm_doctrine_ger",
-     "siegebreakers_ger"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

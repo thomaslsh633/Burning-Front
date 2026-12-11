@@ -293,6 +293,10 @@ export function convertVeterancy(rec, { vetIndex, vocab, scale }) {
   return { record: out, notes };
 }
 
+// Battlegroup upgrades never gate a weapon kit or a unit ability (2026-12-11, user): what enhances a unit is base; a
+// doctrine brings units only.
+const fromBattlegroup = ref => /\/battlegroups\//.test(ref ?? '');
+
 /** upgrade_bag → upgrade record; null when its effect is not in the data (written by hand later). */
 export function convertUpgrade(bag, { ref, weaponOfItem, scale }) {
   const notes = [];
@@ -302,13 +306,22 @@ export function convertUpgrade(bag, { ref, weaponOfItem, scale }) {
   const cost = Object.fromEntries(['manpower', 'munition', 'fuel'].map(k => [k, Math.round(bag.time_cost?.cost?.[k] || 0)]).filter(([, v]) => v));
   // only "must be present" player-upgrade conditions (mutually exclusive squad upgrades are is_present = False)
   // inside a required_any_in_list group the conditions are alternatives (any one is enough)
+  // a battlegroup upgrade is dropped; as one of an any-list's alternatives it meets that whole list
   const reqs = [], anyReqs = [];
-  const walk = (o, any) => { if (Array.isArray(o)) o.forEach(x => walk(x, any)); else if (o && typeof o === 'object') {
+  const walk = (o, group) => { if (Array.isArray(o)) o.forEach(x => walk(x, group)); else if (o && typeof o === 'object') {
     const t = o.template_reference?.value ?? '';
-    if (t.endsWith('required_player_upgrade') && isTrue(o.is_present)) { const u = last(o.upgrade_name?.instance_reference); const list = any ? anyReqs : reqs; if (u && !list.includes(u)) list.push(u); }
-    const anyHere = any || t.endsWith('required_any_in_list');
-    for (const v of Object.values(o)) walk(v, anyHere); } };
-  walk(bag.requirements || [], false);
+    if (t.endsWith('required_player_upgrade') && isTrue(o.is_present)) {
+      const r = o.upgrade_name?.instance_reference, u = last(r);
+      if (fromBattlegroup(r)) { if (group) group.met = true; } else if (u) (group ?? reqs).push(u);
+    }
+    if (!group && t.endsWith('required_any_in_list')) {
+      const g = []; for (const v of Object.values(o)) walk(v, g);
+      if (!g.met) anyReqs.push(...g);
+      return;
+    }
+    for (const v of Object.values(o)) walk(v, group); } };
+  walk(bag.requirements || [], null);
+  for (const l of [reqs, anyReqs]) l.splice(0, l.length, ...new Set(l));
   return { record: { coh3_ref: ref, scope: bag.owner_type === 'player' ? 'player' : 'unit', cost, build_turns: turnsOf(bag.time_cost?.time_seconds, scale),
     ...(reqs.length || anyReqs.length ? { requires: { ...(reqs.length ? { upgrades: reqs } : {}), ...(anyReqs.length ? { any_upgrades: anyReqs } : {}) } } : {}), ...(bag.local_max_limit ? { limit: Math.round(bag.local_max_limit) } : {}),
     effects: [{ type: 'add_weapon', weapon }] }, notes };
@@ -321,7 +334,7 @@ function usage(bag, notes) {
   const requires = {};
   for (const r of bag.requirements || []) {
     const q = r.required || {}, t = last(q.template_reference?.value?.replace(/\\/g, '/') ?? '');
-    if (t === 'required_player_upgrade' && isTrue(q.is_present)) (requires.upgrades ??= []).push(last(q.upgrade_name?.instance_reference));
+    if (t === 'required_player_upgrade' && isTrue(q.is_present)) { if (!fromBattlegroup(q.upgrade_name?.instance_reference)) (requires.upgrades ??= []).push(last(q.upgrade_name?.instance_reference)); }
     else if (t === 'required_squad_upgrade' && isTrue(q.is_present)) (requires.squad_upgrades ??= []).push(last(q.upgrade_name?.instance_reference));
     else if (t === 'required_squad_veterancy') requires.rank = q.veterancy_rank ?? 1;
     else if (t && !['required_not'].includes(t)) notes.push(`requirement ${t} not modelled (treated as met)`);

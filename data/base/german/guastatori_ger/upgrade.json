@@ -7,11 +7,6 @@
     "munition": 75
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "defense_left_1_fortress_pioneers_ger"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

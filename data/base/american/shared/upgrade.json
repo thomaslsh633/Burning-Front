@@ -108,11 +108,6 @@
     "munition": 90
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "infantry_right_1b_m1919a6_us"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

@@ -14584,13 +14584,7 @@
        "max": 5
       },
       "spread_hex": 0,
-      "cooldown_turns": 1,
-      "requires": {
-       "upgrades": [
-        "panzerjager_kommand",
-        "panzerjager_kommand_grb_requisition_ak"
-       ]
-      }
+      "cooldown_turns": 1
      },
      "barrage_mortar_halftrack_250_ak": {
       "coh3_ref": "abilities/afrika_korps/vehicles/barrage_mortar_halftrack_250_ak",
@@ -14923,9 +14917,6 @@
        "squad_upgrades": [
         "tank_buster_package_panzerjager_ak"
        ],
-       "upgrades": [
-        "panzerjager_kommand"
-       ],
        "rank": 1
       }
      },
@@ -14969,13 +14960,7 @@
       "cost": {
        "munition": 45
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "italian_airborne_ak",
-        "italian_airborne_desperate_antitank_tactics_ak"
-       ]
-      }
+      "fog": true
      }
     }
    },
@@ -33220,12 +33205,6 @@
        "munition": 70
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "french_us",
-        "french_old_guard_us"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -33241,12 +33220,6 @@
        "munition": 80
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "french_us",
-        "french_new_blood_us"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -33363,11 +33336,6 @@
        "munition": 90
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "infantry_right_1b_m1919a6_us"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -33557,13 +33525,7 @@
       },
       "spread_hex": 0,
       "cooldown_turns": 1,
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "brazilian_us",
-        "brazilian_fire_support_us"
-       ]
-      }
+      "fog": true
      },
      "barrage_81mm_mortar_us": {
       "coh3_ref": "abilities/american/team_weapons/barrage_81mm_mortar_us",
@@ -33674,10 +33636,7 @@
       },
       "fog": true,
       "requires": {
-       "rank": 1,
-       "upgrades": [
-        "brazilian_fire_support_us"
-       ]
+       "rank": 1
       }
      },
      "barrage_81mm_mortar_pit_us": {
@@ -33787,10 +33746,7 @@
       },
       "fog": true,
       "requires": {
-       "rank": 1,
-       "upgrades": [
-        "brazilian_fire_support_us"
-       ]
+       "rank": 1
       }
      },
      "grenade_paratrooper_us": {
@@ -34018,13 +33974,7 @@
       "cost": {
        "munition": 40
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "brazilian_us",
-        "brazilian_fire_support_us"
-       ]
-      }
+      "fog": true
      },
      "grenade_ranger_us": {
       "coh3_ref": "abilities/american/infantry/grenade_ranger_us",
@@ -34069,7 +34019,6 @@
       "fog": true,
       "requires": {
        "upgrades": [
-        "french_new_blood_us",
         "grenade_riflemen_us"
        ]
       }
@@ -57971,12 +57920,6 @@
        "munition": 90
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "royal_engineers_uk",
-        "royal_engineers_engineer_specialization_uk"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -58007,11 +57950,6 @@
        "munition": 75
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "british_canadian_vanguard_right_1_piats_uk"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -58399,9 +58337,6 @@
       "cooldown_turns": 9,
       "fog": true,
       "requires": {
-       "upgrades": [
-        "polish_cavalry_uk"
-       ],
        "squad_upgrades": [
         "vehicle_tulips_africa_uk"
        ]
@@ -58899,12 +58834,7 @@
       "cost": {
        "munition": 35
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "special_services_rear_havoc_uk"
-       ]
-      }
+      "fog": true
      },
      "special_services_target_gunner_infantry_uk": {
       "coh3_ref": "abilities/british/infantry/special_services_target_gunner_infantry_uk",
@@ -58950,9 +58880,6 @@
       "cooldown_turns": 9,
       "fog": true,
       "requires": {
-       "upgrades": [
-        "polish_cavalry_uk"
-       ],
        "squad_upgrades": [
         "vehicle_tulips_africa_uk"
        ]
@@ -59079,12 +59006,7 @@
        "max": 4
       },
       "cooldown_turns": 12,
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "royal_engineers_vehicle_retrofits_uk"
-       ]
-      }
+      "fog": true
      },
      "concealing_smoke_commando_uk": {
       "coh3_ref": "abilities/british/infantry/concealing_smoke_commando_uk",
@@ -59145,12 +59067,7 @@
        "min": 0,
        "max": 1
       },
-      "cooldown_turns": 1,
-      "requires": {
-       "upgrades": [
-        "special_services_buff_player_force_multiplier_uk"
-       ]
-      }
+      "cooldown_turns": 1
      },
      "barrage_81mm_mortar_smoke_uk": {
       "coh3_ref": "abilities/british/team_weapons/barrage_81mm_mortar_smoke_uk",
@@ -59207,12 +59124,7 @@
        "max": 4
       },
       "cooldown_turns": 12,
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "royal_engineers_vehicle_retrofits_uk"
-       ]
-      }
+      "fog": true
      },
      "smoke_barrage_humber_uk": {
       "coh3_ref": "abilities/british/vehicles/smoke_barrage_humber_uk",
@@ -79396,11 +79308,6 @@
        "munition": 75
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "defense_left_1_fortress_pioneers_ger"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -79491,11 +79398,6 @@
        "munition": 120
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "defense_left_1_fortress_pioneers_ger"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -79511,11 +79413,6 @@
        "munition": 50
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "breakthrough_right_1_assault_grenadiers_ger"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -79531,12 +79428,6 @@
        "munition": 70
       },
       "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "siegebreakers_firestorm_doctrine_ger",
-        "siegebreakers_ger"
-       ]
-      },
       "limit": 1,
       "effects": [
        {
@@ -79797,13 +79688,7 @@
       "cost": {
        "munition": 35
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "siegebreakers_ger",
-        "siegebreakers_clearing_gear_ger"
-       ]
-      }
+      "fog": true
      },
      "barrage_81mm_mortar_ger": {
       "coh3_ref": "abilities/german/team_weapons/barrage_81mm_mortar_ger",
@@ -79980,13 +79865,7 @@
       "cost": {
        "munition": 30
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "siegebreakers_ger",
-        "siegebreakers_clearing_gear_ger"
-       ]
-      }
+      "fog": true
      },
      "last_stand_panzerfaust_global_ger": {
       "coh3_ref": "abilities/german/battlegroups/last_stand/last_stand_panzerfaust_global_ger",
@@ -80007,12 +79886,7 @@
       "cost": {
        "munition": 30
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "last_stand_volkssturm_training_completed"
-       ]
-      }
+      "fog": true
      },
      "satchel_charge_pioneer_ger": {
       "coh3_ref": "abilities/german/infantry/satchel_charge_pioneer_ger",
@@ -80038,13 +79912,7 @@
       "cost": {
        "munition": 45
       },
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "siegebreakers_ger",
-        "siegebreakers_clearing_gear_ger"
-       ]
-      }
+      "fog": true
      },
      "barrage_howitzer_coordinated_obice_210_ger": {
       "coh3_ref": "abilities/german/team_weapons/barrage_howitzer_coordinated_obice_210_ger",
@@ -80399,13 +80267,7 @@
        "max": 3
       },
       "cooldown_turns": 18,
-      "fog": true,
-      "requires": {
-       "upgrades": [
-        "siegebreakers_ger",
-        "siegebreakers_clearing_gear_ger"
-       ]
-      }
+      "fog": true
      },
      "barrage_smoke_81mm_mortar_bunker_ger": {
       "coh3_ref": "abilities/german/team_weapons/barrage_smoke_81mm_mortar_bunker_ger",
@@ -80429,11 +80291,6 @@
       "cooldown_turns": 12,
       "cost": {
        "munition": 25
-      },
-      "requires": {
-       "upgrades": [
-        "mechanized_left_1a_raid_package"
-       ]
       }
      }
     }

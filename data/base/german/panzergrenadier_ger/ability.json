@@ -32,13 +32,7 @@
     "max": 3
    },
    "cooldown_turns": 18,
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "siegebreakers_ger",
-     "siegebreakers_clearing_gear_ger"
-    ]
-   }
+   "fog": true
   }
  }
 }

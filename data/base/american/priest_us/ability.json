@@ -76,13 +76,7 @@
    "cost": {
     "munition": 40
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "brazilian_us",
-     "brazilian_fire_support_us"
-    ]
-   }
+   "fog": true
   }
  },
  "smoke": {

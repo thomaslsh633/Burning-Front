@@ -22,12 +22,6 @@
     "munition": 90
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "royal_engineers_uk",
-     "royal_engineers_engineer_specialization_uk"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

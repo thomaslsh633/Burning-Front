@@ -31,7 +31,7 @@ export const UNLOCKS = ['base', 'doctrine', 'research'];
  * Where: what a mapped CoH3 building spawns is made there; non-tank support vehicles in the race's Tier 2 building; the HQ
  * makes only base engineers and recon it spawns in CoH3, no elite squads (mid-game engineers go to tier buildings); every
  * other unit joins a tier building — of its CoH3 tier tag (capped at T3) if it has one, then the most similar. Squads
- * reached only by conversion are not produced.
+ * reached only by conversion, and the targets of `upgrade_only` conversions, are not produced.
  * How unlocked: doctrine — CoH3 battlegroup units (only called in, only on coh3stats, or a battlegroup upgrade unlocks their
  * production; not heroes) and targets of doctrine-unlocked conversions; research — targets of research conversions, and
  * for units no CoH3 building makes: heroes, heavy armour, pricier variants of a squad the race already produces; base — the
@@ -60,7 +60,8 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
     const hqOk = (u, b) => isHqUnit(u) && !u.tags.includes('elite_infantry') && !fixedUnlock(u) && b === f?.slots.hq;
     const spawned = u => u.producers.filter(b => home[b] && (out[home[b]][b].slot !== 'hq' || hqOk(u, b)));
     const produced = r.units.filter(u => spawned(u).length);
-    const todo = r.units.filter(u => !SKIP(u) && (u.gate?.unlock !== 'campaign' || unlock[u.id]) && (candidates.length || spawned(u).length));   // campaign-only: out unless pinned
+    const todo = r.units.filter(u => !SKIP(u) && (u.gate?.unlock !== 'campaign' || unlock[u.id]) && !(convTo[u.id]?.upgrade_only && !place[u.id])   // campaign-only: out unless pinned; upgrade-only conversion targets: never produced
+      && (candidates.length || spawned(u).length));
     for (const u of todo.filter(x => spawned(x).length)) {   // first what CoH3 buildings spawn, then the rest by resemblance
       const support = isSupportVehicle(u) && f?.tier2;
       for (const b of place[u.id] ? [place[u.id]] : support ? [f.tier2] : spawned(u)) put(b, fixedUnlock(u) ?? 'base', u.id);

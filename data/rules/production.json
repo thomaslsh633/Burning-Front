@@ -28,13 +28,10 @@
             "riflemen_us"
           ],
           "doctrine": [
-            "artillery_observers_us",
-            "assault_engineer_us",
+            "hmg_30cal_paradrop_us",
             "infantry_assault_bazooka_team_us",
             "infantry_assault_riflemen_us",
             "paratrooper_us",
-            "pathfinder_us",
-            "ranger_us",
             "ssb_sniper_africa_us",
             "ssf_commandos_us"
           ],
@@ -62,8 +59,6 @@
             "truck_4x4_us"
           ],
           "doctrine": [
-            "halftrack_assault_us",
-            "hmg_30cal_paradrop_us",
             "m29_weasal_us"
           ],
           "research": [],
@@ -155,8 +150,7 @@
             "coastal_reserves_ger",
             "fallschirmjagers_ger",
             "fallschirmpioneers_ger",
-            "guastatori_ger",
-            "sturmpioneer_ger"
+            "guastatori_ger"
           ],
           "research": [],
           "build": {
@@ -179,7 +173,6 @@
             "truck_2_5_medical_ger"
           ],
           "doctrine": [
-            "halftrack_flame_ger",
             "truck_2_5_cargo_ger",
             "truck_2_5_fuel_ger",
             "truck_2_5_ger",
@@ -490,7 +483,6 @@
   },
   "place": {
     "m29_weasal_us": "weapon_support_center_us",
-    "halftrack_flame_ger": "support_armory_ger",
     "halftrack_250_ak": "hq_ak",
     "hmg_vickers_africa_uk": "hq_africa_uk",
     "halftrack_251_stuka_ak": "heavy_weapon_kompanie_ak",

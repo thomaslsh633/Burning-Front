@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — upgrades are base, four doctrines per faction (2026-12-11)
+- Unit upgrades CoH3 tied to battlegroups are now open to everyone from the start: conversions (Riflemen → Rangers,
+  M1919 → M2HB, Pioneers → Sturmpioneers, Tiger → Tiger Ace …), weapon kits and unit abilities. Rangers, Pathfinders and
+  the other conversion results are made only by upgrading, never built.
+- Four doctrines per faction: US Heavy Weapons removed; Siege joins Wehrmacht Mechanized, Subterfuge joins Afrikakorps
+  Armoured, Canadian Shock joins Commonwealth Defence.
+
 ## rewrite — five doctrines per faction (2026-12-11)
 - Each faction now picks from five doctrines (was 8–9): related CoH3 battlegroups are merged, so a doctrine brings all
   their units and abilities. See SPEC for the list.

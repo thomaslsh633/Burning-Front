@@ -292,9 +292,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   back); a crew's gun is not healed (vehicles are repaired, §7 Repair).
 - Conversion (2026-11-26, replaces v208): CoH3 field conversions to another blueprint (`data/rules/conversions.json`), anywhere,
   out of combat (not engaged), for the listed cost and the unit's action; in place, keeping id, hex, facing and veterancy;
-  each member keeps its HP share (dead men stay dead, new members start at the unit's share). Battlegroup-tied conversions
-  are doctrine-unlocked (e.g. Riflemen → Rangers: advanced infantry, M1919 → M2HB: heavy weapons), the global M4A1 → M4A1(76)
-  is research-unlocked; neither is built yet, so those are refused. Weapon upgrades on the
+  each member keeps its HP share (dead men stay dead, new members start at the unit's share). CoH3's battlegroup-tied
+  conversions (Riflemen → Rangers, M1919 → M2HB …) are base and their targets upgrade-only (2026-12-11, user); the global
+  M4A1 → M4A1(76) is research-unlocked. Weapon upgrades on the
   same blueprint (221 Panzerbüchse 41 and radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.
   Squads reached only by conversion are not produced by buildings.
 - Weapon kits (2026-11-28): a squad buys an upgrade from its CoH3 upgrade list (cost, limit per squad, its action; also
@@ -424,7 +424,7 @@ Confirmed 2026-11-25 (rewrite):
   (doctrine / battlegroup units, restored v214 units) join a tier building — of their CoH3 tier tag when they have one, the
   most similar one otherwise. Doctrine-unlocked: CoH3 battlegroup units (only called in by an ability, only listed on
   coh3stats, or a CoH3 building makes them only once a battlegroup is picked: the squad's production requirement names a
-  battlegroup upgrade, e.g. Easy 8, Panther, Churchill; 2026-12-11) and targets of doctrine conversions. Squads only a CoH3
+  battlegroup upgrade, e.g. Easy 8, Panther, Churchill; 2026-12-11). Squads only a CoH3
   campaign company unlocks are left out (M5 Stuart, Stuart "Blade"); the British 2-pounder is kept by hand (`unlock`). Research-unlocked: heroes, heavy armour and pricier variants that no CoH3
   building makes, and targets of research conversions. Everything else is base.
   Non-tank support vehicles (trucks, ambulances, medical and recovery vehicles) are produced in the faction's Tier 2 building.
@@ -434,17 +434,21 @@ Confirmed 2026-11-25 (rewrite):
   weapon kits require (CoH3 cost and time, e.g. US Riflemen grenades 100 MP / 10 fuel, 3 turns), and the building's research
   units (half the unit's price, 2 turns; data/balance/economy.json). A researched unit is produced there and opens the
   conversions to it.
-- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): five per faction (2026-12-11, user:
+- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): four per faction (2026-12-11, user:
   fewer choices), each made of one or more CoH3 battlegroups (`merge`), one theme each — infantry, mechanized, airborne,
   anchor (holds a line: anti-tank, artillery, defences), roamer (mobile flanking and raids), special operations:
-  US Infantry, Airborne, Mechanized (Armored + the Priests), Heavy Weapons, Special Operations; Wehrmacht Mechanized
-  (+ Breakthrough), Blocking Force (+ Defense), Coastal (+ Last Stand), Luftwaffe (+ Fallschirmjäger and
-  Fallschirmpioniere, no longer base), Siege (Siegebreakers + Terror); Afrikakorps Armoured (Armored Support + Elite Forces
-  + Panzerjäger Kommand), Italian Combined Arms (+ the L6/40s), Italian Infantry (+ Kriegsmarine), Italian Airborne,
-  Subterfuge; British Armoured (+ Royal Engineers, without the captured German vehicles), Canadian Shock (+ Canadian
-  Vanguard), Commonwealth Defence (Australian Defense + Indian Artillery), Polish Cavalry, Special Services (+ Air and Sea).
-  The US French, Brazilian and Partisans battlegroups are gone with their squads (abilities they gated, e.g. the Priest
-  airburst barrage, stay locked). A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
+  US Infantry, Airborne, Mechanized (Armored + the Priests), Special Operations; Wehrmacht Mechanized (+ Breakthrough,
+  Siegebreakers, Terror), Blocking Force (+ Defense), Coastal (+ Last Stand), Luftwaffe (+ Fallschirmjäger and
+  Fallschirmpioniere, no longer base); Afrikakorps Armoured (Armored Support + Elite Forces + Panzerjäger Kommand +
+  Subterfuge), Italian Combined Arms (+ the L6/40s), Italian Infantry (+ Kriegsmarine), Italian Airborne; British
+  Armoured (+ Royal Engineers, without the captured German vehicles), Commonwealth Defence (Australian Defense + Indian
+  Artillery + Canadian Shock + Canadian Vanguard), Polish Cavalry, Special Services (+ Air and Sea). The US French,
+  Brazilian and Partisans battlegroups are gone with their squads, US Heavy Weapons is gone.
+  A doctrine brings units only (2026-12-11, user): what enhances or transforms a unit is base — CoH3 battlegroup
+  conversions (Riflemen → Rangers, M1919 → M2HB, Pioneers → Sturmpioneers, Tiger → Tiger Ace …) need no doctrine and
+  their targets are upgrade-only (`upgrade_only` in conversions.json: never produced); the importer drops battlegroup
+  requirements from weapon kits and unit abilities (Grenadier flamethrower, Riflemen M1919A6, Priest airburst …).
+  A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
   tier building), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. No command
   points and no battlegroup tree: the whole battlegroup opens (recommended values). A unit CoH3 names in two battlegroups
   comes with either; a squad's production requirement names its battlegroup first, then the battlegroup whose

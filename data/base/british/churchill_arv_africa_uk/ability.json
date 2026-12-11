@@ -9,12 +9,7 @@
     "max": 4
    },
    "cooldown_turns": 12,
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "royal_engineers_vehicle_retrofits_uk"
-    ]
-   }
+   "fog": true
   }
  }
 }

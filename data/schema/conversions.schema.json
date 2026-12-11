@@ -13,6 +13,7 @@
           "cost": { "type": "object", "propertyVocab": "resource", "additionalProperties": { "type": "integer", "minimum": 0 } },
           "unlock": { "enum": ["base", "doctrine", "research"] },
           "doctrine": { "type": "string" },
+          "upgrade_only": { "type": "boolean" },
           "global": { "type": "boolean" }
         },
         "additionalProperties": false,

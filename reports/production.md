@@ -19,13 +19,10 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Captain Retinue ✓ | `captain_us` | Base |
 | M1 Mortar Team ✓ | `mortar_81mm_us` | Base |
 | Riflemen Squad ✓ | `riflemen_us` | Base |
-| Artillery Observer Squad ✓ | `artillery_observers_us` | Doctrine |
-| Assault Engineer Squad ✓ | `assault_engineer_us` | Doctrine |
+| M1919 Machine Gun Team ✓ | `hmg_30cal_paradrop_us` | Doctrine |
 | — ✓ | `infantry_assault_bazooka_team_us` | Doctrine |
 | — ✓ | `infantry_assault_riflemen_us` | Doctrine |
 | Paratrooper Squad ✓ | `paratrooper_us` | Doctrine |
-| Pathfinder Squad ✓ | `pathfinder_us` | Doctrine |
-| Ranger Squad ✓ | `ranger_us` | Doctrine |
 | SSB Sniper ✓ | `ssb_sniper_africa_us` | Doctrine |
 | SSF Commando Squad ✓ | `ssf_commandos_us` | Doctrine |
 | Major George Russo ✓ | `captain_torch` | Research |
@@ -42,8 +39,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M31 Recovery Vehicle ✓ | `recovery_vehicle_us` | Base |
 | Sniper ✓ | `sniper_us` | Base |
 | 1⁄4-ton 4x4 Truck ✓ | `truck_4x4_us` | Base |
-| M3 Assault Carrier ✓ | `halftrack_assault_us` | Doctrine |
-| M1919 Machine Gun Team ✓ | `hmg_30cal_paradrop_us` | Doctrine |
 | M29 Weasel Recon Vehicle ✓ | `m29_weasal_us` | Doctrine |
 
 ### T2B — `motor_pool_us`
@@ -78,12 +73,12 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | 75 mun | Base |
 | M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | 75 mun | Base |
 | M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | 50 mun | Base |
-| M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Doctrine (heavy_weapons) |
-| M1919 Machine Gun Team ✓ (`hmg_30cal_us`) | M2HB .50cal Machine Gun Team ✓ (`hmg_50cal_us`) | 60 mun | Doctrine (heavy_weapons) |
-| Riflemen Squad ✓ (`riflemen_us`) | Ranger Squad ✓ (`ranger_us`) | 175 MP | Doctrine (advanced_infantry) |
-| Engineer Squad ✓ (`engineer_us`) | Assault Engineer Squad ✓ (`assault_engineer_us`) | 80 MP | Doctrine (armored) |
-| Scout Squad ✓ (`scout_us`) | Pathfinder Squad ✓ (`pathfinder_us`) | free | Doctrine (airborne), global |
-| Scout Squad ✓ (`scout_us`) | Artillery Observer Squad ✓ (`artillery_observers_us`) | free | Doctrine (advanced_infantry), global |
+| M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Base |
+| M1919 Machine Gun Team ✓ (`hmg_30cal_us`) | M2HB .50cal Machine Gun Team ✓ (`hmg_50cal_us`) | 60 mun | Base |
+| Riflemen Squad ✓ (`riflemen_us`) | Ranger Squad ✓ (`ranger_us`) | 175 MP | Base |
+| Engineer Squad ✓ (`engineer_us`) | Assault Engineer Squad ✓ (`assault_engineer_us`) | 80 MP | Base |
+| Scout Squad ✓ (`scout_us`) | Pathfinder Squad ✓ (`pathfinder_us`) | free | Base, global |
+| Scout Squad ✓ (`scout_us`) | Artillery Observer Squad ✓ (`artillery_observers_us`) | free | Base, global |
 | M4A1 Sherman Medium Tank ✓ (`sherman_us`) | M4A1(76) Sherman Medium Tank ✓ (`sherman_76mm_us`) | 150 MP + 30 fuel | Research, global |
 
 ## german
@@ -109,7 +104,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Fallschirmjäger Squad ✓ | `fallschirmjagers_ger` | Doctrine |
 | Fallschirmpioneer Squad ✓ | `fallschirmpioneers_ger` | Doctrine |
 | Guastatori Squad ✓ | `guastatori_ger` | Doctrine |
-| Sturmpioneer Squad ✓ | `sturmpioneer_ger` | Doctrine |
 
 ### T2A — `support_armory_ger` (Tier 2: support vehicles)
 
@@ -122,7 +116,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `recovery_vehicle_ger` | Base |
 | StuG III G Assault Gun ✓ | `stug_iii_ger` | Base |
 | — ✓ | `truck_2_5_medical_ger` | Base |
-| 251/16 Flammpanzerwagen ✓ | `halftrack_flame_ger` | Doctrine |
 | 2.5-tonne Cargo Truck ✓ | `truck_2_5_cargo_ger` | Doctrine |
 | — ✓ | `truck_2_5_fuel_ger` | Doctrine |
 | 2.5-tonne Utility Truck ✓ | `truck_2_5_ger` | Doctrine |
@@ -162,8 +155,8 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- | --- |
 | 251 Medium Carrier ✓ (`halftrack_ger`) | Stummel Half-track ✓ (`halftrack_stummel_ger`) | 60 mun | Base |
 | 251 Medium Carrier ✓ (`halftrack_ger`) | Medical Half-track ✓ (`halftrack_medical_ger`) | 60 mun | Base |
-| 251 Medium Carrier ✓ (`halftrack_ger`) | 251/16 Flammpanzerwagen ✓ (`halftrack_flame_ger`) | 75 mun | Doctrine (siege) |
-| Pioneer Squad ✓ (`pioneer_ger`) | Sturmpioneer Squad ✓ (`sturmpioneer_ger`) | 75 MP | Doctrine (last_stand) |
+| 251 Medium Carrier ✓ (`halftrack_ger`) | 251/16 Flammpanzerwagen ✓ (`halftrack_flame_ger`) | 75 mun | Base |
+| Pioneer Squad ✓ (`pioneer_ger`) | Sturmpioneer Squad ✓ (`sturmpioneer_ger`) | 75 MP | Base |
 
 ## afrika_korps
 
@@ -234,9 +227,9 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- | --- |
 | 250 Light Carrier ✓ (`halftrack_250_ak`) | 250/9 Armored Half-track ✓ (`halftrack_250_20mm_ak`) | 15 fuel | Base |
 | 250 Light Carrier ✓ (`halftrack_250_ak`) | Mortar Half-track ✓ (`halftrack_250_mortar_ak`) | 60 mun | Base |
-| 250 Light Carrier ✓ (`halftrack_250_ak`) | 250/3 Funkpanzerwagen ✓ (`halftrack_250_vampire_ak`) | free | Doctrine (battlefield_espionage) |
+| 250 Light Carrier ✓ (`halftrack_250_ak`) | 250/3 Funkpanzerwagen ✓ (`halftrack_250_vampire_ak`) | free | Base |
 | 2.5-tonne Utility Truck ✓ (`truck_2_5_ak`) | 2.5-tonne Medical Truck ✓ (`truck_2_5_medical_ak`) | 50 mun | Base |
-| Tiger Heavy Tank ✓ (`tiger_ak`) | Tiger Ace Heavy Tank ✓ (`tiger_ace_ak`) | free | Doctrine (elite_troops) |
+| Tiger Heavy Tank ✓ (`tiger_ak`) | Tiger Ace Heavy Tank ✓ (`tiger_ace_ak`) | free | Base |
 
 ## british
 

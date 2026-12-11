@@ -7,12 +7,6 @@
     "munition": 70
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "french_us",
-     "french_old_guard_us"
-    ]
-   },
    "limit": 1,
    "effects": [
     {
@@ -28,12 +22,6 @@
     "munition": 80
    },
    "build_turns": 3,
-   "requires": {
-    "upgrades": [
-     "french_us",
-     "french_new_blood_us"
-    ]
-   },
    "limit": 1,
    "effects": [
     {

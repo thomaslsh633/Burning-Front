@@ -1,5 +1,5 @@
 {
-  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (CoH3 battlegroup-tied; `doctrine` names the CoH3 battlegroup), research (e.g. the global Tank Depot upgrade); doctrines and research are not built yet, so those are refused. global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II \u2192 III: 45 munitions as in the CoH3 data (2026-11-28). Weapon upgrades on the same blueprint (221 Panzerb\u00fcchse 41, 221 radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.",
+  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (`doctrine` names the CoH3 battlegroup; none since 2026-12-11), research (e.g. the global Tank Depot upgrade). upgrade_only: the target is reached only by this conversion, never produced (2026-12-11, user: what enhances or transforms a unit is base, not a doctrine — Rangers, Assault Engineers, Pathfinders, Artillery Observers, assault half-track, M2HB, Sturmpioneers, flame half-track, Vampire, Tiger Ace, LRDG 2-pounder). global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II \u2192 III: 45 munitions as in the CoH3 data (2026-11-28). Weapon upgrades on the same blueprint (221 Panzerb\u00fcchse 41, 221 radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.",
   "conversions": [
     {
       "from": "halftrack_ger",
@@ -21,8 +21,7 @@
       "cost": {
         "munition": 75
       },
-      "unlock": "doctrine",
-      "doctrine": "siege"
+      "upgrade_only": true
     },
     {
       "from": "pioneer_ger",
@@ -30,8 +29,7 @@
       "cost": {
         "manpower": 75
       },
-      "unlock": "doctrine",
-      "doctrine": "last_stand"
+      "upgrade_only": true
     },
     {
       "from": "halftrack_us",
@@ -58,8 +56,7 @@
       "from": "halftrack_us",
       "to": "halftrack_assault_us",
       "cost": {},
-      "unlock": "doctrine",
-      "doctrine": "heavy_weapons"
+      "upgrade_only": true
     },
     {
       "from": "hmg_30cal_us",
@@ -67,8 +64,7 @@
       "cost": {
         "munition": 60
       },
-      "unlock": "doctrine",
-      "doctrine": "heavy_weapons"
+      "upgrade_only": true
     },
     {
       "from": "riflemen_us",
@@ -76,8 +72,7 @@
       "cost": {
         "manpower": 175
       },
-      "unlock": "doctrine",
-      "doctrine": "advanced_infantry"
+      "upgrade_only": true
     },
     {
       "from": "engineer_us",
@@ -85,24 +80,21 @@
       "cost": {
         "manpower": 80
       },
-      "unlock": "doctrine",
-      "doctrine": "armored"
+      "upgrade_only": true
     },
     {
       "from": "scout_us",
       "to": "pathfinder_us",
       "cost": {},
       "global": true,
-      "unlock": "doctrine",
-      "doctrine": "airborne"
+      "upgrade_only": true
     },
     {
       "from": "scout_us",
       "to": "artillery_observers_us",
       "cost": {},
       "global": true,
-      "unlock": "doctrine",
-      "doctrine": "advanced_infantry"
+      "upgrade_only": true
     },
     {
       "from": "sherman_us",
@@ -132,8 +124,7 @@
       "from": "halftrack_250_ak",
       "to": "halftrack_250_vampire_ak",
       "cost": {},
-      "unlock": "doctrine",
-      "doctrine": "battlefield_espionage"
+      "upgrade_only": true
     },
     {
       "from": "truck_2_5_ak",
@@ -146,8 +137,7 @@
       "from": "tiger_ak",
       "to": "tiger_ace_ak",
       "cost": {},
-      "unlock": "doctrine",
-      "doctrine": "elite_troops"
+      "upgrade_only": true
     },
     {
       "from": "crusader_africa_uk",
@@ -176,8 +166,7 @@
       "cost": {
         "munition": 30
       },
-      "unlock": "doctrine",
-      "doctrine": "special_missions"
+      "upgrade_only": true
     }
   ]
 }

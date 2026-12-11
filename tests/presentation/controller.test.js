@@ -84,13 +84,16 @@ test('production: tap an own tier building, pick a unit, tap a free hex beside i
   assert.equal(ctl.ui().mode, null);
 });
 
-test('conversions: listed for the selected unit; a doctrine one is shown locked', () => {
-  const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_30cal_us', pos: H(6, 6) }]);
+test('conversions: listed for the selected unit; a research one is shown locked, a former battlegroup one is not', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'hmg_30cal_us', pos: H(6, 6) }, { team: 'blue', sbps: 'sherman_us', pos: H(8, 6) }]);
   const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
-  ctl.onIntent({ type: 'tapHex', ...H(6, 6) });
-  const conv = ctl.actions().filter(a => a.id.startsWith('convert:'));
-  assert.deepEqual(conv.map(a => [a.id, a.disabled]), [['convert:hmg_50cal_us', true]]);
-  assert.match(conv[0].label, /needs_doctrine/);
+  const convs = hex => { ctl.onIntent({ type: 'tapHex', ...hex }); return ctl.actions().filter(a => a.id.startsWith('convert:')); };
+  const mg = convs(H(6, 6));
+  assert.deepEqual(mg.map(a => a.id), ['convert:hmg_50cal_us']);
+  assert.doesNotMatch(mg[0].label, /needs_doctrine/);
+  const tank = convs(H(8, 6));
+  assert.deepEqual(tank.map(a => [a.id, a.disabled]), [['convert:sherman_76mm_us', true]]);
+  assert.match(tank[0].label, /needs_research/);
 });
 
 test('upgrades: listed for the selected unit, locked without the unlock', () => {

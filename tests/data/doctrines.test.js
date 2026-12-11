@@ -12,3 +12,12 @@ test('each faction offers 4 to 6 doctrines; every doctrine-unlocked squad belong
     for (const b of Object.values(rules.production.factions[f].buildings)) for (const id of b.doctrine) assert.ok(inDoc.has(id), `${f}: ${id} in no doctrine`);
   }
 });
+
+test('a doctrine brings units only: no conversion is doctrine-locked; upgrade-only targets are never produced', () => {
+  const { rules } = gameData();
+  const produced = JSON.stringify(rules.production.factions);
+  for (const c of rules.conversions.conversions) {
+    assert.notEqual(c.unlock, 'doctrine', `${c.from} → ${c.to}`);
+    if (c.upgrade_only) assert.ok(!produced.includes(`"${c.to}"`), `${c.to} produced`);
+  }
+});

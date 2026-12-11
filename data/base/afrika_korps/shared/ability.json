@@ -57,13 +57,7 @@
    "cost": {
     "munition": 45
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "italian_airborne_ak",
-     "italian_airborne_desperate_antitank_tactics_ak"
-    ]
-   }
+   "fog": true
   }
  }
 }

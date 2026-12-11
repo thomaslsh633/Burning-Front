@@ -131,13 +131,7 @@
    "cost": {
     "munition": 30
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "siegebreakers_ger",
-     "siegebreakers_clearing_gear_ger"
-    ]
-   }
+   "fog": true
   },
   "last_stand_panzerfaust_global_ger": {
    "coh3_ref": "abilities/german/battlegroups/last_stand/last_stand_panzerfaust_global_ger",
@@ -158,12 +152,7 @@
    "cost": {
     "munition": 30
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "last_stand_volkssturm_training_completed"
-    ]
-   }
+   "fog": true
   },
   "satchel_charge_pioneer_ger": {
    "coh3_ref": "abilities/german/infantry/satchel_charge_pioneer_ger",
@@ -189,13 +178,7 @@
    "cost": {
     "munition": 45
    },
-   "fog": true,
-   "requires": {
-    "upgrades": [
-     "siegebreakers_ger",
-     "siegebreakers_clearing_gear_ger"
-    ]
-   }
+   "fog": true
   },
   "barrage_howitzer_coordinated_obice_210_ger": {
    "coh3_ref": "abilities/german/team_weapons/barrage_howitzer_coordinated_obice_210_ger",
@@ -281,11 +264,6 @@
    "cooldown_turns": 12,
    "cost": {
     "munition": 25
-   },
-   "requires": {
-    "upgrades": [
-     "mechanized_left_1a_raid_package"
-    ]
    }
   }
  }

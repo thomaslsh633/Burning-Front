@@ -23,9 +23,6 @@
    "cooldown_turns": 9,
    "fog": true,
    "requires": {
-    "upgrades": [
-     "polish_cavalry_uk"
-    ],
     "squad_upgrades": [
      "vehicle_tulips_africa_uk"
     ]
