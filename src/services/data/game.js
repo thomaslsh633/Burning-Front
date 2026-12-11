@@ -2,7 +2,8 @@
 // the browser fetches them (app), tools and tests read them from disk (tools/lib/game-data.js).
 import { indexUnits } from './units.js';
 
-export const BALANCE_FILES = ['scale', 'fire-rate', 'indirect', 'ammo', 'movement', 'vision', 'combat', 'status', 'crew', 'turn', 'economy', 'victory', 'ai', 'veterancy'];
+// fire-rate.json is import-time only (tools/lib/config.js): the game never reads it, so it is not shipped.
+export const BALANCE_FILES = ['scale', 'indirect', 'ammo', 'movement', 'vision', 'combat', 'status', 'crew', 'turn', 'economy', 'victory', 'ai', 'veterancy'];
 export const RULE_FILES = ['vocab', 'roster', 'weapon-flags', 'status-flags', 'terrain', 'production', 'conversions', 'research', 'doctrines'];
 
 /** Art files: vehicle models, the figure and its body, clothes, poses, small arms and who wears what (presentation/models). */

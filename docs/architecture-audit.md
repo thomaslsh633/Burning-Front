@@ -54,6 +54,22 @@ this audit (an import cycle and untranslated refusal messages). Two parts are wi
 build, exit…). It computes no rules itself, but it is the widest presentation file; split it by mode (move / attack /
 skill / place) when it next grows, as its README already plans.
 
+## 2b. Runtime checks (run, not read)
+
+| Check | How | Result |
+| --- | --- | --- |
+| Each system loads alone | `import` of each of the 36 `index.js` files in a fresh Node process, no browser | all load; none adds a global |
+| Logic plays a whole match without the screen | AI vs AI, US vs Wehrmacht, test32, 40 turns (`selfplayMatch`), with a module hook recording every `src/` file loaded | only `logic/*`, `services/data` and `services/rng` load: no `presentation/` or `app/` file; 0 errors, 0 broken invariants |
+| Deterministic | the same seed twice | identical result hash; another seed differs |
+| Behaviour comes from data | the same match with two numbers changed in `data/balance/status.json` (no suppression decay) | a different result, no code changed |
+| Code and data agree | every `data.balance.<file>.<key>` the code reads vs the loaded data | 39 paths read, 0 missing |
+| Presentation computes no rules | every `data.balance` / `data.rules` read under `presentation/` and `app/` | 4 reads, all for display (ammo-low mark, population cap shown, conversion list, terrain name fallback); whether an action is allowed always comes from logic `validate` |
+| Data-only changes | `mods/` (one example mod) and `data/units/` overrides use the same merge (`npm run build:data`) | units, weapons and text change or are added with no code |
+
+Found and fixed: `fire-rate.json` was shipped to the browser although only the CoH3 importer reads it (it is baked
+into unit data at import); it is no longer in the runtime file list. `scale.json` and `ammo.by_*` stay shipped: part of
+them is read at runtime (`scale.emplace`, `ammo.low_ammo_share`), the rest is import-time conversion data kept beside it.
+
 ## 3. What "independent" does not cover yet
 
 - Swapping a system for another implementation is possible only behind the same `index.js` API; there is no plug-in
