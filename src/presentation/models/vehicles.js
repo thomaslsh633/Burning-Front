@@ -3516,6 +3516,40 @@ function buildSdKfz231(paint) {
   L('x', [-.40, 0, .40], [[0, 0], [0, .10], [.80, .10], [.80, 0]], 12, dark);                                                                                  // centre gearbox / transfer case
   return M;
 }
+
+function buildM5(paint) {
+  const P = paint, M = new Mesh(), K = v5M5Chassis(M, P, { FZ: 1.27, DZ: 1.70, EZ: 1.83, XF: 2.29, ZN: 1.05, XB: 2.24, ZB: 1.20, XG: 1.67, ZG: 1.32, XT: 1.28, XE0: -.70, XFF: 1.00, S1: [1.96, .72], S2: [-1.62, .46], WX: [1.50, .77, .15, -.57], WZ: .30, RX: [.90, 0, -.77], RZ: .94 });
+  const { hull, dark, gun, glass, steel, L, DZ } = K;
+  M.grp = 1;   // v192: turret part (rotates on its own)
+  // ---- turret: angled front cheeks, sloped front roof, radio bustle; box mantlet + 37 mm M6 + coaxial .30; AA .30 on the right side ----
+  const TZ0 = DZ + .02, ck = (fx, s) => Math.min(fx - .03, .70 * s + (fx - .86) * .2), poly = (fx, s) => [[fx, -.25 * s], [ck(fx, s), -.50 * s], [.28, -.60 * s], [-.30, -.60 * s], [-.78, -.51 * s], [-.78, .51 * s], [-.30, .60 * s], [.28, .60 * s], [ck(fx, s), .50 * s], [fx, .25 * s]];
+  v5Stack(M, [[TZ0, poly(1.00, 1.06)], [2.29, poly(.80, 1.0)], [2.40, poly(.42, .96)]], hull);
+  L('z', [.05, 0, DZ - .01], [[0, 0], [0, .78], [.05, .78], [.05, .70], [.10, .70], [.10, 0]], 32, dark);                        // ring guard
+  M.box(-.98, -.76, -.20, .20, 1.98, 2.33, hull); M.box(-.99, -.97, -.16, .16, 2.02, 2.29, dark);                                   // radio bustle
+  M.box(.78, 1.18, -.26, .26, 1.83, 2.21, hull); M.box(1.17, 1.20, -.22, .22, 1.87, 2.17, dark);                                   // mantlet
+  for (const sy of [-1, 1]) M.box(.78, 1.10, sy * .26 - .02, sy * .26 + .02, 1.85, 2.19, dark);
+  const GZ = 2.07;
+  L('x', [1.18, 0, GZ], [[0, 0], [0, .07], [.06, .06], [.23, .055], [.25, .045], [.25, 0]], 16, gun);
+  L('x', [1.43, 0, GZ], [[0, 0], [0, .032], [.96, .028], [.96, 0]], 12, gun);
+  L('x', [1.18, .17, GZ - .02], [[0, 0], [0, .03], [.10, .03], [.10, .015], [.20, .013], [.20, 0]], 8, gun);
+  M.box(1.17, 1.21, -.19, -.11, GZ + .05, GZ + .11, glass);
+  for (const sy of [-1, 1]) for (const x0 of [.50, -.15]) {                                                                        // grouser stowage racks on the turret sides
+    const yw = x => (x > .28 ? .60 + (.28 - x) * .4 : .60) * 1.03 + .02;
+    M.box(x0 - .30, x0, sy > 0 ? yw(x0) - .02 : -yw(x0), sy > 0 ? yw(x0) : -yw(x0) + .02, 1.98, 2.32, dark);
+    for (let k = 0; k < 4; k++) { const xx = x0 - .03 - k * .08; M.box(xx - .02, xx + .02, sy > 0 ? yw(x0) : -yw(x0) - .04, sy > 0 ? yw(x0) + .04 : -yw(x0), 1.96, 2.34, steel); }
+  }
+  // roof: commander's hatch (left, rounded rectangle), gunner's periscope, loader's hatch (right rear), ventilator
+  M.prismXY([[.48, .25], [.48, .55], [.18, .55], [.18, .25]], 2.40, 2.43, dark); M.prismXY([[.45, .28], [.45, .52], [.21, .52], [.21, .28]], 2.43, 2.45, hull);
+  L('z', [.32, -.31, 2.40], [[0, 0], [0, .13], [.02, .13], [.02, .11], [.05, .11], [.05, 0]], 18, hull); M.box(.28, .38, -.36, -.26, 2.45, 2.52, dark);
+  L('z', [-.21, -.12, 2.40], [[0, 0], [0, .15], [.02, .15], [.02, .13], [.04, .13], [.04, 0]], 18, hull);
+  L('z', [.08, .05, 2.40], [[0, 0], [0, .09], [.02, .09], [.04, .06], [.04, 0]], 12, dark);
+  // .30 cal M1919 on the right-side pintle
+  { const px = -.05, py = -.66, pz = 2.58; M.box(px - .05, px + .05, py - .04, py + .04, 1.95, 2.30, dark); L('z', [px, py, 2.30], [[0, 0], [0, .02], [pz - 2.33, .02], [pz - 2.33, 0]], 6, dark);
+    M.box(px - .30, px + .15, py - .04, py + .04, pz - .04, pz + .05, gun); L('x', [px + .15, py, pz], [[0, 0], [0, .03], [.20, .03], [.20, .012], [.65, .012], [.65, 0]], 8, gun); M.box(px - .10, px + .02, py + .04, py + .14, pz - .10, pz + .02, dark); }
+  L('z', [-.92, 0, 2.33], [[0, 0], [0, .05], [.06, .05], [.06, .03], [.12, .03], [.12, 0]], 10, dark);                             // antenna base on the bustle
+  M.grp = 0;
+  return M;
+}
 /** The ported builders by `builder` id (data/art/models.json), as v214 keyed them. */
 export const VEHICLES = {
   m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
@@ -3524,5 +3558,5 @@ export const VEHICLES = {
   stug3g: buildStuG3G, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, bergepanther: buildBergepanther,
   sdkfz251: buildSdKfz251, stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
-  pz3l: buildPanzer3L, sdkfz231: buildSdKfz231,
+  pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m5: buildM5, m3lee: P => buildM3Lee(P),
 };

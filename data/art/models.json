@@ -786,6 +786,24 @@
       "pivot": [0.55, 0, 1.83],
       "stands_in": { "armored_car_8_rad_command_ak": "the Sd.Kfz. 232 frame aerial is not modelled yet; the 231 stands in" },
       "squads": ["armored_car_8_rad_ak", "armored_car_8_rad_command_ak"]
+    },
+    "m5a1_stuart": {
+      "class": "vehicle",
+      "name": "M5A1 Stuart light tank",
+      "source": "v214 m5 builder: 4-view (side / top / front / rear, 116.2 px/m) and colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m5",
+      "pivot": [0.05, 0, 1.7],
+      "stands_in": { "stuart_africa_uk": "the desert M3 Stuart (riveted hull, radial engine, cupola) is not modelled yet; the M5A1 stands in" },
+      "squads": ["stuart_africa_uk"]
+    },
+    "m3_lee": {
+      "class": "vehicle",
+      "name": "M3 Lee medium tank",
+      "source": "v214 m3lee builder: 4-view line drawing (68.3 px/m): 75 mm M2 in the right sponson, 37 mm turret with cupola (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m3lee",
+      "pivot": [-0.14, 0.37, 2.1],
+      "stands_in": { "grant_africa_uk": "the Grant's larger cast turret with its radio bustle and no cupola is not modelled yet; the Lee stands in" },
+      "squads": ["grant_africa_uk"]
     }
   }
 }

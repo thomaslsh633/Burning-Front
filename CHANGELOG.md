@@ -3,6 +3,9 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — British Stuart and Grant models (2026-12-12)
+- The British Stuart and Grant have tank models (for now the American M5A1 Stuart and M3 Lee, turrets turning on their own).
+
 ## rewrite — Afrikakorps Panzer III and 8-Rad models (2026-12-12)
 - The Panzer III L (also the Flammpanzer III) and the 8-Rad armoured car (also the command 8-Rad) have their own models,
   turrets turning on their own.

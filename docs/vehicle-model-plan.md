@@ -1,13 +1,14 @@
 # Vehicle models — work list and workflow (D7-3, planned 2026-12-11)
 
-Status (2026-12-12): Phase 1 **US, Wehrmacht and Afrikakorps batches done** (each approved on its sheet): 32 v214 builders ported
+Status (2026-12-12): **Phase 1 done** (US, Wehrmacht, Afrikakorps and British batches, each approved on its sheet): 34 v214 builders ported
 unchanged to `src/presentation/models/vehicles.js` (template `vehicle` in `mesh.js`). US: every vehicle but the Sherman
 variants (Phase 4). Wehrmacht: every produced vehicle but the Sturmtiger (Phase 3; v214 also had the Kettenkrad and
 Wirbelwind), plus the Afrikakorps squads on the same vehicles (Tigers, command Pz IV, StuG D, Marder, Walking Stuka,
 Opel Blitz). Afrikakorps: Panzer III L (also the Flammpanzer III) and the 8-Rad (also the command 8-Rad); its other
-vehicles have no v214 builder (Phase 2 / 3). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
-the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 1 for the British (Stuart,
-Grant).
+vehicles have no v214 builder (Phase 2 / 3). British: v214's M5A1 stands in for the desert Stuart and its M3 Lee for the
+Grant (their own models later). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
+the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 2 (base units with no
+builder: the user reviews the blueprints and photos first), then Phase 3 and 4.
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.

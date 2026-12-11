@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 1 done: British vehicles)
+- **Done:** v214's M5A1 Stuart and M3 Lee builders in `vehicles.js` (all 34 equal v214's builders to 1.9e-10 m), stand-ins
+  for `stuart_africa_uk` (desert M3 Stuart) and `grant_africa_uk` (Grant turret). Sheet approved by the user. Phase 1 done.
+- **Next:** Phase 2 (base units with no builder): list the blueprints and photos for the user to review first.
+
 ## 2026-12-12 (D7-3 Phase 1: Afrikakorps vehicles)
 - **Done:** v214's Panzer III L and Sd.Kfz. 231 builders in `vehicles.js` (all 32 equal v214's builders to 1.9e-10 m),
   2 models, 4 squads (`stands_in`: Flammpanzer III, command 8-Rad). Sheet approved by the user.
