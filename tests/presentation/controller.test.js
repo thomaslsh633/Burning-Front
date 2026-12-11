@@ -353,3 +353,17 @@ test('blind fire: attack mode outlines the unseen hexes a mortar can shell; firs
   ctl.onIntent({ type: 'tapHex', ...H(9, 5) });
   assert.equal(store.getState().units.u1.budget.action, 0, 'fired');
 });
+
+test('fortify: an engineer\'s build tray lists sandbags, wire, tank traps and mines; picking one shows where, a tap places it', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 4) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 4) });
+  const ids = ctl.actions().filter(a => a.id.startsWith('fortify:')).map(a => a.id).sort();
+  assert.deepEqual(ids, ['fortify:mine', 'fortify:sandbag_row', 'fortify:tank_trap', 'fortify:wire']);
+  ctl.onIntent({ type: 'tapButton', id: 'fortify:sandbag_row' });
+  const blue = ctl.highlights().blue;
+  assert.ok(blue.includes('4,4') && blue.includes('5,4') && !blue.includes('3,4') && !blue.includes('6,4'), '1–2 hexes away');
+  ctl.onIntent({ type: 'tapHex', ...H(4, 4) });
+  assert.ok(Object.keys(store.getState().map.changes.segments).some(k => k.startsWith('placed:')));
+  assert.deepEqual(ctl.highlights().mines, []);
+});

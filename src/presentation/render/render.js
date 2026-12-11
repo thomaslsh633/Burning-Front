@@ -6,8 +6,8 @@
 // tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side colours), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
-import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked } from '../../logic/terrain/index.js';
-import { fromKey } from '../../logic/hex/index.js';
+import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked, edgeAt } from '../../logic/terrain/index.js';
+import { fromKey, neighbour } from '../../logic/hex/index.js';
 import { sectorOwners } from '../../logic/capture/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
@@ -15,6 +15,8 @@ import { teamColour, sideColour } from './colours.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
+// hex-edge lines (map and placed): earth and stone tones, wire dashed (BS 381C-like, no neon)
+const LINE = { hedge: '#5E6342', fence: '#8A7350', stone_wall: '#9A958C', low_wall: '#8F8A80', balustrade: '#A8A39A', rubble_wall: '#7D776E', sandbag_row: '#C2A878', wire: '#5B5B58' };
 const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: ['⌂', '#F2F2EE'], trench: ['◐', '#F2F2EE'], negative: ['✖', '#FF8A65'] };
 
 /**
@@ -71,7 +73,22 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const tint = (v, f) => (fog?.has(`${c},${r}`) ? Math.round(v * (1 - FOG[3]) + f * FOG[3]) : v);
       hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${tint(g, FOG[0])},${tint(g, FOG[1])},${tint(g + 4, FOG[2])})`; ctx.fill();
       ctx.strokeStyle = '#2b2e31'; ctx.lineWidth = 1; ctx.stroke();
+      if (t.featureKind === 'object' && t.feature.group === 'defensive') {   // tank traps: a dark cross
+        const p = corners({ c, r }, size * 0.45, t.elev);
+        ctx.strokeStyle = '#3A3631'; ctx.lineWidth = Math.max(2, size * 0.12);
+        ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); ctx.lineTo(p[3].x, p[3].y); ctx.moveTo(p[1].x, p[1].y); ctx.lineTo(p[4].x, p[4].y); ctx.stroke();
+      }
     }
+    // hex-edge lines (hedges, walls, sandbags, wire; map and placed): edge d of a hex runs from its corner d to corner d + 1
+    const edgeKeys = [...Object.keys(mapOf(state, data).edges), ...Object.keys(state.map.changes.segments).filter(k => k.startsWith('placed:')).map(k => k.slice(7))];
+    for (const ek of new Set(edgeKeys)) {
+      const [c, r, d] = ek.split(',').map(Number), h = { c, r }, e = edgeAt(state, data, h, neighbour(h, d));
+      if (!e || !LINE[e.kind]) continue;
+      const p = corners(h, size, hexAt(state, data, h).elev);
+      ctx.strokeStyle = LINE[e.kind]; ctx.lineWidth = Math.max(2, size * (e.kind === 'wire' ? 0.08 : 0.16)); ctx.setLineDash(e.kind === 'wire' ? [size * 0.12, size * 0.08] : []);
+      ctx.beginPath(); ctx.moveTo(p[d].x, p[d].y); ctx.lineTo(p[(d + 1) % 6].x, p[(d + 1) % 6].y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
   }
   return {
     size, centre,
@@ -99,7 +116,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
     /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
-    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null }, fx = null) {
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [] }, fx = null) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
@@ -117,6 +134,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           cache = { canvas, stamp };
         }
         ctx.drawImage(cache.canvas, 0, 0);
+      }
+      for (const k of hl.mines ?? []) {   // the side's own mines (the enemy's are never drawn)
+        const p = centre(fromKey(k), elevAt(fromKey(k)));
+        ctx.fillStyle = '#3A3631'; ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, size * 0.18, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
       }
       for (const k of Object.keys(changes.smoke ?? {})) {
         const h = fromKey(k);

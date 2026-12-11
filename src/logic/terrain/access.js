@@ -1,6 +1,7 @@
 // Map lookups: the compiled map (data.maps[id], immutable) with the match's changes on top (GameState.map.changes).
 // changes: { smoke?: { "c,r": clears at turn } (smoke.js), hexes: { "c,r": { object?: id | null, hp?, wreck?: { kind, hp, work? } } },
-//            segments: { "line:seg": { kind: id | null, hp } }, structures: { id: { hp, collapsed? } } }
+//            segments: { "line:seg": { kind: id | null, hp } }, structures: { id: { hp, collapsed? } }, mines?: { "c,r": { team } } }
+//            (placed fortifications: fortify.js)
 import { key, neighbours, equals, edgeKey } from '../hex/index.js';
 
 export const mapOf = (state, data) => data.maps[state.map.id];
@@ -35,19 +36,19 @@ export function hexAt(state, data, h) {
 
 export const elevation = (state, data, h) => mapOf(state, data).hexes[key(h)]?.elev ?? 0;
 
-/** The standing line on the edge between two neighbouring hexes (strongest cover first): { line, seg, kind, def } or null. */
+/** The standing line on the edge between two neighbouring hexes (strongest cover first): { line, seg, kind, def, team } or null. */
 export function edgeAt(state, data, a, b) {
   const d = neighbours(a).findIndex(n => equals(n, b));
   if (d < 0) return null;
-  const entries = mapOf(state, data).edges[edgeKey(a, d)];
-  if (!entries) return null;
+  const ek = edgeKey(a, d), placed = state.map.changes.segments[`placed:${ek}`];   // a line a side placed (fortify.js)
+  const entries = [...(mapOf(state, data).edges[ek] || []), ...(placed ? [{ line: 'placed', seg: ek }] : [])];
   let best = null;
   for (const { line, seg } of entries) {
     const ch = state.map.changes.segments[`${line}:${seg}`];
     const kind = ch ? ch.kind : mapOf(state, data).lines[line].kind;
     if (!kind) continue;
     const def = data.rules.terrain.lines[kind];
-    if (!best || RANK[def.cover] > RANK[best.def.cover]) best = { line, seg, kind, def };
+    if (!best || RANK[def.cover] > RANK[best.def.cover]) best = { line, seg, kind, def, team: ch?.team ?? mapOf(state, data).lines[line]?.team ?? null };
   }
   return best;
 }

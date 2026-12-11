@@ -1,0 +1,30 @@
+{
+  "about": "Field fortifications (2026-12-11, user; legacy v214 build list, CoH3 build menus and costs). A unit whose CoH3 build menu holds one of a kind's `from` entities places that kind range_hex.min–max hexes away as its action, at the CoH3 cost (sandbags, wire and tank traps free, mines 30 munitions), done at once (CoH3 build times are 3–10 s, under one turn). place: edges = on the target hex's three edges facing away from the builder (the front edge and both front sides; directional cover, SPEC §10), object = fills the hex (open ground, no unit, building, wreck or point), mine = a mine hidden from the enemy on such a hex. HP and armour come from the line / object rule (data/rules/terrain.json, the faction's CoH3 entity). An enemy that steps onto a mine sets it off and stops there: blast.damage to blast.members living men of a squad (its weakest first), a vehicle's hull takes it once and gets blast.critical; own mines never go off for their side.",
+  "range_hex": {
+    "min": 1,
+    "max": 2
+  },
+  "kinds": {
+    "sandbag_row": {
+      "place": "edges",
+      "from": ["sandbag_wall_us", "sandbag_wall_ger", "sandbag_wall_uk", "sandbag_wall_ak"],
+      "cost": {}
+    },
+    "wire": {
+      "place": "edges",
+      "from": ["barbed_wire_fence_us", "barbed_wire_fence_ger", "barbed_wire_fence_ak", "barbed_wire_fence_uk", "barbed_wire_reinforced_ger", "barbed_wire_reinforced_ak"],
+      "cost": {}
+    },
+    "tank_trap": {
+      "place": "object",
+      "from": ["tank_trap_us", "tank_trap_ger", "tank_trap_ak", "tank_trap_uk", "road_block_ak"],
+      "cost": {}
+    },
+    "mine": {
+      "place": "mine",
+      "from": ["mine_engineer_us", "mine_pioneer_ger", "mine_panzerpioneer_ak", "mine_sapper_uk"],
+      "cost": { "munition": 30 },
+      "blast": { "damage": 200, "members": 2, "critical": "engine_damaged" }
+    }
+  }
+}

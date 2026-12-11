@@ -11,6 +11,7 @@ import { unitSummary, summaryLines } from './summary.js';
 /** shortcut: glyphs until the SVG icon set (art direction §6.2, D7). */
 const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', reinforce: '➕', garrison: '🏠', board: '🚚', repair: '🔧', exit: '⬆', unload: '⬇', build: '🔨',
   doctrine: '★', research: '⚗', upgrade: '🔫', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
+  sandbag_row: '▦', wire: '〰', tank_trap: '✠', mine: '✸',
   squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '⟳', confirm: '✔', cancel: '✖', back: '↩' };
 const GROUPS = ['act', 'tgl', 'mun', 'wpn', 'bld', 'rec', 'res', 'cat'];
 /** Category buttons: order and icon. */
@@ -20,7 +21,7 @@ const LOCKS = ['needs_unlock', 'needs_research', 'needs_doctrine', 'needs_rank']
 /** An item's display name. */
 export function itemName(t, ref) {
   if (ref.type === 'action') return t(`ui.act.${ref.id}`);
-  const key = { unit: `unit.${ref.id}.name`, ability: `ability.${ref.id}.name`, upgrade: `upgrade.${ref.id}.name`, doctrine: `doctrine.${ref.id}.name`, slot: `ui.slot.${ref.id}` }[ref.type];
+  const key = { unit: `unit.${ref.id}.name`, ability: `ability.${ref.id}.name`, upgrade: `upgrade.${ref.id}.name`, doctrine: `doctrine.${ref.id}.name`, slot: `ui.slot.${ref.id}`, fortify: `ui.fortify.${ref.id}` }[ref.type];
   return nameOf(t, key, ref.id);
 }
 

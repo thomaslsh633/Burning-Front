@@ -5,3 +5,4 @@ export { autoSectors } from './sectors.js';
 export { mapOf, structureAt, hexAt, elevation, edgeAt, isCollapsed, isUnbuilt, hqDestroyed, asCover, hexCover } from './access.js';
 export { isSmoked, placeSmoke } from './smoke.js';
 export { canDamage, featureHp, damageEdge, crushEdge, damageStructure, damageHex, placeWreck, clearWreck, rebuildStructure } from './durability.js';
+export { placeFortification, mineAt, mineKeys, removeMine } from './fortify.js';

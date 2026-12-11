@@ -1,6 +1,6 @@
 // Construction: rebuilding a destroyed HQ on its own footprint (2026-11-26), so a side never has more than one HQ, and
 // squads building the structures on their CoH3 build menu that are units (bunkers, fighting positions, emplacements).
-// Owns timers.build (work turns a site still needs). Walls, wire and mines (map lines / objects) are not built yet.
+// Owns timers.build (work turns a site still needs). Sandbags, wire, tank traps and mines: fortify.js.
 import { distance, fromKey, inside } from '../hex/index.js';
 import { unitAt, putUnit } from '../state/index.js';
 import { mapOf, isCollapsed, isUnbuilt, hexAt, structureAt } from '../terrain/index.js';

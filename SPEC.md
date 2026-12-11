@@ -169,7 +169,16 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   point), its action. The site starts at 50 % HP, can be shot and does nothing; at each of the side's turn starts it gets
   one more turn of work while an own unit that could build it stands within 2 hexes (no command; the builder keeps its
   action; 2026-11-30, user); after the CoH3 build turns it is finished at full HP (damage kept) and a hold
-  for garrisons (a squad or a small team weapon). A site shot to nothing leaves no wreck. Walls, wire and mines: not built yet.
+  for garrisons (a squad or a small team weapon). A site shot to nothing leaves no wreck.
+- Field fortifications (2026-12-11, user; `Fortify { unit, kind, hex }`, `logic/build` fortify, `logic/terrain` fortify,
+  `data/balance/fortify.json`): a unit whose CoH3 build menu holds a sandbag wall, barbed wire, tank trap or mine places it
+  1–2 hexes away as its action, at once, at the CoH3 cost (sandbags, wire and tank traps free; mines 30 munitions; legacy
+  charged 60 for sandbags). Sandbags and wire go on the target hex's three edges facing away from the builder (directional
+  edge cover; wire costs infantry 2 to cross and vehicles crush it); a tank trap fills an open hex (heavy cover, no vehicle
+  passes); a mine goes on an open hex and is never shown to the enemy. Their HP is the side's CoH3 entity; they are shot,
+  blown and crushed like the map's own. An enemy that steps onto a mine (a move or a retreat walk) sets it off and stops
+  there: the two weakest men of a squad take 200 each, a vehicle's hull takes 200 and its engine is damaged; that move cannot be
+  undone. Own mines never go off for their side. No mine sweeping yet; the AI does not fortify.
 - CP milestones: CP2 field fortification (build −15 %), CP5 heavy tanks. The CP3 "2 counters" research is gone; every unit counters once per turn (v212).
 - Prices: 105 mm howitzer 320 MP / 60 fuel, 150 mm sFH 18 340 / 60 (v212).
 

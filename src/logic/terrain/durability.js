@@ -30,8 +30,8 @@ const effective = (data, hit, armor) => ((data.rules.terrain.armor_ignored_by ||
 export function damageEdge(state, data, a, b, hit) {
   const e = edgeAt(state, data, a, b);
   if (!e || !canDamage(data, e.def, hit.weapon)) return { state, events: [] };
-  const id = `${e.line}:${e.seg}`, line = mapOf(state, data).lines[e.line];
-  const full = featureHp(state, data, e.def, line.team);
+  const id = `${e.line}:${e.seg}`;
+  const full = featureHp(state, data, e.def, e.team);
   const cur = state.map.changes.segments[id]?.hp ?? full.hp;
   const hp = Math.max(0, Math.round(cur - effective(data, hit, full.armor)));
   if (hp > 0) {
@@ -92,7 +92,7 @@ export function damageHex(state, data, h, hit) {
   const objId = 'object' in ch ? ch.object : mapOf(state, data).hexes[k]?.object;
   const def = objId ? rules.objects[objId] : null;
   if (!def?.hp || !canDamage(data, def, hit.weapon)) return { state, events: [] };
-  const full = featureHp(state, data, def, null);
+  const full = featureHp(state, data, def, ch.team ?? null);   // a placed object takes its side's entity
   const hp = Math.max(0, Math.round((ch.hp ?? full.hp) - effective(data, hit, full.armor)));
   const next = withChanges(state, c => ({ ...c, hexes: { ...c.hexes, [k]: hp > 0 ? { ...ch, object: objId, hp } : { ...ch, object: def.leaves ?? null, hp: undefined } } }));
   return { state: next, events: [ev(hp > 0 ? 'FeatureDamaged' : 'FeatureDestroyed', { feature: `hex:${k}`, kind: objId, hp })] };

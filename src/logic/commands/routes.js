@@ -242,6 +242,19 @@ export const ROUTES = {
       return { state: out.state, events: [ev('UnitCreated', { unit: site, from: c.unit }), ...out.events] };
     },
   },
+  /** { unit, kind, hex }: sandbags, wire, tank traps or a mine, placed at once (data/balance/fortify.json, SPEC §3). */
+  Fortify: {
+    unit: true,
+    validate: (s, c, d) => build.validateFortify(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Fortify'),
+    apply(s, c, d) {
+      const u = s.units[c.unit];
+      return chain(economy.pay(s, u.team, d.balance.fortify.kinds[c.kind].cost).state, [
+        x => terrain.placeFortification(x, d, c.hex, c.kind, u.team, build.fortifyEdges(u, c.hex)),
+        x => turn.spend(x, c.unit, { action: 1 }),
+        x => ({ state: x, events: [ev('Fortified', { unit: c.unit, kind: c.kind, hex: { ...c.hex } })] }),
+      ]);
+    },
+  },
   /** { unit, building } / { unit, vehicle }: go inside a building or an own transport / position; ends the move. */
   Garrison: enterRoute('building'),
   Board: enterRoute('vehicle'),

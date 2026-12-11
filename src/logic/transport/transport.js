@@ -12,7 +12,7 @@ import { mapOf, structureAt, isCollapsed } from '../terrain/index.js';
 import { stepCost, moveClass } from '../movement/index.js';
 import { towedOnly } from '../crew/index.js';
 
-const INSIDE = ['Move', 'Turn', 'Emplace', 'Pack', 'Hold', 'Board', 'Garrison', 'Retreat', 'Recrew', 'Abandon', 'ClearWreck', 'Rebuild', 'Build', 'Convert', 'Upgrade'];
+const INSIDE = ['Move', 'Turn', 'Emplace', 'Pack', 'Hold', 'Board', 'Garrison', 'Retreat', 'Recrew', 'Abandon', 'ClearWreck', 'Rebuild', 'Build', 'Fortify', 'Convert', 'Upgrade'];
 export const LOCATION = defineMachine('location', 'ON_MAP', {
   ON_MAP: { denies: { Exit: 'not_inside' } },
   GARRISONED: { denies: Object.fromEntries([...INSIDE.filter(c => !['Emplace', 'Pack'].includes(c)), 'Unload'].map(c => [c, 'garrisoned'])) },   // fires out, MGs set up, exits

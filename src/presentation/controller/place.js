@@ -1,6 +1,6 @@
 // Place modes: blue tiles where something can go, and a tap there does it (a refused hex shows the reason).
 //   place  the chosen unit produced beside the selected building, deployed into the mission zone, or the structure the
-//          selected engineer builds (paradrop squads: the blue tiles cover the map)
+//          selected engineer builds, or the fortification it places (paradrop squads: the blue tiles cover the map)
 //   exit   where the chosen passenger can get out of the selected transport
 import { key } from '../../logic/hex/index.js';
 import { allHexes } from './shared.js';
@@ -13,6 +13,7 @@ const placing = command => ({
 export const place = placing((ctl, s, hex) => {
   const m = ctl.ui.mode, side = s.match.side;
   if (m.deploy) return { type: 'Deploy', side, sbps: m.sbps, hex };   // mission deployment (side null)
+  if (m.fortify) return { type: 'Fortify', side, unit: ctl.ui.selected, kind: m.fortify, hex };   // sandbags, wire, tank traps, mines
   return ctl.ui.building ? { type: 'Produce', side, building: ctl.ui.building, sbps: m.sbps, hex } : { type: 'Build', side, unit: ctl.ui.selected, sbps: m.sbps, hex };
 });
 

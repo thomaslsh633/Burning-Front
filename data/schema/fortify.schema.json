@@ -1,0 +1,45 @@
+{
+  "about": "data/balance/fortify.json",
+  "type": "object",
+  "properties": {
+    "about": { "type": "string" },
+    "range_hex": {
+      "type": "object",
+      "properties": { "min": { "type": "integer", "minimum": 1 }, "max": { "type": "integer", "minimum": 1 } },
+      "additionalProperties": false,
+      "required": ["min", "max"]
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "place": { "enum": ["edges", "object", "mine"] },
+          "from": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "cost": { "$ref": "#/$defs/Cost" },
+          "blast": {
+            "type": "object",
+            "properties": {
+              "damage": { "type": "integer", "minimum": 0 },
+              "members": { "type": "integer", "minimum": 1 },
+              "critical": { "type": "string" }
+            },
+            "additionalProperties": false,
+            "required": ["damage", "members"]
+          }
+        },
+        "additionalProperties": false,
+        "required": ["place", "from", "cost"]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["about", "range_hex", "kinds"],
+  "$defs": {
+    "Cost": {
+      "type": "object",
+      "propertyNames": { "enum": ["manpower", "munition", "fuel"] },
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    }
+  }
+}

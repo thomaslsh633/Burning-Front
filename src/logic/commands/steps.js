@@ -126,7 +126,22 @@ export const moveStep = (d, rng, start, side, reacted) => {
   };
 };
 
+/** An enemy mine on the hex the mover just entered goes off (SPEC §3 fortify): the mover stops there. null: no mine. */
+function mineStep(state, d, moverId) {
+  const u = state.units[moverId], mine = u && terrain.mineAt(state, u.pos), blast = d.balance.fortify.kinds.mine?.blast;
+  if (!mine || mine.team === u.team || !blast) return null;
+  const out = chain(state, [
+    x => terrain.removeMine(x, u.pos),
+    x => combat.setMembers(x, moverId, combat.mineMembers(x.units[moverId], blast)),
+    x => (u.kind === 'vehicle' && blast.critical ? lifecycle.applyCriticals(x, [{ unit: moverId, critical: blast.critical }]) : NONE(x)),
+    x => lifecycle.checkDeaths(x, moverId, d),
+  ]);
+  return { state: out.state, events: [ev('MineExploded', { unit: moverId, hex: { ...u.pos } }), ...out.events], stop: true };
+}
+
 export const overwatchStep = (d, rng, reacted = { fired: 0 }) => (state, moverId) => {
+  const mine = mineStep(state, d, moverId);
+  if (mine) { reacted.fired++; return mine; }   // a move that set off a mine cannot be undone
   const ids = turn.overwatchers(state, d, moverId);
   if (!ids.length) return { state, events: [], stop: false };
   const out = chain(state, ids.map(id => ifUnit(moverId, x => {

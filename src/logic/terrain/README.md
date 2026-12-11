@@ -8,7 +8,8 @@
   segment joining their centres)
 - the map compiler `compileMap(def, rules)` (pure; used by `tools/build-data.js` and tests), and the sector shapes a map leaves out
 - map lookups for every other system: `hexAt`, `edgeAt`, `elevation`, `structureAt`
-- the match's change overlay `GameState.map.changes`: feature HP, destroyed line segments, collapsed buildings, craters, wrecks
+- the match's change overlay `GameState.map.changes`: feature HP, destroyed line segments, collapsed buildings, craters, wrecks,
+  placed fortifications (lines, objects, mines)
 - feature durability: who may damage what (explosives, fire, AT weapons, crush), destruction and what it leaves
 
 ## Public API (exported from `index.js`)
@@ -17,6 +18,7 @@
 - `mapOf`, `hexAt`, `edgeAt`, `elevation`, `structureAt`, `hexCover` (a hex's cover class, no direction), `asCover`
 - `canDamage`, `damageHex`, `damageEdge`, `damageStructure`, `crushEdge`, `placeWreck`, `clearWreck` (one turn of work; gone after the wreck's `clear_turns`), `rebuildStructure` (HQ rebuilding work)
 - `isCollapsed`, `hqDestroyed`
+- `placeFortification` (sandbags / wire as placed edge lines `segments['placed:<edgeKey>']`, tank traps as hex objects with a team, mines in `changes.mines`), `mineAt`, `mineKeys` (a side's own mines), `removeMine` — done 2026-12-11
 
 ## May import
 - `logic/*` only (other systems through their `index.js`)
