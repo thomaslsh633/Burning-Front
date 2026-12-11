@@ -131,3 +131,10 @@ export function rebuildStructure(state, data, id, r = data.rules.terrain.structu
   return { state: withChanges(state, c => ({ ...c, structures: { ...c.structures, [id]: next } })), done,
     events: [ev(done ? 'StructureRebuilt' : 'StructureRebuilding', { feature: id, kind: s.kind, work, of: r.turns, by })] };
 }
+
+/** Mend a standing structure: amount HP more, up to its full HP; by: the working unit. → { state, events } */
+export function repairStructure(state, data, id, amount, by) {
+  const s = mapOf(state, data).structures[id], full = data.rules.terrain.structures[s.kind].hp, ch = state.map.changes.structures[id] || {};
+  const hp = Math.min(full, (ch.hp ?? full) + amount);
+  return { state: withChanges(state, c => ({ ...c, structures: { ...c.structures, [id]: { ...ch, hp } } })), events: [ev('StructureRepaired', { feature: id, kind: s.kind, hp, by })] };
+}

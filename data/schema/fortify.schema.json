@@ -9,6 +9,17 @@
       "additionalProperties": false,
       "required": ["min", "max"]
     },
+    "sweep": {
+      "type": "object",
+      "properties": {
+        "detect": { "type": "array", "items": { "type": "string" } },
+        "defuse": { "type": "array", "items": { "type": "string" } },
+        "detect_hex": { "type": "integer", "minimum": 0 },
+        "range_hex": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false,
+      "required": ["detect", "defuse", "detect_hex", "range_hex"]
+    },
     "kinds": {
       "type": "object",
       "additionalProperties": {
@@ -34,7 +45,7 @@
     }
   },
   "additionalProperties": false,
-  "required": ["about", "range_hex", "kinds"],
+  "required": ["about", "range_hex", "sweep", "kinds"],
   "$defs": {
     "Cost": {
       "type": "object",

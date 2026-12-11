@@ -22,7 +22,7 @@ export const MORALE = defineMachine('morale', 'NORMAL', {
       SuppressionChanged: (u, ctx) => (level(u, ctx) === 'PINNED' ? null : level(u, ctx) ?? 'NORMAL') },
   },
   RETREATING: {
-    denies: Object.fromEntries(['Move', 'Turn', 'Attack', 'AttackFeature', 'AttackHex', 'Emplace', 'Pack', 'Hold', 'UseSkill', 'Build', 'Fortify', 'Repair', 'Board', 'Recrew', 'Abandon', 'ClearWreck', 'Convert', 'Rebuild', 'Upgrade', 'Garrison', 'Retreat', 'Counter'].map(c => [c, 'retreating'])),
+    denies: Object.fromEntries(['Move', 'Turn', 'Attack', 'AttackFeature', 'AttackHex', 'Emplace', 'Pack', 'Hold', 'UseSkill', 'Build', 'Fortify', 'Sweep', 'RepairStructure', 'Repair', 'Board', 'Recrew', 'Abandon', 'ClearWreck', 'Convert', 'Rebuild', 'Upgrade', 'Garrison', 'Retreat', 'Counter'].map(c => [c, 'retreating'])),
     on: { Arrived: 'NORMAL' },
   },
 });

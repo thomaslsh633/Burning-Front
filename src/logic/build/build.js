@@ -6,6 +6,7 @@ import { unitAt, putUnit } from '../state/index.js';
 import { mapOf, isCollapsed, isUnbuilt, hexAt, structureAt } from '../terrain/index.js';
 import { canAfford, priceOf, slotBuilding } from '../economy/index.js';
 import { rankMods } from '../status/index.js';
+import { canRepair } from '../lifecycle/index.js';
 
 /**
  * The rebuild rule of a structure's kind (data/rules/terrain.json structures.<kind>.rebuild), or null. A tier site not yet
@@ -46,6 +47,20 @@ export function validateRebuild(state, cmd, data) {
   if (!hexes.some(h => distance(u.pos, h) <= 2)) return 'too_far';
   if (hexes.some(h => unitAt(state, h))) return 'hex_occupied';
   return started(state, cmd.structure) || canAfford(state, u.team, r.cost) ? null : 'cannot_afford';
+}
+
+/**
+ * RepairStructure { unit, structure } (legacy L6, 2026-12-11): a repairer squad mends a standing, damaged structure it could
+ * rebuild (a rebuild rule; own or neutral) within repair.structure_range_hex; the route adds repair.structure_hp. → reason or null
+ */
+export function validateRepairStructure(state, cmd, data) {
+  const u = state.units[cmd.unit], s = mapOf(state, data).structures[cmd.structure], cfg = data.balance.economy.repair;
+  if (!canRepair(u, data) || u.kind !== 'squad' || u.fsm.life !== 'ACTIVE' || u.fsm.location !== 'ON_MAP') return 'cannot_repair';
+  if (!s || !rebuildOf(state, data, cmd.structure) || (s.team && s.team !== u.team)) return 'bad_target';
+  if (isCollapsed(state, cmd.structure)) return 'cannot_repair';
+  const hp = state.map.changes.structures[cmd.structure]?.hp;
+  if (hp == null || hp >= data.rules.terrain.structures[s.kind].hp) return 'not_damaged';
+  return s.hexes.some(k => distance(u.pos, fromKey(k)) <= cfg.structure_range_hex) ? null : 'too_far';
 }
 
 /** The price to pay now: the rebuild cost when work starts, nothing after. */

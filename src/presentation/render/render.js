@@ -116,7 +116,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
     /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
-    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [] }, fx = null) {
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [] }, fx = null) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
@@ -135,10 +135,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         }
         ctx.drawImage(cache.canvas, 0, 0);
       }
-      for (const k of hl.mines ?? []) {   // the side's own mines (the enemy's are never drawn)
-        const p = centre(fromKey(k), elevAt(fromKey(k)));
-        ctx.fillStyle = '#3A3631'; ctx.strokeStyle = '#C8553D'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(p.x, p.y, size * 0.18, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+      for (const [list, stroke] of [[hl.mines, '#C8553D'], [hl.found, '#D9A62E']]) for (const k of list ?? []) {   // own mines; enemy mines its detectors found (amber, crossed)
+        const p = centre(fromKey(k), elevAt(fromKey(k))), r = size * 0.18;
+        ctx.fillStyle = '#3A3631'; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        if (list === hl.found) { ctx.beginPath(); ctx.moveTo(p.x - r, p.y - r); ctx.lineTo(p.x + r, p.y + r); ctx.moveTo(p.x + r, p.y - r); ctx.lineTo(p.x - r, p.y + r); ctx.stroke(); }
       }
       for (const k of Object.keys(changes.smoke ?? {})) {
         const h = fromKey(k);

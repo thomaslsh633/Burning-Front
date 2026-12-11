@@ -92,3 +92,35 @@ test('placed lines take damage like the map\'s own (their side\'s entity HP)', (
   assert.ok(hit.events.some(x => x.type === 'FeatureDestroyed'));
   assert.equal(key(H(4, 4)), '4,4');
 });
+
+test('sweeping: an engineer\'s detector shows enemy mines within detect_hex; it clears one beside it as its action', async () => {
+  const { assertOwnsOnly } = await import('../../helpers/ownership.js');
+  const { state, data } = setup(), sw = data.balance.fortify.sweep;
+  const mined = terrain.placeFortification(terrain.placeFortification(state, data, H(4, 4), 'mine', 'red').state, data, H(8, 4), 'mine', 'red').state;
+  assert.deepEqual(build.detectedMines(mined, data, 'blue'), ['4,4'], `only within ${sw.detect_hex} hexes`);
+  assert.deepEqual(build.detectedMines(mined, data, 'red'), [], 'own mines are not "found"');
+  assert.equal([build.canSweep(state.units.u1, data), build.canSweep(state.units.u2, data)].join(), 'true,false');
+  const v = (unit, hex) => build.validateSweep(mined, { unit, hex }, data);
+  assert.deepEqual([v('u2', H(4, 4)), v('u1', H(8, 4)), v('u1', H(5, 4)), v('u1', H(4, 4))], ['cannot_sweep', 'bad_hex', 'bad_hex', null], 'an unseen mine is just a bad hex');
+  const far = tweak(mined, 'u1', { pos: H(2, 4) });
+  assert.equal(build.validateSweep(far, { unit: 'u1', hex: H(4, 4) }, data), 'too_far');
+  const r = go(mined, data, { type: 'Sweep', unit: 'u1', hex: H(4, 4) });
+  assert.equal(r.error, undefined);
+  assert.deepEqual([terrain.mineAt(r.state, H(4, 4)), r.state.units.u1.budget.action, r.events.some(e => e.type === 'MineCleared')], [null, 0, true]);
+  assertOwnsOnly('terrain', mined, terrain.removeMine(mined, H(4, 4)).state);
+});
+
+test('RepairStructure: a repairer squad mends an own or neutral structure it could rebuild, +structure_hp up to full; not a house', () => {
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 4) }, { team: 'blue', sbps: 'riflemen_us', pos: H(3, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }],
+    { terrain: { '5,4': { ground: 'deep_water' } }, structures: [{ id: 'br', kind: 'bridge', hexes: ['5,4'] }, { id: 'h', kind: 'house_small', hexes: ['3,2'] }, { id: 'rhq', kind: 'hq', team: 'red', hexes: ['2,4'] }] });
+  const hit = (s, id, hp) => ({ ...s, map: { ...s.map, changes: { ...s.map.changes, structures: { ...s.map.changes.structures, [id]: { hp } } } } });
+  const full = data.rules.terrain.structures.bridge.hp, step = data.balance.economy.repair.structure_hp;
+  const s = hit(hit(hit(s0, 'br', full - 30), 'h', 100), 'rhq', 100);
+  const v = (unit, structure, st = s) => build.validateRepairStructure(st, { unit, structure }, data);
+  assert.deepEqual([v('u1', 'br', s0), v('u2', 'br'), v('u1', 'h'), v('u1', 'rhq'), v('u1', 'br')], ['not_damaged', 'cannot_repair', 'bad_target', 'bad_target', null]);
+  const r = go(hit(s, 'br', full - 3 * step), data, { type: 'RepairStructure', unit: 'u1', structure: 'br' });
+  assert.equal(r.error, undefined);
+  assert.equal(terrain.structureAt(r.state, data, H(5, 4)).hp, full - 2 * step);
+  assert.equal(terrain.structureAt(go(s, data, { type: 'RepairStructure', unit: 'u1', structure: 'br' }).state, data, H(5, 4)).hp, full, 'never above full');
+  assert.equal(r.state.units.u1.budget.action, 0);
+});

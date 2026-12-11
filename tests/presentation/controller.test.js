@@ -309,7 +309,7 @@ test('engineers: tier sites sit in the Construction tray with their reason; the 
   assert.ok(!ctl.actions().some(a => a.id.startsWith('rebuild:')), 'riflemen do not build');
   ctl.onIntent({ type: 'tapHex', ...H(4, 4) });
   const sites = Object.fromEntries(ctl.actions().filter(a => a.id.startsWith('rebuild:')).map(a => [a.id, a]));
-  assert.deepEqual([sites['rebuild:b1'].cat, sites['rebuild:b1'].ref, sites['rebuild:b1'].why], ['build', { type: 'slot', id: 't1' }, null]);
+  assert.deepEqual([sites['rebuild:b1'].cat, sites['rebuild:b1'].ref, sites['rebuild:b1'].why], ['buildings', { type: 'slot', id: 't1' }, null]);
   assert.equal(sites['rebuild:b2'].why, 'needs_tier');
   ctl.onIntent({ type: 'pickButton', id: 'rebuild:b1' });
   assert.ok(ctl.highlights().blue.includes('3,3'), 'the picked site shows');
@@ -366,4 +366,21 @@ test('fortify: an engineer\'s build tray lists sandbags, wire, tank traps and mi
   ctl.onIntent({ type: 'tapHex', ...H(4, 4) });
   assert.ok(Object.keys(store.getState().map.changes.segments).some(k => k.startsWith('placed:')));
   assert.deepEqual(ctl.highlights().mines, []);
+});
+
+test('sweep and mend: found enemy mines show, the Clear mine tile clears one; a damaged bridge in reach is mended from the Buildings tray', async () => {
+  const { placeFortification } = await import('../../src/logic/terrain/index.js');
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 4) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }],
+    { terrain: { '5,4': { ground: 'deep_water' } }, structures: [{ id: 'br', kind: 'bridge', hexes: ['5,4'] }] });
+  const mined = placeFortification(s0, data, H(4, 4), 'mine', 'red').state;
+  const state = { ...mined, map: { ...mined.map, changes: { ...mined.map.changes, structures: { br: { hp: 900 } } } } };
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 4) });
+  assert.deepEqual(ctl.highlights().found, ['4,4']);
+  const mend = ctl.actions().find(a => a.id === 'mend:br');
+  assert.deepEqual([mend.cat, mend.ref], ['buildings', { type: 'slot', id: 'bridge' }]);
+  ctl.onIntent({ type: 'tapButton', id: 'sweep' });
+  assert.deepEqual(ctl.highlights().blue, ['4,4']);
+  ctl.onIntent({ type: 'tapHex', ...H(4, 4) });
+  assert.deepEqual(store.getState().map.changes.mines, {});
 });

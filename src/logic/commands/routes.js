@@ -243,6 +243,22 @@ export const ROUTES = {
     },
   },
   /** { unit, kind, hex }: sandbags, wire, tank traps or a mine, placed at once (data/balance/fortify.json, SPEC §3). */
+  Sweep: {   // a mine the side's detectors show, cleared (SPEC §3)
+    unit: true,
+    validate: (s, c, d) => build.validateSweep(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Sweep'),
+    apply: (s, c) => chain(terrain.removeMine(s, c.hex).state, [
+      x => turn.spend(x, c.unit, { action: 1 }),
+      x => ({ state: x, events: [ev('MineCleared', { unit: c.unit, hex: { ...c.hex } })] }),
+    ]),
+  },
+  RepairStructure: {   // +repair.structure_hp to a standing structure (SPEC §7)
+    unit: true,
+    validate: (s, c, d) => build.validateRepairStructure(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'RepairStructure'),
+    apply: (s, c, d) => chain(s, [
+      x => terrain.repairStructure(x, d, c.structure, d.balance.economy.repair.structure_hp, c.unit),
+      x => turn.spend(x, c.unit, { action: 1 }),
+    ]),
+  },
   Fortify: {
     unit: true,
     validate: (s, c, d) => build.validateFortify(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Fortify'),

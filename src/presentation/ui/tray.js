@@ -1,7 +1,7 @@
 // The action tray (D3-3c, legacy v214 tile tray, docs/ui-ux-plan.md §4.4): one strip of square tiles, each with an icon, a
 // cost badge, a small line (cooldown, turns) and a lock / dim when refused. Two levels (2026-11-28): the primary tray holds
 // what a unit does directly (attack, abilities, retreat, overwatch, board / exit …) and a button per category with many
-// items — Construction, Weapons, Set up / rotate (heavy weapons), Production, Research; Rotate opens the turn stage (drag,
+// items — Fortifications (structures, sandbags, mines), Buildings (tier sites, rebuilds), Weapons, Set up / rotate (heavy weapons), Production, Research; Rotate opens the turn stage (drag,
 // then confirm: the tray shows only confirm and cancel); a category button switches
 // the tray to its items, with a back tile. The picked tile's detail (a unit: a short summary) shows above the tray.
 // Input: the controller's actions() items; output: plain data. Text from i18n.
@@ -11,11 +11,11 @@ import { unitSummary, summaryLines } from './summary.js';
 /** shortcut: glyphs until the SVG icon set (art direction §6.2, D7). */
 const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', reinforce: '➕', garrison: '🏠', board: '🚚', repair: '🔧', exit: '⬆', unload: '⬇', build: '🔨',
   doctrine: '★', research: '⚗', upgrade: '🔫', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
-  sandbag_row: '▦', wire: '〰', tank_trap: '✠', mine: '✸',
+  sandbag_row: '▦', wire: '〰', tank_trap: '✠', mine: '✸', sweep: '⌖',
   squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '⟳', confirm: '✔', cancel: '✖', back: '↩' };
 const GROUPS = ['act', 'tgl', 'mun', 'wpn', 'bld', 'rec', 'res', 'cat'];
 /** Category buttons: order and icon. */
-const CATS = { weapons: '🔫', build: '🏗', emplace: '⛺', production: '👥', research: '⚗' };
+const CATS = { weapons: '🔫', build: '🏗', buildings: '🏭', emplace: '⛺', production: '👥', research: '⚗' };
 const LOCKS = ['needs_unlock', 'needs_research', 'needs_doctrine', 'needs_rank'];
 
 /** An item's display name. */

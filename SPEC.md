@@ -99,7 +99,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   is still won by VP tickets only. A destroyed HQ pays
   no base income, produces nothing and links no sector; the side's engineers may rebuild it on its own footprint (one HQ
   per side at a time): 500 MP (CoH3 HQ cost) when work starts, 2 turns of work within 2 hexes, it stands again at 50 % HP
-  (design values, confirmed 2026-11-28). An engineer's Construction tray lists the side's tier sites and destroyed tier
+  (design values, confirmed 2026-11-28). An engineer's Buildings tray (apart from the Fortifications tray, 2026-12-11) lists the side's tier sites and destroyed tier
   buildings / HQ even while work cannot start, with the reason (too far, tier below first, cost, footprint taken); the first
   tap shows the site in blue, the second starts work (2026-12-11).
   A destroyed production building produces nothing and pauses its research; engineers rebuild it like the HQ (2026-11-28,
@@ -178,12 +178,16 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   passes); a mine goes on an open hex and is never shown to the enemy. Their HP is the side's CoH3 entity; they are shot,
   blown and crushed like the map's own. An enemy that steps onto a mine (a move or a retreat walk) sets it off and stops
   there: the two weakest men of a squad take 200 each, a vehicle's hull takes 200 and its engine is damaged; that move cannot be
-  undone. Own mines never go off for their side. No mine sweeping yet; the AI does not fortify.
+  undone. Own mines never go off for their side.
+  Sweeping (2026-12-11, user; CoH3 minesweepers, `Sweep { unit, hex }`, fortify.json `sweep`): engineers and pioneers carry a
+  detector (their CoH3 detect-mines ability) that shows their side every enemy mine within 2 hexes (amber, crossed) while
+  they are active on the map; a unit with a CoH3 defuse ability clears a shown mine next to it as its action, free. A shown
+  mine still goes off when stepped on.
 - Bridges (2026-12-11, user; Burning Bridges): a `bridge` structure (`data/rules/terrain.json`) spans deep water; its deck
   is open ground (cost 1 for infantry and vehicles, no cover). Only explosives damage it (1500 HP, armour 50; design
   values). When it falls, everyone on the deck dies (passengers too) and the hexes are river again. An engineer of either
   side within 2 hexes rebuilds it like the HQ: 150 MP / 30 munitions when work starts, 2 turns of work, back at 50 % HP.
-  A damaged bridge is not repaired. The AI never blows or rebuilds bridges. Map `river`: two bridges and a slow central ford.
+  A standing, damaged bridge is mended like any structure (§7 Repair). Map `river`: two bridges and a slow central ford.
 - CP milestones: CP2 field fortification (build −15 %), CP5 heavy tanks. The CP3 "2 counters" research is gone; every unit counters once per turn (v212).
 - Prices: 105 mm howitzer 320 MP / 60 fuel, 150 mm sFH 18 340 / 60 (v212).
 
@@ -270,6 +274,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   wrench tile per vehicle it could fix now; the first tap shows the vehicle in blue, the second repairs. The AI repairs too
   (`data/balance/ai.json` repair): a repairer fixes the own vehicle in reach with a critical, else the lowest HP share below
   80 %; it does not yet walk to a damaged vehicle.
+  Structures (legacy L6, 2026-12-11, `RepairStructure { unit, structure }`): a repairer squad mends a standing, damaged
+  structure it could rebuild (own HQ and tier buildings, neutral bridges; not houses) with any hex within 2 hexes: +100 HP
+  per order up to full, its action, free (economy.json repair.structure_hp). Tray: a wrench tile in the Buildings tray per
+  structure it could mend now.
 - Healing out of combat at turn start: HQ +20 within 3 hexes, medical vehicles / medic bunkers +15 within 3 (v140); none while engaged (v158).
   Built 2026-12-11 (`logic/lifecycle` heal, `data/balance/economy.json` heal): at its side's turn start an own infantry squad
   or crew that is not engaged (and not riding in a transport) gains 20 HP from its standing HQ within 3 hexes and 15 from each

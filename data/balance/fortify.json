@@ -1,8 +1,14 @@
 {
-  "about": "Field fortifications (2026-12-11, user; legacy v214 build list, CoH3 build menus and costs). A unit whose CoH3 build menu holds one of a kind's `from` entities places that kind range_hex.min–max hexes away as its action, at the CoH3 cost (sandbags, wire and tank traps free, mines 30 munitions), done at once (CoH3 build times are 3–10 s, under one turn). place: edges = on the target hex's three edges facing away from the builder (the front edge and both front sides; directional cover, SPEC §10), object = fills the hex (open ground, no unit, building, wreck or point), mine = a mine hidden from the enemy on such a hex. HP and armour come from the line / object rule (data/rules/terrain.json, the faction's CoH3 entity). An enemy that steps onto a mine sets it off and stops there: blast.damage to blast.members living men of a squad (its weakest first), a vehicle's hull takes it once and gets blast.critical; own mines never go off for their side.",
+  "about": "Field fortifications (2026-12-11, user; legacy v214 build list, CoH3 build menus and costs). A unit whose CoH3 build menu holds one of a kind's `from` entities places that kind range_hex.min–max hexes away as its action, at the CoH3 cost (sandbags, wire and tank traps free, mines 30 munitions), done at once (CoH3 build times are 3–10 s, under one turn). place: edges = on the target hex's three edges facing away from the builder (the front edge and both front sides; directional cover, SPEC §10), object = fills the hex (open ground, no unit, building, wreck or point), mine = a mine hidden from the enemy on such a hex. HP and armour come from the line / object rule (data/rules/terrain.json, the faction's CoH3 entity). An enemy that steps onto a mine sets it off and stops there: blast.damage to blast.members living men of a squad (its weakest first), a vehicle's hull takes it once and gets blast.critical; own mines never go off for their side. sweep (2026-12-11, user; CoH3): a unit with one of the `detect` abilities (the minesweeper engineers and pioneers carry) shows its side every enemy mine within detect_hex while it is active on the map; a unit with one of the `defuse` abilities clears a shown mine within range_hex as its action (free, as in CoH3). A shown mine still goes off when stepped on.",
   "range_hex": {
     "min": 1,
     "max": 2
+  },
+  "sweep": {
+    "detect": ["toggle_detect_mines_us", "toggle_detect_mines_ger", "toggle_detect_mines_fallschirmpioneer_ger", "toggle_detect_mines_ak"],
+    "defuse": ["defuse_mine_engineer_us", "defuse_mine_pioneer_ger", "defuse_mine_fallschirmpioneer_ger", "defuse_mine_pioneer_ak"],
+    "detect_hex": 2,
+    "range_hex": 1
   },
   "kinds": {
     "sandbag_row": {

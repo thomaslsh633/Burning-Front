@@ -120,6 +120,14 @@
           "type": "integer",
           "minimum": 1
         },
+        "structure_hp": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "structure_range_hex": {
+          "type": "integer",
+          "minimum": 1
+        },
         "share_of_max_hp": {
           "type": "object",
           "properties": {

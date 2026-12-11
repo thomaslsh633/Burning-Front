@@ -16,7 +16,7 @@ import { reinforceCost } from '../../logic/lifecycle/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock, buildingOf } from '../../logic/economy/index.js';
 import { passengers } from '../../logic/transport/index.js';
-import { buildable, rebuildOf, rebuildCost, fortifyKinds } from '../../logic/build/index.js';
+import { buildable, rebuildOf, rebuildCost, fortifyKinds, canSweep, detectedMines } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady } from '../../logic/skills/index.js';
 import { mapOf, mineKeys } from '../../logic/terrain/index.js';
 import { deploying } from '../../logic/mission/index.js';
@@ -84,17 +84,18 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc, fog, hidden, path, los, cover }
    * (move … icons: the mode's own, see its file). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
    * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
-   * cover the destination gives against the nearest seen enemy; mines: the side's own mines (hex keys).
+   * cover the destination gives against the nearest seen enemy; mines: the side's own mines (hex keys); found: enemy mines its detectors show.
    * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns), or a long-pressed unit's range
    *   with its longest weapon (any arc) — { pos, facing, deg, range, hexes (in range and arc) };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
-    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [] }, keys = list => list.map(key);
+    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [] }, keys = list => list.map(key);
     if (side) {   // fog of war for the side to move (hot-seat: the curtain hides the switch, D3-4)
       const f = fogOf(s, side);
       out.fog = f.fog; out.hidden = f.hidden;
       out.mines = mineKeys(s, side);   // only its own mines: the enemy's stay hidden
+      out.found = detectedMines(s, data, side);   // enemy mines its detectors show
     }
     const pv = ui.preview?.cmd;
     if (sel && pv?.type === 'Move') {
@@ -117,6 +118,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       out.arc = { pos: who.pos, facing, deg, range, hexes };
     } else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2, hexes: [] };   // no arc: a short wedge shows the hull's new facing
     mode().tiles(ctl, s, sel, out);   // the mode's own tiles
+    if (ui.pick?.startsWith('mend:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(5)]?.hexes ?? []));
     if (ui.pick?.startsWith('rebuild:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(8)]?.hexes ?? []));   // the picked site
     if (ui.pick?.startsWith('repair:') && s.units[ui.pick.slice(7)]) out.blue.push(key(s.units[ui.pick.slice(7)].pos));   // the vehicle to repair
     return out;
@@ -160,12 +162,14 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id.startsWith('deploy:')) return set({ mode: { kind: 'place', sbps: id.slice(7), deploy: true }, message: null });
     if (id.startsWith('build:') && ui.selected) return set({ mode: { kind: 'place', sbps: id.slice(6) }, message: null });
     if (id.startsWith('fortify:') && ui.selected) return set({ mode: { kind: 'place', fortify: id.slice(8) }, message: null });
+    if (id === 'sweep' && ui.selected) return set({ mode: { kind: 'place', sweep: true }, message: null });
     if (id.startsWith('exit:') && ui.selected) return set({ mode: { kind: 'exit', unit: id.slice(5) }, message: null });
     if (id.startsWith('skill:') && ui.selected && data.units.ability[id.slice(6)].target === 'self') return send({ type: 'UseSkill', side, unit: ui.selected, ability: id.slice(6) });
     if (id.startsWith('skill:') && ui.selected) return set({ mode: { kind: 'skill', ability: id.slice(6), at: null }, preview: null, message: null });
     if (id === 'turn' && ui.selected) return set({ mode: { kind: 'turn', facing: s.units[ui.selected].facing }, preview: null, message: null });
     if (id === 'turn:confirm' && ui.mode?.kind === 'turn') return send({ type: 'Turn', side, unit: ui.selected, facing: ui.mode.facing });
     if (id === 'turn:cancel') return set({ mode: null, pick: null });
+    if (id.startsWith('mend:') && ui.selected) return send({ type: 'RepairStructure', side, unit: ui.selected, structure: id.slice(5) });
     if (id.startsWith('rebuild:') && ui.selected) return send({ type: 'Rebuild', side, unit: ui.selected, structure: id.slice(8) });
     if (id.startsWith('repair:') && ui.selected) return send({ type: 'Repair', side, unit: ui.selected, target: id.slice(7) });
     if (id.startsWith('convert:') && ui.selected) return send({ type: 'Convert', side, unit: ui.selected, to: id.slice(8) });
@@ -237,6 +241,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (u.container) act.push(order('exit', 'Exit', 'exit'));
     // repair: one tile per own vehicle the unit could fix now (the vehicle's name, a wrench); picking one shows it in blue
     for (const t of Object.values(s.units)) if (t.id !== u.id && !why({ type: 'Repair', unit: u.id, target: t.id })) act.push(item(`repair:${t.id}`, 'act', 'repair', { type: 'unit', id: t.sbps }));
+    if (canSweep(u, data)) act.push(item('sweep', 'act', 'sweep', { type: 'action', id: 'sweep' }, { targeted: true }));
     if (passengers(s, u.id).length) act.push(order('unload', 'Unload', 'unload'),
       ...passengers(s, u.id).map(p => item(`exit:${p.id}`, 'act', 'exit', { type: 'unit', id: p.sbps }, { targeted: true })));
     const mun = abilitiesOf(u, data).map(id => {
@@ -252,13 +257,15 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     ];
     const bld = buildable(u, data).map(id => item(`build:${id}`, 'bld', 'structure', { type: 'unit', id }, { cat: 'build', cost: priceOf(id, data), sub: { turns: data.units.sbps[id].build_turns ?? 1 }, targeted: true }));
     const fort = fortifyKinds(u, data).map(k => item(`fortify:${k}`, 'bld', k, { type: 'fortify', id: k }, { cat: 'build', cost: data.balance.fortify.kinds[k].cost, targeted: true }));
-    // the side's tier sites and destroyed tier buildings / HQ (2026-12-11): listed for builders even when work cannot start
+    // the Buildings tray (2026-12-11): the side's tier sites and destroyed tier buildings / HQ / bridges, listed for builders even when work cannot start
     // yet, with the reason (too far, tier below, cost, footprint taken); picking one shows the site in blue
     const m = mapOf(s, data), sites = Object.keys(m.structures).map(id => [id, why({ type: 'Rebuild', unit: u.id, structure: id })])
       .filter(([, w]) => [null, 'too_far', 'needs_tier', 'cannot_afford', 'hex_occupied'].includes(w))
       .map(([id, w]) => item(`rebuild:${id}`, 'bld', 'build', { type: 'slot', id: m.production.find(b => b.id === id)?.type ?? m.structures[id].kind },
-        { cat: 'build', cost: rebuildCost(s, data, id), sub: { turns: rebuildOf(s, data, id).turns }, why: w }));
-    return [...act, ...mun, ...wpn, ...bld, ...fort, ...sites];
+        { cat: 'buildings', cost: rebuildCost(s, data, id), sub: { turns: rebuildOf(s, data, id).turns }, why: w }));
+    const mend = Object.keys(m.structures).filter(id => !why({ type: 'RepairStructure', unit: u.id, structure: id }))   // damaged, in reach
+      .map(id => item(`mend:${id}`, 'bld', 'repair', { type: 'slot', id: m.production.find(b => b.id === id)?.type ?? m.structures[id].kind }, { cat: 'buildings', cost: {} }));
+    return [...act, ...mun, ...wpn, ...bld, ...fort, ...sites, ...mend];
   }
 
   /** A tray tile tapped (two-tap, legacy v214): the first tap picks it (its detail shows; a targeted one shows its tiles at once),
