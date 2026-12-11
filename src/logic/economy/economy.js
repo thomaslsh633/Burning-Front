@@ -85,14 +85,13 @@ export function requirementsMet(state, data, team, req = {}) {
 
 /**
  * Upgrade command: { unit, upgrade } — a weapon kit from the squad's CoH3 upgrade list: requirements met, under its limit,
- * out of combat, paid. shortcut: fitted at once (CoH3 build time `build_turns` not modelled), add it when kits take time.
+ * paid; also while engaged (2026-12-11, user). shortcut: fitted at once (CoH3 build time `build_turns` not modelled), add it when kits take time.
  */
 export function validateUpgrade(state, cmd, data) {
   const u = state.units[cmd.unit], up = data.units.upgrade[cmd.upgrade];
   if (!up || !(data.units.sbps[u.sbps].upgrades?.list || []).includes(cmd.upgrade)) return 'cannot_upgrade';
   if (u.upgrades.filter(x => x === cmd.upgrade).length >= (up.limit ?? 1)) return 'already_upgraded';
   if (!requirementsMet(state, data, u.team, up.requires)) return 'needs_unlock';
-  if (u.engaged) return 'engaged';
   return canAfford(state, u.team, up.cost ?? {}) ? null : 'cannot_afford';
 }
 

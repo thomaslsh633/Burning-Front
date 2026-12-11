@@ -1,7 +1,7 @@
 // Sound (playtest 2026-12-11): short cues synthesised with Web Audio (no sound files yet) for played events and taps.
 // cuesFor is pure (tested in Node); createAudio plays them. Volume 0 is mute. The audio context starts on the first cue
 // (browsers allow sound only after a tap).
-const EVENT_CUES = { Fired: 'shot', UnitDestroyed: 'boom', MoveInterrupted: 'alert', UnitProduced: 'ready', RankGained: 'rank', PointCaptured: 'capture', TurnStarted: 'turn' };
+const EVENT_CUES = { Fired: 'shot', UnitDestroyed: 'boom', MoveInterrupted: 'alert', UnitProduced: 'ready', RankGained: 'rank', PointCaptured: 'capture', TurnStarted: 'turn', Repaired: 'repair' };
 const MAX_PER_BATCH = 3;
 
 /** Events → cue names to play now: one per kind, at most MAX_PER_BATCH (a volley or a long turn must not roar). */
@@ -17,6 +17,7 @@ const SOUNDS = {
   capture: [{ hz: 392, len: 0.12, gain: 0.25 }, { hz: 523, len: 0.12, gain: 0.25, at: 0.12 }, { hz: 659, len: 0.2, gain: 0.25, at: 0.24 }],
   turn: [{ hz: 440, len: 0.12, wave: 'triangle', gain: 0.3 }],
   tap: [{ hz: 700, len: 0.035, wave: 'triangle', gain: 0.12 }],
+  repair: [{ hz: 1250, len: 0.05, wave: 'square', gain: 0.1 }, { hz: 1250, len: 0.05, wave: 'square', gain: 0.1, at: 0.16 }, { noise: 0.08, lp: 3000, gain: 0.3, at: 0.3 }],
 };
 
 /** win: the window (its AudioContext); volume 0–1. → { onEvents(events), ui(cue), volume(v) } */

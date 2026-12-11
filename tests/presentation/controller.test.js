@@ -316,3 +316,27 @@ test('engineers: tier sites sit in the Construction tray with their reason; the 
   ctl.onIntent({ type: 'pickButton', id: 'rebuild:b1' });
   assert.ok(store.getState().map.changes.structures.b1.work > 0, 'work started');
 });
+
+test('repair: an engineer beside a damaged own vehicle gets a wrench tile for it; first pick shows it, second repairs', () => {
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 3) }, { team: 'blue', sbps: 'sherman_us', pos: H(4, 3) }]);
+  const state = { ...s0, units: { ...s0.units, u2: { ...s0.units.u2, members: [{ ...s0.units.u2.members[0], hp: 100 }] } } };
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(3, 3) });
+  const tile = ctl.actions().find(a => a.id === 'repair:u2');
+  assert.deepEqual([tile.kind, tile.ref, tile.why], ['repair', { type: 'unit', id: 'sherman_us' }, null]);
+  ctl.onIntent({ type: 'pickButton', id: 'repair:u2' });
+  assert.ok(ctl.highlights().blue.includes('4,3'));
+  ctl.onIntent({ type: 'pickButton', id: 'repair:u2' });
+  assert.ok(store.getState().units.u2.members[0].hp > 100);
+});
+
+test('a long press on a unit shows its range: its longest weapon, all round, tiles in reach', () => {
+  const { ctl, data, store } = setup();
+  ctl.onIntent({ type: 'longPress', ...H(5, 5) });
+  const arc = ctl.highlights().arc, u = store.getState().units.u2;
+  assert.deepEqual([arc.pos, arc.deg], [u.pos, 360]);
+  assert.ok(arc.range >= 1 && arc.hexes.includes('5,4') && !arc.hexes.includes('5,5'), 'the hexes around it, not its own');
+  ctl.onIntent({ type: 'tapHex', ...H(0, 0) });
+  assert.equal(ctl.highlights().arc, null, 'the next tap closes it');
+  assert.ok(data);
+});

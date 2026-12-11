@@ -2,14 +2,15 @@
 // Passes: terrain (grey steps by terrain, raised faces) drawn once into an offscreen canvas and redrawn only when the map
 // changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
-// corner chevrons, area orange hatch), fog of war, sector borders (thin light lines; a held sector's edge in its side's
-// blue / red just inside it), structures' owners, points (side colours), the move path with pips, the sight line,
+// corner chevrons, area orange hatch), fog of war, sector borders (borders.js: straight lines through the midpoints between
+// tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side colours), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked } from '../../logic/terrain/index.js';
-import { fromKey, key, neighbours } from '../../logic/hex/index.js';
+import { fromKey } from '../../logic/hex/index.js';
 import { sectorOwners } from '../../logic/capture/index.js';
 import { bannerModel, drawBanner } from './banner.js';
+import { sectorBorders } from './borders.js';
 import { teamColour, sideColour } from './colours.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
@@ -41,16 +42,10 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     corners(h, s, elev).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     ctx.closePath();
   };
-  /** Every hex edge where a sector meets another sector or no sector, once per map: [{ id (the sector inside), h, d }]. */
-  function sectorEdges(m) {
-    if (borders.m !== m) {
-      const of = Object.fromEntries(m.sectors.flatMap(s => s.hexes.map(k => [k, s.id])));
-      borders = { m, edges: m.sectors.flatMap(s => s.hexes.flatMap(k => { const h = fromKey(k); return neighbours(h).flatMap((n, d) => (of[key(n)] === s.id ? [] : [{ id: s.id, h, d }])); })) };
-    }
-    return borders.edges;
-  }
-  /** Edge d of hex h (between corners d and d + 1) into the current path, at k × the hex radius. */
-  const edgeLine = (ctx, { h, d }, k) => { const cs = corners(h, size * k, elevAt(h)); ctx.moveTo(cs[d].x, cs[d].y); ctx.lineTo(cs[(d + 1) % 6].x, cs[(d + 1) % 6].y); };
+  /** The map's sector border lines (borders.js), worked out once per map. */
+  const bordersOf = m => (borders.m === m ? borders : (borders = { m, ...sectorBorders(m) }));
+  /** Border points (hex radius units) into the current path. */
+  const trace = (ctx, pts) => pts.forEach((p, i) => { const q = project(p.x * size, p.y * size, p.e); ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y); });
   /** The fogged hexes as one path and one fill. */
   function fogFill(ctx, keys) {
     ctx.beginPath();
@@ -140,15 +135,23 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         }
       }
       const m = mapOf(state, data);
-      if (m.sectors.length) {   // sector borders (legacy v131 / v132): a held sector's edge in its side's colour, just inside it
-        const owners = sectorOwners(state, data), edges = sectorEdges(m);
-        ctx.beginPath(); for (const e of edges) edgeLine(ctx, e, 1); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,240,244,0.55)'; ctx.stroke();
-        for (const team of state.match.order) {
-          const held = edges.filter(e => owners[e.id] === team);
-          if (!held.length) continue;
-          ctx.beginPath(); for (const e of held) edgeLine(ctx, e, 0.9);
-          ctx.lineWidth = 2.5; ctx.strokeStyle = sideColour(state, team); ctx.stroke();
+      if (m.sectors.length) {   // sector borders (legacy v132 / v135): straight lines between sectors; a side's territory outlined inside it in its colour
+        const owners = sectorOwners(state, data), { runs, loops } = bordersOf(m);
+        ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (const [id, rs] of Object.entries(runs)) for (const r of rs) if (r.nb in runs && id < r.nb) trace(ctx, r.pts);   // each shared border once
+        ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,240,244,0.55)'; ctx.stroke();
+        for (const [id, team] of Object.entries(owners)) {
+          const edge = team ? runs[id].filter(r => owners[r.nb] !== team) : [];   // not between two sectors of the same side
+          if (!edge.length) continue;
+          ctx.save(); ctx.beginPath();
+          for (const l of loops[id]) { trace(ctx, l); ctx.closePath(); }
+          ctx.clip('evenodd');   // the wide stroke shows only on the sector's own side
+          ctx.beginPath(); for (const r of edge) trace(ctx, r.pts);
+          ctx.lineWidth = 6; ctx.strokeStyle = sideColour(state, team); ctx.stroke();
+          ctx.restore();
         }
+        ctx.restore();
       }
       // overlay shapes (art direction §3.1): never colour alone
       for (const k of tiles.aoe) {   // area: diagonal hatch
@@ -174,10 +177,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         for (const k of hl.arc.hexes ?? []) { hexPath(ctx, fromKey(k), size * 0.92); ctx.fill(); }
         const { pos, facing, deg, range } = hl.arc, w0 = world(pos), e = elevAt(pos), R = range * W, mid = (facing * 60 * Math.PI) / 180, half = (deg * Math.PI) / 360;
         ctx.beginPath();
-        const p0 = project(w0.x, w0.y, e); ctx.moveTo(p0.x, p0.y);
-        for (let i = 0; i <= 24; i++) {
-          const a = mid - half + (2 * half * i) / 24, p = project(w0.x + R * Math.cos(a), w0.y + R * Math.sin(a), e);
-          ctx.lineTo(p.x, p.y);
+        const ring = deg >= 360, p0 = project(w0.x, w0.y, e);   // all round: a circle, no spoke to the centre
+        if (!ring) ctx.moveTo(p0.x, p0.y);
+        for (let i = 0; i <= 48; i++) {
+          const a = mid - half + (2 * half * i) / 48, p = project(w0.x + R * Math.cos(a), w0.y + R * Math.sin(a), e);
+          ctx[ring && !i ? 'moveTo' : 'lineTo'](p.x, p.y);
         }
         ctx.closePath(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#F2D43C'; ctx.stroke();
       }

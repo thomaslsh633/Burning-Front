@@ -110,6 +110,40 @@
         "range_hex"
       ]
     },
+    "repair": {
+      "type": "object",
+      "properties": {
+        "repairer_abilities": {
+          "type": "string"
+        },
+        "range_hex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "share_of_max_hp": {
+          "type": "object",
+          "properties": {
+            "squad": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "vehicle": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "repairer_abilities",
+        "range_hex",
+        "share_of_max_hp"
+      ]
+    },
     "second_side_bonus": {
       "type": "object",
       "propertyNames": {

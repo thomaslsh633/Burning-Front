@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — repair, range on long press, smooth sector lines (2026-12-11)
+- Engineers, pioneers, sappers and recovery vehicles can repair a damaged own vehicle next to them (a wrench tile in the
+  tray). A repair fixes one critical (engine, gun, tracks) first, otherwise restores part of its health. Until your next
+  turn the repaired vehicle is easier to hit and takes double damage.
+- Weapon upgrades can now be bought while the squad is in combat.
+- A long press on any unit, yours or a seen enemy, also shows how far it can shoot.
+- Sector borders are straight lines between sectors instead of hex outlines; a side's territory is outlined in its colour.
+
 ## rewrite — territory, panning, engineers, infantry size (2026-12-11)
 - The map is divided into sectors, one per HQ and per resource point, as in the old game. Lines mark the sectors; a
   captured sector is outlined in its side's colour. Resource points pay only while their sector links back to your HQ

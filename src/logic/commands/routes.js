@@ -130,6 +130,19 @@ export const ROUTES = {
       x => turn.spend(x, c.unit, { action: 1 }),
     ]),
   },
+  Repair: {   // one critical first, else HP; the vehicle carries the repair mark (SPEC §7)
+    unit: true,
+    validate: (s, c, d) => lifecycle.validateRepair(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Repair'),
+    apply: (s, c, d) => {
+      const critical = s.units[c.target].criticals[0];
+      return chain(s, [
+        x => (critical ? lifecycle.fixCritical(x, c.target) : combat.setMembers(x, c.target, lifecycle.repairedMembers(x, c, d))),
+        x => status.markRepaired(x, c.target),
+        x => turn.spend(x, c.unit, { action: 1 }),
+        x => ({ state: x, events: [ev('Repaired', { unit: c.target, by: c.unit, ...(critical ? { critical } : {}) })] }),
+      ]);
+    },
+  },
   Abandon: {
     unit: true,
     validate: (s, c, d) => lifecycle.validateAbandon(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Abandon'),

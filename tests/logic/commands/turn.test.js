@@ -378,4 +378,6 @@ test('Upgrade: a weapon kit swaps one model\'s main weapon; requirements, limit 
   assert.equal(fired.length, 6, 'still six weapons: one Garand became a BAR');
   const next = endTurn(endTurn(r.state, data).state, data).state;
   assert.equal(apply(next, cmd, data, createRng(1)).error, 'already_upgraded');
+  const engaged = tweak(rich, 'u1', { engaged: true });
+  assert.equal(apply(engaged, cmd, data, createRng(1)).error, undefined, 'a kit can be bought in combat (2026-12-11)');
 });

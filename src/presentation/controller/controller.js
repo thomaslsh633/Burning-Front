@@ -85,7 +85,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
    * (move … icons: the mode's own, see its file). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
    * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
    * cover the destination gives against the nearest seen enemy.
-   * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns) — { pos, facing, deg, range, hexes (in range and arc) };
+   * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns), or a long-pressed unit's range
+   *   with its longest weapon (any arc) — { pos, facing, deg, range, hexes (in range and arc) };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
@@ -106,14 +107,17 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       const tgt = s.units[pv.target], line = sightLine(s, data, sel.pos, tgt.pos, eyeHeight(sel, data));
       out.los = { from: sel.pos, to: tgt.pos, kind: line.block ? 'blocked' : line.obscured ? 'obscured' : 'clear' };
     }
-    const arced = sel ? firingWeapons(sel, data).filter(w => w.weapon.attack && arcOf(sel, w, data) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
-    if (arced) {   // hexes: the tiles inside the fan the weapon reaches (legacy isInArcDeg; playtest 2026-12-11)
-      const facing = m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg = arcOf(sel, arced, data), range = weaponRange(sel, arced, data);
-      const hexes = keys(disk(sel.pos, range).filter(h => inside(h, s.map.cols, s.map.rows) && distance(sel.pos, h) >= Math.max(1, arced.weapon.attack.range_hex.min ?? 0) && arcContains(sel.pos, facing, deg, h)));
-      out.arc = { pos: sel.pos, facing, deg, range, hexes };
+    // the range shown: a long-pressed unit's longest weapon (any arc; 2026-12-11), else the selected unit's arced weapon
+    const inspected = s.units[ui.inspect?.unit], who = inspected ?? sel;
+    const longest = who ? firingWeapons(who, data).filter(w => w.weapon.attack && (inspected || arcOf(who, w, data) < 360)).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
+    if (longest) {   // hexes: the tiles inside the fan the weapon reaches (legacy isInArcDeg; playtest 2026-12-11)
+      const facing = !inspected && m?.kind === 'turn' ? m.facing : longest.mount === 'turret' ? who.turretFacing : who.facing, deg = arcOf(who, longest, data), range = weaponRange(who, longest, data);
+      const hexes = keys(disk(who.pos, range).filter(h => inside(h, s.map.cols, s.map.rows) && distance(who.pos, h) >= Math.max(1, longest.weapon.attack.range_hex.min ?? 0) && arcContains(who.pos, facing, deg, h)));
+      out.arc = { pos: who.pos, facing, deg, range, hexes };
     } else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2, hexes: [] };   // no arc: a short wedge shows the hull's new facing
     mode().tiles(ctl, s, sel, out);   // the mode's own tiles
     if (ui.pick?.startsWith('rebuild:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(8)]?.hexes ?? []));   // the picked site
+    if (ui.pick?.startsWith('repair:') && s.units[ui.pick.slice(7)]) out.blue.push(key(s.units[ui.pick.slice(7)].pos));   // the vehicle to repair
     return out;
   }
 
@@ -161,6 +165,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id === 'turn:confirm' && ui.mode?.kind === 'turn') return send({ type: 'Turn', side, unit: ui.selected, facing: ui.mode.facing });
     if (id === 'turn:cancel') return set({ mode: null, pick: null });
     if (id.startsWith('rebuild:') && ui.selected) return send({ type: 'Rebuild', side, unit: ui.selected, structure: id.slice(8) });
+    if (id.startsWith('repair:') && ui.selected) return send({ type: 'Repair', side, unit: ui.selected, target: id.slice(7) });
     if (id.startsWith('convert:') && ui.selected) return send({ type: 'Convert', side, unit: ui.selected, to: id.slice(8) });
     if (id.startsWith('upgrade:') && ui.selected) return send({ type: 'Upgrade', side, unit: ui.selected, upgrade: id.slice(8) });
     if (id.startsWith('garrison:') && ui.selected) return send({ type: 'Garrison', side, unit: ui.selected, building: id.slice(9) });
@@ -228,6 +233,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       if (!why({ type, unit: u.id, [field]: id })) act.push(item(`${type.toLowerCase()}:${id}`, 'act', type.toLowerCase(), { type: 'action', id: type.toLowerCase() }));
     }
     if (u.container) act.push(order('exit', 'Exit', 'exit'));
+    // repair: one tile per own vehicle the unit could fix now (the vehicle's name, a wrench); picking one shows it in blue
+    for (const t of Object.values(s.units)) if (t.id !== u.id && !why({ type: 'Repair', unit: u.id, target: t.id })) act.push(item(`repair:${t.id}`, 'act', 'repair', { type: 'unit', id: t.sbps }));
     if (passengers(s, u.id).length) act.push(order('unload', 'Unload', 'unload'),
       ...passengers(s, u.id).map(p => item(`exit:${p.id}`, 'act', 'exit', { type: 'unit', id: p.sbps }, { targeted: true })));
     const mun = abilitiesOf(u, data).map(id => {

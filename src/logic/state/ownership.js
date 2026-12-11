@@ -7,7 +7,7 @@ export const UNIT_FIELD_OWNERS = {
   'fsm.action': 'turn', budget: 'turn', overwatch: 'turn', 'timers.reload': 'turn',
   'fsm.stance': 'crew', 'timers.stance': 'crew',
   'fsm.location': 'transport', container: 'transport',
-  'fsm.morale': 'status', suppression: 'status', retreatTo: 'status', xp: 'status', rank: 'status', engaged: 'status',
+  'fsm.morale': 'status', suppression: 'status', retreatTo: 'status', xp: 'status', rank: 'status', engaged: 'status', marks: 'status',
   'fsm.life': 'lifecycle', criticals: 'lifecycle', crew: 'lifecycle', team: 'lifecycle', sbps: 'lifecycle',
   'timers.build': 'build', cooldowns: 'skills',
   'fsm.visibility': 'vision', 'timers.revealedUntil': 'vision',

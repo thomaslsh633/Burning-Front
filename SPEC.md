@@ -123,8 +123,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   A map that sets no `sectors` gets one per HQ and per resource point (VPs sit inside one): each hex takes the nearest of
   them on the ground, HQ sectors reach 1 hex further (3.5 on maps 40+ columns wide), out-of-bounds hexes none, mirrored on
   maps that are their own 180° turn (legacy v131; 2026-12-11, `logic/terrain` autoSectors, at map build). `sectors: []` = none.
-  Drawn (2026-12-11, legacy v132): a thin light line between sectors; a held sector (its resource point's owner, the HQ
-  sector its HQ's side) is outlined just inside its edge in its side's colour.
+  Drawn (2026-12-11, legacy v132 / v135): borders run through the midpoints between neighbouring tile centres, each stretch
+  between two three-sector corners straightened (tolerance one hex radius), so no hex outline shows; a thin light line
+  between sectors; a side's territory (sectors held: the resource point's owner, the HQ sector its HQ's side) is outlined
+  just inside it in its side's colour, not along borders between two of its own sectors.
 - Income per own turn: HQ 60 MP + 5 fuel + 10 munitions (none while the HQ is destroyed); manpower points 70 MP; fuel points 12 fuel + 10 MP; munition points
   11 munitions + 10 MP; VPs pay nothing; a map may set a point's own yield (`yield`) (D2-8, confirmed 2026-11-26).
   Sectors (when the map defines them) as above.
@@ -242,6 +244,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Repair: every engineer-type unit and recovery vehicles; full amount even when engaged (v140, v158).
   The repaired vehicle carries the repair mark until its side's next turn: received hit chance ×2 (cap 100 %), received damage ×2.
   The repairer cannot attack or use abilities in the turn it repairs, and cannot start repairing after attacking (v158).
+  Built 2026-12-11 (`logic/lifecycle` repair, `data/balance/economy.json` repair, `combat.json` repaired_received): a unit
+  whose CoH3 abilities hold a repair ability (engineers, pioneers, sappers, recovery vehicles) repairs an own vehicle within
+  1 hex as its action (so never after attacking, and no attack or ability after it), free: the first critical it suffered,
+  else each living member +12 % of its full HP (recovery vehicles +24 %; legacy 30 / 60 of a 259 HP Sherman). Tray: a
+  wrench tile per vehicle it could fix now; the first tap shows the vehicle in blue, the second repairs. The AI does not repair yet.
 - Healing out of combat at turn start: HQ +20 within 3 hexes, medical vehicles / medic bunkers +15 within 3 (v140); none while engaged (v158).
 - Conversion (2026-11-26, replaces v208): CoH3 field conversions to another blueprint (`data/rules/conversions.json`), anywhere,
   out of combat (not engaged), for the listed cost and the unit's action; in place, keeping id, hex, facing and veterancy;
@@ -250,8 +257,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   is research-unlocked; neither is built yet, so those are refused. Weapon upgrades on the
   same blueprint (221 Panzerbüchse 41 and radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.
   Squads reached only by conversion are not produced by buildings.
-- Weapon kits (2026-11-28): a squad buys an upgrade from its CoH3 upgrade list (cost, limit per squad, out of combat, its
-  action); each kit's weapon replaces one model's main weapon (e.g. riflemen BAR: one Garand becomes a BAR). Requirements
+- Weapon kits (2026-11-28): a squad buys an upgrade from its CoH3 upgrade list (cost, limit per squad, its action; also
+  while engaged, 2026-12-11, user); each kit's weapon replaces one model's main weapon (e.g. riflemen BAR: one Garand becomes a BAR). Requirements
   are CoH3's (research / battlegroup unlocks, or a building of a type): held in `teams[t].unlocks`, which research and
   doctrines will fill (not built; `?unlock=all` in the greybox for testing). Build time not modelled yet.
 
@@ -287,7 +294,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
 - Flow (2026-11-28, D3-3e): an attack preview shows a panel at the top centre (shooter → target, expected HP loss %,
   expected kills when any, suppression, range band and cover; taps pass through it to the map, 2026-12-11); Undo (↶, above Next unit) takes back moves the store allows
-  (no reveal, never attacks); a long press (450 ms) shows a unit (own or a seen enemy, expanded, read-only) or a hex
+  (no reveal, never attacks); a long press (450 ms) shows a unit (own or a seen enemy, expanded, read-only; its range with its
+  longest weapon tinted yellow, a circle or its firing arc, 2026-12-11) or a hex
   (terrain, cover, infantry / vehicle move cost, elevation, smoke left) in the card without selecting, and the next tap only
   closes it; back (Esc, Android back) steps out: card / sheet → mode → category → selection; two-finger twist turns the map
   60°; PC keys Space end turn, Tab next, A attack, Z undo, Esc back, Q / E turn map, + / − zoom.

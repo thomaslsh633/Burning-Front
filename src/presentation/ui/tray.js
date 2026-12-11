@@ -9,7 +9,7 @@ import { nameOf } from './card.js';
 import { unitSummary, summaryLines } from './summary.js';
 
 /** shortcut: glyphs until the SVG icon set (art direction §6.2, D7). */
-const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', reinforce: '➕', garrison: '🏠', board: '🚚', exit: '⬆', unload: '⬇', build: '🔨',
+const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', reinforce: '➕', garrison: '🏠', board: '🚚', repair: '🔧', exit: '⬆', unload: '⬇', build: '🔨',
   doctrine: '★', research: '⚗', upgrade: '🔫', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
   squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '⟳', confirm: '✔', cancel: '✖', back: '↩' };
 const GROUPS = ['act', 'tgl', 'mun', 'wpn', 'bld', 'rec', 'res', 'cat'];

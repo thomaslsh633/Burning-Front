@@ -1,11 +1,15 @@
 {
-  "about": "Combat tuning (SPEC §4, §5, §10). Weapon numbers come from the weapon data; these are the rules around them. weapon_arcs_deg (2026-11-28): the only firing arcs — machine-gun teams (heavy_machine_gun weapons), anti-tank heavy weapon teams (anti_tank_gun weapons) and a vehicle's fixed (casemate) gun; every other weapon fires all round, indirect fire always (the CoH3 weapon arcs are not used).",
+  "about": "Combat tuning (SPEC §4, §5, §10). repaired_received (SPEC §7, v158): a vehicle repaired this round takes hit chance × accuracy (capped at 100 %) and damage × damage until its side's next turn. Weapon numbers come from the weapon data; these are the rules around them. weapon_arcs_deg (2026-11-28): the only firing arcs — machine-gun teams (heavy_machine_gun weapons), anti-tank heavy weapon teams (anti_tank_gun weapons) and a vehicle's fixed (casemate) gun; every other weapon fires all round, indirect fire always (the CoH3 weapon arcs are not used).",
   "lost_men_received_accuracy": 0.3,
   "attacker_morale_accuracy": {
     "SUPPRESSED": 0.5,
     "PINNED": 0.25
   },
   "retreating_received_accuracy": 0.5,
+  "repaired_received": {
+    "accuracy": 2,
+    "damage": 2
+  },
   "emplaced_received": {
     "damage": 0.9,
     "suppression": 0.8

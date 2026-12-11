@@ -5,7 +5,7 @@
 ## Owns
 - the camera: quarter view, map turned 45°, seen from 35° above the ground (SPEC §9; same projection as the greybox)
 - camera / projection, hex → screen
-- passes: terrainPass (cached offscreen), sector borders (thin light lines; a held sector outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
+- passes: terrainPass (cached offscreen), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

@@ -5,7 +5,7 @@
 // works while its build / repair / clearing event plays (WORK, the worker in `by`). Events without a duration take effect at once.
 // It keeps a view of its own (where a moving unit is shown, units already removed from the state) and never decides an
 // outcome: every result comes from the event. Time comes in through step(ms); the page drives it with services/clock.
-const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared'];
+const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared', 'Repaired'];
 const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0, ...Object.fromEntries(WORK.map(t => [t, 600])) }, FALLEN = 60, FALL = 300;
 
 /** → { push(events, before) → started, step(ms) → started, frame(), busy(), skip() → not started, speed(n?) } */

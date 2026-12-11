@@ -4,6 +4,8 @@
     "ui.act.reinforce": "Reinforce",
     "reason.cannot_reinforce": "Cannot reinforce",
     "reason.full_strength": "Full strength",
+    "reason.cannot_repair": "Cannot repair",
+    "reason.not_damaged": "Not damaged",
     "reason.needs_tier": "Build the tier below first",
     "ui.menu.opponent": "Red played by",
     "ui.menu.computer": "Computer",

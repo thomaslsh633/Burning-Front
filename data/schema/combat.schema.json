@@ -24,6 +24,24 @@
       "minimum": 0,
       "maximum": 1
     },
+    "repaired_received": {
+      "type": "object",
+      "properties": {
+        "accuracy": {
+          "type": "number",
+          "minimum": 1
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "accuracy",
+        "damage"
+      ]
+    },
     "emplaced_received": {
       "type": "object",
       "properties": {

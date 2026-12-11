@@ -51,7 +51,7 @@ export const UNIT_TURN_START = Object.freeze([
   { axis: 'life', run: (s, d, rng, id) => siteWork(s, d, id) },
   { axis: 'location', run: null },
   { axis: 'stance', run: (s, d, rng, id) => crew.crewTurnStart(s, id) },
-  { axis: 'morale', run: (s, d, rng, id) => status.decaySuppression(s, id, d) },
+  { axis: 'morale', run: (s, d, rng, id) => chain(s, [x => status.decaySuppression(x, id, d), x => status.clearMarks(x, id)]) },
   { axis: 'action', run: (s, d, rng, id) => (s.units[id].fsm.morale === 'RETREATING' ? retreatWalk(s, d, rng, id, true) : turn.refreshUnit(s, id, d)) },
   { axis: 'visibility', run: null },
   { axis: 'cooldowns', run: (s, d, rng, id) => skills.tickCooldowns(s, id) },

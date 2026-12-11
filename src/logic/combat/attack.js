@@ -45,6 +45,7 @@ export function volleyModel(state, data, att, w, tgt) {
     att.budget.moved ? wp.moving?.accuracy ?? 1 : 1,
     tgt.kind === 'squad' && n > 1 ? 1 + (c.lost_men_received_accuracy * lost) / (n - 1) : 1,
     tgt.fsm.morale === 'RETREATING' ? c.retreating_received_accuracy : 1,
+    tgt.marks?.repair ? c.repaired_received.accuracy : 1,   // repaired this round (SPEC §7)
     obscured ? data.balance.vision.obscured_accuracy : 1,
     am.weapon_accuracy ?? 1, tm.received_accuracy ?? 1,
     // tighter scatter: only the shells that land by scatter (1 − direct_share) gain, as the landing area ÷ scatter²
@@ -57,7 +58,7 @@ export function volleyModel(state, data, att, w, tgt) {
   // veterancy: the attacker's damage × and + (per CoH3 hit, scaled to our shot), penetration ×, splash members +;
   // the target's received damage × and armour + (front and side)
   const dmgAdd = am.weapon_damage_add && wp.damage ? 1 + am.weapon_damage_add / wp.damage : 1;
-  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * dmgAdd * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1)
+  return { band: b, cover, shots, factors, damage: a.damage_per_shot[b] * dmgAdd * (coverMods.damage ?? 1) * (emplaced ? c.emplaced_received.damage : 1) * (tgt.marks?.repair ? c.repaired_received.damage : 1)
     * (am.weapon_damage ?? 1) * (tm.received_damage ?? 1),
     penetration: am.weapon_penetration ?? 1, armorAdd: tm.armor_add ?? 0, aoeAdd: am.aoe_member_cap ?? 0,
     suppressionPerShot: supp, indirect: a.fire_mode === 'indirect' };
