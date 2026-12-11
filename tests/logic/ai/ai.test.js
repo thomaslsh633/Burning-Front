@@ -202,3 +202,14 @@ test('towing: a heavy gun packs only for a tow; the half-track fetches it, it bo
   const near = { ...s3, units: { ...s3.units, ...testMatch([{ team: 'red', sbps: 'riflemen_us', pos: { c: fetch.to.c + 4, r: fetch.to.r }, id: 'r1' }]).state.units } };
   assert.deepEqual(unitCommand(near, 'blue', data, 'u2'), { type: 'Unload', side: 'blue', unit: 'u2' });
 });
+
+test('AI repair: an engineer next to a badly damaged own vehicle repairs it (a critical first); a light scratch is left', () => {
+  const H = (c, r) => ({ c, r });
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(3, 3) }, { team: 'blue', sbps: 'sherman_us', pos: H(4, 3) },
+    { team: 'blue', sbps: 'sherman_us', pos: H(3, 4) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }]);
+  const at = (s, id, share) => tweak(s, id, { members: s.units[id].members.map(m => ({ ...m, hp: Math.round(m.hp * share) })) });
+  const hurt = at(at(state, 'u2', 0.5), 'u3', 0.6);
+  assert.deepEqual(unitCommand(hurt, 'blue', data, 'u1'), { type: 'Repair', side: 'blue', unit: 'u1', target: 'u2' }, 'the worse one');
+  assert.equal(unitCommand(tweak(hurt, 'u3', { criticals: ['engine_damaged'] }), 'blue', data, 'u1').target, 'u3', 'a critical first');
+  assert.notEqual(unitCommand(at(state, 'u2', 0.95), 'blue', data, 'u1')?.type, 'Repair');
+});

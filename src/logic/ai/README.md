@@ -12,7 +12,7 @@
   first, EndTurn); the caller applies each (store.dispatch) before asking for the next — done (D5-1)
 - `unitCommand(state, team, data, unitId)` — one unit's best command now, or null: retreat, attack (expected HP loss ×
   value; its weapons or a weapon ability), set up a team weapon facing an enemy, move (progress, cover, threat, a shot from there), hold — done (D5-1);
-  capture a crewless gun close by, tow a heavy gun with an own vehicle (fetch, board, unload near the goal or an enemy) — done (2026-12-06)
+  repair the worst own vehicle in reach (`ai.json` repair; 2026-12-11), capture a crewless gun close by, tow a heavy gun with an own vehicle (fetch, board, unload near the goal or an enemy) — done (2026-12-06)
 - `goalsOf(state, data, team)`, `maxRange(unit, data)` — done
 - weights: `data/balance/ai.json`; production buys by combat power per price from `data.power` (`data/generated/power.json`,
   written by `tools/greybox/report.js` from simulated duels); mission group orders (D5-2); difficulty profiles come next

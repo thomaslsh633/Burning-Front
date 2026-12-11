@@ -14,6 +14,7 @@
 - `band`, `armorFace`, `penChance`, `splashFactor`, `targetMods`, `hitChance`, `wholeDamage` — done
 - `firingWeapons(unit, data)`, `weaponReach(state, data, unit, weapon, hex)`, `weaponRange(unit, weapon, data)` (veteran range) — done
 - `canAttack`, `volleyModel`, `previewAttack`, `resolveAttack` (direct and indirect fire) — done; counter fire and overwatch fire use `resolveAttack` (who may react: `logic/turn`); barrages and blind fire follow with `skills`
+- `blindWeapons`, `canAttackHex`, `blindTargets` (route `AttackHex`: indirect fire at an unseen hex, `resolveAttack` with `use { hex, own, blind }`: ammo spent, accuracy ÷ fog multipliers, spread + 1; SPEC §5) — done 2026-12-11
 - `setMembers` (crew changes: abandon, recrew) — done (D2-7); a crew without its towed gun fires its own small arms
 - `raiseRankHp(state, unitId, fromRank, data)` — each living member gains the rise in its full HP after a rank-up (2026-12-10)
 

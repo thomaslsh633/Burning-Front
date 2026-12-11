@@ -5,6 +5,8 @@
     "reason.cannot_reinforce": "보충할 수 없음",
     "reason.full_strength": "병력 완전",
     "reason.cannot_repair": "수리 불가",
+    "reason.hex_seen": "보이는 칸: 대상을 공격",
+    "reason.cannot_fire_blind": "맹목 사격 불가",
     "reason.not_damaged": "수리할 곳 없음",
     "reason.needs_tier": "아래 단계 건물을 먼저 지으세요",
     "ui.menu.opponent": "적군 조종",

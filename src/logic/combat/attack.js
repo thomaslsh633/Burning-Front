@@ -1,9 +1,9 @@
 // Attacks: check, preview and resolve with the same numbers (SPEC §4, §5, §10).
 // Writes only members (HP) and ammo (src/logic/state/ownership.js). Suppression, criticals, deaths, reveal and the
 // action budget belong to status, lifecycle, vision and turn; resolveAttack returns them for the route to apply.
-import { distance, disk, inside } from '../hex/index.js';
+import { distance, disk, inside, key } from '../hex/index.js';
 import { unitAt, putUnit, isOnMap } from '../state/index.js';
-import { canSee, coverAgainst, sightLine, eyeHeight, coverEntry } from '../vision/index.js';
+import { canSee, coverAgainst, sightLine, eyeHeight, coverEntry, visibleHexes } from '../vision/index.js';
 import { ev } from '../events/index.js';
 import { rankMods } from '../status/index.js';
 import { band, armorFace, penChance, splashFactor, targetMods, hitChance, wholeDamage } from './formulas.js';
@@ -134,6 +134,37 @@ function splash(unit, amount, count, skip, rng, events) {
   return u;
 }
 
+/** The unit's weapons that may fire at a hex its side does not see: indirect fire without needs_sight (SPEC §10). */
+export const blindWeapons = (unit, data) => firingWeapons(unit, data).filter(w => w.weapon.attack.fire_mode === 'indirect' && !(w.weapon.traits || []).includes('needs_sight'));
+
+/** Blind fire at a hex the side does not see (AttackHex { unit, hex }): ammo, a blind weapon in reach. → reason or null.
+ *  seen: the side's visible hex keys, when the caller has them (blindTargets checks many hexes). */
+export function canAttackHex(state, data, attackerId, hex, seen = null) {
+  const att = state.units[attackerId];
+  if (!hex || !inside(hex, state.map.cols, state.map.rows)) return 'bad_hex';
+  if ((seen ?? visibleHexes(state, data, att.team)).has(key(hex))) return 'hex_seen';
+  if (att.ammo <= 0) return 'out_of_ammo';
+  const ws = blindWeapons(att, data);
+  if (!ws.length) return 'cannot_fire_blind';
+  const reasons = ws.map(w => weaponReach(state, data, att, w, hex));
+  return reasons.some(r => r === null) ? null : reasons[0];
+}
+
+/** Hex keys the unit could fire at blind now (the visible set is computed once). */
+export function blindTargets(state, data, attackerId) {
+  const att = state.units[attackerId], seen = visibleHexes(state, data, att.team), out = [];
+  if (!blindWeapons(att, data).length) return out;
+  for (let r = 0; r < state.map.rows; r++) for (let c = 0; c < state.map.cols; c++) if (!canAttackHex(state, data, attackerId, { c, r }, seen)) out.push(key({ c, r }));
+  return out;
+}
+
+/** Blind fire: accuracy ÷ the CoH3 fog-of-war scatter multipliers (angle × distance) and extra spread (data/balance/indirect.json blind). */
+const blindFactor = (w, data) => {
+  const b = data.balance.indirect.blind, sc = w.weapon.scatter || {};
+  // shortcut: CoH3 per-weapon fow_*_multiplier are not imported yet (most indirect weapons have 1.25); import them for exact values
+  return 1 / ((sc.fow_angle_multiplier ?? b.default_fow_multiplier) * (sc.fow_distance_multiplier ?? b.default_fow_multiplier));
+};
+
 /**
  * Resolve one attack: every firing weapon in reach fires its volley; each shot rolls hit, then penetration; a hit lands on
  * one member and never carries over; AoE splashes squads. Indirect shells may land off target (spread).
@@ -141,6 +172,7 @@ function splash(unit, amount, count, skip, rng, events) {
  * misses fly into the line on the target's covering edge.
  * use (an ability, logic/skills): { weapons, hex? } — fire these weapons instead, at the hex when given (targetId null): every
  * shell lands there or within the spread and hits whatever stands where it lands; no ammo is spent (the ability's cost is paid).
+ * use.own: the unit's own fire at a hex (blind fire): ammo is spent; use.blind: accuracy × blindFactor, spread + extra_spread_hex.
  * → { state, events, suppression: { unitId: points }, criticals: [{ unit, critical }], featureHits: [{ hex | edge, amount, pen, weapon }] }
  */
 export function resolveAttack(state, data, attackerId, targetId, rng, use = null) {
@@ -157,18 +189,19 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
     let hits = 0, pens = 0, misses = 0;
     const pen = w.weapon.penetration[b] * (rankMods(att, data).weapon_penetration ?? 1);
     const shotEvents = [];
-    if (!use) perShotAmmo = Math.max(perShotAmmo, (w.weapon.ammo?.per_shot ?? 1) * (indirect ? shots : 1));
+    if (!use || use.own) perShotAmmo = Math.max(perShotAmmo, (w.weapon.ammo?.per_shot ?? 1) * (indirect ? shots : 1));
     for (let shot = 0; shot < shots; shot++) {
       // indirect: the shell lands on the aimed hex or a random hex within the spread; it hits whatever stands there
       let aimed = aim;
-      if (indirect && w.weapon.indirect?.spread_hex) {
-        const spots = disk(aim, w.weapon.indirect.spread_hex).filter(h => inside(h, s.map.cols, s.map.rows));
+      const spread = (w.weapon.indirect?.spread_hex ?? 0) + (use?.blind ? data.balance.indirect.blind.extra_spread_hex : 0);
+      if (indirect && spread) {
+        const spots = disk(aim, spread).filter(h => inside(h, s.map.cols, s.map.rows));
         aimed = spots[rng.int(spots.length)];
       }
       if (indirect) featureHits.push({ hex: { ...aimed }, amount: m?.damage ?? a.damage_per_shot[b], pen, weapon: w.weapon });
       const victim = indirect ? unitAt(s, aimed) : s.units[targetId];
       if (!victim) continue;
-      const mv = m ?? volleyModel(s, data, att, w, victim);
+      const mv0 = m ?? volleyModel(s, data, att, w, victim), mv = use?.blind ? { ...mv0, factors: [...mv0.factors, blindFactor(w, data)] } : mv0;
       let v = victim;
       const face = armorFace(v, att.pos, c.armor_arcs_deg);
       const i = pick(v.members, rng);

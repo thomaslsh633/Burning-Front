@@ -73,7 +73,7 @@ export function fire(state, d, rng, attackerId, targetId, use = null) {
     x => strandedSteps(x, state, d),
     ifUnit(attackerId, x => vision.revealOnFire(x, attackerId, d)),
     x => status.setEngaged(x, attackerId),
-    x => (use ? NONE(x) : turn.startReload(x, attackerId, d)),   // an ability has its own cooldown
+    x => (use && !use.own ? NONE(x) : turn.startReload(x, attackerId, d)),   // an ability has its own cooldown
   ]);
   return { state: out.state, events: [...r.events, ...out.events] };
 }

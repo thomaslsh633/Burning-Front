@@ -340,3 +340,16 @@ test('a long press on a unit shows its range: its longest weapon, all round, til
   assert.equal(ctl.highlights().arc, null, 'the next tap closes it');
   assert.ok(data);
 });
+
+test('blind fire: attack mode outlines the unseen hexes a mortar can shell; first tap shows the landing area, second tap fires', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(1, 5), stance: 'EMPLACED' }, { team: 'red', sbps: 'grenadier_ger', pos: H(9, 5) }]);
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(1, 5) });
+  ctl.onIntent({ type: 'tapButton', id: 'attack' });
+  assert.ok(ctl.highlights().target.includes('9,5') && !ctl.highlights().target.includes('4,5'));
+  ctl.onIntent({ type: 'tapHex', ...H(9, 5) });
+  assert.equal(ctl.ui().preview.cmd.type, 'AttackHex');
+  assert.equal(ctl.highlights().aoe.length, 7, 'spread 0 + 1 blind: the hex and its six neighbours');
+  ctl.onIntent({ type: 'tapHex', ...H(9, 5) });
+  assert.equal(store.getState().units.u1.budget.action, 0, 'fired');
+});

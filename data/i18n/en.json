@@ -5,6 +5,8 @@
     "reason.cannot_reinforce": "Cannot reinforce",
     "reason.full_strength": "Full strength",
     "reason.cannot_repair": "Cannot repair",
+    "reason.hex_seen": "Hex in sight: attack the target",
+    "reason.cannot_fire_blind": "Cannot fire blind",
     "reason.not_damaged": "Not damaged",
     "reason.needs_tier": "Build the tier below first",
     "ui.menu.opponent": "Red played by",

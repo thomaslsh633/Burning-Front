@@ -1,7 +1,7 @@
 // Computer player, tactical layer (D5-1, docs/game-design.md §10): each unit scores what it can do with the same rule
 // functions the player's previews use, and does the best — retreat when badly hurt and under pressure, attack the target
 // with the best expected HP loss for its value, set a team weapon up facing an enemy in range, move to the reachable hex
-// that best trades progress toward its goal, cover, enemy fire and a shot from there, or hold (overwatch); a unit that must
+// that best trades progress toward its goal, cover, enemy fire and a shot from there, or hold (overwatch); repairers fix own vehicles in reach; a unit that must
 // reach a place itself (an escorted unit) moves first and counts progress more. It sees only
 // what its side sees (vision). Goals: in capture mode the nearest point it does not own, a mission's player side its
 // primary objectives, otherwise the seen enemy; a mission's computer side follows its groups' orders (hold, defend an
@@ -21,7 +21,7 @@ import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
 import { validateCrewMove, towedOnly } from '../crew/index.js';
 import { passengers, validateEnter } from '../transport/index.js';
-import { validateRecrew } from '../lifecycle/index.js';
+import { validateRecrew, canRepair } from '../lifecycle/index.js';
 import { distance, direction, fromKey, neighbour, neighbours, key, arcContains } from '../hex/index.js';
 
 const seenCache = new WeakMap();   // state → { team: { hexes, enemies } }: a turn asks the same state many times
@@ -198,6 +198,10 @@ export function unitCommand(state, team, data, id) {
   const re = ok({ type: 'Reinforce', side: team, unit: id });   // near its HQ with lost men: buy them back (2026-12-03)
   if (re) return re;
   if (validate(state, { type: 'Reinforce', side: team, unit: id }, data) === 'no_action_left') return null;   // stay to reinforce next turn
+  const fix = canRepair(u, data) && unitsOf(state, team).filter(v => v.kind === 'vehicle' && (v.criticals.length || hpShare(v, data) < w.repair.hp_share))
+    .map(v => ok({ type: 'Repair', side: team, unit: id, target: v.id })).filter(Boolean)
+    .sort((a, b) => state.units[b.target].criticals.length - state.units[a.target].criticals.length || hpShare(state.units[a.target], data) - hpShare(state.units[b.target], data))[0];
+  if (fix) return fix;   // a repairer fixes the worst own vehicle in reach (2026-12-11); shortcut: it does not walk to one, the vehicle must come close
   const site = siteFor(state, data, team, u);   // engineers build the next tier first (D6)
   if (site) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: site.b.id }); if (c) return c; }
   const prize = !site && prizesFor(state, data, team, u)[0];   // a crewless gun close by: capture it (2026-12-06)

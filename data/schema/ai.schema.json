@@ -91,6 +91,12 @@
         "advance_gain"
       ]
     },
+    "repair": {
+      "type": "object",
+      "properties": { "hp_share": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "additionalProperties": false,
+      "required": ["hp_share"]
+    },
     "retreat": {
       "type": "object",
       "properties": {

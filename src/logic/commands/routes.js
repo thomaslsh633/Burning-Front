@@ -72,6 +72,14 @@ export const ROUTES = {
       x => counterFire(x, d, rng, c.target, c.unit),
     ]),
   },
+  AttackHex: {   // blind fire at a hex the side does not see: no target, so no counter fire (SPEC §5, §10)
+    unit: true,
+    validate: (s, c, d) => combat.canAttackHex(s, d, c.unit, c.hex) ?? turn.budgetCheck(s.units[c.unit], 'Attack') ?? turn.reloadCheck(s.units[c.unit]),
+    apply: (s, c, d, rng) => chain(s, [
+      x => fire(x, d, rng, c.unit, null, { weapons: combat.blindWeapons(x.units[c.unit], d), hex: c.hex, blind: true, own: true }),
+      x => turn.spend(x, c.unit, { action: 1, fired: true }),
+    ]),
+  },
   AttackFeature: {
     unit: true,
     validate: (s, c, d) => combat.canAttackFeature(s, d, c.unit, c.target) ?? turn.budgetCheck(s.units[c.unit], 'Attack') ?? turn.reloadCheck(s.units[c.unit]),
