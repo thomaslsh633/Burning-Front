@@ -1,5 +1,11 @@
 {
  "weapon": {
+  "luger_pistol_partisan_us": {
+   "name": "weapon.luger_pistol_partisan_us.name",
+   "sound": {
+    "fire": "pistol"
+   }
+  },
   "panzerschreck_single_shot_saboteur_us": {
    "name": "weapon.panzerschreck_single_shot_saboteur_us.name",
    "sound": {

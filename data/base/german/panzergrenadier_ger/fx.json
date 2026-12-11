@@ -1,5 +1,11 @@
 {
  "weapon": {
+  "mp44_panzergrenadier_ger": {
+   "name": "weapon.mp44_panzergrenadier_ger.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "grenade_bundle_ger": {
    "name": "weapon.grenade_bundle_ger.name",
    "sound": {

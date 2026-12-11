@@ -408,12 +408,16 @@ Confirmed 2026-11-25 (rewrite):
   (57 mm AT 202 / 201 / 199). Only ratios (accuracy, multipliers) keep two decimals.
 - Factions and data sets: Wehrmacht, US Forces, Afrikakorps from their CoH3 sets. British Forces are one faction
   (2026-12-03, user; was British and British North Africa): CoH3 `british_africa`'s buildings, squads, doctrines and
-  research, plus the CoH3 `british` (Italy) squads with no North Africa version — 2-pounder AT gun, Valentine
+  research, plus the CoH3 `british` (Italy) squads with no North Africa version — 2-pounder AT gun
   (`production.json` `races`, `exclude` drops the Italy duplicates). Saves from before load as British.
 - Roster: units CoH3 produces, builds, spawns by upgrade or calls in, plus units restored from v214 (Fallschirmjäger,
-  Fallschirmpioniere, medical half-track, Stummel, recovery vehicle, medical truck; US ambulance, recovery vehicle, 6×6 truck).
-  British North Africa: every CoH3 `british_africa` squad (73), incl. Indian infantry, SAS, Commandos, Crusader 57 mm, Priest.
-  Missing stats come from comparable units (`clone` in roster.json): Australian supply truck cost from the CWT 15 flatbed.
+  Fallschirmpioniere, medical half-track, Stummel, recovery vehicle, medical truck; US ambulance, recovery vehicle).
+  British North Africa: every CoH3 `british_africa` squad, incl. Commandos, Crusader 57 mm, Priest. Missing stats come
+  from comparable units (`clone` in roster.json). Cut by design (2026-12-11, user; `cut` in roster.json, with the reason):
+  duplicates and unnamed squads — US Sherman Bulldozer ×2, second 4×4, 6×6 and medical 4×4 trucks, the three partisan
+  squads; German 222 specialist, tank-hunter Panzergrenadiers; British CWT 15 flatbed and Australian supply truck, the
+  unnamed T1 squads (sniper, SAS, Indian infantry, officer, medic), commando Vickers, Marmon-Herrington, Valentine.
+  Afrikakorps' Stuka and 88 half-tracks are made only in the Heavy Weapon Kompanie (T3A), not both T3 branches.
   Every unit coh3stats.com lists with an English name is in the roster too (e.g. Assault Grenadiers, Guastatori, Folgore,
   Goliath, Panzer IV for Afrikakorps); squad price, population and build time come from coh3stats where it has the unit.
 - No battlegroup call-ins and no doctrine buildings (2026-11-26, 2026-11-28): units no CoH3 production building makes

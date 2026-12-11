@@ -19,6 +19,22 @@
    }
   }
  },
+ "ebps": {
+  "officer_tommy_africa_uk": {
+   "name": "entity.officer_tommy_africa_uk.name",
+   "model": {
+    "id": "officer_tommy_africa_uk",
+    "anim_class": "infantry"
+   }
+  },
+  "tommy_africa_uk": {
+   "name": "entity.tommy_africa_uk.name",
+   "model": {
+    "id": "tommy_africa_uk",
+    "anim_class": "infantry"
+   }
+  }
+ },
  "sbps": {
   "tommy_africa_uk": {
    "name": "unit.tommy_africa_uk.name",

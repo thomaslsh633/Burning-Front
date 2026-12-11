@@ -85,8 +85,10 @@ test('weaponsOf: the entity itself is a weapon item, or its hardpoints point to 
   assert.deepEqual(weaponsOf(src.ebps.get(`${E}/infantry/rifleman_us`).rec, src.ebps), [GARAND]);
 });
 
-test('roster.json clone: a squad with no CoH3 cost takes the cost of its comparable squad (real data)', async () => {
-  const { gameData } = await import('../helpers/game-data.js');
-  const sq = gameData().units.sbps;
-  assert.deepEqual(sq.australian_supplytruck_africa_uk.price, { cost: sq.cwt_15_flatbed_africa_uk.price.cost, from: 'clone' });
+test('roster.json cut drops a squad with its reason; clone gives a costless squad the cost of a comparable one', () => {
+  const x = buildRoster(src, { ...roster, cut: { rangers_us: 'design' }, restore: { american: ['medic_us', 'orphan_us'] },
+    clone: { orphan_us: { from: 'riflemen_us', fields: ['cost'] } } }, ['american']).american;
+  assert.deepEqual(x.excluded.find(e => e.id === 'rangers_us').reason, 'cut: design');
+  assert.ok(!x.units.some(u => u.id === 'rangers_us'));
+  assert.deepEqual(x.units.find(u => u.id === 'orphan_us').price, { cost: { manpower: 180 }, from: 'clone' });
 });

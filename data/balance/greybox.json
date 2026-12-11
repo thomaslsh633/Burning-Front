@@ -21,7 +21,7 @@
       "light_tank": { "against": "infantry", "squads": ["stuart_us", "stuart_africa_uk"] },
       "medium_tank": { "against": "both", "squads": ["sherman_us", "panzer_iv_ger", "sherman_africa_uk", "panzer_iii_50mm_long_ak"] },
       "light_tank_destroyer": { "against": "armour", "squads": ["marder_iii_ger", "marder_iii_ak"] },
-      "sniper": { "against": "infantry", "squads": ["sniper_us", "sniper_ger", "sniper_africa_uk", "marksman_team_partisan"] }
+      "sniper": { "against": "infantry", "squads": ["sniper_us", "sniper_ger"] }
     },
     "kits": {
       "line_infantry_lmg": { "against": "infantry", "kits": { "riflemen_us": "bar_rifleman_squad_us", "tommy_africa_uk": "lmg_bren_tommy_africa_uk", "tommy_uk": "lmg_bren_tommy_uk", "panzergrenadier_ak": "lmg_panzergrenadier_ak" } }
@@ -88,25 +88,20 @@
   "exceptions": {
     "halftrack_250_mortar_ak": "mortar carrier (CoH3 role anti_infantry): fires the 81 mm mortar, so it kills like the mortar teams (TTK 11, indirect range 2–12)",
     "armored_car_8_rad_command_ak": "command vehicle: its job is the command aura (abilities not built), light MG only",
-    "marmon_herrington_africa_uk": "light armoured car with a light MG; transport / scout role",
     "greyhound_us": "light armoured car (37 mm): kills light vehicles (Stuart 9); medium tanks need flanking",
     "sherman_bulldozer_us": "105 mm HE support tank, not an anti-tank gun",
-    "sherman_bulldozer_x2_us": "105 mm HE support tank, not an anti-tank gun",
     "churchill_avre_uk": "290 mm demolition petard: a one-shot kill on infantry is CoH3's design",
     "artillery_observers_us": "support squad: its strength is calling artillery (abilities not built)",
     "captain_us": "officer squad: auras and abilities (not built)",
     "captain_torch": "officer hero squad: auras and abilities (not built)",
-    "officer_africa_uk": "officer squad: auras and abilities (not built)",
     "coastal_officer_ger": "artillery officer: abilities (not built)",
     "pathfinder_us": "recon squad (carbines): role guessed from its main weapon",
     "scout_us": "recon squad (carbines): role guessed from its main weapon",
-    "saboteurs_partisan": "sabotage / demolition squad (abilities not built)",
     "saboteurs_battlegroup_partisan": "sabotage / demolition squad (abilities not built)",
     "ssb_sniper_africa_us": "anti-tank sniper: kills light vehicles, slow against medium tanks by design",
     "ssb_sniper_africa_uk": "anti-tank sniper: kills light vehicles, slow against medium tanks by design",
     "sturmtiger_ger": "380 mm rocket mortar fired by an ability only (not built); hull MG meanwhile",
     "howitzer_cannone_da_105_ger": "field howitzer: one volley every 2 turns over 7 hexes, barrages not built",
-    "howitzer_cannone_da_105_ak": "field howitzer: one volley every 2 turns over 7 hexes, barrages not built",
-    "indian_africa_uk": "support infantry with crew Lee-Enfields (CoH3: 2 damage per shot); its role is support, not killing"
+    "howitzer_cannone_da_105_ak": "field howitzer: one volley every 2 turns over 7 hexes, barrages not built"
   }
 }

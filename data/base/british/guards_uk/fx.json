@@ -5,6 +5,12 @@
    "sound": {
     "fire": "smg"
    }
+  },
+  "gammon_bomb_guards_uk": {
+   "name": "weapon.gammon_bomb_guards_uk.name",
+   "sound": {
+    "fire": "grenade"
+   }
   }
  },
  "ebps": {

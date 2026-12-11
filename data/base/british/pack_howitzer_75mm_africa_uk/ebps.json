@@ -1,4 +1,47 @@
 {
+ "infantry": {
+  "crew_hmg_commando_africa_uk": {
+   "coh3_ref": "ebps/races/british_africa/infantry/crew_hmg_commando_africa_uk",
+   "tags": [
+    "infantry",
+    "british"
+   ],
+   "hp": 90,
+   "target_size": 1.33,
+   "armor": {
+    "front": 1,
+    "side": 1,
+    "rear": 1
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 45
+   },
+   "traits": [
+    "receives_cover"
+   ],
+   "move": {
+    "hex": 4,
+    "pass": "infantry"
+   },
+   "sight": {
+    "hex": 6,
+    "detect_hex": 1
+   },
+   "weapons": [
+    {
+     "weapon": "lee_enfield_crew_uk",
+     "mount": "hull",
+     "slot": "main"
+    }
+   ]
+  }
+ },
  "team_weapons": {
   "tw_pack_howitzer_75mm_africa_uk": {
    "coh3_ref": "ebps/races/british_africa/team_weapons/tw_pack_howitzer_75mm_africa_uk",

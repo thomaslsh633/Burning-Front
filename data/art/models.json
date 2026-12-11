@@ -300,7 +300,7 @@
         { "at": [-0.8, 1.6], "pose": "ready", "turn": -117, "armed": true },
         { "at": [-0.8, -1.6], "pose": "ready", "turn": 117, "armed": true }
       ],
-      "squads": ["hmg_vickers_uk", "hmg_vickers_africa_uk", "hmg_vickers_recrew_uk", "hmg_vickers_africa_recrew_uk", "hmg_commando_africa_uk"]
+      "squads": ["hmg_vickers_uk", "hmg_vickers_africa_uk", "hmg_vickers_recrew_uk", "hmg_vickers_africa_recrew_uk"]
     },
     "m2hb": {
       "class": "team_weapon",

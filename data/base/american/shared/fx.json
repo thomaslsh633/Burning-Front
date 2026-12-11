@@ -90,30 +90,6 @@
     "fire": "lmg"
    }
   },
-  "carcano_resistance_fighter_partisan": {
-   "name": "weapon.carcano_resistance_fighter_partisan.name",
-   "sound": {
-    "fire": "rifle"
-   }
-  },
-  "beretta_model_38_resistance_fighters_partisan": {
-   "name": "weapon.beretta_model_38_resistance_fighters_partisan.name",
-   "sound": {
-    "fire": "smg"
-   }
-  },
-  "grb_39_grenade_launcher_he_ak": {
-   "name": "weapon.grb_39_grenade_launcher_he_ak.name",
-   "sound": {
-    "fire": "grenade_launcher"
-   }
-  },
-  "luger_pistol_partisan_us": {
-   "name": "weapon.luger_pistol_partisan_us.name",
-   "sound": {
-    "fire": "pistol"
-   }
-  },
   "garand_devils_brigade_us": {
    "name": "weapon.garand_devils_brigade_us.name",
    "sound": {
@@ -162,12 +138,6 @@
     "fire": "cannon"
    }
   },
-  "105mm_sherman_bulldozer_us": {
-   "name": "weapon.105mm_sherman_bulldozer_us.name",
-   "sound": {
-    "fire": "cannon"
-   }
-  },
   "75mm_sherman_us": {
    "name": "weapon.75mm_sherman_us.name",
    "sound": {
@@ -196,12 +166,6 @@
    "name": "weapon.tank_smoke_ak.name",
    "sound": {
     "fire": "smoke"
-   }
-  },
-  "30cal_truck_4x4_us": {
-   "name": "weapon.30cal_truck_4x4_us.name",
-   "sound": {
-    "fire": "hmg"
    }
   },
   "105mm_howitzer_us": {
@@ -251,12 +215,6 @@
    "sound": {
     "fire": "grenade"
    }
-  },
-  "105mm_sherman_bulldozer_bunker_buster_us": {
-   "name": "weapon.105mm_sherman_bulldozer_bunker_buster_us.name",
-   "sound": {
-    "fire": "cannon"
-   }
   }
  },
  "ebps": {
@@ -300,20 +258,6 @@
    "model": {
     "id": "crew_hmg_us",
     "anim_class": "infantry"
-   }
-  },
-  "sherman_bulldozer_us": {
-   "name": "entity.sherman_bulldozer_us.name",
-   "model": {
-    "id": "sherman_bulldozer_us",
-    "anim_class": "tank_medium"
-   }
-  },
-  "truck_4x4_us": {
-   "name": "entity.truck_4x4_us.name",
-   "model": {
-    "id": "truck_4x4_us",
-    "anim_class": "tank_medium"
    }
   },
   "sandbag_wall_us": {
@@ -362,10 +306,6 @@
   "m1919a6_rifleman_squad_us": {
    "name": "upgrade.m1919a6_rifleman_squad_us.name",
    "icon": "m1919a6_rifleman_squad_us"
-  },
-  "beretta_model_38_resistance_fighters_partisan": {
-   "name": "upgrade.beretta_model_38_resistance_fighters_partisan.name",
-   "icon": "beretta_model_38_resistance_fighters_partisan"
   }
  }
 }

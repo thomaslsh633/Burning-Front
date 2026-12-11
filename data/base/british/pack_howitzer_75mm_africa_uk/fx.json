@@ -6,6 +6,13 @@
     "id": "tw_pack_howitzer_75mm_africa_uk",
     "anim_class": "crew"
    }
+  },
+  "crew_hmg_commando_africa_uk": {
+   "name": "entity.crew_hmg_commando_africa_uk.name",
+   "model": {
+    "id": "crew_hmg_commando_africa_uk",
+    "anim_class": "infantry"
+   }
   }
  },
  "sbps": {

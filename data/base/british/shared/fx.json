@@ -30,30 +30,6 @@
     "fire": "bazooka"
    }
   },
-  "bren_lmg_gurkhas_uk": {
-   "name": "weapon.bren_lmg_gurkhas_uk.name",
-   "sound": {
-    "fire": "lmg"
-   }
-  },
-  "thompson_gurkhas_uk": {
-   "name": "weapon.thompson_gurkhas_uk.name",
-   "sound": {
-    "fire": "smg"
-   }
-  },
-  "lee_enfield_crew_uk": {
-   "name": "weapon.lee_enfield_crew_uk.name",
-   "sound": {
-    "fire": "rifle"
-   }
-  },
-  "webley_revolver_uk": {
-   "name": "weapon.webley_revolver_uk.name",
-   "sound": {
-    "fire": "pistol"
-   }
-  },
   "lee_enfield_tommy_africa_uk": {
    "name": "weapon.lee_enfield_tommy_africa_uk.name",
    "sound": {
@@ -78,10 +54,22 @@
     "fire": "lmg"
    }
   },
+  "webley_revolver_uk": {
+   "name": "weapon.webley_revolver_uk.name",
+   "sound": {
+    "fire": "pistol"
+   }
+  },
   "17pdr_at_gun_uk": {
    "name": "weapon.17pdr_at_gun_uk.name",
    "sound": {
     "fire": "at_gun"
+   }
+  },
+  "lee_enfield_crew_uk": {
+   "name": "weapon.lee_enfield_crew_uk.name",
+   "sound": {
+    "fire": "rifle"
    }
   },
   "2pdr_at_gun_360_uk": {
@@ -98,12 +86,6 @@
   },
   "40mm_bofors_uk": {
    "name": "weapon.40mm_bofors_uk.name",
-   "sound": {
-    "fire": "hmg"
-   }
-  },
-  "30cal_hmg_uk": {
-   "name": "weapon.30cal_hmg_uk.name",
    "sound": {
     "fire": "hmg"
    }
@@ -264,6 +246,12 @@
     "fire": "rifle"
    }
   },
+  "30cal_hmg_uk": {
+   "name": "weapon.30cal_hmg_uk.name",
+   "sound": {
+    "fire": "hmg"
+   }
+  },
   "290mm_avre_uk": {
    "name": "weapon.290mm_avre_uk.name",
    "sound": {
@@ -284,12 +272,6 @@
   },
   "sticky_bomb_rifleman_us": {
    "name": "weapon.sticky_bomb_rifleman_us.name",
-   "sound": {
-    "fire": "grenade"
-   }
-  },
-  "gammon_bomb_guards_uk": {
-   "name": "weapon.gammon_bomb_guards_uk.name",
    "sound": {
     "fire": "grenade"
    }
@@ -368,20 +350,6 @@
   }
  },
  "ebps": {
-  "officer_tommy_africa_uk": {
-   "name": "entity.officer_tommy_africa_uk.name",
-   "model": {
-    "id": "officer_tommy_africa_uk",
-    "anim_class": "infantry"
-   }
-  },
-  "tommy_africa_uk": {
-   "name": "entity.tommy_africa_uk.name",
-   "model": {
-    "id": "tommy_africa_uk",
-    "anim_class": "infantry"
-   }
-  },
   "tw_at_gun_6pdr_africa_uk": {
    "name": "entity.tw_at_gun_6pdr_africa_uk.name",
    "model": {
@@ -393,13 +361,6 @@
    "name": "entity.crew_at_gun_6pdr_africa_uk.name",
    "model": {
     "id": "crew_at_gun_6pdr_africa_uk",
-    "anim_class": "infantry"
-   }
-  },
-  "crew_hmg_commando_africa_uk": {
-   "name": "entity.crew_hmg_commando_africa_uk.name",
-   "model": {
-    "id": "crew_hmg_commando_africa_uk",
     "anim_class": "infantry"
    }
   },
@@ -458,12 +419,6 @@
     "id": "tank_trap_uk",
     "anim_class": "static"
    }
-  }
- },
- "upgrade": {
-  "lmg_bren_gurkhas_uk": {
-   "name": "upgrade.lmg_bren_gurkhas_uk.name",
-   "icon": "lmg_bren_gurkhas_uk"
   }
  }
 }

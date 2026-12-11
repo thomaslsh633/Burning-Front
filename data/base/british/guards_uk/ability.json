@@ -1,0 +1,25 @@
+{
+ "weapon": {
+  "gammon_bomb_guards_uk": {
+   "coh3_ref": "abilities/british/infantry/gammon_bomb_guards_uk",
+   "target": "hex",
+   "weapon": "gammon_bomb_guards_uk",
+   "shells": 1,
+   "accuracy": {
+    "near": 1,
+    "mid": 1,
+    "far": 1
+   },
+   "range_hex": {
+    "min": 0,
+    "max": 3
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 3,
+   "cost": {
+    "munition": 35
+   },
+   "fog": true
+  }
+ }
+}

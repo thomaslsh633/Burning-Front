@@ -60,12 +60,6 @@
     "fire": "bazooka"
    }
   },
-  "mp44_panzergrenadier_ger": {
-   "name": "weapon.mp44_panzergrenadier_ger.name",
-   "sound": {
-    "fire": "smg"
-   }
-  },
   "flamethrower_pioneer_us": {
    "name": "weapon.flamethrower_pioneer_us.name",
    "sound": {

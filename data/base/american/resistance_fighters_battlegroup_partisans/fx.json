@@ -6,10 +6,22 @@
     "fire": "rifle"
    }
   },
+  "beretta_model_38_resistance_fighters_partisan": {
+   "name": "weapon.beretta_model_38_resistance_fighters_partisan.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "panzerbuchse39_at_rifle_partisan_us": {
    "name": "weapon.panzerbuchse39_at_rifle_partisan_us.name",
    "sound": {
     "fire": "panzerbuchse"
+   }
+  },
+  "grb_39_grenade_launcher_he_ak": {
+   "name": "weapon.grb_39_grenade_launcher_he_ak.name",
+   "sound": {
+    "fire": "grenade_launcher"
    }
   },
   "molotov_assault_resistance_fighters_us": {
@@ -41,6 +53,10 @@
   }
  },
  "upgrade": {
+  "beretta_model_38_resistance_fighters_partisan": {
+   "name": "upgrade.beretta_model_38_resistance_fighters_partisan.name",
+   "icon": "beretta_model_38_resistance_fighters_partisan"
+  },
   "panzerbuchse39_at_rifle_resistance_fighter_partisan": {
    "name": "upgrade.panzerbuchse39_at_rifle_resistance_fighter_partisan.name",
    "icon": "panzerbuchse39_at_rifle_resistance_fighter_partisan"

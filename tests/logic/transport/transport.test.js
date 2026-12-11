@@ -27,7 +27,7 @@ test('a light towed gun rides a vehicle in one slot, never a position', () => {
 });
 
 test('a heavy gun is towed: it boards a 2-slot vehicle that takes heavy weapons, never a smaller one or a position', () => {
-  const { state, data } = testMatch([blue('at_gun_3in_m5_us', H(4, 4)), blue('halftrack_us', H(5, 4)), blue('m29_weasal_us', H(3, 4)), blue('truck_6x6_us', H(4, 5)), blue('fighting_position_us', H(4, 3))]);
+  const { state, data } = testMatch([blue('at_gun_3in_m5_us', H(4, 4)), blue('halftrack_us', H(5, 4)), blue('m29_weasal_us', H(3, 4)), blue('truck_2_5_ger', H(4, 5)), blue('fighting_position_us', H(4, 3))]);
   const board = (s, v) => apply(s, { type: 'Board', side: 'blue', unit: 'u1', vehicle: v }, data, createRng(1)).error;
   assert.deepEqual(['u3', 'u4', 'u5'].map(v => board(state, v)), ['full', 'cannot_go_inside', 'cannot_go_inside']);
   const a = run(state, data, { type: 'Board', side: 'blue', unit: 'u1', vehicle: 'u2' });

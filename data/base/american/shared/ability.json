@@ -152,32 +152,6 @@
      "grenade_riflemen_us"
     ]
    }
-  },
-  "veterancy_1a_bunker_buster_sherman_bulldozer_us": {
-   "coh3_ref": "abilities/american/veterancy/vehicles/sherman_bulldozer/veterancy_1a_bunker_buster_sherman_bulldozer_us",
-   "target": "hex",
-   "weapon": "105mm_sherman_bulldozer_bunker_buster_us",
-   "shells": 1,
-   "accuracy": {
-    "near": 1,
-    "mid": 1,
-    "far": 1
-   },
-   "range_hex": {
-    "min": 2,
-    "max": 6
-   },
-   "spread_hex": 0,
-   "cooldown_turns": 3,
-   "cost": {
-    "munition": 30
-   },
-   "fog": true,
-   "requires": {
-    "squad_upgrades": [
-     "veterancy_1_unlock_a"
-    ]
-   }
   }
  },
  "smoke": {

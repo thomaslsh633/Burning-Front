@@ -22,6 +22,27 @@
       }
     }
   },
+  "cut": {
+    "sherman_bulldozer_x2_us": "duplicate of the M4(105) Sherman Bulldozer",
+    "truck_4x4_x2_us": "duplicate of the 1/4-ton 4x4 truck",
+    "truck_6x6_us": "second US truck; the 1/4-ton 4x4 truck stays",
+    "truck_4x4_medical_specialist_us": "second US medical vehicle; the ambulance stays",
+    "marksman_team_partisan": "partisans removed",
+    "resistance_fighters_partisan": "partisans removed",
+    "saboteurs_partisan": "partisans removed",
+    "armored_car_222_specialist_ger": "duplicate of the 221 scout car",
+    "panzergrenadier_tankhunter_specialist_ger": "duplicate of the Panzergrenadiers",
+    "cwt_15_flatbed_africa_uk": "extra CWT 15 variant; the truck and the repair / resupply truck stay",
+    "australian_supplytruck_africa_uk": "extra CWT 15 variant",
+    "sniper_africa_uk": "unnamed T1 squad",
+    "sas_africa_uk": "unnamed T1 squad",
+    "indian_africa_uk": "unnamed T1 squad",
+    "officer_africa_uk": "unnamed T1 squad",
+    "medic_africa_uk": "unnamed T1 squad",
+    "hmg_commando_africa_uk": "duplicate Vickers team",
+    "marmon_herrington_africa_uk": "unnamed armoured car",
+    "valentine_uk": "Italy-set tank with no North Africa role"
+  },
   "restore": {
     "german": [
       "fallschirmjagers_ger",
@@ -33,39 +54,21 @@
     ],
     "american": [
       "ambulance_us",
-      "recovery_vehicle_us",
-      "truck_6x6_us"
+      "recovery_vehicle_us"
     ],
     "british_africa": [
-      "australian_supplytruck_africa_uk",
       "command_churchill_africa_uk",
       "commando_africa_uk",
       "crusader_57mm_africa_uk",
-      "cwt_15_flatbed_africa_uk",
       "cwt_15_quad_mount_africa_uk",
       "cwt_15_truck_medical_africa_uk",
       "cwt_15_truck_repair_resupply_africa_uk",
-      "hmg_commando_africa_uk",
-      "indian_africa_uk",
-      "marmon_herrington_africa_uk",
-      "medic_africa_uk",
       "mortar_81mm_africa_recrew_uk",
-      "officer_africa_uk",
       "priest_africa_uk",
-      "sas_africa_uk",
-      "sherman_africa_uk",
-      "sniper_africa_uk"
+      "sherman_africa_uk"
     ]
   },
-  "clone": {
-    "australian_supplytruck_africa_uk": {
-      "from": "cwt_15_flatbed_africa_uk",
-      "fields": [
-        "cost"
-      ],
-      "why": "no cost in CoH3 data"
-    }
-  },
+  "clone": {},
   "battlegroup_units": "doctrine_unlock",
   "coh3stats": {
     "include_named_units": true,

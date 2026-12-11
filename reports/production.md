@@ -17,11 +17,8 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Unit | Id | Unlock |
 | --- | --- | --- |
 | Captain Retinue ✓ | `captain_us` | Base |
-| — ✓ | `marksman_team_partisan` | Base |
 | M1 Mortar Team ✓ | `mortar_81mm_us` | Base |
-| — ✓ | `resistance_fighters_partisan` | Base |
 | Riflemen Squad ✓ | `riflemen_us` | Base |
-| — ✓ | `saboteurs_partisan` | Base |
 | Artillery Observer Squad ✓ | `artillery_observers_us` | Doctrine |
 | Assault Engineer Squad ✓ | `assault_engineer_us` | Doctrine |
 | Brazilian Infantry ✓ | `brazilian_infantry_us` | Doctrine |
@@ -49,10 +46,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M1919 Machine Gun Team ✓ | `hmg_30cal_us` | Base |
 | M31 Recovery Vehicle ✓ | `recovery_vehicle_us` | Base |
 | Sniper ✓ | `sniper_us` | Base |
-| — ✓ | `truck_4x4_medical_specialist_us` | Base |
 | 1⁄4-ton 4x4 Truck ✓ | `truck_4x4_us` | Base |
-| — ✓ | `truck_4x4_x2_us` | Base |
-| — ✓ | `truck_6x6_us` | Base |
 | M3 Assault Carrier ✓ | `halftrack_assault_us` | Doctrine |
 | M1919 Machine Gun Team ✓ | `hmg_30cal_paradrop_us` | Doctrine |
 | M29 Weasel Recon Vehicle ✓ | `m29_weasal_us` | Doctrine |
@@ -73,7 +67,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | --- | --- | --- |
 | M18 Hellcat Tank Destroyer ✓ | `hellcat_us` | Base |
 | M4(105) Sherman Bulldozer ✓ | `sherman_bulldozer_us` | Base |
-| — ✓ | `sherman_bulldozer_x2_us` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_us` | Base |
 | M1 Anti-tank Gun Team ✓ | `at_gun_57mm_paradrop_us` | Doctrine |
 | Char B1 Heavy Tank ✓ | `char_b1_us` | Doctrine |
@@ -132,7 +125,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | 251 Medium Carrier ✓ | `halftrack_ger` | Base |
 | Nebelwerfer 42 Rocket Launcher Team | `nebelwerfer_150mm_ger` | Base |
 | Panzergrenadier Squad ✓ | `panzergrenadier_ger` | Base |
-| — ✓ | `panzergrenadier_tankhunter_specialist_ger` | Base |
 | — ✓ | `recovery_vehicle_ger` | Base |
 | StuG III G Assault Gun ✓ | `stug_iii_ger` | Base |
 | — ✓ | `truck_2_5_medical_ger` | Base |
@@ -147,7 +139,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Unit | Id | Unlock |
 | --- | --- | --- |
 | Flak 30 Anti-aircraft Gun Team ✓ | `aa_gun_20mm_ger` | Base |
-| — ✓ | `armored_car_222_specialist_ger` | Base |
 | 221 Scout Car ✓ | `armored_car_ger` | Base |
 | Jäger Squad ✓ | `jaeger_ger` | Base |
 | Marder III M Tank Destroyer ✓ | `marder_iii_ger` | Base |
@@ -218,7 +209,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | 2.5-tonne Medical Truck ✓ | `truck_2_5_medical_ak` | Base |
 | Goliath Demolition Vehicle ✓ | `goliath_ak` | Doctrine |
 | — ✓ | `panzer_ii_command_ak` | Doctrine |
-| Flammpanzer III Medium Tank ✓ | `panzer_iii_flame_ak` | Doctrine |
 
 ### T3A — `heavy_weapon_kompanie_ak`
 
@@ -236,12 +226,11 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
-| Walking Stuka Rocket Launcher ✓ | `halftrack_251_stuka_ak` | Base |
-| Flak 36 Anti-tank Gun Team ✓ | `halftrack_towed_88mm_ak` | Base |
 | Panzer III L Medium Tank ✓ | `panzer_iii_50mm_long_ak` | Base |
 | Carro Armato M13/40 Light Tank ✓ | `m13_40_ak` | Doctrine |
 | — ✓ | `m13_40_command_ak` | Doctrine |
 | P26/40 Medium Tank ✓ | `p26_40_ak` | Doctrine |
+| Flammpanzer III Medium Tank ✓ | `panzer_iii_flame_ak` | Doctrine |
 | Panzer IV Medium Tank ✓ | `panzer_iv_ak` | Doctrine |
 | Command Panzer IV Medium Tank ✓ | `panzer_iv_command_ak` | Doctrine |
 | Semovente da 75/18 Assault Gun ✓ | `semovente_75_18_ak` | Doctrine |
@@ -272,12 +261,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `at_gun_2pdr_uk` | Base |
 | Commando Section ✓ | `commando_africa_uk` | Base |
 | Dingo Light Scout Car ✓ | `dingo_africa_uk` | Base |
-| — ✓ | `indian_africa_uk` | Base |
-| — | `medic_africa_uk` | Base |
 | ML 3-inch Mortar Team ✓ | `mortar_81mm_africa_uk` | Base |
-| — ✓ | `officer_africa_uk` | Base |
-| — ✓ | `sas_africa_uk` | Base |
-| — ✓ | `sniper_africa_uk` | Base |
 | Infantry Section ✓ | `tommy_africa_uk` | Base |
 | Australian Light Infantry Section ✓ | `australian_light_infantry_africa_uk` | Doctrine |
 | Commando Support Section ✓ | `commando_lmg_africa_uk` | Doctrine |
@@ -291,12 +275,9 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Unit | Id | Unlock |
 | --- | --- | --- |
 | 6-pounder Anti-tank Gun Team ✓ | `at_gun_6pdr_africa_uk` | Base |
-| CMP 15cwt Truck ✓ | `australian_supplytruck_africa_uk` | Base |
 | Bishop Self-propelled Artillery ✓ | `bishop_africa_uk` | Base |
-| — ✓ | `cwt_15_flatbed_africa_uk` | Base |
 | CMP 15cwt Truck ✓ | `cwt_15_truck_africa_uk` | Base |
 | — ✓ | `cwt_15_truck_repair_resupply_africa_uk` | Base |
-| — ✓ | `hmg_commando_africa_uk` | Base |
 | Humber Armored Car ✓ | `humber_africa_uk` | Base |
 | M3 Stuart Light Tank ✓ | `stuart_africa_uk` | Base |
 | Canadian Shock Section ✓ | `canadian_heavy_infantry_africa_uk` | Doctrine |
@@ -309,12 +290,10 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Crusader II Medium Tank ✓ | `crusader_africa_uk` | Base |
 | M3 Grant Medium Tank ✓ | `grant_africa_uk` | Base |
 | Foot Guards Section ✓ | `guards_africa_uk` | Base |
-| — ✓ | `marmon_herrington_africa_uk` | Base |
 | Matilda II Heavy Tank ✓ | `matilda_africa_uk` | Base |
 | 17-pounder Anti-tank Gun Team ✓ | `pheasant_halftrack_africa_uk` | Base |
 | M7B1 Priest Self-propelled Artillery ✓ | `priest_africa_uk` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_africa_uk` | Base |
-| — ✓ | `valentine_uk` | Base |
 | Archer Tank Destroyer ✓ | `archer_africa_uk` | Doctrine |
 | Centaur IV Medium Tank ✓ | `centaur_africa_uk` | Doctrine |
 | — ✓ | `churchill_75mm_africa_uk` | Doctrine |

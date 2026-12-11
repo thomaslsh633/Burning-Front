@@ -77,6 +77,11 @@
         }
       }
     },
+    "cut": {
+      "type": "object",
+      "description": "squads removed by design: id → why (the importer drops them)",
+      "additionalProperties": { "type": "string" }
+    },
     "restore": {
       "type": "object",
       "additionalProperties": {

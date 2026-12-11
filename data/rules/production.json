@@ -24,11 +24,8 @@
           "slot": "t1",
           "base": [
             "captain_us",
-            "marksman_team_partisan",
             "mortar_81mm_us",
-            "resistance_fighters_partisan",
-            "riflemen_us",
-            "saboteurs_partisan"
+            "riflemen_us"
           ],
           "doctrine": [
             "artillery_observers_us",
@@ -67,10 +64,7 @@
             "hmg_30cal_us",
             "recovery_vehicle_us",
             "sniper_us",
-            "truck_4x4_medical_specialist_us",
-            "truck_4x4_us",
-            "truck_4x4_x2_us",
-            "truck_6x6_us"
+            "truck_4x4_us"
           ],
           "doctrine": [
             "halftrack_assault_us",
@@ -110,7 +104,6 @@
           "base": [
             "hellcat_us",
             "sherman_bulldozer_us",
-            "sherman_bulldozer_x2_us",
             "sherman_us"
           ],
           "doctrine": [
@@ -187,7 +180,6 @@
             "halftrack_ger",
             "nebelwerfer_150mm_ger",
             "panzergrenadier_ger",
-            "panzergrenadier_tankhunter_specialist_ger",
             "recovery_vehicle_ger",
             "stug_iii_ger",
             "truck_2_5_medical_ger"
@@ -212,7 +204,6 @@
           "slot": "t2b",
           "base": [
             "aa_gun_20mm_ger",
-            "armored_car_222_specialist_ger",
             "armored_car_ger",
             "jaeger_ger",
             "marder_iii_ger",
@@ -317,8 +308,7 @@
           ],
           "doctrine": [
             "goliath_ak",
-            "panzer_ii_command_ak",
-            "panzer_iii_flame_ak"
+            "panzer_ii_command_ak"
           ],
           "research": [],
           "build": {
@@ -355,14 +345,13 @@
         "panzer_kompanie_ak": {
           "slot": "t3b",
           "base": [
-            "halftrack_251_stuka_ak",
-            "halftrack_towed_88mm_ak",
             "panzer_iii_50mm_long_ak"
           ],
           "doctrine": [
             "m13_40_ak",
             "m13_40_command_ak",
             "p26_40_ak",
+            "panzer_iii_flame_ak",
             "panzer_iv_ak",
             "panzer_iv_command_ak",
             "semovente_75_18_ak"
@@ -425,12 +414,7 @@
             "at_gun_2pdr_uk",
             "commando_africa_uk",
             "dingo_africa_uk",
-            "indian_africa_uk",
-            "medic_africa_uk",
             "mortar_81mm_africa_uk",
-            "officer_africa_uk",
-            "sas_africa_uk",
-            "sniper_africa_uk",
             "tommy_africa_uk"
           ],
           "doctrine": [
@@ -454,12 +438,9 @@
           "slot": "t2",
           "base": [
             "at_gun_6pdr_africa_uk",
-            "australian_supplytruck_africa_uk",
             "bishop_africa_uk",
-            "cwt_15_flatbed_africa_uk",
             "cwt_15_truck_africa_uk",
             "cwt_15_truck_repair_resupply_africa_uk",
-            "hmg_commando_africa_uk",
             "humber_africa_uk",
             "stuart_africa_uk"
           ],
@@ -482,12 +463,10 @@
             "crusader_africa_uk",
             "grant_africa_uk",
             "guards_africa_uk",
-            "marmon_herrington_africa_uk",
             "matilda_africa_uk",
             "pheasant_halftrack_africa_uk",
             "priest_africa_uk",
-            "sherman_africa_uk",
-            "valentine_uk"
+            "sherman_africa_uk"
           ],
           "doctrine": [
             "archer_africa_uk",
@@ -523,7 +502,9 @@
     "m29_weasal_us": "weapon_support_center_us",
     "halftrack_flame_ger": "support_armory_ger",
     "halftrack_250_ak": "hq_ak",
-    "hmg_vickers_africa_uk": "hq_africa_uk"
+    "hmg_vickers_africa_uk": "hq_africa_uk",
+    "halftrack_251_stuka_ak": "heavy_weapon_kompanie_ak",
+    "halftrack_towed_88mm_ak": "heavy_weapon_kompanie_ak"
   },
   "unlock": {
     "at_gun_2pdr_uk": "base"

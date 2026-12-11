@@ -1,7 +1,7 @@
 {
  "vehicles": {
-  "truck_4x4_medical_us": {
-   "coh3_ref": "ebps/races/american/vehicles/truck_4x4_medical_us",
+  "truck_4x4_us": {
+   "coh3_ref": "ebps/races/american/vehicles/truck_4x4_us",
    "tags": [
     "vehicle",
     "cover_object",
@@ -9,15 +9,14 @@
     "rapid_response",
     "ultra_light",
     "light_vehicle",
-    "vehicle_wheeled",
-    "support_vehicle"
+    "vehicle_wheeled"
    ],
-   "hp": 180,
+   "hp": 200,
    "target_size": 10.6,
    "armor": {
-    "front": 5,
-    "side": 5,
-    "rear": 2.5
+    "front": 4.5,
+    "side": 4.25,
+    "rear": 2.75
    },
    "directional_damage": {
     "front": 1,
@@ -31,21 +30,28 @@
     "true": 1
    },
    "cost": {
-    "manpower": 180
+    "manpower": 220
    },
    "traits": [
     "repairable"
    ],
    "move": {
-    "hex": 8,
-    "pass": "vehicle_light"
+    "hex": 11,
+    "pass": "vehicle_ultra_light"
    },
    "sight": {
-    "hex": 8,
-    "detect_hex": 1
+    "hex": 6,
+    "detect_hex": 5
    },
+   "weapons": [
+    {
+     "weapon": "30cal_truck_4x4_us",
+     "mount": "turret",
+     "slot": "main"
+    }
+   ],
    "wreck": {
-    "entity": "truck_4x4_medical_wreck_us",
+    "entity": "truck_4x4_wreck_us",
     "cover": "heavy",
     "blocks_vehicles": true
    }

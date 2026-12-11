@@ -6,6 +6,18 @@
     "fire": "rifle"
    }
   },
+  "bren_lmg_gurkhas_uk": {
+   "name": "weapon.bren_lmg_gurkhas_uk.name",
+   "sound": {
+    "fire": "lmg"
+   }
+  },
+  "thompson_gurkhas_uk": {
+   "name": "weapon.thompson_gurkhas_uk.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "gurkha_grenade_assault_uk": {
    "name": "weapon.gurkha_grenade_assault_uk.name",
    "sound": {
@@ -35,6 +47,10 @@
   }
  },
  "upgrade": {
+  "lmg_bren_gurkhas_uk": {
+   "name": "upgrade.lmg_bren_gurkhas_uk.name",
+   "icon": "lmg_bren_gurkhas_uk"
+  },
   "smg_thompson_gurkhas_uk": {
    "name": "upgrade.smg_thompson_gurkhas_uk.name",
    "icon": "smg_thompson_gurkhas_uk"

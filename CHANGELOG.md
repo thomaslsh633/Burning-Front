@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — fewer duplicate units (2026-12-11)
+- Removed duplicate and unnamed units: US second bulldozer Sherman, extra trucks and medical truck, the partisan squads;
+  German 222 specialist and tank-hunter Panzergrenadiers; British flatbed and Australian trucks, the unnamed T1 squads,
+  commando Vickers, Marmon-Herrington and Valentine.
+- Afrikakorps' Stuka and 88 half-tracks are built only in the Heavy Weapon Kompanie.
+
 ## rewrite — base units and battlegroup units (2026-12-11)
 - Units CoH3 builds only after a battlegroup is picked (Easy 8, Whizbang, Panther, Nashorn, Sturmtiger, Churchills,
   Firefly, P26/40, M13/40 …) now need that doctrine; they were available from the start.

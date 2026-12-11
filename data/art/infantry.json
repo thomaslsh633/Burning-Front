@@ -186,11 +186,6 @@
       "on": "band",
       "from": "recon: sniper: grey band on the faction helmet"
     },
-    "panzergrenadier_tankhunter_specialist_ger": {
-      "tone": "ochre",
-      "on": "band",
-      "from": "anti-tank: ochre band"
-    },
     "coastal_officer_ger": {
       "tone": "chalk",
       "on": "band",
@@ -220,11 +215,6 @@
       "tone": "sand",
       "on": "band",
       "from": "airborne: Folgore, sand band (telo mimetico smock)"
-    },
-    "officer_africa_uk": {
-      "tone": "chalk",
-      "on": "band",
-      "from": "command: officer's cap band"
     },
     "sapper_uk": {
       "tone": "brick",
@@ -261,20 +251,10 @@
       "on": "band",
       "from": "assault: Special Service Brigade band"
     },
-    "sas_africa_uk": {
-      "tone": "sand",
-      "on": "band",
-      "from": "airborne: the SAS sand beret, as a band"
-    },
     "polish_lancer_africa_uk": {
       "tone": "brick",
       "on": "band",
       "from": "national: Polish red, as a band (the sappers carry satchels)"
-    },
-    "sniper_africa_uk": {
-      "tone": "grey",
-      "on": "band",
-      "from": "recon: sniper: grey band on the faction helmet"
     },
     "ssb_sniper_africa_uk": {
       "tone": "grey",
@@ -381,10 +361,6 @@
       "from": "recon: netted helmet"
     },
     "ssb_sniper_africa_us": {
-      "net": true,
-      "from": "recon: netted helmet"
-    },
-    "sniper_africa_uk": {
       "net": true,
       "from": "recon: netted helmet"
     },

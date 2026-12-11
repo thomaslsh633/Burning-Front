@@ -4,7 +4,7 @@
 //
 // A squad is kept when a building / vehicle produces it (spawner_ext), another entity references it (built emplacement,
 // recrewable gun), an upgrade spawns it, an ability calls it in, roster.json restores it, or coh3stats lists it by name.
-// Everything else (campaign, test, map objects, variants nobody spawns) is excluded with a reason.
+// Everything else (campaign, test, map objects, variants nobody spawns) and roster.json `cut` is excluded with a reason.
 import { RACES } from './fetch.js';
 import { EXT, last, refsIn } from '../lib/coh3.js';
 import { gateOf } from './requirements.js';
@@ -76,6 +76,7 @@ export function buildRoster(src, roster, races = FACTIONS) {
       const onCoh3stats = !!(csCfg.include_named_units && cs?.name && !(csCfg.exclude || []).includes(id));
       const source = sourceOf(p, refs, (roster.restore?.[race] || []).includes(id), onCoh3stats);
       const reason = EXCLUDED_CATEGORIES[category]
+        ?? (roster.cut?.[id] ? `cut: ${roster.cut[id]}` : null)   // removed by design (user)
         ?? ((csCfg.exclude || []).includes(id) ? 'excluded in roster.json' : null)
         ?? (!onCoh3stats && NOT_A_UNIT.test(id) ? 'dummy / test / map object' : null)
         ?? (!source ? 'not produced or called in' : null);

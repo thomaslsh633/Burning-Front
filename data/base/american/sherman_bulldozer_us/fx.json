@@ -1,4 +1,27 @@
 {
+ "weapon": {
+  "105mm_sherman_bulldozer_us": {
+   "name": "weapon.105mm_sherman_bulldozer_us.name",
+   "sound": {
+    "fire": "cannon"
+   }
+  },
+  "105mm_sherman_bulldozer_bunker_buster_us": {
+   "name": "weapon.105mm_sherman_bulldozer_bunker_buster_us.name",
+   "sound": {
+    "fire": "cannon"
+   }
+  }
+ },
+ "ebps": {
+  "sherman_bulldozer_us": {
+   "name": "entity.sherman_bulldozer_us.name",
+   "model": {
+    "id": "sherman_bulldozer_us",
+    "anim_class": "tank_medium"
+   }
+  }
+ },
  "sbps": {
   "sherman_bulldozer_us": {
    "name": "unit.sherman_bulldozer_us.name",

@@ -1,5 +1,20 @@
 {
  "infantry": {
+  "beretta_model_38_resistance_fighters_partisan": {
+   "coh3_ref": "upgrade/american/infantry/beretta_model_38_resistance_fighters_partisan",
+   "scope": "unit",
+   "cost": {
+    "munition": 40
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "beretta_model_38_resistance_fighters_partisan"
+    }
+   ]
+  },
   "panzerbuchse39_at_rifle_resistance_fighter_partisan": {
    "coh3_ref": "upgrade/american/infantry/panzerbuchse39_at_rifle_resistance_fighter_partisan",
    "scope": "unit",

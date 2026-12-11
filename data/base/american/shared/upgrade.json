@@ -120,21 +120,6 @@
      "weapon": "m1919a6_old_guard_us"
     }
    ]
-  },
-  "beretta_model_38_resistance_fighters_partisan": {
-   "coh3_ref": "upgrade/american/infantry/beretta_model_38_resistance_fighters_partisan",
-   "scope": "unit",
-   "cost": {
-    "munition": 40
-   },
-   "build_turns": 3,
-   "limit": 1,
-   "effects": [
-    {
-     "type": "add_weapon",
-     "weapon": "beretta_model_38_resistance_fighters_partisan"
-    }
-   ]
   }
  }
 }

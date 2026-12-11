@@ -433,98 +433,6 @@
     "accuracy": 0.5
    }
   },
-  "30cal_hmg_uk": {
-   "coh3_ref": "weapon/british/small_arms/machine_gun/heavy_machine_gun/30cal_hmg_uk",
-   "class": "hmg",
-   "fire_rule": "volley",
-   "damage": 5,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 3,
-    "mid": 2,
-    "far": 2
-   },
-   "traits": [
-    "emplace_required",
-    "emplace_faces_target",
-    "attack_ground",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.81,
-     "mid": 0.57,
-     "far": 0.5
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 62,
-     "mid": 46,
-     "far": 33
-    },
-    "damage_per_shot": {
-     "near": 5,
-     "mid": 5,
-     "far": 5
-    },
-    "arc_deg": 110,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.4,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.4,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.45,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.4
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "suppression": {
-    "amount": 0.015,
-    "nearby_mult": 1,
-    "nearby_radius_m": 15
-   },
-   "emplace": {
-    "required": true,
-    "setup_turns": 1,
-    "teardown_turns": 0,
-    "faces_target": true
-   },
-   "moving": {
-    "can_fire": false,
-    "accuracy": 0.5
-   }
-  },
   "30cal_hmg_africa_uk": {
    "coh3_ref": "weapon/british_africa/small_arms/machine_gun/heavy_machine_gun/30cal_hmg_africa_uk",
    "class": "hmg",
@@ -783,6 +691,98 @@
    "moving": {
     "can_fire": true,
     "accuracy": 0.9
+   }
+  },
+  "30cal_hmg_uk": {
+   "coh3_ref": "weapon/british/small_arms/machine_gun/heavy_machine_gun/30cal_hmg_uk",
+   "class": "hmg",
+   "fire_rule": "volley",
+   "damage": 5,
+   "damage_type": "True Damage",
+   "penetration": {
+    "near": 3,
+    "mid": 2,
+    "far": 2
+   },
+   "traits": [
+    "emplace_required",
+    "emplace_faces_target",
+    "attack_ground",
+    "reveals_on_fire"
+   ],
+   "attack": {
+    "fire_mode": "direct",
+    "accuracy": {
+     "near": 0.81,
+     "mid": 0.57,
+     "far": 0.5
+    },
+    "range_hex": {
+     "min": 0,
+     "max": 6
+    },
+    "shots_per_turn": {
+     "near": 62,
+     "mid": 46,
+     "far": 33
+    },
+    "damage_per_shot": {
+     "near": 5,
+     "mid": 5,
+     "far": 5
+    },
+    "arc_deg": 110,
+    "vs_cover": {
+     "light": {
+      "accuracy": 0.4,
+      "suppression": 0.5
+     },
+     "heavy": {
+      "accuracy": 0.4,
+      "damage": 0.5,
+      "suppression": 0.1
+     },
+     "garrison": {
+      "accuracy": 0.45,
+      "damage": 0.5,
+      "suppression": 0
+     },
+     "smoke": {
+      "accuracy": 0.25,
+      "suppression": 0.05
+     },
+     "negative": {
+      "accuracy": 1.25,
+      "damage": 1.25,
+      "suppression": 1.5
+     }
+    },
+    "vs_suppressed": {
+     "accuracy": 0.5,
+     "suppression": 0.4
+    },
+    "vs_pinned": {
+     "accuracy": 0.25,
+     "suppression": 0.1
+    }
+   },
+   "ammo": {
+    "per_shot": 1
+   },
+   "suppression": {
+    "amount": 0.015,
+    "nearby_mult": 1,
+    "nearby_radius_m": 15
+   },
+   "emplace": {
+    "required": true,
+    "setup_turns": 1,
+    "teardown_turns": 0,
+    "faces_target": true
+   },
+   "moving": {
+    "can_fire": false,
+    "accuracy": 0.5
    }
   }
  },
@@ -1121,11 +1121,11 @@
     "accuracy": 0.5
    }
   },
-  "lee_enfield_crew_uk": {
-   "coh3_ref": "weapon/british/small_arms/single_fire/rifle/lee_enfield_crew_uk",
+  "lee_enfield_tommy_africa_uk": {
+   "coh3_ref": "weapon/british_africa/small_arms/single_fire/rifle/lee_enfield_tommy_africa_uk",
    "class": "rifle",
    "fire_rule": "volley",
-   "damage": 10,
+   "damage": 14,
    "damage_type": "True Damage",
    "penetration": {
     "near": 2,
@@ -1140,26 +1140,26 @@
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.4,
-     "mid": 0.25,
-     "far": 0.2
+     "near": 0.73,
+     "mid": 0.69,
+     "far": 0.66
     },
     "range_hex": {
      "min": 0,
-     "max": 5
+     "max": 6
     },
     "shots_per_turn": {
-     "near": 13,
-     "mid": 9,
-     "far": 8
+     "near": 3,
+     "mid": 3,
+     "far": 3
     },
     "damage_per_shot": {
-     "near": 2,
-     "mid": 2,
-     "far": 2
+     "near": 11,
+     "mid": 11,
+     "far": 11
     },
-    "shot_multiplier": 5,
-    "arc_deg": 90,
+    "shot_multiplier": 1.27,
+    "arc_deg": 120,
     "vs_cover": {
      "light": {
       "accuracy": 0.5,
@@ -1202,11 +1202,11 @@
     "accuracy": 0.5
    }
   },
-  "lee_enfield_tommy_africa_uk": {
-   "coh3_ref": "weapon/british_africa/small_arms/single_fire/rifle/lee_enfield_tommy_africa_uk",
+  "lee_enfield_crew_uk": {
+   "coh3_ref": "weapon/british/small_arms/single_fire/rifle/lee_enfield_crew_uk",
    "class": "rifle",
    "fire_rule": "volley",
-   "damage": 14,
+   "damage": 10,
    "damage_type": "True Damage",
    "penetration": {
     "near": 2,
@@ -1221,26 +1221,26 @@
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.73,
-     "mid": 0.69,
-     "far": 0.66
+     "near": 0.4,
+     "mid": 0.25,
+     "far": 0.2
     },
     "range_hex": {
      "min": 0,
-     "max": 6
+     "max": 5
     },
     "shots_per_turn": {
-     "near": 3,
-     "mid": 3,
-     "far": 3
+     "near": 13,
+     "mid": 9,
+     "far": 8
     },
     "damage_per_shot": {
-     "near": 11,
-     "mid": 11,
-     "far": 11
+     "near": 2,
+     "mid": 2,
+     "far": 2
     },
-    "shot_multiplier": 1.27,
-    "arc_deg": 120,
+    "shot_multiplier": 5,
+    "arc_deg": 90,
     "vs_cover": {
      "light": {
       "accuracy": 0.5,
@@ -1828,88 +1828,6 @@
    }
   }
  },
- "sub_machine_gun": {
-  "thompson_gurkhas_uk": {
-   "coh3_ref": "weapon/british/small_arms/machine_gun/sub_machine_gun/thompson_gurkhas_uk",
-   "class": "smg",
-   "fire_rule": "volley",
-   "damage": 5,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 1,
-    "mid": 1,
-    "far": 1
-   },
-   "traits": [
-    "fire_on_move",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.53,
-     "mid": 0.3,
-     "far": 0.15
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 42,
-     "mid": 19,
-     "far": 7
-    },
-    "damage_per_shot": {
-     "near": 4,
-     "mid": 4,
-     "far": 4
-    },
-    "shot_multiplier": 1.31,
-    "arc_deg": 120,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.5,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.5,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.55,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.5
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "moving": {
-    "can_fire": true,
-    "accuracy": 0.85
-   }
-  }
- },
  "light_machine_gun": {
   "vickers_k_lmg_uk": {
    "coh3_ref": "weapon/british/small_arms/machine_gun/light_machine_gun/vickers_k_lmg_uk",
@@ -1947,86 +1865,6 @@
      "mid": 4,
      "far": 4
     },
-    "arc_deg": 180,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.5,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.5,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.55,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.5
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "moving": {
-    "can_fire": true,
-    "accuracy": 0.5
-   }
-  },
-  "bren_lmg_gurkhas_uk": {
-   "coh3_ref": "weapon/british/small_arms/machine_gun/light_machine_gun/bren_lmg_gurkhas_uk",
-   "class": "lmg",
-   "fire_rule": "volley",
-   "damage": 4,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 3,
-    "mid": 2,
-    "far": 2
-   },
-   "traits": [
-    "fire_on_move",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.75,
-     "mid": 0.68,
-     "far": 0.6
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 19,
-     "mid": 25,
-     "far": 26
-    },
-    "damage_per_shot": {
-     "near": 4,
-     "mid": 4,
-     "far": 4
-    },
-    "shot_multiplier": 0.88,
     "arc_deg": 180,
     "vs_cover": {
      "light": {
@@ -2788,89 +2626,6 @@
    }
   }
  },
- "sidearm": {
-  "webley_revolver_uk": {
-   "coh3_ref": "weapon/british/small_arms/single_fire/sidearm/webley_revolver_uk",
-   "class": "pistol",
-   "fire_rule": "volley",
-   "damage": 13,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 2,
-    "mid": 1,
-    "far": 1
-   },
-   "traits": [
-    "replaceable",
-    "fire_on_move",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.77,
-     "mid": 0.63,
-     "far": 0.61
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 3,
-     "mid": 3,
-     "far": 3
-    },
-    "damage_per_shot": {
-     "near": 12,
-     "mid": 12,
-     "far": 12
-    },
-    "shot_multiplier": 1.08,
-    "arc_deg": 120,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.5,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.5,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.55,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.5
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "moving": {
-    "can_fire": true,
-    "accuracy": 0.5
-   }
-  }
- },
  "flame_throwers": {
   "flamethrower_crocodile_uk": {
    "coh3_ref": "weapon/british/flame_throwers/flamethrower_crocodile_uk",
@@ -2952,141 +2707,86 @@
    }
   }
  },
- "grenade": {
-  "gammon_bomb_guards_africa_uk": {
-   "coh3_ref": "weapon/british_africa/explosive_weapon/grenade/gammon_bomb_guards_africa_uk",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 160,
-   "damage_type": "explosive",
+ "sidearm": {
+  "webley_revolver_uk": {
+   "coh3_ref": "weapon/british/small_arms/single_fire/sidearm/webley_revolver_uk",
+   "class": "pistol",
+   "fire_rule": "volley",
+   "damage": 13,
+   "damage_type": "True Damage",
    "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
+    "near": 2,
+    "mid": 1,
+    "far": 1
    },
-   "vs_target": {
-    "vehicle": {
-     "damage": 0.75
+   "traits": [
+    "replaceable",
+    "fire_on_move",
+    "reveals_on_fire"
+   ],
+   "attack": {
+    "fire_mode": "direct",
+    "accuracy": {
+     "near": 0.77,
+     "mid": 0.63,
+     "far": 0.61
+    },
+    "range_hex": {
+     "min": 0,
+     "max": 6
+    },
+    "shots_per_turn": {
+     "near": 3,
+     "mid": 3,
+     "far": 3
+    },
+    "damage_per_shot": {
+     "near": 12,
+     "mid": 12,
+     "far": 12
+    },
+    "shot_multiplier": 1.08,
+    "arc_deg": 120,
+    "vs_cover": {
+     "light": {
+      "accuracy": 0.5,
+      "suppression": 0.5
+     },
+     "heavy": {
+      "accuracy": 0.5,
+      "damage": 0.5,
+      "suppression": 0.1
+     },
+     "garrison": {
+      "accuracy": 0.55,
+      "damage": 0.5,
+      "suppression": 0
+     },
+     "smoke": {
+      "accuracy": 0.25,
+      "suppression": 0.05
+     },
+     "negative": {
+      "accuracy": 1.25,
+      "damage": 1.25,
+      "suppression": 1.5
+     }
+    },
+    "vs_suppressed": {
+     "accuracy": 0.5,
+     "suppression": 0.5
+    },
+    "vs_pinned": {
+     "accuracy": 0.25,
+     "suppression": 0.1
     }
    },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.4,
-     "far": 0.35
-    },
-    "distance_m": {
-     "near": 1,
-     "mid": 2,
-     "far": 6
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": -1,
-    "friendly_fire": true
+   "ammo": {
+    "per_shot": 1
    },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "sticky_bomb_rifleman_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 120,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 1000,
-    "mid": 1000,
-    "far": 1000
-   },
-   "traits": [
-    "friendly_fire",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 1,
-     "far": 1
-    },
-    "distance_m": {
-     "near": 0.5,
-     "mid": 0.5,
-     "far": 0.5
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 3,
-    "friendly_fire": true
-   },
-   "deflection": {
-    "damage_ratio": 0.8
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "gammon_bomb_guards_uk": {
-   "coh3_ref": "weapon/british/explosive_weapon/grenade/gammon_bomb_guards_uk",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 160,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
-   },
-   "vs_target": {
-    "vehicle": {
-     "damage": 0.75
-    }
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.4,
-     "far": 0.35
-    },
-    "distance_m": {
-     "near": 1,
-     "mid": 2,
-     "far": 6
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": -1,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
+   "moving": {
+    "can_fire": true,
+    "accuracy": 0.5
    }
   }
  },
@@ -6310,6 +6010,97 @@
     "spread_hex": 1,
     "min_range_hex": 3,
     "range_hex": 14
+   }
+  }
+ },
+ "grenade": {
+  "gammon_bomb_guards_africa_uk": {
+   "coh3_ref": "weapon/british_africa/explosive_weapon/grenade/gammon_bomb_guards_africa_uk",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 160,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 25,
+    "mid": 25,
+    "far": 25
+   },
+   "vs_target": {
+    "vehicle": {
+     "damage": 0.75
+    }
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "attack_ground",
+    "targets_garrison",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 0.4,
+     "far": 0.35
+    },
+    "distance_m": {
+     "near": 1,
+     "mid": 2,
+     "far": 6
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": -1,
+    "friendly_fire": true
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "sticky_bomb_rifleman_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 120,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 1000,
+    "mid": 1000,
+    "far": 1000
+   },
+   "traits": [
+    "friendly_fire",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 1,
+     "far": 1
+    },
+    "distance_m": {
+     "near": 0.5,
+     "mid": 0.5,
+     "far": 0.5
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": 3,
+    "friendly_fire": true
+   },
+   "deflection": {
+    "damage_ratio": 0.8
+   },
+   "use": {
+    "by_ability": true
    }
   }
  }
