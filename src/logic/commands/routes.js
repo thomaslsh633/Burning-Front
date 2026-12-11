@@ -76,7 +76,7 @@ export const ROUTES = {
     unit: true,
     validate: (s, c, d) => combat.canAttackHex(s, d, c.unit, c.hex) ?? turn.budgetCheck(s.units[c.unit], 'Attack') ?? turn.reloadCheck(s.units[c.unit]),
     apply: (s, c, d, rng) => chain(s, [
-      x => fire(x, d, rng, c.unit, null, { weapons: combat.blindWeapons(x.units[c.unit], d), hex: c.hex, blind: true, own: true }),
+      x => fire(x, d, rng, c.unit, null, { weapons: combat.blindWeapons(x.units[c.unit], d), hex: c.hex, blind: !vision.isSoundRanged(x, d, x.units[c.unit].team, c.hex), own: true }),   // a sound-ranged hex: no blind penalty
       x => turn.spend(x, c.unit, { action: 1, fired: true }),
     ]),
   },
@@ -85,7 +85,7 @@ export const ROUTES = {
     validate: (s, c, d) => combat.canAttackFeature(s, d, c.unit, c.target) ?? turn.budgetCheck(s.units[c.unit], 'Attack') ?? turn.reloadCheck(s.units[c.unit]),
     apply(s, c, d, rng) {
       const r = combat.resolveFeatureAttack(s, d, c.unit, c.target, rng);
-      const out = chain(r.state, [...featureSteps(r.featureHits, d), x => vision.revealOnFire(x, c.unit, d), x => status.setEngaged(x, c.unit),
+      const out = chain(r.state, [...featureSteps(r.featureHits, d), x => vision.revealOnFire(x, c.unit, d), x => (vision.firedIndirect(d, r.events) ? vision.soundRange(x, d, c.unit) : { state: x, events: [] }), x => status.setEngaged(x, c.unit),
         x => turn.startReload(x, c.unit, d), x => turn.spend(x, c.unit, { action: 1, fired: true })]);
       return { state: out.state, events: [...r.events, ...out.events] };
     },

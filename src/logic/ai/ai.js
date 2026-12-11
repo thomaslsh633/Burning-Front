@@ -1,7 +1,9 @@
 // Computer player, tactical layer (D5-1, docs/game-design.md §10): each unit scores what it can do with the same rule
 // functions the player's previews use, and does the best — retreat when badly hurt and under pressure, attack the target
 // with the best expected HP loss for its value, set a team weapon up facing an enemy in range, move to the reachable hex
-// that best trades progress toward its goal, cover, enemy fire and a shot from there, or hold (overwatch); repairers fix own vehicles in reach; a unit that must
+// that best trades progress toward its goal, cover, enemy fire and a shot from there, or hold (overwatch); repairers fix own vehicles
+// and structures in reach and walk to damaged vehicles; sweepers clear found mines; builders rebuild fallen bridges and fortify own
+// points while no enemy is seen; bridges with an enemy on them are blown; mortars fire blind at unseen enemy points; a unit that must
 // reach a place itself (an escorted unit) moves first and counts progress more. It sees only
 // what its side sees (vision). Goals: in capture mode the nearest point it does not own, a mission's player side its
 // primary objectives, otherwise the seen enemy; a mission's computer side follows its groups' orders (hold, defend an
@@ -9,14 +11,14 @@
 // data/balance/ai.json. Squads capture crewless guns close by; vehicles tow heavy guns (2026-12-06). It returns commands;
 // the caller applies them (aiTurn yields one at a time on the fresh state).
 import { validate } from '../commands/index.js';
-import { previewAttack, firingWeapons, weaponRange, arcOf } from '../combat/index.js';
+import { previewAttack, firingWeapons, weaponRange, arcOf, blindWeapons } from '../combat/index.js';
 import { reachable, frontFacing } from '../movement/index.js';
-import { visibleHexes, canSee, receivesCover } from '../vision/index.js';
+import { visibleHexes, canSee, receivesCover, soundHexes } from '../vision/index.js';
 import { unitValue, fullHp } from '../status/index.js';
 import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome, slotBuilding } from '../economy/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { mapOf, isUnbuilt, isCollapsed, hexCover } from '../terrain/index.js';
-import { rebuildOf, tierReady } from '../build/index.js';
+import { mapOf, isUnbuilt, isCollapsed, hexCover, mineKeys, structureAt } from '../terrain/index.js';
+import { rebuildOf, tierReady, fortifyKinds, canSweep, detectedMines } from '../build/index.js';
 import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
 import { validateCrewMove, towedOnly } from '../crew/index.js';
@@ -163,6 +165,72 @@ const siteSides = b => b.hexes.flatMap(k => neighbours(fromKey(k))).filter(h => 
 /** The site this unit should build: one it is a builder for, under way or paid for now. */
 const siteFor = (state, data, team, u) => sitesOf(state, data, team).find(x => x.r?.roles.includes(data.units.sbps[u.sbps].role) && (x.started || canAfford(state, team, x.r.cost)));
 
+/** A fallen neutral bridge (a deck structure) this builder could rebuild, within bridge.rebuild_range, nearest first. → map structure or null */
+function bridgeFor(state, data, team, u) {
+  const w = data.balance.ai.bridge, rules = data.rules.terrain.structures;
+  return Object.entries(mapOf(state, data).structures).map(([id, s]) => ({ id, ...s }))
+    .filter(s => !s.team && rules[s.kind].deck && isCollapsed(state, s.id) && rebuildOf(state, data, s.id)?.roles.includes(data.units.sbps[u.sbps].role)
+      && ((state.map.changes.structures[s.id].work ?? 0) > 0 || canAfford(state, team, rebuildOf(state, data, s.id).cost))
+      && Math.min(...s.hexes.map(k => distance(fromKey(k), u.pos))) <= w.rebuild_range)
+    .sort((a, b) => Math.min(...a.hexes.map(k => distance(fromKey(k), u.pos))) - Math.min(...b.hexes.map(k => distance(fromKey(k), u.pos))))[0] ?? null;
+}
+
+/** Blow a standing bridge a seen enemy stands on (its fall takes them down); weakOnly: only one down to bridge.finish_share of its HP. */
+function bridgeShot(state, data, team, u, enemies, weakOnly) {
+  const w = data.balance.ai.bridge;
+  for (const e of enemies) {
+    const s = structureAt(state, data, e.pos);
+    if (!s?.def.deck || (weakOnly && s.hp > s.def.hp * w.finish_share)) continue;
+    const cmd = { type: 'AttackFeature', side: team, unit: u.id, target: { hex: e.pos } };
+    if (!validate(state, cmd, data)) return cmd;
+  }
+  return null;
+}
+
+/**
+ * Field work while no enemy is in sight (2026-12-11): a builder near an own capture point (fortify.point_range) lays a mine
+ * just outside the point toward the enemy's rally (munitions above munition_reserve, at most max_mines on the map), else
+ * sandbags on a zone hex between it and the enemy (at most sandbags_per_point placed sandbag edges touching the zone).
+ */
+function fortifyFor(state, data, team, u) {
+  const w = data.balance.ai.fortify, kinds = fortifyKinds(u, data), rally = state.teams[enemyOf(state, team)]?.rally;
+  if (!kinds.length || !rally) return null;
+  const ok = cmd => (validate(state, cmd, data) ? null : cmd), toRally = h => distance(h, rally);
+  const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === team && centres(p).some(c => distance(c, u.pos) <= w.point_range));
+  const mine = data.balance.fortify.kinds.mine;
+  const mines = kinds.includes('mine') && mineKeys(state, team).length < w.max_mines && (state.teams[team].resources.munition ?? 0) >= (mine.cost.munition ?? 0) + w.munition_reserve;
+  for (const p of points) {
+    const zone = new Set(p.zone ?? [p.hex]), rim = [...zone].flatMap(k => neighbours(fromKey(k))).filter(h => !zone.has(key(h)));
+    if (mines) {
+      for (const h of rim.filter(h => toRally(h) < toRally(fromKey(p.hex))).sort((a, b) => toRally(a) - toRally(b))) {
+        const c = ok({ type: 'Fortify', side: team, unit: u.id, kind: 'mine', hex: h });
+        if (c) return c;
+      }
+    }
+    const bags = Object.keys(state.map.changes.segments).filter(k => k.startsWith('placed:') && state.map.changes.segments[k].kind === 'sandbag_row'
+      && [...zone].some(z => k.slice(7).startsWith(`${z},`))).length;
+    if (kinds.includes('sandbag_row') && bags < w.sandbags_per_point) {
+      for (const h of [...zone].map(fromKey).filter(h => toRally(h) < toRally(u.pos)).sort((a, b) => toRally(a) - toRally(b))) {
+        const c = ok({ type: 'Fortify', side: team, unit: u.id, kind: 'sandbag_row', hex: h });
+        if (c) return c;
+      }
+    }
+  }
+  return null;
+}
+
+/** Blind fire (2026-12-11): an indirect-fire unit with nothing to shoot at fires where enemy guns fired from (counter-battery), else on an enemy-held capture point it cannot see, the nearest first. */
+function blindShot(state, data, team, u) {
+  if (!blindWeapons(u, data).length) return null;
+  const enemy = enemyOf(state, team), seen = seenBy(state, data, team).hexes;
+  const hexes = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).flatMap(centres).filter(h => !seen.has(key(h)));
+  for (const h of [...soundHexes(state, data, team).map(fromKey), ...hexes.sort((a, b) => distance(a, u.pos) - distance(b, u.pos))]) {
+    const cmd = { type: 'AttackHex', side: team, unit: u.id, hex: h };
+    if (!validate(state, cmd, data)) return cmd;
+  }
+  return null;
+}
+
 /** Must this unit reach a place itself (the escorted unit, a unit named in a reach objective)? It moves before it fires. */
 function mustReach(state, data, team, id) {
   const m = state.mission && data.missions?.[state.mission.id];
@@ -201,18 +269,30 @@ export function unitCommand(state, team, data, id) {
   const fix = canRepair(u, data) && unitsOf(state, team).filter(v => v.kind === 'vehicle' && (v.criticals.length || hpShare(v, data) < w.repair.hp_share))
     .map(v => ok({ type: 'Repair', side: team, unit: id, target: v.id })).filter(Boolean)
     .sort((a, b) => state.units[b.target].criticals.length - state.units[a.target].criticals.length || hpShare(state.units[a.target], data) - hpShare(state.units[b.target], data))[0];
-  if (fix) return fix;   // a repairer fixes the worst own vehicle in reach (2026-12-11); shortcut: it does not walk to one, the vehicle must come close
+  if (fix) return fix;   // a repairer fixes the worst own vehicle in reach (2026-12-11)
+  const mend = canRepair(u, data) && Object.keys(mapOf(state, data).structures).map(s => ok({ type: 'RepairStructure', side: team, unit: id, structure: s })).find(Boolean);
+  if (mend) return mend;   // a damaged own building or bridge in reach
+  const sweep = canSweep(u, data) && detectedMines(state, data, team).map(k => ok({ type: 'Sweep', side: team, unit: id, hex: fromKey(k) })).find(Boolean);
+  if (sweep) return sweep;   // a found enemy mine beside it
   const site = siteFor(state, data, team, u);   // engineers build the next tier first (D6)
   if (site) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: site.b.id }); if (c) return c; }
-  const prize = !site && prizesFor(state, data, team, u)[0];   // a crewless gun close by: capture it (2026-12-06)
+  const span = !site && bridgeFor(state, data, team, u);   // then a fallen bridge near it (2026-12-11)
+  if (span) { const c = ok({ type: 'Rebuild', side: team, unit: id, structure: span.id }); if (c) return c; }
+  const prize = !site && !span && prizesFor(state, data, team, u)[0];   // a crewless gun close by: capture it (2026-12-06)
   if (prize) { const c = ok({ type: 'Recrew', side: team, unit: id, target: prize.id }); if (c) return c; }
+  const works = !enemies.length && !site && !span && fortifyFor(state, data, team, u);   // quiet: fortify an own point
+  if (works) return works;
+  // a repairer walks to the worst own vehicle needing repair within repair.walk_range (2026-12-11)
+  const patient = canRepair(u, data) && !site && !span && unitsOf(state, team).filter(v => v.id !== id && v.kind === 'vehicle' && v.fsm.location === 'ON_MAP'
+    && (v.criticals.length || hpShare(v, data) < w.repair.hp_share) && distance(v.pos, u.pos) <= w.repair.walk_range)
+    .sort((a, b) => b.criticals.length - a.criticals.length || hpShare(a, data) - hpShare(b, data))[0];
   // towing (2026-12-06): a vehicle with a gun aboard heads for the gun's goal and unloads it short of there or once an
   // enemy is within the gun's range + setup_margin; an empty one fetches the nearest heavy gun waiting for a tow
   const tw = w.team_weapon, towing = u.kind === 'vehicle' && passengers(state, id).find(p => p.kind === 'team_weapon');
   const pickup = u.kind === 'vehicle' && !towing && unitsOf(state, team).filter(g => waitsForTow(state, data, team, g) && carriersFor(state, data, team, g).some(v => v.id === id))
     .sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
   const urgent = mustReach(state, data, team, id);
-  const goals = site ? siteSides(site.b) : prize ? [prize.pos] : towing ? goalOf(state, data, team, towing) : pickup ? [pickup.pos] : goalOf(state, data, team, u);
+  const goals = site ? siteSides(site.b) : span ? siteSides(span) : prize ? [prize.pos] : patient ? [patient.pos] : towing ? goalOf(state, data, team, towing) : pickup ? [pickup.pos] : goalOf(state, data, team, u);
   if (towing && (goalDistance(goals, u.pos) < tw.pack_goal_distance || enemies.some(e => distance(e.pos, u.pos) <= maxRange(towing, data) + tw.setup_margin))) {
     const c = ok({ type: 'Unload', side: team, unit: id });
     if (c) return c;
@@ -221,7 +301,9 @@ export function unitCommand(state, team, data, id) {
   if (first) return first;
   const advance = closeIn(state, data, u, enemies);
   if (advance) return advance;
-  const attack = bestAttack(state, data, u, enemies);
+  const finish = bridgeShot(state, data, team, u, enemies, true);   // a weakened bridge with an enemy on it: bring it down
+  if (finish) return finish;
+  const attack = bestAttack(state, data, u, enemies) ?? bridgeShot(state, data, team, u, enemies, false) ?? blindShot(state, data, team, u);
   if (attack) return attack;
   // team weapons (2026-12-03): set up facing the nearest seen enemy before it is in range (range + setup_margin); a gun set
   // up facing away from it, or far from its goal with no enemy in sight, packs up (not under a mission hold order); after its

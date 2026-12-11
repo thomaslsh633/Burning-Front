@@ -93,9 +93,26 @@
     },
     "repair": {
       "type": "object",
-      "properties": { "hp_share": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "properties": { "hp_share": { "type": "number", "minimum": 0, "maximum": 1 }, "walk_range": { "type": "integer", "minimum": 0 } },
       "additionalProperties": false,
-      "required": ["hp_share"]
+      "required": ["hp_share", "walk_range"]
+    },
+    "bridge": {
+      "type": "object",
+      "properties": { "rebuild_range": { "type": "integer", "minimum": 0 }, "finish_share": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "additionalProperties": false,
+      "required": ["rebuild_range", "finish_share"]
+    },
+    "fortify": {
+      "type": "object",
+      "properties": {
+        "point_range": { "type": "integer", "minimum": 0 },
+        "max_mines": { "type": "integer", "minimum": 0 },
+        "munition_reserve": { "type": "integer", "minimum": 0 },
+        "sandbags_per_point": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false,
+      "required": ["point_range", "max_mines", "munition_reserve", "sandbags_per_point"]
     },
     "retreat": {
       "type": "object",

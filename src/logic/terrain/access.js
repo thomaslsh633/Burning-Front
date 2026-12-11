@@ -1,6 +1,7 @@
 // Map lookups: the compiled map (data.maps[id], immutable) with the match's changes on top (GameState.map.changes).
 // changes: { smoke?: { "c,r": clears at turn } (smoke.js), hexes: { "c,r": { object?: id | null, hp?, wreck?: { kind, hp, work? } } },
-//            segments: { "line:seg": { kind: id | null, hp } }, structures: { id: { hp, collapsed? } }, mines?: { "c,r": { team } } }
+//            segments: { "line:seg": { kind: id | null, hp } }, structures: { id: { hp, collapsed? } }, mines?: { "c,r": { team } },
+//            sound?: { "c,r": { team, ply } } (counter-battery marks, logic/vision sound.js) }
 //            (placed fortifications: fortify.js)
 import { key, neighbours, equals, edgeKey } from '../hex/index.js';
 

@@ -16,3 +16,4 @@
 
 ## May import
 - `logic/*` only (other systems through their `index.js`)
+- counter-battery marks (`sound.js`: `firedIndirect`, `soundRange`, `isSoundRanged`, `soundHexes`; SPEC §10) — done 2026-12-11

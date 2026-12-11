@@ -213,3 +213,45 @@ test('AI repair: an engineer next to a badly damaged own vehicle repairs it (a c
   assert.equal(unitCommand(tweak(hurt, 'u3', { criticals: ['engine_damaged'] }), 'blue', data, 'u1').target, 'u3', 'a critical first');
   assert.notEqual(unitCommand(at(state, 'u2', 0.95), 'blue', data, 'u1')?.type, 'Repair');
 });
+
+test('AI field work (2026-12-11): repairers walk to a damaged vehicle, mend structures, sweepers clear found mines', async () => {
+  const { placeFortification } = await import('../../../src/logic/terrain/index.js');
+  const river = { terrain: { '5,7': { ground: 'deep_water' } }, structures: [{ id: 'br', kind: 'bridge', hexes: ['5,7'] }] };
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(1, 4) }, { team: 'blue', sbps: 'sherman_us', pos: H(6, 4) },
+    { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], river);
+  const hurt = tweak(state, 'u2', { members: state.units.u2.members.map(m => ({ ...m, hp: Math.round(m.hp * 0.5) })) });
+  const walk = unitCommand(hurt, 'blue', data, 'u1');
+  assert.equal(walk.type, 'Move');
+  assert.ok(distance(walk.to, H(6, 4)) < distance(H(1, 4), H(6, 4)), 'toward the vehicle');
+  const near = tweak(state, 'u1', { pos: H(4, 6) });
+  const cracked = { ...near, map: { ...near.map, changes: { ...near.map.changes, structures: { br: { hp: 500 } } } } };
+  assert.deepEqual(unitCommand(cracked, 'blue', data, 'u1'), { type: 'RepairStructure', side: 'blue', unit: 'u1', structure: 'br' });
+  const mined = placeFortification(near, data, H(4, 5), 'mine', 'red').state;
+  assert.deepEqual(unitCommand(mined, 'blue', data, 'u1'), { type: 'Sweep', side: 'blue', unit: 'u1', hex: H(4, 5) });
+});
+
+test('AI bridges (2026-12-11): builders rebuild a fallen bridge near them; a weakened bridge with an enemy on it is blown', async () => {
+  const { damageStructure } = await import('../../../src/logic/terrain/index.js');
+  const river = { terrain: Object.fromEntries(Array.from({ length: 10 }, (_, r) => [`5,${r}`, { ground: 'deep_water' }])), structures: [{ id: 'br', kind: 'bridge', hexes: ['5,4'] }] };
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(4, 4) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], river);
+  const rich = { ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, resources: { manpower: 600, munition: 100, fuel: 20 } } } };
+  const down = damageStructure(rich, data, 'br', { amount: 99999, weapon: data.units.weapon['81mm_mortar_us'] }).state;
+  assert.deepEqual(unitCommand(down, 'blue', data, 'u1'), { type: 'Rebuild', side: 'blue', unit: 'u1', structure: 'br' });
+  const { state: s1 } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(1, 4), stance: 'EMPLACED' }, { team: 'red', sbps: 'grenadier_ger', pos: H(5, 4) }], river);
+  const weak = { ...s1, map: { ...s1.map, changes: { ...s1.map.changes, structures: { br: { hp: 300 } } } } };
+  assert.deepEqual(unitCommand(weak, 'blue', data, 'u1'), { type: 'AttackFeature', side: 'blue', unit: 'u1', target: { hex: H(5, 4) } });
+});
+
+test('AI fortifies an own point while no enemy is seen (mine toward the enemy first); mortars fire blind at unseen enemy points', () => {
+  const pts = { points: [{ id: 'mine', kind: 'munition', hex: '3,4', radius: 1 }, { id: 'theirs', kind: 'munition', hex: '9,5', radius: 0 }] };
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(2, 4) }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], pts);
+  const own = s => ({ ...s, points: s.points.map(p => ({ ...p, owner: p.id === 'mine' ? 'blue' : 'red' })) });
+  const rich = own({ ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, resources: { manpower: 600, munition: 100, fuel: 20 } } } });
+  const c = unitCommand(rich, 'blue', data, 'u1');
+  assert.deepEqual([c.type, c.kind], ['Fortify', 'mine']);
+  assert.ok(distance(c.hex, H(11, 9)) < distance(H(3, 4), H(11, 9)), 'on the enemy side of the point');
+  const poor = own(s0);
+  assert.deepEqual([unitCommand(poor, 'blue', data, 'u1').type, unitCommand(poor, 'blue', data, 'u1').kind], ['Fortify', 'sandbag_row'], 'no munitions to spare: sandbags');
+  const { state: m0 } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(1, 5), stance: 'EMPLACED' }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], pts);
+  assert.deepEqual(unitCommand(own(m0), 'blue', data, 'u1'), { type: 'AttackHex', side: 'blue', unit: 'u1', hex: H(9, 5) });
+});

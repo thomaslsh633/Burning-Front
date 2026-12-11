@@ -6,6 +6,7 @@ import { tapMap } from './move.js';
 import { same } from './shared.js';
 import { blindTargets, blindWeapons } from '../../logic/combat/index.js';
 import { key, disk, inside } from '../../logic/hex/index.js';
+import { isSoundRanged } from '../../logic/vision/index.js';
 
 let memo = { state: null, id: null, keys: [] };
 const blindOf = (ctl, s, id) => {
@@ -27,7 +28,8 @@ export const attack = {
     out.target = [...ctl.targetsOf(s, sel.id), ...blindOf(ctl, s, sel.id)];
     const pv = ctl.ui.preview?.cmd;
     if (pv?.type === 'AttackHex') {
-      const spread = Math.max(0, ...blindWeapons(sel, ctl.data).map(w => w.weapon.indirect?.spread_hex ?? 0)) + ctl.data.balance.indirect.blind.extra_spread_hex;
+      const spread = Math.max(0, ...blindWeapons(sel, ctl.data).map(w => w.weapon.indirect?.spread_hex ?? 0)) 
+        + (isSoundRanged(s, ctl.data, sel.team, pv.hex) ? 0 : ctl.data.balance.indirect.blind.extra_spread_hex);   // a sound-ranged hex: aimed spread
       out.aoe = disk(pv.hex, spread).filter(h => inside(h, s.map.cols, s.map.rows)).map(key);
     }
   },

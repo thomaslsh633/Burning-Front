@@ -21,12 +21,12 @@ How this was checked:
 | L3 | Skirmish setup: starting resources (600 / 2000 / 3500 / 6000), victory tickets (250 / 350 / 500), fog of war off, second-player bonus, point-hold bonus | missing | `presentation/ui` setup + `mission` | P2 | Rewrite setup: map, mode, opponent, seed only |
 | L4 | Roster panel: every own unit in a list, tap to select | missing | `presentation/ui` | P2 | The Next-unit button (idle cycle) exists |
 | L5 | Blind barrage: indirect fire at a hex out of sight, shells scatter within 1 (v212) | done 2026-12-11 | `combat` | P2 | `AttackHex`, `combat` blind weapons |
-| L6 | Structure repair by engineers (+100 HP) | missing | `build` / `terrain` durability | P2 | Repair covers vehicles only (2026-12-11) |
-| L7 | AI uses Repair | done 2026-12-11 | `ai` | P2 | The AI repairs vehicles a repairer stands next to; it does not walk to them yet |
+| L6 | Structure repair by engineers (+100 HP) | done 2026-12-11 | `build` / `terrain` durability | P2 | `RepairStructure`: HQ, tier buildings, bridges (+100 HP) |
+| L7 | AI uses Repair | done 2026-12-11 | `ai` | P2 | Repairs in reach, walks to vehicles within 6 hexes, mends structures |
 | L8 | Pending barrages (land at the next own turn) and forward-observer abilities | missing | `skills` + `commands/phases` strikes slot | P2 | Strike slot exists in the turn start |
 | L9 | Dismantle / salvage own structures (needs rank 1) | missing | `build` | P3 | |
 | L10 | Large emplacements: 7-hex howitzer / 88 mm pits | missing | `build` + `terrain` | P3 | `build/README`: multi-hex footprints later |
-| L11 | Counter-battery sound ranging | partial | `combat` / `status` | P3 | `indirect.json` `counter_battery` exists, unused |
+| L11 | Counter-battery sound ranging | done 2026-12-11 | `combat` / `status` | P3 | `logic/vision` sound.js; the AI fires back at the marks |
 | L12 | Move animation by weight class (v207) | missing | `presentation/animation` | P3 | |
 | L13 | In-game field manual; restart mission; copy battle log | missing | `presentation/ui` | P3 | |
 | — | CP milestones (CP2 −15 % build, CP5 heavy tanks), CP point bonus | dropped | — | — | SPEC §10: no command points; doctrines and research replace them |
@@ -44,7 +44,7 @@ capture / annihilation victory, pass-and-play curtain, AAR, autosave and continu
 | # | Feature | Status | Owner | Pri | Note |
 |---|---|---|---|---|---|
 | C1 | Medics and healing (medic squads, aid stations, medical vehicles) | partial | `lifecycle` | P1 | HQ and medical-vehicle healing done (2026-12-11); no medic squads or aid stations |
-| C2 | Mines and minesweepers; wire and tank traps as obstacles | partial | `build` + `terrain` + `combat` | P1 | Mines, wire and tank traps done (2026-12-11); no minesweepers |
+| C2 | Mines and minesweepers; wire and tank traps as obstacles | done 2026-12-11 | `build` + `terrain` + `combat` | P1 | Mines, wire, tank traps and sweeping (CoH3 detectors and defuse) |
 | C3 | Battlegroup abilities: buffs, toggles, off-map air and artillery strikes, paradrops | partial | `skills` | P2 | `skills.js`: buffs, toggles and off-map strikes not built; CoH3 publishes no shells for off-map strikes |
 | C4 | Weapon pickups from dead squads (upgrade weapons only) | missing | `combat` / `lifecycle` | P3 | SPEC §10: "later" |
 | C5 | Elevation bonus (fire from high ground) | partial | `combat` / `vision` | P3 | Elevation affects sight only; CoH3 also uses it for cover and range |

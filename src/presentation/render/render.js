@@ -116,7 +116,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
     /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
-    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [] }, fx = null) {
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [] }, fx = null) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
@@ -140,6 +140,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.fillStyle = '#3A3631'; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         if (list === hl.found) { ctx.beginPath(); ctx.moveTo(p.x - r, p.y - r); ctx.lineTo(p.x + r, p.y + r); ctx.moveTo(p.x + r, p.y - r); ctx.lineTo(p.x - r, p.y + r); ctx.stroke(); }
+      }
+      for (const k of hl.sound ?? []) {   // counter-battery: where enemy guns fired from (amber dashed ring)
+        hexPath(ctx, fromKey(k), size * 0.6); ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ctx.strokeStyle = '#D9A62E'; ctx.stroke(); ctx.setLineDash([]);
       }
       for (const k of Object.keys(changes.smoke ?? {})) {
         const h = fromKey(k);

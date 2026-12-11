@@ -72,6 +72,7 @@ export function fire(state, d, rng, attackerId, targetId, use = null) {
     ...hit.map(id => ifUnit(id, x => lifecycle.checkDeaths(x, id, d))),
     x => strandedSteps(x, state, d),
     ifUnit(attackerId, x => vision.revealOnFire(x, attackerId, d)),
+    ifUnit(attackerId, x => (vision.firedIndirect(d, r.events) ? vision.soundRange(x, d, attackerId) : NONE(x))),   // counter-battery mark
     x => status.setEngaged(x, attackerId),
     x => (use && !use.own ? NONE(x) : turn.startReload(x, attackerId, d)),   // an ability has its own cooldown
   ]);
