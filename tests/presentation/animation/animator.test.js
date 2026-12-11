@@ -78,6 +78,8 @@ test('a fall plays out after the queue empties; work plays for its worker and th
 test('started events (for sound): instant ones at push, queued ones as they begin, the rest from skip', () => {
   const a = createAnimator(), type = l => l.map(e => e.type);
   assert.deepEqual(type(a.push([{ type: 'Fired', unit: 'u1', target: 'u2', hits: 1 }, { type: 'TurnStarted' }, { type: 'UnitDestroyed', unit: 'u2' }, { type: 'Moved', unit: 'u3', from: H(1, 1), to: H(2, 1) }], null)), ['TurnStarted', 'Fired']);
+  a.step(-50);
+  assert.equal(a.frame().shot.k, 0, 'a negative step does not run time back');
   assert.deepEqual(type(a.step(100)), [], 'the shot is still flying');
   assert.deepEqual(type(a.step(300)), ['UnitDestroyed']);
   assert.deepEqual(type(a.skip()), ['Moved'], 'the destroyed unit had started; the move had not');

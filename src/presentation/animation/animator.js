@@ -49,6 +49,7 @@ export function createAnimator() {
     },
     /** Advance playback by ms. → the events that started playing meanwhile. */
     step(ms) {
+      ms = Math.max(0, ms);   // a frame stamped before the playback start (requestAnimationFrame vs now) must not run time back
       at += ms * speed;
       for (const f of fallen) if (f.k < 1) f.k = Math.min(1, f.k + (ms * speed) / FALL);
       const out = [];
