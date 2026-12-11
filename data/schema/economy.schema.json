@@ -144,6 +144,26 @@
         "share_of_max_hp"
       ]
     },
+    "heal": {
+      "type": "object",
+      "properties": {
+        "range_hex": { "type": "integer", "minimum": 1 },
+        "hq": { "type": "integer", "minimum": 0 },
+        "healer": { "type": "integer", "minimum": 0 },
+        "healer_tag": { "type": "string" },
+        "turn_cap": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "share_of_max_hp": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": false,
+          "required": ["min", "share_of_max_hp"]
+        }
+      },
+      "additionalProperties": false,
+      "required": ["range_hex", "hq", "healer", "healer_tag", "turn_cap"]
+    },
     "second_side_bonus": {
       "type": "object",
       "propertyNames": {

@@ -14,6 +14,7 @@
 - `validateAbandon` (`manual` false: a retreating crew that cannot move its gun leaves it), `freeNeighbour`, `splitCrew`, `abandon` (the crew becomes a separate unit beside its gun) — done (D2-7)
 - `convertedMembers`, `convert` (field conversion: the new blueprint, members' HP share) — done
 - `validateClearWreck` (who may clear; `logic/terrain` `clearWreck` applies the work) — done (D2-7)
+- `healAmount`, `healedMembers` (turn start in `commands/phases`, the life axis: HQ and `healer` units heal squads and crews out of combat; HP via `combat.setMembers`; SPEC §7) — done 2026-12-11
 - `canRepair`, `validateRepair`, `fixCritical`, `repairedMembers` (route `Repair`: a critical first, else HP via `combat.setMembers`; SPEC §7) — done 2026-12-11
 
 ## May import

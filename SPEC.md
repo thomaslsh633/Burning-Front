@@ -250,6 +250,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   else each living member +12 % of its full HP (recovery vehicles +24 %; legacy 30 / 60 of a 259 HP Sherman). Tray: a
   wrench tile per vehicle it could fix now; the first tap shows the vehicle in blue, the second repairs. The AI does not repair yet.
 - Healing out of combat at turn start: HQ +20 within 3 hexes, medical vehicles / medic bunkers +15 within 3 (v140); none while engaged (v158).
+  Built 2026-12-11 (`logic/lifecycle` heal, `data/balance/economy.json` heal): at its side's turn start an own infantry squad
+  or crew that is not engaged (and not riding in a transport) gains 20 HP from its standing HQ within 3 hexes and 15 from each
+  own unit with the CoH3 `healer` tag (medical trucks, ambulances, medical half-tracks) within 3; at most max(36, 20 % of its
+  full HP) per turn (legacy v127 cap). The weakest living man takes it first; dead men stay dead (reinforce brings them
+  back); a crew's gun is not healed (vehicles are repaired, §7 Repair).
 - Conversion (2026-11-26, replaces v208): CoH3 field conversions to another blueprint (`data/rules/conversions.json`), anywhere,
   out of combat (not engaged), for the listed cost and the unit's action; in place, keeping id, hex, facing and veterancy;
   each member keeps its HP share (dead men stay dead, new members start at the unit's share). Battlegroup-tied conversions

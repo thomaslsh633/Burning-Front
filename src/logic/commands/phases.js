@@ -12,6 +12,7 @@ import * as victory from '../victory/index.js';
 import * as skills from '../skills/index.js';
 import * as combat from '../combat/index.js';
 import { distance } from '../hex/index.js';
+import { ev } from '../events/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
 import { chain, ifUnit, overwatchStep, finishSite, abandonGun } from './steps.js';
 import * as build from '../build/index.js';
@@ -46,9 +47,17 @@ const retreatSteps = (s, d, rng, id, atTurnStart, points) => chain(s, [
  *  hexes (it keeps its action); work done → finished. */
 const siteWork = (s, d, id) => (s.units[id].fsm.life === 'CONSTRUCTING' && build.hasBuilder(s, id, d) ? finishSite(build.work(s, id, d).state, d, id) : { state: s, events: [] });
 
+/** Healing out of combat at the turn start (SPEC §7): the HQ and medical vehicles in range; the HP write is combat's. */
+const heal = (s, d, id) => {
+  const amount = lifecycle.healAmount(s, d, id);
+  if (!amount) return { state: s, events: [] };
+  const members = lifecycle.healedMembers(s, d, id, amount), hp = members.reduce((n, m, i) => n + m.hp - s.units[id].members[i].hp, 0);
+  return hp ? chain(s, [x => combat.setMembers(x, id, members), x => ({ state: x, events: [ev('Healed', { unit: id, hp })] })]) : { state: s, events: [] };
+};
+
 /** Per-unit hooks at the own turn start, in axis order (docs/unit-state.md §3). null: the axis has nothing to do yet. */
 export const UNIT_TURN_START = Object.freeze([
-  { axis: 'life', run: (s, d, rng, id) => siteWork(s, d, id) },
+  { axis: 'life', run: (s, d, rng, id) => chain(s, [x => siteWork(x, d, id), ifUnit(id, x => heal(x, d, id))]) },
   { axis: 'location', run: null },
   { axis: 'stance', run: (s, d, rng, id) => crew.crewTurnStart(s, id) },
   { axis: 'morale', run: (s, d, rng, id) => chain(s, [x => status.decaySuppression(x, id, d), x => status.clearMarks(x, id)]) },
