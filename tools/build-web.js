@@ -9,8 +9,9 @@ import { gameFiles } from '../src/services/data/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.join(root, 'dist/web');
 const KEEP = ['.js', '.css', '.json', '.html', '.webmanifest', '.svg', '.png'];
+// posix joins: the names are also URLs (the service worker's cache list), so no backslashes on Windows
 const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true })
-  .flatMap(e => (e.isDirectory() ? walk(path.join(dir, e.name)) : KEEP.includes(path.extname(e.name)) ? [path.join(dir, e.name)] : []));
+  .flatMap(e => (e.isDirectory() ? walk(path.posix.join(dir, e.name)) : KEEP.includes(path.extname(e.name)) ? [path.posix.join(dir, e.name)] : []));
 
 export function webFiles() {
   return ['game.html', 'manifest.webmanifest', 'sw.js', ...walk('icons'), ...['app', 'logic', 'presentation', 'services'].flatMap(d => walk(`src/${d}`)),

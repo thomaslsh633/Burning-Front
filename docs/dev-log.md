@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (Windows: web build paths, generated-file check)
+- **Done:** `tools/build-web.js` listed files with backslashes on Windows (wrong URLs in the service worker cache
+  list; `build-web.test.js` failed); it now joins with forward slashes. `build-data.js --check` ignores CRLF, so a
+  Windows checkout (`core.autocrlf`) no longer reports the generated maps and missions as out of date.
+- **Next:** D7-3 Phase 0 + Phase 1 (US).
+
 ## 2026-12-10 (alpha prep: contested hold)
 - **Done:** `test_hold` regression traced to 78a38e0 (AI closes in before firing): the attackers step into the village
   edge, and `hold` failed on any enemy in the area. User: contested hold (lost when the enemy is in the area and the
