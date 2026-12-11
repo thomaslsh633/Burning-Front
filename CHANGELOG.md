@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Wehrmacht vehicle models (2026-12-12)
+- Every produced Wehrmacht vehicle except the Sturmtiger now has its own model: Tiger I, Panther, command Panzer IV,
+  Brummbär, Wirbelwind, StuG III G (also the StuG D and Jagdpanzer IV squads), Marder III M, Wespe, Hummel (also the
+  Nashorn), Bergepanther, 251 half-track (also the flame half-track), 251/9 Stummel, 251/8 ambulance, 221 scout car,
+  Borgward Wanze, Opel Blitz trucks and ambulance, Kettenkrad.
+- Afrikakorps vehicles of the same types use them in desert paint: Tigers, command Panzer IV, StuG D, Marder, Walking
+  Stuka, trucks. The Tiger, Panther, command Panzer IV, Wirbelwind and 221 turrets turn on their own.
+
 ## rewrite — US vehicle models (2026-12-12)
 - Every US vehicle except the Sherman variants now has its own model instead of a plain disc: M24 Chaffee, M31 recovery
   vehicle, jeep, M29 Weasel, M3 half-track (also the assault carrier), M3 75 mm gun carriage, M16 quad .50, M3 medical

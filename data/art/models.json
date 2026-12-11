@@ -618,6 +618,155 @@
       "builder": "m7",
       "stands_in": { "priest_africa_uk": "the British M7B1 is the M7 on the M4A3 chassis, outwardly the same", "priest_kangaroo_us": "the Kangaroo is a Priest with the howitzer removed, not modelled yet" },
       "squads": ["priest_us", "priest_africa_uk", "priest_kangaroo_us"]
+    },
+    "tiger_i": {
+      "class": "vehicle",
+      "name": "Tiger I (Sd.Kfz. 181)",
+      "source": "v214 tiger builder: Tiger I, 8.45 m with gun, 3.56 m wide (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "tiger",
+      "x0": 0.9,
+      "pivot": [-0.12, 0, 1.8],
+      "squads": ["tiger_boss_ger", "tiger_ak", "tiger_ace_ak", "tiger_ace_torch"]
+    },
+    "panther_a": {
+      "class": "vehicle",
+      "name": "Panther (Sd.Kfz. 171)",
+      "source": "v214 panther builder: Panther, 8.86 m with gun, 3.42 m wide (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "panther",
+      "x0": 0.8,
+      "pivot": [-0.1, 0, 1.88],
+      "squads": ["panther_ger"]
+    },
+    "panzer_iv_command": {
+      "class": "vehicle",
+      "name": "Panzerbefehlswagen IV",
+      "source": "v214 pz4cmd builder: Panzer IV drawing as Pz.Bef.Wg. IV (Ausf. F1: short 7.5 cm L/24, antennas) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "pz4cmd",
+      "x0": 0.35,
+      "pivot": [-0.1, 0.067, 1.66],
+      "squads": ["panzer_iv_cmd_ger", "panzer_iv_command_ak"]
+    },
+    "brummbar": {
+      "class": "vehicle",
+      "name": "Sturmpanzer IV Brummbär (Sd.Kfz. 166)",
+      "source": "v214 brummbar builder: Brummbär casemate on the Panzer IV chassis, 15 cm StuH 43 (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "brummbar",
+      "x0": 0.05,
+      "squads": ["brummbar_ger"]
+    },
+    "wirbelwind": {
+      "class": "vehicle",
+      "name": "Flakpanzer IV Wirbelwind",
+      "source": "v214 wirbelwind builder: open nine-sided turret with the 2 cm Flakvierling on the Panzer IV chassis (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "wirbelwind",
+      "x0": 0.05,
+      "pivot": [-0.15, 0, 1.76],
+      "squads": ["wirbelwind_ger"]
+    },
+    "stug_iii_g": {
+      "class": "vehicle",
+      "name": "Sturmgeschütz III Ausf. G (Sd.Kfz. 142/1)",
+      "source": "v214 stug3g builder: side / top / front / rear drawing (72.1 px/m) and photo (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "stug3g",
+      "x0": 0.45,
+      "stands_in": { "stug_iii_d_ger": "the Ausf. D (short 7.5 cm L/24, no skirts) is not modelled yet; the Ausf. G stands in", "stug_iii_d_ak": "the Ausf. D (short 7.5 cm L/24, no skirts) is not modelled yet; the Ausf. G stands in" },
+      "squads": ["stug_iii_ger", "jagdpanzer_iv_sdkfz_162_ger", "stug_iii_d_ger", "stug_iii_d_ak"]
+    },
+    "marder_iii_m": {
+      "class": "vehicle",
+      "name": "Marder III Ausf. M (Sd.Kfz. 138)",
+      "source": "v214 marder3m builder: painting guide (side / top, 94.3 px/m) and line drawing (front / rear, 77 px/m) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "marder3m",
+      "x0": -0.4,
+      "stands_in": { "marder_iii_ak": "the Sd.Kfz. 139 with the 7.62 cm PaK 36(r) is not modelled yet; the Ausf. M stands in" },
+      "squads": ["marder_iii_ger", "marder_iii_ak"]
+    },
+    "wespe": {
+      "class": "vehicle",
+      "name": "Wespe (Sd.Kfz. 124)",
+      "source": "v214 wespe builder: 1:50 drawing (4.81 m, 85 px/m: side / top / front / rear) and a second 4-view (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "wespe",
+      "x0": -0.1,
+      "squads": ["wespe_ger"]
+    },
+    "hummel": {
+      "class": "vehicle",
+      "name": "Hummel (Sd.Kfz. 165)",
+      "source": "v214 hummel builder: side 4-view (46.9 px/m), top / front / rear, colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "hummel",
+      "x0": 0.1,
+      "stands_in": { "nashorn_ger": "the Nashorn is the same chassis with the 8.8 cm PaK 43 instead of the 15 cm howitzer, not modelled yet" },
+      "squads": ["hummel_ger", "nashorn_ger"]
+    },
+    "bergepanther": {
+      "class": "vehicle",
+      "name": "Bergepanther Ausf. A (Sd.Kfz. 179)",
+      "source": "v214 bergepanther builder: 1:48 4-view (37.5 px/m) and colour painting: crane, spade, 2 cm on the front deck (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "bergepanther",
+      "x0": -0.8,
+      "squads": ["recovery_vehicle_ger"]
+    },
+    "sdkfz_251": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 251/1 Ausf. D",
+      "source": "v214 sdkfz251 builder: side / top / front / rear drawing and colour render (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "sdkfz251",
+      "stands_in": { "halftrack_flame_ger": "the 251/16 flame projectors are not modelled yet; the 251/1 stands in", "halftrack_251_stuka_ak": "the Walking Stuka rocket frames are not modelled yet; the 251/1 stands in" },
+      "squads": ["halftrack_ger", "halftrack_flame_ger", "halftrack_251_stuka_ak"]
+    },
+    "sdkfz_251_stummel": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 251/9 Stummel",
+      "source": "v214 stummel builder: 251/9 4-view (56.4 px/m), 7.5 cm L/24 (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "stummel",
+      "squads": ["halftrack_stummel_ger"]
+    },
+    "sdkfz_251_ambulance": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 251/8 ambulance",
+      "source": "v214 amb251 builder: 251/9 4-view (56.4 px/m) as the 251/8 ambulance (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "amb251",
+      "squads": ["halftrack_medical_ger"]
+    },
+    "sdkfz_221": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 221 light armoured car",
+      "source": "v214 sdkfz221 builder: 4-view blueprint (side / top / front / rear) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "sdkfz221",
+      "pivot": [-0.22, 0, 1.585],
+      "squads": ["armored_car_ger"]
+    },
+    "borgward_wanze": {
+      "class": "vehicle",
+      "name": "Borgward B IV Ausf. C Wanze",
+      "source": "v214 wanze builder: 4-view (170 px/m: 4.10 × 1.83 m) and photo; six RPzB tubes on the right (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "wanze",
+      "squads": ["borgward_iv_ger"]
+    },
+    "opel_blitz": {
+      "class": "vehicle",
+      "name": "Opel Blitz 3.6-36S",
+      "source": "v214 blitz builder: 5-view with its metre bar (78.5 px/m, front 2.27 m wide), cargo bed under a tarp (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "blitz",
+      "x0": -0.33,
+      "stands_in": { "truck_2_5_fuel_ger": "the fuel truck is drawn as the cargo truck under its tarp" },
+      "squads": ["truck_2_5_ger", "truck_2_5_cargo_ger", "truck_2_5_fuel_ger", "truck_2_5_logistics_ger", "truck_2_5_ak"]
+    },
+    "opel_blitz_ambulance": {
+      "class": "vehicle",
+      "name": "Opel Blitz 3.6-36S ambulance",
+      "source": "v214 blitzamb builder: the Opel Blitz 5-view with red crosses on white squares on the tarp (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "blitzamb",
+      "x0": -0.33,
+      "squads": ["truck_2_5_medical_ger", "truck_2_5_medical_ak"]
+    },
+    "kettenkrad": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 2 Kettenkrad",
+      "source": "v214 sdkfz2 builder: 5-view (154 px/m from the 3.0 m length, 1.0 m wide) and photos (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "sdkfz2",
+      "x0": 0.3,
+      "squads": ["kettenkrad_ger"]
     }
   }
 }

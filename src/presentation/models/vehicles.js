@@ -1,6 +1,6 @@
 // Vehicles (D7-3, docs/vehicle-model-plan.md Phase 1): v214's vehicle meshes, ported unchanged from
 // legacy/js/0340…0410_17e_models-* (each drawn there over the line drawings and photos named above its builder; the
-// vertices equal v214's), without the riders v214 baked in (jeep, M29, M7): crews are not drawn on vehicles.
+// vertices equal v214's), without the riders v214 baked in (jeep, M29, M7, Wanze, Kettenkrad): crews are not drawn on vehicles.
 // Model space as in bake.js (x forward, y left, z up, metres, origin on the ground; mesh.js `vehicle` moves it under the
 // model's centre). A builder takes the side's palette (team-weapons.js paletteOf) and returns one Mesh; the triangles
 // built while `M.grp = 1` are the turret (split off by mesh.js around the model's pivot).
@@ -1063,8 +1063,2203 @@ function buildM7(paint, o = {}) {
   return M;
 }
 
+function loftZ(M, A, B, z0, zf, m) {          // convex-ish polygon loft: A at z0, B at per-vertex height zf(x, y)
+  const n = A.length, c = [0, 0, 0];
+  A.forEach(p => { c[0] += p[0] / n; c[1] += p[1] / n; }); c[2] = z0 + .2;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    M.quad([A[i][0], A[i][1], z0], [A[j][0], A[j][1], z0], [B[j][0], B[j][1], zf(B[j][0], B[j][1])], [B[i][0], B[i][1], zf(B[i][0], B[i][1])], m, c);
+  }
+  let cx = 0, cy = 0; B.forEach(p => { cx += p[0] / n; cy += p[1] / n; });
+  const cz = B.reduce((s, p) => s + zf(p[0], p[1]), 0) / n;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, a = [cx, cy, cz], b = [B[i][0], B[i][1], zf(B[i][0], B[i][1])], d = [B[j][0], B[j][1], zf(B[j][0], B[j][1])];
+    let nn = nrm(cross(sub(b, a), sub(d, a))); if (nn[2] < 0) nn = neg(nn);
+    M.tri(a, b, d, nn, nn, nn, m);
+  }
+}
+function crossPatch(M, surf, cx, cz, R, ny, m, hw) {   // v133: hw = arm half-width → straight Balkenkreuz arms
+  const a = hw || .17, e = hw || .245, base = [[a, -a], [1, -e], [1, e], [a, a]], o = [];
+  for (let k = 0; k < 4; k++) { const c = Math.cos(k * Math.PI / 2), s = Math.sin(k * Math.PI / 2); for (const [x, z] of base) o.push([R * (x * c - z * s), R * (x * s + z * c)]); }
+  const N = [0, ny, 0], NR = 4, NT = 2;
+  for (let k = 0; k < o.length; k++) { const A = o[k], B = o[(k + 1) % o.length];
+    for (let i = 0; i < NR; i++) for (let j = 0; j < NT; j++) {
+      const pt = (s, t) => { const ex = A[0] + (B[0] - A[0]) * t, ez = A[1] + (B[1] - A[1]) * t; return surf(cx + ex * s, cz + ez * s); };
+      const s0 = i / NR, s1 = (i + 1) / NR, t0 = j / NT, t1 = (j + 1) / NT, p00 = pt(s0, t0), p10 = pt(s1, t0), p11 = pt(s1, t1), p01 = pt(s0, t1);
+      M.tri(p00, p10, p11, N, N, N, m); M.tri(p00, p11, p01, N, N, N, m);
+    } }
+}
+function buildTiger2(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 });
+  const steel = M.mat([84, 82, 76], { spec: .22, noise: 1.2 }), cable = M.mat([62, 58, 50], { noise: 1.6 }), crate2 = M.mat([P.dark[0] + 18, P.dark[1] + 16, P.dark[2] + 10], { spec: .04 });
+  const white = M.mat([240, 240, 232], { spec: .03, shadow: false, noise: 0 }), black = M.mat([16, 16, 18], { spec: .03, shadow: false, noise: 0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const DZ = 1.75, HW = 1.53, WY = 1.78, XFr = 2.38, XRr = -3.05;
+
+  // ---- hull ----
+  extrudeXZ(M, [[3.12, 1.22], [3.12, .90], [2.95, .66], [2.50, .45], [-2.85, .45], [-3.03, .62], [-3.05, 1.22]], -.98, .98, dark);           // lower tub + nose
+  M.box(XRr, XFr, -HW, HW, 1.17, DZ, hull);                                                                                                    // superstructure (full deck width)
+  extrudeXZ(M, [[XFr, 1.30], [3.14, 1.21], [3.14, 1.15], [XFr, 1.15]], -WY, WY, hull);                                                        // front shelf over the sprockets
+  M.box(2.55, 3.14, -.98, .98, 1.00, 1.17, dark);                                                                                              // nose plate under the shelf
+  for (const sy of [-1, 1]) {
+    const y0 = sy > 0 ? HW : -WY, y1 = sy > 0 ? WY : -HW;
+    M.box(XRr, XFr, y0, y1, 1.42, 1.47, hull);                                                                                                 // wing deck
+    extrudeXZ(M, [[XFr, 1.47], [-3.15, 1.47], [-3.15, 1.05], [-2.75, 1.05], [XFr, 1.17]], sy > 0 ? WY - .035 : -WY, sy > 0 ? WY : -WY + .035, hull);        // side apron
+    for (let k = 0; k < 4; k++) { const x = 2.0 - k * 1.28; M.box(x - .02, x + .02, sy > 0 ? WY - .036 : -WY - .004, sy > 0 ? WY + .004 : -WY + .036, 1.10, 1.47, dark); }   // apron joints
+    M.box(-3.15, -2.75, y0, y1, 1.42, 1.47, hull);                                                                                              // rear wing extensions
+    M.box(2.48, 2.52, sy > 0 ? .98 : -HW, sy > 0 ? HW : -.98, 1.17, 1.30, dark);                                                                // shelf stiffener
+  }
+  // front: driver's visor (left), bow MG ball (right), tow shackles, headlight, horn
+  M.box(XFr - .07, XFr + .18, .23, .84, 1.40, 1.66, hull); M.box(XFr + .175, XFr + .19, .33, .74, 1.50, 1.56, glass); M.box(XFr + .02, XFr + .20, .23, .84, 1.64, 1.68, dark);
+  for (const yy of [.42, .65]) M.box(XFr + .17, XFr + .20, yy - .01, yy + .01, 1.42, 1.64, dark);                                          // visor frame ribs
+  L('x', [XFr, -.51, 1.52], [[0, 0], [0, .15], [.07, .15], [.07, .11], [.12, .11], [.12, 0]], 20, dark); L('x', [XFr + .12, -.51, 1.52], [[0, 0], [0, .026], [.36, .026], [.36, 0]], 8, gun);
+  L('x', [XFr + .08, -.51, 1.52], [[0, 0], [0, .10], [.04, .10], [.04, 0]], 14, steel);
+  for (const sy of [-1, 1]) { M.box(3.00, 3.14, sy * .86 - .035, sy * .86 + .035, .72, 1.20, dark); M.box(3.04, 3.18, sy * .86 - .06, sy * .86 + .06, .70, .78, steel); }
+  for (const sy of [-1, 1]) { L('z', [2.30, sy * 1.39, 1.74], [[0, 0], [0, .06], [.07, .06], [.07, 0]], 12, steel); M.box(2.30, 2.40, sy * 1.74 - .02, sy * 1.74 + .02, 1.47, 1.53, dark); }   // wing lifting bolts / shelf brackets
+  M.box(3.10, 3.17, .18, .45, .50, .68, dark);                                                                                               // jack block on the lower nose plate
+  // wing tools: shovel + crowbar on the right wing, jack + pioneer tools on the left wing
+  M.box(.55, 1.65, -1.70, -1.64, 1.47, 1.495, steel); M.box(1.65, 1.82, -1.72, -1.62, 1.47, 1.50, dark); M.box(.20, .50, -1.66, -1.58, 1.47, 1.52, crate2);
+  M.box(-1.90, -1.30, 1.58, 1.74, 1.47, 1.60, dark); M.box(-1.86, -1.34, 1.60, 1.72, 1.60, 1.64, steel); M.box(-.6, .9, 1.68, 1.72, 1.47, 1.49, steel);
+  for (const x of [.6, 1.1, 1.6, -1.6, -1.2]) for (const sy of [-1, 1]) M.box(x - .015, x + .015, sy * 1.665 - .035, sy * 1.665 + .035, 1.47, 1.53, dark);   // tool clamps
+  // deck hatches: driver (left) and radio operator (right); tow cables along the superstructure sides; antenna base
+  for (const [y, x] of [[.85, 1.77], [-.93, 1.75]]) {
+    L('z', [x, y, DZ], [[0, 0], [0, .285], [.035, .285], [.035, .25], [.05, .25], [.05, 0]], 28, hull);
+    L('z', [x, y, DZ + .05], [[0, 0], [0, .25], [.02, .25], [.02, 0]], 24, dark);
+    M.rectZ(x + .02, y, .45, .17, .09, DZ + .07, DZ + .09, steel);
+  }
+  for (const sy of [-1, 1]) { M.box(-2.20, 1.90, sy * (HW + .010) - .010, sy * (HW + .010) + .010, 1.55, 1.575, cable); M.box(-2.20, 1.90, sy * (HW + .010) - .010, sy * (HW + .010) + .010, 1.63, 1.655, cable); }
+  L('z', [-.92, -1.35, 1.47], [[0, 0], [0, .05], [.04, .05], [.07, .035], [.20, .03], [.20, 0]], 12, dark);
+  // engine deck: louvred grille panels with fan covers, rear mesh panels (raised), centre filler, exhaust piping, four rear mufflers
+  for (const sy of [-1, 1]) {
+    const y0 = sy > 0 ? .64 : -1.45, y1 = sy > 0 ? 1.45 : -.64;
+    M.box(-1.84, -1.00, y0, y1, DZ, DZ + .06, dark);
+    for (let k = 0; k < 9; k++) { const x = -1.06 - k * .088; M.box(x - .028, x + .028, y0 + .05, y1 - .05, DZ + .06, DZ + .095, grille); }
+    L('z', [-1.16, sy * 1.03, DZ + .06], [[0, 0], [0, .105], [.03, .105], [.03, 0]], 16, steel); M.box(-1.20, -1.12, sy * 1.03 - .095, sy * 1.03 + .095, DZ + .09, DZ + .105, dark); M.box(-1.20 + .035, -1.12 - .035, sy * 1.03 - .095, sy * 1.03 + .095, DZ + .09, DZ + .105, dark);   // fan cover cross
+    M.box(-2.00, -1.78, sy * 1.045 - .10, sy * 1.045 + .10, DZ + .06, DZ + .095, steel); M.box(-1.94, -1.84, sy * 1.045 - .045, sy * 1.045 + .045, DZ + .095, DZ + .11, dark);
+    M.box(-2.74, -2.24, y0, y1, DZ, DZ + .11, hull); M.box(-2.70, -2.28, y0 + .035, y1 - .035, DZ + .11, DZ + .125, grille);               // rear mesh air-outlet panels (raised frame)
+    for (let k = 0; k < 5; k++) { const x = -2.33 - k * .085; M.box(x - .02, x + .02, y0 + .06, y1 - .06, DZ + .125, DZ + .135, dark); }
+  }
+  M.box(-2.24, -1.78, -.64, .64, DZ, DZ + .03, dark);                                                                                           // centre deck plate
+  L('z', [-1.89, 0, DZ + .03], [[0, 0], [0, .17], [.05, .17], [.07, .13], [.07, 0]], 20, hull); M.box(-1.94, -1.84, -.03, .03, DZ + .08, DZ + .10, dark);   // filler dome
+  L('z', [-2.50, 0, DZ - .15], [[0, 0], [0, .15], [.22, .15], [.22, 0]], 18, steel); L('z', [-2.02, .43, DZ + .03], [[0, 0], [0, .11], [.03, .11], [.03, 0]], 14, dark);
+  for (const sy of [-1, 1]) {
+    const xs = -2.88; for (const yy of [1.13, 1.40]) { L('z', [xs, sy * yy, 1.43], [[0, 0], [0, .05], [.15, .135], [.41, .135], [.43, .10], [.45, .10], [.45, 0]], 18, dark); L('z', [xs, sy * yy, 1.43 + .43], [[0, 0], [0, .15], [.02, .15], [.02, 0]], 18, steel); }
+    const a = [-2.72, sy * 1.28], b = [-1.88, sy * .26], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), len = Math.hypot(b[0] - a[0], b[1] - a[1]);   // flexible exhaust pipes crossing towards the centre
+    M.rectZ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, ang, len, .13, 1.78, 1.88, hull);
+    L('z', [-2.78, sy * 1.27, 1.80], [[0, 0], [0, .09], [.13, .09], [.13, 0]], 14, dark);
+    L('z', [-2.88, sy * .32, DZ], [[0, 0], [0, .14], [.03, .14], [.03, 0]], 20, hull);                                                            // round access plates with bolt rings (rear deck)
+    for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4; L('z', [-2.88 + .10 * Math.cos(a), sy * .32 + .10 * Math.sin(a), DZ + .03], [[0, 0], [0, .014], [.012, .014], [.012, 0]], 6, steel); }
+  }
+  M.box(-3.10, -3.04, -.16, .16, .85, 1.30, dark);                                                                                              // tow pintle plate
+
+  M.grp = 1;   // v192: turret part (rotates on its own)
+  // ---- turret ----
+  // plan (right half, front -> rear; Y mirrored): flat front plate, flanks widening to the max width at X -0.12, rounded rear; roof rises 0.12 m towards the rear
+  const half = [[1.27, .85], [.755, 1.05], [.144, 1.09], [-.115, 1.11], [-.34, 1.03], [-.60, .91], [-.82, .71], [-.95, .52], [-1.04, .32], [-1.105, .12], [-1.126, 0]];
+  const tp = half.map(([x, y]) => [x, -y]).concat(half.slice(0, -1).reverse());
+  const roofZ = x => 2.445 + (1.27 - x) * .050;
+  L('z', [-.12, 0, DZ - .02], [[0, 0], [0, 1.05], [.12, 1.05], [.12, 0]], 36, dark);                                                          // turret ring
+  loftZ(M, tp, tp, 1.80, (x, y) => roofZ(x), hull);
+  M.prismXY([[-1.05, -.64], [-1.25, -.56], [-1.42, -.36], [-1.52, -.16], [-1.55, 0], [-1.52, .16], [-1.42, .36], [-1.25, .56], [-1.05, .64]], 1.92, roofZ(-1.5) - .004, hull);   // rear stowage bin
+  M.box(-1.57, -1.52, -.40, .40, 2.00, 2.50, dark);                                                                                             // bin door seam
+  const hwAt = x => { for (let i = 0; i < half.length - 1; i++) { const a = half[i], b = half[i + 1]; if (x <= a[0] && x >= b[0]) return a[1] + (b[1] - a[1]) * (a[0] - x) / (a[0] - b[0]); } return half[half.length - 1][1]; };
+  // cast mantlet (trapezoid: 1.1 m wide on the front plate → 0.68 m wide at the front), gun collar, sleeve, stepped barrel
+  M.hex8([[1.27, -.55, 1.86], [1.27, .55, 1.86], [1.27, .55, 2.445], [1.27, -.55, 2.445], [1.54, -.34, 1.93], [1.54, .34, 1.93], [1.54, .34, 2.375], [1.54, -.34, 2.375]], hull);
+  for (const sy of [-1, 1]) { L('y', [1.38, sy * .47, 2.14], [[0, 0], [0, .075], [sy * .02, .075], [sy * .02, 0]], 14, steel); }                  // trunnion bolt caps
+  const GZ = 2.135;
+  L('x', [1.53, 0, GZ], [[0, 0], [0, .215], [.05, .22], [.14, .22], [.15, .165], [.84, .165], [.86, .15], [.90, .15], [.90, .125], [1.66, .125], [1.70, .0785], [3.31, .0785], [3.31, 0]], 22, gun);   // collar, sleeve (X 1.67–2.37), Ø .25 barrel, thin barrel
+  L('x', [1.665, 0, GZ], [[0, .164], [0, .185], [.03, .185], [.03, .164]], 22, dark);                                                          // sleeve clamp ring
+  L('x', [2.30, 0, GZ], [[0, .1245], [0, .145], [.05, .145], [.05, .1245]], 20, steel);                                                         // sleeve band
+  L('x', [4.84, 0, GZ], [[0, .0785], [0, .12], [.07, .145], [.40, .145], [.46, .10], [.46, 0]], 18, gun);                                      // double-baffle muzzle brake
+  for (const sy of [-1, 1]) for (const x of [5.00, 5.15]) M.box(x, x + .065, sy * .136, sy * .152, GZ - .055, GZ + .055, dark);              // brake ports
+  L('x', [5.30, 0, GZ], [[-.004, 0], [-.004, .06], [.006, .06], [.006, 0]], 12, dark);
+  // round bolt plugs on the front flanks, pistol port, escape hatch (left flank), smoke dischargers (3 per side on a bracket)
+  for (const sy of [-1, 1]) {
+    L('y', [1.15, sy * (hwAt(1.15) + .005), 2.12], [[0, 0], [0, .078], [sy * .02, .078], [sy * .02, .05], [sy * .028, .05], [sy * .028, 0]], 16, steel);
+    M.box(.74, .84, sy * 1.00 - .02, sy * 1.00 + .02, 2.11, 2.50, dark);
+    for (let k = 0; k < 3; k++) { const z = 2.46 - k * .14; L('y', [.79, sy * 1.02, z], [[0, 0], [0, .05], [sy * .13, .05], [sy * .13, .037], [sy * .15, .037], [sy * .15, 0]], 12, dark); }
+  }
+  L('y', [.59, hwAt(.59) + .004, 2.24], [[0, 0], [0, .10], [.025, .10], [.025, 0]], 20, steel); M.box(.555, .625, hwAt(.59) + .02, hwAt(.59) + .035, 2.232, 2.248, dark);   // pistol port plug
+  L('y', [-.77, hwAt(-.77) + .004, 2.16], [[0, 0], [0, .14], [.03, .14], [.03, .12], [.045, .12], [.045, 0]], 22, hull); M.box(-.80, -.74, hwAt(-.77) + .04, hwAt(-.77) + .06, 2.12, 2.20, dark);   // escape hatch
+  // roof: commander's cupola (left rear), loader's hatch (right), ventilator dome, sights
+  const zr = roofZ(-.40), cx = -.40, cy = .45;
+  L('z', [cx, cy, zr - .04], [[0, 0], [0, .50], [.05, .50], [.05, .455], [.20, .455], [.20, .45], [.24, .45], [.24, 0]], 36, hull);
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .2; M.rectZ(cx + .455 * Math.cos(a), cy + .455 * Math.sin(a), a, .035, .10, zr + .09, zr + .16, glass); }
+  L('z', [cx, cy, zr + .20], [[0, 0], [0, .38], [.02, .38], [.04, .34], [.04, 0]], 28, hull); L('z', [cx, cy, zr + .24], [[0, 0], [0, .30], [.02, .30], [.02, 0]], 24, dark);
+  M.box(cx - .08, cx + .10, cy - .24, cy - .20, zr + .26, zr + .34, steel); M.box(cx + .02, cx + .06, cy - .26, cy - .12, zr + .26, zr + .30, steel);   // hatch handle / AA mount
+  L('z', [cx + .36, cy - .02, zr - .04], [[0, 0], [0, .035], [.30, .035], [.30, 0]], 8, dark);                                                  // periscope
+  const lhx = -.095, lhy = -.63;
+  M.box(lhx - .24, lhx + .24, lhy - .31, lhy + .31, zr - .02, zr + .03, hull); M.box(lhx - .20, lhx + .20, lhy - .27, lhy + .27, zr + .03, zr + .05, dark);   // loader's hatch
+  for (const sy of [-1, 1]) M.box(lhx - .02, lhx + .05, lhy + sy * .20 - .02, lhy + sy * .20 + .02, zr + .05, zr + .12, steel);
+  L('z', [-.72, -.54, zr - .02], [[0, 0], [0, .17], [.04, .17], [.075, .11], [.10, .09], [.10, 0]], 20, hull);                                  // ventilator dome
+  for (let k = 0; k < 2; k++) L('z', [-.55 - k * .16, 0, zr - .02], [[0, 0], [0, .05], [.05, .05], [.05, 0]], 10, dark);                        // lifting eyes / vents
+
+  // ---- Balkenkreuz on both turret flanks (white edge under a black cross), centred between the pistol port and the escape hatch ----
+  for (const sy of [-1, 1]) {
+    const surf = off => (x, z) => [x, sy * (hwAt(x) + off), z];
+    crossPatch(M, surf(.012), -.20, 2.15, .235, sy, white, .402);
+    crossPatch(M, surf(.020), -.20, 2.15, .235, sy, black, .212);
+  }
+
+  M.grp = 0;
+  // ---- tracks & running gear ----
+  const C1 = [2.61, .69], R1 = .46, C2 = [-2.30, .567], R2 = .47, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  pts.push([1.90, .955], [2.30, 1.02]);
+  arc(C1, R1, Math.PI * .40, -Math.PI * .22, 14);              // sprocket, clockwise over the nose
+  pts.push([1.98, .02], [-1.78, .02]);                           // down the diagonal, flat ground run
+  arc(C2, R2, -Math.PI * .56, -Math.PI * 1.5, 14);             // idler, up around the rear
+  pts.push([-1.7, .97]);
+  const n = pts.length, cen = [.15, .55], thick = .075, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .99 : -1.715, yb = sy > 0 ? 1.715 : -.99, f = sy;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {                                // track links with end connectors
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .13)), h = .032;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .12) / cnt, t1 = (q + .66) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+      }
+    }
+    // 8 axles, 0.5135 m pitch: outer row on even axles, inner row on odd axles (Ø .77, rubber rim, steel disc, hub cap with cross)
+    const RW = .385, WZ = .48;
+    for (let k = 0; k < 8; k++) {
+      const x = 1.941 - .5135 * k, yc = sy * (k % 2 === 0 ? 1.575 : 1.375), outerRow = k % 2 === 0;
+      L('y', [x, yc, WZ], [[-.065 * f, 0], [-.065 * f, RW, tyre], [.065 * f, RW, tyre], [.065 * f, RW - .075, tyre], [.05 * f, RW - .08, wheel], [.05 * f, .30, wheel], [.03 * f, .27, dark], [.03 * f, .12, dark], [.075 * f, .12, wheel], [.075 * f, 0, wheel]], 26, wheel);
+      if (outerRow) { M.box(x - .06, x + .06, yc + sy * .07, yc + sy * .085, WZ - .008, WZ + .008, dark); M.box(x - .008, x + .008, yc + sy * .07, yc + sy * .085, WZ - .06, WZ + .06, dark);
+        for (let q = 0; q < 6; q++) { const a = q * Math.PI / 3; L('y', [x + .20 * Math.cos(a), yc, WZ + .20 * Math.sin(a)], [[.055 * f, 0], [.055 * f, .018, steel], [.068 * f, .018, steel], [.068 * f, 0]], 6, steel); } }
+    }
+    // drive sprocket (front): disc with ten radial spokes + toothed rim; hub with bolts
+    L('y', [C1[0], sy * 1.36, C1[1]], [[-.07 * f, 0], [-.07 * f, .30, wheel], [.05 * f, .30, wheel], [.05 * f, .36, dark], [.09 * f, .36, wheel], [.09 * f, .13, wheel], [.12 * f, .13, wheel], [.12 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; L('y', [C1[0] + .21 * Math.cos(a), sy * 1.36, C1[1] + .21 * Math.sin(a)], [[.05 * f, 0], [.05 * f, .045, dark], [.062 * f, .045, dark], [.062 * f, 0]], 8, dark); }   // spoke windows
+    for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9; extrudeXZ(M, [[C1[0] + .30 * Math.cos(a - .09), C1[1] + .30 * Math.sin(a - .09)], [C1[0] + .395 * Math.cos(a - .05), C1[1] + .395 * Math.sin(a - .05)], [C1[0] + .395 * Math.cos(a + .05), C1[1] + .395 * Math.sin(a + .05)], [C1[0] + .30 * Math.cos(a + .09), C1[1] + .30 * Math.sin(a + .09)]], sy * 1.36 - .05, sy * 1.36 + .05, wheel); }
+    // idler (rear): rimmed disc, eight holes, hub
+    L('y', [C2[0], sy * 1.36, C2[1]], [[-.065 * f, 0], [-.065 * f, .36, wheel], [.05 * f, .36, wheel], [.05 * f, .31, dark], [.07 * f, .31, wheel], [.07 * f, .11, wheel], [.10 * f, .11, wheel], [.10 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .2; L('y', [C2[0] + .21 * Math.cos(a), sy * 1.36, C2[1] + .21 * Math.sin(a)], [[.06 * f, 0], [.06 * f, .05, dark], [.075 * f, .05, dark], [.075 * f, 0]], 8, dark); }
+    M.box(C2[0] - .07, C2[0] + .07, sy * 1.36 + sy * .095, sy * 1.36 + sy * .11, C2[1] - .008, C2[1] + .008, dark); M.box(C2[0] - .008, C2[0] + .008, sy * 1.36 + sy * .095, sy * 1.36 + sy * .11, C2[1] - .07, C2[1] + .07, dark);
+  }
+  return M;
+}
+
+function loftXY(M, A, B, z0, z1, m) {
+  const n = A.length, c = [0, 0, (z0 + z1) / 2]; A.forEach(p => { c[0] += p[0] / n; c[1] += p[1] / n; });
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; M.quad([A[i][0], A[i][1], z0], [A[j][0], A[j][1], z0], [B[j][0], B[j][1], z1], [B[i][0], B[i][1], z1], m, c); }
+  let cx = 0, cy = 0; B.forEach(p => { cx += p[0] / n; cy += p[1] / n; });
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; M.tri([cx, cy, z1], [B[i][0], B[i][1], z1], [B[j][0], B[j][1], z1], [0, 0, 1], [0, 0, 1], [0, 0, 1], m); }
+}
+function pnSlopeRow(M, sy, x0, x1, z0, z1, th, m) {   // block lying on the sloped hull side (deck edge ±1.26 @ Z1.90 -> ±1.47 @ Z1.46); th = thickness outward
+  const yi = z => 1.26 + Math.max(0, 1.90 - z) * .477, f = (x, z, o) => [x, sy * (yi(z) + o), z];
+  M.hex8([f(x0, z0, 0), f(x1, z0, 0), f(x1, z0, th), f(x0, z0, th), f(x0, z1, 0), f(x1, z1, 0), f(x1, z1, th), f(x0, z1, th)], m);
+}
+function pnOct(M, cx, cy, hx, hy, c, z0, z1, m) {    // chamfered rectangle prism (hatch lids)
+  M.prismXY([[hx - c, -hy], [hx, -hy + c], [hx, hy - c], [hx - c, hy], [-hx + c, hy], [-hx, hy - c], [-hx, -hy + c], [-hx + c, -hy]].map(([a, b]) => [cx + a, cy + b]), z0, z1, m);
+}
+
+function buildPanther2(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const rack = M.mat([62, 58, 52], { shadow: false, noise: 1.2 }), grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const DZ = 1.90, SKY = 1.69, SKT = 1.46, SKB = .945;      // deck height, outer face of the skirts, skirt top / bottom
+  const glZ = x => 1.0 + (3.20 - x) * .719;                   // glacis plane (≈36°): nose X 3.20 / Z 1.00 → deck edge X 1.94 / Z 1.91
+
+  // ---- hull ----
+  M.hex8([[-2.85, -.90, .52], [2.88, -.90, .52], [2.88, .90, .52], [-2.85, .90, .52],                       // lower tub between the tracks + sloped lower nose
+          [-2.95, -.90, 1.05], [3.20, -.90, 1.00], [3.20, .90, 1.00], [-2.95, .90, 1.05]], hull);
+  M.box(-2.92, 2.56, -1.50, 1.50, .96, SKT, dark);                                                         // sponson core (hidden behind the skirts)
+  loftXY(M, [[-2.95, -1.47], [2.56, -1.47], [2.56, 1.47], [-2.95, 1.47]], [[-2.95, -1.26], [1.94, -1.26], [1.94, 1.26], [-2.95, 1.26]], SKT, DZ, hull);   // superstructure: sloped sides, 36° upper front plate
+  { const q = [[3.20, -.88], [3.20, .88], [2.56, 1.47], [2.56, -1.47]];                                      // glacis (lower nose → upper front plate)
+    M.hex8(q.map(([x, y]) => [x, y, glZ(x) - .07]).concat(q.map(([x, y]) => [x, y, glZ(x) + .012])), hull); }
+  // rear: vertical lower plate, overhanging sloped rear plate, exhaust armour boxes with tail pipes
+  M.box(-3.00, -2.90, -1.50, 1.50, .55, SKT, hull);
+  M.box(-3.02, -3.00, -1.30, 1.30, .60, 1.40, dark);                                                    // rear-plate frame
+  extrudeXZ(M, [[-2.95, SKT], [-3.27, 1.77], [-3.29, DZ], [-2.90, DZ], [-2.90, SKT]], -1.34, 1.34, hull);
+  for (const sy of [-1, 1]) {
+    extrudeXZ(M, [[-3.04, 1.30], [-3.29, 1.23], [-3.55, 1.71], [-3.18, 1.71]], sy * .40 - .15, sy * .40 + .15, dark);
+    L('x', [-3.69, sy * .40, 1.77], [[0, 0], [0, .06], [.30, .06], [.30, 0]], 10, dark);
+    L('x', [-3.69, sy * .40, 1.77], [[0, 0], [0, .035], [.04, .035], [.04, 0]], 8, grille);
+    L('x', [-3.14, sy * 1.12, .98], [[0, 0], [0, .055], [.14, .055], [.14, 0]], 10, dark);                      // tow hooks
+    L('x', [-3.06, sy * 1.30, .74], [[0, 0], [0, .115], [.05, .115], [.05, .07], [.08, .07], [.08, 0]], 14, dark);   // idler adjuster covers
+  }
+  // front mudguards (curved nose, flat top at Z 1.49) with ribbed cover strips
+  const fend = [[3.44, .90], [3.40, 1.12], [3.29, 1.31], [3.14, 1.42], [2.99, 1.48], [2.56, 1.49], [2.56, .90]];
+  extrudeXZ(M, fend, .86, 1.60, hull); extrudeXZ(M, fend, -1.60, -.86, hull);
+  for (const sy of [-1, 1]) {
+    for (const yy of [1.03, 1.22, 1.41]) M.box(2.62, 3.02, sy > 0 ? yy - .015 : -yy - .015, sy > 0 ? yy + .015 : -yy + .015, 1.49, 1.515, dark);
+    L('z', [2.40, sy * 1.17, 1.56], [[0, 0], [0, .075], [.07, .075], [.07, .04], [.09, .04], [.09, 0]], 10, dark);   // lifting / towing eyes on the hull-front corners
+  }
+
+  // ---- side skirts (Schürzen): 6 plates per side on a hanging rail ----
+  const SX = [2.94, 1.89, .95, -.06, -1.04, -1.98, -2.96];
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? SKY - .04 : -SKY, yb = sy > 0 ? SKY : -SKY + .04, ye = sy > 0 ? SKY : -SKY - .025, yf = sy > 0 ? SKY + .025 : -SKY;
+    M.box(-2.96, 2.94, sy > 0 ? 1.46 : -SKY, sy > 0 ? SKY : -1.46, SKT, SKT + .045, dark);                    // rail / shelf the skirts hang from
+    for (let k = 0; k < 6; k++) {
+      const a = SX[k + 1] + .008, b = SX[k] - .008;
+      M.box(a, b, ya, yb, SKB, SKT, hull);
+      for (const ox of [.14, .80]) M.box(b - ox - .06, b - ox + .06, sy > 0 ? SKY : -SKY - .028, sy > 0 ? SKY + .028 : -SKY, SKT - .07, SKT, dark);   // hanger lugs
+    }
+    for (let k = 0; k < 7; k++) for (const zz of [1.37, 1.17]) {                                              // hanger bolts at the plate joints
+      if (k === 0 || k === 6) continue;
+      L('y', [SX[k] - .04, sy * SKY, zz], [[0, 0], [0, .024], [.03 * sy, .024], [.03 * sy, 0]], 6, dark);
+    }
+    for (const px of [.47, -.75]) M.box(px - .02, px + .02, sy > 0 ? 1.40 : -1.62, sy > 0 ? 1.62 : -1.40, SKT, 1.71, dark);   // rail brackets
+    pnSlopeRow(M, sy, -2.80, 2.30, 1.69, 1.73, .04, dark);                                                   // long rail on the sloped hull side
+    // gun-cleaning rod tube + clamps on the hull side
+    L('x', [-1.25, sy * 1.41, 1.80], [[0, 0], [0, .035], [2.80, .035], [2.80, 0]], 8, dark);
+    for (const px of [-1.0, -.2, .6, 1.3]) pnSlopeRow(M, sy, px - .03, px + .03, 1.76, 1.84, .06, dark);
+    // tool rack at the front of the hull side: panel + jack + clamps
+    pnSlopeRow(M, sy, 1.00, 1.78, 1.60, 1.72, .03, dark);
+    pnSlopeRow(M, sy, 1.12, 1.52, 1.64, 1.70, .08, hull);
+    for (const px of [1.20, 1.60]) pnSlopeRow(M, sy, px - .04, px + .04, 1.60, 1.72, .07, dark);
+    // spare track links on the rear hull sides: 3 racks × 2 rows
+    for (let g = 0; g < 3; g++) {
+      const x1 = -1.40 - g * .62, x0 = x1 - .52;
+      pnSlopeRow(M, sy, x0, x1, 1.62, 1.96, .03, dark);
+      for (const [z0, z1] of [[1.80, 1.94], [1.64, 1.78]]) {
+        pnSlopeRow(M, sy, x0 + .01, x1 - .01, z0, z1, .085, rack);
+        for (let r = 0; r < 6; r++) { const xs = x0 + .035 + r * .088; pnSlopeRow(M, sy, xs, xs + .026, z0 + .012, z1 - .012, .105, trk); }
+      }
+    }
+  }
+
+  // ---- front deck: hatches, driver's vision port, bow MG ----
+  for (const sy of [-1, 1]) {
+    pnOct(M, 1.36, sy * .58, .25, .36, .10, DZ, DZ + .035, dark);
+    pnOct(M, 1.36, sy * .58, .21, .31, .09, DZ + .035, DZ + .06, hull);
+    M.box(1.28, 1.44, sy * .58 - .03, sy * .58 + .03, DZ + .06, DZ + .075, dark);
+  }
+  { const xa = 2.18, xb = 2.42, ya = .26, yb = .66, zt = 1.78;                                                // driver's vision port housing on the glacis
+    M.hex8([[xb, ya, glZ(xb) - .03], [xb, yb, glZ(xb) - .03], [xa, yb, glZ(xa) - .03], [xa, ya, glZ(xa) - .03], [xb - .02, ya, zt], [xb - .02, yb, zt], [xa + .02, yb, zt], [xa + .02, ya, zt]], hull);
+    M.box(xb - .03, xb - .005, .30, .62, 1.66, 1.71, glass); }
+  L('x', [2.48, -.42, glZ(2.48) + .06], [[-.10, 0], [-.10, .09], [-.03, .125], [.05, .125], [.09, .09], [.10, .035], [.34, .025], [.34, 0]], 16, hull);   // bow MG ball + barrel
+
+  // ---- engine deck: 4 louvred intakes, 2 fan covers, filler plate, exhaust pots ----
+  for (const sy of [-1, 1]) {
+    for (const [x0, x1] of [[-3.26, -2.85], [-1.79, -1.38]]) {
+      const ya = sy > 0 ? .57 : -1.27, yb = sy > 0 ? 1.27 : -.57;
+      M.box(x0, x1, ya, yb, DZ, DZ + .02, hull);
+      M.box(x0 + .02, x1 - .02, ya + .02, yb - .02, DZ + .02, DZ + .045, grille);
+      for (let k = 0; k < 4; k++) { const xx = x0 + .05 + k * .1; M.box(xx, xx + .025, ya + .02, yb - .02, DZ + .045, DZ + .062, dark); }
+    }
+    L('z', [-2.32, sy * .87, DZ], [[0, 0], [0, .35], [.07, .35], [.07, .31], [.03, .31], [.03, 0]], 28, hull);   // fan cover ring
+    L('z', [-2.32, sy * .87, DZ + .02], [[0, 0], [0, .31], [.012, .31], [.012, 0]], 28, grille);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .2; M.rectZ(-2.32 + .21 * Math.cos(a), sy * .87 + .21 * Math.sin(a), a, .22, .028, DZ + .03, DZ + .06, hull); }
+    L('z', [-2.32, sy * .87, DZ + .03], [[0, 0], [0, .12], [.04, .12], [.05, .08], [.05, 0]], 14, hull);        // fan hub
+    // exhaust pots on the rear deck
+    L('z', [-2.88, sy * .29, DZ], [[0, 0], [0, .14], [.03, .14], [.03, .075], [.26, .075], [.28, .06], [.28, 0]], 14, dark);
+  }
+  pnOct(M, -2.10, 0, .52, .39, .10, DZ, DZ + .022, dark);                                                      // raised filler plate between the fans
+  for (const sy of [-1, 1]) L('z', [-2.21, sy * .185, DZ + .022], [[0, 0], [0, .165], [.035, .165], [.035, .125], [.06, .125], [.06, 0]], 18, hull);   // coolant / oil filler caps
+  L('z', [-2.79, 0, DZ], [[0, 0], [0, .13], [.02, .13], [.02, .06], [.04, .06], [.04, 0]], 14, dark);        // starter-crank cover
+
+  M.grp = 1;   // v192: turret part (rotates on its own)
+  // ---- turret (Panther G): sloped sides, inclined front plate, rear plate sloped ----
+  const zf = x => 2.64 + Math.max(0, Math.min(1, (.62 - x) / 1.8)) * .06;
+  L('z', [-.10, 0, DZ - .02], [[0, 0], [0, 1.00], [.06, 1.00], [.06, 0]], 28, dark);                          // turret ring / shot trap
+  loftZ(M, [[.77, -1.06], [-.89, -1.17], [-1.58, -.75], [-1.58, .75], [-.89, 1.17], [.77, 1.06]],
+           [[.62, -.80], [-.85, -.86], [-1.18, -.56], [-1.18, .56], [-.85, .86], [.62, .80]], DZ, (x, y) => zf(x), hull);
+  // half-cylinder gun mantlet (axis along Y, flat back on the turret front plate, D-shaped ends with a recessed ring) + conical barrel boss,
+  // KwK 42 L/70 and double-baffle muzzle brake
+  { const cx = .74, cz = 2.31, a = .43, b = .28, hw = .76, half = (a_, b_, x0) => { const p = []; for (let k = 0; k <= 18; k++) { const t = -Math.PI / 2 + Math.PI * k / 18; p.push([cx + a_ * Math.cos(t), cz + b_ * Math.sin(t)]); } p.push([x0, cz + b_], [x0, cz - b_]); return p; };
+    extrudeXZ(M, half(a, b, .60), -hw, hw, hull);
+    for (const sy of [-1, 1]) {
+      extrudeXZ(M, half(a * .80, b * .78, .62), sy > 0 ? hw : -hw - .014, sy > 0 ? hw + .014 : -hw, dark);          // recessed ring on the D-shaped end faces
+      extrudeXZ(M, half(a * .58, b * .55, .64), sy > 0 ? hw + .014 : -hw - .026, sy > 0 ? hw + .026 : -hw - .014, hull);
+    }
+    for (let k = 0; k < 18; k++) { const t0 = -Math.PI / 2 + Math.PI * k / 18, t1 = -Math.PI / 2 + Math.PI * (k + 1) / 18;      // two seam beads along the curved front
+      for (const yy of [-.52, .52]) M.hex8([[cx + a * Math.cos(t0), yy - .012, cz + b * Math.sin(t0)], [cx + a * Math.cos(t1), yy - .012, cz + b * Math.sin(t1)], [cx + a * Math.cos(t1), yy + .012, cz + b * Math.sin(t1)], [cx + a * Math.cos(t0), yy + .012, cz + b * Math.sin(t0)],
+        [cx + (a + .008) * Math.cos(t0), yy - .012, cz + (b + .008) * Math.sin(t0)], [cx + (a + .008) * Math.cos(t1), yy - .012, cz + (b + .008) * Math.sin(t1)], [cx + (a + .008) * Math.cos(t1), yy + .012, cz + (b + .008) * Math.sin(t1)], [cx + (a + .008) * Math.cos(t0), yy + .012, cz + (b + .008) * Math.sin(t0)]], dark); }
+  }
+  L('x', [1.10, 0, 2.33], [[0, 0], [0, .19], [.07, .19], [.17, .15], [.25, .125], [.25, 0]], 24, hull);          // conical barrel boss on the mantlet front
+  L('x', [1.34, 0, 2.33], [[0, 0], [0, .128], [.03, .128], [.03, .10], [.10, .10], [.10, 0]], 20, gun);          // barrel seal ring
+  L('x', [1.10, 0, 2.33], [[0, 0], [0, .10], [3.63, .078], [3.63, 0]], 20, gun);
+  L('x', [4.73, 0, 2.33], [[0, 0], [0, .075], [.03, .112], [.15, .112], [.17, .088], [.23, .088], [.25, .113], [.50, .113], [.53, .085], [.53, 0]], 16, gun);
+  for (const zz of [-1, 1]) M.box(4.80, 5.20, -.12, .12, 2.33 + zz * .095 - .006, 2.33 + zz * .095 + .006, dark);   // baffle slots
+  M.box(1.12, 1.19, .24, .36, 2.29, 2.36, glass);                                                              // gunner's sight aperture
+  L('x', [1.14, -.47, 2.33], [[0, 0], [0, .04], [.045, .04], [.045, .025], [.06, .025], [.06, 0]], 12, dark);                          // coaxial MG port
+  // commander's cupola (left rear) with 8 vision slits, flange and hatch ring; loader's hatch (right front)
+  L('z', [-.71, .35, 2.665], [[0, 0], [0, .46], [.04, .46], [.04, .415], [.22, .405], [.22, .435], [.275, .435], [.275, .36], [.29, .36], [.29, 0]], 28, hull);
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .2; M.rectZ(-.71 + .405 * Math.cos(a), .35 + .405 * Math.sin(a), a, .035, .10, 2.745, 2.845, glass); }
+  L('z', [-.71, .35, 2.955], [[0, 0], [0, .30], [.025, .30], [.025, .10], [.05, .10], [.05, 0]], 20, dark);
+  M.rectZ(-.71, .35, .0, .50, .028, 2.955, 2.97, dark); M.rectZ(-.71, .35, 1.57, .50, .028, 2.955, 2.97, dark);   // MG ring cross
+  L('z', [.10, -.37, 2.64], [[0, 0], [0, .26], [.035, .26], [.035, .22], [.05, .22], [.05, 0]], 24, hull);
+  M.box(-.03, .06, -.37 - .02, -.37 + .02, 2.69, 2.71, dark);
+  for (const sy of [-1, 1]) {
+    L('y', [-.69, sy * 1.015, 2.23], [[0, 0], [0, .15], [.035 * sy, .15], [.035 * sy, 0]], 16, dark);          // crew escape hatches in the turret sides
+    L('y', [-.21, sy * 1.065, 2.29], [[0, 0], [0, .03], [.03 * sy, .03], [.03 * sy, 0]], 8, dark);              // pistol ports
+  }
+  L('z', [-1.20, 0, 2.70], [[0, 0], [0, .07], [.02, .07], [.02, 0]], 10, dark);                              // rear roof port
+  M.grp = 0;
+  // antenna base on the right rear spare-track rack
+  L('z', [-1.96, -1.40, 1.95], [[0, 0], [0, .055], [.03, .055], [.03, .03], [.10, .03], [.10, 0]], 10, dark);
+
+  // ---- tracks & running gear ----
+  const C1 = [2.82, .86], R1 = .50, C2 = [-2.51, .74], R2 = .42, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  arc(C1, R1, Math.PI / 2, -1.12, 14);                    // sprocket: over the top and the front
+  pts.push([2.24, .03], [-2.10, .03]);                     // inclined run to the ground, flat ground run
+  arc(C2, R2, -Math.PI * .44, -Math.PI * 1.5, 12);        // idler: up around the rear
+  pts.push([-.20, 1.18], [2.00, 1.30]);                    // top run (hidden behind the skirts)
+  const n = pts.length, cen = [(C1[0] + C2[0]) / 2, .62], thick = .10, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .96 : -1.63, yb = sy > 0 ? 1.63 : -.96, f = sy > 0 ? 1 : -1;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {                       // link ridges along the outer surface
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .15)), h = .035;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .15) / cnt, t1 = (q + .62) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+      }
+    }
+    M.box(-2.25, 2.20, ya, yb, .02, .24, trk);          // lower track run seen between the wheels
+    // 8 interleaved road-wheel stations, 0.565 m pitch: odd stations carry the outer wheel row, even stations the inner row
+    const RW = .40, WZ = .535;
+    for (let k = 0; k < 8; k++) {
+      const x = 2.05 - .565 * k, yc = sy * (k % 2 === 1 ? 1.40 : 1.20);
+      L('y', [x, yc, WZ], [[-.07 * f, 0], [-.07 * f, RW, wheel], [.04 * f, RW, tyre], [.04 * f, RW - .08, tyre], [.06 * f, RW - .09, wheel], [.035 * f, .22, wheel], [.035 * f, .10, wheel], [.075 * f, .10, wheel], [.075 * f, 0, wheel]], 24, wheel);
+      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .075 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.016 * f, .017], [.016 * f, 0]], 6, dark); }   // hub bolt ring
+      L('y', [x, yc + .075 * f, WZ], [[0, 0], [0, .06], [.02 * f, .06], [.02 * f, 0]], 10, dark);   // hub cap
+    }
+    // drive sprocket (front): disc, 10 lightening holes, 16 teeth, hub cap
+    L('y', [C1[0], sy * 1.30, C1[1]], [[-.08 * f, 0], [-.08 * f, .43, wheel], [.05 * f, .43, wheel], [.05 * f, .37, dark], [.07 * f, .37, wheel], [.07 * f, .15, wheel], [.10 * f, .15, wheel], [.10 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; L('y', [C1[0] + .27 * Math.cos(a), sy * 1.30 + .06 * f, C1[1] + .27 * Math.sin(a)], [[0, 0], [0, .055], [.015 * f, .055], [.015 * f, 0]], 8, dark); }
+    for (let k = 0; k < 16; k++) pnRadial(M, C1[0], C1[1], k * Math.PI / 8 + .1, .40, .50, .10, .06, sy * 1.30 - .08, sy * 1.30 + .08, wheel);
+    L('y', [C1[0], sy * 1.30 + .10 * f, C1[1]], [[0, 0], [0, .10], [.03 * f, .10], [.03 * f, .05], [.05 * f, .05], [.05 * f, 0]], 14, dark);
+    // idler (rear) with hub cap
+    L('y', [C2[0], sy * 1.30, C2[1]], [[-.08 * f, 0], [-.08 * f, .34, wheel], [.04 * f, .34, wheel], [.04 * f, .28, dark], [.06 * f, .28, wheel], [.06 * f, .10, wheel], [.09 * f, .10, wheel], [.09 * f, 0, wheel]], 22, wheel);
+    L('y', [C2[0], sy * 1.30 + .09 * f, C2[1]], [[0, 0], [0, .12], [.025 * f, .12], [.025 * f, .06], [.05 * f, .06], [.05 * f, 0]], 14, dark);
+  }
+  return M;
+}
+
+function p4NZ(x) { return 1.01 + (2.75 - x) * .3093; }                      // upper nose plate (~17 deg): Z 1.01 @ X 2.75 -> 1.31 @ X 1.78
+function p4OnNose(M, x0, x1, y0, y1, th, m) {                               // slab lying on the sloped upper nose plate
+  const a = p4NZ(x0), b = p4NZ(x1);
+  M.hex8([[x0, y0, a], [x1, y0, b], [x1, y1, b], [x0, y1, a], [x0, y0, a + th], [x1, y0, b + th], [x1, y1, b + th], [x0, y1, a + th]], m);
+}
+function bar(M, a, b, w, m) {          // square-section bar from a to b
+  const d = nrm(sub(b, a)), ref = Math.abs(d[0]) < .9 ? [1, 0, 0] : [0, 1, 0], u = nrm(cross(d, ref)), v = nrm(cross(d, u)), h = w / 2, c = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const mk = p => c.map(([s, t]) => [p[0] + (u[0] * s + v[0] * t) * h, p[1] + (u[1] * s + v[1] * t) * h, p[2] + (u[2] * s + v[2] * t) * h]);
+  M.hex8(mk(a).concat(mk(b)), m);
+}
+function v120Bore(M, K, x, y, z, cal) { M.lathe('x', [x - .001, y, z], [[0, 0], [0, cal / 2], [.006, cal / 2], [.006, 0]], 16, K.black); }
+
+function p4Wheel(M, x, yc, z, f, wheel, tyre, dark, L) {                     // double steel-tyred road wheel (two rubber bands, grooved centre, dished outer disc, 8 slots, hub cap)
+  L('y', [x, yc, z], [[-.12 * f, 0], [-.12 * f, .20, wheel], [-.12 * f, .235, tyre], [-.045 * f, .235, tyre], [-.045 * f, .215, wheel], [.045 * f, .215, wheel], [.045 * f, .235, tyre],
+    [.12 * f, .235, tyre], [.12 * f, .195, tyre], [.10 * f, .185, wheel], [.075 * f, .16, wheel], [.075 * f, .065, wheel], [.10 * f, .065, wheel], [.10 * f, 0, wheel]], 26, wheel);
+  for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 4 + .2, y0 = yc + .097 * f, y1 = yc + .11 * f;
+    pnRadial(M, x, z, a, .105, .17, .034, .05, Math.min(y0, y1), Math.max(y0, y1), dark);
+    L('y', [x + .085 * Math.cos(a + Math.PI / 8), yc + .108 * f, z + .085 * Math.sin(a + Math.PI / 8)], [[0, 0], [0, .012], [.012 * f, .012], [.012 * f, 0]], 5, dark);
+  }
+  L('y', [x, yc + .10 * f, z], [[0, 0], [0, .05], [.025 * f, .05], [.025 * f, .025], [.04 * f, .025], [.04 * f, 0]], 10, dark);
+}
+function buildPanzer4b(paint, opt = {}) {   // v124: opt.cmd → Pz.Bef.Wg. IV (Ausf. F1 drawing: short 7.5 cm L/24, antennas)
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 }), rust = M.mat([92, 70, 52], { shadow: false, noise: 1.0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = .92, RZ = 1.67, FZ = 1.26, TY = .067, FW = 1.42;                    // hull half-width, roof height, fender height, turret axis offset, fender outer edge
+
+  // ---- hull: tub + superstructure (one block), sloped upper nose plate, vertical lower nose ----
+  extrudeXZ(M, [[-2.46, .44], [-2.46, 1.55], [-2.36, 1.605], [-2.20, 1.622], [-1.20, 1.668], [1.70, RZ], [1.78, 1.62], [1.78, .44]], -HW, HW, hull);
+  extrudeXZ(M, [[1.78, .44], [1.78, 1.31], [2.75, 1.01], [2.75, .44]], -HW, HW, hull);
+  M.box(1.70, 1.88, -HW - .02, HW + .02, 1.60, RZ, dark);                            // roof-front ledge
+  for (const yy of [.62, -.62]) {                                                    // lower nose: tow shackle brackets
+    M.box(2.74, 2.79, yy - .16, yy + .16, .58, .90, dark);
+    L('x', [2.79, yy, .74], [[0, 0], [0, .045], [.05, .045], [.05, 0]], 10, dark);
+    M.box(2.75, 2.80, yy + .09 - .02, yy + .09 + .02, .53, .74, dark);
+  }
+  for (const yy of [-.69, .69]) {                                                    // brake inspection hatches (frame + domed cover)
+    p4OnNose(M, 2.05, 2.65, yy - .20, yy + .20, .020, dark);
+    p4OnNose(M, 2.09, 2.60, yy - .16, yy + .16, .045, hull);
+    p4OnNose(M, 2.20, 2.48, yy - .08, yy + .08, .075, hull);
+  }
+  p4OnNose(M, 1.92, 2.64, -.40, .24, .018, dark);                                  // transmission access hatch
+  p4OnNose(M, 1.97, 2.59, -.35, .19, .036, hull);
+  p4OnNose(M, 2.28, 2.58, -.30, .13, .048, dark);                                  // handle recess
+  // superstructure front plate: driver's visor (left), bow MG ball mount (right)
+  M.box(1.78, 1.90, .17, .65, 1.23, 1.45, hull);
+  M.box(1.89, 1.905, .21, .61, 1.28, 1.345, glass);
+  M.box(1.78, 1.91, .17, .19, 1.23, 1.45, dark); M.box(1.78, 1.91, .63, .65, 1.23, 1.45, dark);
+  L('x', [1.78, -.50, 1.41], [[0, 0], [0, .155], [.03, .155], [.03, .12], [.075, .12], [.12, .085], [.12, 0]], 20, dark);
+  L('x', [1.88, -.50, 1.41], [[0, 0], [0, .075], [.05, .075], [.07, .055], [.30, .028], [.30, 0]], 14, hull);
+  for (const [yy, zz] of [[-.50 - .13, 1.51], [-.50 + .13, 1.51], [-.50 - .13, 1.31], [-.50 + .13, 1.31]]) L('x', [1.78, yy, zz], [[0, 0], [0, .014], [.012, .014], [.012, 0]], 6, dark);
+  L('x', [1.78, -.10, 1.47], [[0, 0], [0, .03], [.02, .03], [.02, 0]], 8, dark);   // small port in the plate
+  // roof hatches: driver (left) / radio operator (right): rounded cover, hinged hatch with periscope hood
+  for (const yy of [-.62, .62]) {
+    pnOct(M, 1.33, yy, .25, .29, .08, RZ, RZ + .02, dark);
+    pnOct(M, 1.33, yy, .22, .26, .07, RZ + .02, RZ + .035, hull);
+    L('z', [1.35, yy, RZ + .035], [[0, 0], [0, .115], [.027, .115], [.027, .085], [.039, .085], [.039, 0]], 16, hull);
+    M.box(1.17, 1.25, yy - .04, yy + .04, RZ + .035, RZ + .062, dark);
+  }
+  // ---- fenders (diamond plate): flat top at Z 1.30, curved/sloped front mudguard, sloped rear ramp ----
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? HW : -FW, yb = sy > 0 ? FW : -HW;
+    M.box(-2.46, 2.58, ya, yb, FZ - .035, FZ, hull);
+    M.hex8([[2.58, ya, FZ], [2.74, ya, FZ - .035], [2.74, ya, FZ - .075], [2.58, ya, FZ - .035], [2.58, yb, FZ], [2.74, yb, FZ - .035], [2.74, yb, FZ - .075], [2.58, yb, FZ - .035]], hull);
+    M.hex8([[2.74, ya, FZ - .035], [2.93, ya, .975], [2.90, ya, .945], [2.72, ya, FZ - .075], [2.74, yb, FZ - .035], [2.93, yb, .975], [2.90, yb, .945], [2.72, yb, FZ - .075]], hull);
+    { const ra = sy > 0 ? .86 : -FW, rb = sy > 0 ? FW : -.86;
+      M.hex8([[-2.46, ra, FZ], [-3.00, ra, .995], [-3.00, ra, .955], [-2.46, ra, FZ - .035], [-2.46, rb, FZ], [-3.00, rb, .995], [-3.00, rb, .955], [-2.46, rb, FZ - .035]], hull); }   // rear ramp plate
+    for (const yy of [sy > 0 ? HW + .005 : -HW - .025, sy > 0 ? FW - .025 : -FW])                                                            // triangular end gussets
+      extrudeXZ(M, [[-2.46, FZ], [-3.00, .99], [-2.96, .94], [-2.46, .94]], yy, yy + .025, dark);
+    extrudeXZ(M, [[2.60, FZ + .03], [2.76, FZ - .01], [2.93, .975], [2.60, .94]], sy > 0 ? FW - .025 : -FW, sy > 0 ? FW : -FW + .025, dark);          // front gusset
+  }
+  // ---- front fenders: left Notek lamp (ball head on a stalk), right head-lamp box + conduit (both at |Y| ~1.07) ----
+  L('z', [2.10, 1.07, FZ], [[0, 0], [0, .05], [.03, .05], [.03, .022], [.13, .022], [.13, 0]], 10, dark);
+  L('y', [2.10, 1.07, FZ + .19], [[-.075, 0], [-.075, .06], [-.04, .088], [.04, .088], [.075, .06], [.075, 0]], 16, dark);
+  L('x', [2.10 + .09, 1.07, FZ + .19], [[0, 0], [0, .07], [-.012, .075], [-.012, 0]], 14, glass);
+  M.box(2.02, 2.20, 1.07 - .09, 1.07 + .09, FZ + .188, FZ + .193, dark);
+  M.box(2.04, 2.20, -1.14, -1.00, FZ, FZ + .17, dark);
+  M.box(2.195, 2.21, -1.12, -1.02, FZ + .04, FZ + .14, glass);
+  M.box(2.06, 2.18, -1.09, -1.05, FZ + .17, FZ + .20, dark);
+  L('x', [1.80, -1.20, FZ + .035], [[0, 0], [0, .022], [.60, .022], [.60, 0]], 8, dark);
+  for (const px of [1.95, 2.25]) M.box(px - .015, px + .015, -1.225, -1.175, FZ, FZ + .06, dark);
+  // ---- hull side details (both sides): X-braced vision cover, inspection plate, rivet rows, rear air louvres ----
+  const bar = (y, y1, p, q, w, m) => {                                                // thin diagonal bar in the XZ plane, Y y..y1
+    let dx = q[0] - p[0], dz = q[1] - p[1]; const l = Math.hypot(dx, dz); dx = dx / l * w / 2; dz = dz / l * w / 2;
+    const A = [p[0] - dz, p[1] + dx], B = [p[0] + dz, p[1] - dx], C = [q[0] + dz, q[1] - dx], D = [q[0] - dz, q[1] + dx];
+    M.hex8([[A[0], y, A[1]], [B[0], y, B[1]], [C[0], y, C[1]], [D[0], y, D[1]], [A[0], y1, A[1]], [B[0], y1, B[1]], [C[0], y1, C[1]], [D[0], y1, D[1]]], m);
+  };
+  for (const sy of [-1, 1]) {
+    const SW = 1.17, e = sy * HW, o = (t) => sy * (HW + t), lo = (t) => Math.min(e, o(t)), hi = (t) => Math.max(e, o(t)), eS = sy * SW, oS = (t) => sy * (SW + t), loS = (t) => Math.min(eS, oS(t)), hiS = (t) => Math.max(eS, oS(t));   // front part: hull wall at HW, sponson wall (behind X=.87) at SW
+    M.box(1.23, 1.55, lo(.03), hi(.03), 1.29, 1.47, hull);                               // raised frame of the front vision cover
+    M.box(1.255, 1.525, lo(.036), hi(.036), 1.31, 1.45, dark);
+    bar(Math.min(o(.036), o(.046)), Math.max(o(.036), o(.046)), [1.255, 1.31], [1.525, 1.45], .022, hull);
+    bar(Math.min(o(.036), o(.046)), Math.max(o(.036), o(.046)), [1.255, 1.45], [1.525, 1.31], .022, hull);
+    for (const [xx, zz] of [[1.30, 1.34], [1.48, 1.34], [1.30, 1.42], [1.48, 1.42]]) M.box(xx - .008, xx + .008, lo(.05), hi(.05), zz - .008, zz + .008, dark);
+    M.box(.30, .83, loS(.014), hiS(.014), 1.44, 1.62, hull);                              // square inspection plate behind the front cover
+    M.box(.315, .815, loS(.02), hiS(.02), 1.455, 1.605, dark);
+    for (const zz of [1.29, 1.54]) { M.box(1.04 - .011, 1.04 + .011, lo(.012), hi(.012), zz - .011, zz + .011, dark); for (const xx of [.55, .12, -.39, -.74, -.92, -1.45, -1.95]) M.box(xx - .011, xx + .011, loS(.012), hiS(.012), zz - .011, zz + .011, dark); }   // rivets
+    // rear engine-compartment air louvres: four framed cells with two slots each
+    for (const [xa, xb] of [[-1.27, -1.07], [-1.64, -1.31], [-1.99, -1.67], [-2.37, -2.03]]) {
+      M.box(xa, xb, loS(.012), hiS(.012), 1.265, 1.415, dark);
+      M.box(xa + .012, xb - .012, loS(.02), hiS(.02), 1.335, 1.402, grille);
+      M.box(xa + .012, xb - .012, loS(.02), hiS(.02), 1.277, 1.317, grille);
+      for (let k = 1; k < 5; k++) { const zz = 1.335 + k * .0155; M.box(xa + .012, xb - .012, loS(.024), hiS(.024), zz - .003, zz + .003, hull); }
+    }
+    M.box(-1.03, -.98, loS(.016), hiS(.016), 1.265, 1.415, dark);
+  }
+  // ---- engine deck (ref. views): two louvre fields beside the turret-bin, access plates, round roof plates ----
+  for (const [x0, x1, ya, yb] of [[-1.95, -1.35, -.92, -.41], [-2.02, -1.35, .55, .88]]) {
+    M.box(x0, x1, ya, yb, 1.62, 1.68, dark);
+    M.box(x0 + .02, x1 - .02, ya + .02, yb - .02, 1.68, 1.70, grille);
+    const n = 4, bw = (x1 - x0 - .08) / n;
+    for (let k = 0; k < n; k++) { const xx = x0 + .04 + k * bw; M.box(xx + bw * .22, xx + bw * .22 + .03, ya + .02, yb - .02, 1.70, 1.725, hull); M.box(xx + bw * .62, xx + bw * .62 + .03, ya + .02, yb - .02, 1.70, 1.725, hull); }
+  }
+  M.box(-2.33, -1.99, -.92, -.41, 1.60, 1.645, dark); M.box(-2.31, -2.01, -.90, -.43, 1.645, 1.66, hull);       // right access plate
+  M.box(-2.34, -1.77, -.32, -.02, 1.60, 1.640, dark); M.box(-2.32, -1.79, -.30, -.04, 1.640, 1.655, hull);      // centre access plate + handle
+  M.box(-2.12, -2.00, -.20, -.14, 1.655, 1.668, dark);
+  pnOct(M, -1.87, .16, .10, .12, .03, 1.62, 1.665, dark); pnOct(M, -1.87, .16, .08, .10, .025, 1.665, 1.68, hull);   // small raised hatch
+  for (const yy of [-.82, .81]) { L('z', [-1.20, yy, RZ + .002], [[0, 0], [0, .075], [.012, .075], [.012, 0]], 14, dark); }   // round bolted plates (antenna socket on the right)
+  M.box(-2.40, -2.30, -.88, .88, 1.575, 1.62, dark);
+  // ---- rear: plate, muffler, tail pipe, tow hooks, idler cranks ----
+  M.box(-2.50, -2.46, -.90, .90, .62, 1.28, dark);
+  for (const yy of [-.55, .55]) { M.box(-2.50, -2.46, yy - .2, yy + .2, .70, 1.05, hull); }
+  for (const yy of [-.30, .30]) L('x', [-2.50, yy, .66], [[0, 0], [0, .04], [-.08, .04], [-.08, 0]], 8, dark);
+  for (const yy of [-.70, .70]) { M.box(-2.60, -2.46, yy - .04, yy + .04, .66, .74, dark); L('x', [-2.60, yy, .70], [[0, 0], [0, .05], [-.06, .05], [-.06, 0]], 10, dark); }
+  L('y', [-2.57, -.90, 1.04], [[0, 0], [0, .12], [.03, .14], [.10, .14], [1.10, .14], [1.17, .14], [1.20, .12], [1.20, 0]], 22, dark);   // muffler
+  for (const yy of [-.60, -.10, .22]) M.box(-2.60, -2.56, yy - .02, yy + .02, .90, 1.20, dark);
+  L('x', [-2.57, -.14, 1.20], [[0, 0], [0, .05], [-.08, .05], [-.16, .08], [-.20, .08], [-.20, 0]], 14, dark);        // tail pipe
+  for (const sy of [-1, 1]) {
+    M.box(-2.52, -2.40, sy * 1.0 - .06, sy * 1.0 + .06, .50, .85, dark);              // idler crank arm blocks
+  }
+  M.grp = 1;   // v182: turret group (hull-mounted antennas switch back below)
+  // ---- turret (axis offset .067 to the left): ONE sloped hexagonal frustum (front, flanks and sides all lean inwards), bolted front plate + mantlet, gun, cupola, rear stowage bin ----
+  const TB = [[.80, .80], [-.15, 1.025], [-.93, .90], [-1.15, .58]], TR = [[.66, .66], [-.15, .72], [-.93, .603], [-1.15, .57]];     // half plan (front corner -> rear), base at RZ / roof edge
+  const zpts = [[.66, 2.24], [-.15, 2.36], [-.45, 2.372], [-.90, 2.335], [-1.76, 2.25], [-2.0, 2.235]];
+  const zf = x => { if (x >= zpts[0][0]) return zpts[0][1]; for (let i = 0; i + 1 < zpts.length; i++) if (x >= zpts[i + 1][0]) { const t = (x - zpts[i][0]) / (zpts[i + 1][0] - zpts[i][0]); return zpts[i][1] + (zpts[i + 1][1] - zpts[i][1]) * t; } return zpts[zpts.length - 1][1]; };
+  const tp = a => a.map(([x, y]) => [x, y + TY]);
+  const full = h => h.map(([x, y]) => [x, -y]).concat(h.slice().reverse());
+  L('z', [-.10, TY, RZ - .01], [[0, 0], [0, .86], [.04, .86], [.04, .80], [.10, .80], [.10, 0]], 30, dark);                  // turret ring / shot trap
+  loftZ(M, tp(full(TB)), tp(full(TR)), RZ, (x, y) => zf(x), hull);
+  // face helpers: point on half-plan face i at (s along, f up) ; plates / bars lying on it
+  const fpt = (i, s, f) => {
+    const b0 = TB[i], b1 = TB[i + 1], r0 = TR[i], r1 = TR[i + 1];
+    const bx = b0[0] + (b1[0] - b0[0]) * s, by = b0[1] + (b1[1] - b0[1]) * s, rx = r0[0] + (r1[0] - r0[0]) * s, ry = r0[1] + (r1[1] - r0[1]) * s, zr = zf(r0[0]) + (zf(r1[0]) - zf(r0[0])) * s;
+    return [bx + (rx - bx) * f, by + (ry - by) * f, RZ + (zr - RZ) * f];
+  };
+  const plateQ = (i, q, th, sy, m) => {                                               // q: four (s,f) corners in order
+    const P = q.map(([s, f]) => fpt(i, s, f)), u = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], v = [P[3][0] - P[0][0], P[3][1] - P[0][1], P[3][2] - P[0][2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(n[0], n[1], n[2]) || 1; n = n.map(t => t / l); if (n[1] < 0) n = n.map(t => -t);
+    const W = (p, k) => [p[0] + n[0] * th * k, sy * (p[1] + n[1] * th * k) + TY, p[2] + n[2] * th * k];
+    M.hex8([...P.map(p => W(p, -.4)), ...P.map(p => W(p, 1))], m);
+  };
+  const plate = (i, s0, s1, f0, f1, th, sy, m) => plateQ(i, [[s0, f0], [s1, f0], [s1, f1], [s0, f1]], th, sy, m);
+  const fbar = (i, sa, fa, sb, fb, w, Ls, Hf, th, sy, m) => {                          // thin diagonal bar in face space (Ls, Hf = face width / height in metres)
+    let dx = (sb - sa) * Ls, dz = (fb - fa) * Hf; const l = Math.hypot(dx, dz); const px = -dz / l * w / 2 / Ls, pz = dx / l * w / 2 / Hf;
+    plateQ(i, [[sa - px, fa - pz], [sa + px, fa + pz], [sb + px, fb + pz], [sb - px, fb - pz]], th, sy, m);
+  };
+  for (const sy of [-1, 1]) {
+    // --- front flank (face 0): X-braced vision-flap cover, oval ventilator visor on the roof edge
+    plate(0, .50, .90, .36, .66, .020, sy, hull); plate(0, .53, .87, .39, .63, .026, sy, dark); plate(0, .62, .78, .495, .525, .034, sy, dark);
+    fbar(0, .53, .39, .87, .63, .016, .98, .65, .034, sy, hull); fbar(0, .53, .63, .87, .39, .016, .98, .65, .034, sy, hull);
+    // --- side wall (face 1): door with two vision flaps, hinge rows, roof-edge cover strip
+    plate(1, .115, .87, .13, .76, .016, sy, hull);
+    plate(1, .455, .465, .13, .76, .022, sy, dark);
+    plate(1, .17, .41, .36, .59, .024, sy, dark); plate(1, .18, .40, .375, .575, .030, sy, hull); plate(1, .22, .36, .445, .475, .036, sy, dark);
+    plate(1, .58, .71, .40, .57, .024, sy, dark); plate(1, .595, .695, .415, .555, .030, sy, hull);
+    plate(1, .04, .10, .15, .70, .022, sy, dark); plate(1, .88, .95, .15, .70, .022, sy, dark);
+    plate(1, .06, .88, .865, .965, .030, sy, hull); plate(1, .06, .88, .865, .885, .036, sy, dark);
+    for (const [ss, ff] of [[.13, .21], [.80, .21], [.13, .68], [.80, .68]]) plate(1, ss - .012, ss + .012, ff - .02, ff + .02, .030, sy, dark);
+    // --- rear flank (face 2): small oval cover
+    plate(2, .25, .55, .42, .60, .020, sy, dark);
+    pnOct(M, .17, TY + sy * .70, .15, .04, .025, 2.295, 2.355, hull);                // oval vision visor on the roof edge
+  }
+  // front face (leans back): bolted front plate, mantlet surround, vision-flap octagons on the facets
+  const fX = z => .80 - .14 * (z - RZ) / (2.24 - RZ);
+  const fplate = (y0, y1, z0, z1, th, m) => M.hex8([[fX(z0) - .004, y0 + TY, z0], [fX(z0) - .004, y1 + TY, z0], [fX(z1) - .004, y1 + TY, z1], [fX(z1) - .004, y0 + TY, z1],
+                                                   [fX(z0) + th, y0 + TY, z0], [fX(z0) + th, y1 + TY, z0], [fX(z1) + th, y1 + TY, z1], [fX(z1) + th, y0 + TY, z1]], m);
+  fplate(-.38, .38, 1.78, 2.22, .030, dark); fplate(-.365, .365, 1.795, 2.205, .042, hull);
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .47 : -.63, yb = sy > 0 ? .63 : -.47;
+    fplate(ya, yb, 1.94, 2.17, .020, dark); fplate(ya + .015, yb - .015, 1.955, 2.155, .028, hull); fplate(ya + .04, yb - .04, 2.00, 2.11, .034, dark);
+    fplate(sy * .405 - .012, sy * .405 + .012, 1.80, 2.22, .036, dark);               // chamfer posts beside the front plate
+  }
+  // roof plate edge lip over the front
+  fplate(-.66, .66, 2.215, 2.255, .030, dark);
+  if (!opt.cmd) {
+  // mantlet block, cylindrical recoil guard, barrel
+  M.box(.74, 1.34, TY - .20, TY + .20, 1.865, 2.15, hull);
+  M.box(.76, 1.30, TY - .18, TY + .18, 2.15, 2.18, dark);
+  L('x', [.83, TY, 2.06], [[0, 0], [0, .135], [.45, .135], [.47, .115], [.47, 0]], 22, hull);
+  L('x', [1.28, TY, 2.06], [[0, 0], [0, .105], [.54, .105], [.56, .08], [.56, 0]], 20, gun);
+  L('x', [1.84, TY, 2.06], [[0, 0], [0, .065], [1.28, .065], [1.28, 0]], 16, gun);
+  L('x', [1.70, TY, 2.06], [[0, 0], [0, .108], [.04, .108], [.04, 0]], 18, dark);
+  L('x', [3.02, TY, 2.06], [[0, 0], [0, .065], [.10, .075], [.19, .075], [.19, 0]], 14, gun);                // brake neck
+  {                                                                                                  // muzzle brake: two octagonal baffle chambers joined by a bridge
+    M.prismXY([[3.38, -.11], [3.34, -.135], [3.25, -.135], [3.20, -.09], [3.20, .09], [3.25, .135], [3.34, .135], [3.38, .11]].map(([x, y]) => [x, y + TY]), 1.95, 2.17, gun);
+    M.prismXY([[3.44, -.11], [3.48, -.135], [3.57, -.135], [3.62, -.09], [3.62, .09], [3.57, .135], [3.48, .135], [3.44, .11]].map(([x, y]) => [x, y + TY]), 1.95, 2.17, gun);
+    M.box(3.36, 3.46, TY - .10, TY + .10, 1.975, 2.145, gun);
+    for (const sy of [-1, 1]) for (const [xa, xb] of [[3.23, 3.34], [3.48, 3.59]]) M.box(xa, xb, sy > 0 ? TY + .1355 : TY - .1385, sy > 0 ? TY + .1385 : TY - .1355, 1.99, 2.13, dark);
+    M.box(3.605, 3.625, TY - .07, TY + .07, 1.99, 2.13, dark);
+    M.box(3.20, 3.215, TY - .07, TY + .07, 1.99, 2.13, dark); }
+  // mantlet front: bolted frame, coax MG (right), gunner's sight (left)
+  for (const [dy, dz] of [[-.19, .08], [.19, .08], [-.19, -.08], [.19, -.08]]) L('x', [1.34, TY + dy, 2.06 + dz], [[0, 0], [0, .014], [.012, .014], [.012, 0]], 6, dark);
+  L('x', [1.34, TY - .30 + .10, 2.06 + .005], [[0, 0], [0, .03], [.04, .03], [.04, 0]], 10, dark);
+  L('x', [1.34, TY - .205, 2.06], [[0, 0], [0, .042], [.02, .042], [.02, .018], [.18, .018], [.18, 0]], 10, gun);
+  } else {
+    // F1 drawing: external box mantlet X .74 … 1.02, recoil sleeve to 1.60, L/24 barrel to the muzzle at X 2.03 (axis Z 2.06)
+    M.box(.74, 1.02, TY - .24, TY + .24, 1.86, 2.20, hull); M.box(.76, 1.00, TY - .22, TY + .22, 2.20, 2.22, dark);
+    L('x', [1.02, TY, 2.06], [[0, 0], [0, .105], [.58, .100], [.58, .072], [.60, .072], [.60, 0]], 20, gun);
+    L('x', [1.60, TY, 2.06], [[0, 0], [0, .065], [.38, .062], [.38, .075], [.43, .075], [.43, 0]], 18, gun); v120Bore(M, { black: dark }, 2.03, TY, 2.06, .075);
+    for (const [dy, dz] of [[-.19, .10], [.19, .10], [-.19, -.10], [.19, -.10]]) L('x', [1.02, TY + dy, 2.06 + dz], [[0, 0], [0, .014], [.012, .014], [.012, 0]], 6, dark);
+    L('x', [1.02, TY - .17, 2.02], [[0, 0], [0, .04], [.03, .04], [.03, .018], [.16, .018], [.16, 0]], 10, gun);        // coax MG
+    L('x', [1.02, TY + .15, 2.10], [[0, 0], [0, .03], [.02, .03], [.02, 0]], 10, dark);                                  // sight aperture
+    // command antennas: star antenna on the rear deck (left), rod mast base front right (the rod itself is drawn live)
+    M.grp = 0; v5Rod(M, [-2.10, .62, 1.67], [-2.10, .62, 2.55], .016, dark, 5);
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; v5Rod(M, [-2.10, .62, 2.55], [-2.10 + .16 * Math.cos(a), .62 + .16 * Math.sin(a), 2.70], .006, dark, 3); }
+    L('z', [-2.10, .62, 1.67], [[0, 0], [0, .06], [.08, .06], [.08, 0]], 10, dark); L('z', [.62, -.70, 1.67], [[0, 0], [0, .05], [.10, .05], [.10, 0]], 10, dark); M.grp = 1;
+  }
+  // roof: loader's hatch (right front), commander's cupola, round roof plate, rear stowage bin
+  { const hz = zf(.17);
+    L('z', [.17, TY - .265, hz - .01], [[0, 0], [0, .15], [.03, .15], [.03, .125], [.05, .125], [.05, 0]], 18, hull);
+    M.box(.04, .09, TY - .265 - .018, TY - .265 + .018, hz + .04, hz + .06, dark);
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .3; L('z', [.17 + .135 * Math.cos(a), TY - .265 + .135 * Math.sin(a), hz - .01], [[0, 0], [0, .014], [.012, .014], [.012, 0]], 5, dark); } }
+  L('z', [-.33, TY + .415, zf(-.33) - .01], [[0, 0], [0, .125], [.015, .125], [.035, .105], [.055, .085], [.055, 0]], 18, hull);
+  { const cx = -.68, cz = zf(-.68);                                                                      // cupola: base ring, body, hood, hatch
+    L('z', [cx, TY, cz - .01], [[0, 0], [0, .41], [.04, .41], [.04, .38], [.13, .38], [.13, .365], [.22, .365], [.22, .345], [.245, .345], [.245, .335], [.26, .335], [.26, 0]], 30, hull);
+    for (let k = 0; k < 5; k++) { const a = Math.PI * (.62 + k * .19); M.rectZ(cx + .372 * Math.cos(a), TY + .372 * Math.sin(a), a, .035, .08, cz + .10, cz + .19, glass); }
+    L('z', [cx, TY, cz + .25], [[0, 0], [0, .285], [.015, .285], [.015, .255], [.03, .255], [.03, 0]], 26, dark);
+    M.rectZ(cx, TY, 0, .56, .022, cz + .28, cz + .29, dark);
+    for (const yy of [-.30, .30]) M.box(cx - .05, cx + .05, TY + yy - .03, TY + yy + .03, cz + .28, cz + .31, dark);
+    L('z', [cx + .12, TY, cz + .28], [[0, 0], [0, .06], [.016, .06], [.016, 0]], 10, hull); }
+  { const bin = [[-1.15, -.57], [-1.50, -.545], [-1.67, -.41], [-1.76, -.21], [-1.78, 0], [-1.76, .21], [-1.67, .41], [-1.50, .545], [-1.15, .57]];
+    loftZ(M, tp(bin), tp(bin), 1.76, (x, y) => zf(x), hull);
+    M.box(-1.62, -1.20, TY - .40, TY + .40, 1.64, 1.765, dark);                                        // bin ledge
+    for (const yy of [-.30, 0, .30]) M.box(-1.795, -1.765, TY + yy - .04, TY + yy + .04, 1.90, 2.10, dark);
+    for (const sy of [-1, 1]) { M.box(-1.46, -1.17, TY + sy * .572 - .006 - (sy > 0 ? 0 : .0), TY + sy * .572 + .006, 2.10, 2.17, dark); M.box(-1.20, -1.00, TY + sy * .58 - .006, TY + sy * .58 + .006, 2.10, 2.17, dark); }
+    for (const yy of [-.42, .42]) L('x', [-1.70, TY + yy, 2.12], [[0, 0], [0, .05], [-.03, .05], [-.03, 0]], 8, dark); }
+  M.grp = 0;
+  // ---- widened superstructure (sponson): behind X=.87 the upper hull flares out over the tracks to |Y| 1.17 (front corners cut diagonally), flat roof, vertical outer walls ----
+  { const SW = 1.17, A = [[1.70, -HW], [.87, -SW], [-1.2, -SW], [-2.2, -SW], [-2.44, -SW], [-2.44, SW], [-2.2, SW], [-1.2, SW], [.87, SW], [1.70, HW]];
+    const rz = x => x > -1.2 ? 1.668 : x > -2.2 ? 1.668 - (-1.2 - x) * .046 : 1.622 - (-2.2 - x) * .07;
+    loftZ(M, A, A, FZ - .02, (x, y) => rz(x), hull);
+    M.box(-2.44, -2.40, -SW, SW, 1.30, 1.58, dark);                                                    // rear edge strip
+    // lower hull side filler: closes the gap between the hull tub and the track
+    for (const sy of [-1, 1]) M.box(-2.30, 2.20, sy > 0 ? HW - .01 : -1.045, sy > 0 ? 1.045 : -HW + .01, .50, FZ, hull);
+  }
+  // antenna base on the right rear corner of the shelf
+  L('z', [-1.20, -.82, RZ + .002], [[0, 0], [0, .04], [.025, .04], [.025, .026], [.055, .026], [.055, 0]], 10, dark);
+
+  // ---- tracks & running gear ----
+  const C1 = [2.39, .777], R1 = .41, C2 = [-2.40, .573], R2 = .40, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  arc(C1, R1, Math.PI / 2, -1.85, 16);                      // sprocket: over the top and the nose
+  pts.push([2.02, .02], [-2.05, .02]);                      // down to the ground, flat run
+  arc(C2, R2, -Math.PI * .44, -Math.PI * 1.5, 12);          // idler: up around the rear
+  pts.push([-2.00, 1.04], [-1.55, 1.10], [1.80, 1.12]);    // top run (well below the fender plate)
+  const n = pts.length, cen = [0, .62], thick = .085, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  const WX = [1.85, 1.355, .859, .352, -.164, -.670, -1.177, -1.677], WZ = .31, RZs = [.95, .95, .95, .90], RX = [1.43, .52, -.50, -1.53];
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? 1.04 : -1.44, yb = sy > 0 ? 1.44 : -1.04, f = sy > 0 ? 1 : -1;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {                           // link plates + guide horns along the outer surface (pitch 0.12)
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .12)), h = .03;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .12) / cnt, t1 = (q + .62) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+        const tm = (t0 + t1) / 2 - .08 / cnt, pm = [a[0] + (b[0] - a[0]) * tm, a[1] + (b[1] - a[1]) * tm], yc2 = (ya + yb) / 2, hh = .055;       // central guide horn
+        M.hex8([[pm[0] - .014 * (b[0] - a[0]) / seg, yc2 - .022, pm[1] - .014 * (b[1] - a[1]) / seg], [pm[0] + .014 * (b[0] - a[0]) / seg, yc2 - .022, pm[1] + .014 * (b[1] - a[1]) / seg],
+                [pm[0] + .014 * (b[0] - a[0]) / seg, yc2 + .022, pm[1] + .014 * (b[1] - a[1]) / seg], [pm[0] - .014 * (b[0] - a[0]) / seg, yc2 + .022, pm[1] - .014 * (b[1] - a[1]) / seg],
+                [pm[0] - .014 * (b[0] - a[0]) / seg + nx * hh, yc2 - .022, pm[1] - .014 * (b[1] - a[1]) / seg + nz * hh], [pm[0] + .014 * (b[0] - a[0]) / seg + nx * hh, yc2 - .022, pm[1] + .014 * (b[1] - a[1]) / seg + nz * hh],
+                [pm[0] + .014 * (b[0] - a[0]) / seg + nx * hh, yc2 + .022, pm[1] + .014 * (b[1] - a[1]) / seg + nz * hh], [pm[0] - .014 * (b[0] - a[0]) / seg + nx * hh, yc2 + .022, pm[1] - .014 * (b[1] - a[1]) / seg + nz * hh]], trk);
+      }
+    }
+    // eight double road wheels
+    for (let k = 0; k < 8; k++) p4Wheel(M, WX[k], sy * 1.24, WZ, f, wheel, tyre, dark, L);
+    // bogie brackets (leaf-spring frames above each pair) + spring housings between the wheels
+    for (let k = 0; k < 8; k += 2) {
+      const xc = (WX[k] + WX[k + 1]) / 2;
+      M.box(xc - .16, xc + .16, sy > 0 ? 1.04 : -1.14, sy > 0 ? 1.14 : -1.04, .56, .74, dark);
+      M.box(xc - .13, xc + .13, sy * 1.15 - .015, sy * 1.15 + .015, .58, .72, wheel);
+      for (const sx of [-.11, .11]) L('y', [xc + sx, sy * 1.14, .66], [[0, 0], [0, .03], [.012 * sy, .03], [.012 * sy, 0]], 6, dark);
+      L('x', [xc - .25, sy * 1.13, .44], [[0, 0], [0, .06], [.50, .06], [.50, 0]], 10, dark);
+      M.box(xc - .25, xc + .25, sy > 0 ? 1.05 : -1.17, sy > 0 ? 1.17 : -1.05, .40, .47, dark);
+    }
+    // four return rollers + two support stubs
+    for (let k = 0; k < 4; k++) {
+      const z = RZs[k], x = RX[k];
+      L('y', [x, sy * 1.04, z], [[0, 0], [0, .06], [.20 * sy, .06], [.20 * sy, .045]], 10, dark);
+      L('y', [x, sy * 1.14, z], [[-.05 * f, 0], [-.05 * f, .105, tyre], [.05 * f, .105, tyre], [.05 * f, .08, wheel], [.07 * f, .075, wheel], [.07 * f, 0, wheel]], 18, tyre);
+      L('y', [x, sy * 1.14 + .06 * f, z], [[0, 0], [0, .04], [.02 * f, .04], [.02 * f, 0]], 8, dark);
+    }
+    for (const x of [.22, -.75]) L('y', [x, sy * 1.0, .92], [[0, 0], [0, .09], [.07 * sy, .09], [.07 * sy, 0]], 14, dark);
+    // drive sprocket (front): two discs, 8 spokes, rim, 20 teeth, hub
+    const ys = sy * 1.24;
+    L('y', [C1[0], ys, C1[1]], [[-.12 * f, 0], [-.12 * f, .31, wheel], [-.10 * f, .335, wheel], [-.06 * f, .335, wheel], [-.06 * f, .30, dark], [.06 * f, .30, dark], [.06 * f, .335, wheel], [.10 * f, .335, wheel], [.12 * f, .31, wheel], [.12 * f, .17, wheel], [.15 * f, .156, wheel], [.15 * f, 0, wheel]], 28, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, C1[0], C1[1], k * Math.PI / 4 + .2, .16, .31, .07, .04, ys + .105 * f - .012, ys + .105 * f + .012, dark);
+    for (let k = 0; k < 20; k++) { const a = k * Math.PI / 10 + .05; pnRadial(M, C1[0], C1[1], a, .335, .43, .075, .05, ys - .11, ys + .11, wheel); }
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 + .1; L('y', [C1[0] + .125 * Math.cos(a), ys + .152 * f, C1[1] + .125 * Math.sin(a)], [[0, 0], [0, .014], [.012 * f, .014], [.012 * f, 0]], 5, dark); }
+    L('y', [C1[0], ys + .15 * f, C1[1]], [[0, 0], [0, .085], [.03 * f, .085], [.03 * f, .04], [.05 * f, .04], [.05 * f, 0]], 14, dark);
+    // idler (rear): rim + 10 spokes + hub cap + tension-arm bracket
+    L('y', [C2[0], ys, C2[1]], [[-.11 * f, 0], [-.11 * f, .295, wheel], [-.06 * f, .31, wheel], [.06 * f, .31, wheel], [.11 * f, .295, wheel], [.11 * f, .20, wheel], [.07 * f, .17, dark], [.07 * f, .09, dark], [.13 * f, .09, wheel], [.13 * f, 0, wheel]], 26, wheel);
+    for (let k = 0; k < 10; k++) pnRadial(M, C2[0], C2[1], k * Math.PI / 5 + .1, .09, .295, .05, .03, ys + .09 * f - .01, ys + .09 * f + .01, dark);
+    L('y', [C2[0], ys + .13 * f, C2[1]], [[0, 0], [0, .09], [.03 * f, .09], [.03 * f, .05], [.05 * f, .05], [.05 * f, 0]], 14, dark);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; L('y', [C2[0] + .13 * Math.cos(a), ys + .125 * f, C2[1] + .13 * Math.sin(a)], [[0, 0], [0, .012], [.012 * f, .012], [.012 * f, 0]], 5, dark); }
+    extrudeXZ(M, [[-2.05, .95], [-2.38, .66], [-2.44, .52], [-2.12, .56]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);                // idler crank arm
+    extrudeXZ(M, [[2.34, .95], [2.60, .70], [2.50, .60], [2.24, .86]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);                    // final-drive housing
+  }
+  return M;
+}
+
+function slopeDisc(M, c, R, th, m) {
+  const s = Math.SQRT1_2, nn = [s, 0, s], u2 = [-s, 0, s], n = 28, back = [], front = [];
+  for (let k = 0; k < n; k++) {
+    const a = k * Math.PI * 2 / n, py = Math.cos(a) * R, pu = Math.sin(a) * R;
+    const p = [c[0] + u2[0] * pu, c[1] + py, c[2] + u2[2] * pu]; back.push(p); front.push([p[0] + nn[0] * th, p[1], p[2] + nn[2] * th]);
+  }
+  const ctr = [c[0] + nn[0] * th * .5, c[1], c[2] + nn[2] * th * .5], fc = [c[0] + nn[0] * th, c[1], c[2] + nn[2] * th];
+  for (let k = 0; k < n; k++) {
+    const j = (k + 1) % n;
+    M.quad(back[k], back[j], front[j], front[k], m, ctr);
+    M.tri(fc, front[k], front[j], nn, nn, nn, m);
+  }
+}
+function plateBlock(M, P0, P1, t, y, wy, hd, dep, m) {
+  const dx = P1[0] - P0[0], dz = P1[1] - P0[1], l = Math.hypot(dx, dz), d = [dx / l, dz / l], n = [dz / l, -dx / l];
+  const c = [P0[0] + dx * t, P0[1] + dz * t], a = [c[0] - d[0] * hd / 2, c[1] - d[1] * hd / 2], b = [c[0] + d[0] * hd / 2, c[1] + d[1] * hd / 2], ya = y - wy / 2, yb = y + wy / 2;
+  M.hex8([[a[0], ya, a[1]], [b[0], ya, b[1]], [b[0], yb, b[1]], [a[0], yb, a[1]],
+          [a[0] + n[0] * dep, ya, a[1] + n[1] * dep], [b[0] + n[0] * dep, ya, b[1] + n[1] * dep], [b[0] + n[0] * dep, yb, b[1] + n[1] * dep], [a[0] + n[0] * dep, yb, a[1] + n[1] * dep]], m);
+}
+function mgBall(M, P0, P1, t, y, mBall, mGun) {
+  const c = [P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t];
+  M.lathe('x', [c[0] + .02, y, c[1]], [[-.08, 0], [-.08, .07, mBall], [-.03, .10, mBall], [.04, .10, mBall], [.08, .07, mBall], [.09, .03, mGun], [.34, .022, mGun], [.34, 0, mGun]], 18, mBall);
+}
+function buildBrummbar(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = 1.00, FW = 1.52, DZ = 1.30;                         // hull half-width, fender half-width, deck height
+  const CY = -.20, CZ = 1.86;                                    // gun axis (right of centre), height
+
+  // ---- chassis hull (Pz.IV): lower hull + nose, flat rear deck, sloped tail ----
+  extrudeXZ(M, [[3.00, 1.02], [2.78, .45], [-2.28, .43], [-2.28, 1.28], [2.10, DZ]], -HW, HW, hull);
+  extrudeXZ(M, [[-2.28, 1.28], [-2.72, 1.12], [-2.66, .55], [-2.28, .50]], -.92, .92, hull);
+  for (const sy of [-1, 1]) {                                     // bare track guards with sloped mud flaps (no skirts)
+    const y0 = sy > 0 ? HW : -FW, y1 = sy > 0 ? FW : -HW;
+    M.box(-2.35, 2.75, y0, y1, 1.26, DZ, hull);
+    extrudeXZ(M, [[2.75, DZ], [3.00, 1.02], [3.00, .98], [2.75, 1.26]], y0, y1, hull);
+    extrudeXZ(M, [[-2.35, DZ], [-2.98, 1.02], [-2.98, .98], [-2.35, 1.26]], y0, y1, hull);
+    M.box(-2.05, -1.45, sy > 0 ? 1.08 : -1.44, sy > 0 ? 1.44 : -1.08, DZ, 1.52, dark);        // stowage box on each rear track guard
+    M.box(1.72, 2.02, sy > 0 ? 1.10 : -1.42, sy > 0 ? 1.42 : -1.10, DZ, 1.38, dark);          // front fender stowage
+  }
+  // driver / radio-operator hatches and vision blocks on the front deck
+  for (const sy of [-1, 1]) {
+    M.box(2.14, 2.64, sy * .55 - (sy > 0 ? 0 : .37), sy * .55 + (sy > 0 ? .37 : 0), DZ, 1.36, hull);
+    M.box(2.58, 2.70, sy * .64 - .09, sy * .64 + .09, 1.30, 1.42, dark);
+  }
+  // rear deck: engine louvres + hatches
+  // raised rear engine compartment behind the casemate (X -0.94 … -2.32, top Z 1.88) with louvres + hatches on top
+  extrudeXZ(M, [[-.92, DZ], [-.92, 1.88], [-2.20, 1.88], [-2.32, 1.80], [-2.32, DZ]], -.95, .95, hull);
+  M.box(-2.05, -1.35, -.87, -.47, 1.88, 1.92, grille); M.box(-2.20, -1.50, .33, .75, 1.88, 1.92, grille);
+  M.box(-1.40, -1.10, -.20, .20, 1.88, 1.93, dark);
+
+  // ---- casemate: 45° front plate, sloped (trapezoidal) sides, flat roof, rear wall ----
+  const A = [[1.97, -.97], [1.55, -1.48], [-.90, -1.48], [-.90, 1.48], [1.55, 1.48], [1.97, .97]];
+  const B = [[.87, -.97], [.62, -1.17], [-.72, -1.17], [-.72, 1.17], [.62, 1.17], [.87, .97]];
+  loftZ(M, A, B, DZ, (x, y) => Math.min(2.55, 2.40 + (.87 - x) * .10), hull);
+  // round mantlet cover (Ø0.9) lying on the front plate + the gun mount and the short 15 cm StuH 43
+  slopeDisc(M, [1.41, CY, CZ], .46, .11, hull);
+  L('x', [1.45, CY, CZ], [[0, 0], [0, .16], [.52, .16], [.52, .10], [.86, .10], [.86, .125], [.89, .125], [.89, 0]], 22, gun);
+  // front plate: driver's vision-port housing (left), bow MG34 in a ball mount (right)
+  { const Q0 = [1.97, DZ], Q1 = [.87, 2.40];
+    plateBlock(M, Q0, Q1, .22, .55, .30, .24, .10, hull); plateBlock(M, Q0, Q1, .22, .55, .22, .04, .105, glass);
+    plateBlock(M, Q0, Q1, .20, -.80, .26, .26, .03, hull); mgBall(M, Q0, Q1, .20, -.80, dark, gun); }
+  // roof: loader hatch (Ø0.30), commander hatch (Ø0.55, hinged), vents, antenna base, periscope blocks
+  L('z', [.40, -.23, 2.44], [[0, 0], [0, .15], [.04, .15], [.04, 0]], 18, dark);
+  L('z', [-.38, .62, 2.55], [[0, 0], [0, .27], [.03, .27], [.03, 0]], 24, dark);
+  M.box(-.50, -.18, .40, .84, 2.55, 2.58, hull);
+  M.box(.30, .55, .38, .70, 2.46, 2.52, dark);
+  M.box(-.72, -.58, -1.06, -.94, 2.50, 2.60, dark);               // antenna mount (right rear roof corner)
+  for (const sy of [-1, 1]) M.box(.52, .66, sy * .80 - .08, sy * .80 + .08, 2.40, 2.50, glass);   // front periscopes
+
+  // ---- 4 spare road wheels (axis along X) in a rear rack ----
+  M.box(-2.64, -2.30, -1.40, 1.40, 1.46, 1.52, dark);
+  for (const yy of [-1.13, -.54, .57, 1.13]) {
+    L('x', [-2.575, yy, 1.74], [[-.11, 0], [-.11, .235, tyre], [.11, .235, tyre], [.11, .17, tyre], [.13, .17, wheel], [.13, 0, wheel]], 20, wheel);
+    M.box(-2.62, -2.48, yy - .05, yy + .05, DZ, 1.50, dark);
+  }
+
+  // ---- tracks & running gear (identical to the Pz.IV) ----
+  const C1 = [2.455, .76], R1 = .43, C2 = [-2.30, .56], R2 = .37, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  arc(C1, R1, Math.PI / 2, -Math.PI * .30, 12);
+  pts.push([2.10, .03], [-1.95, .03]);
+  arc(C2, R2, -Math.PI * .42, -Math.PI * 1.5, 10);
+  pts.push([-1.0, 1.06], [1.0, 1.14]);
+  const n = pts.length, cen = [(C1[0] + C2[0]) / 2, .6], thick = .06, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? 1.05 : -1.45, yb = sy > 0 ? 1.45 : -1.05, f = sy > 0 ? 1 : -1;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .12)), h = .03;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .15) / cnt, t1 = (q + .62) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+      }
+    }
+    M.box(-2.05, 2.10, sy > 0 ? 1.00 : -1.06, sy > 0 ? 1.06 : -1.00, .38, 1.12, dark);
+    for (let k = 0; k < 8; k++) {
+      const x = 1.94 - .507 * k, RW = .235, yw = sy * 1.28;
+      L('y', [x, yw, .29], [[-.07 * f, 0], [-.07 * f, RW, tyre], [.07 * f, RW, tyre], [.07 * f, RW - .06, tyre], [.05 * f, RW - .06, wheel], [.05 * f, .09, wheel], [.10 * f, .09, wheel], [.10 * f, 0, wheel]], 22, wheel);
+    }
+    for (const x of [1.55, .59, -.43, -1.45]) L('y', [x, sy * 1.28, .95], [[-.06 * f, 0], [-.06 * f, .13, tyre], [.06 * f, .13, tyre], [.06 * f, .06, wheel], [.09 * f, .06, wheel], [.09 * f, 0, wheel]], 16, wheel);
+    for (const [C, Rr, ns] of [[C1, .38, 8], [C2, .32, 6]]) {
+      L('y', [C[0], sy * 1.26, C[1]], [[-.07 * f, Rr - .05], [-.07 * f, Rr], [.07 * f, Rr], [.07 * f, Rr - .05]], 24, wheel);
+      L('y', [C[0], sy * 1.26, C[1]], [[-.08 * f, 0], [-.08 * f, .10, wheel], [.10 * f, .10, wheel], [.10 * f, 0, dark]], 16, wheel);
+      for (let q = 0; q < ns; q++) { const a = q * Math.PI * 2 / ns + .2, ca = Math.cos(a), sa = Math.sin(a), w = .022, r0 = .08, r1 = Rr - .03;
+        extrudeXZ(M, [[C[0] + ca * r0 - sa * w, C[1] + sa * r0 + ca * w], [C[0] + ca * r1 - sa * w, C[1] + sa * r1 + ca * w], [C[0] + ca * r1 + sa * w, C[1] + sa * r1 - ca * w], [C[0] + ca * r0 + sa * w, C[1] + sa * r0 - ca * w]], sy * 1.26 - .03, sy * 1.26 + .03, wheel); }
+    }
+  }
+  return M;
+}
+
+function mkWallP(A, B, z0, z1) {
+  const lp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  return (i, s, t) => { const j = (i + 1) % A.length, a = lp(A[i], A[j], s), b = lp(B[i], B[j], s), q = lp(a, b, t); return [q[0], q[1], z0 + (z1 - z0) * t]; };
+}
+function wallBandS(M, A, z0, B, z1, m, inward, slots, ta, tb) {
+  const n = A.length; let cx = 0, cy = 0; A.forEach(p => { cx += p[0] / n; cy += p[1] / n; });
+  const P = mkWallP(A, B, z0, z1);
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, mx = (A[i][0] + A[j][0]) / 2, my = (A[i][1] + A[j][1]) / 2, c = inward ? [cx + (mx - cx) * 4, cy + (my - cy) * 4, (z0 + z1) / 2] : [cx, cy, (z0 + z1) / 2];
+    const patch = (s0, s1, t0, t1) => M.quad(P(i, s0, t0), P(i, s1, t0), P(i, s1, t1), P(i, s0, t1), m, c), sl = slots[i];
+    if (!sl) { patch(0, 1, 0, 1); continue; }
+    patch(0, sl[0], 0, 1); patch(sl[1], 1, 0, 1);
+    if (ta > 0) patch(sl[0], sl[1], 0, ta);
+    if (tb < 1) patch(sl[0], sl[1], tb, 1);
+  }
+}
+function slotTunnel(M, A, B, Ai, Bi, z0, z1, slots, ta, tb, m) {
+  const Po = mkWallP(A, B, z0, z1), Pi = mkWallP(Ai, Bi, z0, z1);
+  for (const k of Object.keys(slots)) {
+    const i = +k, [s0, s1] = slots[k], sm = (s0 + s1) / 2, tm = (ta + tb) / 2, o = Po(i, sm, tm), q = Pi(i, sm, tm), cen = [(o[0] + q[0]) / 2, (o[1] + q[1]) / 2, (o[2] + q[2]) / 2];
+    const face = (a, b, c, d) => { const mid = [0, 1, 2].map(x => (a[x] + b[x] + c[x] + d[x]) / 4); M.quad(a, b, c, d, m, [0, 1, 2].map(x => 2 * mid[x] - cen[x])); };
+    face(Po(i, s0, ta), Po(i, s0, tb), Pi(i, s0, tb), Pi(i, s0, ta));
+    face(Po(i, s1, ta), Po(i, s1, tb), Pi(i, s1, tb), Pi(i, s1, ta));
+    if (ta > 0) face(Po(i, s0, ta), Po(i, s1, ta), Pi(i, s1, ta), Pi(i, s0, ta));
+    if (tb < 1) face(Po(i, s0, tb), Po(i, s1, tb), Pi(i, s1, tb), Pi(i, s0, tb));
+  }
+}
+function rimBand(M, Po, Pi, z, m, slots) {
+  const n = Po.length; let cx = 0, cy = 0; Po.forEach(p => { cx += p[0] / n; cy += p[1] / n; });
+  const lp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, seg = (s0, s1) => { const a = lp(Po[i], Po[j], s0), b = lp(Po[i], Po[j], s1), c = lp(Pi[i], Pi[j], s1), d = lp(Pi[i], Pi[j], s0); M.quad([a[0], a[1], z], [b[0], b[1], z], [c[0], c[1], z], [d[0], d[1], z], m, [cx, cy, z - 1]); }, sl = slots && slots[i];
+    if (sl) { seg(0, sl[0]); seg(sl[1], 1); } else seg(0, 1);
+  }
+}
+function tube(M, a, b, w, m) {
+  const dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l, e = (p, su, sn) => [p[0] + nx * sn * w, p[1] + su * w, p[2] + nz * sn * w];
+  M.hex8([e(a, -1, -1), e(b, -1, -1), e(b, 1, -1), e(a, 1, -1), e(a, -1, 1), e(b, -1, 1), e(b, 1, 1), e(a, 1, 1)], m);
+}
+function buildWirbelwind(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = 1.00, FW = 1.48, DZ = 1.30, TZ = 1.70;             // hull / fender half-width, deck, superstructure top
+
+  // ---- chassis hull (Pz.IV) with the flat-topped superstructure ----
+  extrudeXZ(M, [[3.00, 1.02], [2.78, .45], [-2.28, .43], [-2.28, 1.28], [2.10, DZ]], -HW, HW, hull);
+  extrudeXZ(M, [[2.05, DZ], [1.82, TZ], [-1.95, TZ], [-2.28, 1.60], [-2.28, 1.28]], -HW, HW, hull);
+  extrudeXZ(M, [[-2.28, 1.60], [-2.72, 1.12], [-2.66, .55], [-2.28, .50]], -.92, .92, hull);
+  L('y', [-2.38, .08, 1.30], [[-.60, 0], [-.60, .15], [.60, .15], [.60, 0]], 16, dark);          // muffler across the tail
+  for (const sy of [-1, 1]) {
+    const y0 = sy > 0 ? HW : -FW, y1 = sy > 0 ? FW : -HW;
+    M.box(-2.35, 2.75, y0, y1, 1.26, DZ, hull);
+    extrudeXZ(M, [[2.75, DZ], [3.00, 1.02], [3.00, .98], [2.75, 1.26]], y0, y1, hull);
+    extrudeXZ(M, [[-2.35, DZ], [-2.98, 1.02], [-2.98, .98], [-2.35, 1.26]], y0, y1, hull);
+    M.box(.85, 1.40, sy > 0 ? 1.06 : -1.42, sy > 0 ? 1.42 : -1.06, DZ, 1.64, dark);              // front side stowage box
+    M.box(-2.07, -.50, sy > 0 ? 1.06 : -1.42, sy > 0 ? 1.42 : -1.06, DZ, 1.56, dark);            // rear side stowage racks (jerrycans, tools)
+    M.box(-2.07, -.50, sy > 0 ? 1.04 : -1.44, sy > 0 ? 1.44 : -1.04, 1.56, 1.60, hull);
+    L('y', [.37, sy * 1.03, 1.52], [[-.06, 0], [-.06, .22, tyre], [.06, .22, tyre], [.06, 0]], 18, tyre);   // two spare road wheels on each side of the superstructure
+    L('y', [-.12, sy * 1.03, 1.52], [[-.06, 0], [-.06, .22, tyre], [.06, .22, tyre], [.06, 0]], 18, tyre);
+  }
+  for (const sy of [-1, 1]) L('z', [2.35, sy * .55, 1.28], [[0, 0], [0, .20], [.04, .20], [.04, 0]], 16, dark);   // driver / radio hatches
+  M.box(2.12, 2.50, -.30, .30, DZ, 1.40, hull);                                                  // front vision block
+  M.box(-1.90, -1.20, -.85, -.35, TZ, 1.74, grille); M.box(-1.90, -1.20, .35, .85, TZ, 1.74, grille);   // engine louvres
+
+  // superstructure front: driver's vision port (left), bow MG34 ball mount (right), side vision ports
+  { const Q0 = [2.05, DZ], Q1 = [1.82, TZ], glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 });
+    plateBlock(M, Q0, Q1, .50, .50, .32, .11, .07, hull); plateBlock(M, Q0, Q1, .50, .50, .25, .035, .076, glass);
+    plateBlock(M, Q0, Q1, .50, -.50, .26, .26, .03, hull); mgBall(M, Q0, Q1, .50, -.50, dark, gun);
+    for (const sy of [-1, 1]) { M.box(1.45, 1.70, sy > 0 ? 1.00 : -1.05, sy > 0 ? 1.05 : -1.00, 1.44, 1.58, hull); M.box(1.50, 1.66, sy > 0 ? 1.05 : -1.06, sy > 0 ? 1.06 : -1.05, 1.50, 1.54, glass); } }
+  M.grp = 1;   // v192: turret part (rotates on its own)
+  // ---- open-topped faceted turret: 3 levels (bottom Z 1.76, widest Z 2.23, top Z 2.75) ----
+  const ring0 = [[.26, -1.14], [-.22, -1.14], [-1.50, -.36], [-1.50, .36], [-.22, 1.14], [.26, 1.14], [1.00, .60], [1.20, 0], [1.00, -.60]];   // plan at the widest level
+  const tc = [-.15, 0], ZB = 1.76, ZM = 2.23, ZT = 2.75;
+  const lvl = (fx, fr, fy) => ring0.map(([x, y]) => { const f = x > tc[0] ? fx : fr; return [tc[0] + (x - tc[0]) * f, tc[1] + (y - tc[1]) * fy]; });
+  const inset = (R, t) => R.map(([x, y]) => { const dx = tc[0] - x, dy = tc[1] - y, l = Math.hypot(dx, dy); return [x + dx / l * t, y + dy / l * t]; });
+  const Rb = lvl(.88, .86, .88), Rm = ring0, Rt = lvl(.72, .93, .81), T = .045;
+  // "11"-shaped double gun slot in the two front facets (plan edges G→H and H→I): vertical cuts at Y = ±0.35, Z 1.95 … top rim, open at the top; the barrels pass through them
+  const slots = { 6: [1 / 3, .5], 7: [.5, 2 / 3] }, taL = (1.95 - ZB) / (ZM - ZB), tbU = 1;   // slots run open to the top rim
+  wallBandS(M, Rb, ZB, Rm, ZM, hull, false, slots, taL, 1); wallBandS(M, Rm, ZM, Rt, ZT, hull, false, slots, 0, tbU);   // outer plates
+  const Ib = inset(Rb, T), Im = inset(Rm, T), It = inset(Rt, T);
+  wallBandS(M, Ib, ZB, Im, ZM, hull, true, slots, taL, 1); wallBandS(M, Im, ZM, It, ZT, hull, true, slots, 0, tbU);     // inner plates
+  slotTunnel(M, Rb, Rm, Ib, Im, ZB, ZM, slots, taL, 1, dark); slotTunnel(M, Rm, Rt, Im, It, ZM, ZT, slots, 0, tbU, dark);
+  rimBand(M, Rt, It, ZT, hull, slots);                                                                      // top rim
+  // turret ring / floor disc inside
+  L('z', [-.10, 0, TZ], [[0, 0], [0, .95], [.08, .95], [.08, 0]], 28, dark);                       // turret ring seated on the deck
+  // ammunition racks, crew seat, gun mount
+  for (const sy of [-1, 1]) M.box(-.62, .28, sy * .66 - .08, sy * .66 + .08, 1.80, 2.12, dark);
+  L('z', [-1.08, 0, 1.78], [[0, 0], [0, .22], [.05, .22], [.05, 0]], 16, dark);
+  L('z', [-.10, 0, 1.78], [[0, 0], [0, .38], [.30, .30], [.30, 0]], 22, gun);                       // pedestal
+  M.box(-.70, .55, -.52, .52, 2.05, 2.16, gun);                                                    // gun platform
+  for (const sy of [-1, 1]) {
+    M.box(-.75, .45, sy * .35 - .13, sy * .35 + .13, 2.10, 2.58, gun);                              // twin cradles
+    for (const [zm, zb] of [[2.66, 2.30], [2.39, 2.03]]) {                                           // upper / lower barrel: muzzle height, breech height at X -.10
+      tube(M, [-.10, sy * .35, zb + .22], [1.70, sy * .35, zm], .028, gun);
+      tube(M, [1.58, sy * .35, zm - .02], [1.80, sy * .35, zm + .03], .042, dark);                    // flash hider
+    }
+  }
+  M.box(-.50, -.18, -.18, .18, 2.12, 2.72, dark);                                                    // sight column
+  tube(M, [-.20, .10, 2.70], [.70, .10, 2.92], .015, dark);                                           // sight arm
+
+  M.grp = 0;
+  // ---- tracks & running gear (identical to the Pz.IV) ----
+  const C1 = [2.455, .76], R1 = .43, C2 = [-2.30, .56], R2 = .37, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  arc(C1, R1, Math.PI / 2, -Math.PI * .30, 12);
+  pts.push([2.10, .03], [-1.95, .03]);
+  arc(C2, R2, -Math.PI * .42, -Math.PI * 1.5, 10);
+  pts.push([-1.0, 1.06], [1.0, 1.14]);
+  const n = pts.length, cen = [(C1[0] + C2[0]) / 2, .6], thick = .06, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? 1.05 : -1.45, yb = sy > 0 ? 1.45 : -1.05, f = sy > 0 ? 1 : -1;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .12)), h = .03;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .15) / cnt, t1 = (q + .62) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+      }
+    }
+    M.box(-2.05, 2.10, sy > 0 ? 1.00 : -1.06, sy > 0 ? 1.06 : -1.00, .38, 1.12, dark);
+    for (let k = 0; k < 8; k++) {
+      const x = 1.94 - .507 * k, RW = .235, yw = sy * 1.28;
+      L('y', [x, yw, .29], [[-.07 * f, 0], [-.07 * f, RW, tyre], [.07 * f, RW, tyre], [.07 * f, RW - .06, tyre], [.05 * f, RW - .06, wheel], [.05 * f, .09, wheel], [.10 * f, .09, wheel], [.10 * f, 0, wheel]], 22, wheel);
+    }
+    for (const x of [1.55, .59, -.43, -1.45]) L('y', [x, sy * 1.28, .95], [[-.06 * f, 0], [-.06 * f, .13, tyre], [.06 * f, .13, tyre], [.06 * f, .06, wheel], [.09 * f, .06, wheel], [.09 * f, 0, wheel]], 16, wheel);
+    for (const [C, Rr, ns] of [[C1, .38, 8], [C2, .32, 6]]) {
+      L('y', [C[0], sy * 1.26, C[1]], [[-.07 * f, Rr - .05], [-.07 * f, Rr], [.07 * f, Rr], [.07 * f, Rr - .05]], 24, wheel);
+      L('y', [C[0], sy * 1.26, C[1]], [[-.08 * f, 0], [-.08 * f, .10, wheel], [.10 * f, .10, wheel], [.10 * f, 0, dark]], 16, wheel);
+      for (let q = 0; q < ns; q++) { const a = q * Math.PI * 2 / ns + .2, ca = Math.cos(a), sa = Math.sin(a), w = .022, r0 = .08, r1 = Rr - .03;
+        extrudeXZ(M, [[C[0] + ca * r0 - sa * w, C[1] + sa * r0 + ca * w], [C[0] + ca * r1 - sa * w, C[1] + sa * r1 + ca * w], [C[0] + ca * r1 + sa * w, C[1] + sa * r1 - ca * w], [C[0] + ca * r0 + sa * w, C[1] + sa * r0 - ca * w]], sy * 1.26 - .03, sy * 1.26 + .03, wheel); }
+    }
+  }
+  return M;
+}
+
+const v5Mir = h => h.map(([x, y]) => [x, -y]).concat(h.slice().reverse());   // half plan (front→rear, +Y side) to a full symmetric polygon
+
+function buildStuG3G(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 }), wood = M.mat([112, 84, 56], { spec: .03, noise: 1.3 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = .98, FZ = 1.29, DZ = 1.60, GY = -.13, GZ = 1.60;
+
+  // ---- hull: vertical nose plate, glacis, flat deck, sloped rear ----
+  extrudeXZ(M, [[2.62, .98], [2.62, 1.20], [1.63, 1.33], [-.57, 1.33], [-.60, DZ], [-2.55, DZ], [-2.60, 1.30], [-2.60, .78], [-2.30, .45], [2.25, .45]], -HW, HW, hull);
+  M.box(2.55, 2.66, -HW, HW, .98, 1.21, hull);                                           // bolted additional nose plate
+  for (let k = 0; k < 7; k++) for (const zz of [1.02, 1.17]) L('x', [2.66, -.82 + k * .27, zz], [[0, 0], [0, .016], [.012, .016], [.012, 0]], 6, dark);
+  const gz = x => 1.20 + (2.62 - x) / .99 * .13;
+  const onG = (x0, x1, y0, y1, th, m) => M.hex8([[x0, y0, gz(x0) - .004], [x1, y0, gz(x1) - .004], [x1, y1, gz(x1) - .004], [x0, y1, gz(x0) - .004], [x0, y0, gz(x0) + th], [x1, y0, gz(x1) + th], [x1, y1, gz(x1) + th], [x0, y1, gz(x0) + th]], m);
+  for (const [ya, yb] of [[-.85, -.51], [.14, .79]]) { onG(2.24, 1.85, ya, yb, .03, hull); onG(2.20, 1.89, ya + .03, yb - .03, .04, dark); onG(2.08, 2.00, (ya + yb) / 2 - .05, (ya + yb) / 2 + .05, .055, hull); }
+  for (const yy of [-.70, .70]) { M.box(2.62, 2.72, yy - .06, yy + .06, .80, .96, dark); L('y', [2.70, yy - .07, .88], [[0, 0], [0, .045], [.14, .045], [.14, 0]], 10, dark); }
+  // fenders (front ends turned down), stowage
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? HW : -1.46, yb = sy > 0 ? 1.46 : -HW;
+    M.box(-2.62, 2.50, ya, yb, FZ - .025, FZ, hull);
+    M.hex8([[2.50, ya, FZ], [2.66, ya, 1.18], [2.66, ya, 1.15], [2.50, ya, FZ - .03], [2.50, yb, FZ], [2.66, yb, 1.18], [2.66, yb, 1.15], [2.50, yb, FZ - .03]], hull);
+    M.hex8([[-2.62, ya, FZ], [-2.72, ya, 1.20], [-2.72, ya, 1.17], [-2.62, ya, FZ - .03], [-2.62, yb, FZ], [-2.72, yb, 1.20], [-2.72, yb, 1.17], [-2.62, yb, FZ - .03]], hull);
+    M.box(1.70, 2.45, sy > 0 ? 1.20 : -1.44, sy > 0 ? 1.44 : -1.20, FZ, FZ + .12, hull);                               // front fender bins
+    L('x', [.60, sy * 1.33, FZ + .068], [[0, 0], [0, .07], [1.0, .07], [1.0, 0]], 12, wood);                              // jack block / tool rolls
+    M.box(-2.50, -1.70, sy > 0 ? 1.19 : -1.45, sy > 0 ? 1.45 : -1.19, FZ, FZ + .16, hull);                              // rear fender boxes
+  }
+  // ---- casemate: stacked plan levels (bottom on the fenders, cheeks angled in plan & elevation, chamfered roof edge) ----
+  v5Stack(M, [
+    [FZ, v5Mir([[1.63, .98], [1.60, 1.19], [-.57, 1.19]])],
+    [1.58, v5Mir([[1.63, .98], [1.40, 1.17], [-.57, 1.17]])],
+    [1.85, v5Mir([[1.63, .64], [.95, 1.13], [-.57, 1.13]])],
+    [1.92, v5Mir([[1.63, .60], [.80, .93], [-.52, .93]])]], hull);
+  // raised gun housing on the roof front
+  v5Stack(M, [[1.91, v5Mir([[1.63, .60], [.85, .62], [.80, .60]])], [1.99, v5Mir([[1.60, .58], [.88, .58], [.84, .56]])]], hull);
+  // driver's visor (left) on the front plate, gun port plate
+  M.box(1.63, 1.70, .40, .86, 1.35, 1.49, hull); M.box(1.69, 1.705, .48, .78, 1.40, 1.44, black);
+  M.box(1.63, 1.67, -.37, .20, 1.36, 1.88, hull);
+  for (let k = 0; k < 6; k++) for (const zz of [1.36, 1.55]) L('x', [1.63, -.85 + k * .34, zz], [[0, 0], [0, .016], [.012, .016], [.012, 0]], 6, dark);
+  // box mantlet (cast cradle armour), recoil sleeve, StuK 40 L/48 with double-baffle muzzle brake
+  M.box(1.66, 2.22, GY - .14, GY + .14, 1.44, 1.72, hull);
+  M.box(1.64, 1.90, GY - .17, GY + .17, 1.42, 1.75, hull);
+  L('x', [2.22, GY, GZ], [[0, 0], [0, .075], [.04, .062], [.04, 0]], 16, gun);
+  L('x', [2.26, GY, GZ], [[0, 0], [0, .058], [1.50, .050], [1.50, 0]], 16, gun);
+  L('x', [3.76, GY, GZ], [[0, 0], [0, .05], [.03, .07], [.26, .07], [.26, 0]], 16, gun);
+  M.box(3.80, 3.92, GY - .11, GY + .11, GZ - .085, GZ + .085, gun); M.box(3.94, 4.04, GY - .11, GY + .11, GZ - .085, GZ + .085, gun);
+  M.box(3.82, 3.90, GY - .115, GY + .115, GZ - .05, GZ + .05, dark); M.box(3.96, 4.02, GY - .115, GY + .115, GZ - .05, GZ + .05, dark);
+  // ---- roof: gunner's sight slot, cupola (rear left) with periscopes, loader's hatch + MG shield (rear right), fan vent ----
+  M.prismXY([[.66, .32], [.38, .58], [.42, .64], [.70, .38]], 1.915, 1.94, dark); M.box(.48, .60, .44, .54, 1.94, 2.05, dark);
+  { const cx = -.14, cy = .53;
+    L('z', [cx, cy, 1.91], [[0, 0], [0, .34], [.02, .34], [.02, .30], [.10, .30], [.10, .27], [.12, .27], [.12, 0]], 30, hull);
+    for (let k = 0; k < 7; k++) { const a = Math.PI * (-.15 + k * .27); M.rectZ(cx + .29 * Math.cos(a), cy + .29 * Math.sin(a), a, .04, .09, 1.96, 2.00, glass); }
+    L('z', [cx, cy, 2.03], [[0, 0], [0, .24], [.03, .23], [.04, .17], [.04, 0]], 22, dark); }
+  { const hx = -.22, hy = -.62;                                                                          // loader's hatch + folding MG shield
+    M.box(hx - .20, hx + .20, hy - .32, hy + .32, 1.92, 1.95, dark); M.box(hx - .18, hx + .18, hy - .30, hy + .30, 1.95, 1.965, hull);
+    M.box(hx + .20, hx + .23, hy - .34, hy + .34, 1.92, 2.10, hull);
+    for (const sy of [-1, 1]) M.box(hx + .08, hx + .21, hy + sy * .34 - .012, hy + sy * .34 + .012, 1.92, 2.07, hull);
+    L('x', [hx + .23, hy + .05, 2.03], [[0, 0], [0, .015], [.45, .012], [.45, 0]], 8, gun); M.box(hx - .05, hx + .21, hy + .01, hy + .09, 1.99, 2.06, gun); }
+  L('z', [-.16, 0, 1.92], [[0, 0], [0, .08], [.03, .07], [.03, 0]], 14, dark);
+  for (const [xx, yy] of [[.70, -.80], [.70, .80], [-.45, -.85], [-.45, .85]]) M.box(xx - .03, xx + .03, yy - .02, yy + .02, 1.92, 1.95, dark);
+  // ---- casemate sides: rivets, smoke dischargers, wire tow cables on the rear sides ----
+  for (const sy of [-1, 1]) {
+    for (let k = 0; k < 9; k++) { const xx = 1.20 - k * .21; M.box(xx - .01, xx + .01, sy * 1.19 - .01, sy * 1.19 + .01, FZ + .04, FZ + .06, dark); }
+    L('y', [1.20, sy * 1.12, 1.88], [[0, 0], [0, .03], [sy * .10, .03], [sy * .10, 0]], 8, dark);
+    for (let k = 0; k < 3; k++) L('z', [1.12 - k * .10, sy * 1.17, 1.80], [[0, 0], [0, .035], [.16, .035], [.16, 0]], 10, dark);
+  }
+  // ---- engine deck: two big hatches, side air louvres, rear hatches, spare road wheels lying flat, rear plate & muffler ----
+  for (const [ya, yb] of [[-.85, -.12], [.10, .81]]) { M.box(-1.61, -.88, ya, yb, DZ, DZ + .025, hull); M.box(-1.58, -.91, ya + .03, yb - .03, DZ + .025, DZ + .035, dark); for (const xx of [-1.0, -1.49]) M.box(xx - .03, xx + .03, ya + .05, ya + .11, DZ + .035, DZ + .06, dark); }
+  for (const sy of [-1, 1]) { M.box(-1.62, -.72, sy > 0 ? .84 : -1.0, sy > 0 ? 1.0 : -.84, DZ, DZ + .03, dark); M.box(-1.60, -.74, sy > 0 ? .86 : -.98, sy > 0 ? .98 : -.86, DZ + .03, DZ + .04, grille); }
+  M.box(-2.10, -1.70, -.30, .30, DZ, DZ + .03, hull);
+  for (const sy of [-1, 1]) for (const z of [DZ, DZ + .14]) {
+    L('z', [-2.26, sy * .67, z], [[0, 0], [0, .25, tyre], [.12, .25, tyre], [.12, .20, wheel], [.12, 0, wheel]], 22, tyre);
+    L('z', [-2.26, sy * .67, z + .12], [[0, 0], [0, .06], [.02, .05], [.02, 0]], 10, dark);
+  }
+  M.box(-2.64, -2.58, -.90, .90, .80, 1.25, dark);
+  L('y', [-2.70, -.75, 1.05], [[0, 0], [0, .11], [.05, .12], [1.45, .12], [1.50, .11], [1.50, 0]], 18, dark);
+  for (const yy of [-.55, .55]) L('x', [-2.72, yy, 1.12], [[0, 0], [0, .04], [-.14, .04], [-.14, 0]], 8, dark);
+  for (const yy of [-.75, .75]) { M.box(-2.70, -2.60, yy - .05, yy + .05, .62, .72, dark); }
+  L('x', [-2.60, 0, .66], [[0, 0], [0, .09], [-.08, .09], [-.08, 0]], 12, dark);
+  // ---- running gear ----
+  const S1 = [2.25, .77], R1 = .40, S2 = [-2.00, .77], R2 = .34, WX = [1.44, .92, .29, -.25, -.77, -1.37], WZ = .33, WR = .25;
+  const out = [];
+  v5Arc(out, S1, R1 + .02, Math.PI / 2, -1.9, 14);
+  out.push([1.40, 0], [-1.40, 0]);
+  v5Arc(out, S2, R2 + .04, -2.0, -Math.PI * 1.5, 12);
+  out.push([-1.0, 1.10], [1.30, 1.11]);
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? 1.03 : -1.43, yb = sy > 0 ? 1.43 : -1.03, yc = sy * 1.23, f = sy;
+    v5Track(M, out, ya, yb, .07, .12, trk, trkR);
+    for (const x of WX) {
+      L('y', [x, yc, WZ], [[-.15 * f, 0], [-.15 * f, WR * .80, wheel], [-.15 * f, WR * .84, tyre], [-.10 * f, WR, tyre], [-.03 * f, WR, tyre], [-.02 * f, WR * .84, tyre], [.02 * f, WR * .84, tyre], [.03 * f, WR, tyre], [.10 * f, WR, tyre], [.15 * f, WR * .84, tyre], [.15 * f, WR * .80, wheel], [.12 * f, WR * .6, wheel], [.12 * f, 0, wheel]], 24, tyre);
+      L('y', [x, yc + .12 * f, WZ], [[0, 0], [0, .08], [.03 * f, .06], [.05 * f, .03], [.05 * f, 0]], 12, dark);
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; L('y', [x + .14 * Math.cos(a), yc + .12 * f, WZ + .14 * Math.sin(a)], [[0, 0], [0, .014], [.012 * f, .014], [.012 * f, 0]], 5, dark); }
+      extrudeXZ(M, [[x - .05, WZ + .05], [x + .04, WZ - .02], [x + .30, .52], [x + .22, .60]], sy > 0 ? HW - .01 : -HW - .08, sy > 0 ? HW + .08 : -HW + .01, dark);   // swing arm
+    }
+    for (const x of [1.31, .06, -.96]) { L('y', [x, sy * HW, .97], [[0, 0], [0, .04], [sy * .12, .04], [sy * .12, 0]], 8, dark); L('y', [x, yc, .97], [[-.10 * f, 0], [-.10 * f, .13, tyre], [.10 * f, .13, tyre], [.10 * f, 0]], 18, tyre); L('y', [x, yc + .10 * f, .97], [[0, 0], [0, .05], [.02 * f, .05], [.02 * f, 0]], 10, dark); }
+    for (const x of [1.70, -1.80]) M.box(x - .06, x + .06, sy > 0 ? HW - .01 : -HW - .08, sy > 0 ? HW + .08 : -HW + .01, .55, .80, dark);   // shock absorbers / bump stops
+    // sprocket (two toothed rims + spoked hub)
+    L('y', [S1[0], yc, S1[1]], [[-.12 * f, 0], [-.12 * f, .33, wheel], [-.08 * f, .33, wheel], [-.08 * f, .26, dark], [.08 * f, .26, dark], [.08 * f, .33, wheel], [.12 * f, .33, wheel], [.12 * f, .13, wheel], [.14 * f, .12, wheel], [.14 * f, 0, wheel]], 26, wheel);
+    for (let k = 0; k < 21; k++) pnRadial(M, S1[0], S1[1], k * 2 * Math.PI / 21, .32, .41, .07, .04, yc - .11, yc + .11, wheel);
+    for (let k = 0; k < 6; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 3 + .3, .12, .27, .07, .05, yc + .09 * f - .012, yc + .09 * f + .012, dark);
+    L('y', [S1[0], yc + .14 * f, S1[1]], [[0, 0], [0, .09], [.03 * f, .07], [.03 * f, 0]], 12, dark);
+    // idler: spoked wheel
+    L('y', [S2[0], yc, S2[1]], [[-.10 * f, 0], [-.10 * f, .34, wheel], [.10 * f, .34, wheel], [.10 * f, .28, wheel], [.05 * f, .26, dark], [.05 * f, .09, dark], [.11 * f, .09, wheel], [.11 * f, 0, wheel]], 26, wheel);
+    for (let k = 0; k < 10; k++) pnRadial(M, S2[0], S2[1], k * Math.PI / 5 + .1, .08, .27, .04, .03, yc + .05 * f - .01, yc + .05 * f + .01, dark);
+    L('y', [S2[0], yc + .11 * f, S2[1]], [[0, 0], [0, .07], [.03 * f, .05], [.03 * f, 0]], 12, dark);
+    extrudeXZ(M, [[-2.20, .98], [-2.40, .80], [-2.15, .62], [-1.95, .80]], sy > 0 ? HW - .01 : -HW - .07, sy > 0 ? HW + .07 : -HW + .01, dark);
+    extrudeXZ(M, [[2.55, 1.05], [2.62, .80], [2.25, .62], [2.05, .90]], sy > 0 ? HW - .01 : -HW - .07, sy > 0 ? HW + .07 : -HW + .01, dark);
+  }
+  return M;
+}
+
+function buildMarder3M(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), wood = M.mat([112, 84, 56], { spec: .03, noise: 1.3 }), inner = M.mat([78, 81, 84], { spec: .03, noise: .8 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = .69, DZ = 1.40, FZ = 1.01;                                               // hull half-width, deck height, fender height
+
+  // ---- hull: low front glacis, flat deck, vertical sides between the tracks ----
+  extrudeXZ(M, [[2.05, .42], [2.22, .76], [2.22, 1.10], [1.47, DZ], [-2.32, DZ], [-2.32, .48], [-2.00, .42]], -HW, HW, hull);
+  // fenders with down-turned front ends
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? HW : -1.04, yb = sy > 0 ? 1.04 : -HW;
+    M.box(-.80, 2.30, ya, yb, FZ - .025, FZ, hull);
+    M.hex8([[2.30, ya, FZ], [2.40, ya, FZ - .06], [2.40, ya, FZ - .09], [2.30, ya, FZ - .03], [2.30, yb, FZ], [2.40, yb, FZ - .06], [2.40, yb, FZ - .09], [2.30, yb, FZ - .03]], hull);
+    M.box(-.80, 2.30, sy > 0 ? 1.02 : -1.04, sy > 0 ? 1.04 : -1.02, FZ - .06, FZ, dark);
+  }
+  // glacis: driver's hatch, vision slit, headlight ; deck: round access plate, engine plates, spare track links
+  const gz = x => 1.10 + (2.22 - x) / .75 * .30;
+  const onG = (x0, x1, y0, y1, th, m) => M.hex8([[x0, y0, gz(x0)], [x1, y0, gz(x1)], [x1, y1, gz(x1)], [x0, y1, gz(x0)], [x0, y0, gz(x0) + th], [x1, y0, gz(x1) + th], [x1, y1, gz(x1) + th], [x0, y1, gz(x0) + th]], m);
+  onG(2.02, 1.70, -.34, .25, .025, hull); onG(1.99, 1.73, -.31, .22, .04, dark); onG(1.90, 1.82, -.05, .05, .055, hull);
+  onG(2.18, 2.08, -.55, -.20, .03, dark); onG(2.17, 2.12, -.50, -.25, .045, glass);
+  L('x', [2.16, .53, 1.16], [[0, 0], [0, .06], [.05, .07], [.10, .06], [.12, 0]], 14, dark); L('x', [2.28, .53, 1.16], [[0, 0], [0, .05], [.006, .05], [.006, 0]], 14, glass);
+  L('z', [1.09, -.38, DZ], [[0, 0], [0, .27], [.02, .27], [.02, .24], [.035, .24], [.035, 0]], 26, hull);
+  for (const yy of [-.20, .20]) M.box(1.05, 1.13, -.38 + yy - .02, -.38 + yy + .02, DZ + .035, DZ + .06, dark);
+  for (const [x0, x1] of [[.80, .40], [.38, -.02]]) { M.box(x1, x0, -.58, .58, DZ, DZ + .018, hull); M.box(x1 + .02, x0 - .02, -.56, .56, DZ + .018, DZ + .024, dark); M.box(x1 + .15, x1 + .25, -.06, .06, DZ + .024, DZ + .05, dark); }
+  for (let k = 0; k < 9; k++) { const xx = 2.06 - k * .125; M.box(xx - .055, xx + .055, .38, .68, DZ - .01 + (xx > 1.47 ? gz(xx) - DZ : 0), DZ + .035 + (xx > 1.47 ? gz(xx) - DZ : 0), trkR); }
+  // ---- fender stowage: right slatted box + jack, left boxes, wooden box, air-intake mesh box; cleaning rods along the left deck edge ----
+  M.box(1.52, 2.18, -1.00, -.72, FZ, FZ + .20, hull); for (let k = 0; k < 4; k++) M.box(1.56, 2.14, -1.005, -.995, FZ + .04 + k * .04, FZ + .055 + k * .04, dark);
+  L('x', [1.18, -.88, FZ + .09], [[0, 0], [0, .08], [.28, .08], [.28, 0]], 12, dark);
+  M.box(1.86, 2.18, .72, 1.00, FZ, FZ + .18, hull); M.box(1.52, 1.86, .74, .98, FZ, FZ + .20, wood);
+  M.box(.70, 1.18, .82, 1.00, FZ, FZ + .26, dark); M.box(.72, 1.16, .995, 1.005, FZ + .03, FZ + .24, grille);
+  for (const yy of [.66, .63]) L('x', [-.60, yy, DZ + .03], [[0, 0], [0, .018], [2.0, .018], [2.0, 0]], 6, wood);
+  L('x', [-.40, -.66, DZ + .03], [[0, 0], [0, .02], [1.6, .02], [1.6, 0]], 6, wood);
+  // engine air-intake louvres in the hull sides ahead of the fighting compartment
+  for (const sy of [-1, 1]) { const y0 = sy > 0 ? HW : -HW - .02, y1 = sy > 0 ? HW + .02 : -HW;
+    M.box(-.39, .33, y0, y1, 1.06, 1.24, dark); M.box(-.37, .31, sy > 0 ? HW + .005 : -HW - .025, sy > 0 ? HW + .025 : -HW - .005, 1.08, 1.22, grille);
+    for (let k = 0; k < 4; k++) { const zz = 1.10 + k * .035; M.box(-.37, .31, sy > 0 ? HW + .01 : -HW - .04, sy > 0 ? HW + .04 : -HW - .01, zz, zz + .012, hull); } }
+  // ---- fighting compartment: riveted lower box over the fenders, open casemate ----
+  const BX0 = -.78, BX1 = -2.32, BZ = 1.42, WT = .028;
+  M.box(BX1, BX0, -1.05, 1.05, FZ - .02, BZ, hull);
+  M.box(BX1 + .03, BX0 - .03, -1.0, 1.0, BZ, BZ + .01, inner);                          // floor
+  for (const sy of [-1, 1]) for (let k = 0; k < 13; k++) { const xx = BX0 - .06 - k * .12; for (const zz of [FZ + .05, BZ - .05]) M.box(xx - .01, xx + .01, sy * 1.05 - .01, sy * 1.05 + .01, zz - .01, zz + .01, dark); }
+  const wy = z => 1.0 - (z - BZ) / (2.33 - BZ) * .25;                                   // side-wall half-width at height z
+  const SWP = [[-.76, BZ], [-1.18, 2.33], [-2.00, 2.13], [-2.20, 1.95], [-2.31, BZ]];  // side-wall outline (X, Z)
+  for (const sy of [-1, 1]) {
+    const pts = SWP.map(([x, z]) => [x, sy * wy(z), z]), d = [0, -sy * WT, -WT * .27];
+    v5Slab(M, pts, d, hull);
+    v5Slab(M, SWP.map(([x, z]) => [x, sy * (wy(z) - WT - .002), z]), [0, -sy * .004, 0], inner);
+    // cheek plate from the shield edge to the side wall's front edge
+    v5Slab(M, [[-.33, sy * .61, 1.49], [-.76, sy * wy(BZ), BZ], [-1.18, sy * wy(2.33), 2.33], [-.55, sy * .36, 2.27]], [-WT * .5, -sy * WT * .8, 0], hull);
+    // rivet rows on the walls, ammunition racks inside, vision slit on the cheek
+    for (let k = 0; k < 9; k++) { const xx = -1.25 - k * .11, zz = 2.05; M.box(xx - .01, xx + .01, sy * (wy(zz) + .008) - .01, sy * (wy(zz) + .008) + .01, zz - .01, zz + .01, dark); }
+    M.box(-1.95, -1.30, sy > 0 ? .62 : -.86, sy > 0 ? .86 : -.62, BZ, 1.80, dark);
+    for (let k = 0; k < 5; k++) { const xx = -1.36 - k * .13; L('y', [xx, sy * .625, 1.70], [[0, 0], [0, .04], [sy * -.045, .04], [sy * -.045, 0]], 8, gun); }
+  }
+  // rear wall (leans in, top at 1.95), floor-level rear stowage
+  v5Slab(M, [[-2.31, -wy(BZ), BZ], [-2.31, wy(BZ), BZ], [-2.20, wy(1.95), 1.95], [-2.20, -wy(1.95), 1.95]], [WT, 0, 0], hull);
+  M.box(-2.22, -2.05, -.60, .40, BZ, 1.72, dark);
+  // front shield (leans back) with the gun port, curved lower apron, sight hood
+  v5Slab(M, [[-.33, -.61, 1.49], [-.33, .61, 1.49], [-.55, .36, 2.27], [-.55, -.36, 2.27]], [-WT, 0, -WT * .3], hull);
+  { const ap = []; for (let k = 0; k <= 12; k++) { const a = -Math.PI / 2 + k * Math.PI / 12; ap.push([-.48 + .50 * Math.cos(a) * .9, .62 * Math.sin(a)]); }
+    M.prismXY(ap, DZ - .01, 1.495, hull); }
+  M.box(-.48, -.38, .36, .50, 1.92, 2.06, dark); M.box(-.39, -.37, .38, .48, 1.95, 2.02, glass);
+  // hoop (canvas frame) over the front of the compartment
+  for (const sy of [-1, 1]) L('z', [-1.10, sy * .72, 2.29], [[0, 0], [0, .016], [.21, .016], [.21, 0]], 6, dark);
+  L('y', [-1.10, -.72, 2.50], [[0, 0], [0, .016], [1.44, .016], [1.44, 0]], 6, dark);
+  // ---- 7.5 cm PaK 40/3: cradle / breech inside, recoil sleeve, recuperator, barrel, double-baffle muzzle brake ----
+  const GZ = 1.98;
+  M.box(-1.05, -.45, -.13, .13, 1.88, 2.06, gun);                                        // breech ring + cradle
+  M.box(-1.45, -1.05, -.08, .08, 1.93, 2.03, dark);                                      // recoil guard
+  M.box(-.90, -.55, -.22, .22, BZ, 1.85, dark);                                          // pedestal
+  M.box(-.44, -.20, -.16, .16, 1.84, 2.10, gun);                                         // gun's own shield block behind the port
+  L('x', [-.40, 0, GZ], [[0, 0], [0, .075], [.45, .075], [.47, .06], [.47, 0]], 18, gun);
+  L('x', [-.30, 0, 1.79], [[0, 0], [0, .075], [.45, .075], [.47, .05], [.47, 0]], 16, gun);
+  L('x', [.05, 0, GZ], [[0, 0], [0, .052], [1.80, .045], [1.80, 0]], 16, gun);
+  L('x', [1.85, 0, GZ], [[0, 0], [0, .05], [.06, .065], [.10, .065], [.10, 0]], 14, gun);
+  { const brake = (x0, x1) => { M.box(x0, x1, -.12, .12, GZ - .09, GZ + .09, gun); M.box(x0 + .015, x1 - .015, -.125, .125, GZ - .06, GZ + .06, dark); };
+    brake(1.94, 2.03); brake(2.07, 2.16); M.box(2.03, 2.07, -.065, .065, GZ - .06, GZ + .06, gun); }
+  // ---- rear: muffler across the lower box, exhaust pipe, tow coupling, lights ----
+  L('y', [-2.42, -.37, 1.33], [[0, 0], [0, .10], [.04, .11], [.90, .11], [.94, .10], [.94, 0]], 18, dark);
+  for (const yy of [-.25, .40]) M.box(-2.36, -2.32, yy - .02, yy + .02, 1.22, 1.44, dark);
+  L('x', [-2.42, -.62, 1.15], [[0, 0], [0, .035], [.12, .035], [.12, 0]], 8, dark);
+  L('x', [-2.32, 0, .86], [[0, 0], [0, .12], [-.04, .12], [-.04, .06], [-.10, .06], [-.10, 0]], 16, dark);
+  for (const yy of [-.58, .58]) M.box(-2.36, -2.31, yy - .05, yy + .05, .52, .62, dark);
+  // ---- running gear: front sprocket, 4 road wheels on 2 leaf-spring bogies, 2 return rollers, rear idler ----
+  const S1 = [1.99, .735], R1 = .27, S2 = [-1.74, .56], R2 = .25, WX = [1.37, .56, -.345, -1.14], WZ = .40, WR = .35;
+  const out = [];
+  v5Arc(out, S1, R1 + .03, Math.PI / 2, -1.95, 14);
+  out.push([1.38, 0], [-1.16, 0]);
+  v5Arc(out, S2, R2 + .03, -2.25, -Math.PI * 1.5, 12);
+  out.push([-1.0, .86], [.10, .905], [1.0, .97]);
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .715 : -1.015, yb = sy > 0 ? 1.015 : -.715, yc = sy * .865, f = sy;
+    v5Track(M, out, ya, yb, .06, .095, trk, trkR);
+    for (const x of WX) v5RoadWheel(M, x, yc, WZ, WR, .24, f, tyre, wheel, dark);
+    for (const [a, b] of [[0, 1], [2, 3]]) {                                         // bogie: bracket on the hull, leaf spring, swing arms
+      const xc = (WX[a] + WX[b]) / 2;
+      M.box(xc - .16, xc + .16, sy > 0 ? HW - .01 : -HW - .12, sy > 0 ? HW + .12 : -HW + .01, .50, .80, dark);
+      for (let k = 0; k < 4; k++) M.box(xc - .36 + k * .04, xc + .36 - k * .04, sy * .80 - .04, sy * .80 + .04, .64 - k * .025, .66 - k * .025, wheel);
+      for (const x of [WX[a], WX[b]]) M.hex8([[xc, sy * .70, .62], [x, sy * .70, WZ + .03], [x, sy * .70, WZ - .03], [xc, sy * .70, .56], [xc, sy * .74, .62], [x, sy * .74, WZ + .03], [x, sy * .74, WZ - .03], [xc, sy * .74, .56]], dark);
+    }
+    for (const x of [.95, .10]) { L('y', [x, sy * HW, .84], [[0, 0], [0, .03], [sy * .10, .03], [sy * .10, 0]], 8, dark); L('y', [x, sy * .82, .84], [[-.04 * f, 0], [-.04 * f, .065, tyre], [.04 * f, .065, tyre], [.04 * f, 0]], 14, tyre); }
+    // sprocket: rim with teeth, spoked hub
+    L('y', [S1[0], yc, S1[1]], [[-.10 * f, 0], [-.10 * f, .25, wheel], [-.06 * f, .25, wheel], [-.06 * f, .20, dark], [.06 * f, .20, dark], [.06 * f, .25, wheel], [.10 * f, .25, wheel], [.10 * f, .10, wheel], [.12 * f, .09, wheel], [.12 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 19; k++) pnRadial(M, S1[0], S1[1], k * 2 * Math.PI / 19, .245, .31, .06, .035, yc - .09, yc + .09, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 4, .09, .21, .05, .035, yc + .07 * f - .012, yc + .07 * f + .012, dark);
+    L('y', [S1[0], yc + .12 * f, S1[1]], [[0, 0], [0, .07], [.03 * f, .05], [.03 * f, 0]], 12, dark);
+    // idler: spoked wheel
+    L('y', [S2[0], yc, S2[1]], [[-.09 * f, 0], [-.09 * f, .25, wheel], [.09 * f, .25, wheel], [.09 * f, .19, wheel], [.05 * f, .17, dark], [.05 * f, .08, dark], [.10 * f, .08, wheel], [.10 * f, 0, wheel]], 22, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, S2[0], S2[1], k * Math.PI / 4 + .2, .07, .19, .045, .03, yc + .05 * f - .01, yc + .05 * f + .01, dark);
+    L('y', [S2[0], yc + .10 * f, S2[1]], [[0, 0], [0, .06], [.03 * f, .04], [.03 * f, 0]], 12, dark);
+    extrudeXZ(M, [[-1.95, .74], [-2.05, .60], [-1.80, .48], [-1.68, .62]], sy > 0 ? HW - .01 : -HW - .07, sy > 0 ? HW + .07 : -HW + .01, dark);   // idler crank
+    extrudeXZ(M, [[2.18, .92], [2.25, .70], [2.00, .60], [1.86, .82]], sy > 0 ? HW - .01 : -HW - .07, sy > 0 ? HW + .07 : -HW + .01, dark);     // final drive
+  }
+  return M;
+}
+
+function buildWespe(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 });
+  const inner = M.mat([78, 81, 84], { spec: .03, noise: .8 }), wood = M.mat([112, 84, 56], { spec: .03, noise: 1.3 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const HW = .62, FZ = 1.08;
+
+  // ---- hull: nose, front cab level (1.37-1.42), compartment floor level (1.10) at the rear ----
+  extrudeXZ(M, [[2.28, .36], [2.40, .66], [2.32, 1.05], [1.64, 1.37], [.48, 1.42], [.30, 1.42], [-.25, 1.10], [-2.30, 1.10], [-2.30, .46], [-2.02, .36]], -HW, HW, hull);
+  // fenders over the tracks, front mud flaps
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? HW : -1.08, yb = sy > 0 ? 1.08 : -HW;
+    M.box(-2.30, 2.20, ya, yb, FZ - .03, FZ, hull);
+    M.hex8([[2.20, ya, FZ], [2.42, ya, .92], [2.42, ya, .89], [2.20, ya, FZ - .03], [2.20, yb, FZ], [2.42, yb, .92], [2.42, yb, .89], [2.20, yb, FZ - .03]], hull);
+    M.box(-2.30, 2.20, sy > 0 ? 1.06 : -1.08, sy > 0 ? 1.08 : -1.06, FZ - .05, FZ, dark);
+    // side louvres on the engine compartment plates (front of the fighting compartment)
+    const y0 = sy > 0 ? HW : -HW - .02, y1 = sy > 0 ? HW + .02 : -HW;
+    for (const [xa, xb] of [[.45, .03], [-.14, -.32]]) { M.box(xb, xa, y0, y1, 1.13, 1.40, dark); for (let k = 0; k < 6; k++) { const zz = 1.16 + k * .042; M.box(xb + .01, xa - .01, sy > 0 ? HW + .01 : -HW - .035, sy > 0 ? HW + .035 : -HW - .01, zz, zz + .014, hull); } }
+  }
+  // ---- front: driver's cab with visor (front left), vision block, glacis hatch, headlight, Notek ----
+  { const gz = x => 1.05 + (2.32 - x) / .68 * .32;
+    M.prismXY([[1.80, -.05], [1.74, -.12], [1.58, -.12], [1.53, -.05], [1.53, .46], [1.58, .53], [1.74, .53], [1.80, .46]], gz(1.80) - .01, gz(1.80) + .025, dark);   // driver's hatch
+    M.prismXY([[1.77, -.03], [1.72, -.09], [1.60, -.09], [1.56, -.03], [1.56, .44], [1.60, .50], [1.72, .50], [1.77, .44]], gz(1.80) + .025, gz(1.80) + .04, hull);
+    L('x', [1.80, .30, 1.26], [[0, 0], [0, .07], [.05, .07], [.10, .06], [.14, .045], [.14, 0]], 14, dark); M.box(1.93, 1.95, .26, .34, 1.245, 1.275, glass);   // driver's visor block
+    L('z', [2.08, -.32, gz(2.08)], [[0, 0], [0, .12], [.02, .12], [.02, .10], [.03, .10], [.03, 0]], 18, hull);         // round inspection plate on the glacis
+    L('x', [2.18, -.48, gz(2.18) + .12], [[0, 0], [0, .06], [.04, .075], [.10, .075], [.12, .06], [.12, 0]], 14, dark); L('x', [2.30, -.48, gz(2.18) + .12], [[0, 0], [0, .062], [.006, .06], [.006, 0]], 14, glass);
+    L('z', [2.20, .45, gz(2.20)], [[0, 0], [0, .045], [.12, .045], [.12, 0]], 10, dark);                                  // Notek
+    for (const yy of [-.40, .40]) { M.box(2.36, 2.44, yy - .05, yy + .05, .58, .68, dark); L('y', [2.43, yy - .05, .63], [[0, 0], [0, .03], [.10, .03], [.10, 0]], 8, dark); } }
+  // fender stowage: tool box + jack (right front), spare tracks, crowbar / shovel (left)
+  M.box(1.55, 1.85, -1.06, -.70, FZ, FZ + .22, wood); M.box(1.70, 2.05, -1.04, -.80, FZ, FZ + .13, hull);
+  L('x', [.40, -.95, FZ + .06], [[0, 0], [0, .06], [.70, .06], [.70, 0]], 12, dark);
+  L('x', [.25, .95, FZ + .03], [[0, 0], [0, .02], [1.55, .02], [1.55, 0]], 6, wood); M.box(.26, .55, .86, 1.04, FZ, FZ + .05, dark);
+  L('x', [-.10, .80, FZ + .10], [[0, 0], [0, .09], [.40, .09], [.40, 0]], 12, dark);                                   // fire extinguisher / can
+  // ---- open fighting compartment: front plate, two flank plates, leaning side walls, rear wall ----
+  const WT = .02;
+  const Fb = [.30, .40, 1.42], Ft = [-.07, .36, 2.19], Sb = [-.20, 1.08, FZ], St = [-.18, .84, 2.17], Rb = [-2.30, 1.08, FZ], Rt = [-2.12, .86, 1.88];
+  const sym = (p, sy) => [p[0], sy * p[1], p[2]];
+  v5Slab(M, [sym(Fb, -1), sym(Fb, 1), sym(Ft, 1), sym(Ft, -1)], [-WT, 0, -WT * .5], hull);
+  for (const sy of [-1, 1]) {
+    v5Slab(M, [sym(Fb, sy), sym(Sb, sy), sym(St, sy), sym(Ft, sy)], [-WT * .7, -sy * WT * .7, 0], hull);
+    v5Slab(M, [sym(Sb, sy), sym(Rb, sy), sym(Rt, sy), sym(St, sy)], [0, -sy * WT, -WT * .3], hull);
+    v5Slab(M, [[Sb[0] - .03, sy * (Sb[1] - WT - .003), Sb[2] + .02], [Rb[0] + .03, sy * (Rb[1] - WT - .003), Rb[2] + .02], [Rt[0] + .03, sy * (Rt[1] - WT - .003), Rt[2] - .01], [St[0] - .03, sy * (St[1] - WT - .003), St[2] - .01]], [0, -sy * .004, 0], inner);
+    for (let k = 0; k < 10; k++) { const t = (k + .5) / 10, x = Sb[0] + (Rb[0] - Sb[0]) * t, zt = St[2] + (Rt[2] - St[2]) * t - .05, yt = St[1] + (Rt[1] - St[1]) * t;   // rivet row under the top edge
+      M.box(x - .01, x + .01, sy * (yt + .012) - .01, sy * (yt + .012) + .01, zt - .01, zt + .01, dark); }
+    M.box(-1.95, -1.10, sy > 0 ? .70 : -1.0, sy > 0 ? 1.0 : -.70, FZ, 1.55, dark);                                       // ammunition bins
+    for (let k = 0; k < 6; k++) { const xx = -1.88 + k * .14; L('y', [xx, sy * .70, 1.45], [[0, 0], [0, .045], [-sy * .05, .045], [-sy * .05, 0]], 10, gun); }
+  }
+  v5Slab(M, [sym(Rb, -1), sym(Rb, 1), sym(Rt, 1), sym(Rt, -1)], [WT, 0, 0], hull);
+  M.box(-2.28, -.20, -1.05, 1.05, FZ, FZ + .01, inner);
+  // rear: hinged rear plate lowered as a platform, lights, tow coupling
+  M.box(-2.62, -2.30, -.70, .70, 1.36, 1.39, hull); for (const sy of [-1, 1]) M.box(-2.60, -2.32, sy * .68 - .015, sy * .68 + .015, 1.30, 1.39, dark);
+  for (const sy of [-1, 1]) { L('x', [-2.28, sy * .95, FZ + .045], [[0, 0], [0, .045], [-.06, .045], [-.06, 0]], 10, dark); M.box(-2.30, -2.22, sy * .95 - .03, sy * .95 + .03, FZ, FZ + .02, dark); }
+  L('x', [-2.30, 0, .70], [[0, 0], [0, .08], [-.08, .08], [-.08, .04], [-.20, .04], [-.20, 0]], 12, dark);
+  L('z', [-.56, .84, 2.02], [[0, 0], [0, .03], [.10, .03], [.10, 0]], 8, dark);                                         // antenna base on the left wall
+  // ---- 10.5 cm leFH 18/2 (elevated ~31°): pedestal, cradle, recuperator, barrel, muzzle brake, sight ----
+  { const ang = 32.7 * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang), O = [-.62, 0, 1.86], at = t => [O[0] + ca * t, O[1], O[2] + sa * t];
+    M.box(-1.05, -.35, -.30, .30, FZ, 1.60, dark);                                                                     // pedestal / top carriage
+    for (const sy of [-1, 1]) v5Slab(M, [[-.95, sy * .20, 1.60], [-.30, sy * .20, 1.60], [-.40, sy * .20, 1.95], [-.80, sy * .20, 1.95]], [0, -sy * .04, 0], dark);   // trunnion cheeks
+    v5Rod(M, at(-.60), at(.75), .11, gun, 12);                                                                          // cradle / breech
+    v5Rod(M, at(-.80), at(-.55), .15, gun, 10);
+    v5Rod(M, at(.75), at(1.86), .062, gun, 14);                                                                         // barrel
+    v5Rod(M, [at(-.30)[0], 0, at(-.30)[2] - .14], [at(1.25)[0], 0, at(1.25)[2] - .14], .055, gun, 10);                   // recuperator below
+    v5Rod(M, [at(-.50)[0], 0, at(-.50)[2] + .13], [at(1.00)[0], 0, at(1.00)[2] + .13], .045, gun, 10);                 // buffer above
+    const mb0 = at(1.86), mb1 = at(2.12); v5Rod(M, mb0, mb1, .10, gun, 8);                                              // muzzle brake
+    v5Rod(M, at(1.92), at(2.06), .106, dark, 8);
+    M.box(-.50, -.36, .16, .24, 1.95, 2.15, dark); M.box(-.48, -.40, .17, .23, 2.15, 2.20, glass);                      // sight
+    for (const sy of [-1, 1]) M.box(-.30, .10, sy * .30 - .015, sy * .30 + .015, 1.42, 1.80, hull); }                    // gun shield side plates behind the front plate
+  // ---- running gear: sprocket, 5 road wheels on leaf springs, 3 return rollers, idler ----
+  const S1 = [2.00, .60], S2 = [-1.71, .59], WX = [1.43, .91, .34, -.28, -.87], WZ = .30, WR = .27;
+  const out = [];
+  v5Arc(out, S1, .38, Math.PI / 2, -1.85, 14);
+  out.push([1.40, 0], [-.95, 0]);
+  v5Arc(out, S2, .33, -2.2, -Math.PI * 1.5, 12);
+  out.push([-1.0, .965], [1.40, .98]);
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .66 : -1.0, yb = sy > 0 ? 1.0 : -.66, yc = sy * .83, f = sy;
+    v5Track(M, out, ya, yb, .055, .085, trk, trkR);
+    for (const x of WX) {
+      L('y', [x, yc, WZ], [[-.13 * f, 0], [-.13 * f, WR * .82, wheel], [-.13 * f, WR * .86, tyre], [-.09 * f, WR, tyre], [-.02 * f, WR, tyre], [-.01 * f, WR * .86, tyre], [.01 * f, WR * .86, tyre], [.02 * f, WR, tyre], [.09 * f, WR, tyre], [.13 * f, WR * .86, tyre], [.13 * f, WR * .82, wheel], [.10 * f, WR * .5, wheel], [.10 * f, 0, wheel]], 22, tyre);
+      L('y', [x, yc + .10 * f, WZ], [[0, 0], [0, .07], [.03 * f, .05], [.04 * f, .02], [.04 * f, 0]], 12, dark);
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; L('y', [x + .12 * Math.cos(a), yc + .10 * f, WZ + .12 * Math.sin(a)], [[0, 0], [0, .012], [.01 * f, .012], [.01 * f, 0]], 5, dark); }
+      extrudeXZ(M, [[x - .02, WZ + .04], [x + .04, WZ - .02], [x + .32, .62], [x + .26, .70]], sy > 0 ? HW - .01 : -HW - .06, sy > 0 ? HW + .06 : -HW + .01, dark);   // swing arm
+      extrudeXZ(M, [[x + .20, .66], [x + .42, .72], [x + .42, .76], [x + .16, .72]], sy > 0 ? HW + .01 : -HW - .07, sy > 0 ? HW + .07 : -HW - .01, black);           // quarter-elliptic leaf spring
+    }
+    for (const x of [1.35, .30, -.75]) { L('y', [x, sy * HW, .86], [[0, 0], [0, .03], [sy * .12, .03], [sy * .12, 0]], 8, dark); L('y', [x, yc, .86], [[-.06 * f, 0], [-.06 * f, .085, tyre], [.06 * f, .085, tyre], [.06 * f, 0]], 14, tyre); }
+    L('y', [S1[0], yc, S1[1]], [[-.11 * f, 0], [-.11 * f, .28, wheel], [-.06 * f, .28, wheel], [-.06 * f, .22, dark], [.06 * f, .22, dark], [.06 * f, .28, wheel], [.11 * f, .28, wheel], [.11 * f, .10, wheel], [.13 * f, .09, wheel], [.13 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 20; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 10, .27, .35, .06, .035, yc - .09, yc + .09, wheel);
+    L('y', [S1[0], yc + .13 * f, S1[1]], [[0, 0], [0, .08], [.03 * f, .06], [.03 * f, 0]], 12, dark);
+    L('y', [S2[0], yc, S2[1]], [[-.09 * f, 0], [-.09 * f, .27, wheel], [.09 * f, .27, wheel], [.09 * f, .21, wheel], [.05 * f, .19, dark], [.05 * f, .07, dark], [.10 * f, .07, wheel], [.10 * f, 0, wheel]], 22, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, S2[0], S2[1], k * Math.PI / 4 + .2, .06, .20, .045, .03, yc + .05 * f - .01, yc + .05 * f + .01, dark);
+    extrudeXZ(M, [[2.25, .95], [2.32, .72], [2.05, .48], [1.85, .80]], sy > 0 ? HW - .01 : -HW - .06, sy > 0 ? HW + .06 : -HW + .01, dark);
+  }
+  return M;
+}
+
+
+function buildHummel(paint) {
+  const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const { hull, dark, gun, wheel, trk, trkR, tyre, black, grille, inner, glass } = K;
+  const HW = .98, FZ = 1.30, FW = 1.485, YT = 1.26, LEAN = .2607, Yw = z => FW - (z - FZ) * LEAN;   // side wall half-width at height z
+  // ---- hull: nose plate, glacis, driver's superstructure, deck under the fighting compartment, rear plate ----
+  extrudeXZ(M, [[2.82, .50], [2.82, 1.05], [2.15, 1.30], [1.98, 1.77], [.80, 1.77], [.80, FZ], [-3.0, FZ], [-3.0, .62], [-2.78, .45], [2.55, .45]], -HW, HW, hull);
+  M.box(2.15, 2.86, -HW, HW, 1.02, 1.06, dark);                                                                                   // nose / glacis seam
+  for (const yy of [-.62, .62]) { M.box(2.80, 2.90, yy - .07, yy + .07, .62, .80, dark); L('y', [2.88, yy - .08, .71], [[0, 0], [0, .045], [.16, .045], [.16, 0]], 10, dark); }   // tow shackles
+  const gx = z => 2.82 - (z - 1.05) / .25 * .67, fp = z => 2.15 - (z - 1.30) / .47 * .17;
+  for (const sy of [-1, 1]) {                                                                                                     // final-drive covers on the glacis
+    const y0 = sy * .30, y1 = sy * .80; M.hex8([[gx(1.10), y0, 1.10], [gx(1.10), y1, 1.10], [gx(1.25), y1, 1.25], [gx(1.25), y0, 1.25], [gx(1.10) + .03, y0, 1.12], [gx(1.10) + .03, y1, 1.12], [gx(1.25) + .03, y1, 1.27], [gx(1.25) + .03, y0, 1.27]], hull); }
+  // driver's visor (left) + periscope ports, small visor right, headlights, Notek
+  M.hex8([[fp(1.48) + .005, .30, 1.48], [fp(1.48) + .005, .70, 1.48], [fp(1.64) + .005, .70, 1.64], [fp(1.64) + .005, .30, 1.64], [fp(1.48) + .06, .30, 1.48], [fp(1.48) + .06, .70, 1.48], [fp(1.64) + .06, .70, 1.64], [fp(1.64) + .06, .30, 1.64]], hull);
+  M.box(fp(1.56) + .055, fp(1.56) + .065, .38, .62, 1.55, 1.58, black);
+  M.box(fp(1.56) + .005, fp(1.56) + .04, -.62, -.40, 1.50, 1.62, hull); M.box(fp(1.56) + .035, fp(1.56) + .045, -.58, -.44, 1.55, 1.57, black);
+  for (const sy of [-1, 1]) { L('x', [2.18, sy * .82, 1.47], [[0, 0], [0, .07], [.04, .085], [.13, .085], [.14, .07], [.14, 0]], 14, dark); L('x', [2.32, sy * .82, 1.47], [[0, 0], [0, .072], [.006, .07], [.006, 0]], 14, glass); M.box(2.16, 2.26, sy * .82 - .02, sy * .82 + .02, 1.30, 1.40, dark); }
+  L('z', [2.10, .55, 1.77], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 10, dark);
+  // superstructure roof: two round hatches (driver / radio operator), periscopes
+  for (const yy of [.52, -.50]) { L('z', [1.62, yy, 1.77], [[0, 0], [0, .24], [.03, .24], [.03, .20], [.045, .20], [.045, 0]], 22, hull); M.box(1.50, 1.74, yy - .015, yy + .015, 1.815, 1.83, dark); }
+  M.box(1.10, 1.30, -.90, -.62, 1.77, 1.83, dark);
+  // ---- fenders (track guards ±HW … FW at FZ), front mudguards sloping to the tip, rear mudguards sloping down, outer lips, stowage ----
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? HW : -FW, yb = sy > 0 ? FW : -HW;
+    M.box(-2.52, 2.88, ya, yb, FZ - .03, FZ, hull);
+    M.box(-2.52, 2.88, sy > 0 ? FW - .015 : -FW, sy > 0 ? FW : -FW + .015, FZ - .09, FZ, hull);
+    M.hex8([[2.88, ya, FZ], [3.05, ya, .92], [3.05, yb, .92], [2.88, yb, FZ], [2.86, ya, FZ - .03], [3.02, ya, .90], [3.02, yb, .90], [2.86, yb, FZ - .03]], hull);
+    M.hex8([[-2.52, ya, FZ], [-3.40, ya, .80], [-3.40, yb, .80], [-2.52, yb, FZ], [-2.50, ya, FZ - .03], [-3.37, ya, .78], [-3.37, yb, .78], [-2.50, yb, FZ - .03]], hull);
+    L('x', [-3.25, sy * 1.53, 1.17], [[0, 0], [0, .055], [2.05, .055], [2.05, 0]], 12, dark);                                     // exhaust pipe along the side to the rear
+    for (const x of [-1.5, -2.5]) M.box(x - .03, x + .03, sy > 0 ? FW - .02 : -1.56, sy > 0 ? 1.56 : -FW + .02, 1.12, 1.22, dark);
+    L('x', [2.05, sy * 1.25, FZ + .06], [[0, 0], [0, .06], [.65, .06], [.65, 0]], 10, M.mat([112, 84, 56], { spec: .03, noise: 1.3 }));   // jack block / tool roll
+  }
+  // ---- fighting compartment (open top): side walls on the fenders, cheek plates, front plate, rear plate with door; inner faces, floor, ammunition racks ----
+  for (const sy of [-1, 1]) {
+    const S = (x, z) => [x, sy * Yw(z), z];
+    v5Slab(M, [S(.76, FZ), S(-3.15, FZ), S(-2.97, 2.28), S(-.10, 2.70)], [0, -sy * .025, -.007], hull);                              // side wall
+    v5Slab(M, [[.70, sy * (Yw(FZ) - .03), FZ + .01], [-3.10, sy * (Yw(FZ) - .03), FZ + .01], [-2.94, sy * (Yw(2.28) - .03), 2.27], [-.08, sy * (Yw(2.69) - .03), 2.68]], [0, -sy * .004, 0], inner);
+    v5Slab(M, [[1.14, sy * 1.0, FZ], S(.76, FZ), S(-.10, 2.70), [.27, sy * 1.0, 2.67]], [-.018, -sy * .012, 0], hull);            // cheek plate
+    L('x', [-2.97, sy * (Yw(2.28) - .01), 2.28], [[0, 0], [0, .012], [2.87, .012], [2.87, 0]], 6, dark);
+    // air louvres (engine intake) on the lower front of the side wall: frame + 4 slats
+    const W = (x, z, o = 0) => [x, sy * (Yw(z) + o), z];
+    v5FacePlate(M, [W(.48, 1.33), W(-.80, 1.33), W(-.80, 1.71), W(.48, 1.71)], .03, [-.2, 0, 1.6], dark);
+    for (let k = 0; k < 4; k++) { const z = 1.37 + k * .085; v5FacePlate(M, [W(.44, z, .028), W(-.76, z, .028), W(-.76, z + .05, .018), W(.44, z + .05, .018)], .012, [-.2, 0, 1.6], grille); }
+    for (const x of [.30, -.15, -.60]) v5FacePlate(M, [W(x + .015, 1.34, .03), W(x - .015, 1.34, .03), W(x - .015, 1.70, .03), W(x + .015, 1.70, .03)], .012, [-.2, 0, 1.6], dark);
+    for (let k = 0; k < 10; k++) { const x = .55 - k * .37; v5FacePlate(M, [W(x + .012, 2.18 - k * .01), W(x - .012, 2.18 - k * .01), W(x - .012, 2.21 - k * .01), W(x + .012, 2.21 - k * .01)], .012, [-.2, 0, 1.6], dark); }   // rivet line
+    M.box(-2.90, -1.10, sy > 0 ? 1.08 : -1.42, sy > 0 ? 1.42 : -1.08, FZ, FZ + .42, inner);                                         // ammunition racks
+    for (let k = 0; k < 7; k++) L('z', [-1.25 - k * .25, sy * 1.25, FZ + .42], [[0, 0], [0, .075], [.012, .075], [.012, 0]], 12, M.mat([168, 132, 60], { spec: .5, noise: .3 }));
+  }
+  v5Slab(M, [[.84, -1.0, 1.77], [.84, 1.0, 1.77], [.27, 1.0, 2.67], [.27, -1.0, 2.67]], [-.025, 0, -.016], hull);                    // front plate
+  v5Slab(M, [[-2.97, -Yw(2.28), 2.28], [-2.97, Yw(2.28), 2.28], [-3.15, FW, FZ], [-3.15, -FW, FZ]], [.025, 0, -.005], hull);           // rear plate
+  { const R = (y, z) => [-2.97 - (2.28 - z) / .98 * .18 - .004, y, z];                                                                 // rear door (two leaves) + hinges
+    for (const [y0, y1] of [[-.40, -.01], [.01, .40]]) { v5FacePlate(M, [R(y0, 1.45), R(y1, 1.45), R(y1, 2.15), R(y0, 2.15)], .014, [-2.5, 0, 1.8], hull);
+      const ye = Math.abs(y0) > Math.abs(y1) ? y0 : y1; for (const z of [1.60, 2.00]) { const p = R(ye, z); M.box(p[0] - .04, p[0], ye - .05, ye + .05, z - .03, z + .03, dark); } } }
+  M.box(-3.0, .80, -1.45, 1.45, FZ, FZ + .02, inner);                                                                              // floor
+  // ---- rear: muffler across the plate, tow brackets, idler housings ----
+  L('y', [-3.20, -.95, 1.08], [[0, 0], [0, .10], [1.90, .10], [1.90, 0]], 14, dark);
+  for (const yy of [-.70, .70]) { M.box(-3.12, -3.00, yy - .06, yy + .06, .70, .90, dark); L('y', [-3.10, yy - .07, .80], [[0, 0], [0, .045], [.14, .045], [.14, 0]], 10, dark); }
+  // ---- 15 cm sFH 18/1: trunnion (−.51, 2.23), bore .17 above → Z 2.40: L/29.5 tube 4.44 m to the muzzle X 3.66 (thick to X 1.59), recuperator above
+  //   (X −.81 … .71, Z 2.73), recoil brake below (X .59 … 1.33), armoured cradle housing in the front plate (X .69 … .99), breech, sight, handwheels ----
+  { const TX = -.51, TZr = 2.23, BZ = TZr + .17;
+    M.box(TX - .70, TX - .27, -.21, .21, TZr - .03, TZr + .37, gun);                                                                 // breech ring + block
+    L('x', [TX - .27, 0, BZ], [[0, 0], [0, .15], [.62, .145], [2.37, .145], [2.39, .112], [4.38, .108], [4.40, .122], [4.44, .122], [4.44, 0]], 18, gun);
+    v120Bore(M, K, 3.66, 0, BZ, .149);
+    L('x', [-.14, 0, 2.72], [[0, 0], [0, .12], [.86, .12], [.88, .13], [.94, .13], [.96, .08], [.96, 0]], 18, gun);                       // recuperator above (drawing: X −.12 … .80)
+    M.box(-.40, -.10, -.10, .10, 2.55, 2.66, gun);
+    L('x', [.59, 0, 2.03], [[0, 0], [0, .105], [.66, .105], [.70, .085], [.74, .04], [.74, 0]], 16, gun);                              // recoil brake below
+    M.box(TX - .20, .62, -.16, .16, TZr - .25, TZr + .05, hull);                                                                     // cradle
+    for (const x of [-.05, .45]) M.box(x, x + .06, -.17, .17, TZr - .02, TZr + .58, dark);                                          // cradle bands
+    M.box(.69, .99, -.21, .21, 2.15, 2.58, hull); M.box(.97, 1.00, -.17, .17, 2.19, 2.54, dark);                                   // armoured cradle housing
+    M.box(TX - .55, TX - .20, .21, .31, TZr + .10, TZr + .40, dark); M.box(TX - .555, TX - .545, .23, .29, TZr + .25, TZr + .34, glass);   // sight (left)
+    L('y', [TX - .35, .30, TZr - .05], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 16, dark); L('y', [TX - .15, -.30, TZr - .05], [[0, 0], [0, .13], [-.02, .13], [-.02, 0]], 16, dark);
+    M.box(TX - .30, TX + .30, -.50, .50, FZ, TZr - .25, hull);                                                                      // mount / top carriage on the floor
+    // travel lock: A-frame on the nose, clamp round the tube
+    for (const sy of [-1, 1]) v5Rod(M, [2.64, sy * .90, 1.12], [2.64, sy * .06, BZ - .17], .035, dark, 6);
+    v5Rod(M, [2.64, -.62, 1.70], [2.64, .62, 1.70], .025, dark, 6);
+    M.box(2.58, 2.70, -.19, .19, BZ - .19, BZ - .13, dark); for (const sy of [-1, 1]) M.box(2.58, 2.70, sy * .165 - .025, sy * .165 + .025, BZ - .19, BZ + .12, dark); M.box(2.58, 2.70, -.19, .19, BZ + .12, BZ + .16, dark); }
+  // ---- running gear: Pz IV double road wheels in four leaf-spring bogies, four return rollers, front sprocket, rear idler, track ----
+  const C1 = [2.50, .72], R1 = .40, C2 = [-2.56, .58], R2 = .36, WX = [1.82, 1.33, .80, .30, -.25, -.74, -1.32, -1.78], WZ = .29, RX = [1.64, .57, -.47, -1.46], RZ = .97;
+  const out = [];
+  v5Arc(out, C1, R1 + .03, Math.PI / 2, -1.85, 14);
+  out.push([2.05, 0], [-2.05, 0]);
+  v5Arc(out, C2, R2 + .05, -2.05, -Math.PI * 1.5, 12);
+  out.push([-1.70, 1.08], [1.90, 1.10]);
+  for (const sy of [-1, 1]) {
+    const ys = sy * YT, f = sy;
+    v5Track(M, out, ys - .20, ys + .20, .07, .12, trk, trkR);
+    for (let k = 0; k < 8; k++) p4Wheel(M, WX[k], ys, WZ, f, wheel, tyre, dark, L);
+    for (let k = 0; k < 8; k += 2) {
+      const xc = (WX[k] + WX[k + 1]) / 2;
+      M.box(xc - .16, xc + .16, sy > 0 ? 1.04 : -1.14, sy > 0 ? 1.14 : -1.04, .56, .74, dark);
+      M.box(xc - .13, xc + .13, sy * 1.15 - .015, sy * 1.15 + .015, .58, .72, wheel);
+      L('x', [xc - .25, sy * 1.13, .44], [[0, 0], [0, .06], [.50, .06], [.50, 0]], 10, dark);
+      M.box(xc - .25, xc + .25, sy > 0 ? 1.05 : -1.17, sy > 0 ? 1.17 : -1.05, .40, .47, dark);
+    }
+    for (let k = 0; k < 4; k++) {
+      const x = RX[k];
+      L('y', [x, sy * HW, RZ], [[0, 0], [0, .06], [.22 * sy, .06], [.22 * sy, .045]], 10, dark);
+      L('y', [x, ys, RZ], [[-.05 * f, 0], [-.05 * f, .105, tyre], [.05 * f, .105, tyre], [.05 * f, .08, wheel], [.07 * f, .075, wheel], [.07 * f, 0, wheel]], 18, tyre);
+    }
+    L('y', [C1[0], ys, C1[1]], [[-.12 * f, 0], [-.12 * f, .31, wheel], [-.10 * f, .335, wheel], [-.06 * f, .335, wheel], [-.06 * f, .30, dark], [.06 * f, .30, dark], [.06 * f, .335, wheel], [.10 * f, .335, wheel], [.12 * f, .31, wheel], [.12 * f, .17, wheel], [.15 * f, .156, wheel], [.15 * f, 0, wheel]], 28, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, C1[0], C1[1], k * Math.PI / 4 + .2, .16, .31, .07, .04, ys + .105 * f - .012, ys + .105 * f + .012, dark);
+    for (let k = 0; k < 20; k++) { const a = k * Math.PI / 10 + .05; pnRadial(M, C1[0], C1[1], a, .335, .43, .075, .05, ys - .11, ys + .11, wheel); }
+    L('y', [C1[0], ys + .15 * f, C1[1]], [[0, 0], [0, .085], [.03 * f, .085], [.03 * f, .04], [.05 * f, .04], [.05 * f, 0]], 14, dark);
+    L('y', [C2[0], ys, C2[1]], [[-.11 * f, 0], [-.11 * f, .295, wheel], [-.06 * f, .31, wheel], [.06 * f, .31, wheel], [.11 * f, .295, wheel], [.11 * f, .20, wheel], [.07 * f, .17, dark], [.07 * f, .09, dark], [.13 * f, .09, wheel], [.13 * f, 0, wheel]], 26, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, C2[0], C2[1], k * Math.PI / 4 + .1, .09, .295, .05, .03, ys + .09 * f - .01, ys + .09 * f + .01, dark);
+    L('y', [C2[0], ys + .13 * f, C2[1]], [[0, 0], [0, .09], [.03 * f, .09], [.03 * f, .05], [.05 * f, .05], [.05 * f, 0]], 14, dark);
+    extrudeXZ(M, [[-2.15, .95], [-2.48, .66], [-2.62, .50], [-2.26, .56]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);
+    extrudeXZ(M, [[2.45, 1.0], [2.72, .76], [2.62, .62], [2.34, .90]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);
+  }
+  return M;
+}
+
+function buildBergepanther(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const rack = M.mat([62, 58, 52], { shadow: false, noise: 1.2 }), grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([20, 26, 30], { spec: .8, shadow: false, noise: 0 });
+  const wood = M.mat([118, 90, 60], { spec: .03, noise: 1.4 }), innerM = M.mat([78, 81, 84], { spec: .03, noise: .8 }), canvas = M.mat([96, 92, 70], { spec: .03, noise: 1.2 }), chain = M.mat([58, 56, 54], { spec: .3, noise: .4 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const DZ = 1.90, SKT = 1.46;
+  const glZ = x => 1.0 + (3.20 - x) * .719;
+  // ---- hull ----
+  M.hex8([[-2.85, -.90, .52], [2.88, -.90, .52], [2.88, .90, .52], [-2.85, .90, .52],                       // lower tub between the tracks + sloped lower nose
+          [-2.95, -.90, 1.05], [3.20, -.90, 1.00], [3.20, .90, 1.00], [-2.95, .90, 1.05]], hull);
+  M.box(-2.92, 2.56, -1.50, 1.50, .96, SKT, hull);                                                         // sponson (no skirts on the Bergepanther)
+  loftXY(M, [[-2.95, -1.47], [2.56, -1.47], [2.56, 1.47], [-2.95, 1.47]], [[-2.95, -1.26], [1.94, -1.26], [1.94, 1.26], [-2.95, 1.26]], SKT, DZ, hull);   // superstructure: sloped sides, 36° upper front plate
+  { const q = [[3.20, -.88], [3.20, .88], [2.56, 1.47], [2.56, -1.47]];                                      // glacis (lower nose → upper front plate)
+    M.hex8(q.map(([x, y]) => [x, y, glZ(x) - .07]).concat(q.map(([x, y]) => [x, y, glZ(x) + .012])), hull); }
+  // rear: vertical lower plate, overhanging sloped rear plate, exhaust armour boxes with tail pipes
+  M.box(-3.00, -2.90, -1.50, 1.50, .55, SKT, hull);
+  M.box(-3.02, -3.00, -1.30, 1.30, .60, 1.40, dark);                                                    // rear-plate frame
+  extrudeXZ(M, [[-2.95, SKT], [-3.27, 1.77], [-3.29, DZ], [-2.90, DZ], [-2.90, SKT]], -1.34, 1.34, hull);
+  for (const sy of [-1, 1]) {
+    extrudeXZ(M, [[-3.04, 1.30], [-3.29, 1.23], [-3.55, 1.71], [-3.18, 1.71]], sy * .40 - .15, sy * .40 + .15, dark);
+    L('x', [-3.69, sy * .40, 1.77], [[0, 0], [0, .06], [.30, .06], [.30, 0]], 10, dark);
+    L('x', [-3.69, sy * .40, 1.77], [[0, 0], [0, .035], [.04, .035], [.04, 0]], 8, grille);
+    L('x', [-3.14, sy * 1.12, .98], [[0, 0], [0, .055], [.14, .055], [.14, 0]], 10, dark);                      // tow hooks
+    L('x', [-3.06, sy * 1.30, .74], [[0, 0], [0, .115], [.05, .115], [.05, .07], [.08, .07], [.08, 0]], 14, dark);   // idler adjuster covers
+  }
+  // front mudguards (curved nose, flat top at Z 1.49) with ribbed cover strips
+  const fend = [[3.44, .90], [3.40, 1.12], [3.29, 1.31], [3.14, 1.42], [2.99, 1.48], [2.56, 1.49], [2.56, .90]];
+  extrudeXZ(M, fend, .86, 1.60, hull); extrudeXZ(M, fend, -1.60, -.86, hull);
+  for (const sy of [-1, 1]) {
+    for (const yy of [1.03, 1.22, 1.41]) M.box(2.62, 3.02, sy > 0 ? yy - .015 : -yy - .015, sy > 0 ? yy + .015 : -yy + .015, 1.49, 1.515, dark);
+    L('z', [2.40, sy * 1.17, 1.56], [[0, 0], [0, .075], [.07, .075], [.07, .04], [.09, .04], [.09, 0]], 10, dark);   // lifting / towing eyes on the hull-front corners
+  }
+  // ---- front deck: hatches, driver's vision port, bow MG ----
+  for (const sy of [-1, 1]) {
+    pnOct(M, 1.36, sy * .58, .25, .36, .10, DZ, DZ + .035, dark);
+    pnOct(M, 1.36, sy * .58, .21, .31, .09, DZ + .035, DZ + .06, hull);
+    M.box(1.28, 1.44, sy * .58 - .03, sy * .58 + .03, DZ + .06, DZ + .075, dark);
+  }
+  { const xa = 2.18, xb = 2.42, ya = .26, yb = .66, zt = 1.78;                                                // driver's vision port housing on the glacis
+    M.hex8([[xb, ya, glZ(xb) - .03], [xb, yb, glZ(xb) - .03], [xa, yb, glZ(xa) - .03], [xa, ya, glZ(xa) - .03], [xb - .02, ya, zt], [xb - .02, yb, zt], [xa + .02, yb, zt], [xa + .02, ya, zt]], hull);
+    M.box(xb - .03, xb - .005, .30, .62, 1.66, 1.71, glass); }
+  L('x', [2.48, -.42, glZ(2.48) + .06], [[-.10, 0], [-.10, .09], [-.03, .125], [.05, .125], [.09, .09], [.10, .035], [.34, .025], [.34, 0]], 16, hull);   // bow MG ball + barrel
+  // ---- engine deck: 4 louvred intakes, 2 fan covers, filler plate, exhaust pots ----
+  for (const sy of [-1, 1]) {
+    for (const [x0, x1] of [[-3.26, -2.85], [-1.79, -1.38]]) {
+      const ya = sy > 0 ? .57 : -1.27, yb = sy > 0 ? 1.27 : -.57;
+      M.box(x0, x1, ya, yb, DZ, DZ + .02, hull);
+      M.box(x0 + .02, x1 - .02, ya + .02, yb - .02, DZ + .02, DZ + .045, grille);
+      for (let k = 0; k < 4; k++) { const xx = x0 + .05 + k * .1; M.box(xx, xx + .025, ya + .02, yb - .02, DZ + .045, DZ + .062, dark); }
+    }
+    L('z', [-2.32, sy * .87, DZ], [[0, 0], [0, .35], [.07, .35], [.07, .31], [.03, .31], [.03, 0]], 28, hull);   // fan cover ring
+    L('z', [-2.32, sy * .87, DZ + .02], [[0, 0], [0, .31], [.012, .31], [.012, 0]], 28, grille);
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + .2; M.rectZ(-2.32 + .21 * Math.cos(a), sy * .87 + .21 * Math.sin(a), a, .22, .028, DZ + .03, DZ + .06, hull); }
+    L('z', [-2.32, sy * .87, DZ + .03], [[0, 0], [0, .12], [.04, .12], [.05, .08], [.05, 0]], 14, hull);        // fan hub
+    // exhaust pots on the rear deck
+    L('z', [-2.88, sy * .29, DZ], [[0, 0], [0, .14], [.03, .14], [.03, .075], [.26, .075], [.28, .06], [.28, 0]], 14, dark);
+  }
+  pnOct(M, -2.10, 0, .52, .39, .10, DZ, DZ + .022, dark);                                                      // raised filler plate between the fans
+  for (const sy of [-1, 1]) L('z', [-2.21, sy * .185, DZ + .022], [[0, 0], [0, .165], [.035, .165], [.035, .125], [.06, .125], [.06, 0]], 18, hull);   // coolant / oil filler caps
+  L('z', [-2.79, 0, DZ], [[0, 0], [0, .13], [.02, .13], [.02, .06], [.04, .06], [.04, 0]], 14, dark);        // starter-crank cover
+  // ---- hull sides: spare track links in holders, tow cable, tool clamps ----
+  for (const sy of [-1, 1]) {
+    for (const [x0, x1] of [[1.72, 2.30], [-.02, 1.02]]) { pnSlopeRow(M, sy, x0, x1, 1.72, 1.92, .03, dark);
+      for (let r = 0; Math.round((x1 - x0) / .27) > r; r++) { const xs = x0 + .02 + r * .27; pnSlopeRow(M, sy, xs, xs + .23, 1.74, 1.90, .08, rack); pnSlopeRow(M, sy, xs + .07, xs + .16, 1.78, 1.86, .10, dark); } }
+    pnSlopeRow(M, sy, -2.80, 1.60, 1.55, 1.58, .05, dark);
+    for (const px of [-2.45, -1.40, -.35, .70]) pnSlopeRow(M, sy, px - .03, px + .03, 1.50, 1.64, .07, dark);
+    for (const px of [-2.55, -1.85, -.95, .15, 1.15]) M.box(px - .03, px + .03, sy > 0 ? 1.50 : -1.52, sy > 0 ? 1.52 : -1.50, 1.12, 1.30, dark);   // bolt pairs on the sponson side
+    // front-fender stowage bins
+    M.box(2.62, 3.30, sy > 0 ? 1.02 : -1.60, sy > 0 ? 1.60 : -1.02, 1.49, 1.72, hull); M.box(2.60, 3.32, sy > 0 ? 1.00 : -1.62, sy > 0 ? 1.62 : -1.00, 1.72, 1.745, dark);
+  }
+  // ---- recovery compartment: steel box, wooden plank sides, grating over the winch, crew seats ----
+  const BX0 = 1.55, BX1 = -1.55, BY = 1.28, BZ = 2.47, PX0 = .98, PX1 = -1.45, PZ = 2.95, T = .02;
+  for (const sy of [-1, 1]) { M.box(BX1, BX0, sy > 0 ? BY - T : -BY, sy > 0 ? BY : -BY + T, DZ, BZ, hull); M.box(BX1 + .02, BX0 - .02, sy > 0 ? BY - T - .004 : -BY + T, sy > 0 ? BY - T : -BY + T + .004, DZ + .01, BZ - .01, innerM); }
+  M.box(BX0 - T, BX0, -BY, BY, DZ, BZ, hull); M.box(BX1, BX1 + T, -BY, BY, DZ, BZ, hull);
+  M.box(BX1 + T, BX0 - T, -BY + T, BY - T, DZ, DZ + .015, innerM);
+  for (const [xx, yy] of [[BX0, BY], [BX0, -BY], [BX1, BY], [BX1, -BY]]) M.box(xx - .035, xx + .035, yy - .035, yy + .035, DZ, BZ + .02, dark);   // corner angles
+  for (let k = 0; k < 9; k++) { const xx = BX1 + .15 + k * .36; for (const sy of [-1, 1]) M.box(xx - .01, xx + .01, sy * BY - .012, sy * BY + .012, BZ - .06, BZ - .04, dark); }   // rivets
+  // wooden plank sides (sides up): 4 boards per side between steel uprights, front & rear boards
+  const board = (x0, x1, y0, y1, z0, z1) => M.box(x0, x1, y0, y1, z0, z1, wood);
+  for (let b = 0; b < 4; b++) { const z0 = BZ + .02 + b * .118, z1 = z0 + .108;
+    for (const sy of [-1, 1]) board(PX1, PX0, sy > 0 ? BY - .055 : -BY, sy > 0 ? BY : -BY + .055, z0, z1);
+    board(PX0 - .055, PX0, -BY + .055, BY - .055, z0, z1); board(PX1, PX1 + .055, -BY + .055, BY - .055, z0, z1); }
+  for (const xx of [PX0 - .02, -.24, PX1 + .02]) for (const sy of [-1, 1]) M.box(xx - .025, xx + .025, sy > 0 ? BY - .005 : -BY - .03, sy > 0 ? BY + .03 : -BY + .005, BZ - .30, PZ + .02, dark);   // steel uprights
+  for (const yy of [-.42, .42]) M.box(PX0 - .07, PX0 + .005, yy - .025, yy + .025, BZ - .02, PZ + .02, dark);
+  M.box(PX1 + .08, PX0 - .08, -BY + .08, BY - .08, DZ + .015, DZ + .18, wood);                                            // stacked planks on the floor
+  for (let k = 0; k < 9; k++) { const yy = -BY + .14 + k * .29; M.box(PX1 + .08, PX0 - .08, yy - .005, yy + .005, DZ + .18, DZ + .19, dark); }
+  M.box(PX0, BX0 - .02, -1.06, 1.12, DZ + .44, DZ + .46, dark); M.box(PX0 + .02, BX0 - .04, -1.04, 1.10, DZ + .46, DZ + .47, grille);   // grating over the winch
+  for (let k = 0; k < 6; k++) { const xx = PX0 + .06 + k * .09; M.box(xx - .006, xx + .006, -1.04, 1.10, DZ + .46, DZ + .475, dark); }
+  M.box(-1.30, -.30, -.40, .40, DZ + .19, DZ + .42, canvas);                                                                 // tarpaulin roll
+  // ---- 2 cm KwK 38 on a pedestal with a folded shield, front deck ----
+  { const gx = 2.55, gz = 2.45;
+    L('z', [gx, 0, glZ(gx) - .02], [[0, 0], [0, .16], [.10, .14], [gz - glZ(gx) - .06, .10], [gz - glZ(gx) - .06, 0]], 14, dark);
+    const sh = (y0, y1, xa, xb) => v5Slab(M, [[xa, y0, 2.12], [xb, y1, 2.12], [xb - .10, y1, 2.62], [xa - .10, y0, 2.62]], [-.012, 0, 0], hull);
+    sh(-.18, .18, 2.82, 2.82); for (const sy of [-1, 1]) sh(sy * .18, sy * .52, 2.82, 2.42);
+    M.box(gx - .25, gx + .25, -.08, .08, gz - .07, gz + .07, gun); M.box(gx - .10, gx + .05, .08, .20, gz - .14, gz + .02, dark);   // receiver + magazine
+    L('x', [gx + .25, 0, gz], [[0, 0], [0, .035], [.22, .035], [.22, .025], [1.20, .022], [1.24, .03], [1.30, .03], [1.30, 0]], 12, gun);
+    M.box(gx - .05, gx + .08, -.20, -.10, gz + .04, gz + .14, dark); }                                                   // sight
+  L('z', [1.10, -1.10, DZ], [[0, 0], [0, .03], [.40, .03], [.40, 0]], 8, dark); L('x', [1.10, -1.10, 2.36], [[0, 0], [0, .025], [.55, .022], [.55, 0]], 8, gun);   // MG 34 on a post
+  // ---- A-frame jib crane on the left rear corner: mast, jib, chain, hook block, back stays ----
+  { const mx = -1.60, my = 1.42, mzt = 4.35, tip = [1.62, .20, 3.62], base = [mx, my, 2.50];
+    v5Rod(M, [mx, my, DZ], [mx, my, mzt], .055, dark, 8); M.box(mx - .10, mx + .10, my - .10, my + .10, DZ, DZ + .16, dark);
+    M.box(mx - .14, mx + .14, 1.18, my + .10, DZ - .02, DZ + .04, dark); extrudeXZ(M, [[mx - .12, DZ - .02], [mx + .12, DZ - .02], [mx + .04, 1.60], [mx - .04, 1.60]], my - .02, my + .04, dark);   // mast foot bracket on the hull side
+    v5Rod(M, [mx, my, 1.62], [mx, 1.30, 1.62], .03, dark, 4);
+    v5Rod(M, [mx - .08, my, DZ + .05], [mx - .08, my, mzt - .08], .03, dark, 6);
+    v5Rod(M, base, tip, .05, dark, 8); v5Rod(M, [mx, my - .14, 2.40], [tip[0] - .03, tip[1] - .10, tip[2] - .02], .035, dark, 6);   // jib (twin tubes)
+    v5Rod(M, [mx, my, mzt - .05], [tip[0], tip[1], tip[2]], .014, chain, 5); const nl = 18; for (let k = 0; k < nl; k++) { const t0 = k / nl, t1 = (k + .8) / nl, a = [mx + (tip[0] - mx) * t0, my + (tip[1] - my) * t0, mzt - .05 + (tip[2] - mzt + .05) * t0], b = [mx + (tip[0] - mx) * t1, my + (tip[1] - my) * t1, mzt - .05 + (tip[2] - mzt + .05) * t1]; v5Rod(M, a, b, .028, chain, 6); }
+    v5Rod(M, [tip[0], tip[1], tip[2]], [tip[0], tip[1], 2.75], .012, chain, 5);                                          // hook rope + block + hook
+    L('z', [tip[0], tip[1], 2.95], [[0, 0], [0, .07], [.20, .07], [.20, 0]], 10, dark); L('z', [tip[0], tip[1], 2.68], [[0, 0], [0, .03], [.14, .05], [.27, .03], [.27, 0]], 10, chain);
+    v5Rod(M, [mx, my, mzt - .05], [-3.05, 1.15, DZ + .04], .015, chain, 5); v5Rod(M, [mx, my, mzt - .05], [-3.05, .60, DZ + .04], .015, chain, 5);   // back stays
+    for (const yy of [1.15, .60]) { M.box(-3.10, -3.00, yy - .04, yy + .04, DZ, DZ + .05, dark); }
+    L('z', [mx, my, mzt], [[0, 0], [0, .07], [.06, .07], [.06, 0]], 10, dark); }
+  // ---- rear: spade mounts, lowered earth spade (two arms + V-shaped blade), tow coupling ----
+  { const sz = (x) => .88 - (-3.05 - x) * .07;
+    for (const sy of [-1, 1]) {
+      extrudeXZ(M, [[-2.95, 1.10], [-3.20, 1.18], [-3.25, .62], [-3.00, .55]], sy * .95 - .07, sy * .95 + .07, dark);    // hinge bracket
+      v5Rod(M, [-3.10, sy * .95, .90], [-4.48, sy * .82, .72], .07, dark, 8);                                             // spade arm
+      v5Rod(M, [-3.10, sy * .95, .90], [-3.60, sy * .30, .82], .045, dark, 6);
+      L('z', [-3.08, sy * .95, DZ], [[0, 0], [0, .05], [.40, .05], [.40, 0]], 8, dark); M.box(-3.14, -3.02, sy * .95 - .07, sy * .95 + .07, DZ, DZ + .03, dark);   // travel-lock post on the rear deck
+    }
+    // blade: lower plate digging down to the ground, upper plate leaning back up
+    v5Slab(M, [[-4.45, -1.30, .80], [-4.45, 1.30, .80], [-5.10, 1.30, .02], [-5.10, -1.30, .02]], [-.03, 0, .02], hull);
+    v5Slab(M, [[-4.45, -1.30, .80], [-4.45, 1.30, .80], [-5.00, 1.30, 1.42], [-5.00, -1.30, 1.42]], [-.03, 0, -.02], hull);
+    for (const yy of [-.95, -.32, .32, .95]) v5Slab(M, [[-4.45, yy - .02, .80], [-4.85, yy - .02, .40], [-4.80, yy - .02, 1.12]], [0, .04, 0], dark);   // stiffener ribs
+    L('y', [-4.45, -1.30, .80], [[0, 0], [0, .06], [2.60, .06], [2.60, 0]], 10, dark);
+    L('x', [-3.00, 0, .70], [[0, 0], [0, .10], [-.12, .10], [-.12, .05], [-.30, .05], [-.30, 0]], 12, dark); }
+  // ---- tracks & running gear ----
+  const C1 = [2.82, .86], R1 = .50, C2 = [-2.51, .74], R2 = .42, pts = [];
+  const arc = (c, r, a0, a1, n) => { for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); } };
+  arc(C1, R1, Math.PI / 2, -1.12, 14);                    // sprocket: over the top and the front
+  pts.push([2.24, .03], [-2.10, .03]);                     // inclined run to the ground, flat ground run
+  arc(C2, R2, -Math.PI * .44, -Math.PI * 1.5, 12);        // idler: up around the rear
+  pts.push([-.20, 1.18], [2.00, 1.30]);                    // top run (hidden behind the skirts)
+  const n = pts.length, cen = [(C1[0] + C2[0]) / 2, .62], thick = .10, outer = pts, inner = pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    let nx = -tz, nz = tx; if (nx * (cen[0] - p[0]) + nz * (cen[1] - p[1]) < 0) { nx = -nx; nz = -nz; } return [p[0] + nx * thick, p[1] + nz * thick];
+  });
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .96 : -1.63, yb = sy > 0 ? 1.63 : -.96, f = sy > 0 ? 1 : -1;
+    M.belt(outer, inner, ya, yb, trk);
+    for (let i = 0; i < n; i++) {                       // link ridges along the outer surface
+      const a = outer[i], b = outer[(i + 1) % n], seg = Math.hypot(b[0] - a[0], b[1] - a[1]); if (seg < 1e-6) continue;
+      let nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg; if (nx * ((a[0] + b[0]) / 2 - cen[0]) + nz * ((a[1] + b[1]) / 2 - cen[1]) < 0) { nx = -nx; nz = -nz; }
+      const cnt = Math.max(1, Math.round(seg / .15)), h = .035;
+      for (let q = 0; q < cnt; q++) {
+        const t0 = (q + .15) / cnt, t1 = (q + .62) / cnt, p0 = [a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], p1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1];
+        M.hex8([[p0[0], ya, p0[1]], [p1[0], ya, p1[1]], [p1[0], yb, p1[1]], [p0[0], yb, p0[1]], [p0[0] + nx * h, ya, p0[1] + nz * h], [p1[0] + nx * h, ya, p1[1] + nz * h], [p1[0] + nx * h, yb, p1[1] + nz * h], [p0[0] + nx * h, yb, p0[1] + nz * h]], trkR);
+      }
+    }
+    M.box(-2.25, 2.20, ya, yb, .02, .24, trk);
+    // 8 interleaved road-wheel stations, 0.565 m pitch: odd stations carry the outer wheel row, even stations the inner row
+    const RW = .40, WZ = .535;
+    for (let k = 0; k < 8; k++) {
+      const x = 2.05 - .565 * k, yc = sy * (k % 2 === 1 ? 1.40 : 1.20);
+      L('y', [x, yc, WZ], [[-.07 * f, 0], [-.07 * f, RW, wheel], [.04 * f, RW, tyre], [.04 * f, RW - .08, tyre], [.06 * f, RW - .09, wheel], [.035 * f, .22, wheel], [.035 * f, .10, wheel], [.075 * f, .10, wheel], [.075 * f, 0, wheel]], 24, wheel);
+      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .075 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.016 * f, .017], [.016 * f, 0]], 6, dark); }   // hub bolt ring
+      L('y', [x, yc + .075 * f, WZ], [[0, 0], [0, .06], [.02 * f, .06], [.02 * f, 0]], 10, dark);   // hub cap
+    }
+    // drive sprocket (front): disc, 10 lightening holes, 16 teeth, hub cap
+    L('y', [C1[0], sy * 1.30, C1[1]], [[-.08 * f, 0], [-.08 * f, .43, wheel], [.05 * f, .43, wheel], [.05 * f, .37, dark], [.07 * f, .37, wheel], [.07 * f, .15, wheel], [.10 * f, .15, wheel], [.10 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; L('y', [C1[0] + .27 * Math.cos(a), sy * 1.30 + .06 * f, C1[1] + .27 * Math.sin(a)], [[0, 0], [0, .055], [.015 * f, .055], [.015 * f, 0]], 8, dark); }
+    for (let k = 0; k < 16; k++) pnRadial(M, C1[0], C1[1], k * Math.PI / 8 + .1, .40, .50, .10, .06, sy * 1.30 - .08, sy * 1.30 + .08, wheel);
+    L('y', [C1[0], sy * 1.30 + .10 * f, C1[1]], [[0, 0], [0, .10], [.03 * f, .10], [.03 * f, .05], [.05 * f, .05], [.05 * f, 0]], 14, dark);
+    // idler (rear) with hub cap
+    L('y', [C2[0], sy * 1.30, C2[1]], [[-.08 * f, 0], [-.08 * f, .34, wheel], [.04 * f, .34, wheel], [.04 * f, .28, dark], [.06 * f, .28, wheel], [.06 * f, .10, wheel], [.09 * f, .10, wheel], [.09 * f, 0, wheel]], 22, wheel);
+    L('y', [C2[0], sy * 1.30 + .09 * f, C2[1]], [[0, 0], [0, .12], [.025 * f, .12], [.025 * f, .06], [.05 * f, .06], [.05 * f, 0]], 14, dark);
+  }
+  return M;
+}
+
+function v5StAt(T, x) {
+  if (x >= T[0][0]) return T[0][1]; for (let i = 0; i + 1 < T.length; i++) if (x >= T[i + 1][0]) { const t = (x - T[i][0]) / (T[i + 1][0] - T[i][0]); return T[i][1].map((a, k) => a + (T[i + 1][1][k] - a) * t); }
+  return T[T.length - 1][1];
+}
+function buildSdKfz251(paint) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 });
+  const inner = M.mat([84, 87, 90], { spec: .03, noise: .8 }), wood = M.mat([112, 84, 56], { spec: .03, noise: 1.3 }), seat = M.mat([70, 62, 52], { spec: .03, noise: 1.0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const TZ = 1.82, TR = .68, WZ0 = 1.0, WW = .98;                                  // rim height / half-width, waist height / half-width
+
+  // ---- closed front body: radiator nose, hood, driver's plate (stations [zb, bb, zw, w, zr, r]) ----
+  const F = [
+    [2.88, [.45, .40, .97, .50, 1.26, .30]],
+    [2.54, [.47, .45, .99, .62, 1.32, .33]],
+    [1.65, [.50, .55, 1.00, .80, 1.44, .42]],
+    [.82, [.50, .58, 1.00, .95, 1.60, .55]],
+    [.61, [.50, .60, 1.00, WW, TZ, TR]]];
+  v5Loft(M, F.map(([x, p]) => [x, v5Hex(...p)]), hull);
+  // ---- troop compartment: lower hull closed up to the floor, leaning upper side walls, rear wedge walls (open top) ----
+  const lowerSec = (zb, bb, zw, w) => [[-bb, zb], [-w, zw], [w, zw], [bb, zb]];
+  v5Loft(M, [[.62, lowerSec(.50, .60, WZ0, WW)], [-2.45, lowerSec(.55, .60, WZ0, WW)], [-2.88, lowerSec(1.30, .45, 1.40, .51)]], hull);
+  for (const sy of [-1, 1]) {
+    v5Slab(M, [[.61, sy * WW, WZ0], [-2.45, sy * WW, WZ0], [-2.55, sy * TR, TZ], [.61, sy * TR, TZ]], [0, -sy * .022, -.008], hull);                       // upper side plate
+    v5Slab(M, [[.61, sy * (WW - .03), WZ0 + .02], [-2.45, sy * (WW - .03), WZ0 + .02], [-2.54, sy * (TR - .025), TZ - .01], [.61, sy * (TR - .025), TZ - .01]], [0, -sy * .004, 0], inner);
+    v5Slab(M, [[-2.45, sy * WW, WZ0], [-2.88, sy * .51, 1.40], [-2.88, sy * .45, 1.44], [-2.55, sy * TR, TZ]], [sy * .01 * 0 + .015, -sy * .012, 0], hull);   // rear corner plate
+  }
+  v5Slab(M, [[-2.55, -TR, TZ], [-2.55, TR, TZ], [-2.88, .45, 1.44], [-2.88, -.45, 1.44]], [.02, 0, 0], hull);                                                 // upper rear plate (doors)
+  M.box(-2.50, .55, -.92, .92, WZ0, WZ0 + .02, inner);                                                                                                        // floor
+  for (const sy of [-1, 1]) {                                                                                                                                 // benches, backrests, rifle racks
+    M.box(-2.30, -.30, sy > 0 ? .50 : -.88, sy > 0 ? .88 : -.50, WZ0 + .02, WZ0 + .40, seat);
+    M.box(-2.30, -.30, sy > 0 ? .80 : -.86, sy > 0 ? .86 : -.80, WZ0 + .40, WZ0 + .62, seat);
+    for (let k = 0; k < 4; k++) M.box(-2.10 + k * .48, -2.06 + k * .48, sy > 0 ? .70 : -.80, sy > 0 ? .80 : -.70, WZ0 + .45, WZ0 + .68, wood);
+    M.box(.10, .48, sy > 0 ? .12 : -.52, sy > 0 ? .52 : -.12, WZ0 + .02, WZ0 + .30, seat); M.box(.06, .12, sy > 0 ? .12 : -.52, sy > 0 ? .52 : -.12, WZ0 + .30, WZ0 + .62, seat);   // driver / commander seats
+  }
+  M.box(.50, .62, -.60, .60, WZ0 + .30, WZ0 + .55, dark);                                                                                                      // dashboard
+  // ---- driver's plate: two visors ; side visors ; hood top hatches, side louvres ; radiator grille, headlights, Notek, tow hooks ----
+  const dp = z => .82 - (z - 1.60) / .22 * .21;
+  for (const yc of [-.33, .33]) { M.hex8([[dp(1.58) + .002, yc - .17, 1.58], [dp(1.58) + .002, yc + .17, 1.58], [dp(1.70) + .002, yc + .17, 1.70], [dp(1.70) + .002, yc - .17, 1.70],
+                                          [dp(1.58) + .045, yc - .17, 1.58], [dp(1.58) + .045, yc + .17, 1.58], [dp(1.70) + .045, yc + .17, 1.70], [dp(1.70) + .045, yc - .17, 1.70]], dark);
+    M.hex8([[dp(1.625) + .04, yc - .12, 1.625], [dp(1.625) + .04, yc + .12, 1.625], [dp(1.645) + .04, yc + .12, 1.645], [dp(1.645) + .04, yc - .12, 1.645],
+            [dp(1.625) + .055, yc - .12, 1.625], [dp(1.625) + .055, yc + .12, 1.625], [dp(1.645) + .055, yc + .12, 1.645], [dp(1.645) + .055, yc - .12, 1.645]], black); }
+  for (const sy of [-1, 1]) {
+    const p = (x, z) => { const t = (z - WZ0) / (TZ - WZ0); return [x, sy * (WW + (TR - WW) * t + .02), z]; };
+    v5FacePlate(M, [p(.55, 1.58), p(.20, 1.58), p(.20, 1.70), p(.55, 1.70)], .02, [0, 0, 1.3], dark);
+    v5FacePlate(M, [p(.50, 1.625), p(.25, 1.625), p(.25, 1.645), p(.50, 1.645)], .03, [0, 0, 1.3], black);
+  }
+  const hz = x => 1.26 + (2.88 - x) / 2.06 * .29, hw = x => .30 + (2.88 - x) / 2.06 * .25;
+  for (const [x0, x1] of [[2.40, 1.75], [1.70, 1.05]]) { const w0 = hw(x0) - .04, w1 = hw(x1) - .04;
+    M.hex8([[x0, -w0, hz(x0)], [x1, -w1, hz(x1)], [x1, w1, hz(x1)], [x0, w0, hz(x0)], [x0, -w0, hz(x0) + .02], [x1, -w1, hz(x1) + .02], [x1, w1, hz(x1) + .02], [x0, w0, hz(x0) + .02]], hull);
+    M.box((x0 + x1) / 2 - .02, (x0 + x1) / 2 + .02, -.05, .05, hz((x0 + x1) / 2) + .02, hz((x0 + x1) / 2) + .05, dark); }
+  L('z', [2.10, -.15, hz(2.10) + .02], [[0, 0], [0, .05], [.02, .05], [.02, 0]], 12, dark);
+  for (const sy of [-1, 1]) {                                                                                                                                 // hood side louvres
+    const sp = (x, f) => { const st = v5StAt(F, x); return [x, sy * (st[3] + (st[5] - st[3]) * f), st[2] + (st[4] - st[2]) * f]; };
+    v5FacePlate(M, [sp(2.30, .25), sp(1.30, .25), sp(1.30, .70), sp(2.30, .70)], .015, [1.8, 0, .9], dark);
+    for (let k = 0; k < 7; k++) { const xx = 2.24 - k * .14; v5FacePlate(M, [sp(xx, .30), sp(xx - .06, .30), sp(xx - .06, .65), sp(xx, .65)], .03, [1.8, 0, .9], grille); }
+  }
+  M.hex8([[2.89, -.44, .62], [2.89, .44, .62], [2.89, .30, 1.20], [2.89, -.30, 1.20], [2.91, -.44, .62], [2.91, .44, .62], [2.91, .30, 1.20], [2.91, -.30, 1.20]], dark);   // radiator armour flaps
+  for (let k = 0; k < 5; k++) M.box(2.905, 2.93, -.36, .36, .72 + k * .10, .75 + k * .10, hull);
+  for (const sy of [-1, 1]) {
+    L('x', [2.70, sy * .55, 1.15], [[0, 0], [0, .08], [.05, .10], [.16, .10], [.18, .085], [.18, 0]], 16, dark);
+    L('x', [2.88, sy * .55, 1.15], [[0, 0], [0, .085], [.008, .082], [.008, 0]], 16, glass);
+    M.box(2.70, 2.80, sy * .55 - .02, sy * .55 + .02, .98, 1.06, dark);
+    L('y', [2.95, sy * .30 - .04, .60], [[0, 0], [0, .04], [.08, .04], [.08, 0]], 10, dark);                                                                // tow hooks
+    M.box(2.86, 2.96, sy * .30 - .05, sy * .30 + .05, .55, .66, dark);
+  }
+  L('z', [2.55, .62, 1.00], [[0, 0], [0, .02], [.20, .02], [.20, 0]], 6, dark); L('x', [2.50, .62, 1.24], [[0, 0], [0, .05], [.10, .05], [.10, 0]], 10, dark);   // Notek on the left
+  L('y', [2.92, -.60, .70], [[0, 0], [0, .035], [1.20, .035], [1.20, 0]], 10, dark);                                                                          // front bumper
+  // ---- front mudguards, track guards, side lockers ----
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .55 : -1.0, yb = sy > 0 ? 1.0 : -.55;
+    M.hex8([[2.86, ya, .78], [2.70, ya, 1.00], [2.70, yb, 1.00], [2.86, yb, .78], [2.86, ya, .76], [2.70, ya, .98], [2.70, yb, .98], [2.86, yb, .76]], hull);
+    M.box(1.95, 2.70, ya, yb, .98, 1.00, hull);
+    M.hex8([[1.95, ya, 1.00], [1.80, ya, .80], [1.80, yb, .80], [1.95, yb, 1.00], [1.93, ya, 1.00], [1.78, ya, .80], [1.78, yb, .80], [1.93, yb, 1.00]], hull);
+    M.box(1.80, 2.86, sy > 0 ? .98 : -1.0, sy > 0 ? 1.0 : -.98, .80, 1.00, hull);                                                                           // outer valance
+    M.box(-2.45, 1.70, sy > 0 ? .60 : -1.0, sy > 0 ? 1.0 : -.60, .905, .93, hull);                                                                          // track guard
+    M.box(-2.45, 1.70, sy > 0 ? .985 : -1.0, sy > 0 ? 1.0 : -.985, .84, .93, hull);
+    for (const [xa, xb] of [[-.13, -.80], [-.82, -1.50], [-1.52, -2.20]]) {                                                                                  // three side lockers
+      const t = (1.25 - WZ0) / (TZ - WZ0), yin = WW + (TR - WW) * t - .02;
+      M.box(xb, xa, sy > 0 ? Math.min(yin, .90) : -1.0, sy > 0 ? 1.0 : -Math.min(yin, .90), .93, 1.25, hull);
+      M.box(xb + .02, xa - .02, sy > 0 ? 1.0 : -1.008, sy > 0 ? 1.008 : -1.0, .97, 1.21, dark);
+      for (const xx of [xa - .10, xb + .10]) M.box(xx - .02, xx + .02, sy > 0 ? 1.0 : -1.02, sy > 0 ? 1.02 : -1.0, 1.15, 1.22, dark);
+    }
+    M.box(-.30, .30, sy > 0 ? .95 : -1.0, sy > 0 ? 1.0 : -.95, .93, 1.02, wood);                                                                            // pick / shovel
+  }
+  // ---- MG 34 with shield at the front of the compartment, rear MG 34 on its AA mount, rear door handles ----
+  M.hex8([[.59, -.42, TZ - .03], [.59, .42, TZ - .03], [.57, .42, 2.22], [.57, -.42, 2.22], [.61, -.42, TZ - .03], [.61, .42, TZ - .03], [.59, .42, 2.22], [.59, -.42, 2.22]], hull);   // MG shield on the front rim
+  M.box(.52, .62, -.05, .05, TZ - .06, TZ + .02, dark);
+  L('x', [.40, 0, 2.02], [[0, 0], [0, .03], [.25, .03], [.25, .022], [.72, .022], [.72, .012], [.84, .012], [.86, .02], [.88, 0]], 10, gun);
+  M.box(.25, .58, -.03, .04, 1.98, 2.06, gun); M.box(.54, .58, -.03, .03, TZ, 1.98, dark); L('y', [.38, .04, 2.00], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 12, dark);
+  L('z', [-2.56, 0, TZ - .04], [[0, 0], [0, .025], [.26, .025], [.26, 0]], 8, dark); M.box(-2.62, -2.50, -.06, .06, TZ - .06, TZ, dark);
+  L('x', [-2.55, 0, 2.08], [[0, 0], [0, .025], [.22, .025], [.22, .02], [.52, .02], [.52, 0]], 10, gun); M.box(-2.70, -2.42, -.03, .04, 2.03, 2.11, gun);
+  for (const yy of [-.10, .10]) L('x', [-2.80, yy, 1.58], [[0, 0], [0, .02], [-.06, .02], [-.06, 0]], 6, dark);
+  M.box(-2.86, -2.80, -.012, .012, 1.42, 1.72, dark);
+  for (const sy of [-1, 1]) L('x', [-2.70, sy * .60, 1.30], [[0, 0], [0, .04], [-.05, .04], [-.05, 0]], 10, M.mat([120, 40, 34], { shadow: false }));
+  // ---- running gear: steered front wheels, front sprocket, interleaved road wheels, rear idler, track ----
+  const YT = .74;
+  for (const sy of [-1, 1]) { v5Tyre(M, 2.39, sy * .75, .44, .44, .20, sy, tyre, wheel, dark, 24); L('y', [2.39, sy * .30, .44], [[0, 0], [0, .05], [sy * .35, .05], [sy * .35, 0]], 10, dark); }
+  M.box(2.15, 2.62, -.30, .30, .38, .50, dark);                                                                                                               // front axle leaf spring / beam
+  const S1 = [1.20, .49], R1 = .28, S2 = [-1.73, .46], R2 = .29;
+  const out = [];
+  v5Arc(out, S1, R1 + .02, Math.PI / 2, -1.75, 12);
+  out.push([.90, 0], [-1.50, 0]);
+  v5Arc(out, S2, R2 + .04, -1.95, -Math.PI * 1.5, 12);
+  out.push([.20, .78]);
+  for (const sy of [-1, 1]) {
+    const yc = sy * YT, f = sy, ya = sy > 0 ? YT - .14 : -YT - .14, yb = sy > 0 ? YT + .14 : -YT + .14;
+    v5Track(M, out, ya, yb, .055, .10, trk, trkR, false);
+    for (const [xs, dy] of [[[.18, -.54, -1.28], .06], [[.55, -.19, -.93], -.06]]) for (const x of xs) {
+      const y = yc + sy * dy;
+      L('y', [x, y, .34], [[-.05 * f, 0], [-.05 * f, .25, wheel], [-.05 * f, .26, tyre], [-.04 * f, .28, tyre], [.04 * f, .28, tyre], [.05 * f, .26, tyre], [.05 * f, .25, wheel], [.05 * f, 0, wheel]], 22, tyre);
+      if (dy > 0) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; L('y', [x + .16 * Math.cos(a), y + .05 * f, .34 + .16 * Math.sin(a)], [[0, 0], [0, .035], [.006 * f, .035], [.006 * f, 0]], 8, dark); }
+        L('y', [x, y + .05 * f, .34], [[0, 0], [0, .06], [.02 * f, .05], [.02 * f, 0]], 10, dark); }
+    }
+    for (const x of [.36, -.36, -1.10]) M.box(x - .20, x + .20, sy > 0 ? .55 : -.62, sy > 0 ? .62 : -.55, .38, .62, dark);                                   // torsion-bar arm housings
+    L('y', [S1[0], yc, S1[1]], [[-.12 * f, 0], [-.12 * f, .24, wheel], [-.06 * f, .24, wheel], [-.06 * f, .18, dark], [.06 * f, .18, dark], [.06 * f, .24, wheel], [.12 * f, .24, wheel], [.12 * f, .10, wheel], [.14 * f, .09, wheel], [.14 * f, 0, wheel]], 22, wheel);
+    for (let k = 0; k < 10; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 5, .235, .30, .07, .04, yc - .10, yc + .10, dark);
+    for (let k = 0; k < 8; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 4 + .2, .08, .20, .04, .03, yc + .10 * f - .01, yc + .10 * f + .01, dark);
+    L('y', [S2[0], yc, S2[1]], [[-.10 * f, 0], [-.10 * f, .29, wheel], [.10 * f, .29, wheel], [.10 * f, .22, wheel], [.05 * f, .20, dark], [.05 * f, .08, dark], [.11 * f, .08, wheel], [.11 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, S2[0], S2[1], k * Math.PI / 4 + .2, .07, .21, .045, .03, yc + .05 * f - .01, yc + .05 * f + .01, dark);
+    L('y', [S2[0], yc + .11 * f, S2[1]], [[0, 0], [0, .06], [.02 * f, .05], [.02 * f, 0]], 10, dark);
+    extrudeXZ(M, [[-1.95, .70], [-2.40, .76], [-2.40, .60], [-1.80, .40]], sy > 0 ? .55 : -.62, sy > 0 ? .62 : -.55, dark);
+  }
+  return M;
+}
+
+const V126_DISC = Array.from({ length: 20 }, (_, k) => [Math.cos(k * Math.PI / 10), Math.sin(k * Math.PI / 10)]);
+
+function buildSdKfz251D(paint, kind) {
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
+  const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 });
+  const inner = M.mat([84, 87, 90], { spec: .03, noise: .8 }), wood = M.mat([112, 84, 56], { spec: .03, noise: 1.3 }), seat = M.mat([70, 62, 52], { spec: .03, noise: 1.0 });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const TZ = 1.826, TR = .70, WZ0 = 1.37, WW = 1.0, FL = 1.0;              // rim, waist (top of the built-in lockers), floor                                  // rim height / half-width, waist height / half-width
+
+  // ---- closed front body: radiator nose, hood, driver's plate (stations [zb, bb, zw, w, zr, r]) ----
+  const F = [
+    [2.88, [.45, .40, .97, .50, 1.26, .30]],
+    [2.54, [.47, .45, .99, .62, 1.32, .33]],
+    [1.65, [.50, .55, 1.17, .80, 1.44, .42]],
+    [.82, [.50, .58, 1.36, .95, 1.60, .55]],
+    [.61, [.50, .60, WZ0, WW, TZ, TR]]];
+  v5Loft(M, F.map(([x, p]) => [x, v5Hex(...p)]), hull);
+  // ---- v126 Ausf. D troop compartment (251/9 drawing, 56.4 px/m): tub closed at the floor FL, stowage lockers built into vertical lower sides (±WW from the
+  //   track guard to the waist WZ0 1.37), upper side plates leaning in to the rim (±TR at TZ), rear: upper plate from the rim (X XR) out to the kink (XK at the
+  //   waist), lower plate back in to the bottom corner (XB, ZB) — the "<" of the drawing; open top ----
+  const XR = -2.335, XK = -2.71, XB = -2.33, ZB = .77, BB = .55, XG = XK + (WZ0 - .93) / (WZ0 - ZB) * (XB - XK);   // XG: rear plate at the track-guard height
+  const tub = (zb, bb, w) => [[-bb, zb], [-w, FL], [w, FL], [bb, zb]];
+  v5Loft(M, [[.62, tub(.50, .60, .86)], [-2.30, tub(.55, .60, .86)], [-2.45, tub(.80, .58, .86)]], hull);
+  for (const sy of [-1, 1]) {
+    extrudeXZ(M, [[.60, .93], [.60, WZ0], [XK, WZ0], [XG, .93]], sy > 0 ? WW - .14 : -WW, sy > 0 ? WW : -WW + .14, hull);                    // lockers (built in)
+    M.box(XG + .30, .58, sy > 0 ? WW - .16 : -WW + .14, sy > 0 ? WW - .14 : -WW + .16, FL, WZ0, inner);                                         // their inner face
+    M.box(XG + .30, .58, sy > 0 ? WW - .16 : -WW + .02, sy > 0 ? WW - .02 : -WW + .16, WZ0 - .015, WZ0 + .005, inner);                          // ledge at the waist
+    v5Slab(M, [[.61, sy * WW, WZ0], [XK, sy * WW, WZ0], [XR, sy * TR, TZ], [.61, sy * TR, TZ]], [0, -sy * .022, -.008], hull);                // upper side plate
+    v5Slab(M, [[.61, sy * (WW - .03), WZ0 + .02], [XK + .06, sy * (WW - .03), WZ0 + .02], [XR + .03, sy * (TR - .025), TZ - .01], [.61, sy * (TR - .025), TZ - .01]], [0, -sy * .004, 0], inner);
+    L('x', [XK + .02, sy * (WW - .005), WZ0], [[0, 0], [0, .012], [.61 - XK, .012], [.61 - XK, 0]], 6, dark);                                   // waist seam
+  }
+  v5Slab(M, [[XR, -TR, TZ], [XR, TR, TZ], [XK, WW, WZ0], [XK, -WW, WZ0]], [.02, 0, .008], hull);                                                // upper rear plate
+  v5Slab(M, [[XK, -WW, WZ0], [XK, WW, WZ0], [XG, WW, .93], [XB, BB, ZB], [XB, -BB, ZB], [XG, -WW, .93]], [.02, 0, .012], hull);                // lower rear plate
+  v5Slab(M, [[XR + .03, -TR + .03, TZ - .02], [XR + .03, TR - .03, TZ - .02], [XK + .05, WW - .06, WZ0 + .02], [XK + .05, -WW + .06, WZ0 + .02]], [.004, 0, 0], inner);
+  M.box(XG + .05, .55, -.84, .84, FL, FL + .02, inner);                                                                                          // floor
+  M.box(XK + .04, XG + .05, -.84, .84, WZ0 - .02, WZ0, inner);                                                                                   // rear shelf at the waist
+  for (const sy of [-1, 1]) {                                                                                                                   // benches, backrests, rifle racks (rear) ; driver / commander seats
+    if (kind !== 'stummel' || sy > 0) { M.box(-2.20, -.95, sy > 0 ? .50 : -.84, sy > 0 ? .84 : -.50, FL + .02, FL + .40, seat); M.box(-2.20, -.95, sy > 0 ? .78 : -.84, sy > 0 ? .84 : -.78, FL + .40, FL + .62, seat); }
+    for (let k = 0; k < 3; k++) M.box(-2.05 + k * .40, -2.01 + k * .40, sy > 0 ? .70 : -.80, sy > 0 ? .80 : -.70, FL + .45, FL + .68, wood);
+    M.box(.10, .48, sy > 0 ? .12 : -.52, sy > 0 ? .52 : -.12, FL + .02, FL + .30, seat); M.box(.06, .12, sy > 0 ? .12 : -.52, sy > 0 ? .52 : -.12, FL + .30, FL + .62, seat);
+  }
+  M.box(.50, .62, -.60, .60, FL + .30, FL + .55, dark);                                                                                          // dashboard
+  // rear doors: two leaves bent over the kink (upper + lower rear plates), hinges, handles, tail lights
+  { const PU = (y, t) => [XR + (XK - XR) * t, y, TZ + (WZ0 - TZ) * t], PL = (y, t) => [XK + (XB - XK) * t, y, WZ0 + (ZB - WZ0) * t];
+    for (const [y0, y1] of [[-.51, -.01], [.01, .51]]) {
+      v5FacePlate(M, [PU(y0, .06), PU(y1, .06), PU(y1, 1), PU(y0, 1)], .012, [0, 0, 1.3], hull);
+      v5FacePlate(M, [PL(y0, 0), PL(y1, 0), PL(y1, .82), PL(y0, .82)], .012, [0, 0, 1.3], hull);
+      const ye = Math.abs(y0) > Math.abs(y1) ? y0 : y1;
+      for (const t of [.25, .80]) { const p = PU(ye, t); M.box(p[0] - .035, p[0] + .01, ye - .05, ye + .05, p[2] - .03, p[2] + .03, dark); }
+      for (const t of [.20, .65]) { const p = PL(ye, t); M.box(p[0] - .035, p[0] + .01, ye - .05, ye + .05, p[2] - .03, p[2] + .03, dark); }
+      const h = PU((y0 + y1) / 2 + (y1 > 0 ? -.16 : .16), .85); M.box(h[0] - .05, h[0], h[1] - .06, h[1] + .06, h[2] - .015, h[2] + .015, dark);
+    }
+    for (const sy of [-1, 1]) { const p = PL(sy * .70, .55); L('x', [p[0] - .01, p[1], p[2]], [[0, 0], [0, .035], [-.04, .035], [-.04, 0]], 10, M.mat([120, 40, 34], { shadow: false })); } }
+  // ---- driver's plate: two visors ; side visors ; hood top hatches, side louvres ; radiator grille, headlights, Notek, tow hooks ----
+  const dp = z => .82 - (z - 1.60) / .22 * .21;
+  for (const yc of kind === 'stummel' ? [.33] : [-.33, .33]) { M.hex8([[dp(1.58) + .002, yc - .17, 1.58], [dp(1.58) + .002, yc + .17, 1.58], [dp(1.70) + .002, yc + .17, 1.70], [dp(1.70) + .002, yc - .17, 1.70],
+                                          [dp(1.58) + .045, yc - .17, 1.58], [dp(1.58) + .045, yc + .17, 1.58], [dp(1.70) + .045, yc + .17, 1.70], [dp(1.70) + .045, yc - .17, 1.70]], dark);
+    M.hex8([[dp(1.625) + .04, yc - .12, 1.625], [dp(1.625) + .04, yc + .12, 1.625], [dp(1.645) + .04, yc + .12, 1.645], [dp(1.645) + .04, yc - .12, 1.645],
+            [dp(1.625) + .055, yc - .12, 1.625], [dp(1.625) + .055, yc + .12, 1.625], [dp(1.645) + .055, yc + .12, 1.645], [dp(1.645) + .055, yc - .12, 1.645]], black); }
+  for (const sy of [-1, 1]) {
+    const p = (x, z) => { const t = (z - WZ0) / (TZ - WZ0); return [x, sy * (WW + (TR - WW) * t + .02), z]; };
+    v5FacePlate(M, [p(.55, 1.58), p(.20, 1.58), p(.20, 1.70), p(.55, 1.70)], .02, [0, 0, 1.3], dark);
+    v5FacePlate(M, [p(.50, 1.625), p(.25, 1.625), p(.25, 1.645), p(.50, 1.645)], .03, [0, 0, 1.3], black);
+  }
+  const hz = x => 1.26 + (2.88 - x) / 2.06 * .29, hw = x => .30 + (2.88 - x) / 2.06 * .25;
+  for (const [x0, x1] of [[2.40, 1.75], [1.70, 1.05]]) { const w0 = hw(x0) - .04, w1 = hw(x1) - .04;
+    M.hex8([[x0, -w0, hz(x0)], [x1, -w1, hz(x1)], [x1, w1, hz(x1)], [x0, w0, hz(x0)], [x0, -w0, hz(x0) + .02], [x1, -w1, hz(x1) + .02], [x1, w1, hz(x1) + .02], [x0, w0, hz(x0) + .02]], hull);
+    M.box((x0 + x1) / 2 - .02, (x0 + x1) / 2 + .02, -.05, .05, hz((x0 + x1) / 2) + .02, hz((x0 + x1) / 2) + .05, dark); }
+  L('z', [2.10, -.15, hz(2.10) + .02], [[0, 0], [0, .05], [.02, .05], [.02, 0]], 12, dark);
+  for (const sy of [-1, 1]) {                                                                                                                                 // hood side louvres
+    const sp = (x, f) => { const st = v5StAt(F, x); return [x, sy * (st[3] + (st[5] - st[3]) * f), st[2] + (st[4] - st[2]) * f]; };
+    v5FacePlate(M, [sp(2.30, .25), sp(1.30, .25), sp(1.30, .70), sp(2.30, .70)], .015, [1.8, 0, .9], dark);
+    for (let k = 0; k < 7; k++) { const xx = 2.24 - k * .14; v5FacePlate(M, [sp(xx, .30), sp(xx - .06, .30), sp(xx - .06, .65), sp(xx, .65)], .03, [1.8, 0, .9], grille); }
+  }
+  M.hex8([[2.89, -.44, .62], [2.89, .44, .62], [2.89, .30, 1.20], [2.89, -.30, 1.20], [2.91, -.44, .62], [2.91, .44, .62], [2.91, .30, 1.20], [2.91, -.30, 1.20]], dark);   // radiator armour flaps
+  for (let k = 0; k < 5; k++) M.box(2.905, 2.93, -.36, .36, .72 + k * .10, .75 + k * .10, hull);
+  for (const sy of [-1, 1]) {
+    L('x', [2.70, sy * .55, 1.15], [[0, 0], [0, .08], [.05, .10], [.16, .10], [.18, .085], [.18, 0]], 16, dark);
+    L('x', [2.88, sy * .55, 1.15], [[0, 0], [0, .085], [.008, .082], [.008, 0]], 16, glass);
+    M.box(2.70, 2.80, sy * .55 - .02, sy * .55 + .02, .98, 1.06, dark);
+    L('y', [2.95, sy * .30 - .04, .60], [[0, 0], [0, .04], [.08, .04], [.08, 0]], 10, dark);                                                                // tow hooks
+    M.box(2.86, 2.96, sy * .30 - .05, sy * .30 + .05, .55, .66, dark);
+  }
+  L('z', [2.55, .62, 1.00], [[0, 0], [0, .02], [.20, .02], [.20, 0]], 6, dark); L('x', [2.50, .62, 1.24], [[0, 0], [0, .05], [.10, .05], [.10, 0]], 10, dark);   // Notek on the left
+  L('y', [2.92, -.60, .70], [[0, 0], [0, .035], [1.20, .035], [1.20, 0]], 10, dark);                                                                          // front bumper
+  // ---- front mudguards, track guards, side lockers ----
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .55 : -1.0, yb = sy > 0 ? 1.0 : -.55;
+    M.hex8([[2.86, ya, .78], [2.70, ya, 1.00], [2.70, yb, 1.00], [2.86, yb, .78], [2.86, ya, .76], [2.70, ya, .98], [2.70, yb, .98], [2.86, yb, .76]], hull);
+    M.box(1.95, 2.70, ya, yb, .98, 1.00, hull);
+    M.hex8([[1.95, ya, 1.00], [1.80, ya, .80], [1.80, yb, .80], [1.95, yb, 1.00], [1.93, ya, 1.00], [1.78, ya, .80], [1.78, yb, .80], [1.93, yb, 1.00]], hull);
+    M.box(1.80, 2.86, sy > 0 ? .98 : -1.0, sy > 0 ? 1.0 : -.98, .80, 1.00, hull);                                                                           // outer valance
+    M.box(-2.45, 1.70, sy > 0 ? .60 : -1.0, sy > 0 ? 1.0 : -.60, .905, .93, hull);                                                                          // track guard
+    M.box(-2.45, 1.70, sy > 0 ? .985 : -1.0, sy > 0 ? 1.0 : -.985, .84, .93, hull);
+    for (const [xa, xb] of [[-.02, -.67], [-.68, -1.32], [-1.35, -1.97]]) {                                                                                  // v126: three locker doors flush in the side
+      M.box(xb, xa, sy > 0 ? WW : -WW - .008, sy > 0 ? WW + .008 : -WW, .98, 1.27, dark); M.box(xb + .02, xa - .02, sy > 0 ? WW : -WW - .012, sy > 0 ? WW + .012 : -WW, 1.00, 1.25, hull);
+      for (const xx of [xa - .10, xb + .10]) M.box(xx - .02, xx + .02, sy > 0 ? WW : -WW - .02, sy > 0 ? WW + .02 : -WW, 1.17, 1.24, dark);
+    }
+    M.box(-1.95, -1.10, sy > 0 ? WW : -WW - .04, sy > 0 ? WW + .04 : -WW, 1.29, 1.35, wood);                                                                   // pick / shovel
+  }
+  if (kind === 'stummel') {
+    // ---- 251/9: 7.5 cm KwK 37 L/24 offset to the right (Y −.24), bore Z 1.72 — box mount in the right half of the driver's plate, recoil sleeve Ø .16
+    //   (X .74 … 1.07), tube to the muzzle at X 1.335; breech, cradle and pedestal inside; shield leaning back on the rim above it (drawing: X .35 → .235,
+    //   top Z 2.01, gussets back to X .11); MG 42 behind the shield; AA bracket on the rear rim ----
+    const GY = -.24, GZ = 1.72;
+    M.hex8([[dp(1.58) - .04, GY - .17, 1.58], [dp(1.58) - .04, GY + .17, 1.58], [dp(1.84) - .04, GY + .17, 1.84], [dp(1.84) - .04, GY - .17, 1.84],
+            [dp(1.58) + .07, GY - .17, 1.58], [dp(1.58) + .07, GY + .17, 1.58], [dp(1.84) + .07, GY + .17, 1.84], [dp(1.84) + .07, GY - .17, 1.84]], hull);   // mount box
+    L('x', [dp(GZ) + .03, GY, GZ], [[0, 0], [0, .095], [.04, .095], [.05, .08], [.33, .075], [.34, .055], [.60, .05], [.60, .056], [.62, .056], [.62, 0]], 18, gun);
+    v120Bore(M, { black }, dp(GZ) + .65, GY, GZ, .075);
+    M.box(-.47, -.12, GY - .13, GY + .13, GZ - .12, GZ + .12, gun); L('x', [-.12, GY, GZ], [[0, 0], [0, .07], [.70, .07], [.70, 0]], 14, gun);   // breech, tube inside
+    M.box(-.25, .55, GY - .10, GY + .10, GZ - .21, GZ - .07, hull); for (const sy of [-1, 1]) L('x', [-.20, GY + sy * .07, GZ - .14], [[0, 0], [0, .035], [.70, .035], [.70, 0]], 10, dark);
+    v5Rod(M, [.15, GY, FL], [.15, GY, GZ - .21], .06, dark, 8); M.box(-.05, .35, GY - .22, GY + .22, FL, FL + .05, dark);                        // pedestal
+    M.box(-.32, -.05, GY + .13, GY + .23, GZ - .02, GZ + .12, dark); M.box(-.33, -.32, GY + .15, GY + .21, GZ + .02, GZ + .09, glass);          // sight
+    L('y', [-.20, GY - .14, GZ - .10], [[0, 0], [0, .09], [-.02, .09], [-.02, 0]], 14, dark);                                                   // handwheel
+    v5Slab(M, [[.35, -TR + .02, TZ], [.35, TR - .02, TZ], [.235, TR - .06, 2.01], [.235, -TR + .06, 2.01]], [-.018, 0, -.004], hull);          // shield
+    for (const sy of [-1, 1]) v5Slab(M, [[.35, sy * (TR - .03), TZ], [.235, sy * (TR - .07), 2.01], [.11, sy * (TR - .03), TZ]], [0, -sy * .015, 0], hull);
+    M.hex8([[.30, GY - .10, 1.87], [.30, GY + .10, 1.87], [.262, GY + .10, 1.95], [.262, GY - .10, 1.95], [.312, GY - .10, 1.87], [.312, GY + .10, 1.87], [.274, GY + .10, 1.95], [.274, GY - .10, 1.95]], black);   // sight slit
+    { const my = .32, mz = 1.94;                                                                                                                // MG 42 on the pintle behind the shield
+      v5Rod(M, [-.05, my, TZ - .02], [-.05, my, mz - .03], .02, dark, 6);
+      M.box(-.10, .30, my - .022, my + .022, mz - .03, mz + .016, gun); for (let k = 0; k < 5; k++) M.box(-.04 + k * .07, -.01 + k * .07, my - .024, my + .024, mz - .012, mz + .004, black);
+      L('x', [.30, my, mz - .007], [[0, 0], [0, .02], [.05, .02], [.07, .012], [.10, .011], [.10, 0]], 10, gun);
+      M.box(-.42, -.10, my - .03, my + .03, mz - .035, mz + .02, gun); M.box(-.42, -.35, my - .02, my + .02, mz - .09, mz - .035, M.mat([104, 62, 36], { spec: .15 })); }
+  } else if (kind === 'amb') {
+    // ---- 251/8: canvas cover on bows over the compartment (from just behind the driver's plate to the rear plate), lashed to the rim; white discs with red crosses
+    //   on the hood and the cover roof (icon) ----
+    const canvas = M.mat([158, 140, 100], { spec: .03, noise: 1.3 }), X0 = .50, X1 = XR - .02;
+    const sec = (x, s) => { const w = TR + .02; return [x, [[-w, TZ - .03], [-w, TZ + .06 - s], [-.62, TZ + .16 - s], [-.40, TZ + .23 - s], [-.14, TZ + .26 - s], [.14, TZ + .26 - s], [.40, TZ + .23 - s], [.62, TZ + .16 - s], [w, TZ + .06 - s], [w, TZ - .03]]]; };
+    const st = [sec(X0 + .06, .14), sec(X0, .02)]; for (let k = 1; k < 8; k++) st.push(sec(X0 + (X1 - X0) * k / 8, k % 2 ? .03 : 0)); st.push(sec(X1, .02)); st.push(sec(X1 - .05, .12));
+    v5Loft(M, st, canvas);
+    for (let k = 0; k < 6; k++) { const x = X0 - .25 - k * .48; for (const sy of [-1, 1]) v5Rod(M, [x, sy * (TR + .035), TZ - .02], [x, sy * (TR + .035), TZ + .10], .008, dark, 4); }
+    L('x', [X1, 0, TZ + .02], [[0, 0], [0, .01], [X0 - X1, .01], [X0 - X1, 0]], 4, dark);
+    const nT = M.M.length, white = M.mat([226, 226, 218], { spec: .05, noise: .3, dirt: .5 }), red = M.mat([176, 34, 30], { spec: .05, noise: .3, dirt: .5 });
+    for (const [o, R] of [[[2.02, 0, 4], .25], [[-1.60, 0, 5], .34]]) { v112Decal(M, nT, o, [0, 0, -1], R, V126_DISC, white, [1, 0, 0], .012); v112Decal(M, nT, o, [0, 0, -1], R * .78, V112_CROSS, red, [1, 0, 0], .02); }
+  }
+  if (kind === 'stummel') {                                                                                                                     // AA bracket + MG on the rear rim
+    L('z', [XR + .04, 0, TZ - .04], [[0, 0], [0, .025], [.26, .025], [.26, 0]], 8, dark); M.box(XR - .02, XR + .10, -.06, .06, TZ - .06, TZ, dark);
+    L('x', [XR + .02, 0, 2.08], [[0, 0], [0, .025], [-.22, .025], [-.22, .02], [-.50, .02], [-.50, 0]], 10, gun); M.box(XR - .02, XR + .28, -.03, .04, 2.03, 2.11, gun);   // pointing aft
+  }
+  // ---- running gear: steered front wheels, front sprocket, interleaved road wheels, rear idler, track ----
+  const YT = .74;
+  for (const sy of [-1, 1]) { v5Tyre(M, 2.39, sy * .75, .44, .44, .20, sy, tyre, wheel, dark, 24); L('y', [2.39, sy * .30, .44], [[0, 0], [0, .05], [sy * .35, .05], [sy * .35, 0]], 10, dark); }
+  M.box(2.15, 2.62, -.30, .30, .38, .50, dark);                                                                                                               // front axle leaf spring / beam
+  const S1 = [1.20, .49], R1 = .28, S2 = [-1.73, .46], R2 = .29;
+  const out = [];
+  v5Arc(out, S1, R1 + .02, Math.PI / 2, -1.75, 12);
+  out.push([.90, 0], [-1.50, 0]);
+  v5Arc(out, S2, R2 + .04, -1.95, -Math.PI * 1.5, 12);
+  out.push([.20, .78]);
+  for (const sy of [-1, 1]) {
+    const yc = sy * YT, f = sy, ya = sy > 0 ? YT - .14 : -YT - .14, yb = sy > 0 ? YT + .14 : -YT + .14;
+    v5Track(M, out, ya, yb, .055, .10, trk, trkR, false);
+    for (const [xs, dy] of [[[.18, -.54, -1.28], .06], [[.55, -.19, -.93], -.06]]) for (const x of xs) {
+      const y = yc + sy * dy;
+      L('y', [x, y, .34], [[-.05 * f, 0], [-.05 * f, .25, wheel], [-.05 * f, .26, tyre], [-.04 * f, .28, tyre], [.04 * f, .28, tyre], [.05 * f, .26, tyre], [.05 * f, .25, wheel], [.05 * f, 0, wheel]], 22, tyre);
+      if (dy > 0) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; L('y', [x + .16 * Math.cos(a), y + .05 * f, .34 + .16 * Math.sin(a)], [[0, 0], [0, .035], [.006 * f, .035], [.006 * f, 0]], 8, dark); }
+        L('y', [x, y + .05 * f, .34], [[0, 0], [0, .06], [.02 * f, .05], [.02 * f, 0]], 10, dark); }
+    }
+    for (const x of [.36, -.36, -1.10]) M.box(x - .20, x + .20, sy > 0 ? .55 : -.62, sy > 0 ? .62 : -.55, .38, .62, dark);                                   // torsion-bar arm housings
+    L('y', [S1[0], yc, S1[1]], [[-.12 * f, 0], [-.12 * f, .24, wheel], [-.06 * f, .24, wheel], [-.06 * f, .18, dark], [.06 * f, .18, dark], [.06 * f, .24, wheel], [.12 * f, .24, wheel], [.12 * f, .10, wheel], [.14 * f, .09, wheel], [.14 * f, 0, wheel]], 22, wheel);
+    for (let k = 0; k < 10; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 5, .235, .30, .07, .04, yc - .10, yc + .10, dark);
+    for (let k = 0; k < 8; k++) pnRadial(M, S1[0], S1[1], k * Math.PI / 4 + .2, .08, .20, .04, .03, yc + .10 * f - .01, yc + .10 * f + .01, dark);
+    L('y', [S2[0], yc, S2[1]], [[-.10 * f, 0], [-.10 * f, .29, wheel], [.10 * f, .29, wheel], [.10 * f, .22, wheel], [.05 * f, .20, dark], [.05 * f, .08, dark], [.11 * f, .08, wheel], [.11 * f, 0, wheel]], 24, wheel);
+    for (let k = 0; k < 8; k++) pnRadial(M, S2[0], S2[1], k * Math.PI / 4 + .2, .07, .21, .045, .03, yc + .05 * f - .01, yc + .05 * f + .01, dark);
+    L('y', [S2[0], yc + .11 * f, S2[1]], [[0, 0], [0, .06], [.02 * f, .05], [.02 * f, 0]], 10, dark);
+    extrudeXZ(M, [[-1.95, .70], [-2.40, .76], [-2.40, .60], [-1.80, .40]], sy > 0 ? .55 : -.62, sy > 0 ? .62 : -.55, dark);
+  }
+  return M;
+}
+
+
+function v5HullPt(T, face, x, z, sy) {
+  const [zb, bb, zw, w, zr, r] = v5StAt(T, x);
+  const y = face === 'lo' ? bb + (z - zb) / (zw - zb) * (w - bb) : w + (z - zw) / (zr - zw) * (r - w);
+  return [x, sy * y, z];
+}
+function v5HullPlate(M, T, face, x0, x1, z0, z1, th, sy, m) {
+  v5FacePlate(M, [v5HullPt(T, face, x0, z0, sy), v5HullPt(T, face, x1, z0, sy), v5HullPt(T, face, x1, z1, sy), v5HullPt(T, face, x0, z1, sy)], th, [(x0 + x1) / 2, 0, .95], m);
+}
+function buildSdKfz221(paint, opt = {}) {   // v125: opt.pzb → Sd.Kfz. 221 mit 2.8 cm sPzB 41 (shielded AT gun on the open turret)
+  const P = paint, M = new Mesh();
+  const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
+  const tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 }), grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 });
+  const mesh = M.mat([60, 63, 66], { shadow: false, noise: 1.6 }), canvas = M.mat([118, 112, 92], { spec: .03, noise: 1.2 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 }), red = M.mat([120, 40, 34], { shadow: false });
+  const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+
+  // ---- armoured body: hexagonal stations (zb, bb, zw, w, zr, r) lofted along X ----
+  const T = [
+    [2.06, [.52, .30, .60, .37, .64, .34]],
+    [1.75, [.32, .42, 1.00, .445, 1.07, .40]],
+    [1.02, [.32, .52, 1.20, .61, 1.29, .48]],
+    [.87, [.32, .54, 1.22, .66, 1.585, .52]],
+    [.25, [.32, .58, 1.27, .80, 1.585, .56]],
+    [-.82, [.32, .58, 1.27, .80, 1.585, .56]],
+    [-1.33, [.34, .58, 1.27, .78, 1.585, .55]],
+    [-2.20, [.42, .52, 1.12, .62, 1.22, .45]],
+    [-2.37, [.60, .46, .66, .48, .70, .42]]];
+  v5Loft(M, T.map(([x, p]) => [x, v5Hex(...p)]), hull);
+  for (const sy of [-1, 1]) for (let s = 1; s + 2 < T.length; s++) {           // bolted waist seam
+    const a = T[s], b = T[s + 1];
+    M.hex8([[a[0], sy * (a[1][3] - .006), a[1][2] - .014], [b[0], sy * (b[1][3] - .006), b[1][2] - .014], [b[0], sy * (b[1][3] + .016), b[1][2] - .014], [a[0], sy * (a[1][3] + .016), a[1][2] - .014],
+            [a[0], sy * (a[1][3] - .006), a[1][2] + .014], [b[0], sy * (b[1][3] - .006), b[1][2] + .014], [b[0], sy * (b[1][3] + .016), b[1][2] + .014], [a[0], sy * (a[1][3] + .016), a[1][2] + .014]], dark);
+  }
+  // ---- hood access hatch, driver's plate with two visor blocks ----
+  const hz = x => 1.07 + (1.75 - x) * .3014;                                         // hood plate height
+  M.hex8([[1.68, -.34, hz(1.68)], [1.10, -.34, hz(1.10)], [1.10, .34, hz(1.10)], [1.68, .34, hz(1.68)], [1.68, -.34, hz(1.68) + .02], [1.10, -.34, hz(1.10) + .02], [1.10, .34, hz(1.10) + .02], [1.68, .34, hz(1.68) + .02]], hull);
+  M.hex8([[1.66, -.31, hz(1.66) + .02], [1.12, -.31, hz(1.12) + .02], [1.12, .31, hz(1.12) + .02], [1.66, .31, hz(1.66) + .02], [1.66, -.31, hz(1.66) + .03], [1.12, -.31, hz(1.12) + .03], [1.12, .31, hz(1.12) + .03], [1.66, .31, hz(1.66) + .03]], dark);
+  for (const yy of [-.20, .20]) M.box(1.36, 1.44, yy - .03, yy + .03, hz(1.40) + .02, hz(1.40) + .06, dark);
+  const fpx = z => 1.02 - (z - 1.29) / .295 * .15;                                   // driver's plate X at height z
+  const onFP = (y0, y1, z0, z1, th, m) => M.hex8([[fpx(z0) - .004, y0, z0], [fpx(z0) - .004, y1, z0], [fpx(z1) - .004, y1, z1], [fpx(z1) - .004, y0, z1],
+                                                  [fpx(z0) + th, y0, z0], [fpx(z0) + th, y1, z0], [fpx(z1) + th, y1, z1], [fpx(z1) + th, y0, z1]], m);
+  for (const yc of [-.15, .15]) { onFP(yc - .15, yc + .15, 1.33, 1.48, .045, hull); onFP(yc - .11, yc + .11, 1.385, 1.425, .055, black); for (const dy of [-.12, .12]) onFP(yc + dy - .012, yc + dy + .012, 1.47, 1.495, .05, dark); }
+  onFP(-.42, .42, 1.53, 1.56, .02, dark);
+  // ---- vision flaps on the cheek / upper side plates, rear side stowage lids ----
+  for (const sy of [-1, 1]) {
+    v5HullPlate(M, T, 'up', .82, .50, 1.33, 1.53, .03, sy, dark); v5HullPlate(M, T, 'up', .78, .54, 1.40, 1.45, .045, sy, black);
+    for (const xx of [.76, .56]) v5HullPlate(M, T, 'up', xx + .015, xx - .015, 1.50, 1.55, .05, sy, dark);
+    v5HullPlate(M, T, 'up', -.20, -.60, 1.35, 1.47, .025, sy, dark); v5HullPlate(M, T, 'up', -.25, -.55, 1.395, 1.425, .04, sy, black);
+    v5HullPlate(M, T, 'up', -1.48, -1.98, 1.20, 1.36, .035, sy, hull); v5HullPlate(M, T, 'up', -1.52, -1.94, 1.215, 1.345, .045, sy, dark);
+    for (const xx of [-1.56, -1.90]) v5HullPlate(M, T, 'up', xx + .03, xx - .03, 1.34, 1.38, .06, sy, dark);
+  }
+  const RZ = 1.585, TZ = 1.81;
+  M.grp = 1;   // v192: turret part (rotates on its own)
+  // ---- turret: open-topped heptagonal frustum (vertex forward), measured plan at the roof (Z 1.585) and the rim (Z 1.81) ----
+  const TB = [[.35, 0], [.02, .54], [-.47, .54], [-.79, .35], [-.79, -.35], [-.47, -.54], [.02, -.54]];
+  const TT = [[.175, 0], [0, .39], [-.257, .39], [-.425, .25], [-.425, -.25], [-.257, -.39], [0, -.39]];
+  const shrink = (A, d) => { const c = A.reduce((q, p) => [q[0] + p[0] / A.length, q[1] + p[1] / A.length], [0, 0]); return A.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], l = Math.hypot(dx, dy) || 1; return [x - dx / l * d, y - dy / l * d]; }); };
+  v5LoftZ(M, TB, TT, RZ, TZ, hull, false);
+  v5LoftZ(M, shrink(TT, .035), shrink(TT, .045), TZ, TZ - .14, dark, false);           // inner wall band
+  M.prismXY(shrink(TT, .045), TZ - .15, TZ - .14, black);                              // dark interior
+  { const A = TT, B = shrink(TT, .035); for (let i = 0; i < 7; i++) { const j = (i + 1) % 7; M.quad([A[i][0], A[i][1], TZ], [A[j][0], A[j][1], TZ], [B[j][0], B[j][1], TZ], [B[i][0], B[i][1], TZ], hull, [-.12, 0, TZ - 1]); } }
+  const tq = (i, s0, s1, f0, f1) => { const j = (i + 1) % 7, P = (s, f) => { const b = [TB[i][0] + (TB[j][0] - TB[i][0]) * s, TB[i][1] + (TB[j][1] - TB[i][1]) * s], t = [TT[i][0] + (TT[j][0] - TT[i][0]) * s, TT[i][1] + (TT[j][1] - TT[i][1]) * s];
+    return [b[0] + (t[0] - b[0]) * f, b[1] + (t[1] - b[1]) * f, RZ + (TZ - RZ) * f]; }; return [P(s0, f0), P(s1, f0), P(s1, f1), P(s0, f1)]; };
+  const tin = [-.20, 0, 1.70];
+  for (const i of [1, 5]) { v5FacePlate(M, tq(i, .25, .75, .38, .70), .02, tin, dark); v5FacePlate(M, tq(i, .32, .68, .50, .58), .03, tin, black); }   // side vision flaps
+  for (const i of [0, 6]) { v5FacePlate(M, tq(i, .45, .80, .40, .62), .02, tin, dark); v5FacePlate(M, tq(i, .52, .74, .48, .54), .03, tin, black); }   // front flank flaps
+  for (const i of [2, 4]) v5FacePlate(M, tq(i, .30, .70, .40, .60), .02, tin, dark);
+  // wire-mesh grenade screens: two hinged halves lying on the rim, framed, hinge bar across
+  { const HX = -.12, fr = [[.175, 0], [0, .39], [HX, .39], [HX, -.39], [0, -.39]], rr = [[HX, .39], [-.257, .39], [-.425, .25], [-.425, -.25], [-.257, -.39], [HX, -.39]];
+    if (!opt.pzb) M.prismXY(fr, TZ + .012, TZ + .022, mesh); M.prismXY(rr, TZ + .012, TZ + .022, mesh);
+    const frame = (A) => { for (let i = 0; i < A.length; i++) { const a = A[i], b = A[(i + 1) % A.length], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); M.rectZ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(dy, dx), l + .02, .022, TZ + .008, TZ + .03, dark); } };
+    if (!opt.pzb) frame(fr); frame(rr);
+    if (opt.pzb) {   // sPzB 41 version: front screen half swung up about its front edge, leaning back (drawing: (.25, 1.72) → (−.01, 2.20))
+      const up = (x, y) => { const t = (.175 - x) / .295; return [.175 - t * .21, y, TZ + .02 + t * .38]; };
+      const pts = fr.map(([x, y]) => up(x, y)); v5Slab(M, pts, [-.006, 0, .002], mesh);
+      for (let i = 0; i < pts.length; i++) v5Rod(M, pts[i], pts[(i + 1) % pts.length], .01, dark, 4); }
+    L('y', [HX, -.40, TZ + .02], [[0, 0], [0, .016], [.80, .016], [.80, 0]], 8, dark);
+    if (!opt.pzb) for (const yy of [-.13, .13]) M.rectZ(-.03, yy, 0, .36, .012, TZ + .02, TZ + .028, dark);   // mesh stiffeners
+    for (const yy of [-.13, .13]) M.rectZ(-.27, yy, 0, .30, .012, TZ + .02, TZ + .028, dark); }
+  if (!opt.pzb) {   // v125: MG 42 through the front faces (square jacket with the oval slots, muzzle booster), small mount block
+    const mz = 1.69, my = .03; M.box(.10, .24, -.07, .07, mz - .06, mz + .05, dark);
+    M.box(.20, .64, my - .023, my + .023, mz - .03, mz + .016, gun);
+    for (let k = 0; k < 6; k++) { const x = .27 + k * .06; for (const sy of [-1, 1]) M.box(x, x + .04, my + sy * .0235 - .002, my + sy * .0235 + .002, mz - .012, mz + .006, black); }
+    L('x', [.64, my, mz - .007], [[0, 0], [0, .021], [.05, .021], [.07, .012], [.10, .011], [.10, 0]], 10, gun);
+    M.box(-.10, .16, -.01, .07, mz - .04, mz + .04, gun); L('y', [-.02, .07, mz - .01], [[0, 0], [0, .05], [.05, .05], [.05, 0]], 12, dark);
+  } else {          // v125: 2.8 cm sPzB 41 (drawing 69.6 px/m: axis Z 2.00, muzzle brake X 2.19 … 2.02, band at 1.17, thick rear barrel 1.11 … .40, mount .47 … −.04)
+    const gz = 2.00;
+    v5Rod(M, [.05, 0, 1.10], [.05, 0, 1.80], .05, dark, 8); L('z', [.05, 0, 1.80], [[0, 0], [0, .16], [.05, .16], [.05, 0]], 18, dark);   // pedestal + traverse plate
+    M.box(-.08, .47, -.09, .09, gz - .10, gz + .08, gun);                                                     // upper carriage / breech housing
+    L('x', [.40, 0, gz], [[0, 0], [0, .057], [.71, .052], [.73, .062], [.81, .062], [.82, .033], [1.62, .028], [1.62, 0]], 14, gun);   // tapered barrel to the brake
+    L('x', [2.02, 0, gz], [[0, 0], [0, .05], [.02, .085], [.17, .085], [.17, 0]], 14, gun); v120Bore(M, { black }, 2.19, 0, gz, .028);
+    for (const k of [0, 1, 2]) for (const sy of [-1, 1]) M.box(2.05 + k * .045, 2.08 + k * .045, sy * .084 - .004, sy * .084 + .004, gz - .04, gz + .04, black);   // brake slots
+    // under the shield: cradle with the recoil / recuperator tube below the barrel (X 1.30 … .18, axis Z 1.86), front band, elevating bracket + handwheel
+    L('x', [.18, 0, 1.86], [[0, 0], [0, .045], [1.12, .045], [1.12, 0]], 12, gun); M.box(1.10, 1.24, -.06, .06, 1.80, 2.07, dark);
+    M.box(.18, .62, -.07, .07, 1.80, 1.94, dark); M.box(.55, .72, -.05, .05, 1.78, 1.86, dark);
+    L('y', [.10, .12, 1.88], [[0, 0], [0, .07], [.015, .07], [.015, 0]], 12, dark); L('y', [-.02, -.12, 1.92], [[0, 0], [0, .06], [-.015, .06], [-.015, 0]], 12, dark);
+    // shield: sloped plate leaning back from (.83, 1.72) to (.61, 2.20), ±.37 with clipped upper corners, two plates .06 apart, barrel slot; sight box on the left
+    const sx = z => .83 - (z - 1.72) / .48 * .22;
+    for (const d of [0, .06]) { v5Slab(M, [[sx(1.72) - d, -.37, 1.72], [sx(1.72) - d, .37, 1.72], [sx(2.10) - d, .37, 2.10], [sx(2.20) - d, .27, 2.20], [sx(2.20) - d, -.27, 2.20], [sx(2.10) - d, -.37, 2.10]], [-.012, 0, -.004], hull); }
+    for (const [y, z] of [[-.25, 1.80], [.25, 1.80], [-.25, 2.12], [.25, 2.12]]) M.box(sx(z) + .002, sx(z) + .014, y - .014, y + .014, z - .014, z + .014, dark);
+    M.box(sx(1.72) - .06, sx(1.72), -.30, .30, 1.70, 1.74, dark);
+    M.box(.12, .30, .12, .20, gz + .04, gz + .14, dark); M.box(.295, .305, .13, .19, gz + .07, gz + .12, glass);
+  }
+  M.grp = 0;
+  // ---- front mudguards (sloped top, outer lip, rear splash plate), headlights, width-indicator rods, bumper, towing hooks ----
+  // front mudguard (blueprint): flat top at Z 1.05 from X 1.78 back to 1.00, sloped front plate down to (1.98, .83), rear splash plate, bracing strut
+  const MZ = 1.05;
+  for (const sy of [-1, 1]) {
+    const ya = sy > 0 ? .40 : -1.00, yb = sy > 0 ? 1.00 : -.40, yl0 = sy > 0 ? .975 : -1.00, yl1 = sy > 0 ? 1.00 : -.975;
+    M.box(1.00, 1.78, ya, yb, MZ - .03, MZ, hull);
+    M.box(1.00, 1.78, yl0, yl1, MZ - .11, MZ, hull);                                                                                   // outer lip
+    M.hex8([[1.78, ya, MZ], [1.98, ya, .83], [1.96, ya, .81], [1.76, ya, MZ - .03], [1.78, yb, MZ], [1.98, yb, .83], [1.96, yb, .81], [1.76, yb, MZ - .03]], hull);       // sloped front plate
+    M.hex8([[1.02, ya, MZ - .03], [.99, ya, MZ - .03], [.92, ya, .68], [.95, ya, .68], [1.02, yb, MZ - .03], [.99, yb, MZ - .03], [.92, yb, .68], [.95, yb, .68]], hull);   // rear splash plate
+    M.hex8([[1.74, sy * .90 - .015, MZ - .03], [1.76, sy * .90 - .015, MZ - .03], [1.90, sy * .90 - .015, .62], [1.88, sy * .90 - .015, .62],
+            [1.74, sy * .90 + .015, MZ - .03], [1.76, sy * .90 + .015, MZ - .03], [1.90, sy * .90 + .015, .62], [1.88, sy * .90 + .015, .62]], dark);                  // strut to the axle
+    M.box(1.46, 1.50, sy * .90 - .015, sy * .90 + .015, .86, MZ - .03, dark);
+    L('x', [1.92, sy * .59, .86], [[0, 0], [0, .06], [.04, .085], [.11, .085], [.13, .07], [.13, 0]], 16, dark);                               // headlight
+    L('x', [2.05, sy * .59, .86], [[0, 0], [0, .07], [.008, .068], [.008, 0]], 16, glass);
+    M.box(1.96, 2.02, sy * .59 - .015, sy * .59 + .015, .66, .78, dark);
+    L('z', [1.74, sy * .97, MZ], [[0, 0], [0, .008], [.40, .008], [.40, 0]], 6, dark);                                                  // width-indicator rod + ball
+    L('z', [1.74, sy * .97, MZ + .40], [[0, 0], [0, .018], [.02, .025], [.04, .018], [.05, 0]], 8, red);
+    M.box(1.85, 2.16, sy * .40 - .04, sy * .40 + .04, .52, .63, dark);              // chassis horn
+    L('x', [2.16, sy * .40, .55], [[0, 0], [0, .045], [.07, .045], [.07, 0]], 10, dark);   // towing eye
+    L('y', [2.23, sy * .40 - .03, .55], [[0, 0], [0, .035], [.06, .035], [.06, 0]], 10, dark);
+    // rear mudguards + stowage boxes
+    const ra = sy > 0 ? .70 : -1.00, rb = sy > 0 ? 1.00 : -.70;
+    M.box(-1.78, -.82, ra, rb, 1.02, 1.05, hull);
+    M.hex8([[-.82, ra, 1.05], [-.72, ra, .62], [-.75, ra, .62], [-.85, ra, 1.02], [-.82, rb, 1.05], [-.72, rb, .62], [-.75, rb, .62], [-.85, rb, 1.02]], hull);
+    M.box(-1.78, -.82, sy > 0 ? .975 : -1.00, sy > 0 ? 1.00 : -.975, .94, 1.05, hull);
+    M.box(-2.10, -1.76, sy > 0 ? .68 : -.98, sy > 0 ? .98 : -.68, .64, 1.02, hull);
+    M.box(-2.11, -1.75, sy > 0 ? .98 : -.995, sy > 0 ? .995 : -.98, .66, 1.00, dark);
+    M.box(-2.08, -1.78, sy > 0 ? .69 : -.97, sy > 0 ? .97 : -.69, 1.02, 1.035, dark);
+  }
+  L('y', [2.08, -.84, .64], [[0, 0], [0, .03], [1.68, .03], [1.68, 0]], 10, dark);     // front bumper bar
+  for (const sy of [-1, 1]) M.box(2.04, 2.10, sy * .62 - .02, sy * .62 + .02, .58, .70, dark);
+  // ---- left side (+Y): tool box, big stowage box, extinguisher, spade ; right side (-Y): canvas bag, jerrycan rack ----
+  v5HullPlate(M, T, 'lo', .87, .35, .62, 1.05, .07, 1, hull); v5HullPlate(M, T, 'lo', .84, .38, .64, .70, .085, 1, dark);
+  v5HullPlate(M, T, 'lo', .02, -.62, .58, 1.20, .07, 1, hull); v5HullPlate(M, T, 'lo', 0, -.60, 1.16, 1.20, .085, 1, dark);
+  for (const xx of [-.08, -.30, -.52]) v5HullPlate(M, T, 'lo', xx + .015, xx - .015, .80, .98, .09, 1, dark);
+  { const p = v5HullPt(T, 'lo', -.66, .95, 1); L('z', [-.66, p[1] + .06, .70], [[0, 0], [0, .045], [.48, .045], [.50, .03], [.56, .015], [.56, 0]], 12, red); }
+  { const a = v5HullPt(T, 'lo', -.76, .62, 1), b = v5HullPt(T, 'lo', -1.02, 1.12, 1);
+    M.hex8([[a[0] - .02, a[1] + .02, a[2]], [a[0] + .02, a[1] + .02, a[2]], [b[0] + .02, b[1] + .02, b[2]], [b[0] - .02, b[1] + .02, b[2]], [a[0] - .02, a[1] + .06, a[2]], [a[0] + .02, a[1] + .06, a[2]], [b[0] + .02, b[1] + .06, b[2]], [b[0] - .02, b[1] + .06, b[2]]], dark); }
+  { const p = v5HullPt(T, 'lo', -.30, .98, -1); L('x', [-.68, p[1] - .14, .98], [[0, 0], [0, .12], [.06, .15], [.70, .15], [.76, .12], [.76, 0]], 16, canvas); }
+  v5HullPlate(M, T, 'lo', .62, .30, .62, 1.10, .10, -1, dark);
+  // ---- roof grille behind the turret, sloping engine deck with access hatch, rear plate grille, lights, exhaust ----
+  M.box(-1.16, -.84, -.50, .50, RZ - .005, RZ + .01, dark); M.box(-1.14, -.86, -.48, .48, RZ + .01, RZ + .018, grille);
+  for (let k = 0; k < 6; k++) { const xx = -1.12 + k * .052; M.box(xx, xx + .018, -.48, .48, RZ + .012, RZ + .024, dark); }
+  const dz = x => 1.585 - (-1.33 - x) / .87 * .365;                                    // deck height on the slope
+  const onDeck = (x0, x1, ya, yb, th, m) => M.hex8([[x0, ya, dz(x0) - .005], [x1, ya, dz(x1) - .005], [x1, yb, dz(x1) - .005], [x0, yb, dz(x0) - .005], [x0, ya, dz(x0) + th], [x1, ya, dz(x1) + th], [x1, yb, dz(x1) + th], [x0, yb, dz(x0) + th]], m);
+  onDeck(-1.36, -2.14, -.42, .42, .015, dark); onDeck(-1.46, -2.06, -.38, .22, .035, hull);
+  for (const yy of [-.30, .14]) onDeck(-1.62, -1.72, yy - .03, yy + .03, .06, dark);
+  { const rx = z => -2.20 - (1.22 - z) / .54 * .17, onR = (y0, y1, z0, z1, th, m) => M.hex8([[rx(z0) + .004, y0, z0], [rx(z0) + .004, y1, z0], [rx(z1) + .004, y1, z1], [rx(z1) + .004, y0, z1], [rx(z0) - th, y0, z0], [rx(z0) - th, y1, z0], [rx(z1) - th, y1, z1], [rx(z1) - th, y0, z1]], m);
+    onR(-.37, .37, .72, 1.19, .025, dark); onR(-.34, .34, .75, 1.16, .03, grille); for (let k = 0; k < 7; k++) { const zz = .79 + k * .053; onR(-.34, .34, zz, zz + .012, .035, dark); } }
+  for (const sy of [-1, 1]) {
+    L('z', [-2.00, sy * .80, 1.04], [[0, 0], [0, .02], [.42, .02], [.42, 0]], 8, dark);             // rear marker / light posts
+    L('x', [-2.04, sy * .80, 1.40], [[0, 0], [0, .035], [-.05, .035], [-.05, 0]], 10, red);
+    L('x', [-1.80, sy * .62, .50], [[0, 0], [0, .07], [-.52, .07], [-.52, 0]], 14, dark);           // exhaust muffler under the rear
+  }
+  M.box(-2.44, -2.34, -.10, .10, .48, .58, dark);                                       // towing pintle
+  M.box(-2.40, -2.36, -.16, .16, .44, .56, black);                                      // licence plate
+  // ---- wheels (4), axles, chassis rails ----
+  for (const sx of [1.40, -1.40]) for (const sy of [-1, 1]) { v5Tyre(M, sx, sy * .855, .42, .42, .24, sy, tyre, wheel, dark); L('y', [sx, sy * .45, .42], [[0, 0], [0, .05], [sy * .30, .05], [sy * .30, 0]], 10, dark); }
+  for (const sx of [1.40, -1.40]) M.box(sx - .07, sx + .07, -.50, .50, .37, .47, dark);
+  for (const sy of [-1, 1]) M.box(-2.10, 2.00, sy * .40 - .04, sy * .40 + .04, .40, .52, dark);
+  return M;
+}
+
+function v124Sprocket(M, K, x, y, z, R, w, sy, n) {
+  M.lathe('y', [x, y - w / 2, z], [[0, 0], [0, R * .80], [w, R * .80], [w, 0]], 22, K.wheel);
+  M.lathe('y', [x, y + sy * w / 2, z], [[0, 0], [0, R * .32], [sy * .04, R * .28], [sy * .04, 0]], 14, K.dark);
+  for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n; v5Rod(M, [x + R * .72 * Math.cos(a), y, z + R * .72 * Math.sin(a)], [x + R * Math.cos(a), y, z + R * Math.sin(a)], R * .09, K.dark, 4); }
+}
+
+function v118Spoked(M, K, x, y, z, R, w, sy, n, tyreT) {
+  const L = (ax, o, p, s, m) => M.lathe(ax, o, p, s, m), tt = tyreT || .06;
+  L('y', [x, y - w / 2, z], [[0, R - tt], [0, R - tt * .3], [w * .15, R], [w * .85, R], [w, R - tt * .3], [w, R - tt], [0, R - tt]], 28, K.tyre);
+  L('y', [x, y - w * .45, z], [[0, R - tt - .03], [0, R - tt], [w * .9, R - tt], [w * .9, R - tt - .03], [0, R - tt - .03]], 24, K.wheel);
+  for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n, c = Math.cos(a), s = Math.sin(a), r0 = R * .16, r1 = R - tt - .02;
+    v5Rod(M, [x + c * r0, y, z + s * r0], [x + c * r1, y, z + s * r1], Math.max(.012, R * .045), K.wheel, 5); }
+  L('y', [x, y - sy * .02, z], [[0, 0], [0, R * .2], [sy * w * .9, R * .18], [sy * w * 1.05, R * .1], [sy * w * 1.05, 0]], 16, K.dark);
+}
+
+function buildWanze(paint) {
+  const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m), plate = M.mat(P.hull, { spec: .1, noise: 1.6 });
+  const out = []; v5Arc(out, [1.64, .50], .29, Math.PI / 2, -2.3, 12); out.push([1.25, .02], [-.95, .02]); v5Arc(out, [-1.35, .35], .25, -1.1, -Math.PI * 1.5, 10); out.push([-1.0, .58], [1.20, .64]);
+  for (const sy of [-1, 1]) {
+    v5Track(M, out, sy > 0 ? .63 : -.92, sy > 0 ? .92 : -.63, .05, .10, K.trk, K.trkR);
+    v124Sprocket(M, K, 1.64, sy * .78, .50, .27, .20, sy, 12);
+    for (const x of [1.12, .62, .12, -.41, -.90]) v118Spoked(M, K, x, sy * .78, .25, .22, .12, sy, 6, .04);
+    v118Spoked(M, K, -1.35, sy * .78, .35, .21, .12, sy, 6, .035);
+    for (const x of [1.02, -.18]) L('y', [x, sy * .70, .53], [[0, 0], [0, .06], [sy * .14, .06], [sy * .14, 0]], 10, K.wheel);   // return rollers
+    // chequered fender: sloping front, flat run, rear lip
+    const ya = sy > 0 ? .55 : -1.0, yb = sy > 0 ? 1.0 : -.55;
+    M.hex8([[2.02, ya, .70], [1.60, ya, .86], [1.60, yb, .86], [2.02, yb, .70], [2.02, ya, .73], [1.60, ya, .89], [1.60, yb, .89], [2.02, yb, .73]], plate);
+    M.box(-1.95, 1.60, ya, yb, .82, .86, plate); M.box(-1.95, 1.60, sy > 0 ? .98 : -1.0, sy > 0 ? 1.0 : -.98, .76, .86, plate);
+    M.hex8([[-1.95, ya, .82], [-2.08, ya, .72], [-2.08, yb, .72], [-1.95, yb, .82], [-1.95, ya, .86], [-2.08, ya, .76], [-2.08, yb, .76], [-1.95, yb, .86]], plate);
+  }
+  // --- hull: lower tub + upper body in one profile (nose, front deck, middle deck, rear deck, leaning rear plate)
+  extrudeXZ(M, [[1.70, .30], [1.92, .55], [1.92, .88], [1.59, 1.03], [.76, 1.13], [-.06, 1.16], [-.72, 1.16], [-.74, 1.25], [-2.10, 1.27], [-2.00, .95], [-2.06, .62], [-1.65, .42], [-1.20, .30]], -.55, .55, K.hull);
+  for (const [x0, x1] of [[1.40, 1.00], [.90, .45]]) M.box(x1, x0, -.40, .40, 1.06 + (1.40 - x0) * .08, 1.08 + (1.40 - x0) * .08, K.dark);   // front deck access plates
+  for (const sy of [-1, 1]) { L('x', [1.92, sy * .42, .80], [[0, 0], [0, .06], [.10, .06], [.10, 0]], 12, K.dark); L('x', [2.02, sy * .42, .80], [[0, 0], [0, .05], [.005, .05], [.005, 0]], 12, K.glass);   // headlights
+    v5Poly(M, [[1.93, sy * .30, .58], [2.02, sy * .30, .58], [2.02, sy * .30, .66]], .02, K.dark, 5); }                 // tow hooks
+  L('x', [1.92, 0, .74], [[0, 0], [0, .04], [.12, .04], [.12, 0]], 10, K.dark);
+  // --- open driver's box (left), with a visor in the front wall
+  const BZ0 = 1.16, BZ1 = 1.38;
+  M.box(-.12, -.08, .02, .58, BZ0, BZ1, K.hull); M.box(-.74, -.70, .02, .58, BZ0, BZ1, K.hull);
+  for (const yy of [[.02, .06], [.54, .58]]) M.box(-.74, -.08, yy[0], yy[1], BZ0, BZ1, K.hull);
+  M.box(-.70, -.12, .06, .54, BZ0 - .02, BZ0, K.black);
+  M.box(-.10, -.07, .18, .42, 1.28, 1.31, K.black);                                                                 // vision slit
+  // --- rear deck details: transverse stowage tube, grille plates, antenna base
+  for (const sy of [-1, 1]) M.box(-1.70, -1.00, sy > 0 ? .08 : -.48, sy > 0 ? .48 : -.08, 1.25, 1.27, K.dark);
+  L('z', [-1.60, .62, 1.25], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 10, K.dark);
+  // --- launcher (right): post + strut + base box, rear bracket, two frames, six tubes
+  const TY = [-.82, -.56, -.30], TZ = [1.64, 1.47];
+  v5Rod(M, [.70, -.45, 1.12], [.70, -.45, 1.38], .04, K.dark, 6); v5Rod(M, [.80, -.45, 1.12], [.55, -.45, 1.40], .025, K.dark, 5);
+  M.box(-.44, -.38, -.50, -.40, 1.16, 1.40, K.dark);
+  for (const x of [.72, .05, -.37]) { for (const z of [1.37, 1.76]) M.box(x - .03, x + .03, -.94, -.18, z - .02, z + .02, K.hull); for (const y of [-.94, -.18]) M.box(x - .03, x + .03, y - .02, y + .02, 1.37, 1.76, K.hull); }
+  for (const y of TY) for (const z of TZ) { L('x', [-.47, y, z], [[0, 0], [0, .055], [1.65, .055], [1.65, 0]], 14, K.gun); v120Bore(M, K, 1.18, y, z, .088); L('x', [-.48, y, z], [[0, .035], [0, .05], [.01, .05], [.01, .035]], 12, K.dark); }
+  return M;
+}
+
+function v121Fender(M, x, y, z, r, w, a0, a1, m) {
+  const N = 10; for (let i = 0; i < N; i++) { const b0 = a0 + (a1 - a0) * i / N, b1 = a0 + (a1 - a0) * (i + 1) / N, P = (b, rr, yy) => [x + rr * Math.cos(b), yy, z + rr * Math.sin(b)];
+    M.hex8([P(b0, r, y - w / 2), P(b1, r, y - w / 2), P(b1, r, y + w / 2), P(b0, r, y + w / 2), P(b0, r + .02, y - w / 2), P(b1, r + .02, y - w / 2), P(b1, r + .02, y + w / 2), P(b0, r + .02, y + w / 2)], m); }
+}
+function v124ExtX(M, prof, x0, x1, m) {
+  const n = prof.length, cy = prof.reduce((q, p) => q + p[0] / n, 0), cz = prof.reduce((q, p) => q + p[1] / n, 0), c = [(x0 + x1) / 2, cy, cz];
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = prof[i], b = prof[j]; M.quad([x0, a[0], a[1]], [x0, b[0], b[1]], [x1, b[0], b[1]], [x1, a[0], a[1]], m, c); }
+  for (const [x, nx] of [[x0, -1], [x1, 1]]) for (let i = 0; i < n; i++) { const j = (i + 1) % n; M.tri([x, cy, cz], [x, prof[i][0], prof[i][1]], [x, prof[j][0], prof[j][1]], [nx, 0, 0], [nx, 0, 0], [nx, 0, 0], m); }
+}
+function buildOpelBlitz(paint, amb) {
+  const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const tarp = M.mat(paint === 'grey' ? [118, 116, 96] : [112, 110, 84], { spec: .03, noise: 1.4 }), wood = K.wood;
+  // --- chassis, axles, wheels
+  for (const sy of [-1, 1]) M.box(-3.30, 2.55, sy * .40 - .05, sy * .40 + .05, .58, .74, K.dark);
+  for (const x of [1.90, -1.91]) L('y', [x, -.70, .46], [[0, 0], [0, .06], [1.40, .06], [1.40, 0]], 10, K.dark);
+  L('y', [-1.91, -.20, .46], [[0, 0], [0, .20], [.40, .20], [.40, 0]], 16, K.dark);                                     // differential
+  for (const sy of [-1, 1]) { v5Tyre(M, 1.90, sy * .79, .46, .46, .22, sy, K.tyre, K.wheel, K.dark, 22);
+    v5Tyre(M, -1.91, sy * .56, .46, .46, .21, sy, K.tyre, K.wheel, K.dark, 22); v5Tyre(M, -1.91, sy * .80, .46, .46, .21, sy, K.tyre, K.wheel, K.dark, 22); }
+  M.box(2.65, 2.73, -.98, .98, .56, .70, K.dark);                                                                     // front bumper
+  for (const sy of [-1, 1]) v5Poly(M, [[2.70, sy * .55, .60], [2.82, sy * .55, .60], [2.82, sy * .55, .68]], .02, K.dark, 5);   // tow hooks
+  // --- front wings (over the wheels, down to the running boards), hood, grille, headlights
+  for (const sy of [-1, 1]) {
+    v121Fender(M, 1.90, sy * .80, .46, .60, .42, .05, Math.PI * .98, K.hull);
+    M.hex8([[2.58, sy * .55, .72], [2.58, sy * 1.01, .72], [2.30, sy * 1.01, 1.02], [2.30, sy * .55, 1.02], [2.58, sy * .55, .76], [2.58, sy * 1.01, .76], [2.30, sy * 1.01, 1.06], [2.30, sy * .55, 1.06]], K.hull);   // wing front
+    M.box(.30, 1.32, sy > 0 ? .62 : -1.01, sy > 0 ? 1.01 : -.62, .68, .72, K.dark);                                   // running board
+    M.box(1.24, 2.44, sy > 0 ? .49 : -.60, sy > 0 ? .60 : -.49, .72, 1.02, K.hull);                                   // valance between hood and wing
+    L('x', [2.22, sy * .71, 1.12], [[0, 0], [0, .11], [.10, .11], [.14, .08], [.14, 0]], 16, K.dark); L('x', [2.36, sy * .71, 1.12], [[0, 0], [0, .09], [.005, .09], [.005, 0]], 14, K.glass);   // headlight
+  }
+  extrudeXZ(M, [[2.44, .74], [2.47, 1.46], [2.40, 1.53], [1.24, 1.56], [1.24, .74]], -.49, .49, K.hull);             // hood (side profile)
+  for (const sy of [-1, 1]) for (let k = 0; k < 12; k++) M.box(1.45 + k * .075, 1.53 + k * .07, sy > 0 ? .49 : -.50, sy > 0 ? .50 : -.49, 1.18, 1.42, K.grille);   // hood side louvres
+  M.box(2.47, 2.50, -.27, .27, .62, 1.46, K.dark); for (let k = -6; k <= 6; k++) M.box(2.50, 2.515, k * .04 - .008, k * .04 + .008, .66, 1.42, K.grille);   // grille + bars
+  // --- cab (side profile with the sloped windscreen), windows, door lines, mirror
+  extrudeXZ(M, [[1.24, .82], [1.24, 1.60], [1.08, 2.12], [.96, 2.18], [.36, 2.18], [.29, 2.10], [.29, .82]], -.78, .78, K.hull);
+  for (const sy of [-1, 1]) { M.box(.45, 1.02, sy > 0 ? .78 : -.79, sy > 0 ? .79 : -.78, 1.64, 2.04, K.glass); M.box(1.14, 1.16, sy > 0 ? .66 : -.67, sy > 0 ? .67 : -.66, .90, 1.60, K.dark);
+    M.box(.33, .35, sy > 0 ? .78 : -.79, sy > 0 ? .79 : -.78, .86, 2.08, K.dark); v5Rod(M, [1.18, sy * .80, 1.62], [1.26, sy * .98, 1.80], .012, K.dark, 4); M.box(1.24, 1.27, sy * .98 - .05, sy * .98 + .05, 1.76, 1.86, K.glass); }
+  for (const sy of [-1, 1]) { const ws = [[1.24, sy * .05, 1.62], [1.24, sy * .70, 1.62], [1.09, sy * .70, 2.08], [1.09, sy * .05, 2.08]]; v5Slab(M, ws.map(p => [p[0] + .004, p[1], p[2]]), [.006, 0, .002], K.glass); }   // two-pane windscreen
+  M.box(.27, .29, -.40, .40, 1.70, 1.98, K.glass);                                                                   // rear window
+  // --- bed: floor, side / front boards with stakes, tailgate, mudguards over the rear wheels, fuel tank
+  M.box(-3.37, .25, -1.13, 1.13, .98, 1.10, K.wood); for (const x of [-3.1, -2.3, -1.5, -.7, .05]) M.box(x - .04, x + .04, -1.0, 1.0, .74, .98, K.dark);   // floor + cross members
+  for (const sy of [-1, 1]) { M.box(-3.37, .25, sy > 0 ? 1.10 : -1.13, sy > 0 ? 1.13 : -1.10, 1.10, 1.55, wood);
+    for (const z of [1.25, 1.40]) M.box(-3.37, .25, sy > 0 ? 1.13 : -1.14, sy > 0 ? 1.14 : -1.13, z, z + .015, K.dark);
+    for (const x of [-3.0, -2.1, -1.2, -.3]) M.box(x - .03, x + .03, sy > 0 ? 1.13 : -1.16, sy > 0 ? 1.16 : -1.13, .98, 1.52, K.dark);
+    v121Fender(M, -1.91, sy * .68, .46, .58, .60, .18, Math.PI * .82, K.hull); }
+  M.box(.20, .25, -1.13, 1.13, 1.10, 1.58, wood); M.box(-3.40, -3.36, -1.13, 1.13, 1.10, 1.55, wood);
+  for (const sy of [-1, 1]) { M.box(-3.42, -3.38, sy * .70 - .05, sy * .70 + .05, .80, .95, K.lamp); }                   // tail lights
+  M.box(-.45, .15, -1.00, -.55, .82, 1.00, K.dark);                                                                  // fuel tank (right)
+  M.box(-1.20, -.60, .55, 1.00, .80, .98, K.dark);                                                                   // tool box (left)
+  // --- tarp over the bows (rounded top edges), rope line, rear flap
+  v124ExtX(M, [[-1.13, 1.55], [1.13, 1.55], [1.13, 2.42], [1.06, 2.56], [.92, 2.62], [-.92, 2.62], [-1.06, 2.56], [-1.13, 2.42]], -3.37, .25, tarp);
+  for (const x of [-3.0, -2.1, -1.2, -.3]) for (const sy of [-1, 1]) M.box(x - .02, x + .02, sy > 0 ? 1.13 : -1.145, sy > 0 ? 1.145 : -1.13, 1.55, 2.40, K.dark);   // bow ribs under the canvas
+  for (const sy of [-1, 1]) M.box(-3.37, .25, sy > 0 ? 1.13 : -1.142, sy > 0 ? 1.142 : -1.13, 1.57, 1.585, K.dark);   // tie-down rope line
+  // --- red crosses (ambulance)
+  if (amb) { const nT = M.M.length;
+    for (const sy of [-1, 1]) v112RedCross(M, nT, [-1.56, sy * 4, 2.08], [0, -sy, 0], .40, [0, 0, 1]);           // v125: one on each tarp side
+    v112RedCross(M, nT, [-1.56, 0, 5], [0, 0, -1], .50, [1, 0, 0]); }                                            //        and one on the top
+  return M;
+}
+
+
+function buildSdKfz2(paint) {
+  const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  // --- running gear
+  const out = []; v5Arc(out, [.95, .38], .34, Math.PI / 2, -2.2, 12); out.push([.55, .02], [-.62, .02]); v5Arc(out, [-.78, .33], .33, -1.25, -Math.PI * 1.5, 10); out.push([-.40, .68], [.62, .71]);
+  for (const sy of [-1, 1]) {
+    v5Track(M, out, sy > 0 ? .30 : -.48, sy > 0 ? .48 : -.30, .04, .07, K.trk, K.trkR);
+    v124Sprocket(M, K, .95, sy * .39, .38, .32, .12, sy, 12);
+    [.42, .14, -.14, -.42].forEach((x, i) => v118Spoked(M, K, x, sy * (i % 2 ? .34 : .44), .31, .24, .055, sy, 8, .035));
+    v118Spoked(M, K, -.78, sy * .39, .33, .29, .08, sy, 8, .04);                                                     // idler
+    M.box(-1.15, .97, sy > 0 ? .28 : -.50, sy > 0 ? .50 : -.28, .76, .80, K.hull);                                    // track cover (top)
+    M.box(-1.15, .97, sy > 0 ? .48 : -.50, sy > 0 ? .50 : -.48, .62, .80, K.hull);                                    // outer skirt
+    M.hex8([[.97, sy * .28, .80], [1.18, sy * .28, .62], [1.18, sy * .50, .62], [.97, sy * .50, .80], [.97, sy * .28, .76], [1.15, sy * .28, .60], [1.15, sy * .50, .60], [.97, sy * .50, .76]], K.hull);   // front slope
+    L('z', [.77, sy * .40, .80], [[0, 0], [0, .045], [.03, .045], [.03, 0]], 12, K.dark);                              // filler cap
+  }
+  // --- hull tub, engine cover + saddle, rear bench, stowage box, rear plate, tow bracket
+  extrudeXZ(M, [[1.12, .78], [1.04, .40], [.80, .22], [-1.05, .22], [-1.16, .36], [-1.16, .80]], -.29, .29, K.hull);
+  extrudeXZ(M, [[1.12, .78], [1.06, .92], [.90, .96], [.30, .96], [.30, .78]], -.24, .24, K.hull);                 // engine cover
+  for (let k = 0; k < 5; k++) M.box(.52 - k * .05, .54 - k * .05, -.18, .18, .955, .968, K.grille);                  // cover louvres
+  M.hex8([[.58, -.08, .96], [.28, -.14, .96], [.28, .14, .96], [.58, .08, .96], [.58, -.07, 1.0], [.28, -.13, 1.02], [.28, .13, 1.02], [.58, .07, 1.0]], K.seat);   // saddle
+  M.box(.18, .26, -.44, .44, .80, 1.10, K.seat); M.box(.26, .29, -.44, .44, .80, 1.12, K.hull);                    // rear bench backrest (faces aft)
+  M.box(-.48, .18, -.44, .44, .80, .90, K.seat);                                                                    // bench cushion
+  M.box(-1.14, -.48, -.46, .46, .80, .88, K.hull); M.box(-1.10, -.52, -.42, .42, .88, .90, K.dark);                 // rear stowage box + lid
+  for (const sy of [-1, 1]) { v5Poly(M, [[.24, sy * .47, .80], [.20, sy * .47, 1.12], [-.24, sy * .47, 1.14], [-.40, sy * .47, .90]], .014, K.dark, 5);   // side grab rails
+    v5Poly(M, [[-1.10, sy * .44, .88], [-1.08, sy * .44, 1.02], [-.95, sy * .44, 1.04]], .012, K.dark, 5); }
+  M.box(-1.19, -1.15, -.30, .30, .30, .80, K.hull); M.box(-1.30, -1.18, -.05, .05, .38, .46, K.dark);                // rear plate + tow bracket
+  L('x', [-1.30, 0, .42], [[0, .03], [0, .05], [-.04, .05], [-.04, .03]], 12, K.dark);
+  // --- front fork, wheel, mudguard, lamp, bars
+  v118Spoked(M, K, 1.44, 0, .36, .36, .10, 1, 12, .07);
+  v121Fender(M, 1.44, 0, .36, .42, .14, .30, Math.PI * .92, K.hull);
+  for (const sy of [-1, 1]) { v5Rod(M, [1.44, sy * .075, .36], [1.24, sy * .075, .94], .02, K.dark, 6); v5Rod(M, [1.40, sy * .075, .40], [1.12, sy * .06, .80], .015, K.dark, 5); }   // girder fork + link
+  v5Rod(M, [1.24, 0, .92], [1.19, 0, 1.04], .035, K.dark, 8);                                                         // steering head
+  M.box(1.14, 1.26, -.10, .10, .90, .96, K.dark);                                                                    // fork crown
+  L('x', [1.30, 0, .96], [[0, 0], [0, .075], [.06, .075], [.10, .06], [.10, 0]], 14, K.dark); L('x', [1.40, 0, .96], [[0, 0], [0, .06], [.006, .06], [.006, 0]], 14, K.glass);   // headlamp
+  v5Poly(M, [[.84, -.32, 1.14], [1.05, -.20, 1.10], [1.19, 0, 1.05], [1.05, .20, 1.10], [.84, .32, 1.14]], .014, K.dark, 6);   // handlebar
+  for (const sy of [-1, 1]) v5Rod(M, [.84, sy * .32, 1.14], [.78, sy * .34, 1.15], .022, K.black, 6);                // grips
+  return M;
+}
+
 /** The ported builders by `builder` id (data/art/models.json), as v214 keyed them. */
 export const VEHICLES = {
   m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
   m3amb: buildM3Amb, m18: buildM18, m8hmc: buildM8HMC, m8grey: buildM8Grey, m7: buildM7,
+  tiger: buildTiger2, panther: buildPanther2, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar, wirbelwind: buildWirbelwind,
+  stug3g: buildStuG3G, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, bergepanther: buildBergepanther,
+  sdkfz251: buildSdKfz251, stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
+  wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
 };

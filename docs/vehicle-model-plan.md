@@ -1,10 +1,12 @@
 # Vehicle models — work list and workflow (D7-3, planned 2026-12-11)
 
-Status (2026-12-12): **US batch done** (Phase 1, approved on its sheet): 12 v214 builders ported unchanged to
-`src/presentation/models/vehicles.js` (template `vehicle` in `mesh.js`), every US vehicle but the Sherman variants
-(Phase 4). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
-the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 1 for Wehrmacht /
-Afrikakorps / British.
+Status (2026-12-12): Phase 1 **US and Wehrmacht batches done** (each approved on its sheet): 30 v214 builders ported
+unchanged to `src/presentation/models/vehicles.js` (template `vehicle` in `mesh.js`). US: every vehicle but the Sherman
+variants (Phase 4). Wehrmacht: every produced vehicle but the Sturmtiger (Phase 3; v214 also had the Kettenkrad and
+Wirbelwind), plus the Afrikakorps squads on the same vehicles (Tigers, command Pz IV, StuG D, Marder, Walking Stuka,
+Opel Blitz). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
+the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 1 for Afrikakorps (Pz III,
+8-Rad) and British (Stuart, Grant).
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
@@ -38,7 +40,8 @@ One commit per faction batch inside each phase; each batch gives the user a bake
 
 1. **Blueprint.** Hull length, width, height; turret ring position and size; gun length and calibre; road wheels and
    track width — from published technical data (manuals, museum data sheets), written to `data/art/models.json` with
-   `source` (as `m4a1_sherman` does). No CoH3 meshes or textures.
+   `source` (as `m4a1_sherman` does). No CoH3 meshes or textures. The user reviews the blueprints and photos used for
+   accuracy personally (2026-12-12): list them for the user before building from them.
 2. **Template or builder.** Pick the template (Phase 0), or port the v214 builder unchanged (vertices equal v214's,
    as for the team weapons). Extra parts (aerial, rocket rack, sponson) are small shape helpers on the hull.
 3. **Squads.** List every unit id that uses it (`squads`); a close variant uses the base model with `stands_in` (why)

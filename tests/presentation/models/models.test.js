@@ -61,13 +61,14 @@ test('vehicles (ported from v214): every builder builds in its side\'s paint, of
     const v = build(m, OLIVE), [x, y, z] = [0, 1, 2].map(k => ax(v.hull, k));
     assert.ok(v.hull.M.length > 5000 && v.hull.P.every(Number.isFinite) && v.hull.mats[0].c.join() === OLIVE.join(), `${id}: a full mesh in the paint`);
     assert.ok(x[0] > -5 && x[1] < 5 && y[0] > -1.8 && y[1] < 1.8 && z[0] > -0.1 && z[1] < 4.6, `${id}: a vehicle's size ${JSON.stringify([x, y, z])}`);
-    assert.ok(Math.abs(x[0] + x[1]) < 1.6, `${id}: centred on x (x0)`);
+    const tx = v.turret ? ax(v.turret, 0).map(t => t + v.pivot[0]) : x;   // the whole vehicle, gun included
+    assert.ok(Math.abs(Math.min(x[0], tx[0]) + Math.max(x[1], tx[1])) < 1.4, `${id}: centred on x (x0)`);
     for (const sq of m.squads) assert.equal(data.units.sbps[sq].kind, 'vehicle', `${id}: ${sq}`);
     for (const sq of Object.keys(m.stands_in ?? {})) assert.ok(m.squads.includes(sq), `${id}: stands in for its own squad ${sq}`);
     assert.equal(!!v.turret, !!m.pivot, `${id}: a turret exactly with a pivot`);
     if (!v.turret) continue;
     const [px, py, pz] = v.pivot, tz = ax(v.turret, 2);
     assert.ok(px > x[0] && px < x[1] && py > y[0] && py < y[1] && pz > 0.8 && pz < z[1] + 0.15, `${id}: pivot over the hull, at its deck`);
-    assert.ok(v.turret.M.length > 500 && tz[0] > -1.1 && Math.hypot(...[0, 1].map(k => ax(v.turret, k)).map(([a, b]) => (a + b) / 2)) < 1.6, `${id}: the turret around its pivot`);
+    assert.ok(v.turret.M.length > 500 && tz[0] > -1.1 && [0, 1].every(k => { const [a, b] = ax(v.turret, k); return a < 0 && b > 0; }), `${id}: the turret around its pivot`);
   }
 });

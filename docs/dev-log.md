@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 1: Wehrmacht vehicles)
+- **Done:** 18 more v214 builders in `vehicles.js` (vehicles.js regenerated from v214 for both batches; all 30 equal
+  v214's builders to 1.9e-10 m, up to where v214 added riders and markings; Wanze and Kettenkrad riders dropped), 18
+  models in `data/art/models.json`, 28 squads (Wehrmacht and the Afrikakorps squads on the same vehicles), `stands_in`:
+  StuG D, DAK Marder, Nashorn, 251/16, Walking Stuka, fuel truck. Test: centring on the whole vehicle with its gun, the
+  pivot inside the turret. Sheet approved by the user. User (2026-12-12): they review the blueprints and photos used for
+  accuracy personally.
+- **Next:** Phase 1 for Afrikakorps (Pz III, 8-Rad) and British (Stuart, Grant); Sturmtiger in Phase 3; the Pz IV and
+  Sherman template models could take v214's builders (ask first: changes approved models).
+
 ## 2026-12-12 (D7-3 Phase 1: US vehicles)
 - **Done:** 12 v214 vehicle builders ported unchanged (`src/presentation/models/vehicles.js`; each mesh equals v214's own
   builder to 1.5e-10 m, up to where v214 added riders and US stars), template `vehicle` in `mesh.js` (`x0` centre, turret
