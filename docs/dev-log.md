@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 1: US vehicles)
+- **Done:** 12 v214 vehicle builders ported unchanged (`src/presentation/models/vehicles.js`; each mesh equals v214's own
+  builder to 1.5e-10 m, up to where v214 added riders and US stars), template `vehicle` in `mesh.js` (`x0` centre, turret
+  split by `Mesh.grp` → `Mesh.G` around `pivot`), `prismXY` / `rectZ` / `belt` ported into `bake.js` `Mesh`; 12 models in
+  `data/art/models.json` (schema `Vehicle`, `stands_in` per squad: assault carrier, Dodge ambulance, Priest Kangaroo,
+  M7B1); test in `tests/presentation/models/models.test.js`. Sheet approved by the user. Phase 0 templates deferred until
+  a model needs one; M29 and M8 Scott came in Phase 1 (v214 had builders).
+- **Next:** Phase 1 for Wehrmacht, Afrikakorps and British; markings (stars, crosses) later.
+
 ## 2026-12-12 (Windows: web build paths, generated-file check)
 - **Done:** `tools/build-web.js` listed files with backslashes on Windows (wrong URLs in the service worker cache
   list; `build-web.test.js` failed); it now joins with forward slashes. `build-data.js --check` ignores CRLF, so a

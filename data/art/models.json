@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Vehicle (D7-3): `builder` (a v214 vehicle mesh in src/presentation/models/vehicles.js, ported unchanged), `x0` (m: the model centre on the builder's x axis, v214 X0), `pivot` [x, y, z] (m, builder frame: the turret ring centre; the turret part turns on its own), `stands_in` { squad: why the model is borrowed until that squad's vehicle has its own }. Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -521,6 +521,103 @@
       ],
       "tow": { "axle": [0, 0.41], "pitch": 10 },
       "squads": ["leig_75mm_ger", "leig_75mm_ak"]
+    },
+    "m24_chaffee": {
+      "class": "vehicle",
+      "name": "M24 Chaffee light tank",
+      "source": "v214 m24 builder: 4-view line drawing (hull 5.03 m, 5.56 m with gun, 2.95 m wide) + colour 4-view (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m24",
+      "pivot": [-0.25, 0, 1.6],
+      "squads": ["chaffee_us"]
+    },
+    "m31_trv": {
+      "class": "vehicle",
+      "name": "M31 tank recovery vehicle (M3 Lee chassis)",
+      "source": "v214 m31 builder: 3-view (46.8 px/m) + painting: dummy turret with the boom, rear superstructure (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m31",
+      "x0": -0.55,
+      "squads": ["recovery_vehicle_us"]
+    },
+    "willys_jeep": {
+      "class": "vehicle",
+      "name": "1/4-ton 4x4 truck (Willys MB) with .50 cal on the M31 pedestal",
+      "source": "v214 jeep builder: blueprint (3.35 × 1.57 m, wheelbase 2.03 m, track 1.245 m) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "jeep",
+      "x0": -0.15,
+      "squads": ["truck_4x4_us"]
+    },
+    "m29_weasel": {
+      "class": "vehicle",
+      "name": "M29 Weasel",
+      "source": "v214 m29 builder: side view (3.20 × 1.68 m, body top 1.31 m) + 4-view line drawing (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m29",
+      "squads": ["m29_weasal_us"]
+    },
+    "m3_halftrack": {
+      "class": "vehicle",
+      "name": "M3 half-track personnel carrier",
+      "source": "v214 m3ht builder: side / top / front / rear drawings (wheelbase 3.44 m, body 1.96 m wide) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m3ht",
+      "x0": 0.1,
+      "stands_in": { "halftrack_assault_us": "the assault carrier is an M3 with more machine guns, not modelled yet" },
+      "squads": ["halftrack_us", "halftrack_assault_us"]
+    },
+    "m3_gmc": {
+      "class": "vehicle",
+      "name": "M3 75 mm gun motor carriage",
+      "source": "v214 m3gmc builder: the M3 half-track drawings with the 75 mm M1897A4 on its shielded mount (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m3gmc",
+      "x0": 0.25,
+      "squads": ["halftrack_75mm_us"]
+    },
+    "m16_mgmc": {
+      "class": "vehicle",
+      "name": "M16 multiple gun motor carriage (M45 quadmount)",
+      "source": "v214 m16 builder: the M3 half-track drawings (M16 side 75.3 px/m); the quadmount turns on its ring (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m16",
+      "x0": -0.1,
+      "pivot": [-1.68, 0, 1.98],
+      "squads": ["halftrack_quad_us"]
+    },
+    "m3_ambulance": {
+      "class": "vehicle",
+      "name": "M3 half-track ambulance",
+      "source": "v214 m3amb builder: the M3 half-track under a tarpaulin on bows, red crosses on white panels (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m3amb",
+      "x0": 0.1,
+      "stands_in": { "ambulance_us": "the Dodge WC54 ambulance is not modelled yet; the M3 medical half-track stands in" },
+      "squads": ["halftrack_medical_us", "ambulance_us"]
+    },
+    "m18_hellcat": {
+      "class": "vehicle",
+      "name": "M18 Hellcat tank destroyer",
+      "source": "v214 m18 builder: drawings: sloped sponsons, open wedge turret, 76 mm M1A1, 5 torsion-bar road wheels (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m18",
+      "pivot": [-0.35, 0, 1.53],
+      "squads": ["hellcat_us"]
+    },
+    "m8_scott": {
+      "class": "vehicle",
+      "name": "M8 75 mm howitzer motor carriage (Scott)",
+      "source": "v214 m8hmc builder: 4-view (102.5 px/m) + photo: M5 chassis, open rounded turret (not turned on its own in v214) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m8hmc",
+      "squads": ["scott_us"]
+    },
+    "m8_greyhound": {
+      "class": "vehicle",
+      "name": "M8 Greyhound light armored car",
+      "source": "v214 m8grey builder: drawings: hexagonal hull, open conical turret with 37 mm M6, six 9.00-20 wheels at X 1.69 / -.38 / -1.61 (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m8grey",
+      "pivot": [0.11, 0, 1.48],
+      "squads": ["greyhound_us"]
+    },
+    "m7_priest": {
+      "class": "vehicle",
+      "name": "M7 Priest 105 mm howitzer motor carriage",
+      "source": "v214 m7 builder: 4-view blueprint (144 px/m) + cutaway render: M3 chassis, 105 mm offset left, .50 in the pulpit (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "m7",
+      "stands_in": { "priest_africa_uk": "the British M7B1 is the M7 on the M4A3 chassis, outwardly the same", "priest_kangaroo_us": "the Kangaroo is a Priest with the howitzer removed, not modelled yet" },
+      "squads": ["priest_us", "priest_africa_uk", "priest_kangaroo_us"]
     }
   }
 }

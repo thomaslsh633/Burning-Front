@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — US vehicle models (2026-12-12)
+- Every US vehicle except the Sherman variants now has its own model instead of a plain disc: M24 Chaffee, M31 recovery
+  vehicle, jeep, M29 Weasel, M3 half-track (also the assault carrier), M3 75 mm gun carriage, M16 quad .50, M3 medical
+  half-track (also the ambulance), M18 Hellcat, M8 Scott, M8 Greyhound and M7 Priest (also the British M7B1 and the
+  Priest Kangaroo). The Chaffee, Hellcat and Greyhound turrets and the M16 quad mount turn on their own.
+
 ## rewrite — three doctrines for Afrikakorps and British; Rangers; LG 40 drop (2026-12-11)
 - Afrikakorps: Italian Airborne joins Italian Infantry. British: Polish Cavalry joins Armoured.
 - Rangers are built only with the US Infantry doctrine; Riflemen can no longer become Rangers.

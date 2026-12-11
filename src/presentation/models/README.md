@@ -8,6 +8,10 @@
   map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
+- vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
+  and markings v214 added: M24, M31, jeep, M29, M3 half-track (M3, 75 mm GMC, M16, ambulance), M18, M8 Scott, M8 Greyhound,
+  M7; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
+  the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm
   Flak 38; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun shades from the side's paint
@@ -44,7 +48,7 @@
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `build`; `TEAM_WEAPONS`, `paletteOf`
+- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside
@@ -56,8 +60,8 @@
 
 ## Not built
 - collars, pockets and buttons (D7-2d), headgear, gear and class kits (D7-2e), poses
-  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), crew poses at the guns (gunner, loader, seated; the crew uses `work` / `crouch` / `binoculars` for now), own models for the stand-ins (`stands_in`) and per-class formations on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); other vehicle
-  classes and v214's vehicle models (after D7-2)
+  (D7-2f), thrown items (grenades, Panzerfaust, satchel: abilities, not carried weapons) and slung weapons (D7-2g), crew poses at the guns (gunner, loader, seated; the crew uses `work` / `crouch` / `binoculars` for now), own models for the stand-ins (`stands_in`) and per-class formations on the map (D7-2h), portraits (D7-2i) (docs/character-plan.md §6); the other factions' vehicles,
+  the Sherman variants and the vehicle templates (D7-3, `docs/vehicle-model-plan.md`)
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

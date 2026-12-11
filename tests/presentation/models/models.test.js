@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, createModels, Mesh, renderMesh, viewFor, lightFor } from '../../../src/presentation/models/index.js';
+import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES } from '../../../src/presentation/models/index.js';
 import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { gameData } from '../../helpers/game-data.js';
@@ -51,4 +51,23 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
   const bakedAfterFirst = baked;
   for (let i = 0; i < 3; i++) real.draw(ctx, s.units.u1, 'american', 0, 0, { angle: 105, turret: 165, scale: 5, pitch: 35 });
   assert.equal(baked > 0 && baked === bakedAfterFirst, true, 'nothing re-baked after the first draw');
+});
+
+test('vehicles (ported from v214): every builder builds in its side\'s paint, of a vehicle\'s size, the turret on its pivot inside the hull', () => {
+  const vehicles = Object.entries(art.models).filter(([, m]) => m.class === 'vehicle');
+  assert.deepEqual(Object.keys(VEHICLES).sort(), [...new Set(vehicles.map(([, m]) => m.builder))].sort(), 'every builder has a model');
+  const ax = (M, k) => { let a = Infinity, b = -Infinity; for (let i = k; i < M.P.length; i += 3) { a = Math.min(a, M.P[i]); b = Math.max(b, M.P[i]); } return [a, b]; };
+  for (const [id, m] of vehicles) {
+    const v = build(m, OLIVE), [x, y, z] = [0, 1, 2].map(k => ax(v.hull, k));
+    assert.ok(v.hull.M.length > 5000 && v.hull.P.every(Number.isFinite) && v.hull.mats[0].c.join() === OLIVE.join(), `${id}: a full mesh in the paint`);
+    assert.ok(x[0] > -5 && x[1] < 5 && y[0] > -1.8 && y[1] < 1.8 && z[0] > -0.1 && z[1] < 4.6, `${id}: a vehicle's size ${JSON.stringify([x, y, z])}`);
+    assert.ok(Math.abs(x[0] + x[1]) < 1.6, `${id}: centred on x (x0)`);
+    for (const sq of m.squads) assert.equal(data.units.sbps[sq].kind, 'vehicle', `${id}: ${sq}`);
+    for (const sq of Object.keys(m.stands_in ?? {})) assert.ok(m.squads.includes(sq), `${id}: stands in for its own squad ${sq}`);
+    assert.equal(!!v.turret, !!m.pivot, `${id}: a turret exactly with a pivot`);
+    if (!v.turret) continue;
+    const [px, py, pz] = v.pivot, tz = ax(v.turret, 2);
+    assert.ok(px > x[0] && px < x[1] && py > y[0] && py < y[1] && pz > 0.8 && pz < z[1] + 0.15, `${id}: pivot over the hull, at its deck`);
+    assert.ok(v.turret.M.length > 500 && tz[0] > -1.1 && Math.hypot(...[0, 1].map(k => ax(v.turret, k)).map(([a, b]) => (a + b) / 2)) < 1.6, `${id}: the turret around its pivot`);
+  }
 });

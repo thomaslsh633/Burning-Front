@@ -1,6 +1,10 @@
 # Vehicle models — work list and workflow (D7-3, planned 2026-12-11)
 
-Status: **plan only; the user has not said go yet.** Ask before starting Phase 0.
+Status (2026-12-12): **US batch done** (Phase 1, approved on its sheet): 12 v214 builders ported unchanged to
+`src/presentation/models/vehicles.js` (template `vehicle` in `mesh.js`), every US vehicle but the Sherman variants
+(Phase 4). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
+the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 1 for Wehrmacht /
+Afrikakorps / British.
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
@@ -13,7 +17,7 @@ hull, checked on a baked sprite sheet.
 | --- | --- | --- |
 | Infantry (all squads) | figure rules (`data/art/infantry.json`) | — |
 | Team weapons | 24 models (every produced one) | — |
-| Vehicles | M4A1 Sherman, Panzer IV H (`tank` template) | **101 vehicles → 54 shared models** (26 have a v214 builder to port, 4 partial, 24 new) |
+| Vehicles | M4A1 Sherman, Panzer IV H (`tank` template); US: M24, M31, jeep, M29, M3 / M3 GMC / M16 / M3 ambulance, M18, M8 Scott, M8 Greyhound, M7 (`vehicle`, ported) | **101 vehicles → 54 shared models** (26 have a v214 builder to port, 4 partial, 24 new) |
 
 By unlock: 43 base, 41 doctrine, 4 research, 13 conversion (upgrade) targets. The list below was made at commit
 `f3dbf48` (266 squads); regenerate it if production or doctrines change.

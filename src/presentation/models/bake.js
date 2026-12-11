@@ -14,7 +14,7 @@ const neg = a => [-a[0], -a[1], -a[2]];
 
 /** A triangle mesh: positions, per-vertex normals, optional per-vertex colours (C, -1 = the material's) and a material per triangle. */
 export class Mesh {
-  constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.mats = []; this.UV = []; }
+  constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.G = []; this.grp = 0; this.mats = []; this.UV = []; }   // G: per-triangle part (1 = turret, set by grp while building)
   /**
    * A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes
    * cast shadows and AO), tex? }. tex = { w, h, sx, sy (metres per tile), idx (colour index per pixel), pal ([r, g, b] per
@@ -27,7 +27,7 @@ export class Mesh {
     if (uv) this.UV[this.M.length] = uv;
     P.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); N.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
     if (ca) C.push(ca[0], ca[1], ca[2], cb[0], cb[1], cb[2], cc[0], cc[1], cc[2]); else C.push(-1, -1, -1, -1, -1, -1, -1, -1, -1);
-    this.M.push(m);
+    this.M.push(m); this.G.push(this.grp);
   }
   /** A flat quad; its normal points away from `inside` (a point inside the solid). */
   quad(a, b, c, d, m, inside) {
@@ -73,6 +73,44 @@ export class Mesh {
         const A = pos(t0, r0, c0, s0), B = pos(t1, r1, c0, s0), C = pos(t1, r1, c1, s1), D = pos(t0, r0, c1, s1), n0 = nor(na, nr, c0, s0), n1 = nor(na, nr, c1, s1);
         this.tri(A, B, C, n0, n0, n1, m); this.tri(A, C, D, n0, n1, n1, m);
       }
+    }
+  }
+  // prismXY, rectZ, belt: v214 TankBaker Mesh methods, unchanged (its vehicles call them: vehicles.js)
+  prismXY(poly, z0, z1, m) {
+    const n = poly.length; let cx = 0, cy = 0; poly.forEach(p => { cx += p[0] / n; cy += p[1] / n; });
+    const fn = poly.map((a, i) => { const b = poly[(i + 1) % n]; let nx = b[1] - a[1], ny = -(b[0] - a[0]); const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; if (nx * ((a[0] + b[0]) / 2 - cx) + ny * ((a[1] + b[1]) / 2 - cy) < 0) { nx = -nx; ny = -ny; } return [nx, ny]; });
+    const vn = (i, e) => { const f0 = fn[(i - 1 + n) % n], f1 = fn[i]; if (f0[0] * f1[0] + f0[1] * f1[1] > 0.8) { const x = f0[0] + f1[0], y = f0[1] + f1[1], l = Math.hypot(x, y); return [x / l, y / l, 0]; } return [fn[e][0], fn[e][1], 0]; };
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, a = poly[i], b = poly[j], na = vn(i, i), nb = vn(j, i);
+      this.tri([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1], na, nb, nb, m); this.tri([a[0], a[1], z0], [b[0], b[1], z1], [a[0], a[1], z1], na, nb, na, m);
+      this.tri([cx, cy, z1], [a[0], a[1], z1], [b[0], b[1], z1], [0, 0, 1], [0, 0, 1], [0, 0, 1], m);
+      this.tri([cx, cy, z0], [a[0], a[1], z0], [b[0], b[1], z0], [0, 0, -1], [0, 0, -1], [0, 0, -1], m);
+    }
+  }
+  // rectangle in XY rotated by `ang`, extruded along Z
+  rectZ(cx, cy, ang, len, wid, z0, z1, m) {
+    const c = Math.cos(ang), s = Math.sin(ang), h = [[len / 2, wid / 2], [len / 2, -wid / 2], [-len / 2, -wid / 2], [-len / 2, wid / 2]];
+    this.prismXY(h.map(([a, b]) => [cx + a * c - b * s, cy + a * s + b * c]), z0, z1, m);
+  }
+  // hollow loop (track belt): outer/inner = [[x,z],…] same length, extruded along Y
+  belt(outer, inner, y0, y1, m) {
+    const n = outer.length; let cx = 0, cz = 0; outer.forEach(p => { cx += p[0] / n; cz += p[1] / n; });
+    const fn = outer.map((a, i) => { const b = outer[(i + 1) % n]; let nx = b[1] - a[1], nz = -(b[0] - a[0]); const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; if (nx * ((a[0] + b[0]) / 2 - cx) + nz * ((a[1] + b[1]) / 2 - cz) < 0) { nx = -nx; nz = -nz; } return [nx, nz]; });
+    const vn = (i, e) => { const f0 = fn[(i - 1 + n) % n], f1 = fn[i]; if (f0[0] * f1[0] + f0[1] * f1[1] > 0.8) { const x = f0[0] + f1[0], z = f0[1] + f1[1], l = Math.hypot(x, z); return [x / l, z / l]; } return fn[e]; };
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, oa = outer[i], ob = outer[j], ia = inner[i], ib = inner[j];
+      const na = vn(i, i), nb = vn(j, i);
+      for (const [ya, yb] of [[y0, y1]]) {
+        // outer wall
+        this.tri([oa[0], ya, oa[1]], [ob[0], ya, ob[1]], [ob[0], yb, ob[1]], [na[0], 0, na[1]], [nb[0], 0, nb[1]], [nb[0], 0, nb[1]], m);
+        this.tri([oa[0], ya, oa[1]], [ob[0], yb, ob[1]], [oa[0], yb, oa[1]], [na[0], 0, na[1]], [nb[0], 0, nb[1]], [na[0], 0, na[1]], m);
+        // inner wall (faces the hollow)
+        this.tri([ia[0], ya, ia[1]], [ib[0], ya, ib[1]], [ib[0], yb, ib[1]], [-na[0], 0, -na[1]], [-nb[0], 0, -nb[1]], [-nb[0], 0, -nb[1]], m);
+        this.tri([ia[0], ya, ia[1]], [ib[0], yb, ib[1]], [ia[0], yb, ia[1]], [-na[0], 0, -na[1]], [-nb[0], 0, -nb[1]], [-na[0], 0, -na[1]], m);
+      }
+      // side faces (±Y)
+      this.tri([oa[0], y0, oa[1]], [ob[0], y0, ob[1]], [ib[0], y0, ib[1]], [0, -1, 0], [0, -1, 0], [0, -1, 0], m); this.tri([oa[0], y0, oa[1]], [ib[0], y0, ib[1]], [ia[0], y0, ia[1]], [0, -1, 0], [0, -1, 0], [0, -1, 0], m);
+      this.tri([oa[0], y1, oa[1]], [ob[0], y1, ob[1]], [ib[0], y1, ib[1]], [0, 1, 0], [0, 1, 0], [0, 1, 0], m); this.tri([oa[0], y1, oa[1]], [ib[0], y1, ib[1]], [ia[0], y1, ia[1]], [0, 1, 0], [0, 1, 0], [0, 1, 0], m);
     }
   }
 }

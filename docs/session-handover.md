@@ -21,9 +21,10 @@ Last code commit `f3dbf48`. At that commit `npm test` gave 591 pass, 0 fail, and
 - **Code:** the rewrite lives in `src/`, in three layers that call downward only (presentation → logic / services;
   logic → logic; services → services; `src/app/` wires them). `legacy/` is the frozen v214 game, a reference only.
 - **Stage:** D6 (balance) is closed. D7 (art): infantry and team weapons are drawn; **D7-3, vehicles, is next**.
-  Only two vehicle models exist (`m4a1_sherman`, `panzer_iv_h`); every other vehicle is drawn as a plain disc.
-- **Status:** the D7-3 plan is written (`docs/vehicle-model-plan.md`) but **the user has not said go**. They asked to
-  see the plan first and confirm before any model work.
+  Vehicle models: `m4a1_sherman`, `panzer_iv_h` and the US batch; every other vehicle is drawn as a plain disc.
+- **Status (2026-12-12):** D7-3 started: the US batch is done (12 v214 builders, `vehicles.js`); see
+  `docs/vehicle-model-plan.md` for what is next. Each batch is shown to the user
+  as a baked sheet and committed only once they approve it.
 
 ## 2. Completed work (last session, 2026-12-10 / 11)
 
