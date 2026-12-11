@@ -63,7 +63,7 @@ export const UNIT_TURN_END = Object.freeze([
   { axis: 'visibility', run: (s, d, rng, id) => vision.visibilityTurnEnd(s, id, d) },
   { axis: 'action', run: (s, d, rng, id) => turn.actionTurnEnd(s, id) },
   { axis: 'morale', run: (s, d, rng, id) => status.engagedTurnEnd(s, id) },
-  { axis: 'stance', run: (s, d, rng, id) => crew.crewTurnEnd(s, id, d) },
+  { axis: 'stance', run: (s, d, rng, id) => crew.crewTurnEnd(s, id) },
   { axis: 'location', run: null },
   { axis: 'life', run: (s, d, rng, id) => lifecycle.lifeTurnEnd(s, id) },
   { axis: 'turret', run: (s, d, rng, id) => movement.turretReturn(s, id, s.units[id].engaged) },

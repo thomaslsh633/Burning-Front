@@ -1,4 +1,4 @@
-// Raw pointer and key events → intents: tap → tapHex, one-finger / mouse drag → dragHex (each new hex under the pointer; the
+// Raw pointer and key events → intents: tap → tapHex (off the map: tapOutside), one-finger / mouse drag → dragHex (each new hex under the pointer; the
 // turn stage uses it — the page sets touch-action none then, otherwise a touch drag scrolls), a press held still for
 // LONG_MS → longPress (and no tap), mouse wheel and two-finger pinch → zoom (continuous), two-finger twist → rotate by the
 // twist's own angle (continuous). Keys (attachKeys): docs/ui-ux-plan.md §5.3. Panning is the page's own scrolling (the canvas sits in a scroll
@@ -49,7 +49,7 @@ export function attach(canvas, toHex, onIntent) {
     if (down.size < 2) pinch = down.size ? pinch : null;
     if (wasPinch || long || e.type === 'pointercancel') return;
     const h = hexOf(e);
-    if (h) onIntent({ type: 'tapHex', c: h.c, r: h.r });
+    onIntent(h ? { type: 'tapHex', c: h.c, r: h.r } : { type: 'tapOutside' });
   };
   const onWheel = e => { e.preventDefault(); onIntent({ type: 'zoom', factor: Math.exp(-e.deltaY * 0.0015) }); };   // trackpads send small steps
   const onMenu = e => e.preventDefault();   // a long press opens the inspect card, not the browser menu

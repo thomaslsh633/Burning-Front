@@ -41,6 +41,8 @@ test('direction and turn steps', () => {
   assert.equal(hex.turnSteps(0, 3), 3);
   assert.equal(hex.turnSteps(5, 1), 2);
   assert.equal(hex.turnSteps(2, 2), 0);
+  assert.deepEqual([[0, 0.5], [0, 2], [0, 2.01], [5.5, 0.5], [0.1, 0.1 + 1e-12]].map(([a, b]) => hex.turnSteps(a, b)), [1, 2, 3, 1, 0], 'free angles round up');
+  assert.deepEqual(hex.neighbours(H(4, 4)).map(n => hex.arcContains(H(4, 4), 0.5, 60, n)), [true, true, false, false, false, false], 'a 60° arc aimed at 30° holds E and SE');
 });
 
 test('arcs: 120° around facing east covers E and the two diagonals beside it only', () => {

@@ -5,7 +5,7 @@
 ## Owns
 - UiState: selection, mode, preview, camera target, open panel
 - modes: idle → unitSelected → movePreview / attackPreview / skillTargeting / deployPlacement / buildPlacement / turnStage (one file per mode)
-- UI rules from SPEC §8: two-tap confirm, tap elsewhere cancels, turn tray, long-press range view
+- UI rules from SPEC §8: two-tap confirm, tap elsewhere cancels (off the map or an unusable hex: `tapOutside` → mode, then selection), turn tray (any angle), long-press range view, red outlines on attackable enemies
 
 ## Public API (exported from `index.js`)
 - `createController({ store, data, onUiChange })` → `{ ui(), actions(), highlights(), canUndo(), onIntent(intent) }` (intents: tapHex, dragHex, longPress, back, rotate, zoom, tapButton, pickButton) — done for the greybox;

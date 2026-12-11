@@ -109,6 +109,23 @@ export function counterFire(state, d, rng, unitId, attackerId) {
  * The onStep hook for a move (movement.applyMove): every enemy MG on overwatch that can see and hit the mover fires once
  * (no counter fire); the move stops when the mover dies or is pinned (data/balance/turn.json). reacted.fired counts shots.
  */
+/**
+ * Move step (playtest 2026-12-11): overwatch fires first; then a mover that sees an enemy its side did not see when the
+ * move began stops there (the rest of its move is kept). reacted.spotted counts such stops.
+ */
+export const moveStep = (d, rng, start, side, reacted) => {
+  const seen = vision.visibleHexes(start, d, side);
+  const known = new Set(Object.values(start.units).filter(e => e.team && e.team !== side && vision.canSee(start, d, side, e, seen)).map(e => e.id));
+  const fire = overwatchStep(d, rng, reacted);
+  return (state, moverId) => {
+    const r = fire(state, moverId), u = r.state.units[moverId];
+    if (r.stop || !u) return r;
+    const spotted = Object.values(r.state.units).some(e => e.team && e.team !== u.team && e.fsm.life === 'ACTIVE' && !known.has(e.id) && vision.unitSees(r.state, d, u, e));
+    if (spotted) reacted.spotted++;
+    return { ...r, stop: spotted };
+  };
+};
+
 export const overwatchStep = (d, rng, reacted = { fired: 0 }) => (state, moverId) => {
   const ids = turn.overwatchers(state, d, moverId);
   if (!ids.length) return { state, events: [], stop: false };

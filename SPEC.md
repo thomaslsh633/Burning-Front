@@ -44,7 +44,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   and placed units (named ones keep their ids), named areas, objectives (destroy, capture, escort, reach, hold, survive,
   eliminate, protect; primary, secondary or hidden until a trigger), failure conditions (turn limit, no units left) and
   triggers (when: turn N, an objective done, a unit destroyed, a team in an area, a point's owner; do: spawn units, a
-  message, set an objective, give resources). All judged at each turn start (objectives, then triggers, then the outcome):
+  message, set an objective, give resources; units spawned for the side to move act at once, 2026-12-11). All judged at each turn start (objectives, then triggers, then the outcome):
   the player wins when every primary objective is done (protect objectives only fail), loses when one fails. A hold is
   lost only when enemy units stand in the area and none of the player's do (contested, user 2026-12-10). Stars: 1 the
   win, 2 every secondary objective done, 3 also within the par turns. Deployment (D4-3): a mission whose player side has
@@ -189,7 +189,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Towed guns go on vehicles only (an own vehicle whose hold takes heavy weapons; packed): `towed_gun_slots` light 1, heavy 2. Heavy guns (the gun
   entity has no CoH3 move: 88 mm Flak 36, Cannone da 105, 3-inch M5, 17-pdr) never move or retreat on their crew (user 2026-12-06).
 - Emplaced: received damage −10 %, suppression −20 %; emplacing spends the remaining move; a crew that fired cannot pack up; only MGs emplace inside buildings (v159).
-- Packed crews emplace by themselves at the end of their turn (v206). Crews at game start begin emplaced, new / unloaded crews begin packed (v159).
+- Packed crews stay packed until the player emplaces them (playtest 2026-12-11; v206 set them up by themselves). Crews at game start begin emplaced, new / unloaded crews begin packed (v159).
 - Watch fire (toggle, default on): an emplaced direct-fire crew with a limited arc fires once per enemy turn, without return fire, at a visible enemy moving into range and arc (v159).
   AT weapons have no watch fire (v198). MG cover fire is gone (v159).
 - Concealment: an emplaced crew in cover that spends a whole own turn without firing becomes concealed (seen from 2 hexes, lost on moving / firing) (v159).
@@ -216,6 +216,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 6. Vehicles: facing, turret, reverse
 - Hull facing changes only by moving or by a turn action: up to 120° costs 1 move, wider turns 2 (up to 180°) (v197).
+  A turn points the unit at any angle (vehicles and team weapons alike; a move faces the step's direction) (playtest 2026-12-11, v130 free aim).
 - Turning: long-press drag or the 선회 tile opens the turn stage; the tray shows only "선회 확정" (no ✔ icon); empty-spot tap cancels;
   the red fire tiles follow the proposed arc while dragging; no text prompts (v185, v189, v190).
 - Vehicles may turn after attacking (v191). Emplace then pack in the same turn keeps the new direction (v191).
@@ -252,7 +253,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   blue = deploy / unload / drop / spawn (v30, v31, v32, v175; skill colours: `SKRGB` in `0300_17b_v30.js`). Each also has a shape
   (2026-11-28, art direction §3.1): move thin solid, targets corner chevrons, area diagonal hatch, blue dashed; no state by colour alone.
 - Two-tap actions: first tap previews (path + move cost, or skill result), a second tap on the same hex executes, anywhere else cancels (v30, v175).
-- Interaction phases (2026-11-28): selecting a unit shows its move tiles only; preparing anything else (attack, skill,
+  A tap off the map or on a hex the selected unit cannot use drops the mode, else the selection (2026-12-11).
+- Interaction phases (2026-11-28): selecting a unit shows its move tiles and red outlines on the enemies it can attack now (2026-12-11); preparing anything else (attack, skill,
   deploy, disembark) hides them and shows that step's tiles; an empty tap goes back to moving. Attack: red outlines on the
   targets. Skill (incl. mortars and artillery that attack only by skill): red outlines on the castable range (or targets);
   the first tap on one shows the area in orange (where the shells may land, or the smoke), a second tap casts. Deploy
@@ -266,7 +268,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   carries it (CoH3's per-weapon arcs are not used). Indirect fire has a minimum range (mortars 2–3, towed field guns 2,
   rockets, SPGs and heavy artillery 3; `data/balance/indirect.json`), except short-barrelled self-propelled guns and
   assault tanks (Brummbär, Stummel, Scott, M3 75 mm GMC, Semovente 75/18): none (2026-11-28). A selected unit with an arc shows it as a thin yellow solid
-  line out to that weapon's range. Turning: the Rotate tile (heavy weapons: in Set up / rotate) opens the turn stage — drag
+  line out to that weapon's range, the hexes inside the fan within range tinted yellow: its attack range (2026-12-11). Turning: the Rotate tile (heavy weapons: in Set up / rotate) opens the turn stage — drag
   on the map to point the unit (the arc follows), then Confirm (or Cancel); vehicles pay their hull-turn cost (v188).
 - Tray (2026-11-28, docs/ui-ux-plan.md §4.4): direct orders, abilities and Rotate in the primary tray; Weapons,
   Construction, Set up / rotate (heavy weapons), Production and Research behind a category button; units described by role,
@@ -277,7 +279,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   start restocks to 20.
 - HP preview: the banner HP bar shows the expected loss as a black section fading in and out; no numbers (v33).
 - Flow (2026-11-28, D3-3e): an attack preview shows a panel at the top centre (shooter → target, expected HP loss %,
-  expected kills when any, suppression, range band and cover); Undo (↶, above Next unit) takes back moves the store allows
+  expected kills when any, suppression, range band and cover; taps pass through it to the map, 2026-12-11); Undo (↶, above Next unit) takes back moves the store allows
   (no reveal, never attacks); a long press (450 ms) shows a unit (own or a seen enemy, expanded, read-only) or a hex
   (terrain, cover, infantry / vehicle move cost, elevation, smoke left) in the card without selecting, and the next tap only
   closes it; back (Esc, Android back) steps out: card / sheet → mode → category → selection; two-finger twist turns the map
@@ -300,6 +302,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
   obscured, cross blocked).
 - No instructional text on the map or in prompts ("tap again to …", landing labels) (v31, v188).
+- Sound (2026-12-11, `presentation/audio`): short synthesised cues as events play (shot, unit destroyed, enemy spotted,
+  unit ready, rank, point captured, turn start) and a tick on taps; at most three a batch; volume in Settings (Off / 30 / 60 / 100 %).
+  Full screen: the ⛶ button in the top bar (landscape lock where the browser allows; hidden where full screen is not offered).
 - Angular UI: border-radius ≤ 2 px; frame order cream edge > matte grey shade > blue-grey plate; unit card, tray buttons and combat previews use the same plate (v204).
 - Turn-end button: icon only; no idle-unit popup; briefing / log reachable from the settings menu (v205).
 - Theme presets taken from CoH3 UI colours only (v205).
@@ -427,8 +432,8 @@ Confirmed 2026-11-25 (rewrite):
 - Suppression has two states: suppressed (move −50 %, accuracy ×0.5) and pinned (no move except retreat, cannot capture);
   it decays at the own turn start, faster in cover. Values are tuned in data.
   D2 values (`data/balance/status.json`, 0–100): suppressed at 30, pinned at 80, back to normal below 20; decay 35 per own turn
-  start, 50 in cover. Emplacing spends the rest of the move and the action; a packed crew that must emplace sets up by itself
-  at its turn end. Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds of each squad.
+  start, 50 in cover. Emplacing spends the rest of the move and the action; a packed crew stays packed until emplaced
+  (2026-12-11). Veterancy XP = share of the victim's HP destroyed × its price; ranks at the CoH3 thresholds of each squad.
   Rank effects come by class (2026-12-10, `data/balance/veterancy.json`): infantry, AT infantry, engineers, snipers, MGs,
   indirect teams, AT guns, emplacements, artillery vehicles, transports, tank destroyers, heavy, medium and light vehicles
   (kind, role and CoH3 tags; first match wins), each reinforcing what the class is for. Effects stack by product over
@@ -475,7 +480,7 @@ Confirmed 2026-11-25 (rewrite):
   Units in bush or light forest are seen from 2 hexes, dense forest and buildings from 1; an emplaced crew in cover that
   neither moved nor fired conceals at its turn end (seen from 2); CoH3 camouflage units use their `detected_hex`.
 - Turn flow (D2-7, `logic/commands/phases.js`): `StartMatch` opens turn 1 for the first side; `EndTurn` runs the side's
-  turn-end hooks (concealment, unused move / action lapse, engaged cleared without an attack, packed crews auto-emplace,
+  turn-end hooks (concealment, unused move / action lapse, engaged cleared without an attack, teardowns finished,
   served crew shock cleared, unengaged turrets swing back), then the next side's turn start (strikes → status → capture →
   mission → victory → income; status = setup / teardown timers, suppression decay, retreat walk or a fresh budget, and the other
   side's counter fire armed). Retreating units walk on by themselves at their turn start and spend that turn, unless they arrive.
@@ -489,6 +494,8 @@ Confirmed 2026-11-25 (rewrite):
 - Overwatch reaction (D2-7, confirmed 2026-11-28): a move that steps into an overwatching MG's arc, range and sight draws one
   burst, an ordinary attack with its suppression; no separate stop rule: the mover stops only because it died or the added
   suppression pinned it (only the steps taken are paid). Such a move cannot be undone.
+- Spotting stops a move (playtest 2026-12-11): a mover that comes to see an enemy its side did not see when the move began
+  stops on that hex, keeps the rest of its move points and waits for the next order; such a move cannot be undone.
 - Abandon and crews without guns (D2-7): a towed-gun crew may abandon its gun (CoH3 `can_manual_abandon`): the crew steps
   onto a free neighbouring hex as its own unit, the gun stays decrewed. A crew whose gun is gone fights with its small arms
   and may recrew. Recrew: an infantry squad on or next to the gun gives the gun's CoH3 `min_crew` men (2–3, its last ones; fewer: all, and the

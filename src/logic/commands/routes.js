@@ -19,7 +19,7 @@ import * as skills from '../skills/index.js';
 import * as mission from '../mission/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, overwatchStep, finishSite, abandonGun } from './steps.js';
+import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, moveStep, finishSite, abandonGun } from './steps.js';
 import { startTurn, endTurn, retreatWalk } from './phases.js';
 
 export { MACHINES };
@@ -46,13 +46,13 @@ export const ROUTES = {
     validate: (s, c, d) => movement.validateMove(s, c, d) ?? crew.validateCrewMove(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Move', moveCost(s, c, d)),
     apply(s, c, d, rng) {
       let cost = 0;
-      const reacted = { fired: 0 };
+      const reacted = { fired: 0, spotted: 0 };
       const out = chain(s, [
-        x => { const m = movement.applyMove(x, c, d, overwatchStep(d, rng, reacted)); cost = m.cost; return m; },
+        x => { const m = movement.applyMove(x, c, d, moveStep(d, rng, x, x.units[c.unit].team, reacted)); cost = m.cost; return m; },
         ifUnit(c.unit, x => turn.spend(x, c.unit, { move: cost })),
         ifUnit(c.unit, x => vision.revealOnMove(x, c.unit)),
       ]);
-      return { ...out, undoable: reacted.fired === 0 };
+      return { ...out, undoable: reacted.fired === 0 && reacted.spotted === 0 };   // no undo after it saw something new
     },
   },
   Turn: {

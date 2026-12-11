@@ -56,6 +56,7 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
   const curtain = el(doc, 'div', 'hud-curtain', { onclick: play('curtain') });
   const page = (id, extra = {}) => () => onIntent({ type: 'page', id, ...extra });   // pause menu and result: the page's own
   const menu = el(doc, 'button', 'btn btn-menu', { onclick: page('pause'), ariaLabel: t('ui.menu'), title: t('ui.menu'), textContent: '≡' });
+  const full = doc.fullscreenEnabled ? el(doc, 'button', 'btn btn-menu', { onclick: page('fullscreen'), ariaLabel: t('ui.fullscreen'), title: t('ui.fullscreen'), textContent: '⛶' }) : null;   // none on iPhone Safari
   const pause = el(doc, 'div', 'hud-curtain hud-pause'), result = el(doc, 'div', 'hud-curtain hud-result');
   let pauseOpen = false;
   const goals = el(doc, 'div', 'hud-objectives plate', { onclick: () => goals.classList.toggle('closed') });   // a tap folds it to its head
@@ -105,7 +106,7 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
     update(m) {
       const res = el(doc, 'button', 'btn-text', { onclick: tap('sheet:income') });
       res.append(...m.top.resources.map(r => el(doc, 'span', 'res', { textContent: `${r.label} ${r.value} ${r.income >= 0 ? '+' : ''}${r.income}` })));
-      top.replaceChildren(menu, el(doc, 'span', `turn side-${m.top.side}`, { textContent: m.top.sideLabel ? `${m.top.turn} · ${m.top.sideLabel}` : m.top.turn }), res,
+      top.replaceChildren(menu, ...(full ? [full] : []), el(doc, 'span', `turn side-${m.top.side}`, { textContent: m.top.sideLabel ? `${m.top.turn} · ${m.top.sideLabel}` : m.top.turn }), res,
         el(doc, 'button', 'btn-text vp', { onclick: tap('sheet:vp'), textContent: `${m.top.vp.label} ${m.top.vp.blue} : ${m.top.vp.red}` }));
       sheet.hidden = !m.sheet;
       if (m.sheet) { sheet.replaceChildren(head(m.sheet.title), ...m.sheet.rows.map(r => row(r.label, r.value, r.team ? `side-${r.team}` : ''))); sheet.onclick = tap(`sheet:${m.sheet.kind}`); }

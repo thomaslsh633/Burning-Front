@@ -181,6 +181,20 @@ test('phases: select shows move tiles; an attack or skill hides them and shows i
   c2.onIntent({ type: 'tapHex', ...H(2, 8) });
   assert.equal(c2.ui().mode, null, 'an empty hex cancels the attack');
   assert.ok(c2.highlights().move.length > 0);
+  assert.deepEqual(c2.highlights().target, ['4,5'], 'enemies it can attack are outlined red with the move tiles (playtest 2026-12-11)');
+});
+
+test('a tap off the map or on a hex the unit cannot use drops the mode, then the selection (playtest 2026-12-11)', () => {
+  const { ctl } = setup();
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  ctl.onIntent({ type: 'tapButton', id: 'attack' });
+  ctl.onIntent({ type: 'tapOutside' });
+  assert.deepEqual([ctl.ui().mode, ctl.ui().selected], [null, 'u1'], 'first the mode');
+  ctl.onIntent({ type: 'tapOutside' });
+  assert.equal(ctl.ui().selected, null, 'then the selection');
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  ctl.onIntent({ type: 'tapHex', ...H(11, 0) });
+  assert.equal(ctl.ui().selected, null, 'a hex out of reach deselects');
 });
 
 test('deploy and disembark tiles are blue; a transport marks adjacent units B, a supply truck S; a tap boards or resupplies', () => {

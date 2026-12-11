@@ -1,6 +1,6 @@
 // Gives intents a meaning (SPEC §8). Tap an own unit to select it: its move tiles show. A mode (ui.mode) replaces them while
 // the player prepares something else, so each step shows only its own tiles (highlights()):
-//   attack  red: enemies the unit can attack; first tap previews, a second tap on the same one fires
+//   attack  red: enemies the unit can attack (also shown with the move tiles); first tap previews, a second tap on the same one fires
 //   skill   red: the castable range (hexes, or targets); first tap on a target shows the area (aoe), a second tap casts
 //   place   blue: hexes where the chosen unit can be produced or the structure built; a tap places it
 //   exit    blue: hexes where a passenger can get out; a tap gets it out
@@ -8,7 +8,8 @@
 // transport (or a building) to go inside. A selected transport or supply vehicle marks adjacent own units with an icon
 // (board / supply); a tap on one boards or resupplies it. D3-3e: a long press shows a unit (own or seen enemy) or a hex in
 // the card without selecting it (ui.inspect); back leaves one step (inspect / sheet → mode → category → selection);
-// undo takes back the last moves (store); rotate turns the map 60°. UiState only; game state changes go through store.dispatch.
+// undo takes back the last moves (store); rotate turns the map 60°. A tap off the map or on a hex the unit cannot use drops
+// the mode, else the selection (tapOutside). UiState only; game state changes go through store.dispatch.
 // Rules are asked of logic (reachable, previewAttack, validate), never computed here.
 import { validate } from '../../logic/commands/index.js';
 import { reachable } from '../../logic/movement/index.js';
@@ -23,7 +24,7 @@ import { abilitiesOf, skillReady, smokeHexes } from '../../logic/skills/index.js
 import { mapOf } from '../../logic/terrain/index.js';
 import { deploying } from '../../logic/mission/index.js';
 import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst } from '../../logic/vision/index.js';
-import { disk, inside, key, fromKey, distance, direction } from '../../logic/hex/index.js';
+import { disk, inside, key, fromKey, distance, angle, arcContains } from '../../logic/hex/index.js';
 
 const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', reinforce: 'Reinforce', exit: 'Exit', unload: 'Unload' };
 /** The unit a tap on this hex means: one standing there or garrisoned there (passengers are inside their transport). */
@@ -64,11 +65,11 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return ok(s, board) ? { icon: 'board', cmd: board } : null;
   }
 
-  /** The turn stage: a tap or drag on the map points the unit at that hex (shown by its arc; confirm turns it). */
+  /** The turn stage: a tap or drag on the map points the unit straight at that hex, any angle (shown by its arc; confirm turns it). */
   function aim(hex) {
     const sel = store.getState().units[ui.selected];
     if (ui.mode?.kind !== 'turn' || !sel || same(hex, sel.pos)) return undefined;
-    const facing = direction(sel.pos, hex);
+    const facing = (Math.round((angle(sel.pos, hex) / 60) * 1000) / 1000) % 6;
     return facing === ui.mode.facing ? undefined : set({ mode: { ...ui.mode, facing } });
   }
 
@@ -104,11 +105,22 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     const cmd = { type: 'Move', side, unit: sel.id, to: hex };
     if (ui.preview?.cmd?.type === 'Move' && same(ui.preview.cmd.to, hex)) return send(cmd);
     const error = validate(s, cmd, data);
-    return set(error ? { preview: null, message: null } : { preview: { cmd, cost: reachable(s, data, sel.id).get(`${c},${r}`)?.cost }, message: null });
+    return error ? cancel() : set({ preview: { cmd, cost: reachable(s, data, sel.id).get(`${c},${r}`)?.cost }, message: null });   // a hex it cannot reach: deselect
+  }
+
+  /** A tap outside what can be chosen (playtest 2026-12-11): it drops the mode or preview, else the selection. */
+  function cancel() {
+    return ui.mode || ui.preview ? set({ mode: null, preview: null, message: null, pick: null })
+      : set({ selected: null, building: null, preview: null, message: null, pick: null, trayCat: null });
   }
 
   // The state is immutable: vision and reach are worked out once per state (and unit), not on every redraw.
-  let fogMemo = { state: null }, reachMemo = { state: null };
+  let fogMemo = { state: null }, reachMemo = { state: null }, targetMemo = { state: null };
+  /** Hex keys of the units the selected one can attack now (red outlines; attack mode and plain selection alike). */
+  function targetsOf(s, id) {
+    if (targetMemo.state !== s || targetMemo.id !== id) targetMemo = { state: s, id, keys: Object.values(s.units).filter(u => u.team && u.team !== s.units[id].team && ok(s, { type: 'Attack', side: s.match.side, unit: id, target: u.id })).map(u => key(u.pos)) };
+    return targetMemo.keys;
+  }
   function fogOf(s, side) {
     if (fogMemo.state !== s) {
       const seen = visibleHexes(s, data, side);
@@ -130,7 +142,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
    * (one mode at a time). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
    * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
    * cover the destination gives against the nearest seen enemy.
-   * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns) — { pos, facing, deg, range };
+   * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns) — { pos, facing, deg, range, hexes (in range and arc) };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
@@ -152,8 +164,11 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       out.los = { from: sel.pos, to: tgt.pos, kind: line.block ? 'blocked' : line.obscured ? 'obscured' : 'clear' };
     }
     const arced = sel ? firingWeapons(sel, data).filter(w => w.weapon.attack && arcOf(sel, w, data) < 360).sort((a, b) => b.weapon.attack.range_hex.max - a.weapon.attack.range_hex.max)[0] : null;
-    if (arced) out.arc = { pos: sel.pos, facing: m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg: arcOf(sel, arced, data), range: weaponRange(sel, arced, data) };
-    else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2 };   // no arc: a short wedge shows the hull's new facing
+    if (arced) {   // hexes: the tiles inside the fan the weapon reaches (legacy isInArcDeg; playtest 2026-12-11)
+      const facing = m?.kind === 'turn' ? m.facing : arced.mount === 'turret' ? sel.turretFacing : sel.facing, deg = arcOf(sel, arced, data), range = weaponRange(sel, arced, data);
+      const hexes = keys(disk(sel.pos, range).filter(h => inside(h, s.map.cols, s.map.rows) && distance(sel.pos, h) >= Math.max(1, arced.weapon.attack.range_hex.min ?? 0) && arcContains(sel.pos, facing, deg, h)));
+      out.arc = { pos: sel.pos, facing, deg, range, hexes };
+    } else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2, hexes: [] };   // no arc: a short wedge shows the hull's new facing
     if (m?.kind === 'place' || m?.kind === 'exit') out.blue = keys(hexes(s).filter(h => ok(s, modeCommand(s, h))));
     else if (m?.kind === 'skill') {
       const ab = data.units.ability[m.ability];
@@ -161,8 +176,9 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         : keys(hexes(s).filter(h => ok(s, modeCommand(s, h))));
       if (m.at) out.aoe = keys(ab.category === 'smoke' ? smokeHexes(s, { unit: sel.id, ability: m.ability, hex: m.at }, data)
         : disk(m.at, ab.spread_hex ?? 0).filter(h => inside(h, s.map.cols, s.map.rows)));
-    } else if (m?.kind === 'attack') out.target = Object.values(s.units).filter(u => ok(s, { type: 'Attack', side, unit: sel.id, target: u.id })).map(u => key(u.pos));
+    } else if (m?.kind === 'attack') out.target = targetsOf(s, sel.id);
     else if (sel) {
+      if (sel.team === side) out.target = targetsOf(s, sel.id);   // enemies in range show with the move tiles (playtest 2026-12-11)
       if (sel.container) out.blue = keys(hexes(s).filter(h => ok(s, { type: 'Exit', side, unit: sel.id, hex: h })));
       else {
         const r = reachOf(s, sel.id);
@@ -333,6 +349,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         if (intent.type === 'tapHex') return onUiChange(ui);
       }
       if (intent.type === 'tapHex') return tapHex(intent);
+      if (intent.type === 'tapOutside') return ui.inspect ? onUiChange(ui = { ...ui, inspect: null }) : cancel();
       if (intent.type === 'longPress') return inspect(intent);
       if (intent.type === 'back') return back();
       if (intent.type === 'rotate') return set({ camera: { ...ui.camera, yaw: (((ui.camera.yaw + (intent.deg ?? 60 * intent.step)) % 360) + 360) % 360 } });

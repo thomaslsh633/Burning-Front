@@ -8,13 +8,15 @@
 const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared'];
 const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0, ...Object.fromEntries(WORK.map(t => [t, 600])) }, FALLEN = 60, FALL = 300;
 
-/** → { push(events, before), step(ms), frame(), busy(), skip(), speed(n?) } */
+/** → { push(events, before) → started, step(ms) → started, frame(), busy(), skip() → not started, speed(n?) } */
 export function createAnimator() {
   let queue = [], at = 0, speed = 1;
   let held = {};     // unit id → hex it is shown on until its queued moves play
   let ghosts = {};   // unit id → the unit as it was, shown until its UnitDestroyed plays
   let fallen = [];   // [{ unit (as it was), member, hex, facing, k (0–1 through his fall) }], oldest first
   const movesLeft = id => queue.some(e => e.type === 'Moved' && e.unit === id);
+  let told = null;   // the queue head already reported as started (sound follows playback)
+  const started = () => { const e = queue[0]; if (!e || e === told) return []; told = e; return [e]; };
 
   function finish(e) {   // the event's lasting effect on the view
     if (e.type === 'Moved') { held[e.unit] = e.to; if (!movesLeft(e.unit)) delete held[e.unit]; }
@@ -24,7 +26,8 @@ export function createAnimator() {
   }
 
   return {
-    /** Queue a command's events. before: the state the command started from (for units the command removed). */
+    /** Queue a command's events. before: the state the command started from (for units the command removed).
+     *  → the events that happen now: those without a duration, and the first queued one if nothing was playing. */
     push(events, before) {
       const where = {};   // unit id → { hex, facing } as the events so far leave it (where a man falls)
       events = events.map(e => {
@@ -42,12 +45,16 @@ export function createAnimator() {
         if (e.type === 'Fired' && last?.type === 'Fired' && last.unit === e.unit && last.target === e.target && !e.at && !last.at) queue[queue.length - 1] = { ...last, hits: last.hits + e.hits };
         else queue.push(e);
       }
+      return [...events.filter(x => !(x.type in MS)), ...started()];
     },
+    /** Advance playback by ms. → the events that started playing meanwhile. */
     step(ms) {
       at += ms * speed;
       for (const f of fallen) if (f.k < 1) f.k = Math.min(1, f.k + (ms * speed) / FALL);
-      while (queue.length && at >= MS[queue[0].type]) { at -= MS[queue[0].type]; finish(queue.shift()); }
+      const out = [];
+      while (queue.length && at >= MS[queue[0].type]) { at -= MS[queue[0].type]; finish(queue.shift()); out.push(...started()); }
       if (!queue.length) at = 0;
+      return out;
     },
     /**
      * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
@@ -69,8 +76,8 @@ export function createAnimator() {
       return { pos, ghosts: ghostList, shot, standing, fallen, work, focus };
     },
     busy: () => queue.length > 0 || fallen.some(f => f.k < 1),
-    /** Jump to the end: everything shown where the state has it. */
-    skip() { for (const e of queue) if (e.type === 'ModelKilled') finish(e); for (const f of fallen) f.k = 1; queue = []; at = 0; held = {}; ghosts = {}; },
+    /** Jump to the end: everything shown where the state has it. → the events that had not started. */
+    skip() { const rest = queue.filter(e => e !== told); for (const e of queue) if (e.type === 'ModelKilled') finish(e); for (const f of fallen) f.k = 1; queue = []; at = 0; held = {}; ghosts = {}; return rest; },
     speed(n) { if (n) speed = n; return speed; },
   };
 }

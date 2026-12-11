@@ -113,6 +113,10 @@ test('unit tray: attack and abilities in the primary tray; weapons, construction
   assert.deepEqual([ctl.ui().mode.facing, ctl.highlights().arc.facing, store.getState().units.u2.facing], [3, 3, 0], 'the arc follows; nothing turned yet');
   ctl.onIntent({ type: 'pickButton', id: 'turn:confirm' });
   assert.deepEqual([store.getState().units.u2.facing, ctl.ui().mode], [3, null], 'confirm turns it');
+  assert.ok(ctl.highlights().arc.hexes.includes('3,5') && !ctl.highlights().arc.hexes.includes('6,5'), 'the tiles inside the fan are its range');
+  ctl.onIntent({ type: 'pickButton', id: 'turn' });
+  ctl.onIntent({ type: 'dragHex', ...H(3, 3) });
+  assert.ok(ctl.ui().mode.facing % 1 !== 0, 'aimed straight at the hex, not snapped to 60° steps');
   const rif = unitSummary('riflemen_us', data), at = unitSummary('at_gun_57mm_us', data);
   assert.deepEqual([rif.role, rif.infantry, rif.armour], ['anti_infantry', 'strong', 'none']);
   assert.deepEqual([at.role, at.armour], ['anti_tank', 'strong']);
@@ -170,9 +174,9 @@ test('D3-5: result and after-action report from the final state and the logged e
 test('D3-5: stored settings are read over the defaults; damaged entries cannot break the page', async () => {
   const { withDefaults, DEFAULT_SETTINGS } = await import('../../../src/presentation/ui/index.js');
   assert.deepEqual(withDefaults(null), { ...DEFAULT_SETTINGS });
-  assert.deepEqual(withDefaults({ lang: 'ko', speed: 2, reduceMotion: true, colours: { british: '#112233', german: 'red', nope: '#000000' }, junk: 1 }),
-    { lang: 'ko', speed: 2, reduceMotion: true, colours: { british: '#112233' } });
-  assert.deepEqual(withDefaults({ lang: 'fr', speed: 9 }), { ...DEFAULT_SETTINGS });
+  assert.deepEqual(withDefaults({ lang: 'ko', speed: 2, reduceMotion: true, volume: 0, colours: { british: '#112233', german: 'red', nope: '#000000' }, junk: 1 }),
+    { lang: 'ko', speed: 2, reduceMotion: true, volume: 0, colours: { british: '#112233' } });
+  assert.deepEqual(withDefaults({ lang: 'fr', speed: 9, volume: 7 }), { ...DEFAULT_SETTINGS });
 });
 
 test('D4-4: briefing, the objectives panel (hidden ones stay hidden), the mission result with stars', async () => {

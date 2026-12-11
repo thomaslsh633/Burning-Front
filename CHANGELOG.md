@@ -3,6 +3,18 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — playtest fixes (2026-12-11)
+- Units a mission brings in during your turn can act at once.
+- Team weapons no longer set up by themselves at the end of the turn: set them up with Emplace.
+- Rotating points a vehicle or team weapon at any angle, not only six directions; the hexes inside its firing arc and range
+  are tinted as its attack range.
+- A moving unit that spots an enemy it had not seen stops there, keeps its remaining moves and waits for orders.
+- Selecting a unit also outlines in red the enemies it can attack.
+- A tap off the map, or on a hex the unit cannot use, cancels the current action, then the selection.
+- The attack preview no longer blocks taps on the target under it.
+- Sound effects (shots, explosions, spotted enemies, new units, ranks, captures, turn start, taps) with a volume setting,
+  and a full-screen button in the top bar.
+
 ## rewrite — holding an area is contested (2026-12-10)
 - A "hold the area" objective is now lost only when the enemy stands in the area and none of your units do; one enemy
   squad stepping into the village edge while your squads are still there no longer loses the mission.

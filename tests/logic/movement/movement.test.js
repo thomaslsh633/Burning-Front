@@ -88,6 +88,7 @@ test('applyMove walks hex by hex, faces the way it goes; an aimed turret holds; 
 test('turn cost: vehicles 1 up to 120°, 2 for 180°; team weapons free; infantry has no hull', () => {
   const { state, data } = testMatch([tank(H(2, 2), { facing: 0 }), rifle(H(5, 5)), { team: 'blue', sbps: 'at_gun_57mm_us', pos: H(8, 8) }]);
   assert.deepEqual([1, 2, 3].map(f => mv.turnCost(state.units.u1, data, f)), [1, 1, 2]);
+  assert.deepEqual([0.5, 2, 2.2, 5.9].map(f => mv.turnCost(state.units.u1, data, f)), [1, 1, 2, 1], 'any angle: up to 120° costs 1');
   assert.equal(mv.turnCost(state.units.u2, data, 3), null);
   assert.equal(mv.turnCost(state.units.u3, data, 3), 0);
 });
@@ -112,6 +113,9 @@ test('Turn command spends move points', () => {
   assert.equal(r.state.units.u1.budget.move, 4);
   assert.equal(r.events[0].type, 'Turned');
   assert.equal(apply(state, { type: 'Turn', side: 'blue', unit: 'u1', facing: 0 }, data, null).error, 'already_facing');
+  const free = apply(state, { type: 'Turn', side: 'blue', unit: 'u1', facing: -1.5 }, data, null);
+  assert.deepEqual([free.state.units.u1.facing, free.state.units.u1.budget.move], [4.5, 5], '90° costs 1; any angle (playtest 2026-12-11), kept in [0, 6)');
+  assert.equal(apply(state, { type: 'Turn', side: 'blue', unit: 'u1', facing: NaN }, data, null).error, 'bad_facing');
 });
 
 test('turretReturn: an unengaged turret swings back to the hull at the turn end; an engaged one holds', () => {

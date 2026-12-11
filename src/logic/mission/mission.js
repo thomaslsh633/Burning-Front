@@ -12,6 +12,7 @@ import { key, fromKey, inside, disk } from '../hex/index.js';
 import { pay, canAfford, priceOf } from '../economy/index.js';
 import { endMatch } from '../victory/index.js';
 import { frontFacing } from '../movement/index.js';
+import { refreshUnit } from '../turn/index.js';
 
 const NEEDS = { destroy: ['targets'], capture: [], escort: ['unit', 'area'], reach: ['area'], hold: ['area', 'until'], survive: ['until'], eliminate: [], protect: ['targets'] };
 const NONE = state => ({ state, events: [] });
@@ -144,7 +145,7 @@ function holds(s, m, w) {
     && (w.point == null || s.points.find(p => p.id === w.point)?.owner === w.team);
 }
 
-/** Fire a trigger: spawn units (on the hex, or the nearest free one), messages, objective changes, resources. */
+/** Fire a trigger: spawn units (on the hex, or the nearest free one; the side to move's act at once), messages, objective changes, resources. */
 function fire(s, m, t, data) {
   let state = { ...s, mission: { ...s.mission, fired: [...s.mission.fired, t.id] } };
   const events = [];
@@ -153,7 +154,8 @@ function fire(s, m, t, data) {
       const hex = disk(fromKey(u.hex), 2).find(h => inside(h, state.map.cols, state.map.rows) && !unitAt(state, h));
       if (!hex) continue;
       const born = spawnUnit(state, { team: d.team, sbps: u.sbps, pos: hex, facing: u.facing, stance: u.stance }, data);
-      state = born.state; events.push(ev('UnitCreated', { unit: born.id, from: null }));
+      state = d.team === state.match.side ? refreshUnit(born.state, born.id, data).state : born.state;   // the side to move uses them at once (playtest 2026-12-11)
+      events.push(ev('UnitCreated', { unit: born.id, from: null }));
       if (u.group) state = { ...state, mission: { ...state.mission, members: { ...state.mission.members, [born.id]: u.group } } };
     }
     if (d.message) events.push(ev('MissionMessage', { key: d.message }));

@@ -132,17 +132,19 @@ export function applyMove(state, cmd, data, onStep, points) {
   return { state: s, events, cost };
 }
 
-/** Turn command: { unit, facing } → new state; cost from turnCost. */
+/** Turn command: { unit, facing } → new state; cost from turnCost. facing: any angle in 60° units (1.5 = 90°), kept in [0, 6). */
+const norm = f => ((f % 6) + 6) % 6;
 export function validateTurn(state, cmd, data) {
+  if (!Number.isFinite(cmd.facing)) return 'bad_facing';
   const unit = state.units[cmd.unit], cost = turnCost(unit, data, cmd.facing);
   if (cost == null) return 'cannot_turn';
-  if (cmd.facing === unit.facing) return 'already_facing';
+  if (norm(cmd.facing) === unit.facing) return 'already_facing';
   return null;
 }
 
 export function applyTurn(state, cmd, data) {
-  const u = state.units[cmd.unit];
-  return { state: putUnit(state, withFacing(u, cmd.facing)), events: [ev('Turned', { unit: u.id, from: u.facing, to: cmd.facing })], cost: turnCost(u, data, cmd.facing) };
+  const u = state.units[cmd.unit], to = norm(cmd.facing);
+  return { state: putUnit(state, withFacing(u, to)), events: [ev('Turned', { unit: u.id, from: u.facing, to })], cost: turnCost(u, data, to) };
 }
 
 /** Walk as close to `goal` as `points` allow (retreat): the free reachable hex nearest the goal, cheapest on ties. onStep as applyMove. */

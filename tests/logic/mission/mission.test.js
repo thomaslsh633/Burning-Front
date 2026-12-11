@@ -63,6 +63,13 @@ test('triggers: a reserve at turn 4 (spawn, message), once; a destroyed target f
   assert.equal(gift.state.teams.blue.resources.munition, 70);
 });
 
+test('trigger spawns: the side to move acts with them at once; the other side waits for its turn (playtest 2026-12-11)', () => {
+  const s0 = atTurn(startMission(mission, data, 1), 4), born = r => Object.values(r.state.units).find(u => !s0.units[u.id]);
+  const redTurn = born(missionTick({ ...s0, match: { ...s0.match, side: 'red' } }, data)), blueTurn = born(missionTick({ ...s0, match: { ...s0.match, side: 'blue' } }, data));
+  assert.deepEqual([redTurn.team, redTurn.fsm.action, redTurn.budget.action > 0, redTurn.budget.move > 0], ['red', 'IDLE', true, true]);
+  assert.deepEqual([blueTurn.fsm.action, blueTurn.budget.action], ['EXHAUSTED', 0]);
+});
+
 test('the mission phase runs at each turn start through EndTurn', () => {
   const s0 = place(startMission(mission, data, 1), 'patrol', { c: 26, r: 12 });
   let r = apply(s0, { type: 'StartMatch', side: null }, data, createRng(1));

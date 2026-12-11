@@ -23,7 +23,6 @@ function crewWeapon(unit, data) {
 
 export const setupTurns = (unit, data) => crewWeapon(unit, data)?.emplace?.setup_turns ?? data.balance.scale.emplace.setup_turns;
 export const teardownTurns = (unit, data) => crewWeapon(unit, data)?.emplace?.teardown_turns ?? data.balance.scale.emplace.teardown_turns;
-const needsEmplace = (unit, data) => (crewWeapon(unit, data)?.traits || []).includes('emplace_required');
 
 export function validateEmplace(state, cmd, data) {
   const u = state.units[cmd.unit];
@@ -87,14 +86,13 @@ export function resetStance(state, unitId) {
   return { state: putUnit(state, t.unit), events: t.events };
 }
 
-/** Own turn end: teardown 0 finishes now; packed crews that must emplace to fire set up by themselves (SPEC §5). */
-export function crewTurnEnd(state, unitId, data) {
+/** Own turn end: teardown 0 finishes now. Packed crews stay packed until the player emplaces them (SPEC §5, playtest 2026-12-11). */
+export function crewTurnEnd(state, unitId) {
   const u = state.units[unitId];
   if (u.kind !== 'team_weapon' || u.fsm.life !== 'ACTIVE') return { state, events: [] };
   if (u.fsm.stance === 'PACKING_UP' && u.timers.stance <= 0) {
     const t = transition(STANCE, u, 'MOBILE');
     return { state: putUnit(state, t.unit), events: [ev('Packed', { unit: unitId }), ...t.events] };
   }
-  if (u.fsm.stance === 'MOBILE' && data.balance.crew.auto_emplace_at_turn_end && needsEmplace(u, data) && u.fsm.location !== 'LOADED') return emplace(state, unitId, data);
   return { state, events: [] };
 }

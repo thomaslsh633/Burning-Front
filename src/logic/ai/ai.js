@@ -220,8 +220,8 @@ export function unitCommand(state, team, data, id) {
   const attack = bestAttack(state, data, u, enemies);
   if (attack) return attack;
   // team weapons (2026-12-03): set up facing the nearest seen enemy before it is in range (range + setup_margin); a gun set
-  // up facing away from it, or far from its goal with no enemy in sight, packs up (not under a mission hold order); it turns to the front before its turn
-  // ends (it sets up where it stops, facing its last step)
+  // up facing away from it, or far from its goal with no enemy in sight, packs up (not under a mission hold order); after its
+  // move it turns to the front and sets up (crews no longer set up by themselves, playtest 2026-12-11)
   const gun = u.kind === 'team_weapon', near = gun && [...enemies].sort((a, b) => distance(a.pos, u.pos) - distance(b.pos, u.pos))[0];
   if (gun) {
     const close = near && distance(near.pos, u.pos) <= maxRange(u, data) + tw.setup_margin;
@@ -243,6 +243,8 @@ export function unitCommand(state, team, data, id) {
   if (gun && u.fsm.stance === 'MOBILE' && orderOf(state, data, id)?.order !== 'hold') {
     const face = direction(u.pos, near?.pos ?? state.teams[enemyOf(state, team)]?.rally ?? u.pos), turn = face !== u.facing && ok({ type: 'Turn', side: team, unit: id, facing: face });
     if (turn) return turn;
+    const set = ok({ type: 'Emplace', side: team, unit: id });
+    if (set) return set;
   }
   if (enemies.some(e => distance(e.pos, u.pos) <= w.hold_range)) return ok({ type: 'Hold', side: team, unit: id });
   return null;

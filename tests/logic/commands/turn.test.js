@@ -106,6 +106,15 @@ test('a move with no reaction stays undoable', () => {
   assert.equal(run(state, data, { type: 'Move', side: 'blue', unit: 'u1', to: H(2, 1) }).undoable, true);
 });
 
+test('a mover that spots a new enemy stops on that hex and keeps the rest of its move; no undo (playtest 2026-12-11)', () => {
+  const { state, data } = testMatch([blue('riflemen_us', H(1, 5)), red('grenadier_ger', H(10, 5))]);
+  const r = run(state, data, { type: 'Move', side: 'blue', unit: 'u1', to: H(5, 5) });
+  assert.deepEqual([r.state.units.u1.pos, r.state.units.u1.budget.move, r.undoable], [H(4, 5), 1, false], 'sight 6: it sees the grenadiers from 4,5');
+  assert.deepEqual(types(r.events), ['Moved', 'Moved', 'Moved', 'MoveInterrupted']);
+  const again = run(r.state, data, { type: 'Move', side: 'blue', unit: 'u1', to: H(5, 5) });
+  assert.deepEqual([again.state.units.u1.pos, again.undoable], [H(5, 5), true], 'an enemy already seen does not stop it');
+});
+
 test('an overwatch burst that pins the mover stops it on that hex', () => {
   const { state, data } = testMatch([blue('hmg_30cal_us', H(1, 5), { stance: 'EMPLACED', facing: 0 }), red('grenadier_ger', H(7, 5))]);
   let s = endTurn(run(state, data, { type: 'Hold', side: 'blue', unit: 'u1' }).state, data).state;
@@ -144,10 +153,11 @@ test('retreating units walk on by themselves at their turn start and spend that 
   assert.equal(u.fsm.action, 'EXHAUSTED');
 });
 
-test('setup finishes at the own turn start; a packed MG emplaces by itself at its turn end', () => {
+test('setup finishes at the own turn start; a packed MG stays packed at its turn end (playtest 2026-12-11)', () => {
   const { state, data } = testMatch([blue('hmg_30cal_us', H(3, 3))]);
-  const t1 = endTurn(state, data);
-  assert.equal(t1.state.units.u1.fsm.stance, 'SETTING_UP', 'auto-emplace at the turn end');
+  assert.equal(endTurn(state, data).state.units.u1.fsm.stance, 'MOBILE', 'no auto-emplace');
+  const t1 = endTurn(run(state, data, { type: 'Emplace', side: 'blue', unit: 'u1' }).state, data);
+  assert.equal(t1.state.units.u1.fsm.stance, 'SETTING_UP');
   const t2 = endTurn(t1.state, data);
   assert.equal(t2.state.units.u1.fsm.stance, 'EMPLACED');
 });

@@ -7,6 +7,7 @@ import { setFactionColour, teamColour } from '../presentation/render/index.js';
 import { createI18n } from '../services/i18n/index.js';
 import { attachKeys } from '../presentation/input/index.js';
 import { createAnimator } from '../presentation/animation/index.js';
+import { createAudio } from '../presentation/audio/index.js';
 import { createClock } from '../services/clock/index.js';
 import { aiTurn } from '../logic/ai/index.js';
 
@@ -23,11 +24,11 @@ export async function bootGame(doc, root = '.') {
   const touch = doc.defaultView.matchMedia('(pointer: coarse)').matches, win = doc.defaultView;
   // Event playback (D3-4): commands apply at once; the animator shows their events and input waits meanwhile (camera
   // moves and the playback buttons still work). Hot-seat: a curtain hides the map between the two players' turns.
-  const clock = createClock(win), animator = createAnimator();
+  const clock = createClock(win), animator = createAnimator(), audio = createAudio(win, settings.volume);   // sound follows playback
   let prev = store.getState(), curtain = null, stop = null, pause = null, result = null, notice = null;
   const since = Object.fromEntries(Object.keys(prev.teams).map(k => [k, []]));   // events since each side's last TurnEnded
   const log = [];   // every event this session, for the after-action report (a resumed game counts from the resume)
-  const apply = s => { settings = s; animator.speed(s.speed); for (const [f, c] of Object.entries(s.colours)) setFactionColour(f, c); };
+  const apply = s => { settings = s; animator.speed(s.speed); audio.volume(s.volume); for (const [f, c] of Object.entries(s.colours)) setFactionColour(f, c); };
   const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, ai: [...ai].join(','), at: Date.now() });
   const toMenu = () => { win.location.href = `game.html${opt('lang') ? `?lang=${opt('lang')}` : ''}`; };
   // D3-5: the pause menu (≡, or Esc with nothing left to step back from), saving, settings, the result screen
@@ -37,6 +38,10 @@ export async function bootGame(doc, root = '.') {
     if (i.id === 'save') { notice = t(saves.save('manual', store.getState(), meta(store.getState())) ? 'ui.menu.saved' : 'ui.menu.save_failed'); pause = null; }
     if (i.id === 'settings') { apply(withDefaults(i.settings)); storage.set('settings', settings); pause = { settings }; }
     if (i.id === 'quit') return toMenu();
+    if (i.id === 'fullscreen') {   // landscape lock where the browser allows it (Android, fullscreen only)
+      if (doc.fullscreenElement) doc.exitFullscreen?.();
+      else doc.documentElement.requestFullscreen?.().then(() => win.screen.orientation?.lock?.('landscape')).catch(() => {});
+    }
     return redraw();
   };
   // D5: computer sides — a mission's enemy, or a skirmish side chosen in setup (?ai=red). Its commands come from logic/ai
@@ -57,6 +62,7 @@ export async function bootGame(doc, root = '.') {
   const route = i => {
     if (aiRunning && !['page', 'playback', 'zoom', 'rotate'].includes(i.type)) return undefined;   // the computer is playing
     if (!['page', 'playback', 'zoom', 'rotate'].includes(i.type)) notice = null;   // a message stays until the next game action
+    if (['tapButton', 'pickButton', 'page'].includes(i.type)) audio.ui('tap');
     if (i.type === 'page') return pageIntent(i);
     if (i.type === 'playback') {
       if (i.id === 'speed') animator.speed(animator.speed() === 1 ? 2 : 1);
@@ -84,7 +90,7 @@ export async function bootGame(doc, root = '.') {
     if (stop || !animator.busy()) return;
     let last = clock.now();
     stop = clock.onFrame(now => {
-      animator.step(now - last); last = now;
+      audio.onEvents(animator.step(now - last)); last = now;
       const f = animator.busy() && animator.frame().focus, s = store.getState();
       const hex = f && (f.hex ?? s.units[f.unit]?.pos ?? animator.frame().ghosts.find(g => g.unit.id === f.unit)?.unit.pos);
       if (hex) board.follow(hex);
@@ -109,8 +115,8 @@ export async function bootGame(doc, root = '.') {
     if (state.match.over) { result = resultModel(state, log, t, m ?? null); saves.remove('auto'); }
     else if (state.match.side && !saves.save('auto', state, meta(state))) notice = t('ui.menu.save_failed');   // autosave after every command
     if (typeof handover === 'string' && !state.match.over && !ai.size) { animator.skip(); curtain = curtainModel(state, handover, since[handover], t); }   // hot-seat only
-    else animator.push(named, prev);
-    if (settings.reduceMotion) animator.skip();
+    else audio.onEvents(animator.push(named, prev));
+    if (settings.reduceMotion) audio.onEvents(animator.skip());
     prev = state;
     redraw(); play();
     if (ai.has(state.match.side) && !state.match.over && !aiRunning) clock.after(0, () => runAi(state.match.side));

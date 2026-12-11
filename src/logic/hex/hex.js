@@ -1,6 +1,6 @@
 // Hex geometry for a pointy-top map in odd-r offset coordinates ({ c, r }: column, row; odd rows shift right),
 // the layout of the v214 maps. Directions 0–5 run clockwise from east: 0 E, 1 SE, 2 SW, 3 W, 4 NW, 5 NE
-// (screen y grows down). Unit facing uses the same numbers. Knows nothing about units or terrain.
+// (screen y grows down). Unit facing uses the same numbers, fractional for any other angle (1.5 = 90°). Knows nothing about units or terrain.
 
 /** Cube steps for directions 0–5. */
 export const DIRECTIONS = Object.freeze([[1, 0, -1], [0, 1, -1], [-1, 1, 0], [-1, 0, 1], [0, -1, 1], [1, -1, 0]].map(Object.freeze));
@@ -92,10 +92,10 @@ export function angle(a, b) {
 /** The facing (0–5) closest to the direction from a to b; ties turn clockwise. */
 export const direction = (a, b) => Math.round(angle(a, b) / 60 + 1e-9) % 6;
 
-/** Smallest number of 60° steps between two facings (0–3). */
+/** 60° steps between two facings, rounded up (0–3). Facings may be fractional: units aim at any angle (playtest 2026-12-11). */
 export function turnSteps(from, to) {
   const d = (((to - from) % 6) + 6) % 6;
-  return Math.min(d, 6 - d);
+  return Math.max(0, Math.ceil(Math.min(d, 6 - d) - 1e-9));
 }
 
 /** Is target inside an arc of `arcDeg` degrees centred on `facing`, seen from origin? The origin hex is always inside. */

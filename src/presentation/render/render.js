@@ -146,7 +146,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         for (const p of cs) { ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + (c0.x - p.x) * 0.3, p.y + (c0.y - p.y) * 0.3); }
         ctx.lineWidth = 3; ctx.stroke();
       }
-      if (hl.arc) {   // the selected unit's firing arc: a thin yellow line out to its range (2026-11-28)
+      if (hl.arc) {   // the selected unit's firing arc: its tiles tinted, a thin yellow line out to its range (2026-11-28, 2026-12-11)
+        ctx.fillStyle = 'rgba(242,212,60,0.16)';
+        for (const k of hl.arc.hexes ?? []) { hexPath(ctx, fromKey(k), size * 0.92); ctx.fill(); }
         const { pos, facing, deg, range } = hl.arc, w0 = world(pos), e = elevAt(pos), R = range * W, mid = (facing * 60 * Math.PI) / 180, half = (deg * Math.PI) / 360;
         ctx.beginPath();
         const p0 = project(w0.x, w0.y, e); ctx.moveTo(p0.x, p0.y);

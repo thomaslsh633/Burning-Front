@@ -27,13 +27,13 @@ test('emplaced crews cannot move; a crew that fired cannot pack; packing ends at
   const p = apply(state, { type: 'Pack', side: 'blue', unit: 'u1' }, data, null);
   assert.equal(p.state.units.u1.fsm.stance, 'PACKING_UP');
   assert.equal(apply(p.state, { type: 'Attack', side: 'blue', unit: 'u1', target: 'u1' }, data, null).error, 'packing_up');
-  assert.equal(crew.crewTurnEnd(p.state, 'u1', data).state.units.u1.fsm.stance, 'MOBILE');
+  assert.equal(crew.crewTurnEnd(p.state, 'u1').state.units.u1.fsm.stance, 'MOBILE');
 });
 
-test('packed crews that must emplace set up by themselves at turn end; squads cannot emplace', () => {
+test('packed crews stay packed at turn end until emplaced (playtest 2026-12-11); squads cannot emplace', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(3, 3) }, { team: 'blue', sbps: 'riflemen_us', pos: H(6, 6) }]);
-  assert.equal(crew.crewTurnEnd(state, 'u1', data).state.units.u1.fsm.stance, 'SETTING_UP');
-  assert.equal(crew.crewTurnEnd(state, 'u2', data).state, state);
+  assert.equal(crew.crewTurnEnd(state, 'u1').state, state);
+  assert.equal(crew.crewTurnEnd(state, 'u2').state, state);
   assert.equal(apply(state, { type: 'Emplace', side: 'blue', unit: 'u2' }, data, null).error, 'cannot_emplace');
   assert.equal(crew.setupTurns(state.units.u1, data), 1);
 });
@@ -91,6 +91,6 @@ test('a crew without its towed gun cannot emplace and does not auto-emplace', ()
   const crewOnly = tweak(state, 'u1', { members: state.units.u1.members.filter(m => m.ebps !== 'tw_at_gun_57mm_us') });
   assert.equal(crew.validateEmplace(crewOnly, { unit: 'u1' }, data), 'cannot_emplace');
   assert.equal(crew.validateEmplace(state, { unit: 'u1' }, data), null);
-  assert.equal(crew.crewTurnEnd(crewOnly, 'u1', data).state, crewOnly);
+  assert.equal(crew.crewTurnEnd(crewOnly, 'u1').state, crewOnly);
   assert.equal(crew.STANCE.states.SETTING_UP.denies.Counter, 'setting_up');
 });
