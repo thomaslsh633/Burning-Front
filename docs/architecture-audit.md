@@ -51,8 +51,9 @@ this audit (an import cycle and untranslated refusal messages). Two parts are wi
 | commands | 19 | 3 | the router: each command's validate / apply chains the owning systems; holds no rules |
 
 `presentation/controller` imports 14 logic systems because it asks logic which taps are legal (reach, attack, skills,
-build, exit…). It computes no rules itself, but it is the widest presentation file; split it by mode (move / attack /
-skill / place) when it next grows, as its README already plans.
+build, exit…). It computes no rules itself. Split by mode (2026-12-11): `move.js`, `attack.js`, `skill.js`, `place.js`
+(place, exit) and `turn.js` each own their taps and tiles, looked up in a mode table instead of an if / else chain;
+`controller.js` keeps UiState, buttons, the tray and the shared tiles (286 lines, was 363).
 
 ## 2b. Runtime checks (run, not read)
 

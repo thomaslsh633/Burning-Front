@@ -12,6 +12,7 @@ New entries go on top, one short block per delivered version.
 - Selecting a unit also outlines in red the enemies it can attack.
 - A tap off the map, or on a hex the unit cannot use, cancels the current action, then the selection.
 - The attack preview no longer blocks taps on the target under it.
+- While turning a unit only its firing arc shows; the move tiles and target outlines no longer stay on screen.
 - Sound effects (shots, explosions, spotted enemies, new units, ranks, captures, turn start, taps) with a volume setting,
   and a full-screen button in the top bar.
 - When an order is refused, the message is now plain text in your language ("Out of range", "사격 각도 밖") instead of

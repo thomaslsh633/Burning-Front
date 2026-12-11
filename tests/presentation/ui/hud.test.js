@@ -111,6 +111,7 @@ test('unit tray: attack and abilities in the primary tray; weapons, construction
   ctl.onIntent({ type: 'pickButton', id: 'turn' });
   assert.deepEqual(trayModel(ctl.ui(), data, t, ctl.actions()).groups.flat().map(x => x.id), ['turn:confirm', 'turn:cancel'], 'the turn stage: confirm or cancel');
   ctl.onIntent({ type: 'dragHex', ...H(2, 5) });   // drag toward the west
+  assert.deepEqual([ctl.highlights().move, ctl.highlights().target], [[], []], 'the turn stage shows only the arc, no move or target tiles');
   assert.deepEqual([ctl.ui().mode.facing, ctl.highlights().arc.facing, store.getState().units.u2.facing], [3, 3, 0], 'the arc follows; nothing turned yet');
   ctl.onIntent({ type: 'pickButton', id: 'turn:confirm' });
   assert.deepEqual([store.getState().units.u2.facing, ctl.ui().mode], [3, null], 'confirm turns it');
