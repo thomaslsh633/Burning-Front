@@ -190,7 +190,9 @@
    "scatter": {
     "angle_deg": 15,
     "distance_ratio": 0.6,
-    "distance_max_m": 10
+    "distance_max_m": 10,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,
@@ -308,7 +310,9 @@
    "scatter": {
     "angle_deg": 5,
     "distance_ratio": 0.6,
-    "distance_max_m": 3
+    "distance_max_m": 3,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,
@@ -358,7 +362,9 @@
    "scatter": {
     "angle_deg": 8,
     "distance_ratio": 0.35,
-    "distance_max_m": 8
+    "distance_max_m": 8,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "use": {
     "by_ability": true

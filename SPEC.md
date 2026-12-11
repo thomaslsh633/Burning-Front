@@ -227,8 +227,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   blind barrage = the unit's shells (rof, at least 1) land at random within radius 1 (7 hexes) of the aimed hex and hit whatever stands there;
   first tap marks, second tap fires; no return fire, the log names no target. Targets in sight keep the aimed shot (v212).
   Built 2026-12-11 (`AttackHex { unit, hex }`, `logic/combat` blind fire): indirect weapons without `needs_sight` fire at a hex
-  their side does not see, in range and arc; accuracy ÷ the CoH3 fog multipliers (angle × distance; 1.25 × 1.25 → ×0.64 until
-  the per-weapon values are imported) and the spread one hex wider (`data/balance/indirect.json` blind); ammo, action and reload
+  their side does not see, in range and arc; accuracy ÷ the weapon's CoH3 fog multipliers (angle × distance, imported per weapon
+  2026-12-11; most 1.25 × 1.25 → ×0.64) and the spread one hex wider (`data/balance/indirect.json` blind); ammo, action and reload
   as an attack; no counter fire. Attack mode outlines those hexes red; the first tap shows the landing area, the second fires.
   A seen hex is attacked through its target as before. The AI fires blind when it has no attack: first at hexes enemy guns
   fired from (counter-battery), then at the nearest enemy-held point it cannot see. Counter-battery (built 2026-12-11,

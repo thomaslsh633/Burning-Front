@@ -106,7 +106,9 @@
    "scatter": {
     "angle_deg": 9,
     "distance_ratio": 0.1,
-    "distance_max_m": 15
+    "distance_max_m": 15,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "suppression": {
     "amount": 0.25,

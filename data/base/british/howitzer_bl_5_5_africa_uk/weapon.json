@@ -111,7 +111,9 @@
    "scatter": {
     "angle_deg": 7.5,
     "distance_ratio": 0.1,
-    "distance_max_m": 12
+    "distance_max_m": 12,
+    "fow_angle": 1.5,
+    "fow_distance": 1.5
    },
    "deflection": {
     "damage_ratio": 0

@@ -195,6 +195,14 @@
             "distance_max_m": {
               "type": "number",
               "minimum": 0
+            },
+            "fow_angle": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fow_distance": {
+              "type": "number",
+              "minimum": 0
             }
           },
           "additionalProperties": false,

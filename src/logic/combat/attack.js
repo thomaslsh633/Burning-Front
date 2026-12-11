@@ -161,8 +161,7 @@ export function blindTargets(state, data, attackerId) {
 /** Blind fire: accuracy ÷ the CoH3 fog-of-war scatter multipliers (angle × distance) and extra spread (data/balance/indirect.json blind). */
 const blindFactor = (w, data) => {
   const b = data.balance.indirect.blind, sc = w.weapon.scatter || {};
-  // shortcut: CoH3 per-weapon fow_*_multiplier are not imported yet (most indirect weapons have 1.25); import them for exact values
-  return 1 / ((sc.fow_angle_multiplier ?? b.default_fow_multiplier) * (sc.fow_distance_multiplier ?? b.default_fow_multiplier));
+  return 1 / ((sc.fow_angle ?? b.default_fow_multiplier) * (sc.fow_distance ?? b.default_fow_multiplier));   // the weapon's CoH3 values (importer)
 };
 
 /**

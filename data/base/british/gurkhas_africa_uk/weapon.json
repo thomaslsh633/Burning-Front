@@ -135,7 +135,9 @@
    "scatter": {
     "angle_deg": 20,
     "distance_ratio": 1,
-    "distance_max_m": 5
+    "distance_max_m": 5,
+    "fow_angle": 1.5,
+    "fow_distance": 1.5
    },
    "use": {
     "by_ability": true

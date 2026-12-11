@@ -110,7 +110,9 @@
    "scatter": {
     "angle_deg": 2,
     "distance_ratio": 0.1,
-    "distance_max_m": 12
+    "distance_max_m": 12,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,

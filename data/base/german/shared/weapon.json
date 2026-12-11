@@ -97,7 +97,9 @@
    "scatter": {
     "angle_deg": 7.5,
     "distance_ratio": 1,
-    "distance_max_m": 4.3
+    "distance_max_m": 4.3,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": true,
@@ -215,7 +217,9 @@
    "scatter": {
     "angle_deg": 7.5,
     "distance_ratio": 0.1,
-    "distance_max_m": 10
+    "distance_max_m": 10,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": true,
@@ -337,7 +341,9 @@
    "scatter": {
     "angle_deg": 10,
     "distance_ratio": 0.1,
-    "distance_max_m": 3
+    "distance_max_m": 3,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "emplace": {
     "required": true,
@@ -449,7 +455,9 @@
    "scatter": {
     "angle_deg": 10,
     "distance_ratio": 0.5,
-    "distance_max_m": 8
+    "distance_max_m": 8,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "deflection": {
     "damage_ratio": 0.15
@@ -913,7 +921,9 @@
    "scatter": {
     "angle_deg": 8.5,
     "distance_ratio": 0.1,
-    "distance_max_m": 7.5
+    "distance_max_m": 7.5,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "deflection": {
     "damage_ratio": 0.2
@@ -1046,7 +1056,9 @@
    "scatter": {
     "angle_deg": 6.5,
     "distance_ratio": 0.05,
-    "distance_max_m": 6
+    "distance_max_m": 6,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "deflection": {
     "damage_ratio": 0.2
@@ -2066,7 +2078,9 @@
    "scatter": {
     "angle_deg": 5,
     "distance_ratio": 0.6,
-    "distance_max_m": 3
+    "distance_max_m": 3,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,
@@ -2161,7 +2175,9 @@
    "scatter": {
     "angle_deg": 20,
     "distance_ratio": 0.5,
-    "distance_max_m": 5
+    "distance_max_m": 5,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,
@@ -2250,7 +2266,9 @@
    "scatter": {
     "angle_deg": 7.5,
     "distance_ratio": 1,
-    "distance_max_m": 10
+    "distance_max_m": 10,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "moving": {
     "can_fire": false,
@@ -2370,7 +2388,9 @@
    "scatter": {
     "angle_deg": 12,
     "distance_ratio": 0.3,
-    "distance_max_m": 10
+    "distance_max_m": 10,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "reload": {
     "turns": 1
@@ -2501,7 +2521,9 @@
    "scatter": {
     "angle_deg": 10,
     "distance_ratio": 0.3,
-    "distance_max_m": 10
+    "distance_max_m": 10,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "reload": {
     "turns": 1
@@ -2599,7 +2621,9 @@
    "scatter": {
     "angle_deg": 7,
     "distance_ratio": 0.0875,
-    "distance_max_m": 8
+    "distance_max_m": 8,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "use": {
     "by_ability": true
@@ -2678,7 +2702,9 @@
    "scatter": {
     "angle_deg": 7,
     "distance_ratio": 0.0875,
-    "distance_max_m": 8
+    "distance_max_m": 8,
+    "fow_angle": 1.25,
+    "fow_distance": 1.25
    },
    "use": {
     "by_ability": true
@@ -2833,7 +2859,9 @@
    "scatter": {
     "angle_deg": 15,
     "distance_ratio": 0.5,
-    "distance_max_m": 5
+    "distance_max_m": 5,
+    "fow_angle": 1,
+    "fow_distance": 1
    },
    "use": {
     "by_ability": true

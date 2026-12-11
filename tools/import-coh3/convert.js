@@ -95,7 +95,9 @@ export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, fl
     rec.aoe = { damage: band(ae.damage), distance_m: band(ae.distance), suppression: band(ae.suppression),
       max_members: ae.damage_max_members_per_squad ?? -1, friendly_fire: isTrue(ae.has_friendly_fire) };
   }
-  if ((bag.scatter?.angle_scatter ?? 0) > 0) rec.scatter = { angle_deg: bag.scatter.angle_scatter, distance_ratio: bag.scatter.distance_scatter_ratio, distance_max_m: bag.scatter.distance_scatter_max };
+  if ((bag.scatter?.angle_scatter ?? 0) > 0) rec.scatter = { angle_deg: bag.scatter.angle_scatter, distance_ratio: bag.scatter.distance_scatter_ratio, distance_max_m: bag.scatter.distance_scatter_max,
+    ...((bag.scatter.fow_angle_multiplier ?? 0) > 0 ? { fow_angle: bag.scatter.fow_angle_multiplier } : {}),   // blind fire (SPEC §10)
+    ...((bag.scatter.fow_distance_multiplier ?? 0) > 0 ? { fow_distance: bag.scatter.fow_distance_multiplier } : {}) };
   if ((bag.suppression?.amount ?? 0) > 0) rec.suppression = { amount: bag.suppression.amount, nearby_mult: bag.suppression.nearby_suppression_multiplier ?? 0,
     nearby_radius_m: bag.suppression.nearby_suppression_radius ?? 0, ...(fr.suppression_scale && fr.suppression_scale !== 1 ? { scale: fr.suppression_scale } : {}) };
   if (isTrue(bag.deflection?.has_deflection_damage)) rec.deflection = { damage_ratio: bag.deflection.deflection_damage_multiplier };
