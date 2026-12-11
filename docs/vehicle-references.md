@@ -1,0 +1,50 @@
+# Vehicle references — Phase 2 (D7-3), for the user's review
+
+Phase 2 models have no v214 builder: each is built from a template (`mesh.js`) and blueprint numbers taken from the
+references below. **The user reviews every blueprint and photo before it is used** (2026-12-12). Nothing here is used
+until its row is ticked.
+
+Rules (CLAUDE.md, `docs/session-handover.md` §5): reference files stay outside the repository (for example
+`../bf-scratch/<vehicle>/`); each model's `source` in `data/art/models.json` names them; no CoH3 meshes, textures or
+screenshots as references; no downloaded 3D models. The CoH3 unit only decides **which version** to draw.
+
+## What each vehicle needs
+
+1. **Scale drawing**: side, top, front, rear of the exact version, with a scale bar or a stated dimension.
+2. **Published data**: overall length (and with gun), width, height; wheelbase / track or road wheels and track width;
+   turret ring position; gun calibre and barrel length.
+3. **Photos**: a surviving example (front and rear three-quarter, top / deck, running gear, turret or open compartment)
+   and wartime photos of the version in North Africa (stowage, sand shields, desert fittings).
+
+Dimensions below are starting values to be **confirmed from the reviewed source**, not final. "?" = not known yet.
+
+## British
+
+| Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
+| --- | --- | --- | --- | --- | --- |
+| Crusader II (A15 Mk VI, 2-pdr) and Crusader III (6-pdr) | `crusader_africa_uk`, `crusader_57mm_africa_uk`; later `crusader_aa_africa_uk` (Phase 3) | tank | ~5.97 × 2.77 × 2.24 m; 5 large road wheels a side; turret differs II / III | 4-view of Mk II and Mk III; Tank Museum (Bovington) Crusader; desert photos (sand shields, hull MG turret on the II) | ☐ |
+| Matilda II (A12) | `matilda_africa_uk` | tank | ~5.61 × 2.59 × 2.52 m; skirted running gear with mud chutes | 4-view; Bovington or Australian War Memorial example; desert photos (Caunter scheme only as a reference for shape) | ☐ |
+| Humber armoured car **Mk III** (user) | `humber_africa_uk` | armoured car | ~4.6 × 2.2 × 2.3 m (confirm for the Mk III) | 4-view of the Mk III; surviving example; desert photos | ☐ |
+| Daimler Dingo scout car **Mk II** (user) | `dingo_africa_uk` | armoured car | ~3.18 × 1.71 × 1.50 m; wheelbase ? | 4-view; surviving example (open top, folding roof); desert photos | ☐ |
+| Bishop (25-pdr on the Valentine II chassis) | `bishop_africa_uk` | casemate | length, height of the box superstructure ? | 4-view; photos (few survive: wartime photos may be the main source) | ☐ |
+| CMP 15cwt truck, **Cab 13** (user: the cab CoH3 shows) | `cwt_15_truck_africa_uk`, `cwt_15_truck_repair_resupply_africa_uk`; conversions `cwt_15_quad_mount_africa_uk`, `cwt_15_truck_medical_africa_uk` | truck | length, width, wheelbase ? | 4-view with the Cab 13; restored examples; desert photos (open cab, sand tyres); the AA and medical bodies | ☐ |
+| 17-pounder "Pheasant" gun towed by the CMP 15cwt Cab 13 (user) | `pheasant_halftrack_africa_uk` | truck (the CMP above) + towed gun | the Pheasant carriage: 17-pdr barrel on a 25-pdr carriage (the existing `g17pdr` team weapon is the standard split-trail carriage); towing hitch height ? | 17-pdr Pheasant drawing or kit plan; photos of the gun; CoH3 data: a towing tractor that deploys the gun as an emplacement | ☐ |
+| Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | Phase 3 (doctrine), listed here because it shares the truck template | 4-view; LRDG photos (stowage, guns) | ☐ |
+
+## Afrikakorps
+
+| Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
+| --- | --- | --- | --- | --- | --- |
+| Sd.Kfz. 250 (alte, Ausf. A) and variants 250/3, 250/9, mortar | `halftrack_250_ak`; conversions `halftrack_250_vampire_ak` (250/3 radio), `halftrack_250_20mm_ak` (250/9 turret), `halftrack_250_mortar_ak` | half-track | ~4.56 × 1.95 × 1.66 m (250/1 alte: confirm) | Panzer Tracts volume on the Sd.Kfz. 250 (Jentz and Doyle: confirm the number); 4-views of /1, /3 (frame aerial), /9 (open turret); museum examples; DAK photos | ☐ |
+| Sd.Kfz. 254 (Saurer RR-7 wheel-and-track tractor) | `armored_tractor_254_ak` | half-track (wheels lowered?) | length, width, height ? | drawings of the Sd.Kfz. 254; photos (few made: wartime photos likely the main source) | ☐ |
+| Sd.Kfz. 7 (8 t half-track) as tractor and as 7/1 Flakvierling | `halftrack_towed_88mm_ak`, `halftrack_7_flak_ak` | half-track | ~6.85 × 2.35 × 2.62 m (tractor, confirm) | Panzer Tracts volume on the Zugkraftwagen 8 t (confirm); 4-view of the tractor and of the 7/1; museum examples; DAK photos. Reuse: the 8.8 cm Flak 36 is already a team-weapon model, the Wirbelwind's Flakvierling exists in v214 geometry | ☐ |
+| Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
+| BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle | ~2.40 × 1.73 × 1.00 m (confirm) | side / top / front drawing; restored examples (many survive); DAK photos (sand, MG 34 on the sidecar?) | ☐ |
+
+## Decisions (user, 2026-12-12)
+
+1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the
+   version, its art is not used).
+2. **17-pounder team:** the Pheasant gun towed by the CMP 15cwt truck, deployed as a gun.
+3. **Sources:** the user has model-kit plans; they go in `../bf-scratch/<vehicle>/` (outside the repository), and each
+   is listed here for review before a model is built from it.

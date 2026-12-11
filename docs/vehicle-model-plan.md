@@ -8,7 +8,8 @@ Opel Blitz). Afrikakorps: Panzer III L (also the Flammpanzer III) and the 8-Rad 
 vehicles have no v214 builder (Phase 2 / 3). British: v214's M5A1 stands in for the desert Stuart and its M3 Lee for the
 Grant (their own models later). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
 the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 2 (base units with no
-builder: the user reviews the blueprints and photos first), then Phase 3 and 4.
+builder: the user reviews the blueprints and photos first; references and decisions in `docs/vehicle-references.md`),
+then Phase 3 and 4.
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.

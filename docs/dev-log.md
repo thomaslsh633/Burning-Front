@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 2: references)
+- **Done:** `docs/vehicle-references.md`: the 13 Phase 2 vehicles with squads, template, sizes to confirm and references
+  to find, a tick per row for the user's review. User decisions: Humber Mk III, Dingo Mk II, CMP 15cwt Cab 13 (as
+  CoH3 shows), the 17-pdr team = Pheasant gun towed by the CMP; the user has model-kit plans (to `../bf-scratch/`).
+- **Next:** the user supplies kit plans; list each for review, then the Phase 2 templates and models.
+
 ## 2026-12-12 (D7-3 Phase 1 done: British vehicles)
 - **Done:** v214's M5A1 Stuart and M3 Lee builders in `vehicles.js` (all 34 equal v214's builders to 1.9e-10 m), stand-ins
   for `stuart_africa_uk` (desert M3 Stuart) and `grant_africa_uk` (Grant turret). Sheet approved by the user. Phase 1 done.
