@@ -71,7 +71,7 @@
         "class": { "const": "vehicle" },
         "name": { "type": "string" },
         "source": { "type": "string" },
-        "builder": { "enum": ["m24", "m31", "jeep", "m29", "m3ht", "m16", "m3gmc", "m3amb", "m18", "m8hmc", "m8grey", "m7", "tiger", "panther", "pz4cmd", "brummbar", "wirbelwind", "stug3g", "marder3m", "wespe", "hummel", "bergepanther", "sdkfz251", "stummel", "amb251", "sdkfz221", "wanze", "blitz", "blitzamb", "sdkfz2"] },
+        "builder": { "enum": ["m24", "m31", "jeep", "m29", "m3ht", "m16", "m3gmc", "m3amb", "m18", "m8hmc", "m8grey", "m7", "tiger", "panther", "pz4cmd", "brummbar", "wirbelwind", "stug3g", "marder3m", "wespe", "hummel", "bergepanther", "sdkfz251", "stummel", "amb251", "sdkfz221", "wanze", "blitz", "blitzamb", "sdkfz2", "pz3l", "sdkfz231"] },
         "x0": { "type": "number", "description": "m: the model centre on the builder's x axis (v214 X0)" },
         "pivot": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "m, builder frame: the turret ring centre; the turret part turns on its own" },
         "stands_in": { "type": "object", "description": "squad id → why this model stands in for its vehicle", "additionalProperties": { "type": "string" } },

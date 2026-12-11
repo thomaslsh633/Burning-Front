@@ -11,7 +11,7 @@
 - vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
   and markings v214 added: M24, M31, jeep, M29, M3 half-track (M3, 75 mm GMC, M16, ambulance), M18, M8 Scott, M8 Greyhound,
   M7; Tiger I, Panther, Pz.Bef.Wg. IV, Brummbär, Wirbelwind, StuG III G, Marder III M, Wespe, Hummel, Bergepanther,
-  SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
+  SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm

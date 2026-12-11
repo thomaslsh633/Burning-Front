@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 1: Afrikakorps vehicles)
+- **Done:** v214's Panzer III L and Sd.Kfz. 231 builders in `vehicles.js` (all 32 equal v214's builders to 1.9e-10 m),
+  2 models, 4 squads (`stands_in`: Flammpanzer III, command 8-Rad). Sheet approved by the user.
+- **Next:** Phase 1 for the British (Stuart, Grant); the other Afrikakorps vehicles have no v214 builder (Phase 2 / 3,
+  references reviewed by the user first).
+
 ## 2026-12-12 (D7-3 Phase 1: Wehrmacht vehicles)
 - **Done:** 18 more v214 builders in `vehicles.js` (vehicles.js regenerated from v214 for both batches; all 30 equal
   v214's builders to 1.9e-10 m, up to where v214 added riders and markings; Wanze and Kettenkrad riders dropped), 18

@@ -767,6 +767,25 @@
       "builder": "sdkfz2",
       "x0": 0.3,
       "squads": ["kettenkrad_ger"]
+    },
+    "panzer_iii_l": {
+      "class": "vehicle",
+      "name": "Panzer III Ausf. L",
+      "source": "v214 pz3l builder: Ausf. G drawing (286 px/m from its 3 m bar; chassis as the StuG III), Ausf. L 4-views + render: 5 cm KwK 39 L/60, spaced mantlet plate (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "pz3l",
+      "x0": 0.3,
+      "pivot": [0.3, 0, 1.635],
+      "stands_in": { "panzer_iii_flame_ak": "the Flammpanzer III flame gun is not modelled yet; the Ausf. L stands in" },
+      "squads": ["panzer_iii_50mm_long_ak", "panzer_iii_flame_ak"]
+    },
+    "sdkfz_231_8_rad": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 231 (8-Rad) heavy armoured car",
+      "source": "v214 sdkfz231 builder: dimensioned 3-view (5.85 × 2.20 × 2.35 m, wheelbase 1.35 + 1.40 + 1.35 m), 1:35 side / top drawing and colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "sdkfz231",
+      "pivot": [0.55, 0, 1.83],
+      "stands_in": { "armored_car_8_rad_command_ak": "the Sd.Kfz. 232 frame aerial is not modelled yet; the 231 stands in" },
+      "squads": ["armored_car_8_rad_ak", "armored_car_8_rad_command_ak"]
     }
   }
 }
