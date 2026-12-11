@@ -6,14 +6,14 @@ import { gameData } from './game-data.js';
 
 /**
  * units: [{ team, sbps, pos, facing?, stance?, id? }]
- * map: { cols, rows, terrain: { "c,r": { ground?, object?, elev? } }, edges: { edgeKey: kind }, lines, structures, points, sectors, production } (map definition layers)
+ * map: { cols, rows, terrain: { "c,r": { ground?, object?, elev? } }, edges: { edgeKey: kind }, lines, structures, points, sectors (default none), production } (map definition layers)
  * map.mode: match mode, default capture (without VPs it never ends; annihilation ends when a side has nothing left).
  * → { state, data } with data.maps.test the compiled map. Blue units get their turn budget; red counter fire is not armed
  * (end the turn twice with EndTurn for a real enemy turn).
  */
 export function testMatch(units, map = {}) {
   const def = { meta: { id: 'test', cols: map.cols ?? 12, rows: map.rows ?? 10 }, hexes: map.terrain, edges: map.edges, lines: map.lines, structures: map.structures,
-    points: map.points, sectors: map.sectors, production: map.production };
+    points: map.points, sectors: map.sectors ?? [], production: map.production };   // no auto sectors unless a test asks
   const base = gameData();
   const compiled = compileMap(def, base.rules.terrain);
   if (compiled.errors.length) throw new Error(compiled.errors.join('\n'));

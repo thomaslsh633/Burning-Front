@@ -6,14 +6,14 @@
 ## Owns
 - map geometry: hex centres, polyline lines → hex edges (a line takes the edge between two hexes when it crosses the
   segment joining their centres)
-- the map compiler `compileMap(def, rules)` (pure; used by `tools/build-data.js` and tests)
+- the map compiler `compileMap(def, rules)` (pure; used by `tools/build-data.js` and tests), and the sector shapes a map leaves out
 - map lookups for every other system: `hexAt`, `edgeAt`, `elevation`, `structureAt`
 - the match's change overlay `GameState.map.changes`: feature HP, destroyed line segments, collapsed buildings, craters, wrecks
 - feature durability: who may damage what (explosives, fire, AT weapons, crush), destruction and what it leaves
 
 ## Public API (exported from `index.js`)
 - `hexCentre`, `segmentsCross`, `lineEdges` — geometry
-- `compileMap(def, rules) → { map, errors }`
+- `compileMap(def, rules) → { map, errors }`; `autoSectors` (the sectors a map leaves out: one per HQ and resource point, nearest seed, mirrored on balanced maps)
 - `mapOf`, `hexAt`, `edgeAt`, `elevation`, `structureAt`, `hexCover` (a hex's cover class, no direction), `asCover`
 - `canDamage`, `damageHex`, `damageEdge`, `damageStructure`, `crushEdge`, `placeWreck`, `clearWreck` (one turn of work; gone after the wreck's `clear_turns`), `rebuildStructure` (HQ rebuilding work)
 - `isCollapsed`, `hqDestroyed`

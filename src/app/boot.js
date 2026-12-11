@@ -45,7 +45,8 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
   const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units);   // one sprite cache for every camera
-  attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => getController().onIntent(intent));
+  const pan = ({ dx, dy }) => { if (getController().ui().mode?.kind !== 'turn') canvas.parentElement.scrollBy(-dx, -dy); };   // the turn stage: a drag aims, the map stays
+  attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => (intent.type === 'pan' ? pan(intent) : getController().onIntent(intent)));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
   /** gliding: draw terrain straight onto the canvas, only the part on screen (a terrain cache costs more than it saves then). */
   function rebuild(cam, gliding) {
@@ -69,7 +70,6 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     }
     view.draw(ctx, store.getState(), c.ui(), data, c.highlights(), fx());
     if (models.pending() && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });   // soldier looks still to bake
-    canvas.style.touchAction = c.ui().mode?.kind === 'turn' ? 'none' : 'pan-x pan-y';   // the turn stage: a drag turns, not scrolls
   }
   return {
     draw,

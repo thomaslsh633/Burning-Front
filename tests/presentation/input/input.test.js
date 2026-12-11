@@ -43,3 +43,13 @@ test('keys map to intents; typing in a field is ignored', () => {
   key('Escape'); key('Z'); key('e'); key('z', 'INPUT'); key('x');
   assert.deepEqual(intents, [{ type: 'back' }, { type: 'tapButton', id: 'undo' }, { type: 'rotate', step: 1 }]);
 });
+
+test('a one-finger drag pans by each step once past the still distance, aims at each new hex, and is no tap', () => {
+  const { on, intents, ev } = fake();
+  on.pointerdown(ev(1, 20, 20)); on.pointermove(ev(1, 24, 20));
+  assert.ok(!intents.some(i => i.type === 'pan'), 'within the still distance: no pan yet');
+  on.pointermove(ev(1, 40, 20)); on.pointermove(ev(1, 45, 26)); on.pointerup(ev(1, 45, 26, 'pointerup'));
+  assert.deepEqual(intents.filter(i => i.type === 'pan'), [{ type: 'pan', dx: 16, dy: 0 }, { type: 'pan', dx: 5, dy: 6 }]);
+  assert.deepEqual(intents.filter(i => i.type === 'dragHex').map(i => [i.c, i.r]), [[2, 2], [4, 2]]);
+  assert.ok(!intents.some(i => i.type === 'tapHex'));
+});

@@ -8,7 +8,7 @@
   tap means and which tiles show in that mode (2026-12-11):
   `move.js` (no mode: select, go inside, board / resupply, move preview; its `tapMap` is shared with attack), `attack.js`,
   `skill.js`, `place.js` (place: produce / deploy / build; exit), `turn.js` (the turn stage); `shared.js` holds their helpers
-- `controller.js`: UiState, buttons, the tray (`actions()`), the tiles every mode shares (fog, arc, move path, sight line), back / cancel / inspect, camera
+- `controller.js`: UiState, buttons, the tray (`actions()`; builders' Construction tray also lists the side's tier sites and destroyed buildings with their reason, the picked one shown in blue), the tiles every mode shares (fog, arc, move path, sight line), back / cancel / inspect, camera
 - UI rules from SPEC §8: two-tap confirm, tap elsewhere cancels (off the map or an unusable hex: `tapOutside` → mode, then selection), turn tray (any angle), long-press range view, red outlines on attackable enemies
 
 ## Public API (exported from `index.js`)

@@ -90,6 +90,21 @@ test('squadFigures: a rifle squad that loses a man shows one figure fewer, the o
   assert.deepEqual([firing[0].model, firing[1].model, firing[1].outfit, all[1].pose], ['thompson', 'garand', 'us_m41', 'ready']);
 });
 
+test('createModels: squad soldiers are drawn figure_scale times their size, in the same spots', () => {
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const blits = grow => {
+    const out = [], ctx = { drawImage: (img, x, y, w) => out.push({ w }), set globalAlpha(v) {} };
+    const art = { ...data.art, infantry: { ...data.art.infantry, figure_scale: grow } };
+    createModels(art, canvas, data.units, { budget: Infinity }).draw(ctx, rifles(), 'american', 0, 0, { angle: 100, scale: 5, pitch: 35 });
+    return out;
+  };
+  const one = blits(1), two = blits(2);
+  assert.equal(one.length, 6);
+  one.forEach((b, i) => assert.ok(Math.abs(two[i].w - 2 * b.w) < 1e-9, `man ${i}: twice as wide`));
+  assert.equal(data.art.infantry.figure_scale, 1.5, 'the shipped size');
+});
+
 test('createModels: a squad draws one baked figure per living member, baked once per look and direction', () => {
   let baked = 0, blits = 0;
   const canvas = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });

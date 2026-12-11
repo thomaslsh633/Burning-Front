@@ -5,6 +5,11 @@
     "about": {
       "type": "string"
     },
+    "figure_scale": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3
+    },
     "outfits": {
       "type": "object",
       "additionalProperties": {

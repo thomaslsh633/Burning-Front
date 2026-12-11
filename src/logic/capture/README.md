@@ -10,6 +10,7 @@
 
 ## Public API (exported from `index.js`)
 - `capturePower` (× veterancy capture rate), `contests`, `captureTick(state, data, side)`, `suppliedPoints(state, data, team)` — done (D2-8)
+- `sectorOwners(state, data)` → `{ sectorId: team | null }` (its resource point's owner; the HQ sector its HQ's side) — done (drawn borders, 2026-12-11)
 - `vpDrain` — planned (D2-9)
 
 ## May import

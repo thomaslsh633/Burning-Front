@@ -2,13 +2,15 @@
 // Passes: terrain (grey steps by terrain, raised faces) drawn once into an offscreen canvas and redrawn only when the map
 // changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
-// corner chevrons, area orange hatch), fog of war, structures' owners, points, the move path with pips, the sight line,
+// corner chevrons, area orange hatch), fog of war, sector borders (thin light lines; a held sector's edge in its side's
+// blue / red just inside it), structures' owners, points (side colours), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked } from '../../logic/terrain/index.js';
-import { fromKey } from '../../logic/hex/index.js';
+import { fromKey, key, neighbours } from '../../logic/hex/index.js';
+import { sectorOwners } from '../../logic/capture/index.js';
 import { bannerModel, drawBanner } from './banner.js';
-import { teamColour } from './colours.js';
+import { teamColour, sideColour } from './colours.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
@@ -26,7 +28,7 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
 export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
-  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null;
+  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null };
   const world = h => ({ x: W * (h.c + (h.r & 1) / 2), y: 1.5 * size * h.r });
   const project = (x, y, elev = 0) => ({ x: x * cy - y * sy + off.x, y: (x * sy + y * cy) * squash - elev * lift + off.y });
   const centre = (h, elev = 0) => { const w = world(h); return project(w.x, w.y, elev); };
@@ -39,6 +41,16 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     corners(h, s, elev).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     ctx.closePath();
   };
+  /** Every hex edge where a sector meets another sector or no sector, once per map: [{ id (the sector inside), h, d }]. */
+  function sectorEdges(m) {
+    if (borders.m !== m) {
+      const of = Object.fromEntries(m.sectors.flatMap(s => s.hexes.map(k => [k, s.id])));
+      borders = { m, edges: m.sectors.flatMap(s => s.hexes.flatMap(k => { const h = fromKey(k); return neighbours(h).flatMap((n, d) => (of[key(n)] === s.id ? [] : [{ id: s.id, h, d }])); })) };
+    }
+    return borders.edges;
+  }
+  /** Edge d of hex h (between corners d and d + 1) into the current path, at k × the hex radius. */
+  const edgeLine = (ctx, { h, d }, k) => { const cs = corners(h, size * k, elevAt(h)); ctx.moveTo(cs[d].x, cs[d].y); ctx.lineTo(cs[(d + 1) % 6].x, cs[(d + 1) % 6].y); };
   /** The fogged hexes as one path and one fill. */
   function fogFill(ctx, keys) {
     ctx.beginPath();
@@ -127,6 +139,17 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           ctx.drawImage(fogCache.canvas, 0, 0);
         }
       }
+      const m = mapOf(state, data);
+      if (m.sectors.length) {   // sector borders (legacy v131 / v132): a held sector's edge in its side's colour, just inside it
+        const owners = sectorOwners(state, data), edges = sectorEdges(m);
+        ctx.beginPath(); for (const e of edges) edgeLine(ctx, e, 1); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,240,244,0.55)'; ctx.stroke();
+        for (const team of state.match.order) {
+          const held = edges.filter(e => owners[e.id] === team);
+          if (!held.length) continue;
+          ctx.beginPath(); for (const e of held) edgeLine(ctx, e, 0.9);
+          ctx.lineWidth = 2.5; ctx.strokeStyle = sideColour(state, team); ctx.stroke();
+        }
+      }
       // overlay shapes (art direction §3.1): never colour alone
       for (const k of tiles.aoe) {   // area: diagonal hatch
         const h = fromKey(k);
@@ -158,7 +181,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         }
         ctx.closePath(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#F2D43C'; ctx.stroke();
       }
-      for (const [id, st] of Object.entries(mapOf(state, data).structures)) {
+      for (const [id, st] of Object.entries(m.structures)) {
         if (st.team && isUnbuilt(state, id)) {   // a tier site to build: a dashed team outline
           for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.7); ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.strokeStyle = teamColour(state, st.team); ctx.stroke(); ctx.setLineDash([]); }
           continue;
@@ -166,10 +189,10 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         if (!st.team || isCollapsed(state, id)) continue;
         for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.55); ctx.fillStyle = teamColour(state, st.team); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
       }
-      const defs = Object.fromEntries(mapOf(state, data).points.map(p => [p.id, p]));
+      const defs = Object.fromEntries(m.points.map(p => [p.id, p]));
       for (const p of state.points) {
         const hs = [defs[p.id].hex, ...(defs[p.id].twin ? [defs[p.id].twin] : [])].map(fromKey), cs = hs.map(h => centre(h, elevAt(h)));
-        for (const h of hs) { hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? teamColour(state, p.owner) : '#E6D8A8'; ctx.stroke(); }   // neutral: bone
+        for (const h of hs) { hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? sideColour(state, p.owner) : '#E6D8A8'; ctx.stroke(); }   // neutral: bone
         const x = cs.reduce((a, c) => a + c.x, 0) / cs.length, y = cs.reduce((a, c) => a + c.y, 0) / cs.length;   // a twin point: its label between the two
         ctx.fillStyle = '#e8e8c0'; ctx.font = `${size * 0.5}px sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(defs[p.id].kind === 'vp' ? '★' : defs[p.id].kind[0].toUpperCase(), x, y - size * 0.3);

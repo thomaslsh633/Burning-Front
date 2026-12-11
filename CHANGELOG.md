@@ -3,6 +3,17 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — territory, panning, engineers, infantry size (2026-12-11)
+- The map is divided into sectors, one per HQ and per resource point, as in the old game. Lines mark the sectors; a
+  captured sector is outlined in its side's colour. Resource points pay only while their sector links back to your HQ
+  through your own sectors (the old supply rule, now on every map).
+- Capture and territory colours are always blue for the side that moves first and red for the other. Faction colours
+  (banners) can still be changed.
+- Drag the map with one finger or the mouse to move the view.
+- Engineers' Construction tray now lists your tier sites and destroyed buildings, with the reason when work cannot start
+  yet; the first tap shows the site, the second starts building.
+- Infantry soldiers are drawn 1.5 times larger.
+
 ## rewrite — playtest fixes (2026-12-11)
 - Units a mission brings in during your turn can act at once.
 - Team weapons no longer set up by themselves at the end of the turn: set them up with Emplace.

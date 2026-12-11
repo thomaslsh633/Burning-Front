@@ -67,3 +67,16 @@ export function suppliedPoints(state, data, team) {
   }
   return new Set(owned.filter(id => !pointSector[id] || linked.has(pointSector[id])));
 }
+
+/**
+ * Who holds each sector (drawn as its border colour, 2026-12-11): the owner of the resource point in it (a VP does not
+ * take a sector), a sector with no point its HQ's team. → { sectorId: team | null }
+ */
+export function sectorOwners(state, data) {
+  const m = mapOf(state, data), sectorOf = {}, out = {};
+  for (const s of m.sectors) { out[s.id] = null; for (const k of s.hexes) sectorOf[k] = s.id; }
+  for (const s of Object.values(m.structures)) if (s.kind === 'hq' && s.team && sectorOf[s.hexes[0]]) out[sectorOf[s.hexes[0]]] = s.team;
+  const held = Object.fromEntries(state.points.map(p => [p.id, p.owner ?? null]));
+  for (const p of m.points) { const id = p.sector ?? sectorOf[p.hex]; if (p.kind !== 'vp' && id in out) out[id] = held[p.id] ?? null; }
+  return out;
+}

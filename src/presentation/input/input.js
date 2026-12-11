@@ -1,8 +1,9 @@
 // Raw pointer and key events → intents: tap → tapHex (off the map: tapOutside), one-finger / mouse drag → dragHex (each new hex under the pointer; the
-// turn stage uses it — the page sets touch-action none then, otherwise a touch drag scrolls), a press held still for
-// LONG_MS → longPress (and no tap), mouse wheel and two-finger pinch → zoom (continuous), two-finger twist → rotate by the
-// twist's own angle (continuous). Keys (attachKeys): docs/ui-ux-plan.md §5.3. Panning is the page's own scrolling (the canvas sits in a scroll
-// box). toHex(x, y) → { c, r } | null is the view's pixel-to-hex mapping; the input never decides what an intent means.
+// turn stage aims with it) and, once it moved past STILL_PX, pan { dx, dy } (CSS px since the last move; 2026-12-11: the board
+// scrolls by it outside the turn stage) and no tap at the end, a press held still for LONG_MS → longPress (and no tap), mouse
+// wheel and two-finger pinch → zoom (continuous), two-finger twist → rotate by the twist's own angle (continuous). Keys
+// (attachKeys): docs/ui-ux-plan.md §5.3. The canvas takes every touch itself (touch-action none). toHex(x, y) → { c, r } | null
+// is the view's pixel-to-hex mapping; the input never decides what an intent means.
 
 const LONG_MS = 450, STILL_PX = 10, TWIST_DEG = 1, PINCH = 1.01;
 
@@ -12,6 +13,7 @@ export function attach(canvas, toHex, onIntent) {
   let pinch = null;          // { start distance, last factor, angle of the last twist step } while two fingers are down
   let dragged = null;        // last hex key sent as dragHex
   let press = null;          // { timer, x, y, fired } for the long press of a single pointer
+  let moved = false;         // the single pointer went past STILL_PX: a drag, not a tap
   const hexOf = e => { const box = canvas.getBoundingClientRect(); return toHex((e.clientX - box.left) * (canvas.width / box.width), (e.clientY - box.top) * (canvas.height / box.height)); };
   const two = () => [...down.values()];
   const dist = () => { const [a, b] = two(); return Math.hypot(a.x - b.x, a.y - b.y); };
@@ -19,7 +21,7 @@ export function attach(canvas, toHex, onIntent) {
   const endPress = () => { if (press) clearTimeout(press.timer); };
   const onDown = e => {
     down.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    endPress(); press = null;
+    endPress(); press = null; moved = false;
     if (down.size === 1) {
       const h = hexOf(e);
       press = { x: e.clientX, y: e.clientY, fired: false, timer: setTimeout(() => { if (h && press) { press.fired = true; onIntent({ type: 'longPress', c: h.c, r: h.r }); } }, LONG_MS) };
@@ -27,10 +29,12 @@ export function attach(canvas, toHex, onIntent) {
     if (down.size === 2) pinch = { d0: dist(), sent: 1, a0: angle() };
   };
   const onMove = e => {
-    if (!down.has(e.pointerId)) return;
+    const last = down.get(e.pointerId);
+    if (!last) return;
     down.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (press && !press.fired && Math.hypot(e.clientX - press.x, e.clientY - press.y) > STILL_PX) { endPress(); press = null; }
+    if (press && !press.fired && Math.hypot(e.clientX - press.x, e.clientY - press.y) > STILL_PX) { endPress(); press = null; moved = true; }
     if (down.size === 1) {
+      if (moved) onIntent({ type: 'pan', dx: e.clientX - last.x, dy: e.clientY - last.y });
       const h = hexOf(e);
       if (h && `${h.c},${h.r}` !== dragged) { dragged = `${h.c},${h.r}`; onIntent({ type: 'dragHex', c: h.c, r: h.r }); }
     }
@@ -47,7 +51,7 @@ export function attach(canvas, toHex, onIntent) {
     down.delete(e.pointerId);
     dragged = null;
     if (down.size < 2) pinch = down.size ? pinch : null;
-    if (wasPinch || long || e.type === 'pointercancel') return;
+    if (wasPinch || long || moved || e.type === 'pointercancel') return;
     const h = hexOf(e);
     onIntent(h ? { type: 'tapHex', c: h.c, r: h.r } : { type: 'tapOutside' });
   };

@@ -20,7 +20,7 @@ const LOCKS = ['needs_unlock', 'needs_research', 'needs_doctrine', 'needs_rank']
 /** An item's display name. */
 export function itemName(t, ref) {
   if (ref.type === 'action') return t(`ui.act.${ref.id}`);
-  const key = { unit: `unit.${ref.id}.name`, ability: `ability.${ref.id}.name`, upgrade: `upgrade.${ref.id}.name`, doctrine: `doctrine.${ref.id}.name` }[ref.type];
+  const key = { unit: `unit.${ref.id}.name`, ability: `ability.${ref.id}.name`, upgrade: `upgrade.${ref.id}.name`, doctrine: `doctrine.${ref.id}.name`, slot: `ui.slot.${ref.id}` }[ref.type];
   return nameOf(t, key, ref.id);
 }
 

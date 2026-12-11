@@ -2,6 +2,7 @@
 // data/rules/terrain.json in, { map, errors } out. Layers: docs/map-design.md §3.
 import { key, fromKey, inside, disk, neighbours, edgeKey } from '../hex/index.js';
 import { lineEdges } from './geometry.js';
+import { autoSectors } from './sectors.js';
 
 const rowsOf = (def, layer, cols, rows, errors, legend, name) => {
   const out = {};
@@ -100,7 +101,8 @@ export function compileMap(def, rules) {
 
   const map = { id, ...(def.meta.kind ? { kind: def.meta.kind } : {}), cols, rows, ...(def.meta.theatre ? { theatre: def.meta.theatre } : {}),
     ...(def.meta.name ? { name: def.meta.name } : {}), ...(def.meta.briefing ? { briefing: def.meta.briefing } : {}),
-    hexes, edges, lines, structures, structureAt, points, sectors: def.sectors || [], deploy, placements: def.placements || [],
+    hexes, edges, lines, structures, structureAt, points, deploy, placements: def.placements || [],
+    sectors: def.sectors ?? autoSectors({ cols, rows, structures: Object.entries(structures).map(([sid, st]) => ({ id: sid, ...st })), points, oob: k => !!hexes[k]?.oob }),   // [] = none
     production: def.production || [], mines: def.mines || [] };
   return { map, errors };
 }

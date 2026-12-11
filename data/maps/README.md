@@ -18,7 +18,7 @@ One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.js
 | `structures` | `[{ id, kind, hexes, team?, name? }]` | buildings (house_small … church, hq): HP by size, garrison, collapse |
 | `production` | `[{ id, type, team, hexes, kind? }]` | tier buildings: `type` is the tier slot `t1`–`t3`, a branch with a letter (`t2a`, `t2b`; any other type is a build error; each faction's CoH3 building per slot in `data/rules/production.json`); also structures of `kind` production (T1–T2, default) or production_heavy (T3), so they block movement and can be destroyed. The HQ is a `structures` entry of kind `hq`. No doctrine buildings |
 | `points` | `[{ id, kind: vp \| manpower \| munition \| fuel, hex, radius, sector?, name }]` | zones are the hexes within `radius` |
-| `sectors` | `[{ id, hexes }]` | supply areas |
+| `sectors` | `[{ id, hexes }]` | supply areas; left out: one per HQ and per resource point, made at build (`logic/terrain` autoSectors, SPEC §3); `[]` = none |
 | `deploy` | `{ team: { zone: [hexes] \| { rows: [a, b] }, rally } }` | deployment zone and retreat point |
 | `placements` | `[{ team, sbps, hex, facing?, stance? }]` | units at match start |
 | `mines` | `[{ team, hex }]` | |

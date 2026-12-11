@@ -6,6 +6,9 @@ const SIDE_DEFAULT = { blue: '#3F86D1', red: '#C8553D' }, NEUTRAL = '#B8BEC4';
 
 export function setFactionColour(faction, colour) { FACTION_COLOURS[faction] = colour; }
 
+/** Capture and territory colour (2026-12-11): only ever blue for the side that moves first and red for the other, whatever the factions' colours. */
+export const sideColour = (state, team) => [SIDE_DEFAULT.blue, SIDE_DEFAULT.red][state.match.order.indexOf(team)] ?? NEUTRAL;
+
 /** The colour a team is drawn in. */
 export function teamColour(state, team) {
   const own = FACTION_COLOURS[state.teams?.[team]?.faction];

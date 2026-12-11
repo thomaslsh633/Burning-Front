@@ -62,6 +62,19 @@ test('supply: without sectors every owned point pays; with sectors only those li
   assert.deepEqual([...capture.suppliedPoints({ ...plain, points: cut.points }, d2, 'blue')], ['b']);
 });
 
+test('sector owners: the owner of a resource point holds its sector, the HQ team its own, a VP takes none', () => {
+  const map = {
+    cols: 12, rows: 4,
+    structures: [{ id: 'hq', kind: 'hq', team: 'blue', hexes: ['0,1'] }],
+    points: [{ id: 'a', kind: 'fuel', hex: '4,1', radius: 0 }, { id: 'v', kind: 'vp', hex: '9,1', radius: 0 }, { id: 'b', kind: 'fuel', hex: '8,2', radius: 0 }],
+    sectors: [0, 1, 2].map(i => ({ id: `s${i}`, hexes: [0, 1, 2, 3].flatMap(c => [0, 1, 2, 3].map(r => `${i * 4 + c},${r}`)) })),
+  };
+  const { state, data } = testMatch([], map);
+  const held = { ...state, points: [{ id: 'a', owner: 'red', progress: 0, by: null }, { id: 'v', owner: 'blue', progress: 0, by: null }, { id: 'b', owner: null, progress: 0, by: null }] };
+  assert.deepEqual(capture.sectorOwners(held, data), { s0: 'blue', s1: 'red', s2: null });
+  assert.deepEqual(capture.sectorOwners(testMatch([], { points: map.points }).state, testMatch([], { points: map.points }).data), {}, 'no sectors, nothing to own');
+});
+
 test('veterancy capture rate multiplies capture power', () => {
   const t = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(5, 5) }], POINT), data = withVet(t.data, [{ capture_rate: 1.2 }, {}, {}]);
   assert.equal(capture.capturePower({ ...t.state.units.u1, rank: 1 }, data), 1.25 * 1.2);

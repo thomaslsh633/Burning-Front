@@ -27,7 +27,7 @@
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
 - the sprite cache (`sprites.js`): each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
-  per living soldier at its formation slot, each look baked on demand at the nearest of 8 directions (least recently used
+  per living soldier at its formation slot (its image `figure_scale` × life size, data/art/infantry.json; crews life size), each look baked on demand at the nearest of 8 directions (least recently used
   dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE: with `tow` the set-up gun with its trails open, pitched about its axle, else trails closed; not drawn when a man carries it, the gun mesh then added to his figure on the `load` frame) with its crew sorted in depth around it
 - squads (`squad.js`, D7-2h): `formation(n, seed)` slots by squad size (pair, triangle / echelon, diamond / box, wedge /
   staggered line; seeded spacing, turn, jitter, men kept 0.8 m apart), `memberWeapons(unit, units)` the weapon each member

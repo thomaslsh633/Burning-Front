@@ -40,8 +40,8 @@ export function validateRebuild(state, cmd, data) {
   const u = state.units[cmd.unit], s = mapOf(state, data).structures[cmd.structure], r = rebuildOf(state, data, cmd.structure);
   if (!s || !r || s.team !== u.team) return 'cannot_rebuild';
   if (!isCollapsed(state, cmd.structure)) return 'not_destroyed';
-  if (isUnbuilt(state, cmd.structure) && !tierReady(state, data, cmd.structure)) return 'needs_tier';
   if (!r.roles.includes(data.units.sbps[u.sbps].role)) return 'cannot_build';
+  if (isUnbuilt(state, cmd.structure) && !tierReady(state, data, cmd.structure)) return 'needs_tier';
   const hexes = s.hexes.map(fromKey);
   if (!hexes.some(h => distance(u.pos, h) <= 2)) return 'too_far';
   if (hexes.some(h => unitAt(state, h))) return 'hex_occupied';

@@ -99,7 +99,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   is still won by VP tickets only. A destroyed HQ pays
   no base income, produces nothing and links no sector; the side's engineers may rebuild it on its own footprint (one HQ
   per side at a time): 500 MP (CoH3 HQ cost) when work starts, 2 turns of work within 2 hexes, it stands again at 50 % HP
-  (design values, confirmed 2026-11-28).
+  (design values, confirmed 2026-11-28). An engineer's Construction tray lists the side's tier sites and destroyed tier
+  buildings / HQ even while work cannot start, with the reason (too far, tier below first, cost, footprint taken); the first
+  tap shows the site in blue, the second starts work (2026-12-11).
   A destroyed production building produces nothing and pauses its research; engineers rebuild it like the HQ (2026-11-28,
   recommended: T1–T2 200 MP / 20 fuel over 2 turns, T3 300 MP / 60 fuel over 3 turns, back at 50 % HP).
 - Start resources, standard: 600 MP / 10 munitions / 20 fuel; the side moving second gets +40 MP / +10 munitions once (editable in setup) (v206;
@@ -118,6 +120,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Both sides armed in the zone = contested, progress frozen; leaving the zone loses the progress (v59).
 - Who counts: armed, un-pinned infantry / crews capture; pinned infantry and armed vehicles only contest; unarmed vehicles and passengers are ignored (v59).
 - Sectors: a captured point takes its sector; resources pay only while the sector links to the HQ sector through own sectors; VPs always count (v131).
+  A map that sets no `sectors` gets one per HQ and per resource point (VPs sit inside one): each hex takes the nearest of
+  them on the ground, HQ sectors reach 1 hex further (3.5 on maps 40+ columns wide), out-of-bounds hexes none, mirrored on
+  maps that are their own 180° turn (legacy v131; 2026-12-11, `logic/terrain` autoSectors, at map build). `sectors: []` = none.
+  Drawn (2026-12-11, legacy v132): a thin light line between sectors; a held sector (its resource point's owner, the HQ
+  sector its HQ's side) is outlined just inside its edge in its side's colour.
 - Income per own turn: HQ 60 MP + 5 fuel + 10 munitions (none while the HQ is destroyed); manpower points 70 MP; fuel points 12 fuel + 10 MP; munition points
   11 munitions + 10 MP; VPs pay nothing; a map may set a point's own yield (`yield`) (D2-8, confirmed 2026-11-26).
   Sectors (when the map defines them) as above.
@@ -297,7 +304,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   in the middle, men alive top-left (black on a white circle ringed in black), a set-up team weapon as a circle in the top row, cover bottom-left (one shield: green heavy / trench / garrison, yellow light, red negative, none without cover), the most urgent engagement state bottom-right
   (retreating > pinned > suppressed > reloading > fired > overwatch; CoH3 signs: suppressed a yellow and pinned a red
   inverted triangle with an exclamation mark, retreating a red down arrow with a white one), move points left at the bottom (own units), kit weapons below the banner, outside it; a banner keeps its size and every mark at every zoom (2026-11-28, user). Each faction has its own colour, changeable at any time (`presentation/render/colours.js`); when both sides
-  share a colour they fall back to blue / red; fog of war tints hexes the
+  share a colour they fall back to blue / red. Capture and territory colours (points, sector borders) are never the
+  faction's: blue for the side that moves first, red for the other (2026-12-11, user; CoH3-like); fog of war tints hexes the
   side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover
   the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
   obscured, cross blocked).
@@ -321,7 +329,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   hexes drawn lifted by their elevation; units upright. The greybox uses it now (`presentation/greybox` createView yaw /
   pitch); the real renderer (D3) follows it. The angle stays fixed; the map turns (buttons / Q E 60°, a two-finger twist by its own angle) and zooms (×0.5–3,
   buttons, mouse wheel, two-finger pinch), both gliding smoothly with the screen middle kept on the same ground point;
-  one finger scrolls the board (2026-11-28).
+  one finger (or a mouse) dragging pans the board, and a drag is no tap; in the turn stage a drag aims instead (2026-11-28; 2026-12-11 mouse too).
+- Squad soldiers are drawn 1.5× life size (`data/art/infantry.json` figure_scale) in their formation spots so they read on
+  a phone; team-weapon crews and vehicles stay true to scale (2026-12-11, user).
 
 ## 10. Decided, not in the code yet
 Confirmed 2026-11-25 (rewrite):

@@ -35,7 +35,7 @@ const cached = (map, cap, k, make) => {
  * another frame is needed to finish them.
  */
 export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now() } = {}) {
-  const bySquad = {};
+  const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1;   // squad soldiers drawn larger than life (data/art/infantry.json), slots unchanged
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
   const meshes = new Map(), frames = new Map();
   const mesh = (id, faction, size = 1) => {   // size: a team weapon's gunScale
@@ -86,7 +86,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     has: sbps => sbps in bySquad || isSquad(sbps),
     /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act }) {
-      if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha });
+      if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW });
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
@@ -116,7 +116,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       const gun = art.models[bySquad[unit.sbps]]?.crew && art.models[bySquad[unit.sbps]];
       const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, gun && crewSlots(gun, unit));
       if (gun) [x, y] = centred(mesh(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps)).centre, x, y, angle, scale, pitch);
-      if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha });
+      if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha, grow: gun ? 1 : GROW });
     },
   };
   /** The screen spot of the model origin that puts a team weapon's footprint middle (model x `cx`) on (x, y). */
@@ -126,10 +126,10 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   }
   /**
    * Each figure at its slot (raised by its z) turned with the unit and by its own turn (model y is left: the map's y is its
-   * negative), back to front; between() (a team weapon's gun) is drawn where the unit's centre falls in that order.
+   * negative), back to front, its image `grow` times its size; between() (a team weapon's gun) is drawn where the unit's centre falls in that order.
    */
-  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha }, between) {
-    const k = scale / BAKE, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), cp = Math.cos((pitch * Math.PI) / 180);
+  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha, grow = 1 }, between) {
+    const k = (scale / BAKE) * grow, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), cp = Math.cos((pitch * Math.PI) / 180);
     const placed = figs.map(f => { const [X, Y] = [f.slot[0], -f.slot[1]], d = (X * s + Y * c) * sp; return { f, d, sx: x + (X * c - Y * s) * scale, sy: y + (d - (f.z ?? 0) * cp) * scale }; });
     let gun = between;
     for (const { f, d, sx, sy } of placed.sort((a, b) => a.d - b.d)) {

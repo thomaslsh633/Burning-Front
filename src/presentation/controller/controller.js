@@ -16,7 +16,7 @@ import { reinforceCost } from '../../logic/lifecycle/index.js';
 import { overwatchWeapon } from '../../logic/turn/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock, buildingOf } from '../../logic/economy/index.js';
 import { passengers } from '../../logic/transport/index.js';
-import { buildable } from '../../logic/build/index.js';
+import { buildable, rebuildOf, rebuildCost } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady } from '../../logic/skills/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
 import { deploying } from '../../logic/mission/index.js';
@@ -113,6 +113,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       out.arc = { pos: sel.pos, facing, deg, range, hexes };
     } else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2, hexes: [] };   // no arc: a short wedge shows the hull's new facing
     mode().tiles(ctl, s, sel, out);   // the mode's own tiles
+    if (ui.pick?.startsWith('rebuild:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(8)]?.hexes ?? []));   // the picked site
     return out;
   }
 
@@ -229,7 +230,6 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (u.container) act.push(order('exit', 'Exit', 'exit'));
     if (passengers(s, u.id).length) act.push(order('unload', 'Unload', 'unload'),
       ...passengers(s, u.id).map(p => item(`exit:${p.id}`, 'act', 'exit', { type: 'unit', id: p.sbps }, { targeted: true })));
-    for (const id of Object.keys(mapOf(s, data).structures)) if (!why({ type: 'Rebuild', unit: u.id, structure: id })) act.push(item(`rebuild:${id}`, 'act', 'build', { type: 'action', id: 'rebuild' }));
     const mun = abilitiesOf(u, data).map(id => {
       const ab = data.units.ability[id];
       return item(`skill:${id}`, 'mun', ab.category === 'smoke' ? 'smoke' : ab.target === 'unit' ? 'skill_unit' : 'skill', { type: 'ability', id },
@@ -242,7 +242,13 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         { cat: 'weapons', cost: c.cost, why: why({ type: 'Convert', unit: u.id, to: c.to }) })),
     ];
     const bld = buildable(u, data).map(id => item(`build:${id}`, 'bld', 'structure', { type: 'unit', id }, { cat: 'build', cost: priceOf(id, data), sub: { turns: data.units.sbps[id].build_turns ?? 1 }, targeted: true }));
-    return [...act, ...mun, ...wpn, ...bld];
+    // the side's tier sites and destroyed tier buildings / HQ (2026-12-11): listed for builders even when work cannot start
+    // yet, with the reason (too far, tier below, cost, footprint taken); picking one shows the site in blue
+    const m = mapOf(s, data), sites = Object.keys(m.structures).map(id => [id, why({ type: 'Rebuild', unit: u.id, structure: id })])
+      .filter(([, w]) => [null, 'too_far', 'needs_tier', 'cannot_afford', 'hex_occupied'].includes(w))
+      .map(([id, w]) => item(`rebuild:${id}`, 'bld', 'build', { type: 'slot', id: m.production.find(b => b.id === id)?.type ?? m.structures[id].kind },
+        { cat: 'build', cost: rebuildCost(s, data, id), sub: { turns: rebuildOf(s, data, id).turns }, why: w }));
+    return [...act, ...mun, ...wpn, ...bld, ...sites];
   }
 
   /** A tray tile tapped (two-tap, legacy v214): the first tap picks it (its detail shows; a targeted one shows its tiles at once),

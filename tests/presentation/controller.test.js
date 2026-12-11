@@ -299,3 +299,20 @@ test('D4-3 mission deployment: the allowed units in the tray, blue tiles in the 
   ctl.onIntent({ type: 'tapButton', id: 'end' });
   assert.deepEqual([store.getState().mission.deploying, store.getState().match.side], [false, 'blue']);
 });
+
+test('engineers: tier sites sit in the Construction tray with their reason; the first pick shows the site, the second starts work', () => {
+  const map = { production: [{ id: 'b1', type: 't1', team: 'blue', hexes: ['3,3'] }, { id: 'b2', type: 't2a', team: 'blue', hexes: ['9,8'] }] };
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'engineer_us', pos: H(4, 4) }, { team: 'blue', sbps: 'riflemen_us', pos: H(6, 4) }], map);
+  const site = { hp: 0, collapsed: true, unbuilt: true }, state = { ...s0, map: { ...s0.map, changes: { ...s0.map.changes, structures: { b1: site, b2: site } } } };
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  ctl.onIntent({ type: 'tapHex', ...H(6, 4) });
+  assert.ok(!ctl.actions().some(a => a.id.startsWith('rebuild:')), 'riflemen do not build');
+  ctl.onIntent({ type: 'tapHex', ...H(4, 4) });
+  const sites = Object.fromEntries(ctl.actions().filter(a => a.id.startsWith('rebuild:')).map(a => [a.id, a]));
+  assert.deepEqual([sites['rebuild:b1'].cat, sites['rebuild:b1'].ref, sites['rebuild:b1'].why], ['build', { type: 'slot', id: 't1' }, null]);
+  assert.equal(sites['rebuild:b2'].why, 'needs_tier');
+  ctl.onIntent({ type: 'pickButton', id: 'rebuild:b1' });
+  assert.ok(ctl.highlights().blue.includes('3,3'), 'the picked site shows');
+  ctl.onIntent({ type: 'pickButton', id: 'rebuild:b1' });
+  assert.ok(store.getState().map.changes.structures.b1.work > 0, 'work started');
+});
