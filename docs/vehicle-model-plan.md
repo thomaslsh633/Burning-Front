@@ -1,0 +1,222 @@
+# Vehicle models — work list and workflow (D7-3, planned 2026-12-11)
+
+Status: **plan only; the user has not said go yet.** Ask before starting Phase 0.
+
+Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
+blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
+No external model files are loaded, and no CoH3 art is copied. So the work is: blueprint numbers + a mesh builder per
+hull, checked on a baked sprite sheet.
+
+## Where things stand
+
+| Kind | Done | To do |
+| --- | --- | --- |
+| Infantry (all squads) | figure rules (`data/art/infantry.json`) | — |
+| Team weapons | 24 models (every produced one) | — |
+| Vehicles | M4A1 Sherman, Panzer IV H (`tank` template) | **101 vehicles → 54 shared models** (26 have a v214 builder to port, 4 partial, 24 new) |
+
+By unlock: 43 base, 41 doctrine, 4 research, 13 conversion (upgrade) targets. The list below was made at commit
+`f3dbf48` (266 squads); regenerate it if production or doctrines change.
+
+## Plan in phases
+
+| Phase | What | Models | Why first |
+| --- | --- | --- | --- |
+| 0 | New templates in `mesh.js` beside `tank`: casemate, open-top SPG, half-track, wheeled armoured car, truck, light tracked / motorcycle | 6 templates | every later model is a template + numbers |
+| 1 | Port v214 builders unchanged (as the team weapons were): Tiger, Panther, Pz III, Brummbär, StuG / Jagdpanzer, Marder, Wespe, Hummel / Nashorn, M7 Priest, M18, M3 / M16 half-track, SdKfz 251, 221, 231 8-Rad, M8 Greyhound, M24, Lee / Grant, M5 Stuart, jeep, Opel Blitz, Bergepanther, Wanze | ~26 | most base units, geometry already reviewed in v214 (`legacy/js/0340–0410_17e_models-*.js`) |
+| 2 | Base units with no builder, from published dimensions: Crusader, Matilda II, Humber, Dingo, Bishop, CMP 15cwt, SdKfz 250 / 254 / 7 / 9, Kettenkrad, M29 Weasel, R75 motorcycle, Pheasant | ~14 | everything you can build at the start has a model |
+| 3 | Doctrine units: Churchill family, M13/40, P26/40, L6/40, Semovente, Sturmtiger, Archer, Centaur, Wirbelwind, M8 Scott, Goliath | ~14 | battlegroup units |
+| 4 | Variants as parts on a shared hull (`stands_in` until then): command aerials, Whizbang rocket rack, dozer blade, Crocodile trailer, AVRE petard, flame guns, 76 mm / Firefly guns | parts | many units, little geometry |
+
+One commit per faction batch inside each phase; each batch gives the user a baked sprite sheet to approve.
+
+## Workflow for one model
+
+1. **Blueprint.** Hull length, width, height; turret ring position and size; gun length and calibre; road wheels and
+   track width — from published technical data (manuals, museum data sheets), written to `data/art/models.json` with
+   `source` (as `m4a1_sherman` does). No CoH3 meshes or textures.
+2. **Template or builder.** Pick the template (Phase 0), or port the v214 builder unchanged (vertices equal v214's,
+   as for the team weapons). Extra parts (aerial, rocket rack, sponson) are small shape helpers on the hull.
+3. **Squads.** List every unit id that uses it (`squads`); a close variant uses the base model with `stands_in` (why)
+   until its parts exist.
+4. **Paint.** Faction base colour from `paints` (BS 381C-like, no neon); markings later.
+5. **Check.** Node test in `tests/presentation/models/`: mesh bounds match the blueprint (±2 %), turret pivot inside the
+   hull; bake a sheet (8 of the 24 directions, both paints) and look at it at game zoom.
+6. **Review.** Send the sheet to the user; they approve or mark changes; then commit.
+
+## Blender (optional helper, local only)
+
+Blender with the MCP for Blender add-on can be used from a Claude Code session on the user's own computer to block out
+a hull from reference drawings and compare proportions in 3D. The game's meshes stay code-built from the blueprint
+numbers above; nothing is exported from Blender into the game, and no downloaded or CoH3 model goes in. Setup steps are
+in `docs/session-handover.md` §4. Unity and Godot don't fit (Burning Front has its own renderer).
+
+## Full list
+
+
+### A turreted tank
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Churchill | no | British | churchill_75mm_africa_uk | — | doctrine |
+| Churchill | no | British | churchill_africa_uk | Churchill IV Heavy Tank | doctrine |
+| Churchill | no | British | churchill_arv_africa_uk | Churchill ARV | doctrine |
+| Churchill | no | British | churchill_avre_africa_uk | Churchill AVRE Heavy Tank | doctrine |
+| Churchill | no | British | churchill_black_prince_africa_uk | Churchill Black Prince Heavy Tank | doctrine |
+| Churchill | no | British | churchill_crocodile_africa_uk | Churchill Crocodile Heavy Tank | doctrine |
+| Churchill | no | British | churchill_na75_75mm_africa_uk | — | doctrine |
+| Churchill | no | British | command_churchill_africa_uk | — | research |
+| Cromwell/Centaur | no | British | centaur_africa_uk | Centaur IV Medium Tank | doctrine |
+| Crusader | no | British | crusader_57mm_africa_uk | Crusader III Medium Tank | conversion |
+| Crusader | no | British | crusader_aa_africa_uk | Crusader AA Medium Tank | doctrine |
+| Crusader | no | British | crusader_africa_uk | Crusader II Medium Tank | base |
+| L6/40 | no | Afrikakorps | l6_40_ak | L6/40 Light Tank | doctrine |
+| L6/40 | no | Afrikakorps | l6_40_flame_ak | L6/40 Light Flame Tank | doctrine |
+| M13/40 | no | Afrikakorps | m13_40_ak | Carro Armato M13/40 Light Tank | doctrine |
+| M13/40 | no | Afrikakorps | m13_40_command_ak | — | doctrine |
+| M24 Chaffee | yes: 0390 M24 | US | chaffee_us | M24 Chaffee Light Tank | base |
+| M3/M5 Stuart | yes: 0380 M5 | British | stuart_africa_uk | M3 Stuart Light Tank | base |
+| Matilda II | no | British | matilda_africa_uk | Matilda II Heavy Tank | base |
+| P26/40 | no | Afrikakorps | p26_40_ak | P26/40 Medium Tank | doctrine |
+| Panther | yes: 0340 Panther | Wehrmacht | panther_ger | Panther Heavy Tank | doctrine |
+| Panzer III | yes: 0410 Pz III | Afrikakorps | panzer_iii_50mm_long_ak | Panzer III L Medium Tank | base |
+| Panzer III | yes: 0410 Pz III | Afrikakorps | panzer_iii_flame_ak | Flammpanzer III Medium Tank | doctrine |
+| Panzer IV (existing panzer_iv_h, command aerial) | yes: 0340 Pz IV | Afrikakorps | panzer_iv_command_ak | Command Panzer IV Medium Tank | doctrine |
+| Panzer IV (existing panzer_iv_h, command aerial) | yes: 0340 Pz IV | Wehrmacht | panzer_iv_cmd_ger | Command Panzer IV Medium Tank | doctrine |
+| Sherman variants (existing m4a1_sherman + parts) | yes: 0350 Sherman variants | British | sherman_firefly_africa_uk | Sherman VC Firefly Tank Destroyer | doctrine |
+| Sherman variants (existing m4a1_sherman + parts) | yes: 0350 Sherman variants | US | sherman_76mm_us | M4A1(76) Sherman Medium Tank | research |
+| Sherman variants (existing m4a1_sherman + parts) | yes: 0350 Sherman variants | US | sherman_bulldozer_us | M4(105) Sherman Bulldozer | base |
+| Sherman variants (existing m4a1_sherman + parts) | yes: 0350 Sherman variants | US | sherman_easy_8_us | M4A3E8 Sherman Easy Eight | doctrine |
+| Sherman variants (existing m4a1_sherman + parts) | yes: 0350 Sherman variants | US | sherman_whizbang_us | M4A1 Sherman Whizbang | doctrine |
+| Tiger I | yes: 0340 Tiger | Afrikakorps | tiger_ace_ak | Tiger Ace Heavy Tank | conversion |
+| Tiger I | yes: 0340 Tiger | Afrikakorps | tiger_ace_torch | Tiger Ace Heavy Tank | research |
+| Tiger I | yes: 0340 Tiger | Afrikakorps | tiger_ak | Tiger Heavy Tank | base |
+| Tiger I | yes: 0340 Tiger | Wehrmacht | tiger_boss_ger | Tiger Heavy Tank | research |
+
+### A turreted tank (+ hull gun sponson)
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| M3 Grant | yes: 0390 Lee | British | grant_africa_uk | M3 Grant Medium Tank | base |
+
+### A turreted tank (no turret)
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Bergepanther | yes: 0380 Bergepanther | Wehrmacht | recovery_vehicle_ger | — | base |
+| M31 (Lee hull) | yes: 0390 Lee | US | recovery_vehicle_us | M31 Recovery Vehicle | base |
+
+### A turreted tank (open turret)
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Wirbelwind | no | Wehrmacht | wirbelwind_ger | Wirbelwind Flakpanzer | base |
+
+### B casemate
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Borgward IV | yes: 0410 Wanze | Wehrmacht | borgward_iv_ger | Borgward IV Wanze Demolition Vehicle | doctrine |
+| Brummbär | yes: 0340 Brummbär | Wehrmacht | brummbar_ger | Sturmpanzer IV Brummbär | base |
+| Semovente 75/18 | no | Afrikakorps | semovente_75_18_ak | Semovente da 75/18 Assault Gun | doctrine |
+| StuG III / Jagdpanzer IV | yes: 0370 StuG | Afrikakorps | stug_iii_d_ak | StuG III D Assault Gun | base |
+| StuG III / Jagdpanzer IV | yes: 0370 StuG | Wehrmacht | jagdpanzer_iv_sdkfz_162_ger | StuG III G Assault Gun | doctrine |
+| StuG III / Jagdpanzer IV | yes: 0370 StuG | Wehrmacht | stug_iii_d_ger | StuG III D Assault Gun | doctrine |
+| StuG III / Jagdpanzer IV | yes: 0370 StuG | Wehrmacht | stug_iii_ger | StuG III G Assault Gun | base |
+| Sturmtiger | no | Wehrmacht | sturmtiger_ger | Sturmtiger Heavy Tank | doctrine |
+
+### B casemate (tiny)
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Goliath | no | Afrikakorps | goliath_ak | Goliath Demolition Vehicle | doctrine |
+
+### C open-top SPG
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Archer | no | British | archer_africa_uk | Archer Tank Destroyer | doctrine |
+| Bishop | no | British | bishop_africa_uk | Bishop Self-propelled Artillery | base |
+| Hummel / Nashorn | yes: 0410 Hummel | Wehrmacht | hummel_ger | Hummel Self-Propelled Artillery | doctrine |
+| Hummel / Nashorn | yes: 0410 Hummel | Wehrmacht | nashorn_ger | — | doctrine |
+| M7 Priest | yes: 0400 M7 | British | priest_africa_uk | M7B1 Priest Self-propelled Artillery | base |
+| M7 Priest | yes: 0400 M7 | US | priest_kangaroo_us | Priest Kangaroo Carrier | doctrine |
+| M7 Priest | yes: 0400 M7 | US | priest_us | M7 Priest SPG | doctrine |
+| Marder III | yes: 0370 Marder | Afrikakorps | marder_iii_ak | Marder III Tank Destroyer | base |
+| Marder III | yes: 0370 Marder | Wehrmacht | marder_iii_ger | Marder III M Tank Destroyer | base |
+| Wespe | yes: 0370 Wespe | Wehrmacht | wespe_ger | Wespe Self-propelled Artillery | doctrine |
+
+### C open-top SPG (open turret)
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| M18 Hellcat | yes: 0380 M18 | US | hellcat_us | M18 Hellcat Tank Destroyer | base |
+| M8 Scott | no | US | scott_us | M8 Scott SPG | doctrine |
+
+### D half-track
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| M3 half-track | yes: 0380 M3 HT | US | halftrack_75mm_us | M3 75 mm Gun Motor Carriage | base |
+| M3 half-track | yes: 0380 M3 HT | US | halftrack_assault_us | M3 Assault Carrier | conversion |
+| M3 half-track | yes: 0380 M3 HT | US | halftrack_medical_us | M3 Armored Medical Half-track | conversion |
+| M3 half-track | yes: 0380 M3 HT | US | halftrack_us | M3 Armored Personnel Carrier | base |
+| M3 half-track + M45 quad | yes: 0380 M16 | US | halftrack_quad_us | M16 Multiple Gun Motor Carriage | base |
+| Pheasant 17-pdr carrier | no | British | pheasant_halftrack_africa_uk | 17-pounder Anti-tank Gun Team | base |
+| SdKfz 250 | no | Afrikakorps | halftrack_250_20mm_ak | 250/9 Armored Half-track | conversion |
+| SdKfz 250 | no | Afrikakorps | halftrack_250_ak | 250 Light Carrier | base |
+| SdKfz 250 | no | Afrikakorps | halftrack_250_mortar_ak | Mortar Half-track | conversion |
+| SdKfz 250 | no | Afrikakorps | halftrack_250_vampire_ak | 250/3 Funkpanzerwagen | conversion |
+| SdKfz 251 | yes: 0370 251, 0410 251D | Afrikakorps | halftrack_251_stuka_ak | Walking Stuka Rocket Launcher | base |
+| SdKfz 251 | yes: 0370 251, 0410 251D | Wehrmacht | halftrack_flame_ger | 251/16 Flammpanzerwagen | conversion |
+| SdKfz 251 | yes: 0370 251, 0410 251D | Wehrmacht | halftrack_ger | 251 Medium Carrier | base |
+| SdKfz 251 | yes: 0370 251, 0410 251D | Wehrmacht | halftrack_medical_ger | Medical Half-track | conversion |
+| SdKfz 251 | yes: 0370 251, 0410 251D | Wehrmacht | halftrack_stummel_ger | Stummel Half-track | conversion |
+| SdKfz 254 | no | Afrikakorps | armored_tractor_254_ak | 254 Reconnaissance Tractor | base |
+| SdKfz 7 + Flakvierling | partial: 0400 Flak 38 | Afrikakorps | halftrack_7_flak_ak | Flakvierling Half-track | base |
+| SdKfz 7 tractor (88 tow) | no | Afrikakorps | halftrack_towed_88mm_ak | Flak 36 Anti-tank Gun Team | base |
+| SdKfz 9 18-tonne | no | Afrikakorps | halftrack_recovery_ak | 18-tonne Recovery Half-track | base |
+
+### E armoured car
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Daimler Dingo | no | British | dingo_africa_uk | Dingo Light Scout Car | base |
+| Humber | no | British | humber_africa_uk | Humber Armored Car | base |
+| M8 Greyhound | yes: 0370 M8 | US | greyhound_us | M8 Greyhound Armored Car | base |
+| SdKfz 221 | yes: 0360 SdKfz 221 | Wehrmacht | armored_car_ger | 221 Scout Car | base |
+| SdKfz 231 8-Rad | yes: 0370 231 | Afrikakorps | armored_car_8_rad_ak | 8 Rad Armored Car | base |
+| SdKfz 231 8-Rad | yes: 0370 231 | Afrikakorps | armored_car_8_rad_command_ak | Command 8 Rad Armored Car | doctrine |
+
+### E light tracked
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| Kettenkrad | no | Wehrmacht | kettenkrad_ger | Kettenkrad Recon Vehicle | base |
+| M29 Weasel | no | US | m29_weasal_us | M29 Weasel Recon Vehicle | doctrine |
+
+### F truck
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| CMP 15cwt | partial: 0400 trucks | British | cwt_15_quad_mount_africa_uk | CMP 15cwt Anti-air Truck | conversion |
+| CMP 15cwt | partial: 0400 trucks | British | cwt_15_truck_africa_uk | CMP 15cwt Truck | base |
+| CMP 15cwt | partial: 0400 trucks | British | cwt_15_truck_medical_africa_uk | CMP 15cwt Medical Truck | conversion |
+| CMP 15cwt | partial: 0400 trucks | British | cwt_15_truck_repair_resupply_africa_uk | — | base |
+| Chevrolet 30cwt LRDG | partial: 0400 trucks | British | cwt_lrdg_truck_2pdr_africa_uk | 2-pounder LRDG Truck | conversion |
+| Chevrolet 30cwt LRDG | partial: 0400 trucks | British | cwt_lrdg_truck_africa_uk_uk | 30cwt LRDG Truck | doctrine |
+| Dodge WC54 ambulance | partial: 0400 trucks | US | ambulance_us | — | base |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Afrikakorps | truck_2_5_medical_ak | 2.5-tonne Medical Truck | base |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Wehrmacht | truck_2_5_cargo_ger | 2.5-tonne Cargo Truck | doctrine |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Wehrmacht | truck_2_5_fuel_ger | — | doctrine |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Wehrmacht | truck_2_5_ger | 2.5-tonne Utility Truck | doctrine |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Wehrmacht | truck_2_5_logistics_ger | 2.5-tonne Logistics Truck | doctrine |
+| Opel Blitz 2.5 t | yes: 0400 trucks | Wehrmacht | truck_2_5_medical_ger | — | base |
+| Willys jeep | yes: 0390 Jeep | US | truck_4x4_us | 1⁄4-ton 4x4 Truck | base |
+
+### G motorcycle
+
+| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
+| --- | --- | --- | --- | --- | --- |
+| BMW R75 + sidecar | no | Afrikakorps | kradschutzen_motorcycle_ak | Kradschützen Motorcycle Team | base |
+
