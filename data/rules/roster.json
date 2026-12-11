@@ -41,7 +41,17 @@
     "medic_africa_uk": "unnamed T1 squad",
     "hmg_commando_africa_uk": "duplicate Vickers team",
     "marmon_herrington_africa_uk": "unnamed armoured car",
-    "valentine_uk": "Italy-set tank with no North Africa role"
+    "valentine_uk": "Italy-set tank with no North Africa role",
+    "brazilian_infantry_us": "Brazilian battlegroup removed",
+    "brazilian_lieutenant_us": "Brazilian battlegroup removed",
+    "french_infantry_us": "French battlegroup removed",
+    "char_b1_us": "French battlegroup removed",
+    "resistance_fighters_battlegroup_partisans": "Partisans battlegroup removed",
+    "saboteurs_battlegroup_partisan": "Partisans battlegroup removed",
+    "panzer_ii_command_ak": "unnamed command variant",
+    "royal_engineers_armored_car_ger": "captured German vehicle",
+    "royal_engineers_tiger_ger": "captured German vehicle",
+    "royal_engineers_wirbelwind_ger": "captured German vehicle"
   },
   "restore": {
     "german": [

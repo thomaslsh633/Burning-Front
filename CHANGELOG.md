@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — five doctrines per faction (2026-12-11)
+- Each faction now picks from five doctrines (was 8–9): related CoH3 battlegroups are merged, so a doctrine brings all
+  their units and abilities. See SPEC for the list.
+- The US French, Brazilian and Partisans battlegroups are removed with their squads; the Priests join Mechanized.
+- Fallschirmjäger and Fallschirmpioniere come with the Luftwaffe doctrine. The Command Panzer II and the British captured
+  German vehicles are removed.
+
 ## rewrite — fewer duplicate units (2026-12-11)
 - Removed duplicate and unnamed units: US second bulldozer Sherman, extra trucks and medical truck, the partisan squads;
   German 222 specialist and tank-hunter Panzergrenadiers; British flatbed and Australian trucks, the unnamed T1 squads,

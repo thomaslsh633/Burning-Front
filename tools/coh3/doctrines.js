@@ -4,6 +4,9 @@
 //             squad id without its race suffix, longest match first); `assign` (hand) overrides both, and
 //             conversion targets go to their conversion's battlegroup (`aliases` maps conversions.json names to CoH3 ids);
 //   upgrades  every CoH3 upgrade under the battlegroup (abilities and kits require them).
+// `merge` (hand, 2026-12-11): per faction, the doctrines the game offers, each built from one or more CoH3 battlegroups
+// (their units and upgrades together); CoH3 battlegroups it does not name are dropped, and a doctrine unit left in none is
+// reported unplaced.
 // usage: node tools/coh3/doctrines.js
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +24,7 @@ function* upgradeIds(node, p = []) {
   for (const [k, v] of Object.entries(node)) yield* upgradeIds(v, [...p, k]);
 }
 
-/** → { factions: { faction: { bg: { units, upgrades } } }, unplaced: { faction: [ids] } } */
+/** → { factions: { faction: { doctrine: { units, upgrades } } }, unplaced: { faction: [ids] } } */
 export function buildDoctrines(readRace, prod, conversions, hand, gate = () => null) {
   const factions = {}, unplaced = {};
   for (const [faction, f] of Object.entries(prod.factions)) {
@@ -37,10 +40,15 @@ export function buildDoctrines(readRace, prod, conversions, hand, gate = () => n
         const re = new RegExp(`[/_"]${tokens.slice(0, n).join('_')}[_"\\\\/]`);
         where = bgs.filter(b => re.test(text[b]));
       }
-      if (!where.length) (unplaced[faction] ??= []).push(id);
       for (const b of where) out[b].units.push(id);
     }
-    factions[faction] = out;
+    const merge = hand.merge?.[faction];
+    const kept = merge ? Object.fromEntries(Object.entries(merge).map(([d, from]) => [d, {
+      units: [...new Set(from.flatMap(b => out[b]?.units ?? []))].sort(), upgrades: [...new Set(from.flatMap(b => out[b]?.upgrades ?? []))].sort() }])) : out;
+    for (const id of new Set(Object.values(f.buildings).flatMap(b => b.doctrine))) {
+      if (!Object.values(kept).some(d => d.units.includes(id))) (unplaced[faction] ??= []).push(id);
+    }
+    factions[faction] = kept;
   }
   return { factions, unplaced };
 }

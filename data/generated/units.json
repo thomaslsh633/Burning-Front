@@ -648,85 +648,6 @@
        "accuracy": 0.75
       }
      },
-     "mg34_coaxial_panzer_ii_ak": {
-      "coh3_ref": "weapon/afrika_korps/small_arms/machine_gun/light_machine_gun/mg34_coaxial_panzer_ii_ak",
-      "class": "hmg",
-      "fire_rule": "volley",
-      "damage": 3,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.35,
-        "mid": 0.25,
-        "far": 0.1
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 16,
-        "mid": 14,
-        "far": 13
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "arc_deg": 6,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
      "lmg_panzergrenadier_ak": {
       "coh3_ref": "weapon/afrika_korps/small_arms/machine_gun/light_machine_gun/lmg_panzergrenadier_ak",
       "class": "lmg",
@@ -2224,115 +2145,6 @@
        "distance_max_m": 6,
        "fow_angle": 1.25,
        "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "20mm_panzer_ii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_panzer_ii_ak",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 16,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 16,
-       "mid": 14,
-       "far": 13
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.52,
-        "mid": 0.42,
-        "far": 0.36
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 325,
-        "mid": 325,
-        "far": 325
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.3,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.67,
-        "far": 0.75
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 2,
-       "distance_ratio": 1,
-       "distance_max_m": 2,
-       "fow_angle": 1.1,
-       "fow_distance": 1.1
       },
       "moving": {
        "can_fire": true,
@@ -9220,70 +9032,6 @@
        "blocks_vehicles": true
       }
      },
-     "panzer_ii_command_ak": {
-      "coh3_ref": "ebps/races/afrika_korps/vehicles/panzer_ii_command_ak",
-      "tags": [
-       "vehicle",
-       "cover_object",
-       "light_tank",
-       "dak_upgradeable_light"
-      ],
-      "hp": 400,
-      "target_size": 18,
-      "armor": {
-       "front": 90,
-       "side": 67.5,
-       "rear": 60
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 320,
-       "fuel": 60
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 7,
-       "pass": "vehicle_medium"
-      },
-      "sight": {
-       "hex": 7,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "20mm_panzer_ii_ak",
-        "mount": "turret",
-        "slot": "main"
-       },
-       {
-        "weapon": "mg34_coaxial_panzer_ii_ak",
-        "mount": "turret",
-        "slot": "secondary"
-       }
-      ],
-      "stealth": {
-       "detected_hex": 2,
-       "first_strike_shots": 1,
-       "recloak_turns": 1
-      },
-      "wreck": {
-       "entity": "panzer_ii_wreck_ak",
-       "cover": "heavy",
-       "blocks_vehicles": true
-      }
-     },
      "panzer_iii_37mm_ak": {
       "coh3_ref": "ebps/races/afrika_korps/vehicles/panzer_iii_37mm_ak",
       "tags": [
@@ -12552,53 +12300,6 @@
       ],
       "veterancy": {
        "set": "p26_40_ak"
-      },
-      "supply": {
-       "ammo": 18
-      }
-     },
-     "panzer_ii_command_ak": {
-      "coh3_ref": "sbps/races/afrika_korps/vehicles/panzer_ii_command_ak",
-      "kind": "vehicle",
-      "role": "anti_light_vehicle",
-      "members": [
-       {
-        "entity": "panzer_ii_command_ak",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 320,
-        "fuel": 60
-       },
-       "from": "entities"
-      },
-      "pop": 0,
-      "tags": [
-       "vehicle",
-       "light_armor",
-       "vehicle_burst_weapon"
-      ],
-      "source": "called_in",
-      "upgrades": {
-       "slots": -1,
-       "list": [],
-       "pending": [
-        "elite_forces_long_war_veterans_squad_upgrade_ak"
-       ]
-      },
-      "abilities": [
-       "prioritize_vehicles",
-       "scan_panzer_ii_ak",
-       "command_aura_panzer_ii_ak",
-       "mark_target_vehicle_ak",
-       "vehicle_territory_capture_dummy_ak",
-       "hold_fire",
-       "infiltration_right_1_silent_running_toggle_ak"
-      ],
-      "veterancy": {
-       "set": "panzer_ii_command_ak"
       },
       "supply": {
        "ammo": 18
@@ -15882,25 +15583,6 @@
       }
      ]
     },
-    "panzer_ii_command_ak": {
-     "coh3_ref": "custom_property_container/veterancy/common",
-     "xp": [
-      1200,
-      3600,
-      8400
-     ],
-     "ranks": [
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      }
-     ]
-    },
     "panzer_iii_37mm_ak": {
      "coh3_ref": "custom_property_container/veterancy/common",
      "xp": [
@@ -16505,18 +16187,6 @@
        "fire": "cannon"
       }
      },
-     "20mm_panzer_ii_ak": {
-      "name": "weapon.20mm_panzer_ii_ak.name",
-      "sound": {
-       "fire": "cannon_burst"
-      }
-     },
-     "mg34_coaxial_panzer_ii_ak": {
-      "name": "weapon.mg34_coaxial_panzer_ii_ak.name",
-      "sound": {
-       "fire": "hmg"
-      }
-     },
      "37mm_panzer_iii_ak": {
       "name": "weapon.37mm_panzer_iii_ak.name",
       "sound": {
@@ -17012,13 +16682,6 @@
        "anim_class": "tank_medium"
       }
      },
-     "panzer_ii_command_ak": {
-      "name": "entity.panzer_ii_command_ak.name",
-      "model": {
-       "id": "panzer_ii_command_ak",
-       "anim_class": "tank_medium"
-      }
-     },
      "panzer_iii_37mm_ak": {
       "name": "entity.panzer_iii_37mm_ak.name",
       "model": {
@@ -17498,16 +17161,6 @@
        "order": 0
       }
      },
-     "panzer_ii_command_ak": {
-      "name": "unit.panzer_ii_command_ak.name",
-      "short_name": "unit.panzer_ii_command_ak.short",
-      "desc": "unit.panzer_ii_command_ak.desc",
-      "icon": "panzer_ii_command_ak",
-      "menu": {
-       "tab": "vehicles",
-       "order": 0
-      }
-     },
      "panzer_iii_37mm_ak": {
       "name": "unit.panzer_iii_37mm_ak.name",
       "short_name": "unit.panzer_iii_37mm_ak.short",
@@ -17735,6 +17388,412 @@
   },
   "american": {
    "weapon": {
+    "sub_machine_gun": {
+     "grease_gun_assault_engineer_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_assault_engineer_us",
+      "class": "smg",
+      "fire_rule": "volley",
+      "damage": 4,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.6,
+        "mid": 0.27,
+        "far": 0.17
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 36,
+        "mid": 21,
+        "far": 6
+       },
+       "damage_per_shot": {
+        "near": 3,
+        "mid": 3,
+        "far": 3
+       },
+       "shot_multiplier": 1.33,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      }
+     },
+     "grease_gun_engineer_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_engineer_us",
+      "class": "smg",
+      "fire_rule": "volley",
+      "damage": 4,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.46,
+        "mid": 0.27,
+        "far": 0.17
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 92,
+        "mid": 50,
+        "far": 13
+       },
+       "damage_per_shot": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "shot_multiplier": 4,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      }
+     },
+     "thompson_ranger_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_ranger_us",
+      "class": "smg",
+      "fire_rule": "volley",
+      "damage": 5,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.51,
+        "mid": 0.31,
+        "far": 0.17
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 50,
+        "mid": 16,
+        "far": 6
+       },
+       "damage_per_shot": {
+        "near": 3,
+        "mid": 3,
+        "far": 3
+       },
+       "shot_multiplier": 1.67,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      }
+     },
+     "thompson_captain_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_captain_us",
+      "class": "smg",
+      "fire_rule": "volley",
+      "damage": 4,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.56,
+        "mid": 0.35,
+        "far": 0.31
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 21,
+        "mid": 14,
+        "far": 4
+       },
+       "damage_per_shot": {
+        "near": 4,
+        "mid": 4,
+        "far": 4
+       },
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      }
+     },
+     "thompson_riflemen_leader_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_riflemen_leader_us",
+      "class": "smg",
+      "fire_rule": "volley",
+      "damage": 3,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.56,
+        "mid": 0.55,
+        "far": 0.37
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 22,
+        "mid": 14,
+        "far": 10
+       },
+       "damage_per_shot": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "shot_multiplier": 1.5,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      }
+     }
+    },
     "anti_tank_gun": {
      "3in_at_gun_us": {
       "coh3_ref": "weapon/american/ballistic_weapon/anti_tank_gun/3in_at_gun_us",
@@ -18586,1586 +18645,6 @@
       }
      }
     },
-    "rifle": {
-     "carbine_brazilian_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_brazilian_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 10,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.6,
-        "mid": 0.4,
-        "far": 0.25
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 18,
-        "mid": 10,
-        "far": 7
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "shot_multiplier": 2.5,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "springfield_rifle_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/springfield_rifle_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 14,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.75,
-        "mid": 0.69,
-        "far": 0.68
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 11,
-        "mid": 9,
-        "far": 8
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "shot_multiplier": 4.67,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "mas_36_rifle_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/mas_36_rifle_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 15,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.63,
-        "mid": 0.6,
-        "far": 0.57
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 6,
-        "mid": 6,
-        "far": 5
-       },
-       "damage_per_shot": {
-        "near": 6,
-        "mid": 6,
-        "far": 6
-       },
-       "shot_multiplier": 2.5,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "carbine_paratrooper_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_paratrooper_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 10,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.83,
-        "mid": 0.55,
-        "far": 0.48
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 10,
-        "mid": 8,
-        "far": 7
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "shot_multiplier": 2.5,
-       "arc_deg": 90,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "carcano_resistance_fighter_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carcano_resistance_fighter_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 15,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.75,
-        "mid": 0.73,
-        "far": 0.68
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 11,
-        "mid": 10,
-        "far": 9
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "shot_multiplier": 5,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "garand_scout_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_scout_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 12,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.81,
-        "mid": 0.78,
-        "far": 0.65
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 4,
-        "mid": 3,
-        "far": 3
-       },
-       "damage_per_shot": {
-        "near": 7,
-        "mid": 7,
-        "far": 7
-       },
-       "shot_multiplier": 1.71,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "garand_pathfinder_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_pathfinder_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 12,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.81,
-        "mid": 0.78,
-        "far": 0.71
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 4,
-        "mid": 3,
-        "far": 3
-       },
-       "damage_per_shot": {
-        "near": 7,
-        "mid": 7,
-        "far": 7
-       },
-       "shot_multiplier": 1.71,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "carbine_bazooka_team_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_bazooka_team_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 10,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.8,
-        "mid": 0.6,
-        "far": 0.3
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 19,
-        "mid": 11,
-        "far": 8
-       },
-       "damage_per_shot": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "shot_multiplier": 5,
-       "arc_deg": 90,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "garand_rifleman_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_rifleman_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 12,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.68,
-        "mid": 0.62,
-        "far": 0.35
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 13,
-        "mid": 9,
-        "far": 7
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "shot_multiplier": 4,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "garand_devils_brigade_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_devils_brigade_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 12,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.68,
-        "mid": 0.62,
-        "far": 0.39
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 10,
-        "mid": 7,
-        "far": 6
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "shot_multiplier": 3,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "carbine_crew_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_crew_us",
-      "class": "rifle",
-      "fire_rule": "volley",
-      "damage": 10,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.4,
-        "mid": 0.25,
-        "far": 0.2
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 5
-       },
-       "shots_per_turn": {
-        "near": 9,
-        "mid": 6,
-        "far": 5
-       },
-       "damage_per_shot": {
-        "near": 5,
-        "mid": 5,
-        "far": 5
-       },
-       "shot_multiplier": 2,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
-     "springfield_sniper_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/springfield_sniper_us",
-      "class": "sniper",
-      "fire_rule": "single_shot",
-      "damage": 110,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "vs_target": {
-       "vehicle": {
-        "damage": 0
-       },
-       "building": {
-        "damage": 0
-       },
-       "emplacement": {
-        "damage": 0
-       }
-      },
-      "traits": [
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 8
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 81,
-        "mid": 81,
-        "far": 81
-       },
-       "arc_deg": 90,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "suppression": 0.1
-        },
-        "garrison": {
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.5
-      }
-     }
-    },
-    "grenade": {
-     "brazilian_rifle_grenade_hold_us": {
-      "coh3_ref": "weapon/afrika_korps/explosive_weapon/grenade/brazilian_rifle_grenade_hold_us",
-      "class": "grenade_launcher",
-      "fire_rule": "per_use",
-      "damage": 45,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "accuracy": 10
-       },
-       "emplacement": {
-        "accuracy": 10,
-        "damage": 1.5,
-        "penetration": 10
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 0.75,
-        "mid": 0.25,
-        "far": 0.1
-       },
-       "distance_m": {
-        "near": 0.15,
-        "mid": 1.25,
-        "far": 2
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 0.6,
-       "distance_max_m": 3,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grenade_f1_french_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_f1_french_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 160,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.75
-       },
-       "emplacement": {
-        "damage": 0.75
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.64,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.35,
-        "mid": 1.5,
-        "far": 3
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grb_39_grenade_launcher_he_ak": {
-      "coh3_ref": "weapon/afrika_korps/explosive_weapon/grenade/grb_39_grenade_launcher_he_ak",
-      "class": "grenade_launcher",
-      "fire_rule": "per_use",
-      "damage": 45,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "accuracy": 10
-       },
-       "emplacement": {
-        "accuracy": 10,
-        "damage": 1.5,
-        "penetration": 10
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 0.75,
-        "mid": 0.25,
-        "far": 0.2
-       },
-       "distance_m": {
-        "near": 0.15,
-        "mid": 1.25,
-        "far": 2
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 0.6,
-       "distance_max_m": 3,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "molotov_assault_resistance_fighters_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/molotov_assault_resistance_fighters_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 10,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 15,
-       "mid": 15,
-       "far": 15
-      },
-      "vs_target": {
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "distance_m": {
-        "near": 1,
-        "mid": 2.5,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 30,
-       "distance_ratio": 0.35,
-       "distance_max_m": 20,
-       "fow_angle": 1.5,
-       "fow_distance": 1.5
-      },
-      "deflection": {
-       "damage_ratio": 1
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "rifle_grenade_pathfinder_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/rifle_grenade_pathfinder_us",
-      "class": "rifle_grenade",
-      "fire_rule": "per_use",
-      "damage": 160,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.75
-       },
-       "emplacement": {
-        "damage": 0.75
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 1,
-        "far": 0.13
-       },
-       "distance_m": {
-        "near": 1.75,
-        "mid": 1.75,
-        "far": 1.75
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "satchel_charge_paratrooper_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_charge_paratrooper_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 600,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 1000,
-       "mid": 1000,
-       "far": 1000
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.75,
-        "far": 0.25
-       },
-       "distance_m": {
-        "near": 1.25,
-        "mid": 2.5,
-        "far": 3.75
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "satchel_anti_tank_bazooka_team_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_anti_tank_bazooka_team_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 240,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 1000,
-       "mid": 1000,
-       "far": 1000
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.75,
-        "far": 0.25
-       },
-       "distance_m": {
-        "near": 1.25,
-        "mid": 2.5,
-        "far": 3.75
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grenade_assault_f1_french_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_assault_f1_french_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 87,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.75
-       },
-       "emplacement": {
-        "damage": 0.75
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.6,
-        "far": 0.3
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 1.5,
-        "far": 4.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 20,
-       "distance_ratio": 1,
-       "distance_max_m": 5,
-       "fow_angle": 1.5,
-       "fow_distance": 1.5
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grenade_rifleman_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_rifleman_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 160,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.75
-       },
-       "emplacement": {
-        "damage": 0.75
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.64,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.35,
-        "mid": 1.5,
-        "far": 3
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "sticky_bomb_rifleman_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 1000,
-       "mid": 1000,
-       "far": 1000
-      },
-      "traits": [
-       "friendly_fire",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.5,
-        "far": 0.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "deflection": {
-       "damage_ratio": 0.8
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grenade_ranger_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_ranger_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 160,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 25,
-       "mid": 25,
-       "far": 25
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.75
-       },
-       "emplacement": {
-        "damage": 0.75
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.64,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.35,
-        "mid": 1.5,
-        "far": 3
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     },
-     "grenade_white_phosphorus_devils_brigade_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_white_phosphorus_devils_brigade_us",
-      "class": "grenade",
-      "fire_rule": "per_use",
-      "damage": 30,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 0,
-       "mid": 0,
-       "far": 0
-      },
-      "traits": [
-       "ignores_blockers",
-       "friendly_fire",
-       "attack_ground",
-       "targets_garrison",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "distance_m": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "use": {
-       "by_ability": true
-      }
-     }
-    },
     "tank_gun": {
      "75mm_chaffee_us": {
       "coh3_ref": "weapon/american/ballistic_weapon/tank_gun/75mm_chaffee_us",
@@ -20265,335 +18744,6 @@
        "angle_deg": 7,
        "distance_ratio": 0.5,
        "distance_max_m": 6,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_char_b1_howitzer_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/tank_gun/75mm_char_b1_howitzer_us",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 75,
-       "mid": 75,
-       "far": 75
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 125,
-        "mid": 125,
-        "far": 125
-       },
-       "arc_deg": 0,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.75,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.25,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.25,
-        "mid": 1,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 4,
-       "distance_ratio": 0.025,
-       "distance_max_m": 4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "deflection": {
-       "damage_ratio": 0.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
-     "47mm_char_b1_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/tank_gun/47mm_char_b1_us",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 80,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 140,
-       "mid": 100,
-       "far": 75
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.1,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 101,
-        "mid": 101,
-        "far": 101
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.5,
-        "mid": 0.3,
-        "far": 0.3
-       },
-       "distance_m": {
-        "near": 0.38,
-        "mid": 0.38,
-        "far": 2
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5.5,
-       "distance_ratio": 1,
-       "distance_max_m": 3.5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_char_b1_rupture_round_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/tank_gun/75mm_char_b1_rupture_round_us",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 1000,
-       "mid": 1000,
-       "far": 1000
-      },
-      "vs_target": {
-       "building": {
-        "damage": 1.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 11,
-        "mid": 11,
-        "far": 11
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 125,
-        "mid": 125,
-        "far": 125
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.25,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.25,
-        "mid": 1,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 8,
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
@@ -22200,85 +20350,6 @@
        "accuracy": 0.5
       }
      },
-     "mac_1931_coaxial_char_b1_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/mac_1931_coaxial_char_b1_us",
-      "class": "hmg",
-      "fire_rule": "volley",
-      "damage": 4,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.6,
-        "mid": 0.4,
-        "far": 0.35
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 27,
-        "mid": 24,
-        "far": 20
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "arc_deg": 0,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.75
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     },
      "30cal_coaxial_greyhound_us": {
       "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/30cal_coaxial_greyhound_us",
       "class": "hmg",
@@ -22436,6 +20507,87 @@
       "moving": {
        "can_fire": false,
        "accuracy": 0.5
+      }
+     },
+     "lmg_m24_29_chatellerault_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/lmg_m24_29_chatellerault_us",
+      "class": "lmg",
+      "fire_rule": "volley",
+      "damage": 4,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 3,
+       "mid": 2,
+       "far": 2
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.56,
+        "mid": 0.53,
+        "far": 0.48
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 18,
+        "mid": 19,
+        "far": 16
+       },
+       "damage_per_shot": {
+        "near": 4,
+        "mid": 4,
+        "far": 4
+       },
+       "shot_multiplier": 0.88,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
       }
      },
      "m1941_lmg_devils_brigade_us": {
@@ -22598,18 +20750,19 @@
        "accuracy": 0.5
       }
      },
-     "lmg_m24_29_chatellerault_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/lmg_m24_29_chatellerault_us",
+     "bar_riflemen_us": {
+      "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/bar_riflemen_us",
       "class": "lmg",
       "fire_rule": "volley",
-      "damage": 4,
+      "damage": 5,
       "damage_type": "True Damage",
       "penetration": {
-       "near": 3,
+       "near": 2,
        "mid": 2,
-       "far": 2
+       "far": 1
       },
       "traits": [
+       "friendly_fire",
        "replaceable",
        "fire_on_move",
        "reveals_on_fire"
@@ -22617,25 +20770,25 @@
       "attack": {
        "fire_mode": "direct",
        "accuracy": {
-        "near": 0.56,
-        "mid": 0.53,
-        "far": 0.48
+        "near": 0.6,
+        "mid": 0.46,
+        "far": 0.42
        },
        "range_hex": {
         "min": 0,
         "max": 6
        },
        "shots_per_turn": {
-        "near": 18,
-        "mid": 19,
-        "far": 16
+        "near": 17,
+        "mid": 15,
+        "far": 13
        },
        "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
+        "near": 5,
+        "mid": 5,
+        "far": 5
        },
-       "shot_multiplier": 0.88,
+       "shot_multiplier": 1.05,
        "arc_deg": 180,
        "vs_cover": {
         "light": {
@@ -22756,88 +20909,6 @@
       "moving": {
        "can_fire": false,
        "accuracy": 0.5
-      }
-     },
-     "bar_riflemen_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/bar_riflemen_us",
-      "class": "lmg",
-      "fire_rule": "volley",
-      "damage": 5,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 2,
-       "far": 1
-      },
-      "traits": [
-       "friendly_fire",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.6,
-        "mid": 0.46,
-        "far": 0.42
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 17,
-        "mid": 15,
-        "far": 13
-       },
-       "damage_per_shot": {
-        "near": 5,
-        "mid": 5,
-        "far": 5
-       },
-       "shot_multiplier": 1.05,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
       }
      },
      "30cal_coaxial_sherman_us": {
@@ -23312,493 +21383,6 @@
       "moving": {
        "can_fire": true,
        "accuracy": 0.5
-      }
-     }
-    },
-    "sub_machine_gun": {
-     "grease_gun_engineer_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_engineer_us",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 4,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.46,
-        "mid": 0.27,
-        "far": 0.17
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 92,
-        "mid": 50,
-        "far": 13
-       },
-       "damage_per_shot": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "shot_multiplier": 4,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      }
-     },
-     "thompson_ranger_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_ranger_us",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 5,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.51,
-        "mid": 0.31,
-        "far": 0.17
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 50,
-        "mid": 16,
-        "far": 6
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "shot_multiplier": 1.67,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      }
-     },
-     "beretta_model_38_resistance_fighters_partisan": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/beretta_model_38_resistance_fighters_partisan",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 5,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.64,
-        "mid": 0.3,
-        "far": 0.15
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 29,
-        "mid": 12,
-        "far": 3
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "shot_multiplier": 1.13,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      }
-     },
-     "grease_gun_assault_engineer_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_assault_engineer_us",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 4,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.6,
-        "mid": 0.27,
-        "far": 0.17
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 36,
-        "mid": 21,
-        "far": 6
-       },
-       "damage_per_shot": {
-        "near": 3,
-        "mid": 3,
-        "far": 3
-       },
-       "shot_multiplier": 1.33,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      }
-     },
-     "thompson_captain_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_captain_us",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 4,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.56,
-        "mid": 0.35,
-        "far": 0.31
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 21,
-        "mid": 14,
-        "far": 4
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      }
-     },
-     "thompson_riflemen_leader_us": {
-      "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_riflemen_leader_us",
-      "class": "smg",
-      "fire_rule": "volley",
-      "damage": 3,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.56,
-        "mid": 0.55,
-        "far": 0.37
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 22,
-        "mid": 14,
-        "far": 10
-       },
-       "damage_per_shot": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "shot_multiplier": 1.5,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
       }
      }
     },
@@ -24976,214 +22560,6 @@
        "angle_deg": 8.5,
        "distance_ratio": 0.55,
        "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.35
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "panzerbuchse39_at_rifle_partisan_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/panzerbuchse39_at_rifle_partisan_us",
-      "class": "panzerbuchse",
-      "fire_rule": "single_shot",
-      "damage": 50,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 80,
-       "mid": 70,
-       "far": 60
-      },
-      "vs_target": {
-       "infantry": {
-        "accuracy": 0.4,
-        "damage": 0.5
-       },
-       "building": {
-        "damage": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.49,
-        "mid": 0.42,
-        "far": 0.36
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 73,
-        "mid": 65,
-        "far": 65
-       },
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.1,
-        "mid": 0.05,
-        "far": 0.03
-       },
-       "distance_m": {
-        "near": 0.1,
-        "mid": 0.15,
-        "far": 0.2
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 4,
-       "distance_ratio": 1,
-       "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "deflection": {
-       "damage_ratio": 0.15
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.35
-      }
-     },
-     "panzerschreck_single_shot_saboteur_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_single_shot_saboteur_us",
-      "class": "bazooka",
-      "fire_rule": "single_shot",
-      "damage": 160,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 300,
-       "mid": 180,
-       "far": 130
-      },
-      "traits": [
-       "friendly_fire",
-       "hits_all_on_miss",
-       "attack_ground",
-       "replacement",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 11,
-        "mid": 11,
-        "far": 11
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 5
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 512,
-        "mid": 512,
-        "far": 512
-       },
-       "arc_deg": 90,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 10,
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
@@ -26761,6 +24137,652 @@
       }
      }
     },
+    "rifle": {
+     "carbine_paratrooper_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_paratrooper_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 10,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.83,
+        "mid": 0.55,
+        "far": 0.48
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 10,
+        "mid": 8,
+        "far": 7
+       },
+       "damage_per_shot": {
+        "near": 4,
+        "mid": 4,
+        "far": 4
+       },
+       "shot_multiplier": 2.5,
+       "arc_deg": 90,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
+     "garand_scout_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_scout_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 12,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.81,
+        "mid": 0.78,
+        "far": 0.65
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 4,
+        "mid": 3,
+        "far": 3
+       },
+       "damage_per_shot": {
+        "near": 7,
+        "mid": 7,
+        "far": 7
+       },
+       "shot_multiplier": 1.71,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
+     "garand_pathfinder_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_pathfinder_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 12,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.81,
+        "mid": 0.78,
+        "far": 0.71
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 4,
+        "mid": 3,
+        "far": 3
+       },
+       "damage_per_shot": {
+        "near": 7,
+        "mid": 7,
+        "far": 7
+       },
+       "shot_multiplier": 1.71,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
+     "carbine_bazooka_team_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_bazooka_team_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 10,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.8,
+        "mid": 0.6,
+        "far": 0.3
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 19,
+        "mid": 11,
+        "far": 8
+       },
+       "damage_per_shot": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "shot_multiplier": 5,
+       "arc_deg": 90,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      }
+     },
+     "garand_rifleman_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_rifleman_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 12,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.68,
+        "mid": 0.62,
+        "far": 0.35
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 13,
+        "mid": 9,
+        "far": 7
+       },
+       "damage_per_shot": {
+        "near": 3,
+        "mid": 3,
+        "far": 3
+       },
+       "shot_multiplier": 4,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
+     "garand_devils_brigade_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/garand_devils_brigade_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 12,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.68,
+        "mid": 0.62,
+        "far": 0.39
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 10,
+        "mid": 7,
+        "far": 6
+       },
+       "damage_per_shot": {
+        "near": 4,
+        "mid": 4,
+        "far": 4
+       },
+       "shot_multiplier": 3,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
+     "carbine_crew_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/carbine_crew_us",
+      "class": "rifle",
+      "fire_rule": "volley",
+      "damage": 10,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 1,
+       "far": 1
+      },
+      "traits": [
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.4,
+        "mid": 0.25,
+        "far": 0.2
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 5
+       },
+       "shots_per_turn": {
+        "near": 9,
+        "mid": 6,
+        "far": 5
+       },
+       "damage_per_shot": {
+        "near": 5,
+        "mid": 5,
+        "far": 5
+       },
+       "shot_multiplier": 2,
+       "arc_deg": 180,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      }
+     },
+     "springfield_sniper_us": {
+      "coh3_ref": "weapon/american/small_arms/single_fire/rifle/springfield_sniper_us",
+      "class": "sniper",
+      "fire_rule": "single_shot",
+      "damage": 110,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "vs_target": {
+       "vehicle": {
+        "damage": 0
+       },
+       "building": {
+        "damage": 0
+       },
+       "emplacement": {
+        "damage": 0
+       }
+      },
+      "traits": [
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 8
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 81,
+        "mid": 81,
+        "far": 81
+       },
+       "arc_deg": 90,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "suppression": 0.1
+        },
+        "garrison": {
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.5
+      }
+     }
+    },
     "heavy_artillery": {
      "105mm_howitzer_priest_us": {
       "coh3_ref": "weapon/american/explosive_weapon/heavy_artillery/105mm_howitzer_priest_us",
@@ -27428,86 +25450,389 @@
       }
      }
     },
-    "sidearm": {
-     "luger_pistol_partisan_us": {
-      "coh3_ref": "weapon/american/small_arms/single_fire/sidearm/luger_pistol_partisan_us",
-      "class": "pistol",
-      "fire_rule": "volley",
-      "damage": 6,
-      "damage_type": "True Damage",
+    "grenade": {
+     "grenade_assault_f1_french_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_assault_f1_french_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 87,
+      "damage_type": "explosive",
       "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
+       "near": 25,
+       "mid": 25,
+       "far": 25
       },
-      "traits": [
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.8,
-        "mid": 0.4,
-        "far": 0.25
+      "vs_target": {
+       "building": {
+        "damage": 0.75
        },
-       "range_hex": {
-        "min": 0,
-        "max": 3
+       "emplacement": {
+        "damage": 0.75
        },
-       "shots_per_turn": {
-        "near": 6,
-        "mid": 4,
-        "far": 3
-       },
-       "damage_per_shot": {
-        "near": 5,
-        "mid": 5,
-        "far": 5
-       },
-       "shot_multiplier": 1.2,
-       "arc_deg": 180,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
+       "vehicle": {
+        "damage": 0.75
        }
       },
-      "ammo": {
-       "per_shot": 1
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.6,
+        "far": 0.3
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 1.5,
+        "far": 4.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
       },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
+      "scatter": {
+       "angle_deg": 20,
+       "distance_ratio": 1,
+       "distance_max_m": 5,
+       "fow_angle": 1.5,
+       "fow_distance": 1.5
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "rifle_grenade_pathfinder_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/rifle_grenade_pathfinder_us",
+      "class": "rifle_grenade",
+      "fire_rule": "per_use",
+      "damage": 160,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 25,
+       "mid": 25,
+       "far": 25
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.75
+       },
+       "emplacement": {
+        "damage": 0.75
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.13
+       },
+       "distance_m": {
+        "near": 1.75,
+        "mid": 1.75,
+        "far": 1.75
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "satchel_charge_paratrooper_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_charge_paratrooper_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 600,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.75,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 1.25,
+        "mid": 2.5,
+        "far": 3.75
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "satchel_anti_tank_bazooka_team_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_anti_tank_bazooka_team_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 240,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.75,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 1.25,
+        "mid": 2.5,
+        "far": 3.75
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "grenade_rifleman_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_rifleman_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 160,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 25,
+       "mid": 25,
+       "far": 25
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.75
+       },
+       "emplacement": {
+        "damage": 0.75
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.64,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.35,
+        "mid": 1.5,
+        "far": 3
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "sticky_bomb_rifleman_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
+      },
+      "traits": [
+       "friendly_fire",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 0.5,
+        "far": 0.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "deflection": {
+       "damage_ratio": 0.8
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "grenade_ranger_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_ranger_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 160,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 25,
+       "mid": 25,
+       "far": 25
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.75
+       },
+       "emplacement": {
+        "damage": 0.75
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.64,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.35,
+        "mid": 1.5,
+        "far": 3
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
+      }
+     },
+     "grenade_white_phosphorus_devils_brigade_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_white_phosphorus_devils_brigade_us",
+      "class": "grenade",
+      "fire_rule": "per_use",
+      "damage": 30,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "traits": [
+       "ignores_blockers",
+       "friendly_fire",
+       "attack_ground",
+       "targets_garrison",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "use": {
+       "by_ability": true
       }
      }
     },
@@ -27880,75 +26205,6 @@
       ],
       "wreck": {
        "entity": "chaffee_wreck_us",
-       "cover": "heavy",
-       "blocks_vehicles": true
-      }
-     },
-     "char_b1_us": {
-      "coh3_ref": "ebps/races/american/vehicles/char_b1_us",
-      "tags": [
-       "vehicle",
-       "cover_object",
-       "rideable_tank",
-       "vehicle_treaded",
-       "allow_track_damage_when_immobilized",
-       "allow_turret_off",
-       "allow_brew_up",
-       "heavy_armor",
-       "french"
-      ],
-      "hp": 1080,
-      "target_size": 24,
-      "armor": {
-       "front": 300,
-       "side": 225,
-       "rear": 100
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1.33334
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 400,
-       "fuel": 110
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "trench_crossing_vehicle_heavy"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "75mm_char_b1_howitzer_us",
-        "mount": "turret",
-        "slot": "main"
-       },
-       {
-        "weapon": "47mm_char_b1_us",
-        "mount": "turret",
-        "slot": "secondary"
-       },
-       {
-        "weapon": "mac_1931_coaxial_char_b1_us",
-        "mount": "turret",
-        "slot": "secondary"
-       }
-      ],
-      "wreck": {
-       "entity": "char_b1_wreck_us",
        "cover": "heavy",
        "blocks_vehicles": true
       }
@@ -29679,129 +27935,6 @@
        }
       ]
      },
-     "brazilian_infantry_us": {
-      "coh3_ref": "ebps/races/american/infantry/brazilian_infantry_us",
-      "tags": [
-       "infantry",
-       "brazilian"
-      ],
-      "hp": 80,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 50
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "carbine_brazilian_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ]
-     },
-     "brazilian_lieutenant_us": {
-      "coh3_ref": "ebps/races/american/infantry/brazilian_lieutenant_us",
-      "tags": [
-       "infantry",
-       "brazilian"
-      ],
-      "hp": 95,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 50
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "grease_gun_assault_engineer_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ]
-     },
-     "brazilian_rifleman_lieutenant_us": {
-      "coh3_ref": "ebps/races/american/infantry/brazilian_rifleman_lieutenant_us",
-      "tags": [
-       "infantry",
-       "brazilian"
-      ],
-      "hp": 95,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 50
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "springfield_rifle_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ]
-     },
      "engineer_us": {
       "coh3_ref": "ebps/races/american/infantry/engineer_us",
       "tags": [
@@ -29838,47 +27971,6 @@
       "weapons": [
        {
         "weapon": "grease_gun_engineer_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ]
-     },
-     "french_infantry_us": {
-      "coh3_ref": "ebps/races/american/infantry/french_infantry_us",
-      "tags": [
-       "infantry",
-       "french"
-      ],
-      "hp": 95,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 50
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "mas_36_rifle_us",
         "mount": "hull",
         "slot": "main"
        }
@@ -30298,47 +28390,6 @@
        }
       ]
      },
-     "resistance_fighters_battlegroup_partisans": {
-      "coh3_ref": "ebps/races/american/infantry/resistance_fighters_battlegroup_partisans",
-      "tags": [
-       "infantry",
-       "rapid_response"
-      ],
-      "hp": 90,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 57
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "carcano_resistance_fighter_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ]
-     },
      "rifleman_squad_leader_us": {
       "coh3_ref": "ebps/races/american/infantry/rifleman_squad_leader_us",
       "tags": [
@@ -30422,51 +28473,6 @@
         "slot": "main"
        }
       ]
-     },
-     "saboteurs_battlegroup_partisan": {
-      "coh3_ref": "ebps/races/american/infantry/saboteurs_battlegroup_partisan",
-      "tags": [
-       "infantry"
-      ],
-      "hp": 110,
-      "target_size": 1,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 105
-      },
-      "traits": [
-       "receives_cover"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "vaulting_infantry"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "luger_pistol_partisan_us",
-        "mount": "hull",
-        "slot": "main"
-       }
-      ],
-      "stealth": {
-       "detected_hex": 1,
-       "first_strike_shots": 1,
-       "recloak_turns": 1
-      }
      },
      "scout_leader_radio_us": {
       "coh3_ref": "ebps/races/american/infantry/scout_leader_radio_us",
@@ -31770,45 +29776,6 @@
       ],
       "veterancy": {
        "set": "chaffee_us"
-      },
-      "supply": {
-       "ammo": 18
-      }
-     },
-     "char_b1_us": {
-      "coh3_ref": "sbps/races/american/vehicles/char_b1_us",
-      "kind": "vehicle",
-      "role": "all_round",
-      "members": [
-       {
-        "entity": "char_b1_us",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 400,
-        "fuel": 110
-       },
-       "from": "coh3stats"
-      },
-      "pop": 14,
-      "build_turns": 6,
-      "tags": [
-       "vehicle",
-       "heavy_armor",
-       "tier4",
-       "vehicle_turret",
-       "french"
-      ],
-      "source": "produced",
-      "abilities": [
-       "prioritize_vehicles",
-       "hold_fire",
-       "french_char_b1_rupture_round_vet_us"
-      ],
-      "veterancy": {
-       "set": "char_b1_us"
       },
       "supply": {
        "ammo": 18
@@ -33242,131 +31209,6 @@
        }
       ]
      },
-     "brazilian_infantry_us": {
-      "coh3_ref": "sbps/races/american/infantry/brazilian_infantry_us",
-      "kind": "squad",
-      "role": "anti_infantry",
-      "members": [
-       {
-        "entity": "brazilian_infantry_us",
-        "count": 6
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 300
-       },
-       "from": "coh3stats"
-      },
-      "pop": 6,
-      "build_turns": 3,
-      "tags": [
-       "infantry",
-       "standard_infantry",
-       "tier1",
-       "infantry_anti_infantry"
-      ],
-      "source": "called_in",
-      "upgrades": {
-       "slots": -1,
-       "list": [],
-       "pending": [
-        "brazilian_m1_grenade_launchers_us"
-       ]
-      },
-      "abilities": [
-       "italian_airborne_weapon_canister_interact_ak",
-       "vault_movement",
-       "brazilian_rear_echelon_us",
-       "brazilian_rifle_grenadiers_us",
-       "brazilian_grenade_launchers_us",
-       "brazilian_stalwart_defenses_squad_us",
-       "brazilian_victor_target_squad_us"
-      ],
-      "capture": {
-       "rate": 1
-      },
-      "reinforce": {
-       "cost_ratio": 0.45
-      },
-      "veterancy": {
-       "set": "brazilian_infantry_us"
-      },
-      "supply": {
-       "ammo": 30
-      },
-      "build": {
-       "menu": [
-        "sandbag_wall_us",
-        "fighting_position_us"
-       ]
-      }
-     },
-     "brazilian_lieutenant_us": {
-      "coh3_ref": "sbps/races/american/infantry/brazilian_lieutenant_us",
-      "kind": "squad",
-      "role": "anti_infantry",
-      "members": [
-       {
-        "entity": "brazilian_lieutenant_us",
-        "count": 1
-       },
-       {
-        "entity": "brazilian_rifleman_lieutenant_us",
-        "count": 5
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 300
-       },
-       "from": "coh3stats"
-      },
-      "pop": 8,
-      "build_turns": 3,
-      "tags": [
-       "infantry",
-       "captain",
-       "infantry_burst_weapon",
-       "infantry_anti_infantry"
-      ],
-      "source": "called_in",
-      "abilities": [
-       "italian_airborne_weapon_canister_interact_ak",
-       "follow_captain_us",
-       "leadership_aura_brazilian_lieutenant_us",
-       "vault_movement",
-       "merge_brazilian_lieutentant_us",
-       "brazilian_lieutenant_weapon_requisition_bazooka_us",
-       "brazilian_lieutenant_weapon_requisition_flamethrower_us",
-       "brazilian_lieutenant_weapon_requisition_m1919_us",
-       "brazilian_victor_target_squad_us"
-      ],
-      "capture": {
-       "rate": 1
-      },
-      "reinforce": {
-       "cost_ratio": 0.58
-      },
-      "veterancy": {
-       "set": "brazilian_lieutenant_us"
-      },
-      "supply": {
-       "ammo": 30
-      },
-      "build": {
-       "menu": [
-        "sandbag_wall_french_infantry_us",
-        "belgian_gate_french_us",
-        "concrete_bastion_infantry_us",
-        "barbed_wire_fence_french_engineering_upgrade_us",
-        "fighting_position_french_engineering_upgrade_us",
-        "tourelle_emplacement_us",
-        "observation_post_french_us",
-        "tank_trap_french_us"
-       ]
-      }
-     },
      "captain_torch": {
       "coh3_ref": "sbps/races/american/infantry/captain_torch",
       "kind": "squad",
@@ -33600,82 +31442,6 @@
         "concrete_bastion_us",
         "goon_gun_pit_us",
         "hmg_50cal_fighting_position_us"
-       ]
-      }
-     },
-     "french_infantry_us": {
-      "coh3_ref": "sbps/races/american/infantry/french_infantry_us",
-      "kind": "squad",
-      "role": "anti_infantry",
-      "members": [
-       {
-        "entity": "french_infantry_us",
-        "count": 5
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 250
-       },
-       "from": "coh3stats"
-      },
-      "pop": 7,
-      "build_turns": 2,
-      "tags": [
-       "infantry",
-       "standard_infantry",
-       "tier1",
-       "infantry_anti_infantry",
-       "french"
-      ],
-      "source": "called_in",
-      "upgrades": {
-       "slots": -1,
-       "list": [
-        "lmg_m24_29_chatellerault_new_guard_us",
-        "french_old_guard_lmg_m1919a6s_us",
-        "lmg_m24_29_chatellerault_french_infantry_us"
-       ],
-       "pending": [
-        "french_engineering_upgrade_us"
-       ]
-      },
-      "abilities": [
-       "italian_airborne_weapon_canister_interact_ak",
-       "vault_movement",
-       "french_stabilized_shooting_us",
-       "french_elan_us",
-       "grenade_french_us",
-       "repair_french_infantry_us",
-       "french_old_guard_retreat_buff_us",
-       "french_stabilized_shooting_elan_us",
-       "french_grenade_assault_us"
-      ],
-      "capture": {
-       "rate": 1.25
-      },
-      "reinforce": {
-       "cost_ratio": 0.62
-      },
-      "veterancy": {
-       "set": "french_infantry_us"
-      },
-      "supply": {
-       "ammo": 30
-      },
-      "build": {
-       "menu": [
-        "sandbag_wall_french_infantry_us",
-        "belgian_gate_french_us",
-        "concrete_bastion_infantry_us",
-        "mine_french_engineering_upgrade_us",
-        "barbed_wire_fence_french_engineering_upgrade_us",
-        "fighting_position_french_engineering_upgrade_us",
-        "tourelle_emplacement_us",
-        "observation_post_french_us",
-        "tank_trap_french_us",
-        "mine_heavy_engineer_us",
-        "demo_charge_standard_us"
        ]
       }
      },
@@ -34006,67 +31772,6 @@
        "ammo": 30
       }
      },
-     "resistance_fighters_battlegroup_partisans": {
-      "coh3_ref": "sbps/races/american/infantry/resistance_fighters_battlegroup_partisans",
-      "kind": "squad",
-      "role": "anti_infantry",
-      "members": [
-       {
-        "entity": "resistance_fighters_battlegroup_partisans",
-        "count": 5
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 285
-       },
-       "from": "coh3stats"
-      },
-      "pop": 7,
-      "build_turns": 3,
-      "tags": [
-       "infantry",
-       "tunnel_teleport_neutral_hold",
-       "veterancy_on_capture"
-      ],
-      "source": "called_in",
-      "upgrades": {
-       "slots": -1,
-       "list": [
-        "beretta_model_38_resistance_fighters_partisan",
-        "panzerbuchse39_at_rifle_resistance_fighter_partisan",
-        "grb39_grenade_launcher_resistance_fighter_partisan"
-       ]
-      },
-      "abilities": [
-       "italian_airborne_weapon_canister_interact_ak",
-       "molotov_assault_resistance_fighter_partisan",
-       "vault_movement",
-       "hold_fire",
-       "camouflage_in_cover_debilitating_fire_partisans",
-       "passive_instant_withdraw_retreat_in_hold_partisan_us",
-       "veterancy_camouflage_timed_partisans",
-       "partisans_transport_to_neutral_building_dummy_us",
-       "partisan_debilitating_fire_garrisons_us"
-      ],
-      "capture": {
-       "rate": 1
-      },
-      "reinforce": {
-       "cost_ratio": 0.53
-      },
-      "veterancy": {
-       "set": "resistance_fighters_battlegroup_partisans"
-      },
-      "supply": {
-       "ammo": 30
-      },
-      "build": {
-       "menu": [
-        "partisan_tunnel_constructed_us"
-       ]
-      }
-     },
      "riflemen_us": {
       "coh3_ref": "sbps/races/american/infantry/riflemen_us",
       "kind": "squad",
@@ -34148,60 +31853,6 @@
         "observation_post_french_us",
         "barbed_wire_fence_french_engineering_upgrade_us",
         "sandbag_wall_french_infantry_us"
-       ]
-      }
-     },
-     "saboteurs_battlegroup_partisan": {
-      "coh3_ref": "sbps/races/american/infantry/saboteurs_battlegroup_partisan",
-      "kind": "squad",
-      "role": "anti_infantry",
-      "members": [
-       {
-        "entity": "saboteurs_battlegroup_partisan",
-        "count": 2
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 210
-       },
-       "from": "coh3stats"
-      },
-      "pop": 4,
-      "build_turns": 1,
-      "tags": [
-       "infantry",
-       "standard_infantry",
-       "infantry_anti_infantry",
-       "tunnel_teleport_neutral_hold"
-      ],
-      "source": "called_in",
-      "abilities": [
-       "vault_movement",
-       "camouflage_saboteur",
-       "booby_trap_territory_partisan_us",
-       "passive_instant_withdraw_retreat_in_hold_saboteur_us",
-       "partisan_timed_withdrawal",
-       "retreat_off_map_partisan_us",
-       "partisans_transport_to_neutral_building_dummy_us",
-       "panzerschreck_single_shot_saboteur_us",
-       "passive_build_count_saboteur_us",
-       "partisans_wait_for_retreatdeath_test_us"
-      ],
-      "capture": {
-       "rate": 0
-      },
-      "reinforce": {
-       "cost_ratio": 0.5
-      },
-      "supply": {
-       "ammo": 30
-      },
-      "build": {
-       "menu": [
-        "mine_saboteur_us",
-        "demo_charge_saboteur_us",
-        "partisan_tunnel_constructed_us"
        ]
       }
      },
@@ -35463,70 +33114,6 @@
        }
       ]
      },
-     "lmg_m24_29_chatellerault_new_guard_us": {
-      "coh3_ref": "upgrade/american/infantry/lmg_m24_29_chatellerault_new_guard_us",
-      "scope": "unit",
-      "cost": {
-       "munition": 60
-      },
-      "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "french_us",
-        "french_new_blood_us"
-       ]
-      },
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "lmg_m24_29_chatellerault_us"
-       }
-      ]
-     },
-     "french_old_guard_lmg_m1919a6s_us": {
-      "coh3_ref": "upgrade/american/infantry/french_old_guard_lmg_m1919a6s_us",
-      "scope": "unit",
-      "cost": {
-       "munition": 45
-      },
-      "build_turns": 3,
-      "requires": {
-       "upgrades": [
-        "french_us",
-        "french_old_guard_us"
-       ]
-      },
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "m1919a6_old_guard_us"
-       }
-      ]
-     },
-     "lmg_m24_29_chatellerault_french_infantry_us": {
-      "coh3_ref": "upgrade/american/infantry/lmg_m24_29_chatellerault_french_infantry_us",
-      "scope": "unit",
-      "cost": {
-       "munition": 60
-      },
-      "build_turns": 3,
-      "requires": {
-       "any_upgrades": [
-        "mechanized_support_center_us",
-        "infantry_support_center_us",
-        "air_support_center_us"
-       ]
-      },
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "lmg_m24_29_chatellerault_us"
-       }
-      ]
-     },
      "m1919a6_paratrooper_us": {
       "coh3_ref": "upgrade/american/infantry/m1919a6_paratrooper_us",
       "scope": "unit",
@@ -35623,51 +33210,6 @@
        {
         "type": "add_weapon",
         "weapon": "flamethrower_engineer_us"
-       }
-      ]
-     },
-     "beretta_model_38_resistance_fighters_partisan": {
-      "coh3_ref": "upgrade/american/infantry/beretta_model_38_resistance_fighters_partisan",
-      "scope": "unit",
-      "cost": {
-       "munition": 40
-      },
-      "build_turns": 3,
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "beretta_model_38_resistance_fighters_partisan"
-       }
-      ]
-     },
-     "panzerbuchse39_at_rifle_resistance_fighter_partisan": {
-      "coh3_ref": "upgrade/american/infantry/panzerbuchse39_at_rifle_resistance_fighter_partisan",
-      "scope": "unit",
-      "cost": {
-       "munition": 60
-      },
-      "build_turns": 3,
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "panzerbuchse39_at_rifle_partisan_us"
-       }
-      ]
-     },
-     "grb39_grenade_launcher_resistance_fighter_partisan": {
-      "coh3_ref": "upgrade/american/infantry/grb39_grenade_launcher_resistance_fighter_partisan",
-      "scope": "unit",
-      "cost": {
-       "munition": 75
-      },
-      "build_turns": 3,
-      "limit": 1,
-      "effects": [
-       {
-        "type": "add_weapon",
-        "weapon": "grb_39_grenade_launcher_he_ak"
        }
       ]
      },
@@ -35837,100 +33379,140 @@
     }
    },
    "ability": {
-    "weapon": {
-     "brazilian_rifle_grenadiers_us": {
-      "coh3_ref": "abilities/american/infantry/brazilian_rifle_grenadiers_us",
-      "target": "unit",
-      "weapon": "brazilian_rifle_grenade_hold_us",
-      "shells": 1,
-      "accuracy": {
-       "near": 0.03,
-       "mid": 0.02,
-       "far": 0.05
-      },
-      "range_hex": {
-       "min": 0,
-       "max": 5
-      },
-      "spread_hex": 0,
-      "cooldown_turns": 1,
-      "requires": {
-       "squad_upgrades": [
-        "brazilian_m1_grenade_launchers_us"
-       ]
-      }
-     },
-     "french_char_b1_rupture_round_vet_us": {
-      "coh3_ref": "abilities/american/veterancy/vehicles/char_b1/french_char_b1_rupture_round_vet_us",
-      "target": "unit",
-      "weapon": "75mm_char_b1_rupture_round_us",
-      "shells": 6,
-      "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
+    "smoke": {
+     "smoke_shot_chaffee_us": {
+      "coh3_ref": "abilities/american/vehicles/smoke_shot_chaffee_us",
+      "target": "hex",
+      "radius_hex": 0,
       "range_hex": {
        "min": 0,
        "max": 6
       },
-      "spread_hex": 0,
-      "cooldown_turns": 6,
-      "cost": {
-       "munition": 30
+      "cooldown_turns": 12,
+      "fog": true
+     },
+     "smoke_goon_gun_pit_us": {
+      "coh3_ref": "abilities/american/team_weapons/smoke_goon_gun_pit_us",
+      "target": "hex",
+      "radius_hex": 1,
+      "range_hex": {
+       "min": 4,
+       "max": 16
       },
-      "fog": true,
+      "cooldown_turns": 2,
+      "fog": true
+     },
+     "smoke_81mm_mortar_us": {
+      "coh3_ref": "abilities/american/team_weapons/smoke_81mm_mortar_us",
+      "target": "hex",
+      "radius_hex": 1,
+      "range_hex": {
+       "min": 3,
+       "max": 10
+      },
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "smoke_81mm_mortar_pit_us": {
+      "coh3_ref": "abilities/american/team_weapons/smoke_81mm_mortar_pit_us",
+      "target": "hex",
+      "radius_hex": 1,
+      "range_hex": {
+       "min": 2,
+       "max": 10
+      },
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "barrage_priest_smoke_us": {
+      "coh3_ref": "abilities/american/vehicles/barrage_priest_smoke_us",
+      "target": "hex",
+      "radius_hex": 1,
+      "range_hex": {
+       "min": 3,
+       "max": 13
+      },
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "barrage_scott_smoke_us": {
+      "coh3_ref": "abilities/american/vehicles/barrage_scott_smoke_us",
+      "target": "hex",
+      "radius_hex": 1,
+      "range_hex": {
+       "min": 0,
+       "max": 10
+      },
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "veterancy_1_unlock_b_scout_smoke_drop_us": {
+      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_1_unlock_b_scout_smoke_drop_us",
+      "target": "self",
+      "radius_hex": 0,
+      "range_hex": {
+       "min": 0,
+       "max": 1
+      },
+      "cooldown_turns": 1,
       "requires": {
        "rank": 1
       }
      },
-     "grenade_french_us": {
-      "coh3_ref": "abilities/american/infantry/grenade_french_us",
-      "target": "hex",
-      "weapon": "grenade_f1_french_us",
-      "shells": 1,
-      "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
+     "veterancy_scout_smoke_drop_dummy_us": {
+      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_scout_smoke_drop_dummy_us",
+      "target": "self",
+      "radius_hex": 0,
       "range_hex": {
        "min": 0,
-       "max": 3
+       "max": 1
       },
-      "spread_hex": 0,
-      "cooldown_turns": 3,
-      "cost": {
-       "munition": 25
-      },
-      "fog": true
-     },
-     "french_grenade_assault_us": {
-      "coh3_ref": "abilities/american/infantry/french_grenade_assault_us",
-      "target": "hex",
-      "weapon": "grenade_assault_f1_french_us",
-      "shells": 1,
-      "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "range_hex": {
-       "min": 0,
-       "max": 3
-      },
-      "spread_hex": 0,
       "cooldown_turns": 6,
-      "cost": {
-       "munition": 30
-      },
-      "fog": true,
       "requires": {
-       "upgrades": [
-        "french_new_blood_us"
+       "squad_upgrades": [
+        "veterancy_1_unlock_b"
        ]
       }
      },
+     "veterancy_scout_smoke_drop_us": {
+      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_scout_smoke_drop_us",
+      "target": "self",
+      "radius_hex": 0,
+      "range_hex": {
+       "min": 0,
+       "max": 1
+      },
+      "cooldown_turns": 1,
+      "requires": {
+       "squad_upgrades": [
+        "veterancy_1_unlock_b"
+       ]
+      }
+     },
+     "smoke_rifle_grenade_scout_us": {
+      "coh3_ref": "abilities/american/infantry/smoke_rifle_grenade_scout_us",
+      "target": "hex",
+      "radius_hex": 0,
+      "range_hex": {
+       "min": 2,
+       "max": 5
+      },
+      "cooldown_turns": 18,
+      "fog": true
+     },
+     "smoke_infantry_support_us": {
+      "coh3_ref": "abilities/american/vehicles/smoke_infantry_support_us",
+      "target": "hex",
+      "radius_hex": 0,
+      "range_hex": {
+       "min": 1,
+       "max": 6
+      },
+      "cooldown_turns": 12,
+      "fog": true
+     }
+    },
+    "weapon": {
      "barrage_halftrack_75mm_us": {
       "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_us",
       "target": "hex",
@@ -36465,27 +34047,6 @@
       },
       "fog": true
      },
-     "molotov_assault_resistance_fighter_partisan": {
-      "coh3_ref": "abilities/american/infantry/molotov_assault_resistance_fighter_partisan",
-      "target": "unit",
-      "weapon": "molotov_assault_resistance_fighters_us",
-      "shells": 1,
-      "accuracy": {
-       "near": 0.01,
-       "mid": 0.01,
-       "far": 0.01
-      },
-      "range_hex": {
-       "min": 0,
-       "max": 3
-      },
-      "spread_hex": 0,
-      "cooldown_turns": 3,
-      "cost": {
-       "munition": 35
-      },
-      "fog": true
-     },
      "french_grenade_assault_riflemen_us": {
       "coh3_ref": "abilities/american/infantry/french_grenade_assault_riflemen_us",
       "target": "hex",
@@ -36512,27 +34073,6 @@
         "grenade_riflemen_us"
        ]
       }
-     },
-     "panzerschreck_single_shot_saboteur_us": {
-      "coh3_ref": "abilities/american/infantry/panzerschreck_single_shot_saboteur_us",
-      "target": "unit",
-      "weapon": "panzerschreck_single_shot_saboteur_us",
-      "shells": 1,
-      "accuracy": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
-      },
-      "range_hex": {
-       "min": 0,
-       "max": 4
-      },
-      "spread_hex": 0,
-      "cooldown_turns": 3,
-      "cost": {
-       "munition": 35
-      },
-      "fog": true
      },
      "barrage_scott_us": {
       "coh3_ref": "abilities/american/vehicles/barrage_scott_us",
@@ -36817,139 +34357,6 @@
       },
       "fog": true
      }
-    },
-    "smoke": {
-     "smoke_shot_chaffee_us": {
-      "coh3_ref": "abilities/american/vehicles/smoke_shot_chaffee_us",
-      "target": "hex",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 0,
-       "max": 6
-      },
-      "cooldown_turns": 12,
-      "fog": true
-     },
-     "smoke_goon_gun_pit_us": {
-      "coh3_ref": "abilities/american/team_weapons/smoke_goon_gun_pit_us",
-      "target": "hex",
-      "radius_hex": 1,
-      "range_hex": {
-       "min": 4,
-       "max": 16
-      },
-      "cooldown_turns": 2,
-      "fog": true
-     },
-     "smoke_81mm_mortar_us": {
-      "coh3_ref": "abilities/american/team_weapons/smoke_81mm_mortar_us",
-      "target": "hex",
-      "radius_hex": 1,
-      "range_hex": {
-       "min": 3,
-       "max": 10
-      },
-      "cooldown_turns": 1,
-      "fog": true
-     },
-     "smoke_81mm_mortar_pit_us": {
-      "coh3_ref": "abilities/american/team_weapons/smoke_81mm_mortar_pit_us",
-      "target": "hex",
-      "radius_hex": 1,
-      "range_hex": {
-       "min": 2,
-       "max": 10
-      },
-      "cooldown_turns": 1,
-      "fog": true
-     },
-     "barrage_priest_smoke_us": {
-      "coh3_ref": "abilities/american/vehicles/barrage_priest_smoke_us",
-      "target": "hex",
-      "radius_hex": 1,
-      "range_hex": {
-       "min": 3,
-       "max": 13
-      },
-      "cooldown_turns": 1,
-      "fog": true
-     },
-     "barrage_scott_smoke_us": {
-      "coh3_ref": "abilities/american/vehicles/barrage_scott_smoke_us",
-      "target": "hex",
-      "radius_hex": 1,
-      "range_hex": {
-       "min": 0,
-       "max": 10
-      },
-      "cooldown_turns": 1,
-      "fog": true
-     },
-     "veterancy_1_unlock_b_scout_smoke_drop_us": {
-      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_1_unlock_b_scout_smoke_drop_us",
-      "target": "self",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 0,
-       "max": 1
-      },
-      "cooldown_turns": 1,
-      "requires": {
-       "rank": 1
-      }
-     },
-     "veterancy_scout_smoke_drop_dummy_us": {
-      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_scout_smoke_drop_dummy_us",
-      "target": "self",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 0,
-       "max": 1
-      },
-      "cooldown_turns": 6,
-      "requires": {
-       "squad_upgrades": [
-        "veterancy_1_unlock_b"
-       ]
-      }
-     },
-     "veterancy_scout_smoke_drop_us": {
-      "coh3_ref": "abilities/american/veterancy/infantry/scout/veterancy_scout_smoke_drop_us",
-      "target": "self",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 0,
-       "max": 1
-      },
-      "cooldown_turns": 1,
-      "requires": {
-       "squad_upgrades": [
-        "veterancy_1_unlock_b"
-       ]
-      }
-     },
-     "smoke_rifle_grenade_scout_us": {
-      "coh3_ref": "abilities/american/infantry/smoke_rifle_grenade_scout_us",
-      "target": "hex",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 2,
-       "max": 5
-      },
-      "cooldown_turns": 18,
-      "fog": true
-     },
-     "smoke_infantry_support_us": {
-      "coh3_ref": "abilities/american/vehicles/smoke_infantry_support_us",
-      "target": "hex",
-      "radius_hex": 0,
-      "range_hex": {
-       "min": 1,
-       "max": 6
-      },
-      "cooldown_turns": 12,
-      "fog": true
-     }
     }
    },
    "veterancy": {
@@ -37100,44 +34507,6 @@
       }
      ]
     },
-    "brazilian_infantry_us": {
-     "coh3_ref": "custom_property_container/veterancy/common",
-     "xp": [
-      850,
-      2550,
-      5100
-     ],
-     "ranks": [
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      }
-     ]
-    },
-    "brazilian_lieutenant_us": {
-     "coh3_ref": "custom_property_container/veterancy/common",
-     "xp": [
-      750,
-      2250,
-      4500
-     ],
-     "ranks": [
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "received_accuracy": 0.9
-      }
-     ]
-    },
     "captain_torch": {
      "coh3_ref": "custom_property_container/veterancy/common",
      "xp": [
@@ -37197,26 +34566,6 @@
       }
      ]
     },
-    "char_b1_us": {
-     "coh3_ref": "custom_property_container/veterancy/american/vehicles/char_b1_us",
-     "xp": [
-      2000,
-      6000,
-      12000
-     ],
-     "ranks": [
-      {},
-      {
-       "armor_add": 50,
-       "attack_speed": 0.8
-      },
-      {
-       "hp_add": 160,
-       "weapon_accuracy": 1.2,
-       "attack_speed": 0.8
-      }
-     ]
-    },
     "engineer_us": {
      "coh3_ref": "custom_property_container/veterancy/american/infantry/engineer",
      "xp": [
@@ -37233,28 +34582,6 @@
       },
       {
        "hp_add": 20
-      }
-     ]
-    },
-    "french_infantry_us": {
-     "coh3_ref": "custom_property_container/veterancy/american/infantry/french_riflemen",
-     "xp": [
-      850,
-      2550,
-      5100
-     ],
-     "ranks": [
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "weapon_accuracy": 1.25,
-       "attack_speed": 0.8
-      },
-      {
-       "hp_add": 15,
-       "attack_speed": 0.8,
-       "received_accuracy": 0.85
       }
      ]
     },
@@ -37716,28 +35043,6 @@
       }
      ]
     },
-    "resistance_fighters_battlegroup_partisans": {
-     "coh3_ref": "custom_property_container/veterancy/american/infantry/resistance_fighter_battlegroup",
-     "xp": [
-      800,
-      2400,
-      4800
-     ],
-     "ranks": [
-      {
-       "received_accuracy": 0.9
-      },
-      {
-       "weapon_accuracy": 1.25,
-       "ability_cooldown": 0.25
-      },
-      {
-       "hp_add": 20,
-       "move": 1.33,
-       "attack_speed": 0.7
-      }
-     ]
-    },
     "riflemen_us": {
      "coh3_ref": "custom_property_container/veterancy/american/infantry/riflemen",
      "xp": [
@@ -38160,38 +35465,10 @@
        "anim_class": "infantry"
       }
      },
-     "brazilian_infantry_us": {
-      "name": "entity.brazilian_infantry_us.name",
-      "model": {
-       "id": "brazilian_infantry_us",
-       "anim_class": "infantry"
-      }
-     },
-     "brazilian_lieutenant_us": {
-      "name": "entity.brazilian_lieutenant_us.name",
-      "model": {
-       "id": "brazilian_lieutenant_us",
-       "anim_class": "infantry"
-      }
-     },
-     "brazilian_rifleman_lieutenant_us": {
-      "name": "entity.brazilian_rifleman_lieutenant_us.name",
-      "model": {
-       "id": "brazilian_rifleman_lieutenant_us",
-       "anim_class": "infantry"
-      }
-     },
      "chaffee_us": {
       "name": "entity.chaffee_us.name",
       "model": {
        "id": "chaffee_us",
-       "anim_class": "tank_medium"
-      }
-     },
-     "char_b1_us": {
-      "name": "entity.char_b1_us.name",
-      "model": {
-       "id": "char_b1_us",
        "anim_class": "tank_medium"
       }
      },
@@ -38228,13 +35505,6 @@
       "model": {
        "id": "fighting_position_us",
        "anim_class": "static"
-      }
-     },
-     "french_infantry_us": {
-      "name": "entity.french_infantry_us.name",
-      "model": {
-       "id": "french_infantry_us",
-       "anim_class": "infantry"
       }
      },
      "goon_gun_pit_us": {
@@ -38447,13 +35717,6 @@
        "anim_class": "tank_medium"
       }
      },
-     "resistance_fighters_battlegroup_partisans": {
-      "name": "entity.resistance_fighters_battlegroup_partisans.name",
-      "model": {
-       "id": "resistance_fighters_battlegroup_partisans",
-       "anim_class": "infantry"
-      }
-     },
      "rifleman_squad_leader_us": {
       "name": "entity.rifleman_squad_leader_us.name",
       "model": {
@@ -38465,13 +35728,6 @@
       "name": "entity.rifleman_us.name",
       "model": {
        "id": "rifleman_us",
-       "anim_class": "infantry"
-      }
-     },
-     "saboteurs_battlegroup_partisan": {
-      "name": "entity.saboteurs_battlegroup_partisan.name",
-      "model": {
-       "id": "saboteurs_battlegroup_partisan",
        "anim_class": "infantry"
       }
      },
@@ -38732,26 +35988,6 @@
        "order": 0
       }
      },
-     "brazilian_infantry_us": {
-      "name": "unit.brazilian_infantry_us.name",
-      "short_name": "unit.brazilian_infantry_us.short",
-      "desc": "unit.brazilian_infantry_us.desc",
-      "icon": "brazilian_infantry_us",
-      "menu": {
-       "tab": "infantry",
-       "order": 0
-      }
-     },
-     "brazilian_lieutenant_us": {
-      "name": "unit.brazilian_lieutenant_us.name",
-      "short_name": "unit.brazilian_lieutenant_us.short",
-      "desc": "unit.brazilian_lieutenant_us.desc",
-      "icon": "brazilian_lieutenant_us",
-      "menu": {
-       "tab": "infantry",
-       "order": 0
-      }
-     },
      "captain_torch": {
       "name": "unit.captain_torch.name",
       "short_name": "unit.captain_torch.short",
@@ -38777,16 +36013,6 @@
       "short_name": "unit.chaffee_us.short",
       "desc": "unit.chaffee_us.desc",
       "icon": "chaffee_us",
-      "menu": {
-       "tab": "vehicles",
-       "order": 0
-      }
-     },
-     "char_b1_us": {
-      "name": "unit.char_b1_us.name",
-      "short_name": "unit.char_b1_us.short",
-      "desc": "unit.char_b1_us.desc",
-      "icon": "char_b1_us",
       "menu": {
        "tab": "vehicles",
        "order": 0
@@ -38839,16 +36065,6 @@
       "icon": "fighting_position_us",
       "menu": {
        "tab": "emplacements",
-       "order": 0
-      }
-     },
-     "french_infantry_us": {
-      "name": "unit.french_infantry_us.name",
-      "short_name": "unit.french_infantry_us.short",
-      "desc": "unit.french_infantry_us.desc",
-      "icon": "french_infantry_us",
-      "menu": {
-       "tab": "infantry",
        "order": 0
       }
      },
@@ -39142,31 +36358,11 @@
        "order": 0
       }
      },
-     "resistance_fighters_battlegroup_partisans": {
-      "name": "unit.resistance_fighters_battlegroup_partisans.name",
-      "short_name": "unit.resistance_fighters_battlegroup_partisans.short",
-      "desc": "unit.resistance_fighters_battlegroup_partisans.desc",
-      "icon": "resistance_fighters_battlegroup_partisans",
-      "menu": {
-       "tab": "infantry",
-       "order": 0
-      }
-     },
      "riflemen_us": {
       "name": "unit.riflemen_us.name",
       "short_name": "unit.riflemen_us.short",
       "desc": "unit.riflemen_us.desc",
       "icon": "riflemen_us",
-      "menu": {
-       "tab": "infantry",
-       "order": 0
-      }
-     },
-     "saboteurs_battlegroup_partisan": {
-      "name": "unit.saboteurs_battlegroup_partisan.name",
-      "short_name": "unit.saboteurs_battlegroup_partisan.short",
-      "desc": "unit.saboteurs_battlegroup_partisan.desc",
-      "icon": "saboteurs_battlegroup_partisan",
       "menu": {
        "tab": "infantry",
        "order": 0
@@ -39344,6 +36540,12 @@
      }
     },
     "weapon": {
+     "grease_gun_assault_engineer_us": {
+      "name": "weapon.grease_gun_assault_engineer_us.name",
+      "sound": {
+       "fire": "smg"
+      }
+     },
      "3in_at_gun_us": {
       "name": "weapon.3in_at_gun_us.name",
       "sound": {
@@ -39354,24 +36556,6 @@
       "name": "weapon.30cal_fighting_position_base_defense_us.name",
       "sound": {
        "fire": "hmg"
-      }
-     },
-     "carbine_brazilian_us": {
-      "name": "weapon.carbine_brazilian_us.name",
-      "sound": {
-       "fire": "rifle"
-      }
-     },
-     "brazilian_rifle_grenade_hold_us": {
-      "name": "weapon.brazilian_rifle_grenade_hold_us.name",
-      "sound": {
-       "fire": "grenade_launcher"
-      }
-     },
-     "springfield_rifle_us": {
-      "name": "weapon.springfield_rifle_us.name",
-      "sound": {
-       "fire": "rifle"
       }
      },
      "75mm_chaffee_us": {
@@ -39392,46 +36576,10 @@
        "fire": "lmg"
       }
      },
-     "75mm_char_b1_howitzer_us": {
-      "name": "weapon.75mm_char_b1_howitzer_us.name",
-      "sound": {
-       "fire": "cannon"
-      }
-     },
-     "47mm_char_b1_us": {
-      "name": "weapon.47mm_char_b1_us.name",
-      "sound": {
-       "fire": "cannon"
-      }
-     },
-     "mac_1931_coaxial_char_b1_us": {
-      "name": "weapon.mac_1931_coaxial_char_b1_us.name",
-      "sound": {
-       "fire": "hmg"
-      }
-     },
-     "75mm_char_b1_rupture_round_us": {
-      "name": "weapon.75mm_char_b1_rupture_round_us.name",
-      "sound": {
-       "fire": "cannon"
-      }
-     },
      "grease_gun_engineer_us": {
       "name": "weapon.grease_gun_engineer_us.name",
       "sound": {
        "fire": "smg"
-      }
-     },
-     "mas_36_rifle_us": {
-      "name": "weapon.mas_36_rifle_us.name",
-      "sound": {
-       "fire": "rifle"
-      }
-     },
-     "grenade_f1_french_us": {
-      "name": "weapon.grenade_f1_french_us.name",
-      "sound": {
-       "fire": "grenade"
       }
      },
      "37mm_greyhound_us": {
@@ -39620,46 +36768,16 @@
        "fire": "lmg"
       }
      },
-     "carcano_resistance_fighter_us": {
-      "name": "weapon.carcano_resistance_fighter_us.name",
+     "lmg_m24_29_chatellerault_us": {
+      "name": "weapon.lmg_m24_29_chatellerault_us.name",
       "sound": {
-       "fire": "rifle"
+       "fire": "lmg"
       }
      },
-     "beretta_model_38_resistance_fighters_partisan": {
-      "name": "weapon.beretta_model_38_resistance_fighters_partisan.name",
-      "sound": {
-       "fire": "smg"
-      }
-     },
-     "panzerbuchse39_at_rifle_partisan_us": {
-      "name": "weapon.panzerbuchse39_at_rifle_partisan_us.name",
-      "sound": {
-       "fire": "panzerbuchse"
-      }
-     },
-     "grb_39_grenade_launcher_he_ak": {
-      "name": "weapon.grb_39_grenade_launcher_he_ak.name",
-      "sound": {
-       "fire": "grenade_launcher"
-      }
-     },
-     "molotov_assault_resistance_fighters_us": {
-      "name": "weapon.molotov_assault_resistance_fighters_us.name",
+     "grenade_assault_f1_french_us": {
+      "name": "weapon.grenade_assault_f1_french_us.name",
       "sound": {
        "fire": "grenade"
-      }
-     },
-     "luger_pistol_partisan_us": {
-      "name": "weapon.luger_pistol_partisan_us.name",
-      "sound": {
-       "fire": "pistol"
-      }
-     },
-     "panzerschreck_single_shot_saboteur_us": {
-      "name": "weapon.panzerschreck_single_shot_saboteur_us.name",
-      "sound": {
-       "fire": "bazooka"
       }
      },
      "75mm_howitzer_scott_us": {
@@ -39710,12 +36828,6 @@
        "fire": "rifle"
       }
      },
-     "grease_gun_assault_engineer_us": {
-      "name": "weapon.grease_gun_assault_engineer_us.name",
-      "sound": {
-       "fire": "smg"
-      }
-     },
      "flamethrower_engineer_us": {
       "name": "weapon.flamethrower_engineer_us.name",
       "sound": {
@@ -39758,18 +36870,6 @@
        "fire": "lmg"
       }
      },
-     "lmg_m24_29_chatellerault_us": {
-      "name": "weapon.lmg_m24_29_chatellerault_us.name",
-      "sound": {
-       "fire": "lmg"
-      }
-     },
-     "m1919a6_old_guard_us": {
-      "name": "weapon.m1919a6_old_guard_us.name",
-      "sound": {
-       "fire": "lmg"
-      }
-     },
      "thompson_riflemen_leader_us": {
       "name": "weapon.thompson_riflemen_leader_us.name",
       "sound": {
@@ -39778,6 +36878,12 @@
      },
      "bar_riflemen_us": {
       "name": "weapon.bar_riflemen_us.name",
+      "sound": {
+       "fire": "lmg"
+      }
+     },
+     "m1919a6_old_guard_us": {
+      "name": "weapon.m1919a6_old_guard_us.name",
       "sound": {
        "fire": "lmg"
       }
@@ -39884,12 +36990,6 @@
        "fire": "grenade"
       }
      },
-     "grenade_assault_f1_french_us": {
-      "name": "weapon.grenade_assault_f1_french_us.name",
-      "sound": {
-       "fire": "grenade"
-      }
-     },
      "grenade_rifleman_us": {
       "name": "weapon.grenade_rifleman_us.name",
       "sound": {
@@ -39974,18 +37074,6 @@
       "name": "upgrade.bar_captain_us.name",
       "icon": "bar_captain_us"
      },
-     "lmg_m24_29_chatellerault_new_guard_us": {
-      "name": "upgrade.lmg_m24_29_chatellerault_new_guard_us.name",
-      "icon": "lmg_m24_29_chatellerault_new_guard_us"
-     },
-     "french_old_guard_lmg_m1919a6s_us": {
-      "name": "upgrade.french_old_guard_lmg_m1919a6s_us.name",
-      "icon": "french_old_guard_lmg_m1919a6s_us"
-     },
-     "lmg_m24_29_chatellerault_french_infantry_us": {
-      "name": "upgrade.lmg_m24_29_chatellerault_french_infantry_us.name",
-      "icon": "lmg_m24_29_chatellerault_french_infantry_us"
-     },
      "m1919a6_paratrooper_us": {
       "name": "upgrade.m1919a6_paratrooper_us.name",
       "icon": "m1919a6_paratrooper_us"
@@ -40005,18 +37093,6 @@
      "flamethrower_ranger_us": {
       "name": "upgrade.flamethrower_ranger_us.name",
       "icon": "flamethrower_ranger_us"
-     },
-     "beretta_model_38_resistance_fighters_partisan": {
-      "name": "upgrade.beretta_model_38_resistance_fighters_partisan.name",
-      "icon": "beretta_model_38_resistance_fighters_partisan"
-     },
-     "panzerbuchse39_at_rifle_resistance_fighter_partisan": {
-      "name": "upgrade.panzerbuchse39_at_rifle_resistance_fighter_partisan.name",
-      "icon": "panzerbuchse39_at_rifle_resistance_fighter_partisan"
-     },
-     "grb39_grenade_launcher_resistance_fighter_partisan": {
-      "name": "upgrade.grb39_grenade_launcher_resistance_fighter_partisan.name",
-      "icon": "grb39_grenade_launcher_resistance_fighter_partisan"
      },
      "french_old_guard_lmg_m1919a6s_rifleman_us": {
       "name": "upgrade.french_old_guard_lmg_m1919a6s_rifleman_us.name",
@@ -67569,126 +64645,6 @@
        "damage_ratio": 0
       }
      },
-     "20mm_flakvierling_wirbelwind_ger": {
-      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/20mm_flakvierling_wirbelwind_ger",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 5,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 16,
-       "mid": 14,
-       "far": 12
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5,
-        "penetration": 0.5
-       },
-       "aircraft": {
-        "damage": 4
-       }
-      },
-      "traits": [
-       "anti_air",
-       "anti_air_through_cover",
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.55,
-        "mid": 0.5,
-        "far": 0.43
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 240,
-        "mid": 230,
-        "far": 201
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.9,
-        "mid": 0.45,
-        "far": 0.23
-       },
-       "distance_m": {
-        "near": 0.75,
-        "mid": 1,
-        "far": 1.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 0.1,
-       "distance_max_m": 10,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
      "75mm_stug_iii_short_ak": {
       "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_stug_iii_short_ak",
       "class": "cannon",
@@ -68021,6 +64977,126 @@
       "moving": {
        "can_fire": true,
        "accuracy": 0.5
+      }
+     },
+     "20mm_flakvierling_wirbelwind_ger": {
+      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/20mm_flakvierling_wirbelwind_ger",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 5,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 16,
+       "mid": 14,
+       "far": 12
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5,
+        "penetration": 0.5
+       },
+       "aircraft": {
+        "damage": 4
+       }
+      },
+      "traits": [
+       "anti_air",
+       "anti_air_through_cover",
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.55,
+        "mid": 0.5,
+        "far": 0.43
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 240,
+        "mid": 230,
+        "far": 201
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.9,
+        "mid": 0.45,
+        "far": 0.23
+       },
+       "distance_m": {
+        "near": 0.75,
+        "mid": 1,
+        "far": 1.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 0.1,
+       "distance_max_m": 10,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
       }
      }
     },
@@ -68684,6 +65760,91 @@
        "accuracy": 0.5
       }
      },
+     "mg34_armored_car_ger": {
+      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_armored_car_ger",
+      "class": "hmg",
+      "fire_rule": "volley",
+      "damage": 4,
+      "damage_type": "True Damage",
+      "penetration": {
+       "near": 2,
+       "mid": 2,
+       "far": 2
+      },
+      "vs_target": {
+       "sniper": {
+        "accuracy": 1.5
+       }
+      },
+      "traits": [
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.63,
+        "mid": 0.66,
+        "far": 0.7
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 54,
+        "mid": 51,
+        "far": 49
+       },
+       "damage_per_shot": {
+        "near": 4,
+        "mid": 4,
+        "far": 4
+       },
+       "shot_multiplier": 0.9,
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.55,
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      }
+     },
      "fg_42_fallschirmjager_ger": {
       "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/fg_42_fallschirmjager_ger",
       "class": "lmg",
@@ -69162,91 +66323,6 @@
        "accuracy": 0.5
       }
      },
-     "mg34_armored_car_ger": {
-      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_armored_car_ger",
-      "class": "hmg",
-      "fire_rule": "volley",
-      "damage": 4,
-      "damage_type": "True Damage",
-      "penetration": {
-       "near": 2,
-       "mid": 2,
-       "far": 2
-      },
-      "vs_target": {
-       "sniper": {
-        "accuracy": 1.5
-       }
-      },
-      "traits": [
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.63,
-        "mid": 0.66,
-        "far": 0.7
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 54,
-        "mid": 51,
-        "far": 49
-       },
-       "damage_per_shot": {
-        "near": 4,
-        "mid": 4,
-        "far": 4
-       },
-       "shot_multiplier": 0.9,
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.55,
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      }
-     },
      "mg42_panzer_iv_ger": {
       "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg42_panzer_iv_ger",
       "class": "hmg",
@@ -69484,9 +66560,9 @@
        "accuracy": 0.5
       }
      },
-     "mg34_coaxial_tiger_i_ger": {
-      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_coaxial_tiger_i_ger",
-      "class": "hmg",
+     "mg34_hull_tiger_i_ger": {
+      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_hull_tiger_i_ger",
+      "class": "lmg",
       "fire_rule": "volley",
       "damage": 3,
       "damage_type": "True Damage",
@@ -69563,9 +66639,9 @@
        "accuracy": 0.5
       }
      },
-     "mg34_hull_tiger_i_ger": {
-      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_hull_tiger_i_ger",
-      "class": "lmg",
+     "mg34_coaxial_tiger_i_ger": {
+      "coh3_ref": "weapon/german/small_arms/machine_gun/light_machine_gun/mg34_coaxial_tiger_i_ger",
+      "class": "hmg",
       "fire_rule": "volley",
       "damage": 3,
       "damage_type": "True Damage",
@@ -77034,6 +74110,72 @@
        "blocks_vehicles": true
       }
      },
+     "armored_car_ger": {
+      "coh3_ref": "ebps/races/german/vehicles/armored_car_ger",
+      "tags": [
+       "vehicle",
+       "cover_object",
+       "light_vehicle",
+       "armored_car",
+       "lock_down_enemy_points",
+       "vehicle_wheeled"
+      ],
+      "hp": 240,
+      "target_size": 16,
+      "armor": {
+       "front": 12,
+       "side": 12,
+       "rear": 10
+      },
+      "directional_damage": {
+       "front": 1,
+       "side": 1,
+       "rear": 1
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 220,
+       "fuel": 35
+      },
+      "traits": [
+       "repairable"
+      ],
+      "move": {
+       "hex": 9,
+       "pass": "vehicle_light"
+      },
+      "sight": {
+       "hex": 7,
+       "detect_hex": 5
+      },
+      "weapons": [
+       {
+        "weapon": "mg34_armored_car_ger",
+        "mount": "turret",
+        "slot": "main"
+       },
+       {
+        "weapon": "tank_smoke_ak",
+        "mount": "turret",
+        "slot": "accessory"
+       }
+      ],
+      "stealth": {
+       "detected_hex": 2,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "wreck": {
+       "entity": "armored_car_wreck_ger",
+       "cover": "heavy",
+       "blocks_vehicles": true
+      }
+     },
      "borgward_iv_ger": {
       "coh3_ref": "ebps/races/german/vehicles/borgward_iv_ger",
       "tags": [
@@ -78130,222 +75272,6 @@
        "blocks_vehicles": true
       }
      },
-     "armored_car_ger": {
-      "coh3_ref": "ebps/races/german/vehicles/armored_car_ger",
-      "tags": [
-       "vehicle",
-       "cover_object",
-       "light_vehicle",
-       "armored_car",
-       "lock_down_enemy_points",
-       "vehicle_wheeled"
-      ],
-      "hp": 240,
-      "target_size": 16,
-      "armor": {
-       "front": 12,
-       "side": 12,
-       "rear": 10
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 220,
-       "fuel": 35
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 9,
-       "pass": "vehicle_light"
-      },
-      "sight": {
-       "hex": 7,
-       "detect_hex": 5
-      },
-      "weapons": [
-       {
-        "weapon": "mg34_armored_car_ger",
-        "mount": "turret",
-        "slot": "main"
-       },
-       {
-        "weapon": "tank_smoke_ak",
-        "mount": "turret",
-        "slot": "accessory"
-       }
-      ],
-      "stealth": {
-       "detected_hex": 2,
-       "first_strike_shots": 1,
-       "recloak_turns": 1
-      },
-      "wreck": {
-       "entity": "armored_car_wreck_ger",
-       "cover": "heavy",
-       "blocks_vehicles": true
-      }
-     },
-     "tiger_ger": {
-      "coh3_ref": "ebps/races/german/vehicles/tiger_ger",
-      "tags": [
-       "vehicle",
-       "cover_object",
-       "vehicle_treaded",
-       "rideable_tank",
-       "tiger_tank",
-       "allow_track_damage_when_immobilized",
-       "allow_brew_up",
-       "allow_turret_off",
-       "offmap_and_artillery_resistance"
-      ],
-      "hp": 1200,
-      "target_size": 26,
-      "armor": {
-       "front": 380,
-       "side": 210,
-       "rear": 80
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1.33334
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 720,
-       "fuel": 200
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 4,
-       "pass": "trench_crossing_vehicle_heavy"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "88mm_tiger_ger",
-        "mount": "turret",
-        "slot": "main"
-       },
-       {
-        "weapon": "mg34_coaxial_tiger_i_ger",
-        "mount": "turret",
-        "slot": "secondary"
-       },
-       {
-        "weapon": "mg34_hull_tiger_i_ger",
-        "mount": "hull",
-        "slot": "secondary"
-       },
-       {
-        "weapon": "tank_smoke_ak",
-        "mount": "turret",
-        "slot": "accessory"
-       },
-       {
-        "weapon": "mg42_panzer_iv_ger",
-        "mount": "turret",
-        "slot": "secondary"
-       }
-      ],
-      "stealth": {
-       "detected_hex": 2,
-       "first_strike_shots": 1,
-       "recloak_turns": 1
-      },
-      "wreck": {
-       "entity": "tiger_wreck_ger",
-       "cover": "heavy",
-       "blocks_vehicles": true
-      }
-     },
-     "wirbelwind_ger": {
-      "coh3_ref": "ebps/races/german/vehicles/wirbelwind_ger",
-      "tags": [
-       "vehicle",
-       "cover_object",
-       "wirbelwind",
-       "allow_track_damage_when_immobilized",
-       "allow_turret_off",
-       "side_armor_tank"
-      ],
-      "hp": 600,
-      "target_size": 20,
-      "armor": {
-       "front": 90,
-       "side": 75,
-       "rear": 40
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1.33334
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 300,
-       "fuel": 70
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 6,
-       "pass": "trench_crossing_vehicle_medium"
-      },
-      "sight": {
-       "hex": 6,
-       "detect_hex": 1
-      },
-      "weapons": [
-       {
-        "weapon": "20mm_flakvierling_wirbelwind_ger",
-        "mount": "turret",
-        "slot": "main"
-       },
-       {
-        "weapon": "tank_smoke_ak",
-        "mount": "turret",
-        "slot": "accessory"
-       }
-      ],
-      "stealth": {
-       "detected_hex": 2,
-       "first_strike_shots": 1,
-       "recloak_turns": 1
-      },
-      "wreck": {
-       "entity": "wirbelwind_wreck_ger",
-       "cover": "heavy",
-       "blocks_vehicles": true
-      }
-     },
      "stug_iii_d_ger": {
       "coh3_ref": "ebps/races/german/vehicles/stug_iii_d_ger",
       "tags": [
@@ -78564,6 +75490,90 @@
      },
      "tiger_boss_ger": {
       "coh3_ref": "ebps/races/german/vehicles/tiger_boss_ger",
+      "tags": [
+       "vehicle",
+       "cover_object",
+       "vehicle_treaded",
+       "rideable_tank",
+       "tiger_tank",
+       "allow_track_damage_when_immobilized",
+       "allow_brew_up",
+       "allow_turret_off",
+       "offmap_and_artillery_resistance"
+      ],
+      "hp": 1200,
+      "target_size": 26,
+      "armor": {
+       "front": 380,
+       "side": 210,
+       "rear": 80
+      },
+      "directional_damage": {
+       "front": 1,
+       "side": 1,
+       "rear": 1.33334
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 720,
+       "fuel": 200
+      },
+      "traits": [
+       "repairable"
+      ],
+      "move": {
+       "hex": 4,
+       "pass": "trench_crossing_vehicle_heavy"
+      },
+      "sight": {
+       "hex": 6,
+       "detect_hex": 1
+      },
+      "weapons": [
+       {
+        "weapon": "88mm_tiger_ger",
+        "mount": "turret",
+        "slot": "main"
+       },
+       {
+        "weapon": "mg34_coaxial_tiger_i_ger",
+        "mount": "turret",
+        "slot": "secondary"
+       },
+       {
+        "weapon": "mg34_hull_tiger_i_ger",
+        "mount": "hull",
+        "slot": "secondary"
+       },
+       {
+        "weapon": "tank_smoke_ak",
+        "mount": "turret",
+        "slot": "accessory"
+       },
+       {
+        "weapon": "mg42_panzer_iv_ger",
+        "mount": "turret",
+        "slot": "secondary"
+       }
+      ],
+      "stealth": {
+       "detected_hex": 2,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "wreck": {
+       "entity": "tiger_wreck_ger",
+       "cover": "heavy",
+       "blocks_vehicles": true
+      }
+     },
+     "tiger_ger": {
+      "coh3_ref": "ebps/races/german/vehicles/tiger_ger",
       "tags": [
        "vehicle",
        "cover_object",
@@ -78972,6 +75982,72 @@
       },
       "wreck": {
        "entity": "wespe_wreck_ger",
+       "cover": "heavy",
+       "blocks_vehicles": true
+      }
+     },
+     "wirbelwind_ger": {
+      "coh3_ref": "ebps/races/german/vehicles/wirbelwind_ger",
+      "tags": [
+       "vehicle",
+       "cover_object",
+       "wirbelwind",
+       "allow_track_damage_when_immobilized",
+       "allow_turret_off",
+       "side_armor_tank"
+      ],
+      "hp": 600,
+      "target_size": 20,
+      "armor": {
+       "front": 90,
+       "side": 75,
+       "rear": 40
+      },
+      "directional_damage": {
+       "front": 1,
+       "side": 1,
+       "rear": 1.33334
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 300,
+       "fuel": 70
+      },
+      "traits": [
+       "repairable"
+      ],
+      "move": {
+       "hex": 6,
+       "pass": "trench_crossing_vehicle_medium"
+      },
+      "sight": {
+       "hex": 6,
+       "detect_hex": 1
+      },
+      "weapons": [
+       {
+        "weapon": "20mm_flakvierling_wirbelwind_ger",
+        "mount": "turret",
+        "slot": "main"
+       },
+       {
+        "weapon": "tank_smoke_ak",
+        "mount": "turret",
+        "slot": "accessory"
+       }
+      ],
+      "stealth": {
+       "detected_hex": 2,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "wreck": {
+       "entity": "wirbelwind_wreck_ger",
        "cover": "heavy",
        "blocks_vehicles": true
       }
@@ -80841,174 +77917,6 @@
       ],
       "veterancy": {
        "set": "recovery_vehicle_ger"
-      },
-      "supply": {
-       "ammo": 18
-      }
-     },
-     "royal_engineers_armored_car_ger": {
-      "coh3_ref": "sbps/races/german/vehicles/royal_engineers_armored_car_ger",
-      "kind": "vehicle",
-      "role": "logistics",
-      "members": [
-       {
-        "entity": "armored_car_ger",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 220,
-        "fuel": 35
-       },
-       "from": "coh3stats"
-      },
-      "pop": 5,
-      "build_turns": 6,
-      "tags": [
-       "vehicle",
-       "light_armor",
-       "luftwaffe_kompanie",
-       "vehicle_support"
-      ],
-      "source": "produced",
-      "upgrades": {
-       "slots": -1,
-       "list": [],
-       "pending": [
-        "radio_armored_car_ger",
-        "20mm_panzerbuchse_armored_car_ger",
-        "spotting_scopes_ger"
-       ]
-      },
-      "abilities": [
-       "prioritize_vehicles",
-       "critical_shot_armored_car_ger",
-       "critical_repair_mechanized_ger",
-       "mechanized_self_repair_ger",
-       "mechanized_smoke_canisters_ger",
-       "mechanized_left_1b_raid_ger",
-       "barrage_kettenkrad_ger",
-       "scout_awareness_vet_ger",
-       "hold_fire",
-       "mechanized_repair_aura_ger",
-       "terror_vehicle_heavy_gunnery_ger",
-       "siegebreakers_grinding_advance_medium_ger",
-       "siege_leader_siegebreaker_passive_ger",
-       "s_mine_launcher_grinding_advance_ger",
-       "siege_leader_siegebreaker_passive_triggered_ger"
-      ],
-      "veterancy": {
-       "set": "royal_engineers_armored_car_ger"
-      },
-      "supply": {
-       "ammo": 18
-      }
-     },
-     "royal_engineers_tiger_ger": {
-      "coh3_ref": "sbps/races/german/vehicles/royal_engineers_tiger_ger",
-      "kind": "vehicle",
-      "role": "anti_tank",
-      "members": [
-       {
-        "entity": "tiger_ger",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 720,
-        "fuel": 200
-       },
-       "from": "coh3stats"
-      },
-      "pop": 24,
-      "build_turns": 6,
-      "tags": [
-       "vehicle",
-       "vehicle_turret",
-       "heavy_armor",
-       "apex_armor",
-       "panzer_kompanie",
-       "shock_round_capable",
-       "tier4"
-      ],
-      "source": "produced",
-      "upgrades": {
-       "slots": -1,
-       "list": [],
-       "pending": [
-        "mg42_tiger_ger"
-       ]
-      },
-      "abilities": [
-       "prioritize_vehicles",
-       "mechanized_smoke_canisters_ger",
-       "s_mine_launcher_tiger_ak",
-       "hold_fire",
-       "tiger_range_bonus_ger"
-      ],
-      "veterancy": {
-       "set": "royal_engineers_tiger_ger"
-      },
-      "supply": {
-       "ammo": 24
-      }
-     },
-     "royal_engineers_wirbelwind_ger": {
-      "coh3_ref": "sbps/races/german/vehicles/royal_engineers_wirbelwind_ger",
-      "kind": "vehicle",
-      "role": "anti_light_vehicle",
-      "members": [
-       {
-        "entity": "wirbelwind_ger",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 300,
-        "fuel": 70
-       },
-       "from": "coh3stats"
-      },
-      "pop": 10,
-      "build_turns": 6,
-      "tags": [
-       "vehicle",
-       "medium_armor",
-       "tier3",
-       "anti_air",
-       "luftwaffe_kompanie",
-       "vehicle_burst_weapon"
-      ],
-      "source": "produced",
-      "upgrades": {
-       "slots": -1,
-       "list": [],
-       "pending": [
-        "camouflage_special_ops_ger",
-        "hulldown_ger",
-        "spotting_scopes_ger"
-       ]
-      },
-      "abilities": [
-       "prioritize_vehicles",
-       "critical_repair_mechanized_ger",
-       "camouflage_special_ops_ger",
-       "mechanized_self_repair_ger",
-       "mechanized_smoke_canisters_ger",
-       "hulldown_activate_ger",
-       "hulldown_deactivate_ger",
-       "white_phosphorus_wirbelwind_vet_ger",
-       "hold_fire",
-       "siegebreakers_grinding_advance_heavy_ger",
-       "siege_leader_siegebreaker_passive_ger",
-       "s_mine_launcher_grinding_advance_ger",
-       "siege_leader_siegebreaker_passive_triggered_ger"
-      ],
-      "veterancy": {
-       "set": "royal_engineers_wirbelwind_ger"
       },
       "supply": {
        "ammo": 18
@@ -84349,65 +81257,6 @@
       }
      ]
     },
-    "royal_engineers_armored_car_ger": {
-     "coh3_ref": "custom_property_container/veterancy/german/vehicles/armored_car_ger",
-     "xp": [
-      900,
-      2700,
-      5400
-     ],
-     "ranks": [
-      {
-       "attack_speed": 0.8
-      },
-      {
-       "weapon_accuracy": 1.3
-      },
-      {
-       "hp_add": 80,
-       "detection_add": 1.43,
-       "sight_add": 1.43,
-       "attack_speed": 0.75
-      }
-     ]
-    },
-    "royal_engineers_tiger_ger": {
-     "coh3_ref": "custom_property_container/veterancy/german/vehicles/tiger_ger",
-     "xp": [
-      4470,
-      13410,
-      26820
-     ],
-     "ranks": [
-      {},
-      {
-       "attack_speed": 0.85,
-       "weapon_accuracy": 1.25
-      },
-      {
-       "attack_speed": 0.8
-      }
-     ]
-    },
-    "royal_engineers_wirbelwind_ger": {
-     "coh3_ref": "custom_property_container/veterancy/german/vehicles/wirbelwind_ger",
-     "xp": [
-      1500,
-      4500,
-      9000
-     ],
-     "ranks": [
-      {},
-      {
-       "attack_speed": 0.8
-      },
-      {
-       "hp_add": 80,
-       "weapon_accuracy": 1.3,
-       "weapon_range_add": 0.71
-      }
-     ]
-    },
     "sniper_ger": {
      "coh3_ref": "custom_property_container/veterancy/german/infantry/sniper_ger",
      "xp": [
@@ -84664,6 +81513,12 @@
      },
      "mg34_coaxial_8_rad_ger": {
       "name": "weapon.mg34_coaxial_8_rad_ger.name",
+      "sound": {
+       "fire": "hmg"
+      }
+     },
+     "mg34_armored_car_ger": {
+      "name": "weapon.mg34_armored_car_ger.name",
       "sound": {
        "fire": "hmg"
       }
@@ -85004,12 +81859,6 @@
        "fire": "smoke"
       }
      },
-     "mg34_armored_car_ger": {
-      "name": "weapon.mg34_armored_car_ger.name",
-      "sound": {
-       "fire": "hmg"
-      }
-     },
      "25mm_tank_mortar_smoke_ger": {
       "name": "weapon.25mm_tank_mortar_smoke_ger.name",
       "sound": {
@@ -85040,6 +81889,12 @@
        "fire": "lmg"
       }
      },
+     "mg34_hull_tiger_i_ger": {
+      "name": "weapon.mg34_hull_tiger_i_ger.name",
+      "sound": {
+       "fire": "lmg"
+      }
+     },
      "88mm_tiger_ger": {
       "name": "weapon.88mm_tiger_ger.name",
       "sound": {
@@ -85050,18 +81905,6 @@
       "name": "weapon.mg34_coaxial_tiger_i_ger.name",
       "sound": {
        "fire": "hmg"
-      }
-     },
-     "mg34_hull_tiger_i_ger": {
-      "name": "weapon.mg34_hull_tiger_i_ger.name",
-      "sound": {
-       "fire": "lmg"
-      }
-     },
-     "20mm_flakvierling_wirbelwind_ger": {
-      "name": "weapon.20mm_flakvierling_wirbelwind_ger.name",
-      "sound": {
-       "fire": "cannon_burst"
       }
      },
      "88mm_emplacement_at_gun_he_ger": {
@@ -85195,6 +82038,12 @@
       "sound": {
        "fire": "artillery_medium"
       }
+     },
+     "20mm_flakvierling_wirbelwind_ger": {
+      "name": "weapon.20mm_flakvierling_wirbelwind_ger.name",
+      "sound": {
+       "fire": "cannon_burst"
+      }
      }
     },
     "ebps": {
@@ -85230,6 +82079,13 @@
       "name": "entity.armored_car_8_rad_ger.name",
       "model": {
        "id": "armored_car_8_rad_ger",
+       "anim_class": "tank_medium"
+      }
+     },
+     "armored_car_ger": {
+      "name": "entity.armored_car_ger.name",
+      "model": {
+       "id": "armored_car_ger",
        "anim_class": "tank_medium"
       }
      },
@@ -85576,27 +82432,6 @@
        "anim_class": "infantry"
       }
      },
-     "armored_car_ger": {
-      "name": "entity.armored_car_ger.name",
-      "model": {
-       "id": "armored_car_ger",
-       "anim_class": "tank_medium"
-      }
-     },
-     "tiger_ger": {
-      "name": "entity.tiger_ger.name",
-      "model": {
-       "id": "tiger_ger",
-       "anim_class": "tank_medium"
-      }
-     },
-     "wirbelwind_ger": {
-      "name": "entity.wirbelwind_ger.name",
-      "model": {
-       "id": "wirbelwind_ger",
-       "anim_class": "tank_medium"
-      }
-     },
      "sandbag_wall_ger": {
       "name": "entity.sandbag_wall_ger.name",
       "model": {
@@ -85667,6 +82502,13 @@
        "anim_class": "tank_medium"
       }
      },
+     "tiger_ger": {
+      "name": "entity.tiger_ger.name",
+      "model": {
+       "id": "tiger_ger",
+       "anim_class": "tank_medium"
+      }
+     },
      "truck_2_5_cargo_ger": {
       "name": "entity.truck_2_5_cargo_ger.name",
       "model": {
@@ -85706,6 +82548,13 @@
       "name": "entity.wespe_ger.name",
       "model": {
        "id": "wespe_ger",
+       "anim_class": "tank_medium"
+      }
+     },
+     "wirbelwind_ger": {
+      "name": "entity.wirbelwind_ger.name",
+      "model": {
+       "id": "wirbelwind_ger",
        "anim_class": "tank_medium"
       }
      }
@@ -86196,36 +83045,6 @@
       "short_name": "unit.recovery_vehicle_ger.short",
       "desc": "unit.recovery_vehicle_ger.desc",
       "icon": "recovery_vehicle_ger",
-      "menu": {
-       "tab": "vehicles",
-       "order": 0
-      }
-     },
-     "royal_engineers_armored_car_ger": {
-      "name": "unit.royal_engineers_armored_car_ger.name",
-      "short_name": "unit.royal_engineers_armored_car_ger.short",
-      "desc": "unit.royal_engineers_armored_car_ger.desc",
-      "icon": "royal_engineers_armored_car_ger",
-      "menu": {
-       "tab": "vehicles",
-       "order": 0
-      }
-     },
-     "royal_engineers_tiger_ger": {
-      "name": "unit.royal_engineers_tiger_ger.name",
-      "short_name": "unit.royal_engineers_tiger_ger.short",
-      "desc": "unit.royal_engineers_tiger_ger.desc",
-      "icon": "royal_engineers_tiger_ger",
-      "menu": {
-       "tab": "vehicles",
-       "order": 0
-      }
-     },
-     "royal_engineers_wirbelwind_ger": {
-      "name": "unit.royal_engineers_wirbelwind_ger.name",
-      "short_name": "unit.royal_engineers_wirbelwind_ger.short",
-      "desc": "unit.royal_engineers_wirbelwind_ger.desc",
-      "icon": "royal_engineers_wirbelwind_ger",
       "menu": {
        "tab": "vehicles",
        "order": 0

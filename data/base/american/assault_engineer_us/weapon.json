@@ -1,13 +1,13 @@
 {
- "rifle": {
-  "springfield_rifle_us": {
-   "coh3_ref": "weapon/american/small_arms/single_fire/rifle/springfield_rifle_us",
-   "class": "rifle",
+ "sub_machine_gun": {
+  "grease_gun_assault_engineer_us": {
+   "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_assault_engineer_us",
+   "class": "smg",
    "fire_rule": "volley",
-   "damage": 14,
+   "damage": 4,
    "damage_type": "True Damage",
    "penetration": {
-    "near": 2,
+    "near": 1,
     "mid": 1,
     "far": 1
    },
@@ -19,25 +19,25 @@
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.75,
-     "mid": 0.69,
-     "far": 0.68
+     "near": 0.6,
+     "mid": 0.27,
+     "far": 0.17
     },
     "range_hex": {
      "min": 0,
      "max": 6
     },
     "shots_per_turn": {
-     "near": 11,
-     "mid": 9,
-     "far": 8
+     "near": 36,
+     "mid": 21,
+     "far": 6
     },
     "damage_per_shot": {
      "near": 3,
      "mid": 3,
      "far": 3
     },
-    "shot_multiplier": 4.67,
+    "shot_multiplier": 1.33,
     "arc_deg": 180,
     "vs_cover": {
      "light": {
@@ -78,7 +78,7 @@
    },
    "moving": {
     "can_fire": true,
-    "accuracy": 0.5
+    "accuracy": 0.85
    }
   }
  }

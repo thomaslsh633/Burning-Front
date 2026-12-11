@@ -5,9 +5,9 @@ Full tables (members, HP, weapons, equipment with cost, fire-rate values): `<fac
 
 | Faction | units | infantry | team weapons | vehicles | emplacements | weapons in use | equipment (upgrades) | excluded records |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| german | 68 | 13 | 10 | 33 | 12 | 99 | 33 | 45 |
-| american | 66 | 22 | 8 | 26 | 10 | 107 | 55 | 40 |
-| afrika_korps | 52 | 8 | 6 | 35 | 3 | 93 | 30 | 28 |
+| german | 65 | 13 | 10 | 30 | 12 | 99 | 33 | 48 |
+| american | 60 | 17 | 8 | 25 | 10 | 88 | 47 | 46 |
+| afrika_korps | 51 | 8 | 6 | 34 | 3 | 91 | 30 | 29 |
 | british · italy (CoH3 british) | 29 | 3 | 11 | 11 | 4 | 57 | 13 | 45 |
 | british · north_africa (CoH3 british_africa) | 60 | 11 | 12 | 29 | 7 | 108 | 27 | 13 |
 
@@ -16,14 +16,14 @@ Full tables (members, HP, weapons, equipment with cost, fire-rate values): `<fac
 - **emplacements** (12): aa_gun_20mm_emplacement_ger, anti_tank_bunker_ger, at_gun_88mm_emplacement_ger, at_gun_88mm_no_sandbags_ger, base_defense_ger, hmg_mg42_bunker_ger, howitzer_105mm_ger, howitzer_obice_210_ger, mortar_bunker_autobuild_ger, mortar_bunker_ger, pantherturm_emplacement_ger, torch_artillery_obice_210_ger (hero)
 - **infantry** (13): assault_grenadier_ger, coastal_officer_ger, coastal_reserves_ger, fallschirmjagers_ger (restored), fallschirmpioneers_ger (restored), grenadier_ger, guastatori_ger, jaeger_ger, panzergrenadier_ger, pioneer_ger, sniper_ger, stormtrooper_ger, sturmpioneer_ger (doctrine)
 - **team_weapons** (10): aa_gun_20mm_ger, anzioannie_ger, at_gun_75mm_ger, at_gun_lg40_ger, hmg_mg42_ger, howitzer_cannone_da_105_ger, howitzer_obice_da_210_no_sandbags_ger, leig_75mm_ger, mortar_81mm_ger, nebelwerfer_150mm_ger
-- **vehicles** (33): armored_car_8_rad_ger, armored_car_ger, borgward_iv_ger, brummbar_ger, halftrack_flame_ger (doctrine), halftrack_ger, halftrack_medical_ger (restored), halftrack_stummel_ger (restored), hummel_ger, jagdpanzer_iv_sdkfz_162_ger, kettenkrad_ger, king_tiger_sdkfz_182_ger, marder_iii_ger, nashorn_ger (doctrine), panther_ger (doctrine), panzer_iv_cmd_ger, panzer_iv_ger, recovery_vehicle_ger (restored), royal_engineers_armored_car_ger (doctrine), royal_engineers_tiger_ger (doctrine), royal_engineers_wirbelwind_ger (doctrine), stug_iii_d_ger, stug_iii_ger, sturmtiger_ger (doctrine), tiger_boss_ger (hero), tiger_ger, truck_2_5_cargo_ger, truck_2_5_fuel_ger, truck_2_5_ger, truck_2_5_logistics_ger, truck_2_5_medical_ger (restored), wespe_ger, wirbelwind_ger
+- **vehicles** (30): armored_car_8_rad_ger, armored_car_ger, borgward_iv_ger, brummbar_ger, halftrack_flame_ger (doctrine), halftrack_ger, halftrack_medical_ger (restored), halftrack_stummel_ger (restored), hummel_ger, jagdpanzer_iv_sdkfz_162_ger, kettenkrad_ger, king_tiger_sdkfz_182_ger, marder_iii_ger, nashorn_ger (doctrine), panther_ger (doctrine), panzer_iv_cmd_ger, panzer_iv_ger, recovery_vehicle_ger (restored), stug_iii_d_ger, stug_iii_ger, sturmtiger_ger (doctrine), tiger_boss_ger (hero), tiger_ger, truck_2_5_cargo_ger, truck_2_5_fuel_ger, truck_2_5_ger, truck_2_5_logistics_ger, truck_2_5_medical_ger (restored), wespe_ger, wirbelwind_ger
 
 ## american
 
 - **emplacements** (10): base_defense_us, goon_gun_pit_us, hmg_50cal_fighting_position_us, hmg_fighting_position_us, howitzer_105mm_us, mortar_pit_81mm_us, partisan_tunnel_constructed_us, partisan_tunnel_main_us, partisan_tunnel_us, tourelle_emplacement_us
-- **infantry** (22): artillery_observers_us (doctrine), assault_engineer_us (doctrine), bazooka_team_us, brazilian_infantry_us, brazilian_lieutenant_us, captain_torch (hero), captain_us, engineer_us, french_infantry_us, infantry_assault_bazooka_team_us, infantry_assault_riflemen_us, paratrooper_us, pathfinder_us (doctrine), ranger_us (doctrine), resistance_fighters_battlegroup_partisans, riflemen_us, saboteurs_battlegroup_partisan, scout_us, sniper_us, ssb_sniper_africa_us, ssf_commandos_us, stealth_ssf_commandos_torch (hero)
+- **infantry** (17): artillery_observers_us (doctrine), assault_engineer_us (doctrine), bazooka_team_us, captain_torch (hero), captain_us, engineer_us, infantry_assault_bazooka_team_us, infantry_assault_riflemen_us, paratrooper_us, pathfinder_us (doctrine), ranger_us (doctrine), riflemen_us, scout_us, sniper_us, ssb_sniper_africa_us, ssf_commandos_us, stealth_ssf_commandos_torch (hero)
 - **team_weapons** (8): at_gun_3in_m5_us, at_gun_57mm_paradrop_us, at_gun_57mm_us, hmg_30cal_paradrop_us, hmg_30cal_us, hmg_50cal_us, mortar_81mm_us, pack_howitzer_75mm_us
-- **vehicles** (26): ambulance_us (restored), chaffee_us, char_b1_us (doctrine), greyhound_us, halftrack_75mm_us, halftrack_assault_us (doctrine), halftrack_medical_us, halftrack_quad_us, halftrack_us, hellcat_us, m29_weasal_us, pershing_us, priest_kangaroo_us, priest_us, recovery_vehicle_us (restored), scott_us (doctrine), sherman_76mm_us, sherman_76mm_whizbang_jettisoned_us, sherman_bulldozer_us, sherman_easy_8_us (doctrine), sherman_us, sherman_whizbang_jettisoned_us, sherman_whizbang_us (doctrine), stuart_blade_us, stuart_us, truck_4x4_us
+- **vehicles** (25): ambulance_us (restored), chaffee_us, greyhound_us, halftrack_75mm_us, halftrack_assault_us (doctrine), halftrack_medical_us, halftrack_quad_us, halftrack_us, hellcat_us, m29_weasal_us, pershing_us, priest_kangaroo_us, priest_us, recovery_vehicle_us (restored), scott_us (doctrine), sherman_76mm_us, sherman_76mm_whizbang_jettisoned_us, sherman_bulldozer_us, sherman_easy_8_us (doctrine), sherman_us, sherman_whizbang_jettisoned_us, sherman_whizbang_us (doctrine), stuart_blade_us, stuart_us, truck_4x4_us
 - **excluded, but in v214** (1): truck_6x6_us
 
 ## afrika_korps
@@ -31,7 +31,7 @@ Full tables (members, HP, weapons, equipment with cost, fire-rate values): `<fac
 - **emplacements** (3): base_defense_ak, hmg_bunker_ak, point_fortification_20mm_aa_ak
 - **infantry** (8): assault_panzergrenadier_ak, bersaglieri_ak, folgore_paratroopers_ak, guastatori_ak, kriegsmarine_infantry_ak, panzergrenadier_ak, panzerjaeger_inf_ak, panzerpioneer_ak
 - **team_weapons** (6): at_gun_50mm_pak_38_ak, at_gun_88mm_mobile_ak, hmg_mg34_ak, howitzer_cannone_da_105_ak, leig_75mm_ak, mortar_team_ak
-- **vehicles** (35): armored_car_8_rad_ak, armored_car_8_rad_command_ak, armored_tractor_254_ak, elefant_tank_destroyer_ak, goliath_ak, halftrack_250_20mm_ak, halftrack_250_ak, halftrack_250_mortar_ak, halftrack_250_vampire_ak, halftrack_251_stuka_ak, halftrack_7_flak_ak, halftrack_recovery_ak, halftrack_towed_88mm_ak, kradschutzen_motorcycle_ak, l6_40_ak, l6_40_flame_ak, m13_40_ak (doctrine), m13_40_command_ak, marder_iii_ak, p26_40_ak (doctrine), panzer_ii_command_ak, panzer_iii_37mm_ak, panzer_iii_50mm_long_ak, panzer_iii_75mm_ak, panzer_iii_flame_ak, panzer_iv_ak, panzer_iv_command_ak, semovente_75_18_ak (doctrine), stug_iii_ak, stug_iii_d_ak, tiger_ace_ak (hero), tiger_ace_torch (hero), tiger_ak, truck_2_5_ak, truck_2_5_medical_ak
+- **vehicles** (34): armored_car_8_rad_ak, armored_car_8_rad_command_ak, armored_tractor_254_ak, elefant_tank_destroyer_ak, goliath_ak, halftrack_250_20mm_ak, halftrack_250_ak, halftrack_250_mortar_ak, halftrack_250_vampire_ak, halftrack_251_stuka_ak, halftrack_7_flak_ak, halftrack_recovery_ak, halftrack_towed_88mm_ak, kradschutzen_motorcycle_ak, l6_40_ak, l6_40_flame_ak, m13_40_ak (doctrine), m13_40_command_ak, marder_iii_ak, p26_40_ak (doctrine), panzer_iii_37mm_ak, panzer_iii_50mm_long_ak, panzer_iii_75mm_ak, panzer_iii_flame_ak, panzer_iv_ak, panzer_iv_command_ak, semovente_75_18_ak (doctrine), stug_iii_ak, stug_iii_d_ak, tiger_ace_ak (hero), tiger_ace_torch (hero), tiger_ak, truck_2_5_ak, truck_2_5_medical_ak
 
 ## british · italy (CoH3 british)
 

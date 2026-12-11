@@ -1,19 +1,21 @@
 {
  "vehicles": {
-  "panzer_ii_command_ak": {
-   "coh3_ref": "ebps/races/afrika_korps/vehicles/panzer_ii_command_ak",
+  "armored_car_ger": {
+   "coh3_ref": "ebps/races/german/vehicles/armored_car_ger",
    "tags": [
     "vehicle",
     "cover_object",
-    "light_tank",
-    "dak_upgradeable_light"
+    "light_vehicle",
+    "armored_car",
+    "lock_down_enemy_points",
+    "vehicle_wheeled"
    ],
-   "hp": 400,
-   "target_size": 18,
+   "hp": 240,
+   "target_size": 16,
    "armor": {
-    "front": 90,
-    "side": 67.5,
-    "rear": 60
+    "front": 12,
+    "side": 12,
+    "rear": 10
    },
    "directional_damage": {
     "front": 1,
@@ -27,30 +29,30 @@
     "true": 1
    },
    "cost": {
-    "manpower": 320,
-    "fuel": 60
+    "manpower": 220,
+    "fuel": 35
    },
    "traits": [
     "repairable"
    ],
    "move": {
-    "hex": 7,
-    "pass": "vehicle_medium"
+    "hex": 9,
+    "pass": "vehicle_light"
    },
    "sight": {
     "hex": 7,
-    "detect_hex": 1
+    "detect_hex": 5
    },
    "weapons": [
     {
-     "weapon": "20mm_panzer_ii_ak",
+     "weapon": "mg34_armored_car_ger",
      "mount": "turret",
      "slot": "main"
     },
     {
-     "weapon": "mg34_coaxial_panzer_ii_ak",
+     "weapon": "tank_smoke_ak",
      "mount": "turret",
-     "slot": "secondary"
+     "slot": "accessory"
     }
    ],
    "stealth": {
@@ -59,7 +61,7 @@
     "recloak_turns": 1
    },
    "wreck": {
-    "entity": "panzer_ii_wreck_ak",
+    "entity": "armored_car_wreck_ger",
     "cover": "heavy",
     "blocks_vehicles": true
    }

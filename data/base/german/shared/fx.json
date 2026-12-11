@@ -78,12 +78,6 @@
     "fire": "smoke"
    }
   },
-  "mg34_armored_car_ger": {
-   "name": "weapon.mg34_armored_car_ger.name",
-   "sound": {
-    "fire": "hmg"
-   }
-  },
   "25mm_tank_mortar_smoke_ger": {
    "name": "weapon.25mm_tank_mortar_smoke_ger.name",
    "sound": {
@@ -114,6 +108,12 @@
     "fire": "lmg"
    }
   },
+  "mg34_hull_tiger_i_ger": {
+   "name": "weapon.mg34_hull_tiger_i_ger.name",
+   "sound": {
+    "fire": "lmg"
+   }
+  },
   "88mm_tiger_ger": {
    "name": "weapon.88mm_tiger_ger.name",
    "sound": {
@@ -124,18 +124,6 @@
    "name": "weapon.mg34_coaxial_tiger_i_ger.name",
    "sound": {
     "fire": "hmg"
-   }
-  },
-  "mg34_hull_tiger_i_ger": {
-   "name": "weapon.mg34_hull_tiger_i_ger.name",
-   "sound": {
-    "fire": "lmg"
-   }
-  },
-  "20mm_flakvierling_wirbelwind_ger": {
-   "name": "weapon.20mm_flakvierling_wirbelwind_ger.name",
-   "sound": {
-    "fire": "cannon_burst"
    }
   },
   "88mm_emplacement_at_gun_he_ger": {
@@ -199,27 +187,6 @@
    "model": {
     "id": "grenadier_ger",
     "anim_class": "infantry"
-   }
-  },
-  "armored_car_ger": {
-   "name": "entity.armored_car_ger.name",
-   "model": {
-    "id": "armored_car_ger",
-    "anim_class": "tank_medium"
-   }
-  },
-  "tiger_ger": {
-   "name": "entity.tiger_ger.name",
-   "model": {
-    "id": "tiger_ger",
-    "anim_class": "tank_medium"
-   }
-  },
-  "wirbelwind_ger": {
-   "name": "entity.wirbelwind_ger.name",
-   "model": {
-    "id": "wirbelwind_ger",
-    "anim_class": "tank_medium"
    }
   },
   "sandbag_wall_ger": {

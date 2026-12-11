@@ -71,11 +71,6 @@
       "on": "band",
       "from": "command: officer's helmet stripe"
     },
-    "brazilian_lieutenant_us": {
-      "tone": "chalk",
-      "on": "band",
-      "from": "command: officer's helmet stripe"
-    },
     "artillery_observers_us": {
       "tone": "grey",
       "on": "band",
@@ -140,11 +135,6 @@
       "tone": "ochre",
       "on": "band",
       "from": "anti-tank: ochre band"
-    },
-    "brazilian_infantry_us": {
-      "tone": "ochre",
-      "on": "band",
-      "from": "national: Brazilian gold as ochre (shares the bazooka band; the tubes tell them apart)"
     },
     "fallschirmjagers_ger": {
       "tone": "sand",

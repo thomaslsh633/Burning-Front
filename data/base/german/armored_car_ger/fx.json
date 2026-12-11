@@ -1,4 +1,21 @@
 {
+ "weapon": {
+  "mg34_armored_car_ger": {
+   "name": "weapon.mg34_armored_car_ger.name",
+   "sound": {
+    "fire": "hmg"
+   }
+  }
+ },
+ "ebps": {
+  "armored_car_ger": {
+   "name": "entity.armored_car_ger.name",
+   "model": {
+    "id": "armored_car_ger",
+    "anim_class": "tank_medium"
+   }
+  }
+ },
  "sbps": {
   "armored_car_ger": {
    "name": "unit.armored_car_ger.name",

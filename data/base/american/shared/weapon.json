@@ -1188,87 +1188,6 @@
   }
  },
  "sub_machine_gun": {
-  "grease_gun_assault_engineer_us": {
-   "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/grease_gun_assault_engineer_us",
-   "class": "smg",
-   "fire_rule": "volley",
-   "damage": 4,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 1,
-    "mid": 1,
-    "far": 1
-   },
-   "traits": [
-    "replaceable",
-    "fire_on_move",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.6,
-     "mid": 0.27,
-     "far": 0.17
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 36,
-     "mid": 21,
-     "far": 6
-    },
-    "damage_per_shot": {
-     "near": 3,
-     "mid": 3,
-     "far": 3
-    },
-    "shot_multiplier": 1.33,
-    "arc_deg": 180,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.5,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.5,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.55,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.5
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "moving": {
-    "can_fire": true,
-    "accuracy": 0.85
-   }
-  },
   "thompson_captain_us": {
    "coh3_ref": "weapon/american/small_arms/machine_gun/sub_machine_gun/thompson_captain_us",
    "class": "smg",
@@ -1679,18 +1598,19 @@
     "accuracy": 0.5
    }
   },
-  "lmg_m24_29_chatellerault_us": {
-   "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/lmg_m24_29_chatellerault_us",
+  "bar_riflemen_us": {
+   "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/bar_riflemen_us",
    "class": "lmg",
    "fire_rule": "volley",
-   "damage": 4,
+   "damage": 5,
    "damage_type": "True Damage",
    "penetration": {
-    "near": 3,
+    "near": 2,
     "mid": 2,
-    "far": 2
+    "far": 1
    },
    "traits": [
+    "friendly_fire",
     "replaceable",
     "fire_on_move",
     "reveals_on_fire"
@@ -1698,25 +1618,25 @@
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.56,
-     "mid": 0.53,
-     "far": 0.48
+     "near": 0.6,
+     "mid": 0.46,
+     "far": 0.42
     },
     "range_hex": {
      "min": 0,
      "max": 6
     },
     "shots_per_turn": {
-     "near": 18,
-     "mid": 19,
-     "far": 16
+     "near": 17,
+     "mid": 15,
+     "far": 13
     },
     "damage_per_shot": {
-     "near": 4,
-     "mid": 4,
-     "far": 4
+     "near": 5,
+     "mid": 5,
+     "far": 5
     },
-    "shot_multiplier": 0.88,
+    "shot_multiplier": 1.05,
     "arc_deg": 180,
     "vs_cover": {
      "light": {
@@ -1837,88 +1757,6 @@
    "moving": {
     "can_fire": false,
     "accuracy": 0.5
-   }
-  },
-  "bar_riflemen_us": {
-   "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/bar_riflemen_us",
-   "class": "lmg",
-   "fire_rule": "volley",
-   "damage": 5,
-   "damage_type": "True Damage",
-   "penetration": {
-    "near": 2,
-    "mid": 2,
-    "far": 1
-   },
-   "traits": [
-    "friendly_fire",
-    "replaceable",
-    "fire_on_move",
-    "reveals_on_fire"
-   ],
-   "attack": {
-    "fire_mode": "direct",
-    "accuracy": {
-     "near": 0.6,
-     "mid": 0.46,
-     "far": 0.42
-    },
-    "range_hex": {
-     "min": 0,
-     "max": 6
-    },
-    "shots_per_turn": {
-     "near": 17,
-     "mid": 15,
-     "far": 13
-    },
-    "damage_per_shot": {
-     "near": 5,
-     "mid": 5,
-     "far": 5
-    },
-    "shot_multiplier": 1.05,
-    "arc_deg": 180,
-    "vs_cover": {
-     "light": {
-      "accuracy": 0.5,
-      "suppression": 0.5
-     },
-     "heavy": {
-      "accuracy": 0.5,
-      "damage": 0.5,
-      "suppression": 0.1
-     },
-     "garrison": {
-      "accuracy": 0.55,
-      "damage": 0.5,
-      "suppression": 0
-     },
-     "smoke": {
-      "accuracy": 0.25,
-      "suppression": 0.05
-     },
-     "negative": {
-      "accuracy": 1.25,
-      "damage": 1.25,
-      "suppression": 1.5
-     }
-    },
-    "vs_suppressed": {
-     "accuracy": 0.5,
-     "suppression": 0.5
-    },
-    "vs_pinned": {
-     "accuracy": 0.25,
-     "suppression": 0.1
-    }
-   },
-   "ammo": {
-    "per_shot": 1
-   },
-   "moving": {
-    "can_fire": true,
-    "accuracy": 0.75
    }
   },
   "30cal_coaxial_sherman_us": {
@@ -2337,350 +2175,6 @@
    }
   }
  },
- "grenade": {
-  "rifle_grenade_pathfinder_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/rifle_grenade_pathfinder_us",
-   "class": "rifle_grenade",
-   "fire_rule": "per_use",
-   "damage": 160,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
-   },
-   "vs_target": {
-    "building": {
-     "damage": 0.75
-    },
-    "emplacement": {
-     "damage": 0.75
-    },
-    "vehicle": {
-     "damage": 0.75
-    }
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 1,
-     "far": 0.13
-    },
-    "distance_m": {
-     "near": 1.75,
-     "mid": 1.75,
-     "far": 1.75
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 4,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "satchel_charge_paratrooper_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_charge_paratrooper_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 600,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 1000,
-    "mid": 1000,
-    "far": 1000
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.75,
-     "far": 0.25
-    },
-    "distance_m": {
-     "near": 1.25,
-     "mid": 2.5,
-     "far": 3.75
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": -1,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "satchel_anti_tank_bazooka_team_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_anti_tank_bazooka_team_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 240,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 1000,
-    "mid": 1000,
-    "far": 1000
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.75,
-     "far": 0.25
-    },
-    "distance_m": {
-     "near": 1.25,
-     "mid": 2.5,
-     "far": 3.75
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": -1,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "grenade_assault_f1_french_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_assault_f1_french_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 87,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
-   },
-   "vs_target": {
-    "building": {
-     "damage": 0.75
-    },
-    "emplacement": {
-     "damage": 0.75
-    },
-    "vehicle": {
-     "damage": 0.75
-    }
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.6,
-     "far": 0.3
-    },
-    "distance_m": {
-     "near": 0.5,
-     "mid": 1.5,
-     "far": 4.5
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 3,
-    "friendly_fire": true
-   },
-   "scatter": {
-    "angle_deg": 20,
-    "distance_ratio": 1,
-    "distance_max_m": 5,
-    "fow_angle": 1.5,
-    "fow_distance": 1.5
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "grenade_rifleman_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_rifleman_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 160,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
-   },
-   "vs_target": {
-    "building": {
-     "damage": 0.75
-    },
-    "emplacement": {
-     "damage": 0.75
-    },
-    "vehicle": {
-     "damage": 0.75
-    }
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.64,
-     "far": 0.15
-    },
-    "distance_m": {
-     "near": 0.35,
-     "mid": 1.5,
-     "far": 3
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 4,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "sticky_bomb_rifleman_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 120,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 1000,
-    "mid": 1000,
-    "far": 1000
-   },
-   "traits": [
-    "friendly_fire",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 1,
-     "far": 1
-    },
-    "distance_m": {
-     "near": 0.5,
-     "mid": 0.5,
-     "far": 0.5
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 3,
-    "friendly_fire": true
-   },
-   "deflection": {
-    "damage_ratio": 0.8
-   },
-   "use": {
-    "by_ability": true
-   }
-  },
-  "grenade_ranger_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_ranger_us",
-   "class": "grenade",
-   "fire_rule": "per_use",
-   "damage": 160,
-   "damage_type": "explosive",
-   "penetration": {
-    "near": 25,
-    "mid": 25,
-    "far": 25
-   },
-   "vs_target": {
-    "building": {
-     "damage": 0.75
-    },
-    "emplacement": {
-     "damage": 0.75
-    },
-    "vehicle": {
-     "damage": 0.75
-    }
-   },
-   "traits": [
-    "ignores_blockers",
-    "friendly_fire",
-    "attack_ground",
-    "targets_garrison",
-    "replaceable",
-    "reveals_on_fire"
-   ],
-   "aoe": {
-    "damage": {
-     "near": 1,
-     "mid": 0.64,
-     "far": 0.15
-    },
-    "distance_m": {
-     "near": 0.35,
-     "mid": 1.5,
-     "far": 3
-    },
-    "suppression": {
-     "near": 0,
-     "mid": 0,
-     "far": 0
-    },
-    "max_members": 4,
-    "friendly_fire": true
-   },
-   "use": {
-    "by_ability": true
-   }
-  }
- },
  "anti_tank_gun": {
   "57mm_at_gun_us": {
    "coh3_ref": "weapon/american/ballistic_weapon/anti_tank_gun/57mm_at_gun_us",
@@ -2951,6 +2445,290 @@
     "distance_max_m": 8,
     "fow_angle": 1.25,
     "fow_distance": 1.25
+   },
+   "use": {
+    "by_ability": true
+   }
+  }
+ },
+ "grenade": {
+  "rifle_grenade_pathfinder_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/rifle_grenade_pathfinder_us",
+   "class": "rifle_grenade",
+   "fire_rule": "per_use",
+   "damage": 160,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 25,
+    "mid": 25,
+    "far": 25
+   },
+   "vs_target": {
+    "building": {
+     "damage": 0.75
+    },
+    "emplacement": {
+     "damage": 0.75
+    },
+    "vehicle": {
+     "damage": 0.75
+    }
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "targets_garrison",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 1,
+     "far": 0.13
+    },
+    "distance_m": {
+     "near": 1.75,
+     "mid": 1.75,
+     "far": 1.75
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": 4,
+    "friendly_fire": true
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "satchel_charge_paratrooper_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_charge_paratrooper_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 600,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 1000,
+    "mid": 1000,
+    "far": 1000
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "attack_ground",
+    "targets_garrison",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 0.75,
+     "far": 0.25
+    },
+    "distance_m": {
+     "near": 1.25,
+     "mid": 2.5,
+     "far": 3.75
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": -1,
+    "friendly_fire": true
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "satchel_anti_tank_bazooka_team_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/satchel_anti_tank_bazooka_team_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 240,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 1000,
+    "mid": 1000,
+    "far": 1000
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 0.75,
+     "far": 0.25
+    },
+    "distance_m": {
+     "near": 1.25,
+     "mid": 2.5,
+     "far": 3.75
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": -1,
+    "friendly_fire": true
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "grenade_rifleman_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_rifleman_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 160,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 25,
+    "mid": 25,
+    "far": 25
+   },
+   "vs_target": {
+    "building": {
+     "damage": 0.75
+    },
+    "emplacement": {
+     "damage": 0.75
+    },
+    "vehicle": {
+     "damage": 0.75
+    }
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "attack_ground",
+    "targets_garrison",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 0.64,
+     "far": 0.15
+    },
+    "distance_m": {
+     "near": 0.35,
+     "mid": 1.5,
+     "far": 3
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": 4,
+    "friendly_fire": true
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "sticky_bomb_rifleman_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/sticky_bomb_rifleman_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 120,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 1000,
+    "mid": 1000,
+    "far": 1000
+   },
+   "traits": [
+    "friendly_fire",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 1,
+     "far": 1
+    },
+    "distance_m": {
+     "near": 0.5,
+     "mid": 0.5,
+     "far": 0.5
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": 3,
+    "friendly_fire": true
+   },
+   "deflection": {
+    "damage_ratio": 0.8
+   },
+   "use": {
+    "by_ability": true
+   }
+  },
+  "grenade_ranger_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_ranger_us",
+   "class": "grenade",
+   "fire_rule": "per_use",
+   "damage": 160,
+   "damage_type": "explosive",
+   "penetration": {
+    "near": 25,
+    "mid": 25,
+    "far": 25
+   },
+   "vs_target": {
+    "building": {
+     "damage": 0.75
+    },
+    "emplacement": {
+     "damage": 0.75
+    },
+    "vehicle": {
+     "damage": 0.75
+    }
+   },
+   "traits": [
+    "ignores_blockers",
+    "friendly_fire",
+    "attack_ground",
+    "targets_garrison",
+    "replaceable",
+    "reveals_on_fire"
+   ],
+   "aoe": {
+    "damage": {
+     "near": 1,
+     "mid": 0.64,
+     "far": 0.15
+    },
+    "distance_m": {
+     "near": 0.35,
+     "mid": 1.5,
+     "far": 3
+    },
+    "suppression": {
+     "near": 0,
+     "mid": 0,
+     "far": 0
+    },
+    "max_members": 4,
+    "friendly_fire": true
    },
    "use": {
     "by_ability": true

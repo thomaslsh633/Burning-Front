@@ -21,16 +21,11 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Riflemen Squad ✓ | `riflemen_us` | Base |
 | Artillery Observer Squad ✓ | `artillery_observers_us` | Doctrine |
 | Assault Engineer Squad ✓ | `assault_engineer_us` | Doctrine |
-| Brazilian Infantry ✓ | `brazilian_infantry_us` | Doctrine |
-| Brazilian Lieutenant Retinue ✓ | `brazilian_lieutenant_us` | Doctrine |
-| French Rifle Section ✓ | `french_infantry_us` | Doctrine |
 | — ✓ | `infantry_assault_bazooka_team_us` | Doctrine |
 | — ✓ | `infantry_assault_riflemen_us` | Doctrine |
 | Paratrooper Squad ✓ | `paratrooper_us` | Doctrine |
 | Pathfinder Squad ✓ | `pathfinder_us` | Doctrine |
 | Ranger Squad ✓ | `ranger_us` | Doctrine |
-| Resistance Fighter Squad ✓ | `resistance_fighters_battlegroup_partisans` | Doctrine |
-| Saboteur Squad ✓ | `saboteurs_battlegroup_partisan` | Doctrine |
 | SSB Sniper ✓ | `ssb_sniper_africa_us` | Doctrine |
 | SSF Commando Squad ✓ | `ssf_commandos_us` | Doctrine |
 | Major George Russo ✓ | `captain_torch` | Research |
@@ -69,7 +64,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M4(105) Sherman Bulldozer ✓ | `sherman_bulldozer_us` | Base |
 | M4A1 Sherman Medium Tank ✓ | `sherman_us` | Base |
 | M1 Anti-tank Gun Team ✓ | `at_gun_57mm_paradrop_us` | Doctrine |
-| Char B1 Heavy Tank ✓ | `char_b1_us` | Doctrine |
 | Priest Kangaroo Carrier ✓ | `priest_kangaroo_us` | Doctrine |
 | M7 Priest SPG ✓ | `priest_us` | Doctrine |
 | M8 Scott SPG ✓ | `scott_us` | Doctrine |
@@ -105,8 +99,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 
 | Unit | Id | Unlock |
 | --- | --- | --- |
-| Fallschirmjäger Squad ✓ | `fallschirmjagers_ger` | Base |
-| Fallschirmpioneer Squad ✓ | `fallschirmpioneers_ger` | Base |
 | Grenadier Squad ✓ | `grenadier_ger` | Base |
 | MG 42 Machine Gun Team ✓ | `hmg_mg42_ger` | Base |
 | GrW 34 Mortar Team ✓ | `mortar_81mm_ger` | Base |
@@ -114,6 +106,8 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Grenadier Squad ✓ | `assault_grenadier_ger` | Doctrine |
 | Artillery Officer ✓ | `coastal_officer_ger` | Doctrine |
 | Coastal Reserves Squad ✓ | `coastal_reserves_ger` | Doctrine |
+| Fallschirmjäger Squad ✓ | `fallschirmjagers_ger` | Doctrine |
+| Fallschirmpioneer Squad ✓ | `fallschirmpioneers_ger` | Doctrine |
 | Guastatori Squad ✓ | `guastatori_ger` | Doctrine |
 | Sturmpioneer Squad ✓ | `sturmpioneer_ger` | Doctrine |
 
@@ -208,7 +202,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | StuG III D Assault Gun ✓ | `stug_iii_d_ak` | Base |
 | 2.5-tonne Medical Truck ✓ | `truck_2_5_medical_ak` | Base |
 | Goliath Demolition Vehicle ✓ | `goliath_ak` | Doctrine |
-| — ✓ | `panzer_ii_command_ak` | Doctrine |
 
 ### T3A — `heavy_weapon_kompanie_ak`
 
@@ -304,9 +297,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Churchill Crocodile Heavy Tank ✓ | `churchill_crocodile_africa_uk` | Doctrine |
 | — ✓ | `churchill_na75_75mm_africa_uk` | Doctrine |
 | Crusader AA Medium Tank ✓ | `crusader_aa_africa_uk` | Doctrine |
-| 221 Scout Car ✓ | `royal_engineers_armored_car_ger` | Doctrine |
-| Tiger Heavy Tank ✓ | `royal_engineers_tiger_ger` | Doctrine |
-| Wirbelwind Flakpanzer ✓ | `royal_engineers_wirbelwind_ger` | Doctrine |
 | Sherman VC Firefly Tank Destroyer ✓ | `sherman_firefly_africa_uk` | Doctrine |
 | — ✓ | `command_churchill_africa_uk` | Research |
 

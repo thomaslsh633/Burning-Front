@@ -1,4 +1,18 @@
 {
+ "weapon": {
+  "lmg_m24_29_chatellerault_us": {
+   "name": "weapon.lmg_m24_29_chatellerault_us.name",
+   "sound": {
+    "fire": "lmg"
+   }
+  },
+  "grenade_assault_f1_french_us": {
+   "name": "weapon.grenade_assault_f1_french_us.name",
+   "sound": {
+    "fire": "grenade"
+   }
+  }
+ },
  "ebps": {
   "rifleman_squad_leader_us": {
    "name": "entity.rifleman_squad_leader_us.name",

@@ -18,12 +18,6 @@
     "fire": "rifle"
    }
   },
-  "grease_gun_assault_engineer_us": {
-   "name": "weapon.grease_gun_assault_engineer_us.name",
-   "sound": {
-    "fire": "smg"
-   }
-  },
   "flamethrower_engineer_us": {
    "name": "weapon.flamethrower_engineer_us.name",
    "sound": {
@@ -66,18 +60,6 @@
     "fire": "lmg"
    }
   },
-  "lmg_m24_29_chatellerault_us": {
-   "name": "weapon.lmg_m24_29_chatellerault_us.name",
-   "sound": {
-    "fire": "lmg"
-   }
-  },
-  "m1919a6_old_guard_us": {
-   "name": "weapon.m1919a6_old_guard_us.name",
-   "sound": {
-    "fire": "lmg"
-   }
-  },
   "thompson_riflemen_leader_us": {
    "name": "weapon.thompson_riflemen_leader_us.name",
    "sound": {
@@ -86,6 +68,12 @@
   },
   "bar_riflemen_us": {
    "name": "weapon.bar_riflemen_us.name",
+   "sound": {
+    "fire": "lmg"
+   }
+  },
+  "m1919a6_old_guard_us": {
+   "name": "weapon.m1919a6_old_guard_us.name",
    "sound": {
     "fire": "lmg"
    }
@@ -188,12 +176,6 @@
   },
   "satchel_anti_tank_bazooka_team_us": {
    "name": "weapon.satchel_anti_tank_bazooka_team_us.name",
-   "sound": {
-    "fire": "grenade"
-   }
-  },
-  "grenade_assault_f1_french_us": {
-   "name": "weapon.grenade_assault_f1_french_us.name",
    "sound": {
     "fire": "grenade"
    }

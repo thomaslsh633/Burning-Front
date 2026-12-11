@@ -1,15 +1,15 @@
 {
- "rifle": {
-  "mas_36_rifle_us": {
-   "coh3_ref": "weapon/american/small_arms/single_fire/rifle/mas_36_rifle_us",
-   "class": "rifle",
+ "light_machine_gun": {
+  "lmg_m24_29_chatellerault_us": {
+   "coh3_ref": "weapon/american/small_arms/machine_gun/light_machine_gun/lmg_m24_29_chatellerault_us",
+   "class": "lmg",
    "fire_rule": "volley",
-   "damage": 15,
+   "damage": 4,
    "damage_type": "True Damage",
    "penetration": {
-    "near": 2,
-    "mid": 1,
-    "far": 1
+    "near": 3,
+    "mid": 2,
+    "far": 2
    },
    "traits": [
     "replaceable",
@@ -19,25 +19,25 @@
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.63,
-     "mid": 0.6,
-     "far": 0.57
+     "near": 0.56,
+     "mid": 0.53,
+     "far": 0.48
     },
     "range_hex": {
      "min": 0,
      "max": 6
     },
     "shots_per_turn": {
-     "near": 6,
-     "mid": 6,
-     "far": 5
+     "near": 18,
+     "mid": 19,
+     "far": 16
     },
     "damage_per_shot": {
-     "near": 6,
-     "mid": 6,
-     "far": 6
+     "near": 4,
+     "mid": 4,
+     "far": 4
     },
-    "shot_multiplier": 2.5,
+    "shot_multiplier": 0.88,
     "arc_deg": 180,
     "vs_cover": {
      "light": {
@@ -78,16 +78,16 @@
    },
    "moving": {
     "can_fire": true,
-    "accuracy": 0.5
+    "accuracy": 0.75
    }
   }
  },
  "grenade": {
-  "grenade_f1_french_us": {
-   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_f1_french_us",
+  "grenade_assault_f1_french_us": {
+   "coh3_ref": "weapon/american/explosive_weapon/grenade/grenade_assault_f1_french_us",
    "class": "grenade",
    "fire_rule": "per_use",
-   "damage": 160,
+   "damage": 87,
    "damage_type": "explosive",
    "penetration": {
     "near": 25,
@@ -116,21 +116,28 @@
    "aoe": {
     "damage": {
      "near": 1,
-     "mid": 0.64,
-     "far": 0.15
+     "mid": 0.6,
+     "far": 0.3
     },
     "distance_m": {
-     "near": 0.35,
+     "near": 0.5,
      "mid": 1.5,
-     "far": 3
+     "far": 4.5
     },
     "suppression": {
      "near": 0,
      "mid": 0,
      "far": 0
     },
-    "max_members": 4,
+    "max_members": 3,
     "friendly_fire": true
+   },
+   "scatter": {
+    "angle_deg": 20,
+    "distance_ratio": 1,
+    "distance_max_m": 5,
+    "fow_angle": 1.5,
+    "fow_distance": 1.5
    },
    "use": {
     "by_ability": true

@@ -1,4 +1,21 @@
 {
+ "weapon": {
+  "20mm_flakvierling_wirbelwind_ger": {
+   "name": "weapon.20mm_flakvierling_wirbelwind_ger.name",
+   "sound": {
+    "fire": "cannon_burst"
+   }
+  }
+ },
+ "ebps": {
+  "wirbelwind_ger": {
+   "name": "entity.wirbelwind_ger.name",
+   "model": {
+    "id": "wirbelwind_ger",
+    "anim_class": "tank_medium"
+   }
+  }
+ },
  "sbps": {
   "wirbelwind_ger": {
    "name": "unit.wirbelwind_ger.name",

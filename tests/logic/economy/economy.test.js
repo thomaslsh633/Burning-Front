@@ -90,7 +90,9 @@ test('a destroyed HQ pays no base income and produces nothing; a destroyed produ
 test('paradrop: a squad CoH3 flies in lands on any free hex the unit can stand on', () => {
   const map = { ...MAP, production: [...MAP.production, { id: 'rt1', type: 't1', team: 'red', hexes: ['9,1'] }] };
   const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 2) }], map);
-  const s = { ...state, match: { ...state.match, side: 'red' } };
+  const s0 = { ...state, match: { ...state.match, side: 'red' } };
+  assert.ok(!economy.offers(s0, data, 'rt1').includes('fallschirmjagers_ger'), 'Luftwaffe doctrine unit');
+  const s = economy.chooseDoctrine(s0, { side: 'red', doctrine: 'luftwaffe' }, data).state;
   assert.ok(economy.offers(s, data, 'rt1').includes('fallschirmjagers_ger'));
   const cmd = hex => ({ side: 'red', building: 'rt1', sbps: 'fallschirmjagers_ger', hex });
   assert.equal(economy.validateProduce(s, cmd(H(2, 7)), data), null, 'far from the building');

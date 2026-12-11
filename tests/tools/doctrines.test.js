@@ -15,3 +15,12 @@ test('buildDoctrines: the unlocking battlegroup from CoH3 requirements first, th
   assert.deepEqual(unplaced, { american: ['mystery_us'] });
   assert.deepEqual(buildDoctrines(readRace, prod, [], { ...hand, assign: { easy8_us: 'airborne' } }, gate).factions.american.airborne.units, ['easy8_us', 'pathfinder_us'], 'assign wins');
 });
+
+test('buildDoctrines merge: offered doctrines take their CoH3 battlegroups together; others drop, their units unplaced', () => {
+  const gate = id => (id === 'easy8_us' ? { unlock: 'doctrine', battlegroups: ['armored'] } : null);
+  const merged = buildDoctrines(readRace, prod, [], { ...hand, merge: { american: { mechanized: ['armored'] } } }, gate);
+  assert.deepEqual(merged.factions.american, { mechanized: { units: ['easy8_us'], upgrades: ['tank_unlock_us'] } });
+  assert.deepEqual(merged.unplaced, { american: ['pathfinder_us', 'mystery_us'] });
+  const both = buildDoctrines(readRace, prod, [], { ...hand, merge: { american: { all: ['armored', 'airborne'] } } }, gate);
+  assert.deepEqual(both.factions.american.all, { units: ['easy8_us', 'pathfinder_us'], upgrades: ['pathfinder_drop_us', 'tank_unlock_us'] });
+});

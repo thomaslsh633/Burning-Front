@@ -1,4 +1,13 @@
 {
+ "ebps": {
+  "tiger_ger": {
+   "name": "entity.tiger_ger.name",
+   "model": {
+    "id": "tiger_ger",
+    "anim_class": "tank_medium"
+   }
+  }
+ },
  "sbps": {
   "tiger_ger": {
    "name": "unit.tiger_ger.name",

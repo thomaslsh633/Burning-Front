@@ -30,16 +30,11 @@
           "doctrine": [
             "artillery_observers_us",
             "assault_engineer_us",
-            "brazilian_infantry_us",
-            "brazilian_lieutenant_us",
-            "french_infantry_us",
             "infantry_assault_bazooka_team_us",
             "infantry_assault_riflemen_us",
             "paratrooper_us",
             "pathfinder_us",
             "ranger_us",
-            "resistance_fighters_battlegroup_partisans",
-            "saboteurs_battlegroup_partisan",
             "ssb_sniper_africa_us",
             "ssf_commandos_us"
           ],
@@ -108,7 +103,6 @@
           ],
           "doctrine": [
             "at_gun_57mm_paradrop_us",
-            "char_b1_us",
             "priest_kangaroo_us",
             "priest_us",
             "scott_us",
@@ -150,8 +144,6 @@
         "infanterie_kompanie_ger": {
           "slot": "t1",
           "base": [
-            "fallschirmjagers_ger",
-            "fallschirmpioneers_ger",
             "grenadier_ger",
             "hmg_mg42_ger",
             "mortar_81mm_ger",
@@ -161,6 +153,8 @@
             "assault_grenadier_ger",
             "coastal_officer_ger",
             "coastal_reserves_ger",
+            "fallschirmjagers_ger",
+            "fallschirmpioneers_ger",
             "guastatori_ger",
             "sturmpioneer_ger"
           ],
@@ -307,8 +301,7 @@
             "truck_2_5_medical_ak"
           ],
           "doctrine": [
-            "goliath_ak",
-            "panzer_ii_command_ak"
+            "goliath_ak"
           ],
           "research": [],
           "build": {
@@ -479,9 +472,6 @@
             "churchill_crocodile_africa_uk",
             "churchill_na75_75mm_africa_uk",
             "crusader_aa_africa_uk",
-            "royal_engineers_armored_car_ger",
-            "royal_engineers_tiger_ger",
-            "royal_engineers_wirbelwind_ger",
             "sherman_firefly_africa_uk"
           ],
           "research": [
@@ -507,7 +497,9 @@
     "halftrack_towed_88mm_ak": "heavy_weapon_kompanie_ak"
   },
   "unlock": {
-    "at_gun_2pdr_uk": "base"
+    "at_gun_2pdr_uk": "base",
+    "fallschirmjagers_ger": "doctrine",
+    "fallschirmpioneers_ger": "doctrine"
   },
   "slot_fallback": {
     "t2": [

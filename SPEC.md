@@ -434,8 +434,17 @@ Confirmed 2026-11-25 (rewrite):
   weapon kits require (CoH3 cost and time, e.g. US Riflemen grenades 100 MP / 10 fuel, 3 turns), and the building's research
   units (half the unit's price, 2 turns; data/balance/economy.json). A researched unit is produced there and opens the
   conversions to it.
-- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): the CoH3 battlegroups of the
-  faction. A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
+- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): five per faction (2026-12-11, user:
+  fewer choices), each made of one or more CoH3 battlegroups (`merge`), one theme each — infantry, mechanized, airborne,
+  anchor (holds a line: anti-tank, artillery, defences), roamer (mobile flanking and raids), special operations:
+  US Infantry, Airborne, Mechanized (Armored + the Priests), Heavy Weapons, Special Operations; Wehrmacht Mechanized
+  (+ Breakthrough), Blocking Force (+ Defense), Coastal (+ Last Stand), Luftwaffe (+ Fallschirmjäger and
+  Fallschirmpioniere, no longer base), Siege (Siegebreakers + Terror); Afrikakorps Armoured (Armored Support + Elite Forces
+  + Panzerjäger Kommand), Italian Combined Arms (+ the L6/40s), Italian Infantry (+ Kriegsmarine), Italian Airborne,
+  Subterfuge; British Armoured (+ Royal Engineers, without the captured German vehicles), Canadian Shock (+ Canadian
+  Vanguard), Commonwealth Defence (Australian Defense + Indian Artillery), Polish Cavalry, Special Services (+ Air and Sea).
+  The US French, Brazilian and Partisans battlegroups are gone with their squads (abilities they gated, e.g. the Priest
+  airburst barrage, stay locked). A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
   tier building), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. No command
   points and no battlegroup tree: the whole battlegroup opens (recommended values). A unit CoH3 names in two battlegroups
   comes with either; a squad's production requirement names its battlegroup first, then the battlegroup whose

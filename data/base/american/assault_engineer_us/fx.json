@@ -1,4 +1,12 @@
 {
+ "weapon": {
+  "grease_gun_assault_engineer_us": {
+   "name": "weapon.grease_gun_assault_engineer_us.name",
+   "sound": {
+    "fire": "smg"
+   }
+  }
+ },
  "ebps": {
   "assault_engineer_us": {
    "name": "entity.assault_engineer_us.name",

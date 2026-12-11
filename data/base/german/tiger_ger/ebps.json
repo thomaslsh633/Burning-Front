@@ -1,24 +1,24 @@
 {
  "vehicles": {
-  "char_b1_us": {
-   "coh3_ref": "ebps/races/american/vehicles/char_b1_us",
+  "tiger_ger": {
+   "coh3_ref": "ebps/races/german/vehicles/tiger_ger",
    "tags": [
     "vehicle",
     "cover_object",
-    "rideable_tank",
     "vehicle_treaded",
+    "rideable_tank",
+    "tiger_tank",
     "allow_track_damage_when_immobilized",
-    "allow_turret_off",
     "allow_brew_up",
-    "heavy_armor",
-    "french"
+    "allow_turret_off",
+    "offmap_and_artillery_resistance"
    ],
-   "hp": 1080,
-   "target_size": 24,
+   "hp": 1200,
+   "target_size": 26,
    "armor": {
-    "front": 300,
-    "side": 225,
-    "rear": 100
+    "front": 380,
+    "side": 210,
+    "rear": 80
    },
    "directional_damage": {
     "front": 1,
@@ -32,8 +32,8 @@
     "true": 1
    },
    "cost": {
-    "manpower": 400,
-    "fuel": 110
+    "manpower": 720,
+    "fuel": 200
    },
    "traits": [
     "repairable"
@@ -48,23 +48,38 @@
    },
    "weapons": [
     {
-     "weapon": "75mm_char_b1_howitzer_us",
+     "weapon": "88mm_tiger_ger",
      "mount": "turret",
      "slot": "main"
     },
     {
-     "weapon": "47mm_char_b1_us",
+     "weapon": "mg34_coaxial_tiger_i_ger",
      "mount": "turret",
      "slot": "secondary"
     },
     {
-     "weapon": "mac_1931_coaxial_char_b1_us",
+     "weapon": "mg34_hull_tiger_i_ger",
+     "mount": "hull",
+     "slot": "secondary"
+    },
+    {
+     "weapon": "tank_smoke_ak",
+     "mount": "turret",
+     "slot": "accessory"
+    },
+    {
+     "weapon": "mg42_panzer_iv_ger",
      "mount": "turret",
      "slot": "secondary"
     }
    ],
+   "stealth": {
+    "detected_hex": 2,
+    "first_strike_shots": 1,
+    "recloak_turns": 1
+   },
    "wreck": {
-    "entity": "char_b1_wreck_us",
+    "entity": "tiger_wreck_ger",
     "cover": "heavy",
     "blocks_vehicles": true
    }

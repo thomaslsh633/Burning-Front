@@ -1,10 +1,11 @@
 {
-  "about": "data/rules/doctrines.json: doctrines = CoH3 battlegroups. factions is written by node tools/coh3/doctrines.js; aliases and assign are hand-edited.",
+  "about": "data/rules/doctrines.json: doctrines = CoH3 battlegroups. factions is written by node tools/coh3/doctrines.js; aliases, assign and merge are hand-edited.",
   "type": "object",
   "properties": {
     "about": { "type": "string" },
     "aliases": { "type": "object", "additionalProperties": { "$ref": "types.schema.json#/$defs/Id" } },
     "assign": { "type": "object", "additionalProperties": { "$ref": "types.schema.json#/$defs/Id" } },
+    "merge": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "array", "minItems": 1, "items": { "$ref": "types.schema.json#/$defs/Id" } } } },
     "factions": {
       "type": "object",
       "additionalProperties": {

@@ -1,5 +1,5 @@
 {
-  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited.",
+  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited. `merge` (hand, 2026-12-11, user): five doctrines per faction, each one or more CoH3 battlegroups taken together (themes: infantry, mechanized, airborne, anchor — holds a line: anti-tank, artillery, defences —, roamer — mobile flanking and raids —, special operations); the other CoH3 battlegroups (US French, Brazilian, Partisans) are dropped with their units (roster.json cut).",
   "aliases": {
     "siege": "siegebreakers",
     "heavy_weapons": "special_weapons",
@@ -10,138 +10,107 @@
   },
   "assign": {
     "ssb_sniper_africa_us": "special_operations",
-    "stuart_blade_us": "armored",
     "guastatori_ger": "breakthrough",
     "jagdpanzer_iv_sdkfz_162_ger": "blocking_force",
-    "wespe_ger": "mechanized"
+    "wespe_ger": "mechanized",
+    "priest_us": "armored",
+    "priest_kangaroo_us": "armored",
+    "paratrooper_us": "airborne",
+    "assault_grenadier_ger": "mechanized",
+    "fallschirmjagers_ger": "luftwaffe",
+    "fallschirmpioneers_ger": "luftwaffe",
+    "l6_40_ak": "italian_combined_arms",
+    "l6_40_flame_ak": "italian_combined_arms",
+    "churchill_crocodile_africa_uk": "british_armored"
+  },
+  "merge": {
+    "american": {
+      "infantry": [
+        "infantry"
+      ],
+      "airborne": [
+        "airborne"
+      ],
+      "mechanized": [
+        "armored"
+      ],
+      "heavy_weapons": [
+        "special_weapons"
+      ],
+      "special_operations": [
+        "special_operations"
+      ]
+    },
+    "german": {
+      "mechanized": [
+        "mechanized",
+        "breakthrough"
+      ],
+      "blocking_force": [
+        "blocking_force",
+        "defense"
+      ],
+      "coastal": [
+        "coastal",
+        "last_stand"
+      ],
+      "luftwaffe": [
+        "luftwaffe"
+      ],
+      "siege": [
+        "siegebreakers",
+        "terror"
+      ]
+    },
+    "afrika_korps": {
+      "armoured": [
+        "armored_support",
+        "elite_forces",
+        "panzerjager_kommand"
+      ],
+      "italian_combined_arms": [
+        "italian_combined_arms"
+      ],
+      "italian_infantry": [
+        "italian_infantry",
+        "kriegsmarine"
+      ],
+      "italian_airborne": [
+        "italian_airborne"
+      ],
+      "subterfuge": [
+        "subterfuge"
+      ]
+    },
+    "british": {
+      "armoured": [
+        "british_armored",
+        "royal_engineers"
+      ],
+      "canadian_shock": [
+        "canadian_shock",
+        "british_canadian_vanguard"
+      ],
+      "commonwealth_defence": [
+        "australian_defense",
+        "indian_artillery"
+      ],
+      "polish_cavalry": [
+        "polish_cavalry"
+      ],
+      "special_services": [
+        "special_services",
+        "british_air_and_sea"
+      ]
+    }
   },
   "factions": {
     "american": {
-      "airborne": {
-        "units": [
-          "at_gun_57mm_paradrop_us",
-          "hmg_30cal_paradrop_us",
-          "paratrooper_us",
-          "pathfinder_us"
-        ],
-        "upgrades": [
-          "airborne",
-          "airborne_left_1a_smoke_us",
-          "airborne_left_1b_recon_loiter_us",
-          "airborne_left_2a_supply_drop_us",
-          "airborne_left_2b_air_dropped_reinforcement_us",
-          "airborne_left_3a_rocket_strike_us",
-          "airborne_left_3b_carpet_bombing_run_us",
-          "airborne_right_1a_pathfinders_us",
-          "airborne_right_1b_paradrop_hmg_us",
-          "airborne_right_2_paratrooper_us",
-          "airborne_right_3_paradrop_at_gun_us"
-        ]
-      },
-      "armored": {
-        "units": [
-          "assault_engineer_us",
-          "scott_us",
-          "sherman_easy_8_us"
-        ],
-        "upgrades": [
-          "armored",
-          "armored_field_repairs_buff_us",
-          "armored_left_1a_assault_engineers_us",
-          "armored_left_1b_veteran_crews_us",
-          "armored_left_2a_field_repairs",
-          "armored_left_2b_recovery_vehicle_us",
-          "armored_left_3_war_machine_us",
-          "armored_right_1a_fast_deploy_us",
-          "armored_right_1b_strength_in_steel_us",
-          "armored_right_2a_scott_us",
-          "armored_right_2b_seek_and_destroy",
-          "armored_right_3_sherman_easy_8_production_unlock_us",
-          "armored_right_3_sherman_easy_8_us",
-          "armored_vs_hellcat"
-        ]
-      },
-      "brazilian": {
-        "units": [
-          "brazilian_infantry_us",
-          "brazilian_lieutenant_us",
-          "french_infantry_us",
-          "priest_kangaroo_us",
-          "priest_us"
-        ],
-        "upgrades": [
-          "brazilian_counterbattery_buff_us",
-          "brazilian_counterbattery_triggered_us",
-          "brazilian_fire_support_grant_vet_us",
-          "brazilian_fire_support_us",
-          "brazilian_goons_and_deuces_conversions_us",
-          "brazilian_goons_and_deuces_us",
-          "brazilian_grenade_launchers_active_us",
-          "brazilian_grenade_launchers_buff_us",
-          "brazilian_hulldown_buff_kangaroo_us",
-          "brazilian_kangaroo_callin_us",
-          "brazilian_kangaroo_munitions_platform_buff_us",
-          "brazilian_lieutenant_retinue_callin_us",
-          "brazilian_lieutenant_weapon_requisition_bazooka_buff_us",
-          "brazilian_lieutenant_weapon_requisition_flamethrower_buff_us",
-          "brazilian_lieutenant_weapon_requisition_m1919_buff_us",
-          "brazilian_lieutentant_leadership_buff_us",
-          "brazilian_priest_spg_callin_us",
-          "brazilian_rifle_squad_callin_us",
-          "brazilian_stalwart_defense_us",
-          "brazilian_stalwart_defenses_hold_buff_us",
-          "brazilian_stalwart_defenses_self_buff_us",
-          "brazilian_supercharged_counterbattery_us",
-          "brazilian_us",
-          "brazilian_victor_target_buff_us",
-          "brazilian_victor_target_squad_us",
-          "brazilian_victor_target_us",
-          "brazilian_walked_barrage_us"
-        ]
-      },
-      "french": {
-        "units": [
-          "char_b1_us",
-          "french_infantry_us"
-        ],
-        "upgrades": [
-          "french_advanced_tourelles_us",
-          "french_boundary_lockdown_aura_buff_us",
-          "french_boundary_lockdown_territory_designated_us",
-          "french_boundary_lockdown_us",
-          "french_buff_defiance_us",
-          "french_buff_elan_cooldown_us",
-          "french_buff_elan_core_us",
-          "french_buff_elan_double_us",
-          "french_buff_elan_us",
-          "french_buff_red_zone_designation_us",
-          "french_buff_reposition_sprint_us",
-          "french_buff_stabilized_shooting_us",
-          "french_buff_tourelle_maginot_line_us",
-          "french_capture_debuff_defiance_us",
-          "french_char_b1_rupture_round_debuff_us",
-          "french_char_b1_us",
-          "french_defiance_us",
-          "french_infantry_callin_us",
-          "french_maginot_line_us",
-          "french_new_blood_us",
-          "french_old_guard_us",
-          "french_railway_artillery_us",
-          "french_red_zone_us",
-          "french_stabilized_shooting_completed_us",
-          "french_stabilized_shooting_us",
-          "french_tourelle_defensive_artillery_active_us",
-          "french_tourelle_defensive_artillery_cooldown_us",
-          "french_tourelle_one_upgrade_point_us",
-          "french_us"
-        ]
-      },
       "infantry": {
         "units": [
           "artillery_observers_us",
           "infantry_assault_bazooka_team_us",
           "infantry_assault_riflemen_us",
-          "paratrooper_us",
           "ranger_us"
         ],
         "upgrades": [
@@ -174,37 +143,74 @@
           "infantry_right_3b_auto_fire_howitzer_us"
         ]
       },
-      "partisans": {
+      "airborne": {
         "units": [
-          "resistance_fighters_battlegroup_partisans",
-          "saboteurs_battlegroup_partisan"
+          "at_gun_57mm_paradrop_us",
+          "hmg_30cal_paradrop_us",
+          "paratrooper_us",
+          "pathfinder_us"
         ],
         "upgrades": [
-          "partisan_tunnel_network_cooldown",
-          "partisan_tunnel_network_cooldown_entity",
-          "partisan_tunnel_network_disabled",
-          "partisan_tunnel_network_disabled_entity",
-          "partisan_tunnel_network_ready",
-          "partisan_tunnel_network_ready_entity",
-          "partisans_buff_deco_false_orders_us",
-          "partisans_buff_garrison_us",
-          "partisans_buff_medical_supplies_us",
-          "partisans_debuff_false_orders_us",
-          "partisans_dummy_buff_garrison_deco_us",
-          "partisans_duration_buff_garrison_us",
-          "partisans_false_orders_us",
-          "partisans_forward_headquarters_active_us",
-          "partisans_forward_headquarters_us",
-          "partisans_medical_caches_us",
-          "partisans_oss_coordination_us",
-          "partisans_resistance_fighters_us",
-          "partisans_saboteur_infiltration_us",
-          "partisans_smuggling_routes_us",
-          "partisans_spy_network_us",
-          "partisans_tunnel_is_smuggling_us",
-          "partisans_tunnel_network_us",
-          "partisans_underground_detonation_us",
-          "partisans_us"
+          "airborne",
+          "airborne_left_1a_smoke_us",
+          "airborne_left_1b_recon_loiter_us",
+          "airborne_left_2a_supply_drop_us",
+          "airborne_left_2b_air_dropped_reinforcement_us",
+          "airborne_left_3a_rocket_strike_us",
+          "airborne_left_3b_carpet_bombing_run_us",
+          "airborne_right_1a_pathfinders_us",
+          "airborne_right_1b_paradrop_hmg_us",
+          "airborne_right_2_paratrooper_us",
+          "airborne_right_3_paradrop_at_gun_us"
+        ]
+      },
+      "mechanized": {
+        "units": [
+          "assault_engineer_us",
+          "priest_kangaroo_us",
+          "priest_us",
+          "scott_us",
+          "sherman_easy_8_us"
+        ],
+        "upgrades": [
+          "armored",
+          "armored_field_repairs_buff_us",
+          "armored_left_1a_assault_engineers_us",
+          "armored_left_1b_veteran_crews_us",
+          "armored_left_2a_field_repairs",
+          "armored_left_2b_recovery_vehicle_us",
+          "armored_left_3_war_machine_us",
+          "armored_right_1a_fast_deploy_us",
+          "armored_right_1b_strength_in_steel_us",
+          "armored_right_2a_scott_us",
+          "armored_right_2b_seek_and_destroy",
+          "armored_right_3_sherman_easy_8_production_unlock_us",
+          "armored_right_3_sherman_easy_8_us",
+          "armored_vs_hellcat"
+        ]
+      },
+      "heavy_weapons": {
+        "units": [
+          "halftrack_assault_us"
+        ],
+        "upgrades": [
+          "special_weapons_240mm_heavy_barrage_us",
+          "special_weapons_50cal_mg_us",
+          "special_weapons_assault_halftrack_m3_us",
+          "special_weapons_at_gun_3in_m5_us",
+          "special_weapons_bolstered_fire_teams_us",
+          "special_weapons_buff_bolstered_fire_teams_loadout_us",
+          "special_weapons_buff_gallant_stand_us",
+          "special_weapons_buff_strongpoint_aura_target_us",
+          "special_weapons_debuff_strongpoint_caster_us",
+          "special_weapons_exchangeable_parts_done_conversion",
+          "special_weapons_exchangeable_parts_trigger_displayed",
+          "special_weapons_exchangeable_parts_us",
+          "special_weapons_gallant_stand_us",
+          "special_weapons_pershing_us",
+          "special_weapons_rapid_reposition_us",
+          "special_weapons_strongpoint_us",
+          "special_weapons_us"
         ]
       },
       "special_operations": {
@@ -230,36 +236,51 @@
           "special_operations_sherman_whizbang_production_unlock_us",
           "special_operations_us"
         ]
-      },
-      "special_weapons": {
-        "units": [
-          "halftrack_assault_us"
-        ],
-        "upgrades": [
-          "special_weapons_240mm_heavy_barrage_us",
-          "special_weapons_50cal_mg_us",
-          "special_weapons_assault_halftrack_m3_us",
-          "special_weapons_at_gun_3in_m5_us",
-          "special_weapons_bolstered_fire_teams_us",
-          "special_weapons_buff_bolstered_fire_teams_loadout_us",
-          "special_weapons_buff_gallant_stand_us",
-          "special_weapons_buff_strongpoint_aura_target_us",
-          "special_weapons_debuff_strongpoint_caster_us",
-          "special_weapons_exchangeable_parts_done_conversion",
-          "special_weapons_exchangeable_parts_trigger_displayed",
-          "special_weapons_exchangeable_parts_us",
-          "special_weapons_gallant_stand_us",
-          "special_weapons_pershing_us",
-          "special_weapons_rapid_reposition_us",
-          "special_weapons_strongpoint_us",
-          "special_weapons_us"
-        ]
       }
     },
     "german": {
-      "blocking_force": {
+      "mechanized": {
         "units": [
           "assault_grenadier_ger",
+          "guastatori_ger",
+          "panther_ger",
+          "panzer_iv_cmd_ger",
+          "truck_2_5_cargo_ger",
+          "truck_2_5_ger",
+          "wespe_ger"
+        ],
+        "upgrades": [
+          "breakthrough",
+          "breakthrough_blitzkrieg_buff_ger",
+          "breakthrough_left_1a_rapid_production_ger",
+          "breakthrough_left_1b_truck_2_5_ger",
+          "breakthrough_left_2a_blitzkrieg_ger",
+          "breakthrough_left_2b_panzer_iv_cmd_ger",
+          "breakthrough_left_3_tiger_ger",
+          "breakthrough_right_1_assault_grenadiers_ger",
+          "breakthrough_right_2a_breakthrough_ger",
+          "breakthrough_right_2b_smoke_bombing_run_ger",
+          "breakthrough_right_3a_assault_group_ger",
+          "breakthrough_right_3b_incendiary_bombing_run_ger",
+          "critical_repair_mechanized_ger",
+          "mechanized",
+          "mechanized_left_1a_raid_package",
+          "mechanized_left_2a_stug_assault_group",
+          "mechanized_left_2b_8_rad",
+          "mechanized_left_3_panther",
+          "mechanized_left_panther_production_unlock_ger",
+          "mechanized_right_1a_fuel_siphon",
+          "mechanized_right_1a_mobile_repair_ger",
+          "mechanized_right_1b_smoke_canisters",
+          "mechanized_right_1b_spotting_scopes",
+          "mechanized_right_2a_mechanized_assault",
+          "mechanized_right_2b_encirclement_barrage",
+          "mechanized_right_3a_stosstruppen_package",
+          "mechanized_right_3b_wespe"
+        ]
+      },
+      "blocking_force": {
+        "units": [
           "hummel_ger",
           "jagdpanzer_iv_sdkfz_162_ger",
           "nashorn_ger",
@@ -269,6 +290,7 @@
           "truck_2_5_logistics_ger"
         ],
         "upgrades": [
+          "active_defensive_artillery",
           "blocking_force_2_5_fuel_truck_callin_ger",
           "blocking_force_2_5_fuel_truck_engine_tuning_buff_ger",
           "blocking_force_2_5_fuel_truck_field_repairs_buff_ger",
@@ -290,63 +312,7 @@
           "blocking_force_pre_registered_artillery_ger",
           "blocking_force_team_weapon_bolster_buff_ger",
           "blocking_force_territory_state_incursion_response_ger",
-          "blocking_force_weapon_delivery_ger"
-        ]
-      },
-      "breakthrough": {
-        "units": [
-          "assault_grenadier_ger",
-          "guastatori_ger",
-          "panzer_iv_cmd_ger",
-          "truck_2_5_cargo_ger",
-          "truck_2_5_ger"
-        ],
-        "upgrades": [
-          "breakthrough",
-          "breakthrough_blitzkrieg_buff_ger",
-          "breakthrough_left_1a_rapid_production_ger",
-          "breakthrough_left_1b_truck_2_5_ger",
-          "breakthrough_left_2a_blitzkrieg_ger",
-          "breakthrough_left_2b_panzer_iv_cmd_ger",
-          "breakthrough_left_3_tiger_ger",
-          "breakthrough_right_1_assault_grenadiers_ger",
-          "breakthrough_right_2a_breakthrough_ger",
-          "breakthrough_right_2b_smoke_bombing_run_ger",
-          "breakthrough_right_3a_assault_group_ger",
-          "breakthrough_right_3b_incendiary_bombing_run_ger"
-        ]
-      },
-      "coastal": {
-        "units": [
-          "coastal_officer_ger",
-          "coastal_reserves_ger",
-          "stug_iii_d_ger"
-        ],
-        "upgrades": [
-          "coastal_artillery_officer_ger",
-          "coastal_bulwark_ger",
-          "coastal_bunker_supplies",
-          "coastal_call_the_reserves_ger",
-          "coastal_early_warning_ger",
-          "coastal_early_warning_upgrade_ger",
-          "coastal_ger",
-          "coastal_left_1_coastal_reserves_ger",
-          "coastal_left_3b_semonvente7518",
-          "coastal_obice_ger",
-          "coastal_right_1a_withdraw_ger",
-          "coastal_right_1b_artillery_flares_ger",
-          "coastal_right_2a_man_the_defenses_ger",
-          "coastal_right_2b_sector_artillery_ger",
-          "coastal_right_3a_emergency_supplies_ger",
-          "coastal_right_3a_rapid_fortification_ger",
-          "coastal_right_3b_coastal_batteries_ger",
-          "coastal_support_bunkers_ger"
-        ]
-      },
-      "defense": {
-        "units": [],
-        "upgrades": [
-          "active_defensive_artillery",
+          "blocking_force_weapon_delivery_ger",
           "cut_defense_right_1a_teller_mines_ger",
           "cut_defense_right_2b_l640_flame_tank_ger",
           "defense_ger",
@@ -366,14 +332,35 @@
           "defense_right_3_nashorn_tank_destroyer_ger"
         ]
       },
-      "last_stand": {
+      "coastal": {
         "units": [
           "borgward_iv_ger",
+          "coastal_officer_ger",
+          "coastal_reserves_ger",
+          "stug_iii_d_ger",
           "sturmpioneer_ger"
         ],
         "upgrades": [
           "buff_last_stand_final_battle_ger",
           "buff_scavenge_ger",
+          "coastal_artillery_officer_ger",
+          "coastal_bulwark_ger",
+          "coastal_bunker_supplies",
+          "coastal_call_the_reserves_ger",
+          "coastal_early_warning_ger",
+          "coastal_early_warning_upgrade_ger",
+          "coastal_ger",
+          "coastal_left_1_coastal_reserves_ger",
+          "coastal_left_3b_semonvente7518",
+          "coastal_obice_ger",
+          "coastal_right_1a_withdraw_ger",
+          "coastal_right_1b_artillery_flares_ger",
+          "coastal_right_2a_man_the_defenses_ger",
+          "coastal_right_2b_sector_artillery_ger",
+          "coastal_right_3a_emergency_supplies_ger",
+          "coastal_right_3a_rapid_fortification_ger",
+          "coastal_right_3b_coastal_batteries_ger",
+          "coastal_support_bunkers_ger",
           "last_stand_borgward_iv_ger",
           "last_stand_borgward_iv_has_used_charge_ger",
           "last_stand_borgward_iv_reload_charge_ger",
@@ -395,7 +382,10 @@
         ]
       },
       "luftwaffe": {
-        "units": [],
+        "units": [
+          "fallschirmjagers_ger",
+          "fallschirmpioneers_ger"
+        ],
         "upgrades": [
           "luftwaffe",
           "luftwaffe_left_1a_infantry_reserves",
@@ -411,31 +401,7 @@
           "luftwaffe_right_3b_attack_loiter"
         ]
       },
-      "mechanized": {
-        "units": [
-          "assault_grenadier_ger",
-          "panther_ger",
-          "wespe_ger"
-        ],
-        "upgrades": [
-          "critical_repair_mechanized_ger",
-          "mechanized",
-          "mechanized_left_1a_raid_package",
-          "mechanized_left_2a_stug_assault_group",
-          "mechanized_left_2b_8_rad",
-          "mechanized_left_3_panther",
-          "mechanized_left_panther_production_unlock_ger",
-          "mechanized_right_1a_fuel_siphon",
-          "mechanized_right_1a_mobile_repair_ger",
-          "mechanized_right_1b_smoke_canisters",
-          "mechanized_right_1b_spotting_scopes",
-          "mechanized_right_2a_mechanized_assault",
-          "mechanized_right_2b_encirclement_barrage",
-          "mechanized_right_3a_stosstruppen_package",
-          "mechanized_right_3b_wespe"
-        ]
-      },
-      "siegebreakers": {
+      "siege": {
         "units": [
           "halftrack_flame_ger",
           "sturmtiger_ger"
@@ -465,12 +431,7 @@
           "siegebreakers_siege_specialists_ger",
           "siegebreakers_sturmtiger_ger",
           "sturmtiger_passive_trigger_displayed_ger",
-          "sturmtiger_reload_intent_ger"
-        ]
-      },
-      "terror": {
-        "units": [],
-        "upgrades": [
+          "sturmtiger_reload_intent_ger",
           "terror_ambush_camouflage_ger",
           "terror_buff_contempt_for_the_weak_ger",
           "terror_casualty_is_interrogated_ger",
@@ -490,9 +451,9 @@
       }
     },
     "afrika_korps": {
-      "armored_support": {
+      "armoured": {
         "units": [
-          "panzer_ii_command_ak",
+          "armored_car_8_rad_command_ak",
           "panzer_iii_flame_ak",
           "panzer_iv_ak",
           "panzer_iv_command_ak"
@@ -516,14 +477,7 @@
           "armored_support_stuka_dive_bomb_ak",
           "armored_support_vehicle_awareness_ak",
           "armored_support_vehicle_awareness_global_ak",
-          "armored_support_veteran_gunners_ak"
-        ]
-      },
-      "elite_forces": {
-        "units": [
-          "armored_car_8_rad_command_ak"
-        ],
-        "upgrades": [
+          "armored_support_veteran_gunners_ak",
           "elite_forces_aerial_spotter_ak",
           "elite_forces_aerial_spotter_combat_buff_ak",
           "elite_forces_ak",
@@ -553,7 +507,97 @@
           "elite_forces_tiger_ace_ak",
           "elite_forces_tiger_ace_hunter_buff_ak",
           "elite_forces_tiger_ace_marauder_buff_ak",
-          "elite_forces_veterancy_aura_buff_armored_car_8_rad_command_ak"
+          "elite_forces_veterancy_aura_buff_armored_car_8_rad_command_ak",
+          "panzerjager_kommand",
+          "panzerjager_kommand_anti_tank_barrage_ak",
+          "panzerjager_kommand_buff_early_warning_ak",
+          "panzerjager_kommand_buff_early_warning_upgraded_ak",
+          "panzerjager_kommand_buttefly_bomb_drop_ak",
+          "panzerjager_kommand_crew_shock_tactics_active_ak",
+          "panzerjager_kommand_crew_shock_tactics_ak",
+          "panzerjager_kommand_early_warning_ak",
+          "panzerjager_kommand_elefant_ak",
+          "panzerjager_kommand_entrenchment_ak",
+          "panzerjager_kommand_grb_requisition_ak",
+          "panzerjager_kommand_mine_fields_ak",
+          "panzerjager_kommand_road_blocks_ak",
+          "panzerjager_kommand_tank_busters_ak"
+        ]
+      },
+      "italian_combined_arms": {
+        "units": [
+          "bersaglieri_ak",
+          "l6_40_ak",
+          "l6_40_flame_ak",
+          "m13_40_ak",
+          "m13_40_command_ak",
+          "semovente_75_18_ak"
+        ],
+        "upgrades": [
+          "italian_combined_arms_ak",
+          "italian_combined_arms_bersaglieri_ak",
+          "italian_combined_arms_bersaglieri_armanent_ak",
+          "italian_combined_arms_bersaglieri_bolster_ak",
+          "italian_combined_arms_covering_fire_ak",
+          "italian_combined_arms_creeping_smoke_barrage_ak",
+          "italian_combined_arms_double_time_ak",
+          "italian_combined_arms_force_recon_ak",
+          "italian_combined_arms_m13_40_ak",
+          "italian_combined_arms_m13_40_command_ak",
+          "italian_combined_arms_off_map_obice_ak",
+          "italian_combined_arms_pact_of_steel_ak",
+          "italian_combined_arms_recon_loiter_mark_target_ak",
+          "italian_combined_arms_semovente_ak",
+          "italian_combined_arms_vehicle_bonus_ak",
+          "italian_combined_arms_vehicle_strafe_ak",
+          "italian_combined_italian_vehicle_improvements_ak",
+          "litalian_combined_arms_secured_flanks_ak"
+        ]
+      },
+      "italian_infantry": {
+        "units": [
+          "guastatori_ak",
+          "kriegsmarine_infantry_ak"
+        ],
+        "upgrades": [
+          "italian_infantry_ak",
+          "italian_infantry_cannone_da_105_ak",
+          "italian_infantry_counter_attack_ak",
+          "italian_infantry_covering_smoke_ak",
+          "italian_infantry_defense_of_the_motherland_ak",
+          "italian_infantry_defensive_operations_ak",
+          "italian_infantry_double_l640_ak",
+          "italian_infantry_field_support_ak",
+          "italian_infantry_guastatori_ak",
+          "italian_infantry_obice_barrage_ak",
+          "italian_infantry_off_map_nebel_ak",
+          "italian_infantry_propaganda_war_ak",
+          "italian_infantry_raiding_flares_ak",
+          "italian_infantry_rapid_assault_ak",
+          "italian_infantry_registered_artillery_ak",
+          "italian_infantry_sound_the_alarm_ak",
+          "italian_infantry_territory_booby_traps_ak",
+          "kriegsmarine_ak",
+          "kriegsmarine_buff_fortification_mobility_aura_ak",
+          "kriegsmarine_buff_medical_crate_ak",
+          "kriegsmarine_buff_medical_crate_upgraded_ak",
+          "kriegsmarine_buff_munition_crate_ak",
+          "kriegsmarine_buff_munition_crate_upgraded_ak",
+          "kriegsmarine_buff_supply_designation_ak",
+          "kriegsmarine_fritz_x_ak",
+          "kriegsmarine_grenade_assault_ak",
+          "kriegsmarine_grenade_incendiary_ak",
+          "kriegsmarine_grenade_red_phosphorus_ak",
+          "kriegsmarine_grenade_tommy_ak",
+          "kriegsmarine_hardpoints_ak",
+          "kriegsmarine_improved_hardpoints_ak",
+          "kriegsmarine_kriegsmariner_squad_ak",
+          "kriegsmarine_naval_intervention_ak",
+          "kriegsmarine_sld_starburst_flares_ak",
+          "kriegsmarine_strategic_mobility_ak",
+          "kriegsmarine_stuka_tri_bomb_ak",
+          "kriegsmarine_supply_interdiction_ak",
+          "kriegsmarine_supply_reserves_ak"
         ]
       },
       "italian_airborne": {
@@ -591,107 +635,6 @@
           "italian_airborne_weapon_canisters_lmg_buff_ger"
         ]
       },
-      "italian_combined_arms": {
-        "units": [
-          "bersaglieri_ak",
-          "m13_40_ak",
-          "m13_40_command_ak",
-          "semovente_75_18_ak"
-        ],
-        "upgrades": [
-          "italian_combined_arms_ak",
-          "italian_combined_arms_bersaglieri_ak",
-          "italian_combined_arms_bersaglieri_armanent_ak",
-          "italian_combined_arms_bersaglieri_bolster_ak",
-          "italian_combined_arms_covering_fire_ak",
-          "italian_combined_arms_creeping_smoke_barrage_ak",
-          "italian_combined_arms_double_time_ak",
-          "italian_combined_arms_force_recon_ak",
-          "italian_combined_arms_m13_40_ak",
-          "italian_combined_arms_m13_40_command_ak",
-          "italian_combined_arms_off_map_obice_ak",
-          "italian_combined_arms_pact_of_steel_ak",
-          "italian_combined_arms_recon_loiter_mark_target_ak",
-          "italian_combined_arms_semovente_ak",
-          "italian_combined_arms_vehicle_bonus_ak",
-          "italian_combined_arms_vehicle_strafe_ak",
-          "italian_combined_italian_vehicle_improvements_ak",
-          "litalian_combined_arms_secured_flanks_ak"
-        ]
-      },
-      "italian_infantry": {
-        "units": [
-          "guastatori_ak",
-          "l6_40_ak",
-          "l6_40_flame_ak"
-        ],
-        "upgrades": [
-          "italian_infantry_ak",
-          "italian_infantry_cannone_da_105_ak",
-          "italian_infantry_counter_attack_ak",
-          "italian_infantry_covering_smoke_ak",
-          "italian_infantry_defense_of_the_motherland_ak",
-          "italian_infantry_defensive_operations_ak",
-          "italian_infantry_double_l640_ak",
-          "italian_infantry_field_support_ak",
-          "italian_infantry_guastatori_ak",
-          "italian_infantry_obice_barrage_ak",
-          "italian_infantry_off_map_nebel_ak",
-          "italian_infantry_propaganda_war_ak",
-          "italian_infantry_raiding_flares_ak",
-          "italian_infantry_rapid_assault_ak",
-          "italian_infantry_registered_artillery_ak",
-          "italian_infantry_sound_the_alarm_ak",
-          "italian_infantry_territory_booby_traps_ak"
-        ]
-      },
-      "kriegsmarine": {
-        "units": [
-          "kriegsmarine_infantry_ak"
-        ],
-        "upgrades": [
-          "kriegsmarine_ak",
-          "kriegsmarine_buff_fortification_mobility_aura_ak",
-          "kriegsmarine_buff_medical_crate_ak",
-          "kriegsmarine_buff_medical_crate_upgraded_ak",
-          "kriegsmarine_buff_munition_crate_ak",
-          "kriegsmarine_buff_munition_crate_upgraded_ak",
-          "kriegsmarine_buff_supply_designation_ak",
-          "kriegsmarine_fritz_x_ak",
-          "kriegsmarine_grenade_assault_ak",
-          "kriegsmarine_grenade_incendiary_ak",
-          "kriegsmarine_grenade_red_phosphorus_ak",
-          "kriegsmarine_grenade_tommy_ak",
-          "kriegsmarine_hardpoints_ak",
-          "kriegsmarine_improved_hardpoints_ak",
-          "kriegsmarine_kriegsmariner_squad_ak",
-          "kriegsmarine_naval_intervention_ak",
-          "kriegsmarine_sld_starburst_flares_ak",
-          "kriegsmarine_strategic_mobility_ak",
-          "kriegsmarine_stuka_tri_bomb_ak",
-          "kriegsmarine_supply_interdiction_ak",
-          "kriegsmarine_supply_reserves_ak"
-        ]
-      },
-      "panzerjager_kommand": {
-        "units": [],
-        "upgrades": [
-          "panzerjager_kommand",
-          "panzerjager_kommand_anti_tank_barrage_ak",
-          "panzerjager_kommand_buff_early_warning_ak",
-          "panzerjager_kommand_buff_early_warning_upgraded_ak",
-          "panzerjager_kommand_buttefly_bomb_drop_ak",
-          "panzerjager_kommand_crew_shock_tactics_active_ak",
-          "panzerjager_kommand_crew_shock_tactics_ak",
-          "panzerjager_kommand_early_warning_ak",
-          "panzerjager_kommand_elefant_ak",
-          "panzerjager_kommand_entrenchment_ak",
-          "panzerjager_kommand_grb_requisition_ak",
-          "panzerjager_kommand_mine_fields_ak",
-          "panzerjager_kommand_road_blocks_ak",
-          "panzerjager_kommand_tank_busters_ak"
-        ]
-      },
       "subterfuge": {
         "units": [
           "goliath_ak"
@@ -722,49 +665,15 @@
       }
     },
     "british": {
-      "australian_defense": {
+      "armoured": {
         "units": [
-          "archer_africa_uk",
-          "australian_light_infantry_africa_uk"
-        ],
-        "upgrades": [
-          "australian_defense_2pdr_at_gun_uk",
-          "australian_defense_archer_tank_destroyer_call_in_uk",
-          "australian_defense_australian_light_infantry_uk",
-          "australian_defense_bolster_defenses_uk",
-          "australian_defense_charged_creeping_barrage_off_map_uk",
-          "australian_defense_cwt_supply_truck_route_uk",
-          "australian_defense_defensive_tactics_uk",
-          "australian_defense_strengthen_economy_uk",
-          "australian_defense_tripwire_flares_uk",
-          "australian_defense_uk",
-          "australian_defense_vehicles_over_repair_uk"
-        ]
-      },
-      "british_air_and_sea": {
-        "units": [
-          "centaur_africa_uk",
-          "commando_lmg_africa_uk"
-        ],
-        "upgrades": [
-          "british_air_and_sea",
-          "british_air_and_sea_left_1a_naval_blockade_uk",
-          "british_air_and_sea_left_1b_supply_surplus_uk",
-          "british_air_and_sea_left_2a_centaur_cs_uk",
-          "british_air_and_sea_left_3a_assault_flares_uk",
-          "british_air_and_sea_left_3b_naval_bombardment_uk",
-          "british_air_and_sea_right_1_commandos_uk",
-          "british_air_and_sea_right_2a_pack_howitzer_team_uk",
-          "british_air_and_sea_right_2b_commando_lmg_team_uk",
-          "british_air_and_sea_right_3a_incendiary_bombing_run_uk",
-          "british_air_and_sea_right_3b_anti_tank_loiter_uk"
-        ]
-      },
-      "british_armored": {
-        "units": [
+          "churchill_75mm_africa_uk",
           "churchill_africa_uk",
+          "churchill_arv_africa_uk",
+          "churchill_avre_africa_uk",
           "churchill_black_prince_africa_uk",
           "churchill_crocodile_africa_uk",
+          "churchill_na75_75mm_africa_uk",
           "crusader_aa_africa_uk"
         ],
         "upgrades": [
@@ -780,12 +689,34 @@
           "british_armored_right_1b_forward_repair_assembly_uk",
           "british_armored_right_2_crusader_aa_uk",
           "british_armored_right_3a_recon_artillery_uk",
-          "british_armored_right_3b_designate_targets_uk"
+          "british_armored_right_3b_designate_targets_uk",
+          "royal_engineers_bangalores_uk",
+          "royal_engineers_buff_clearing_operation_uk",
+          "royal_engineers_buff_player_logistical_priority_fuel_boost_uk",
+          "royal_engineers_buff_player_logistical_priority_muni_boost_ku",
+          "royal_engineers_buff_player_vehicle_retrofits_uk",
+          "royal_engineers_buff_unwavering_uk",
+          "royal_engineers_churchill_arv_recovery_uk",
+          "royal_engineers_churchill_avre_artillery_uk",
+          "royal_engineers_churchill_na75_mine_plough_uk",
+          "royal_engineers_clearing_operation_uk",
+          "royal_engineers_cuckoo_heavy_salvaged_player_uk",
+          "royal_engineers_cuckoo_light_salvaged_player_uk",
+          "royal_engineers_cuckoo_medium_salvaged_player_uk",
+          "royal_engineers_debuff_churchill_avre_discombobulate_uk",
+          "royal_engineers_engineer_specialization_uk",
+          "royal_engineers_logistical_priority_uk",
+          "royal_engineers_ordnance_survey_active_ally_players_uk",
+          "royal_engineers_ordnance_survey_active_player_uk",
+          "royal_engineers_ordnance_survey_uk",
+          "royal_engineers_phosphorus_storm_uk",
+          "royal_engineers_uk",
+          "royal_engineers_vehicle_retrofits_uk"
         ]
       },
-      "british_canadian_vanguard": {
+      "canadian_shock": {
         "units": [
-          "churchill_crocodile_africa_uk"
+          "canadian_heavy_infantry_africa_uk"
         ],
         "upgrades": [
           "british_canadian_vanguard",
@@ -798,15 +729,7 @@
           "british_canadian_vanguard_right_1_piats_uk",
           "british_canadian_vanguard_right_2a_cwt_and_atg_uk",
           "british_canadian_vanguard_right_2b_cwt_repair_and_resupply_uk",
-          "british_canadian_vanguard_right_3_churchill_croc_uk"
-        ]
-      },
-      "canadian_shock": {
-        "units": [
-          "canadian_heavy_infantry_africa_uk",
-          "churchill_crocodile_africa_uk"
-        ],
-        "upgrades": [
+          "british_canadian_vanguard_right_3_churchill_croc_uk",
           "canadian_shock",
           "canadian_shock_attacking_spirit_uk",
           "canadian_shock_buff_attacking_spirit_uk",
@@ -829,8 +752,10 @@
           "hoff_buff_attacking_spirit_uk"
         ]
       },
-      "indian_artillery": {
+      "commonwealth_defence": {
         "units": [
+          "archer_africa_uk",
+          "australian_light_infantry_africa_uk",
           "gurkhas_africa_uk"
         ],
         "upgrades": [
@@ -844,6 +769,17 @@
           "artillery_valour_uk",
           "artillery_volunteer_infantry_uk",
           "artillery_war_cry_uk",
+          "australian_defense_2pdr_at_gun_uk",
+          "australian_defense_archer_tank_destroyer_call_in_uk",
+          "australian_defense_australian_light_infantry_uk",
+          "australian_defense_bolster_defenses_uk",
+          "australian_defense_charged_creeping_barrage_off_map_uk",
+          "australian_defense_cwt_supply_truck_route_uk",
+          "australian_defense_defensive_tactics_uk",
+          "australian_defense_strengthen_economy_uk",
+          "australian_defense_tripwire_flares_uk",
+          "australian_defense_uk",
+          "australian_defense_vehicles_over_repair_uk",
           "indian_artillery",
           "indian_artillery_buff_war_cry_uk"
         ]
@@ -881,48 +817,26 @@
           "polish_cavalry_vengeance_uk"
         ]
       },
-      "royal_engineers": {
-        "units": [
-          "churchill_75mm_africa_uk",
-          "churchill_arv_africa_uk",
-          "churchill_avre_africa_uk",
-          "churchill_na75_75mm_africa_uk",
-          "royal_engineers_armored_car_ger",
-          "royal_engineers_tiger_ger",
-          "royal_engineers_wirbelwind_ger"
-        ],
-        "upgrades": [
-          "royal_engineers_bangalores_uk",
-          "royal_engineers_buff_clearing_operation_uk",
-          "royal_engineers_buff_player_logistical_priority_fuel_boost_uk",
-          "royal_engineers_buff_player_logistical_priority_muni_boost_ku",
-          "royal_engineers_buff_player_vehicle_retrofits_uk",
-          "royal_engineers_buff_unwavering_uk",
-          "royal_engineers_churchill_arv_recovery_uk",
-          "royal_engineers_churchill_avre_artillery_uk",
-          "royal_engineers_churchill_na75_mine_plough_uk",
-          "royal_engineers_clearing_operation_uk",
-          "royal_engineers_cuckoo_heavy_salvaged_player_uk",
-          "royal_engineers_cuckoo_light_salvaged_player_uk",
-          "royal_engineers_cuckoo_medium_salvaged_player_uk",
-          "royal_engineers_debuff_churchill_avre_discombobulate_uk",
-          "royal_engineers_engineer_specialization_uk",
-          "royal_engineers_logistical_priority_uk",
-          "royal_engineers_ordnance_survey_active_ally_players_uk",
-          "royal_engineers_ordnance_survey_active_player_uk",
-          "royal_engineers_ordnance_survey_uk",
-          "royal_engineers_phosphorus_storm_uk",
-          "royal_engineers_uk",
-          "royal_engineers_vehicle_retrofits_uk"
-        ]
-      },
       "special_services": {
         "units": [
+          "centaur_africa_uk",
+          "commando_lmg_africa_uk",
           "cwt_lrdg_truck_africa_uk_uk",
           "ssb_africa_uk",
           "ssb_sniper_africa_uk"
         ],
         "upgrades": [
+          "british_air_and_sea",
+          "british_air_and_sea_left_1a_naval_blockade_uk",
+          "british_air_and_sea_left_1b_supply_surplus_uk",
+          "british_air_and_sea_left_2a_centaur_cs_uk",
+          "british_air_and_sea_left_3a_assault_flares_uk",
+          "british_air_and_sea_left_3b_naval_bombardment_uk",
+          "british_air_and_sea_right_1_commandos_uk",
+          "british_air_and_sea_right_2a_pack_howitzer_team_uk",
+          "british_air_and_sea_right_2b_commando_lmg_team_uk",
+          "british_air_and_sea_right_3a_incendiary_bombing_run_uk",
+          "british_air_and_sea_right_3b_anti_tank_loiter_uk",
           "dead_drop_rendezvous_active_uk",
           "special_services_30cwt_truck_callin_uk",
           "special_services_best_of_the_worst_uk",
