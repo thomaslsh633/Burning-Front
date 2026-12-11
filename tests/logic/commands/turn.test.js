@@ -301,7 +301,7 @@ test('Convert: paid in the field, same id and hex, HP share and veterancy kept; 
   assert.equal(u.members[1].hp, Math.round(crewHp / 2));
   assert.equal(r.state.teams.blue.resources.munition, 10 - 5);
   assert.ok(types(r.events).includes('Converted'));
-  assert.equal(apply(s0, { type: 'Convert', side: 'blue', unit: 'u2', to: 'ranger_us' }, d0, createRng(1)).error, undefined, 'battlegroup upgrades are base (2026-12-11)');
+  assert.equal(apply(s0, { type: 'Convert', side: 'blue', unit: 'u2', to: 'ranger_us' }, d0, createRng(1)).error, 'cannot_convert', 'Rangers: US Infantry doctrine only (2026-12-11)');
   const locked = { ...d0, rules: { ...d0.rules, conversions: { conversions: [{ from: 'riflemen_us', to: 'ranger_us', cost: {}, unlock: 'research' }] } } };
   assert.equal(apply(s0, { type: 'Convert', side: 'blue', unit: 'u2', to: 'ranger_us' }, locked, createRng(1)).error, 'needs_research');
   assert.equal(apply(s0, { type: 'Convert', side: 'blue', unit: 'u2', to: 'sherman_us' }, d0, createRng(1)).error, 'cannot_convert');

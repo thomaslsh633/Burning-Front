@@ -10,7 +10,7 @@ import { loadConfig } from '../lib/config.js';
 import { loadSource, byId } from '../lib/coh3.js';
 import { buildRoster } from './roster.js';
 
-const SKIP = u => ['built', 'upgrade'].includes(u.source) || u.category === 'emplacements' || /jettisoned/.test(u.id);
+const SKIP = u => ['built', 'upgrade'].includes(u.source) || u.category === 'emplacements' || /jettisoned/.test(u.id);   // unless `place` puts it in a building
 const ARMOUR = ['medium_armor', 'heavy_armor', 'vehicle_turret'];
 
 /** Non-tank support vehicle (trucks, ambulances, medical / recovery half-tracks): built in the faction's Tier 2 building. */
@@ -60,7 +60,7 @@ export function buildProduction(rosterOut, { factions, place = {}, unlock = {} }
     const hqOk = (u, b) => isHqUnit(u) && !u.tags.includes('elite_infantry') && !fixedUnlock(u) && b === f?.slots.hq;
     const spawned = u => u.producers.filter(b => home[b] && (out[home[b]][b].slot !== 'hq' || hqOk(u, b)));
     const produced = r.units.filter(u => spawned(u).length);
-    const todo = r.units.filter(u => !SKIP(u) && (u.gate?.unlock !== 'campaign' || unlock[u.id]) && !(convTo[u.id]?.upgrade_only && !place[u.id])   // campaign-only: out unless pinned; upgrade-only conversion targets: never produced
+    const todo = r.units.filter(u => (!SKIP(u) || place[u.id]) && (u.gate?.unlock !== 'campaign' || unlock[u.id]) && !(convTo[u.id]?.upgrade_only && !place[u.id])   // campaign-only: out unless pinned; upgrade-only conversion targets: never produced
       && (candidates.length || spawned(u).length));
     for (const u of todo.filter(x => spawned(x).length)) {   // first what CoH3 buildings spawn, then the rest by resemblance
       const support = isSupportVehicle(u) && f?.tier2;

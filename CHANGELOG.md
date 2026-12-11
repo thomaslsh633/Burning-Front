@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — three doctrines for Afrikakorps and British; Rangers; LG 40 drop (2026-12-11)
+- Afrikakorps: Italian Airborne joins Italian Infantry. British: Polish Cavalry joins Armoured.
+- Rangers are built only with the US Infantry doctrine; Riflemen can no longer become Rangers.
+- The Luftwaffe doctrine adds the LG 40 recoilless gun, dropped by air on any free hex of the map (like the Fallschirmjäger).
+
 ## rewrite — upgrades are base, four doctrines per faction (2026-12-11)
 - Unit upgrades CoH3 tied to battlegroups are now open to everyone from the start: conversions (Riflemen → Rangers,
   M1919 → M2HB, Pioneers → Sturmpioneers, Tiger → Tiger Ace …), weapon kits and unit abilities. Rangers, Pathfinders and

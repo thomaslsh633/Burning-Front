@@ -1,5 +1,5 @@
 {
-  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (`doctrine` names the CoH3 battlegroup; none since 2026-12-11), research (e.g. the global Tank Depot upgrade). upgrade_only: the target is reached only by this conversion, never produced (2026-12-11, user: what enhances or transforms a unit is base, not a doctrine — Rangers, Assault Engineers, Pathfinders, Artillery Observers, assault half-track, M2HB, Sturmpioneers, flame half-track, Vampire, Tiger Ace, LRDG 2-pounder). global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II \u2192 III: 45 munitions as in the CoH3 data (2026-11-28). Weapon upgrades on the same blueprint (221 Panzerb\u00fcchse 41, 221 radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.",
+  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (`doctrine` names the CoH3 battlegroup; none since 2026-12-11), research (e.g. the global Tank Depot upgrade). upgrade_only: the target is reached only by this conversion, never produced (2026-12-11, user: what enhances or transforms a unit is base, not a doctrine — Assault Engineers, Pathfinders, Artillery Observers, assault half-track, M2HB, Sturmpioneers, flame half-track, Vampire, Tiger Ace, LRDG 2-pounder). Riflemen → Rangers is gone: Rangers are produced only with the US Infantry doctrine (2026-12-11, user). global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II \u2192 III: 45 munitions as in the CoH3 data (2026-11-28). Weapon upgrades on the same blueprint (221 Panzerb\u00fcchse 41, 221 radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.",
   "conversions": [
     {
       "from": "halftrack_ger",
@@ -63,14 +63,6 @@
       "to": "hmg_50cal_us",
       "cost": {
         "munition": 60
-      },
-      "upgrade_only": true
-    },
-    {
-      "from": "riflemen_us",
-      "to": "ranger_us",
-      "cost": {
-        "manpower": 175
       },
       "upgrade_only": true
     },

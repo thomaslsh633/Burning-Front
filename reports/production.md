@@ -23,6 +23,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | — ✓ | `infantry_assault_bazooka_team_us` | Doctrine |
 | — ✓ | `infantry_assault_riflemen_us` | Doctrine |
 | Paratrooper Squad ✓ | `paratrooper_us` | Doctrine |
+| Ranger Squad ✓ | `ranger_us` | Doctrine |
 | SSB Sniper ✓ | `ssb_sniper_africa_us` | Doctrine |
 | SSF Commando Squad ✓ | `ssf_commandos_us` | Doctrine |
 | Major George Russo ✓ | `captain_torch` | Research |
@@ -75,7 +76,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | 50 mun | Base |
 | M3 Armored Personnel Carrier ✓ (`halftrack_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Base |
 | M1919 Machine Gun Team ✓ (`hmg_30cal_us`) | M2HB .50cal Machine Gun Team ✓ (`hmg_50cal_us`) | 60 mun | Base |
-| Riflemen Squad ✓ (`riflemen_us`) | Ranger Squad ✓ (`ranger_us`) | 175 MP | Base |
 | Engineer Squad ✓ (`engineer_us`) | Assault Engineer Squad ✓ (`assault_engineer_us`) | 80 MP | Base |
 | Scout Squad ✓ (`scout_us`) | Pathfinder Squad ✓ (`pathfinder_us`) | free | Base, global |
 | Scout Squad ✓ (`scout_us`) | Artillery Observer Squad ✓ (`artillery_observers_us`) | free | Base, global |
@@ -99,6 +99,7 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | GrW 34 Mortar Team ✓ | `mortar_81mm_ger` | Base |
 | Sniper ✓ | `sniper_ger` | Base |
 | Grenadier Squad ✓ | `assault_grenadier_ger` | Doctrine |
+| LG40 Anti-tank Gun Team ✓ | `at_gun_lg40_ger` | Doctrine |
 | Artillery Officer ✓ | `coastal_officer_ger` | Doctrine |
 | Coastal Reserves Squad ✓ | `coastal_reserves_ger` | Doctrine |
 | Fallschirmjäger Squad ✓ | `fallschirmjagers_ger` | Doctrine |

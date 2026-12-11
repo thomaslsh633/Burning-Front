@@ -1,5 +1,5 @@
 {
-  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited. `merge` (hand, 2026-12-11, user): four doctrines per faction, each one or more CoH3 battlegroups taken together (themes: infantry, mechanized, airborne, anchor — holds a line: anti-tank, artillery, defences —, roamer — mobile flanking and raids —, special operations); a doctrine brings units only: CoH3 battlegroup conversions are base and upgrade-only (conversions.json), battlegroup requirements on weapon kits and unit abilities are dropped at import; doctrines left with too few units are merged (US Heavy Weapons dropped, Siege into Mechanized, Subterfuge into Armoured, Canadian Shock into Commonwealth Defence); the US French, Brazilian and Partisans battlegroups are dropped with their units (roster.json cut). `aliases` mapped conversions.json battlegroup names to CoH3 ids (none left).",
+  "about": "Doctrines = CoH3 battlegroups (2026-11-28). A side picks one doctrine per match, in any own turn, free (recommended values): it unlocks the battlegroup's units (they join their tier building's production), its CoH3 upgrades (abilities and kits that require them) and the conversions to its units. `factions` is written by node tools/coh3/doctrines.js (a doctrine unit goes to the battlegroup its CoH3 production requirement names, else to the one whose abilities or upgrades name it); `aliases` (conversions.json battlegroup names → CoH3 ids) and `assign` (doctrine units CoH3 names in no battlegroup → one, recommended; also pins a unit a stray name match would misplace, e.g. the Wespe, whose icon CoH3 reuses on the Blocking Force Hummel call-in) are hand-edited. `merge` (hand, 2026-12-11, user): four doctrines per faction (three for Afrikakorps and British, who have fewer units: Italian Airborne joins Italian Infantry, Polish Cavalry joins Armoured), each one or more CoH3 battlegroups taken together (themes: infantry, mechanized, airborne, anchor — holds a line: anti-tank, artillery, defences —, roamer — mobile flanking and raids —, special operations); a doctrine brings units only: CoH3 battlegroup conversions are base and upgrade-only (conversions.json), battlegroup requirements on weapon kits and unit abilities are dropped at import; doctrines left with too few units are merged (US Heavy Weapons dropped, Siege into Mechanized, Subterfuge into Armoured, Canadian Shock into Commonwealth Defence); the US French, Brazilian and Partisans battlegroups are dropped with their units (roster.json cut). `aliases` mapped conversions.json battlegroup names to CoH3 ids (none left).",
   "aliases": {},
   "assign": {
     "ssb_sniper_africa_us": "special_operations",
@@ -14,7 +14,8 @@
     "fallschirmpioneers_ger": "luftwaffe",
     "l6_40_ak": "italian_combined_arms",
     "l6_40_flame_ak": "italian_combined_arms",
-    "churchill_crocodile_africa_uk": "british_armored"
+    "churchill_crocodile_africa_uk": "british_armored",
+    "at_gun_lg40_ger": "luftwaffe"
   },
   "merge": {
     "american": {
@@ -62,25 +63,21 @@
       ],
       "italian_infantry": [
         "italian_infantry",
-        "kriegsmarine"
-      ],
-      "italian_airborne": [
+        "kriegsmarine",
         "italian_airborne"
       ]
     },
     "british": {
       "armoured": [
         "british_armored",
-        "royal_engineers"
+        "royal_engineers",
+        "polish_cavalry"
       ],
       "commonwealth_defence": [
         "australian_defense",
         "indian_artillery",
         "canadian_shock",
         "british_canadian_vanguard"
-      ],
-      "polish_cavalry": [
-        "polish_cavalry"
       ],
       "special_services": [
         "special_services",
@@ -93,7 +90,8 @@
       "infantry": {
         "units": [
           "infantry_assault_bazooka_team_us",
-          "infantry_assault_riflemen_us"
+          "infantry_assault_riflemen_us",
+          "ranger_us"
         ],
         "upgrades": [
           "ammo_storage_buff_us",
@@ -379,6 +377,7 @@
       },
       "luftwaffe": {
         "units": [
+          "at_gun_lg40_ger",
           "fallschirmjagers_ger",
           "fallschirmpioneers_ger"
         ],
@@ -526,10 +525,39 @@
       },
       "italian_infantry": {
         "units": [
+          "folgore_paratroopers_ak",
           "guastatori_ak",
-          "kriegsmarine_infantry_ak"
+          "kriegsmarine_infantry_ak",
+          "p26_40_ak"
         ],
         "upgrades": [
+          "italian_airborne_airland_battle_buff_ak",
+          "italian_airborne_ak",
+          "italian_airborne_cluster_bombing_run_ak",
+          "italian_airborne_conceal_and_strike_buff_ak",
+          "italian_airborne_conceal_and_strike_exit_buff_ak",
+          "italian_airborne_desperate_antitank_tactics_ak",
+          "italian_airborne_dual_decker_paradrop_reinforce_active_ak",
+          "italian_airborne_emergency_reserves_ak",
+          "italian_airborne_folgore_squad_paradrop_ak",
+          "italian_airborne_folgore_upgrade_swap_ak",
+          "italian_airborne_grand_counterattack_ak",
+          "italian_airborne_heroic_rearguard_ak",
+          "italian_airborne_heroic_rearguard_buff_ak",
+          "italian_airborne_hold_to_the_last_decapture_debuff_ak",
+          "italian_airborne_hold_to_the_last_healing_buff_ak",
+          "italian_airborne_hold_to_the_last_territory_buff_ak",
+          "italian_airborne_linchpin_ak",
+          "italian_airborne_linchpin_counterattack_buff_ak",
+          "italian_airborne_linchpin_territory_child_ak",
+          "italian_airborne_linchpin_territory_designated_ak",
+          "italian_airborne_p26_40_medium_tank_production_ak",
+          "italian_airborne_sleeping_lions_ak",
+          "italian_airborne_sleeping_lions_exit_buff_ak",
+          "italian_airborne_uninterrupted_fire_buff_ak",
+          "italian_airborne_weapon_canister_consume_charge_ak",
+          "italian_airborne_weapon_canister_paradrop_ak",
+          "italian_airborne_weapon_canisters_lmg_buff_ger",
           "italian_infantry_ak",
           "italian_infantry_cannone_da_105_ak",
           "italian_infantry_counter_attack_ak",
@@ -569,41 +597,6 @@
           "kriegsmarine_supply_interdiction_ak",
           "kriegsmarine_supply_reserves_ak"
         ]
-      },
-      "italian_airborne": {
-        "units": [
-          "folgore_paratroopers_ak",
-          "p26_40_ak"
-        ],
-        "upgrades": [
-          "italian_airborne_airland_battle_buff_ak",
-          "italian_airborne_ak",
-          "italian_airborne_cluster_bombing_run_ak",
-          "italian_airborne_conceal_and_strike_buff_ak",
-          "italian_airborne_conceal_and_strike_exit_buff_ak",
-          "italian_airborne_desperate_antitank_tactics_ak",
-          "italian_airborne_dual_decker_paradrop_reinforce_active_ak",
-          "italian_airborne_emergency_reserves_ak",
-          "italian_airborne_folgore_squad_paradrop_ak",
-          "italian_airborne_folgore_upgrade_swap_ak",
-          "italian_airborne_grand_counterattack_ak",
-          "italian_airborne_heroic_rearguard_ak",
-          "italian_airborne_heroic_rearguard_buff_ak",
-          "italian_airborne_hold_to_the_last_decapture_debuff_ak",
-          "italian_airborne_hold_to_the_last_healing_buff_ak",
-          "italian_airborne_hold_to_the_last_territory_buff_ak",
-          "italian_airborne_linchpin_ak",
-          "italian_airborne_linchpin_counterattack_buff_ak",
-          "italian_airborne_linchpin_territory_child_ak",
-          "italian_airborne_linchpin_territory_designated_ak",
-          "italian_airborne_p26_40_medium_tank_production_ak",
-          "italian_airborne_sleeping_lions_ak",
-          "italian_airborne_sleeping_lions_exit_buff_ak",
-          "italian_airborne_uninterrupted_fire_buff_ak",
-          "italian_airborne_weapon_canister_consume_charge_ak",
-          "italian_airborne_weapon_canister_paradrop_ak",
-          "italian_airborne_weapon_canisters_lmg_buff_ger"
-        ]
       }
     },
     "british": {
@@ -616,7 +609,9 @@
           "churchill_black_prince_africa_uk",
           "churchill_crocodile_africa_uk",
           "churchill_na75_75mm_africa_uk",
-          "crusader_aa_africa_uk"
+          "crusader_aa_africa_uk",
+          "polish_lancer_africa_uk",
+          "sherman_firefly_africa_uk"
         ],
         "upgrades": [
           "british_armored",
@@ -632,6 +627,31 @@
           "british_armored_right_2_crusader_aa_uk",
           "british_armored_right_3a_recon_artillery_uk",
           "british_armored_right_3b_designate_targets_uk",
+          "buff_sight_in_polish_lancer_uk",
+          "polish_cavalry_buff_grudge_uk",
+          "polish_cavalry_buff_grudge_vengeance_uk",
+          "polish_cavalry_buff_headhunter_polish_lancer_uk",
+          "polish_cavalry_buff_headhunter_sherman_firefly_uk",
+          "polish_cavalry_buff_player_timer_strategic_targets_uk",
+          "polish_cavalry_buff_vengeance_duration_infantry_uk",
+          "polish_cavalry_buff_vengeance_duration_vehicle_uk",
+          "polish_cavalry_buff_vengeance_uk",
+          "polish_cavalry_casualty_is_no_man_left_behind_rescued_uk",
+          "polish_cavalry_debuff_discarding_sabot_sherman_firefly_uk",
+          "polish_cavalry_debuff_panzerbane_tulip_debuff_uk",
+          "polish_cavalry_debuff_strategic_targets_uk",
+          "polish_cavalry_decapitation_strike_uk",
+          "polish_cavalry_lancers_uk",
+          "polish_cavalry_land_mattress_uk",
+          "polish_cavalry_no_man_left_behind_uk",
+          "polish_cavalry_panzerbane_uk",
+          "polish_cavalry_recon_mission_uk",
+          "polish_cavalry_sherman_firefly_uk",
+          "polish_cavalry_squad_is_no_man_left_behind_reinforced_uk",
+          "polish_cavalry_strategic_targets_uk",
+          "polish_cavalry_tulip_rockets_uk",
+          "polish_cavalry_uk",
+          "polish_cavalry_vengeance_uk",
           "royal_engineers_bangalores_uk",
           "royal_engineers_buff_clearing_operation_uk",
           "royal_engineers_buff_player_logistical_priority_fuel_boost_uk",
@@ -718,39 +738,6 @@
           "hoff_buff_attacking_spirit_uk",
           "indian_artillery",
           "indian_artillery_buff_war_cry_uk"
-        ]
-      },
-      "polish_cavalry": {
-        "units": [
-          "polish_lancer_africa_uk",
-          "sherman_firefly_africa_uk"
-        ],
-        "upgrades": [
-          "buff_sight_in_polish_lancer_uk",
-          "polish_cavalry_buff_grudge_uk",
-          "polish_cavalry_buff_grudge_vengeance_uk",
-          "polish_cavalry_buff_headhunter_polish_lancer_uk",
-          "polish_cavalry_buff_headhunter_sherman_firefly_uk",
-          "polish_cavalry_buff_player_timer_strategic_targets_uk",
-          "polish_cavalry_buff_vengeance_duration_infantry_uk",
-          "polish_cavalry_buff_vengeance_duration_vehicle_uk",
-          "polish_cavalry_buff_vengeance_uk",
-          "polish_cavalry_casualty_is_no_man_left_behind_rescued_uk",
-          "polish_cavalry_debuff_discarding_sabot_sherman_firefly_uk",
-          "polish_cavalry_debuff_panzerbane_tulip_debuff_uk",
-          "polish_cavalry_debuff_strategic_targets_uk",
-          "polish_cavalry_decapitation_strike_uk",
-          "polish_cavalry_lancers_uk",
-          "polish_cavalry_land_mattress_uk",
-          "polish_cavalry_no_man_left_behind_uk",
-          "polish_cavalry_panzerbane_uk",
-          "polish_cavalry_recon_mission_uk",
-          "polish_cavalry_sherman_firefly_uk",
-          "polish_cavalry_squad_is_no_man_left_behind_reinforced_uk",
-          "polish_cavalry_strategic_targets_uk",
-          "polish_cavalry_tulip_rockets_uk",
-          "polish_cavalry_uk",
-          "polish_cavalry_vengeance_uk"
         ]
       },
       "special_services": {

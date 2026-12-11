@@ -1,5 +1,5 @@
 {
-  "about": "Production per faction (2026-11-28). Each faction: `slots` (hand-edited) maps the map tier slots — hq, t1–t3, a tier split into branches with a letter (t2a, t2b) — to its CoH3 production buildings; `tier2` is its Tier 2 building (non-tank support vehicles: trucks, ambulances, medical half-tracks); `buildings` is written by `node tools/coh3/production.js` from CoH3 spawner data (as coh3stats' explorer lists it), each with three unlock lists: `base` (produced from the start), `doctrine` (unlocked by a doctrine: CoH3 battlegroup units — called in, or made by a building only once a battlegroup is picked, read from the squad's CoH3 production requirements, tools/coh3/requirements.js, 2026-12-11 — and doctrine conversions' targets), `research` (researched in that building: heroes, heavy armour and pricier variants no CoH3 building makes, research conversions' targets). The HQ makes only base engineers and recon units; mid-game engineers come from tier buildings. Squads only a CoH3 campaign company unlocks are left out (2026-12-11: M5 Stuart, Stuart \"Blade\"). Hand overrides for any squad: `place` (squad → building), `unlock` (squad → base / doctrine / research; also keeps a campaign-only squad: the 2-pounder, user 2026-12-03). Only squads present in the unit data are offered. `slot_fallback` (D6-3): a map slot a faction has no building for takes the first of these slots it has, so every map slot gives every faction a building whatever its tier layout (a faction without branches gets its one tier building twice on a map with t2a and t2b; one with only branches fills a plain t2 / t3 with its first branch). British (2026-12-03, user): one faction from both CoH3 British sets (`races`): the North Africa buildings and squads, plus the Italy squads with no North Africa version (2-pounder, Valentine); `exclude` drops the Italy duplicates.",
+  "about": "Production per faction (2026-11-28). Each faction: `slots` (hand-edited) maps the map tier slots — hq, t1–t3, a tier split into branches with a letter (t2a, t2b) — to its CoH3 production buildings; `tier2` is its Tier 2 building (non-tank support vehicles: trucks, ambulances, medical half-tracks); `buildings` is written by `node tools/coh3/production.js` from CoH3 spawner data (as coh3stats' explorer lists it), each with three unlock lists: `base` (produced from the start), `doctrine` (unlocked by a doctrine: CoH3 battlegroup units — called in, or made by a building only once a battlegroup is picked, read from the squad's CoH3 production requirements, tools/coh3/requirements.js, 2026-12-11 — and doctrine conversions' targets), `research` (researched in that building: heroes, heavy armour and pricier variants no CoH3 building makes, research conversions' targets). The HQ makes only base engineers and recon units; mid-game engineers come from tier buildings. Squads only a CoH3 campaign company unlocks are left out (2026-12-11: M5 Stuart, Stuart \"Blade\"). Hand overrides for any squad: `place` (squad → building; also makes a squad CoH3 only builds or recrews producible, e.g. the Luftwaffe LG 40), `unlock` (squad → base / doctrine / research; also keeps a campaign-only squad: the 2-pounder, user 2026-12-03). Only squads present in the unit data are offered. `slot_fallback` (D6-3): a map slot a faction has no building for takes the first of these slots it has, so every map slot gives every faction a building whatever its tier layout (a faction without branches gets its one tier building twice on a map with t2a and t2b; one with only branches fills a plain t2 / t3 with its first branch). British (2026-12-03, user): one faction from both CoH3 British sets (`races`): the North Africa buildings and squads, plus the Italy squads with no North Africa version (2-pounder, Valentine); `exclude` drops the Italy duplicates.",
   "factions": {
     "american": {
       "slots": {
@@ -32,6 +32,7 @@
             "infantry_assault_bazooka_team_us",
             "infantry_assault_riflemen_us",
             "paratrooper_us",
+            "ranger_us",
             "ssb_sniper_africa_us",
             "ssf_commandos_us"
           ],
@@ -146,6 +147,7 @@
           ],
           "doctrine": [
             "assault_grenadier_ger",
+            "at_gun_lg40_ger",
             "coastal_officer_ger",
             "coastal_reserves_ger",
             "fallschirmjagers_ger",
@@ -485,11 +487,13 @@
     "m29_weasal_us": "weapon_support_center_us",
     "halftrack_250_ak": "hq_ak",
     "hmg_vickers_africa_uk": "hq_africa_uk",
+    "at_gun_lg40_ger": "infanterie_kompanie_ger",
     "halftrack_251_stuka_ak": "heavy_weapon_kompanie_ak",
     "halftrack_towed_88mm_ak": "heavy_weapon_kompanie_ak"
   },
   "unlock": {
     "at_gun_2pdr_uk": "base",
+    "at_gun_lg40_ger": "doctrine",
     "fallschirmjagers_ger": "doctrine",
     "fallschirmpioneers_ger": "doctrine"
   },

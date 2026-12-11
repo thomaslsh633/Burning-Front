@@ -94,8 +94,10 @@ test('paradrop: a squad CoH3 flies in lands on any free hex the unit can stand o
   assert.ok(!economy.offers(s0, data, 'rt1').includes('fallschirmjagers_ger'), 'Luftwaffe doctrine unit');
   const s = economy.chooseDoctrine(s0, { side: 'red', doctrine: 'luftwaffe' }, data).state;
   assert.ok(economy.offers(s, data, 'rt1').includes('fallschirmjagers_ger'));
+  assert.ok(economy.offers(s, data, 'rt1').includes('at_gun_lg40_ger'), 'Luftwaffe LG 40 airdrop');
   const cmd = hex => ({ side: 'red', building: 'rt1', sbps: 'fallschirmjagers_ger', hex });
   assert.equal(economy.validateProduce(s, cmd(H(2, 7)), data), null, 'far from the building');
+  assert.equal(economy.validateProduce(s, { ...cmd(H(2, 7)), sbps: 'at_gun_lg40_ger' }, data), null, 'the LG 40 is dropped too');
   assert.equal(economy.validateProduce(s, cmd(H(3, 2)), data), 'hex_occupied');
   assert.equal(economy.validateProduce(s, cmd(H(20, 2)), data), 'bad_hex', 'off the map');
   assert.equal(economy.validateProduce(s, { ...cmd(H(5, 1)), sbps: 'grenadier_ger' }, data), 'bad_hex', 'a squad that walks deploys beside the building');

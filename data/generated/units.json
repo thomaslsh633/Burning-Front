@@ -76622,7 +76622,10 @@
       },
       "supply": {
        "ammo": 24
-      }
+      },
+      "traits": [
+       "paradrop"
+      ]
      },
      "hmg_mg42_ger": {
       "coh3_ref": "sbps/races/german/team_weapons/hmg_mg42_ger",

@@ -293,7 +293,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Conversion (2026-11-26, replaces v208): CoH3 field conversions to another blueprint (`data/rules/conversions.json`), anywhere,
   out of combat (not engaged), for the listed cost and the unit's action; in place, keeping id, hex, facing and veterancy;
   each member keeps its HP share (dead men stay dead, new members start at the unit's share). CoH3's battlegroup-tied
-  conversions (Riflemen → Rangers, M1919 → M2HB …) are base and their targets upgrade-only (2026-12-11, user); the global
+  conversions (M1919 → M2HB, Scouts → Pathfinders …) are base and their targets upgrade-only (2026-12-11, user); the global
   M4A1 → M4A1(76) is research-unlocked. Weapon upgrades on the
   same blueprint (221 Panzerbüchse 41 and radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.
   Squads reached only by conversion are not produced by buildings.
@@ -434,18 +434,19 @@ Confirmed 2026-11-25 (rewrite):
   weapon kits require (CoH3 cost and time, e.g. US Riflemen grenades 100 MP / 10 fuel, 3 turns), and the building's research
   units (half the unit's price, 2 turns; data/balance/economy.json). A researched unit is produced there and opens the
   conversions to it.
-- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): four per faction (2026-12-11, user:
-  fewer choices), each made of one or more CoH3 battlegroups (`merge`), one theme each — infantry, mechanized, airborne,
+- Doctrines (2026-11-28, `data/rules/doctrines.json`, `node tools/coh3/doctrines.js`): four per faction, three for
+  Afrikakorps and British, who have fewer units (2026-12-11, user: fewer choices), each made of one or more CoH3 battlegroups (`merge`), one theme each — infantry, mechanized, airborne,
   anchor (holds a line: anti-tank, artillery, defences), roamer (mobile flanking and raids), special operations:
-  US Infantry, Airborne, Mechanized (Armored + the Priests), Special Operations; Wehrmacht Mechanized (+ Breakthrough,
+  US Infantry (the only way to Rangers: no Riflemen → Rangers conversion), Airborne, Mechanized (Armored + the Priests),
+  Special Operations; Wehrmacht Mechanized (+ Breakthrough,
   Siegebreakers, Terror), Blocking Force (+ Defense), Coastal (+ Last Stand), Luftwaffe (+ Fallschirmjäger and
-  Fallschirmpioniere, no longer base); Afrikakorps Armoured (Armored Support + Elite Forces + Panzerjäger Kommand +
-  Subterfuge), Italian Combined Arms (+ the L6/40s), Italian Infantry (+ Kriegsmarine), Italian Airborne; British
-  Armoured (+ Royal Engineers, without the captured German vehicles), Commonwealth Defence (Australian Defense + Indian
-  Artillery + Canadian Shock + Canadian Vanguard), Polish Cavalry, Special Services (+ Air and Sea). The US French,
+  Fallschirmpioniere, no longer base, and the LG 40 recoilless gun, air-dropped like them); Afrikakorps Armoured (Armored Support + Elite Forces + Panzerjäger Kommand +
+  Subterfuge), Italian Combined Arms (+ the L6/40s), Italian Infantry (+ Kriegsmarine, Italian Airborne); British
+  Armoured (+ Royal Engineers without the captured German vehicles, Polish Cavalry), Commonwealth Defence (Australian Defense + Indian
+  Artillery + Canadian Shock + Canadian Vanguard), Special Services (+ Air and Sea). The US French,
   Brazilian and Partisans battlegroups are gone with their squads, US Heavy Weapons is gone.
   A doctrine brings units only (2026-12-11, user): what enhances or transforms a unit is base — CoH3 battlegroup
-  conversions (Riflemen → Rangers, M1919 → M2HB, Pioneers → Sturmpioneers, Tiger → Tiger Ace …) need no doctrine and
+  conversions (M1919 → M2HB, Pioneers → Sturmpioneers, Tiger → Tiger Ace …) need no doctrine and
   their targets are upgrade-only (`upgrade_only` in conversions.json: never produced); the importer drops battlegroup
   requirements from weapon kits and unit abilities (Grenadier flamethrower, Riflemen M1919A6, Priest airburst …).
   A side picks one per match, in any own turn, free; it unlocks at once the battlegroup's units (produced in their
