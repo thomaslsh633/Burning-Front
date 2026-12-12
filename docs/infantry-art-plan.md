@@ -33,26 +33,21 @@ Recommended setup:
 
 ## 2. Base bodies
 
-There are five CoD packs, holding 25 soldiers, and every one of them can be fitted by the method proven on the US
-ranger. Each base is a body with no helmet; the headgear, the faction kit and the class gear come from our data.
+There are five CoD packs, holding 24 soldiers. Each faction keeps **one body per climate** (the user's decision,
+2026-12-13): fewer, cleaner bodies. Every other soldier only lends his head to the faction's face pool, so squads and
+portraits still show different faces. Each base is a body with no helmet; the headgear, the faction kit and the class
+gear come from our data, and outfits re-colour one body for every unit type of that climate.
 
-| Base | Pack · variant | Shape it gives | Used for (outfit families, §7.1) |
+| Faction | Temperate | Desert | Winter |
 | --- | --- | --- | --- |
-| `us_m41` | US ranger 1, 4, 6 | M41 jacket, bloused trousers, cartridge belt | US M41, Brazilian, team-weapon crews |
-| `us_assault` | US ranger 3, 5 | jacket with chest pouches, side bag | US assault, Ranger, assault engineer |
-| `us_hbt` | US ranger 2 (holster) | plain jacket, holster | engineers (re-coloured HBT), captain |
-| `wh_tunic` | Normandy German 2, 5 | M40 tunic, jackboots, Y-straps | grenadier, assault grenadier, stormtrooper, pioneer, crews |
-| `wh_greatcoat` | Normandy German 1 | greatcoat to the knee | coastal reserves, French greatcoat (re-coloured) |
-| `wh_officer` | Normandy German 4 | tunic, breeches, peaked cap | coastal officer, Brazilian lieutenant |
-| `wh_smock` | Normandy German 3 | short smock, bloused trousers | panzergrenadier, sniper; the base of the FJ smock |
-| `dak_tunic` | German Africa 1, 3, 5 | tropical tunic, bloused trousers, lace boots | DAK panzergrenadier, panzerjäger, crews |
-| `dak_scarf` | German Africa 2 | face scarf | DAK assault panzergrenadier |
-| `dak_open` | German Africa 4 | open tunic, Y-straps | Italian sahariana bases (Bersaglieri, Guastatori) |
-| `uk_bd` | British 1, 2, 4 | battledress, 37 pattern webbing, anklets | Tommy, Guards, sapper, Canadian, crews |
-| `uk_beret` | British 3 | battledress, beret, beard | commando, SSB, Polish lancer |
-| `uk_kd` | British Africa 1, 4 | drill shirt, shorts, hose tops | desert Tommy, sapper, Australian, Gurkha, Indian |
-| `uk_kd_sling` | British Africa 2 | shorts, cloth bandolier | desert Guards |
-| `uk_kd_beret` | British Africa 3 | shorts, beret, beard | SAS (with shemagh), officer (with service cap) |
+| US | `us_temperate`: US ranger 1, M41 jacket, bloused trousers | `us_desert`: US ranger 2, HBT cottons | none in the packs |
+| German | `german_temperate`: Normandy German 2, M40 tunic, jackboots | `german_desert`: German Africa 1, tropical tunic, lace boots | Normandy German 1, greatcoat: held back, it fails `tools/cod/check-local.js` (a flap and a stretched glove); its head is in the pool |
+| British | `british_temperate`: British 1, battledress, anklets | `british_desert`: British Africa 1, drill shirt, shorts | none in the packs |
+
+Face pools, the cleanest three heads of each faction, each sitting on every body of the faction: American (US ranger 1, 3, 6),
+German (Normandy German 2, German Africa 1, Normandy German 1), British (British 1, 2, 3). `node tools/cod/check-local.js`
+checks every body (weights, stretch in the ready pose, parts far from their bone) and every face (no gap above the collar)
+before any render.
 
 **No base exists** for the following:
 - US M42 jump suit;
@@ -64,11 +59,11 @@ ranger. Each base is a body with no helmet; the headgear, the faction kit and th
 - Italian para (Folgore).
 
 These are built as **overlay shells** over the nearest base, with `tools/tailor.js` (proven on the MPFB uniform):
-- the jump suit, over `us_assault`;
-- the FJ and Denison smocks, a smock shell over `wh_smock` or `uk_bd`;
-- the windjacket, a hooded shell over `wh_tunic`;
-- Kriegsmarine, a re-coloured `wh_tunic`;
-- partisan jackets and waistcoats, over `uk_bd` with the webbing dropped.
+- the jump suit, over `us_temperate`;
+- the FJ and Denison smocks, a smock shell over `german_temperate` or `british_temperate`;
+- the windjacket, a hooded shell over `german_temperate`;
+- Kriegsmarine, a re-coloured `german_temperate`;
+- partisan jackets and waistcoats, over `british_temperate` with the webbing dropped.
 
 ## 3. Pipeline (one tool per step, all re-runnable)
 
@@ -147,7 +142,7 @@ The §7.1 codes stay. Three rules come from the comparison with CoD:
    - Fail, with a proposed fix:
      - WH field grey (41/38): trousers to #4F5348 (35).
      - DAK tropical (46/51): trousers to #968460 (56).
-     - UK battledress (39/34): trousers to #5C4232 (30). Its hue already splits it, so this is optional.
+     - UK battledress: trousers in the blouse's own wool (#605B44): one cloth, as issued (review of the CoD bases, 2026-12-13).
    - Exempt:
      - Jäger: the printed windjacket splits it.
      - One-colour suits (US HBT, M42 jump suit, Kriegsmarine navy): historically one cloth. Rule 2 (the belt line)
@@ -165,74 +160,74 @@ Every row lists: **base** · **cloth and mapping** · **colours** (§7.1 codes) 
 
 | Squads | Base · cloth | Colours | Headgear | Gear | Reads as |
 | --- | --- | --- | --- | --- | --- |
-| riflemen | `us_m41` · wool top, wool bottom, canvas leggings | M41 #7A7350 / OD #5A5238 / leggings #7E7454 / russet | M1 | belt_us, pack (haversack + bedroll), *canteen*, *bayonet* | bowl helmet, light jacket on dark trousers |
-| assault riflemen | `us_assault` · sleeves rolled (forearm skin zone) | as riflemen | M1 + net | *grenades on the suspenders*, *thompson pouch* | netted helmet, rolled sleeves |
-| bazooka teams | `us_m41` | as riflemen | M1 | rocket_bag | tube on the shoulder |
-| engineers | `us_hbt` · twill top and bottom | HBT #5F6A45 | M1 | *shovel*, *pick*, *mine detector*, no pack | greener baggy twill, tools on the back |
-| assault engineers | `us_assault` · twill, *assault vest* shell | HBT + vest canvas #6E6A4A | M1 + goggles_m1 | satchel, *assault vest* | vest with big chest pockets |
-| captain, Torch captain | `us_hbt` · wool (Torch: twill khaki shirt) | M41 / OD | M1 + white vertical stripe | *holster*, *map case*, *binoculars* | stripe and binoculars on the chest |
-| observers | `us_m41` | as riflemen | M1 | radio (SCR-300 with whip), *binoculars* | radio on the back |
-| scouts | `us_m41` · no pack | as riflemen | *knit cap* | *binoculars*, belt only | soft cap, light kit |
-| sniper | `us_m41` · *scarf* shell | as riflemen | M1 + scrim (net pattern + *burlap strips*) | scoped rifle | scrimmed helmet |
-| paratroopers | `us_assault` + *M42 jump suit* shell · twill, *cargo pocket* patches on the thighs | jump suit #8C7B58 / jump boots #5A3A26 | M2 + net + goggles | *reserve chute*, *leg ties*, *musette bag*, *MG belts* (battlegroup) | tan suit, bulging thigh pockets, netted helmet |
+| riflemen | `us_temperate` · wool top, wool bottom, canvas leggings | M41 #7A7350 / OD #5A5238 / leggings #7E7454 / russet | M1 | belt_us, pack (haversack + bedroll), *canteen*, *bayonet* | bowl helmet, light jacket on dark trousers |
+| assault riflemen | `us_temperate` · sleeves rolled (forearm skin zone) | as riflemen | M1 + net | *grenades on the suspenders*, *thompson pouch* | netted helmet, rolled sleeves |
+| bazooka teams | `us_temperate` | as riflemen | M1 | rocket_bag | tube on the shoulder |
+| engineers | `us_desert` · twill top and bottom | HBT #5F6A45 | M1 | *shovel*, *pick*, *mine detector*, no pack | greener baggy twill, tools on the back |
+| assault engineers | `us_temperate` · twill, *assault vest* shell | HBT + vest canvas #6E6A4A | M1 + goggles_m1 | satchel, *assault vest* | vest with big chest pockets |
+| captain, Torch captain | `us_desert` · wool (Torch: twill khaki shirt) | M41 / OD | M1 + white vertical stripe | *holster*, *map case*, *binoculars* | stripe and binoculars on the chest |
+| observers | `us_temperate` | as riflemen | M1 | radio (SCR-300 with whip), *binoculars* | radio on the back |
+| scouts | `us_temperate` · no pack | as riflemen | *knit cap* | *binoculars*, belt only | soft cap, light kit |
+| sniper | `us_temperate` · *scarf* shell | as riflemen | M1 + scrim (net pattern + *burlap strips*) | scoped rifle | scrimmed helmet |
+| paratroopers | `us_temperate` + *M42 jump suit* shell · twill, *cargo pocket* patches on the thighs | jump suit #8C7B58 / jump boots #5A3A26 | M2 + net + goggles | *reserve chute*, *leg ties*, *musette bag*, *MG belts* (battlegroup) | tan suit, bulging thigh pockets, netted helmet |
 | pathfinders | as paratroopers, no scrim | as paratroopers | M2 + goggles | *signal panel roll*, radio | panel roll on the back |
-| Rangers | `us_assault` · *assault jacket* | M41 / OD | M1 + orange diamond #D9752E | *assault vest* | diamond on the helmet back |
-| SSF (Devil's Brigade) | `us_assault` · *mountain jacket* shell, wool | jacket #6A5E44, OD trousers, blackened face (skin ×0.6) | *watch cap* | *bandolier*, *knife on the leg*, *mountain rucksack* | watch cap and bandolier |
-| Brazilian | `us_m41` · wool | greener grey #5E6450 / #545A48 | M1 (lieutenant: *peaked cap*) | belt_us | greener-grey uniform |
-| French | `wh_greatcoat` · wool, recoloured khaki | greatcoat #7A6E50 | M1 (leader: *Adrian*) | belt_us | greatcoat skirt |
-| partisans, saboteurs, marksmen | `uk_bd` with the webbing dropped + *civilian jacket* and *waistcoat* shells | jackets #4A4038–#5C5040, trousers #3E3A34 | *flat cap* / *beret* / *knit cap* / *hunting hat* | *red neckerchief* (#8A3028), *bandolier*, *satchel*, *rope coil*, *game bag* | no helmet, mixed dark clothes |
-| crews | `us_m41` (paradrop: jump suit) | as the squad | M1 | *ammo cans* on the loader | the weapon |
+| Rangers | `us_temperate` · *assault jacket* | M41 / OD | M1 + orange diamond #D9752E | *assault vest* | diamond on the helmet back |
+| SSF (Devil's Brigade) | `us_temperate` · *mountain jacket* shell, wool | jacket #6A5E44, OD trousers, blackened face (skin ×0.6) | *watch cap* | *bandolier*, *knife on the leg*, *mountain rucksack* | watch cap and bandolier |
+| Brazilian | `us_temperate` · wool | greener grey #5E6450 / #545A48 | M1 (lieutenant: *peaked cap*) | belt_us | greener-grey uniform |
+| French | `german_winter` · wool, recoloured khaki | greatcoat #7A6E50 | M1 (leader: *Adrian*) | belt_us | greatcoat skirt |
+| partisans, saboteurs, marksmen | `british_temperate` with the webbing dropped + *civilian jacket* and *waistcoat* shells | jackets #4A4038–#5C5040, trousers #3E3A34 | *flat cap* / *beret* / *knit cap* / *hunting hat* | *red neckerchief* (#8A3028), *bandolier*, *satchel*, *rope coil*, *game bag* | no helmet, mixed dark clothes |
+| crews | `us_temperate` (paradrop: jump suit) | as the squad | M1 | *ammo cans* on the loader | the weapon |
 
 ### 7.2 Wehrmacht
 
 | Squads | Base · cloth | Colours | Headgear | Gear | Reads as |
 | --- | --- | --- | --- | --- | --- |
-| grenadiers | `wh_tunic` · wool, leather boots, canvas gaiters | feldgrau #5E6355 / #4F5348 (decision 2) / black boots | M40 | belt_wh, *Y-straps*, *gas-mask canister*, *bread bag*, *mess kit* | flared helmet, ribbed canister on the back |
-| assault grenadiers | `wh_tunic` · sleeves pushed up | as grenadiers | M40 + net | *StG pouches* (three-cell, angled) | netted helmet |
-| panzergrenadiers, tank hunters | `wh_smock` · smock `@splinter_31` | smock / stone grey | M40 + *splinter cover* | magazine pouches; tank hunters *Panzerschreck frame* | camouflage smock |
-| stormtroopers | `wh_smock` · `@splinter_31` | as panzergrenadiers | M40 + goggles | *stick grenades* in the belt and boots, *assault pack* | spiky silhouette |
-| pioneers | `wh_tunic` | as grenadiers | M40 | *shovel*, *mine detector*, satchel | tools |
-| Sturmpioneers | `wh_tunic` + *assault pack frame* | as grenadiers | M40 + goggles_m40 | satchel charges, flamethrower tanks | pack frame |
-| Fallschirmjäger, FJ pioneers | `wh_smock` + *FJ smock* shell to the knee · `@splinter_31` or `@marsh_tan` | smock / blue-grey #4F5960 | *FJ helmet* (rimless) + cover | bandolier_fj; pioneers: *canvas assault vest* | rimless dome and long smock |
-| Jäger | `wh_tunic` + hooded *windjacket* shell · `@marsh_tan` (green, after the CoH3 Jäger set), knit socks | dark green #3E4A3D / #4D4C39 / socks #8A8884 | *M43 cap* | *rucksack with rope*, *ice axe*, leather Y-straps | visored cap, hood and rucksack |
-| Guastatori | `dak_open` · twill | grigio-verde #6B6A55 | *M33* | *Italian webbing*, flamethrower | rounder M33 |
-| coastal reserves | `wh_greatcoat` · wool | feldgrau greatcoat | *M35* | belt_wh, no assault gear | long greatcoat |
-| coastal officer | `wh_officer` | feldgrau | *peaked cap* | *binoculars*, *holster* | peaked cap |
-| sniper | `wh_smock` · `@splinter_rain` | smock | M40 + burlap | *face veil*, scoped rifle | scrim and veil |
-| crews | `wh_tunic` | as grenadiers | M40 | *ammo belts across the shoulders*, ammo boxes | the weapon |
+| grenadiers | `german_temperate` · wool, leather boots, canvas gaiters | feldgrau #5E6355 / #4F5348 (decision 2) / black boots | M40 | belt_wh, *Y-straps*, *gas-mask canister*, *bread bag*, *mess kit* | flared helmet, ribbed canister on the back |
+| assault grenadiers | `german_temperate` · sleeves pushed up | as grenadiers | M40 + net | *StG pouches* (three-cell, angled) | netted helmet |
+| panzergrenadiers, tank hunters | `german_temperate` · smock `@splinter_31` | smock / stone grey | M40 + *splinter cover* | magazine pouches; tank hunters *Panzerschreck frame* | camouflage smock |
+| stormtroopers | `german_temperate` · `@splinter_31` | as panzergrenadiers | M40 + goggles | *stick grenades* in the belt and boots, *assault pack* | spiky silhouette |
+| pioneers | `german_temperate` | as grenadiers | M40 | *shovel*, *mine detector*, satchel | tools |
+| Sturmpioneers | `german_temperate` + *assault pack frame* | as grenadiers | M40 + goggles_m40 | satchel charges, flamethrower tanks | pack frame |
+| Fallschirmjäger, FJ pioneers | `german_temperate` + *FJ smock* shell to the knee · `@splinter_31` or `@marsh_tan` | smock / blue-grey #4F5960 | *FJ helmet* (rimless) + cover | bandolier_fj; pioneers: *canvas assault vest* | rimless dome and long smock |
+| Jäger | `german_temperate` + hooded *windjacket* shell · `@marsh_tan` (green, after the CoH3 Jäger set), knit socks | dark green #3E4A3D / #4D4C39 / socks #8A8884 | *M43 cap* | *rucksack with rope*, *ice axe*, leather Y-straps | visored cap, hood and rucksack |
+| Guastatori | `german_desert` · twill | grigio-verde #6B6A55 | *M33* | *Italian webbing*, flamethrower | rounder M33 |
+| coastal reserves | `german_winter` · wool | feldgrau greatcoat | *M35* | belt_wh, no assault gear | long greatcoat |
+| coastal officer | `german_temperate` | feldgrau | *peaked cap* | *binoculars*, *holster* | peaked cap |
+| sniper | `german_temperate` · `@splinter_rain` | smock | M40 + burlap | *face veil*, scoped rifle | scrim and veil |
+| crews | `german_temperate` | as grenadiers | M40 | *ammo belts across the shoulders*, ammo boxes | the weapon |
 
 ### 7.3 Afrikakorps
 
 | Squads | Base · cloth | Colours | Headgear | Gear | Reads as |
 | --- | --- | --- | --- | --- | --- |
-| panzergrenadiers | `dak_tunic` · twill, canvas-leather boots | faded olive #746C48 / tan #968460 (decision 2) | sand M40 + goggles | belt_wh in rust leather, *canteens*, *tent quarter roll* | sand helmet with goggles |
-| assault panzergrenadiers | `dak_scarf` | as above | sand M40 + goggles | magazine pouches | face scarf |
-| panzerjäger | `dak_tunic` | as above | *tropical visored cap* | rocket_bag | long-visored cap |
-| panzerpioneers | `uk_kd` base re-zoned (shirt and shorts, knee socks) | shirt #8C8258 / shorts #8A7854 | rust M40 + goggles | satchel, *mine detector* | bare knees |
-| Bersaglieri | `dak_open` · twill sahariana | sahariana #8C7D58 / grigio-verde | *M33 + black plume* | *Italian webbing* | the plume |
-| Folgore | `dak_open` + *smock* shell · `@telo_mimetico` | telo / grigio-verde | *Italian para helmet* | *dagger* | padded helmet, Italian camo |
-| Guastatori | `dak_open` | sahariana | *M33* | flamethrower, satchel | M33 |
-| Kriegsmarine | `wh_tunic` · wool | navy #3C4552 head to foot | *Bordmütze* | belt_wh | the only dark navy figures |
-| crews | `dak_tunic` (Cannone: `dak_open`) | as panzergrenadiers | sand M40 | ammo boxes | the weapon |
+| panzergrenadiers | `german_desert` · twill, canvas-leather boots | faded olive #746C48 / tan #968460 (decision 2) | sand M40 + goggles | belt_wh in rust leather, *canteens*, *tent quarter roll* | sand helmet with goggles |
+| assault panzergrenadiers | `german_desert` | as above | sand M40 + goggles | magazine pouches | face scarf |
+| panzerjäger | `german_desert` | as above | *tropical visored cap* | rocket_bag | long-visored cap |
+| panzerpioneers | `british_desert` base re-zoned (shirt and shorts, knee socks) | shirt #8C8258 / shorts #8A7854 | rust M40 + goggles | satchel, *mine detector* | bare knees |
+| Bersaglieri | `german_desert` · twill sahariana | sahariana #8C7D58 / grigio-verde | *M33 + black plume* | *Italian webbing* | the plume |
+| Folgore | `german_desert` + *smock* shell · `@telo_mimetico` | telo / grigio-verde | *Italian para helmet* | *dagger* | padded helmet, Italian camo |
+| Guastatori | `german_desert` | sahariana | *M33* | flamethrower, satchel | M33 |
+| Kriegsmarine | `german_temperate` · wool | navy #3C4552 head to foot | *Bordmütze* | belt_wh | the only dark navy figures |
+| crews | `german_desert` (Cannone: `dak_open`) | as panzergrenadiers | sand M40 | ammo boxes | the weapon |
 
 ### 7.4 British Forces
 
 | Squads | Base · cloth | Colours | Headgear | Gear | Reads as |
 | --- | --- | --- | --- | --- | --- |
-| Tommies (Italy / desert) | `uk_bd` / `uk_kd` · wool or twill drill, blancoed canvas | BD #605B44 / #6A4A35 · KD #BFA676 / #A08B66 | Brodie (green / sand) | webbing_37, *small square pack*, *shovel* | flat brim, square chest pouches |
-| Guards | `uk_bd` / `uk_kd_sling` | as Tommies | Brodie + net + *hessian scrim* | *.303 cloth bandolier* | scrimmed Brodie |
-| sappers | `uk_bd` / `uk_kd` · sleeves rolled; desert: shorts and hose tops (after the CoH3 engineer set) | as Tommies | Brodie | *pick*, *shovel*, *hoop mine detector* | tools on the back |
-| commandos | `uk_beret` · wool, *Denison* shell (glider commando look) `@denison` | Denison / BD trousers | *cap comforter* (LMG team: green beret) | *Fairbairn knife*, *rope*, 37 chest pouches | knit cap and smock |
-| SAS | `uk_kd_beret` · twill, beards | KD | *shemagh* | *goggles on the chest*, Vickers K | shemagh and beard |
-| SSB | `uk_beret` | BD | green beret #3F5A3A | extra pouches | green beret |
-| Gurkhas | `uk_kd` | blue-green shirt #657F74 / KD | *Gurkha hat* | *kukri* | wide tilted brim |
-| Indian | `uk_kd` | drill #A8996F | *pagri* #CFC5B3 | belt | pagri |
-| Australians | `uk_kd` | KD | *slouch hat* (left brim up) | webbing_37 | asymmetric brim |
-| Canadian heavy infantry | `uk_bd` + *leather jerkin* shell (leather material) | BD #5A4E38, jerkin #5A3E2A | Brodie | *big pack with shovel*, extra pouches | leather jerkin, big pack |
-| Polish lancers | `uk_beret` | KD | black beret #2C2C2E | *bandolier* | black beret |
-| officer | `uk_kd_beret` · twill | KD | *service cap* | *Sam Browne belt*, *revolver*, *map case*, *binoculars* | peaked cap |
-| snipers | `uk_bd` + Denison shell | Denison | *scrim veil* | scoped rifle | veiled head |
-| crews | `uk_bd` / `uk_kd` | as Tommies | Brodie | Vickers: *water can and condenser hose*; ammo boxes | the weapon |
+| Tommies (Italy / desert) | `british_temperate` / `uk_kd` · wool or twill drill, blancoed canvas | BD #605B44 / #6A4A35 · KD #BFA676 / #A08B66 | Brodie (green / sand) | webbing_37, *small square pack*, *shovel* | flat brim, square chest pouches |
+| Guards | `british_temperate` / `uk_kd_sling` | as Tommies | Brodie + net + *hessian scrim* | *.303 cloth bandolier* | scrimmed Brodie |
+| sappers | `british_temperate` / `uk_kd` · sleeves rolled; desert: shorts and hose tops (after the CoH3 engineer set) | as Tommies | Brodie | *pick*, *shovel*, *hoop mine detector* | tools on the back |
+| commandos | `british_temperate` · wool, *Denison* shell (glider commando look) `@denison` | Denison / BD trousers | *cap comforter* (LMG team: green beret) | *Fairbairn knife*, *rope*, 37 chest pouches | knit cap and smock |
+| SAS | `british_desert` · twill, beards | KD | *shemagh* | *goggles on the chest*, Vickers K | shemagh and beard |
+| SSB | `british_temperate` | BD | green beret #3F5A3A | extra pouches | green beret |
+| Gurkhas | `british_desert` | blue-green shirt #657F74 / KD | *Gurkha hat* | *kukri* | wide tilted brim |
+| Indian | `british_desert` | drill #A8996F | *pagri* #CFC5B3 | belt | pagri |
+| Australians | `british_desert` | KD | *slouch hat* (left brim up) | webbing_37 | asymmetric brim |
+| Canadian heavy infantry | `british_temperate` + *leather jerkin* shell (leather material) | BD #5A4E38, jerkin #5A3E2A | Brodie | *big pack with shovel*, extra pouches | leather jerkin, big pack |
+| Polish lancers | `british_temperate` | KD | black beret #2C2C2E | *bandolier* | black beret |
+| officer | `british_desert` · twill | KD | *service cap* | *Sam Browne belt*, *revolver*, *map case*, *binoculars* | peaked cap |
+| snipers | `british_temperate` + Denison shell | Denison | *scrim veil* | scoped rifle | veiled head |
+| crews | `british_temperate` / `uk_kd` | as Tommies | Brodie | Vickers: *water can and condenser hose*; ammo boxes | the weapon |
 
 ## 8. Gear to build
 

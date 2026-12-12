@@ -2,7 +2,7 @@
 // metre through the bake engine and cached; the renderer scales it to the zoom when it draws, so zooming never re-bakes.
 import { build } from './mesh.js';
 import { bakeSprite, bakeBust } from './bake.js';
-import { dressedMesh } from './garment.js';
+import { dressedMesh, wornFigure } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
 import { squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';
@@ -50,11 +50,11 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     return frames.get(k);
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
-  const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map();
-  const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : '', f.reach ? JSON.stringify(f.reach) : ''].join('|');
+  const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map(), worn = new Map();
+  const lookKey = f => [f.body ?? '', f.face ?? '', f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : '', f.reach ? JSON.stringify(f.reach) : ''].join('|');
   /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
   const figureMesh = f => {
-    const fig = art.figures?.[art.wardrobe.outfits[f.outfit]?.base] ?? art.figure;   // a local-only base body when this copy has it (services/data LOCAL_FIGURES)
+    const k = `${f.body}|${f.face}`, fig = worn.get(k) ?? worn.set(k, wornFigure(art, f)).get(k);
     const p = poseFor(fig, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined, reach: f.reach });
     const M = dressedMesh(fig, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
     if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);

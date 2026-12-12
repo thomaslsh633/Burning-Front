@@ -15,10 +15,12 @@ import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 
-/** The local-only figures (services/data LOCAL_FIGURES): { <base id>: figure }, or {} when this copy has none (Pages). */
+/** The local-only figures (services/data LOCAL_FIGURES): { figures: { <variant>: figure }, bases, faces } as its index lists them, or {} when this copy has none (Pages). */
 const localFigures = async get => {
   const index = await get(`${LOCAL_FIGURES}/index.json`).catch(() => null);
-  return Object.fromEntries(await Promise.all((index?.bases ?? []).map(async b => [b, await get(`${LOCAL_FIGURES}/${b}.json`)])));
+  if (!index) return {};
+  const ids = [...new Set([...Object.values(index.bases ?? {}), ...Object.values(index.faces ?? {})].flat())];
+  return { bases: index.bases ?? {}, faces: index.faces ?? {}, figures: Object.fromEntries(await Promise.all(ids.map(async v => [v, await get(`${LOCAL_FIGURES}/${v}.json`)]))) };
 };
 
 /** The page's storage and its save slots (services/storage, services/save). */

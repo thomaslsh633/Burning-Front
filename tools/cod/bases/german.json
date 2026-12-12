@@ -1,0 +1,46 @@
+{
+  "about": "Wehrmacht and Afrikakorps bases (docs/infantry-art-plan.md §2): two packs, one face pool. Heights in m of the figure at 1.75 m. One body per climate (temperate, desert, winter); the pool lists the heads a squad wears, the cleanest few (each sits on every body of the faction: tools/cod/check-local.js).",
+  "faces": "german",
+  "pool": [
+    "wh_2",
+    "dak_1",
+    "wh_1"
+  ],
+  "packs": {
+    "wh": {
+      "pack": "normandy-nazis-call-of-duty-2-hd",
+      "soldiers": 5
+    },
+    "dak": {
+      "pack": "african-nazis-call-of-duty-2-hd",
+      "soldiers": 5
+    }
+  },
+  "defaults": {
+    "boot_top": 0.4,
+    "jacket_hem": 0.8,
+    "belt": [
+      0.92,
+      1.02
+    ],
+    "armband": {
+      "bone": "upperarm_l",
+      "from": 0.3,
+      "to": 0.5
+    },
+    "webbing": true
+  },
+  "bases": {
+    "german_temperate": {
+      "variants": [
+        "wh_2"
+      ]
+    },
+    "german_desert": {
+      "variants": [
+        "dak_1"
+      ],
+      "boot_top": 0.22
+    }
+  }
+}

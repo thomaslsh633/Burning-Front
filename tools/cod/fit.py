@@ -1,10 +1,13 @@
 # Fits one captured soldier (unrigged meshes, any stance) onto our skeleton at CoH proportions (docs/infantry-art-plan.md
 # §3 step 1) and exports it as a rigged glTF for tools/import-figure.js. Run inside Blender with the MPFB body made by
 # tools/mpfb/make-body.py in the file (objects BODY and RIG):
-#   g = dict(OBJECTS=[...], HEAD_OBJECT='...', TEX_DIR=r'...', OUT=r'...\base.gltf', __name__='bf')
+#   g = dict(SOURCE='<scene holding the imported pack>', SOLDIER=<0-based, left to right>, TEX_DIR=r'...', OUT=r'...\base.gltf', __name__='bf')
 #   exec(open(r'tools\cod\fit.py').read(), g)
-# OBJECTS: the soldier's mesh objects, helmet and markings left out (our headgear and marks replace them); HEAD_OBJECT:
-# the one with the face texture; TEX_DIR: the folder of the capture's textures (an image named 'x.dds' is 'x_4X.png' there).
+# The soldier's objects are picked (pick()): his column of the pack, without helmet, hat, helmet decals and radio (our
+# headgear, marks and kit replace them); the face is the head-texture object at head height (its eye pieces and hair join it,
+# material fit_head, hair cards fit_hair); other head-texture pieces on the body are bare skin (fit_skin); the rest keep their own texture
+# (fit_<n>). Or name them: OBJECTS=[...], HEAD_OBJECT='...', SKIN_OBJECTS=[...].
+# TEX_DIR: the folder of the capture's textures (an image named 'x.dds' is 'x_4X.png' there).
 # The output goes to scratch, never the repository: these are non-free models (§1). Nothing in the source objects changes.
 #
 # Steps: copy and join the objects in a scene of their own; scale to the body's height, ankles over the body's; aim a copy of
@@ -18,7 +21,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 
 G = globals()
-OBJECTS, HEAD_OBJECT, TEX_DIR, OUT = G['OBJECTS'], G['HEAD_OBJECT'], G['TEX_DIR'], G.get('OUT')
+TEX_DIR, OUT = G['TEX_DIR'], G.get('OUT')
 BODY, RIG, SCENE = G.get('BODY', 'bf_body'), G.get('RIG', 'bf_rig'), G.get('SCENE', 'bf_fit')
 HEAD, HAND = G.get('HEAD', 1.10), G.get('HAND', 1.05)
 
@@ -30,28 +33,63 @@ else:
     scene = bpy.data.scenes.new(SCENE)
 bpy.context.window.scene = scene
 
-def png_for(obj):   # the object's texture file in TEX_DIR
+def png_for(obj):   # the object's texture file in TEX_DIR, or None (untextured slivers)
+    files = sorted(os.listdir(TEX_DIR))
     for m in obj.data.materials:
         n = m and m.use_nodes and next((n for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
-        if n:
-            base = n.image.name.split('.dds')[0]
-            for name in (base + '_4X.png', base + '.png'):
-                if os.path.exists(os.path.join(TEX_DIR, name)): return os.path.join(TEX_DIR, name)
-    raise RuntimeError(f'{obj.name}: no texture in {TEX_DIR}')
+        if not n: continue
+        if os.path.basename(n.image.filepath) in files: return os.path.join(TEX_DIR, os.path.basename(n.image.filepath))
+        base = n.image.name.split('.dds')[0].split('.png')[0]
+        for name in (base + '_4X.png', base + '.png'):
+            if name in files: return os.path.join(TEX_DIR, name)
+        # the packs rename some atlases (ericp_head is ericp_winter_col): the file sharing the first word
+        same = [x for x in files if x.lower().split('_')[0] == base.lower().split('_')[0] and x.lower().endswith('.png')]
+        if same: return os.path.join(TEX_DIR, same[0])
+    return None
+
+def box(o):
+    ws = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    return Vector([min(v[i] for v in ws) for i in range(3)]), Vector([max(v[i] for v in ws) for i in range(3)])
+
+def pick(scene, k):
+    """Soldier k (left to right) of a pack scene: (objects, head, skin objects), helmet, hat, decals and radio left out."""
+    ms = [o for o in scene.objects if o.type == 'MESH' and png_for(o)]
+    top = max(box(o)[1].z for o in ms)
+    bodies = sorted((o for o in ms if box(o)[0].z < 0.02 * top and box(o)[1].z > 0.8 * top), key=lambda o: box(o)[0].x)
+    b = bodies[k]; cx = sum(box(b)[i].x for i in (0, 1)) / 2; by = sum(box(b)[i].y for i in (0, 1)) / 2
+    gap = min(abs(sum(box(o)[i].x for i in (0, 1)) / 2 - cx) for o in bodies if o is not b) / 2 if len(bodies) > 1 else 9
+    mine = [o for o in ms if abs(sum(box(o)[i].x for i in (0, 1)) / 2 - cx) < gap]
+    tex = lambda o: os.path.basename(png_for(o)).lower()
+    def drop(o):
+        lo, hi = box(o)
+        return 'radio' in tex(o) or (lo.z > 0.85 * top and hi.z > 0.965 * top) or ('marking' in tex(o) and lo.z > 0.85 * top)
+    keep = [o for o in mine if not drop(o)]
+    heads = [o for o in keep if o is not b and box(o)[0].z > 0.68 * top and box(o)[1].z > 0.93 * top]
+    head = max(heads, key=lambda o: len(o.data.polygons))
+    face = [o for o in keep if (tex(o) == tex(head) and box(o)[0].z > 0.68 * top) or 'hair' in tex(o)]   # the face, its eyes, hair cards
+    skin = [o for o in keep if o is not b and o not in face and (tex(o) == tex(head) or 'head' in tex(o)) and box(o)[0].z <= 0.68 * top
+            and abs(sum(box(o)[i].y for i in (0, 1)) / 2 - by) < 0.1 * top]   # bare arms or knees: on the body, not gear behind it
+    return [o.name for o in keep], [head.name] + [o.name for o in face if o is not head], [o.name for o in skin]   # the head first: its texture is the face's
+
+if 'SOURCE' in G: OBJECTS, FACE, SKIN = pick(bpy.data.scenes[G['SOURCE']], G['SOLDIER'])
+else: OBJECTS, FACE, SKIN = G['OBJECTS'], [G['HEAD_OBJECT']], G.get('SKIN_OBJECTS', [])
+print('fit: objects', OBJECTS, 'face', FACE, 'skin', SKIN)
 
 def material(name, png):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; bsdf = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     img = next((n for n in nt.nodes if n.type == 'TEX_IMAGE'), None) or nt.nodes.new('ShaderNodeTexImage')
-    img.image = bpy.data.images.load(png, check_existing=True); img.image.name = name   # the exporter names the file after it
+    img.image = bpy.data.images.load(png, check_existing=False); img.image.name = name   # a copy of its own: the exporter names the file after it
     nt.links.new(img.outputs['Color'], bsdf.inputs['Base Color'])
     return m
 
 pngs, parts = {}, []
+face_png = png_for(bpy.data.objects[FACE[0]])
 for name in OBJECTS:
     src = bpy.data.objects[name]; o = src.copy(); o.data = src.data.copy(); scene.collection.objects.link(o)
     o.parent = None; o.data.transform(src.matrix_world); o.matrix_world = Matrix()   # unparent first, or the parent's offset stays
-    png = png_for(src); key = 'fit_head' if name == HEAD_OBJECT else pngs.setdefault(png, f'fit_{len(pngs)}')
+    png = png_for(src)   # one material per texture: a name names one image (hair cards on the face have their own)
+    key = ('fit_head' if png == face_png else 'fit_hair') if name in FACE else 'fit_skin' if name in SKIN else pngs.setdefault(png, f'fit_{len(pngs)}')
     o.data.materials.clear(); o.data.materials.append(material(key, png))
     for p in o.data.polygons: p.material_index = 0
     parts.append(o)
@@ -83,16 +121,21 @@ P = np.array([v.co[:] for v in cod.data.vertices]); g = P[:, 2].min()
 
 # --- joints traced on the capture ---------------------------------------------------------------------------------------
 T = {}
+def mean(pts, fallback):   # traced points' mean; a hand curled into a fist or a coat over the ankle leaves none
+    return pts.mean(0) if len(pts) else fallback()
 for s, sgn in (('l', 1), ('r', -1)):
     sh = J(f'upperarm_{s}'); d = P - sh; dist = np.linalg.norm(d, axis=1)
     out = sgn * d[:, 0] / np.maximum(dist, 1e-6) > 0.35   # outward from the shoulder
     ua = np.linalg.norm(J(f'lowerarm_{s}') - sh); fa = np.linalg.norm(J(f'hand_{s}') - J(f'lowerarm_{s}'))
     el = P[out & (abs(dist - ua) < 0.02)].mean(0)
     de = np.linalg.norm(P - el, axis=1); wr = P[out & (abs(de - fa) < 0.02) & (dist > ua + 0.1)].mean(0)
-    dw = np.linalg.norm(P - wr, axis=1); tip = P[out & (abs(dw - 0.09) < 0.015) & (dist > ua + fa)].mean(0)
+    dw = np.linalg.norm(P - wr, axis=1)
+    tip = mean(P[out & (abs(dw - 0.09) < 0.015) & (dist > ua + fa)], lambda: wr + 0.09 * (wr - el) / np.linalg.norm(wr - el))   # else on along the forearm
     tx = J(f'thigh_{s}')[0]; kz = J(f'calf_{s}')[2]; az = J(f'foot_{s}')[2]
     leg = abs(P[:, 0] - tx) < 0.09   # leg points only: a scabbard or bag beside the leg must not pull the knee
-    T[s] = dict(elbow=el, wrist=wr, tip=tip, knee=P[leg & (abs(P[:, 2] - kz) < 0.02)].mean(0), ankle=P[leg & (abs(P[:, 2] - az) < 0.02)].mean(0))
+    knee = mean(P[leg & (abs(P[:, 2] - kz) < 0.02)], lambda: J(f'calf_{s}'))
+    ankle = mean(P[leg & (abs(P[:, 2] - az) < 0.02)], lambda: mean(P[(abs(P[:, 0] - tx) < 0.15) & (abs(P[:, 2] - az) < 0.02)], lambda: np.array([knee[0], knee[1], az])))
+    T[s] = dict(elbow=el, wrist=wr, tip=tip, knee=knee, ankle=ankle)
 
 def aim(name, target):
     pb = rig.pose.bones[name]; bpy.context.view_layer.update()
@@ -136,6 +179,8 @@ cod.parent = rig; cod.matrix_parent_inverse = rig.matrix_world.inverted()
 arm = cod.modifiers.new('arm', 'ARMATURE'); arm.object = rig
 
 body.hide_set(True)
+bad = [f'{s}.{n}' for s in 'lr' for n, v in T[s].items() if not np.isfinite(v).all()]
+if bad: raise RuntimeError(f'fit: no trace for {bad}')
 print(f'fit: {len(cod.data.polygons)} faces, height {bh:.3f} m, wrist error {err * 100:.1f} cm, materials {[m.name for m in cod.data.materials]}')
 if OUT:
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

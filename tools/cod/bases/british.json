@@ -1,0 +1,46 @@
+{
+  "about": "British bases (docs/infantry-art-plan.md §2): battledress and desert packs, one face pool. Heights in m of the figure at 1.75 m. One body per climate (temperate, desert, winter); the pool lists the heads a squad wears, the cleanest few (each sits on every body of the faction: tools/cod/check-local.js).",
+  "faces": "british",
+  "pool": [
+    "uk_1",
+    "uk_2",
+    "uk_3"
+  ],
+  "packs": {
+    "uk": {
+      "pack": "british-infantry-call-of-duty-2-hd",
+      "soldiers": 4
+    },
+    "ukd": {
+      "pack": "british-africa-infantry-call-of-duty-2-hd",
+      "soldiers": 4
+    }
+  },
+  "defaults": {
+    "boot_top": 0.22,
+    "jacket_hem": 0.98,
+    "belt": [
+      0.95,
+      1.04
+    ],
+    "armband": {
+      "bone": "upperarm_l",
+      "from": 0.3,
+      "to": 0.5
+    },
+    "webbing": true
+  },
+  "bases": {
+    "british_temperate": {
+      "variants": [
+        "uk_1"
+      ]
+    },
+    "british_desert": {
+      "variants": [
+        "ukd_1"
+      ],
+      "boot_top": 0.36
+    }
+  }
+}

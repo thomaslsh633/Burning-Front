@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dressedMesh, figureMesh, toneOn, headFit, headgearShell, Mesh, renderMesh, viewFor, lightFor, lathe, euler } from '../../../src/presentation/models/index.js';
+import { dressedMesh, figureMesh, toneOn, headFit, headgearShell, Mesh, renderMesh, viewFor, lightFor, lathe, euler, wornFigure } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), patterns = read('patterns.json').patterns, wardrobe = { ...read('outfits.json'), patterns };
@@ -191,4 +191,18 @@ test('dressed: a colour naming /<material> wears that cloth, an unknown one thro
   const bare = { ...wardrobe, outfits: { ...wardrobe.outfits, bare: { ...us, kit: [] } } }, tris = M => M.M.length;
   assert.equal(tris(dressedMesh({ ...fig, webbing: true }, look, wardrobe, 'us_m41')), tris(dressedMesh(fig, look, bare, 'bare')));
   assert.ok(tris(dressedMesh({ ...fig, webbing: true }, look, wardrobe, 'us_m41', { kit: ['pack'] })) > tris(dressedMesh(fig, look, bare, 'bare')), 'the class kit stays');
+});
+
+test('wornFigure: the committed figure without a body; a body with its own face; another man\'s face and head girth on it, where its head is', () => {
+  const head = id => ({ part: 'skin', face: true, id, P: [0, 0, 1.6, 0.1, 0, 1.7] }), cloth = id => ({ part: 'uniform', id });
+  const bones = z => [{ name: 'pelvis', head: [0, 0, 0.9] }, { name: 'Head', head: [0.01, 0, z] }];
+  const a = { bones: bones(1.6), meshes: [head('a face'), cloth('a coat')], girth: { Head: 'a head', spine_03: 'a chest' } }, b = { bones: bones(1.65), meshes: [head('b face'), cloth('b coat')], girth: { Head: 'b head' } };
+  const art = { figure: fig, figures: { a, b } };
+  assert.equal(wornFigure(art, {}), fig);
+  assert.equal(wornFigure(art, { body: 'gone' }), fig, 'a body this copy lacks: the committed figure');
+  assert.equal(wornFigure(art, { body: 'a' }), a);
+  assert.equal(wornFigure(art, { body: 'a', face: 'a' }), a);
+  const w = wornFigure(art, { body: 'a', face: 'b' });
+  assert.deepEqual([w.bones, w.meshes.map(m => m.id), w.girth], [a.bones, ['b face', 'a coat'], { Head: 'b head', spine_03: 'a chest' }]);
+  assert.deepEqual(w.meshes[0].P.map(v => +v.toFixed(6)), [0, 0, 1.55, 0.1, 0, 1.65], 'his face moved by the difference of the Head bones, onto this body');
 });

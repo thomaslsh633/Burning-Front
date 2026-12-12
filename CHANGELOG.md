@@ -3,6 +3,17 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art: one base body per climate, faces per faction (2026-12-13)
+- Each faction has one local base body per climate (US temperate and desert, German temperate and desert, British
+  temperate and desert); outfits name them by climate. The German greatcoat is held back until it passes the checks.
+- Each faction has a pool of three faces; squad mates step through bodies and faces from an offset of the unit id, so
+  neighbours and portraits differ. A face worn on another man's body is moved onto that body's head.
+- `tools/cod/build-local.js` builds the bodies and the face donors (head only) from the fits; `tools/cod/check-local.js`
+  checks every body (weights, stretch in the ready pose, parts far from their bone) and every face (no gap above the
+  collar) before any render. `fit.py` picks a pack's soldier by position; `zones.js` keeps only skin-coloured bare skin
+  on the limbs and puts the Head bone under the face; head girth is measured on the head alone.
+- British battledress trousers are the blouse's wool; US and British webbing a step darker; the Afrikakorps helmet less yellow.
+
 ## rewrite — Infantry art phase A: local base figures, materials, gear fit (2026-12-12)
 - A local build can dress soldiers on a base figure of its own (`data/art/local/`, git-ignored, never in the Pages
   build): an outfit names its `base`, and without that figure it falls back to the committed one.

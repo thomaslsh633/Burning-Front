@@ -114,6 +114,20 @@ function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k, mark, netTex) {
   }
 }
 
+/**
+ * The figure a soldier figure f wears: his local body (art.figures[f.body]: services/data LOCAL_FIGURES) with the face
+ * meshes of another (f.face; meshes flagged face) and that one's head girth, so the helmet fits the face's skull; the
+ * committed figure when this copy has no such body.
+ */
+export function wornFigure(art, f) {
+  const body = art.figures?.[f.body], face = art.figures?.[f.face];
+  if (!body) return art.figure;
+  if (!face || face === body) return body;
+  const head = fig => fig.bones.find(b => b.name === 'Head')?.head ?? [0, 0, 0], [bh, fh] = [head(body), head(face)], d = [0, 1, 2].map(e => bh[e] - fh[e]);
+  const moved = m => ({ ...m, P: m.P.map((v, q) => v + d[q % 3]) });   // each fit has its own Head bone: the face goes onto the body's
+  return { ...body, meshes: [...face.meshes.filter(m => m.face).map(moved), ...body.meshes.filter(m => !m.face)], girth: { ...body.girth, Head: face.girth?.Head ?? body.girth?.Head } };
+}
+
 /** Headgear scale and offset on a head of girth g, authored on a head of girth ref (tools/lib/girth.js): same crown clearance, size by mean girth. */
 export function headFit(g, ref, scale, at) {
   if (!g || !ref || g === ref) return [scale, at];

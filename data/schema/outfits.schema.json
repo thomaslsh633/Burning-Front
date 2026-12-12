@@ -159,7 +159,11 @@
           },
           "base": {
             "type": "string",
-            "description": "the local-only base body this outfit wears when present (data/art/local, docs/infantry-art-plan.md §1-2); the committed figure otherwise"
+            "description": "the local-only base body this outfit wears when present (data/art/local index: one per faction and climate, docs/infantry-art-plan.md §1-2); the committed figure otherwise"
+          },
+          "faces": {
+            "type": "string",
+            "description": "the local-only face pool its men's faces come from (data/art/local index), squad mates in turn"
           }
         },
         "additionalProperties": false,

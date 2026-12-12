@@ -802,7 +802,8 @@
   "outfits": {
     "us_m41": {
       "name": "US olive tunic, wool trousers, canvas leggings, russet boots",
-      "base": "us_m41",
+      "base": "us_temperate",
+      "faces": "american",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -824,11 +825,11 @@
           "#4F4831",
           "#4F4831",
           "#DEAE90",
-          "#8A9070",
+          "#767C5E",
           "#7A7350",
           "#7A7350",
           "#6E6848",
-          "#8A9070"
+          "#767C5E"
         ],
         "boots": [
           "#4A3426",
@@ -851,7 +852,7 @@
       },
       "paint": {
         "canvas": "#6E6A4A",
-        "web": "#8A9070",
+        "web": "#767C5E",
         "metal": "#4B4C3C",
         "wood": "#5A4430",
         "cap": "#545A3A"
@@ -862,6 +863,8 @@
     },
     "wh_m40": {
       "name": "Wehrmacht field-grey tunic, breeches, black jackboots",
+      "base": "german_temperate",
+      "faces": "german",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -907,6 +910,8 @@
     },
     "uk_bd": {
       "name": "British battledress: blouse and trousers of one khaki serge, web anklets, black boots",
+      "base": "british_temperate",
+      "faces": "british",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -917,22 +922,22 @@
           "#72664E",
           "#DEAE90",
           "#3A2A1E",
-          "#6A4A35",
-          "#6A4A35",
-          "#5D412F",
-          "#5D412F",
-          "#DEAE90",
-          "#3A2A1E",
-          "#6A4A35",
-          "#6A4A35",
-          "#5D412F",
-          "#5D412F",
-          "#DEAE90",
-          "#A49C78",
           "#605B44",
           "#605B44",
           "#56523D",
-          "#A49C78"
+          "#56523D",
+          "#DEAE90",
+          "#3A2A1E",
+          "#605B44",
+          "#605B44",
+          "#56523D",
+          "#56523D",
+          "#DEAE90",
+          "#8A8566",
+          "#605B44",
+          "#605B44",
+          "#56523D",
+          "#8A8566"
         ],
         "boots": [
           "#45332B",
@@ -954,8 +959,8 @@
         "colour": "#5F6341"
       },
       "paint": {
-        "canvas": "#A49C78",
-        "web": "#A49C78",
+        "canvas": "#8A8566",
+        "web": "#8A8566",
         "metal": "#4C4C3E",
         "wood": "#5A4430",
         "cap": "#605B44"
@@ -966,6 +971,8 @@
     },
     "uk_kd": {
       "name": "British khaki drill (desert): KD tunic, trousers, puttees",
+      "base": "british_desert",
+      "faces": "british",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -1025,6 +1032,8 @@
     },
     "dak_tropical": {
       "name": "Afrikakorps tropical: faded olive tunic, tan trousers, canvas-and-leather lace boots, sand M40",
+      "base": "german_desert",
+      "faces": "german",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -1069,7 +1078,7 @@
       },
       "headgear": {
         "shape": "m40",
-        "colour": "#A8915E"
+        "colour": "#8F8463"
       },
       "paint": {
         "canvas": "#9C8F6A",

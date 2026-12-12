@@ -4,7 +4,7 @@
 
 export const GIRTH_BONES = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'Head'];
 export const SECTORS = 16;
-const SLAB = 0.04, REACH = 0.32, LEVEL = { Head: 0.1 };   // the head is measured across the skull, not the jaw
+const SLAB = 0.04, REACH = 0.32, LEVEL = { Head: 0.1 }, HEAD_PARTS = /^(skin|hair|brows|eyes)$/;   // the head is measured across the skull, not the jaw
 
 /** fig: an imported figure (bones, meshes) → { <bone>: { z (the measured height), r: [SECTORS radii, m, from angle 0 = +x], top? (Head: the crown) } } */
 export function measureGirth(fig) {
@@ -14,7 +14,7 @@ export function measureGirth(fig) {
     if (!b) continue;
     const [hx, hy] = b.head, hz = b.head[2] + (LEVEL[name] ?? 0), r = new Array(SECTORS).fill(0);
     let top = hz;
-    for (const m of fig.meshes) for (let q = 0; q < m.P.length / 3; q++) {
+    for (const m of name === 'Head' ? fig.meshes.filter(x => HEAD_PARTS.test(x.part)) : fig.meshes) for (let q = 0; q < m.P.length / 3; q++) {   // the head alone: a pack or blanket roll behind it is no skull
       const x = m.P[q * 3] - hx, y = m.P[q * 3 + 1] - hy, z = m.P[q * 3 + 2], d = Math.hypot(x, y);
       if (name === 'Head' && d < 0.15) top = Math.max(top, z);
       if (Math.abs(z - hz) > SLAB || d > REACH) continue;

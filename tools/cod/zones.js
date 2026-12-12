@@ -4,16 +4,18 @@
 //   uniform: 24 zones, kind × band as garments.uniform.zones (kinds skin, leather strap, armband, cloth, cloth detail,
 //            black; bands boot, trouser, skirt, jacket), feet included (the boot band is the jackboot or the legging);
 //   boots:   the feet again, foot light, mid, dark (zones 0-2): outfits that wear it drop the uniform's feet.
-//   skin:    the capture's face (its colours scaled so their skin mean is the body's texture base, so a man's skin tone
-//            tints it as it does the committed body) and the reference body's hands (the capture's are curled; same
-//            skeleton, moved onto this figure's wrists).
+//   skin:    the capture's face (flagged face: the game can put another figure's on this body; its colours scaled so their
+//            skin mean is the body's texture base, so a man's skin tone tints it as it does the committed body) and the
+//            reference body's hands (the capture's are curled; same skeleton, moved onto this figure's wrists).
+//   Bare skin of the body (part 'bare': rolled sleeves, knees between shorts and hose tops) is the uniform's skin kind.
 //   S:       each cloth vertex's texture brightness against its zone's mean: the capture's folds, seams and wear, in our colours.
 // node tools/cod/zones.js <imported.json> --rules tools/cod/bases/<base>.json --hands <reference figure.json> --out <figure.json>
 // The output is a non-free derivative: write it to data/art/local/ (git-ignored) or scratch, never anywhere committed.
 // Rules (heights in m of the imported figure): boot_top, jacket_hem, legging_top? (boot band of the uniform up to
 // here, e.g. canvas leggings over trousers), belt [z0, z1] (on torso bones), armband { bone, from, to } (fraction along
 // the bone), islands [{ at: [x, y, z], r, as: 'drop' | 'belt' | 'strap' | 'detail' | 'cloth' }] (small separate pieces:
-// holsters, scabbards, canteens; run once without to list them), webbing (the capture models its own belt and pouches).
+// holsters, scabbards, canteens; run once without to list them; unlisted ones at belt height are belt), webbing (the
+// capture models its own belt and pouches). tools/cod/build-local.js runs it for every variant of tools/cod/bases.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,15 +67,19 @@ export function zoneCapture(fig, rules, ref, look) {
   const head = fig.meshes.filter(m => m.part === 'head'), cloth = fig.meshes.filter(m => m.part !== 'head');
   if (!head.length || !cloth.length) throw new Error('expected head and cloth meshes (import with --part fit_head=head)');
   // one cloth mesh: the capture's textures are separate materials, but zones span them
-  const all = { part: 'cloth', material: cloth.map(m => m.material).join('+'), P: [], N: [], C: [], J: [], W: [], I: [] };
-  for (const m of cloth) { const o = all.P.length / 3; for (const k of ['P', 'N', 'C', 'J', 'W']) all[k].push(...m[k]); all.I.push(...m.I.map(i => i + o)); }
+  const all = { part: 'cloth', material: cloth.map(m => m.material).join('+'), P: [], N: [], C: [], J: [], W: [], I: [] }, bare = new Set(), bareAll = new Set();
+  for (const m of cloth) {
+    const o = all.P.length / 3; for (const k of ['P', 'N', 'C', 'J', 'W']) all[k].push(...m[k]); all.I.push(...m.I.map(i => i + o));
+    if (m.part === 'bare') for (let q = 0; q < m.P.length / 3; q++) { const [r, g, b] = m.C.slice(q * 3, q * 3 + 3); bareAll.add(o + q); if (r > g && g > b && r > 90) bare.add(o + q); }
+  }
 
   // pieces: listed, and some dropped or given a kind
   const tag = new Map(), pieces = islands(all).slice(1);   // the first is the body itself
   for (const p of pieces) {
     const rule = (rules.islands ?? []).find(r => Math.hypot(...p.at.map((v, e) => v - r.at[e])) < r.r);
-    console.log(`  piece ${p.tris.length} tris at [${p.at.map(r3)}]${rule ? ` → ${rule.as}` : ''}`);
-    if (rule) for (const t of p.tris) tag.set(t, rule.as);
+    const as = rule?.as ?? (rules.belt && p.at[2] >= rules.belt[0] - 0.08 && p.at[2] <= rules.belt[1] + 0.08 ? 'belt' : undefined);
+    if (rules.verbose) console.log(`  piece ${p.tris.length} tris at [${p.at.map(r3)}]${as ? ` → ${as}` : ''}`);
+    if (as) for (const t of p.tris) tag.set(t, as);
   }
 
   // zones per vertex (a triangle across zones keeps each vertex's own: the renderer blends them)
@@ -82,6 +88,13 @@ export function zoneCapture(fig, rules, ref, look) {
   const arm = rules.armband && (() => { const b = fig.bones.find(x => x.name === rules.armband.bone), c = fig.bones.find(x => x.parent === fig.bones.indexOf(b));
     return { a: b.head, d: c.head.map((v, e) => v - b.head[e]) }; })();
   const along = q => { const v = [0, 1, 2].map(e => all.P[q * 3 + e] - arm.a[e]); return (v[0] * arm.d[0] + v[1] * arm.d[1] + v[2] * arm.d[2]) / (arm.d[0] ** 2 + arm.d[1] ** 2 + arm.d[2] ** 2); };
+  // bare skin: skin-coloured texels on arms, neck, or legs near the bone (a knee); the rest of a bare piece (a strap hanging off
+  // the hip on the same texture) is dropped: our kit draws straps
+  const ARMS = /^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky|neck|Head)/, LEGS = /^(thigh|calf)/;
+  const offBone = (q, name) => { const i = fig.bones.findIndex(b => b.name === name), a = fig.bones[i].head, c = fig.bones.find(b => b.parent === i)?.head ?? a;
+    const d = c.map((v, e) => v - a[e]), p = [0, 1, 2].map(e => all.P[q * 3 + e] - a[e]), L = d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1;
+    const t = Math.max(0, Math.min(1, (p[0] * d[0] + p[1] * d[1] + p[2] * d[2]) / L)); return Math.hypot(...p.map((v, e) => v - t * d[e])); };
+  const bareSkin = q => bare.has(q) && (ARMS.test(bone(q)) || (LEGS.test(bone(q)) && offBone(q, bone(q)) < 0.1));
   const vtag = new Map(); for (const [t, as] of tag) for (let e = 0; e < 3; e++) vtag.set(all.I[t + e], as);
   const third = sel => { const v = sel.map(q => lum(all.C, q)).sort((a, b) => a - b); const c = [v[Math.floor(v.length / 3)], v[Math.floor((2 * v.length) / 3)]]; return q => (lum(all.C, q) >= c[1] ? 0 : lum(all.C, q) >= c[0] ? 1 : 2); };
   const footV = q => weightOn(fig, all, q, FEET) > 0.5, legQ = [...Array(n).keys()].filter(q => z(q) < rules.boot_top), legThird = third(legQ), footThird = third(legQ.filter(footV));
@@ -94,6 +107,7 @@ export function zoneCapture(fig, rules, ref, look) {
     if (!vtag.has(q) && z(q) < rules.boot_top) kind = [KIND.cloth, KIND.detail, KIND.belt][legThird(q)];
     if (!vtag.has(q) && rules.belt && z(q) >= rules.belt[0] && z(q) <= rules.belt[1] && TORSO.test(bone(q))) kind = KIND.belt;
     if (arm && bone(q) === rules.armband.bone) { const f = along(q); if (f >= rules.armband.from && f <= rules.armband.to) kind = KIND.armband; }
+    if (bareSkin(q)) kind = KIND.skin;
     uZ[q] = (vtag.get(q) === 'belt' ? BAND.jacket : band) * 6 + kind;
     bZ[q] = footV(q) ? footThird(q) : 3;   // boots garment: the foot's light, mid, dark (its shaft zones stay unused: the uniform's boot band is the shaft)
   }
@@ -102,17 +116,18 @@ export function zoneCapture(fig, rules, ref, look) {
     return Z.map((zz, q) => { const m = mean.get(zz); return r3(Math.min(1.25, Math.max(0.55, (lum(all.C, q) + 4) / (m[0] / m[1] + 4)))); }); };
 
   const handTri = (m, t) => [0, 1, 2].every(e => weightOn(fig, m, m.I[t + e], HANDS) > 0.5);
-  const keep = t => tag.get(t) !== 'drop' && !handTri(all, t);
+  const strap = t => [0, 1, 2].every(e => bareAll.has(all.I[t + e]) && !bareSkin(all.I[t + e]));
+  const keep = t => tag.get(t) !== 'drop' && !handTri(all, t) && !strap(t);
   all.Z = uZ; all.S = shadeOf(uZ); const uniform = subMesh(all, keep, 'uniform');
   all.Z = bZ; all.S = shadeOf(bZ); const boots = subMesh(all, t => keep(t) && [0, 1, 2].every(e => footV(all.I[t + e])), 'boots');
   const zonesOf = (m, k) => Array.from({ length: k }, (_, zz) => { const s = [0, 0, 0]; let c = 0; m.Z.forEach((v, q) => { if (v === zz) { for (let e = 0; e < 3; e++) s[e] += m.C[q * 3 + e]; c++; } }); return c ? s.map(v => Math.round(v / c)) : [128, 128, 128]; });
   uniform.zones = zonesOf(uniform, 24); boots.zones = zonesOf(boots, 6);
 
   // skin: the face, its skin colours brought to the body texture's base; the reference body's hands on this figure's wrists
-  const face = head.map(m => ({ ...m, part: 'skin' })), skinLike = [];
+  const face = head.map(m => ({ ...m, part: 'skin', face: true })), skinLike = [];
   for (const m of face) for (let q = 0; q < m.P.length / 3; q++) { const [r, g, b] = m.C.slice(q * 3, q * 3 + 3); if (r > g && g > b && r > 90) skinLike.push([r, g, b]); }
   const avg = [0, 1, 2].map(c => skinLike.reduce((a, v) => a + v[c], 0) / skinLike.length), base = look.parts.skin.base;
-  for (const m of face) m.C = m.C.map((v, i) => Math.min(255, Math.round((v * base[i % 3]) / avg[i % 3])));
+  if (skinLike.length > 20) for (const m of face) m.C = m.C.map((v, i) => Math.min(255, Math.round((v * base[i % 3]) / avg[i % 3])));   // else: no skin read, left as it is
   const rs = ref.meshes.find(m => m.part === 'skin');
   const hands = subMesh(rs, t => [0, 1, 2].every(e => weightOn(ref, rs, rs.I[t + e], HANDS) > 0.5), 'skin');
   const at = name => fig.bones.find(b => b.name === name).head, refAt = name => ref.bones.find(b => b.name === name).head;
@@ -122,8 +137,13 @@ export function zoneCapture(fig, rules, ref, look) {
   }
   hands.material = 'reference hands';
 
+  // the Head bone under this face's skull: a capture's head sits a few cm off our rig's (he leans), and headgear, girth and
+  // nodding all go by the bone; poses are rotations, so a figure's own bone positions are fine
+  const fv = face.filter(m => m.material === 'fit_head').flatMap(m => Array.from({ length: m.P.length / 3 }, (_, q) => m.P.slice(q * 3, q * 3 + 3)));
+  const mid = e => (Math.min(...fv.map(v => v[e])) + Math.max(...fv.map(v => v[e]))) / 2;
+  const bones = fig.bones.map(b => (b.name === 'Head' && fv.length ? { ...b, head: [r3(mid(0)), r3(mid(1)), b.head[2]] } : b));
   const out = { source: { ...fig.source, rules: rules.about ?? '' }, height: fig.height, garments: ['uniform', 'boots'], ...(rules.webbing ? { webbing: true } : {}),
-    bones: fig.bones, meshes: [...face, hands, uniform, boots] };
+    bones, meshes: [...face, hands, uniform, boots] };
   out.girth = measureGirth(out);
   return out;
 }

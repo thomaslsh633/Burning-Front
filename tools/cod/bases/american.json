@@ -1,0 +1,42 @@
+{
+  "about": "US bases (docs/infantry-art-plan.md §2). Packs: its folder; soldier: left to right from 1). Heights in m of the figure at 1.75 m. One body per climate (temperate, desert, winter); the pool lists the heads a squad wears, the cleanest few (each sits on every body of the faction: tools/cod/check-local.js).",
+  "faces": "american",
+  "pool": [
+    "us_1",
+    "us_3",
+    "us_6"
+  ],
+  "packs": {
+    "us": {
+      "pack": "us-ranger-infantry-call-of-duty-2-hd",
+      "soldiers": 6
+    }
+  },
+  "defaults": {
+    "boot_top": 0.26,
+    "jacket_hem": 0.88,
+    "belt": [
+      0.9,
+      1.06
+    ],
+    "armband": {
+      "bone": "upperarm_l",
+      "from": 0.3,
+      "to": 0.5
+    },
+    "webbing": true
+  },
+  "bases": {
+    "us_temperate": {
+      "variants": [
+        "us_1"
+      ]
+    },
+    "us_desert": {
+      "variants": [
+        "us_2"
+      ],
+      "what": "HBT cottons, the lightest kit: Tunisia, Sicily"
+    }
+  }
+}

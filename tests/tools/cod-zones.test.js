@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { zoneCapture } from '../../tools/cod/zones.js';
 
 const BONES = [['pelvis', -1, [0, 0, 0.9]], ['upperarm_l', 0, [0, 0.2, 1.4]], ['lowerarm_l', 1, [0, 0.4, 1.4]], ['hand_l', 2, [0, 0.6, 1.4]],
-  ['foot_l', 0, [0, 0.1, 0.08]], ['Head', 0, [0, 0, 1.6]]].map(([name, parent, head]) => ({ name, parent, head }));
+  ['foot_l', 7, [0, 0.1, 0.08]], ['Head', 0, [0, 0, 1.6]], ['thigh_l', 0, [0, 0.1, 0.9]], ['calf_l', 6, [0, 0.1, 0.5]]].map(([name, parent, head]) => ({ name, parent, head }));
 const bone = n => BONES.findIndex(b => b.name === n);
 // one triangle per case, all sharing a corner at HUB (so they are one piece), each vertex weighted wholly to one bone
 const HUB = [0, 0, 1.2];
@@ -15,12 +15,13 @@ function mesh(part, tris, colour = [120, 110, 90]) {
 const tri = (b, [x, y, z], hub = HUB) => ({ b, at: [hub, [x, y, z], [x + 0.01, y, z]] });
 const zoneAt = (m, p) => { for (let q = 0; q < m.P.length / 3; q++) if ([0, 1, 2].every(e => Math.abs(m.P[q * 3 + e] - p[e]) < 1e-6)) return m.Z[q]; return undefined; };
 
-test('zoneCapture: kind × band zones by height and bone, armband, belt, pieces dropped, the capture hands swapped for the reference hands', () => {
+test('zoneCapture: kind × band zones by height and bone, armband, belt, bare skin, pieces dropped, the face flagged with the Head bone under it, the reference hands', () => {
   const fig = { source: {}, height: 1.75, bones: BONES, meshes: [
     mesh('skin', [tri('pelvis', [0.1, 0, 1.3]), tri('pelvis', [0.1, 0, 0.95]), tri('pelvis', [0.1, 0, 0.5]), tri('pelvis', [0.1, 0, 0.15]),
       tri('upperarm_l', [0, 0.29, 1.4]), tri('hand_l', [0, 0.65, 1.4], [0, 0.6, 1.39]), tri('foot_l', [0.1, 0.1, 0.03], [0.05, 0.1, 0.04]),
       { b: 'pelvis', at: [[0.1, -0.2, 0.7], [0.11, -0.2, 0.7], [0.1, -0.21, 0.7]] }]),   // a separate piece: a holster
-    mesh('head', [tri('Head', [0, 0, 1.7])], [200, 150, 100])] };
+    { ...mesh('head', Array.from({ length: 8 }, (_, k) => tri('Head', [0.04 + 0.06 * Math.cos(k), 0.02 + 0.06 * Math.sin(k), 1.7], [0.04, 0.02, 1.75])), [200, 150, 100]), material: 'fit_head' },
+    mesh('bare', [tri('thigh_l', [0.05, 0.1, 0.6]), tri('thigh_l', [0.25, 0.1, 0.62])], [190, 140, 110]), mesh('bare', [tri('thigh_l', [0.03, 0.1, 0.7])], [90, 90, 90])] };   // a knee, a strap off the hip, a grey one
   // the hand and foot triangles hang wholly on their bones (their shared corner too)
   const cloth = fig.meshes[0];
   for (const q of [15, 16, 17, 18, 19, 20]) cloth.J[q * 4] = bone(q < 18 ? 'hand_l' : 'foot_l');
@@ -38,6 +39,9 @@ test('zoneCapture: kind × band zones by height and bone, armband, belt, pieces 
   assert.equal(zoneAt(uniform, [0.1, 0, 0.95]), 3 * 6 + 5);   // belt: black in the jacket band
   assert.equal(zoneAt(uniform, [0.1, 0, 0.5]), 1 * 6 + 3);    // trouser cloth
   assert.equal(zoneAt(uniform, [0.1, 0, 0.15]), 0 * 6 + 3);   // boot band (one colour: all in its lightest third)
+  assert.equal(zoneAt(uniform, [0.05, 0.1, 0.6]), 1 * 6 + 0);   // bare skin in the trouser band
+  assert.equal(zoneAt(uniform, [0.25, 0.1, 0.62]), undefined);  // skin-coloured but off the leg: a strap, dropped
+  assert.equal(zoneAt(uniform, [0.03, 0.1, 0.7]), undefined);   // not skin-coloured: dropped
   assert.equal(zoneAt(uniform, [0, 0.29, 1.4]), 3 * 6 + 2);   // armband: 45 % down the upper arm
   assert.equal(zoneAt(uniform, [0.1, -0.2, 0.7]), undefined); // the dropped piece
   assert.equal(zoneAt(uniform, [0, 0.65, 1.4]), undefined);   // the capture's hand
@@ -46,7 +50,10 @@ test('zoneCapture: kind × band zones by height and bone, armband, belt, pieces 
   assert.ok(uniform.S.every(s => s >= 0.55 && s <= 1.25));
 
   const skin = out.meshes.filter(m => m.part === 'skin');
+  assert.ok(skin[0].face && !skin[1].face);
   assert.deepEqual(skin[0].C.slice(0, 3), [155, 103, 73]);    // the face's skin brought to the body texture's base
+  const hb = out.bones.find(b => b.name === 'Head').head;     // under the face's middle, at its own height
+  assert.ok(Math.hypot(hb[0] - 0.04, hb[1] - 0.02) < 0.01 && hb[2] === 1.6, String(hb));
   assert.deepEqual(skin[1].P.slice(0, 3), [0, 0.65, 1.4]);    // the reference hand, moved by its wrist's offset
   assert.ok(out.girth.Head);                                   // measured on the output (no pelvis: nothing in its slab here)
 });

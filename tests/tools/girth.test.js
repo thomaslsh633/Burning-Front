@@ -7,7 +7,7 @@ const ring = (r, z, cx = 0, cy = 0) => Array.from({ length: 36 }, (_, i) => [cx 
 
 test('measureGirth: the surface distance from each measured bone in every direction at its height; the head across the skull, with its crown', () => {
   const fig = { bones: [{ name: 'spine_03', head: [0.01, 0, 1.3] }, { name: 'Head', head: [0, 0, 1.6] }, { name: 'calf_l', head: [0, 0.1, 0.45] }],
-    meshes: [{ P: [...ring(0.16, 1.3, 0.01), ...ring(0.3, 1.0), ...ring(0.09, 1.7), 0, 0, 1.78] }] };
+    meshes: [{ part: 'skin', P: [...ring(0.16, 1.3, 0.01), ...ring(0.3, 1.0), ...ring(0.09, 1.7), 0, 0, 1.78] }] };
   const g = measureGirth(fig);
   assert.deepEqual(Object.keys(g).sort(), ['Head', 'spine_03']);
   assert.equal(g.spine_03.r.length, SECTORS);

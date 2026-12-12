@@ -183,3 +183,12 @@ test('squads: every entry names a squad, outfit and gear that exist; its men wea
   assert.ok(men('sniper_ger').every(f => f.outfit === 'wh_splinter' && f.net));
   assert.ok(men('sturmpioneer_ger').every(f => f.kit.includes('goggles_m40')) && men('pioneer_ger').every(f => !f.kit.some(g => g.startsWith('goggles')) && f.outfit !== 'wh_splinter'));
 });
+
+test('squadFigures: with the local figures each man wears a body of his outfit\'s base and a face of its pool, mates differing, the same every draw', () => {
+  const o = data.art.wardrobe.outfits.us_m41, art = { ...data.art, bases: { [o.base]: ['b1', 'b2'] }, faces: { [o.faces]: ['f1', 'f2', 'f3'] } };
+  const men = squadFigures(rifles(), data.units, art, 'american');
+  assert.deepEqual([new Set(men.map(f => f.body)).size, new Set(men.map(f => f.face)).size], [2, 3]);
+  men.slice(1).forEach((f, i) => assert.notEqual(f.face, men[i].face, 'neighbours differ'));
+  assert.deepEqual(squadFigures(rifles(), data.units, art, 'american').map(f => [f.body, f.face]), men.map(f => [f.body, f.face]));
+  assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => !('body' in f) && !('face' in f)), 'no local figures: the committed one');
+});

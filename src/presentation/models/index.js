@@ -6,7 +6,7 @@ export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { createModels } from './sprites.js';
 export { formation, memberWeapons, poseOf, squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
-export { dressedMesh, toneOn, headFit } from './garment.js';
+export { dressedMesh, toneOn, headFit, wornFigure } from './garment.js';
 export { headgearShell } from './headgear.js';
 export { euler, roundBox, lathe, prism, strapOn, girthAt, fitAt } from './gear.js';
 export { weaponFor, addWeapon } from './weapons.js';
