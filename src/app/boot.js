@@ -2,7 +2,7 @@
 // the store. Wiring only, no rules. URL options: ?map=…&blue=american&red=german&mode=capture&seed=1&unlock=all (testing:
 // every research / doctrine unlock held), ?resume=<slot> to continue a saved game (D3-5), or ?mission=<id> (D4); &ai=red
 // (or blue, or both) lets the computer play those sides (D5; game.js).
-import { gameFiles, assembleGameData } from '../services/data/index.js';
+import { gameFiles, assembleGameData, LOCAL_FIGURES } from '../services/data/index.js';
 import { createRng } from '../services/rng/index.js';
 import { createStorage } from '../services/storage/index.js';
 import { createSaves } from '../services/save/index.js';
@@ -14,6 +14,12 @@ import { createModels } from '../presentation/models/index.js';
 import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
+
+/** The local-only figures (services/data LOCAL_FIGURES): { <base id>: figure }, or {} when this copy has none (Pages). */
+const localFigures = async get => {
+  const index = await get(`${LOCAL_FIGURES}/index.json`).catch(() => null);
+  return Object.fromEntries(await Promise.all((index?.bases ?? []).map(async b => [b, await get(`${LOCAL_FIGURES}/${b}.json`)])));
+};
 
 /** The page's storage and its save slots (services/storage, services/save). */
 export const appStorage = () => createStorage('burning_front');
@@ -27,7 +33,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const missionId = saved?.state.mission?.id ?? opt('mission'), mission = missionId ? await get(`data/generated/missions/${missionId}.json`) : null;
   const map = saved?.state.map.id ?? mission?.map ?? opt('map') ?? defaultMap;
   const files = Object.fromEntries(await Promise.all(gameFiles().map(async f => [f, await get(f)])));
-  const data = assembleGameData(files, { [map]: await get(`data/generated/maps/${map}.json`) }, mission ? { [missionId]: mission } : {});
+  const data = assembleGameData(files, { [map]: await get(`data/generated/maps/${map}.json`) }, mission ? { [missionId]: mission } : {}, await localFigures(get));
   const resources = { manpower: 600, munition: 10, fuel: 20 }, unlocks = opt('unlock') === 'all' ? ['all'] : [];
   const state = saved?.state ?? (mission ? startMission(mission, data, Number(opt('seed') ?? 1)) : null) ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1), skirmish: true,
     teams: { blue: { faction: opt('blue') ?? 'american', resources, unlocks }, red: { faction: opt('red') ?? 'german', resources, unlocks } } }, data);

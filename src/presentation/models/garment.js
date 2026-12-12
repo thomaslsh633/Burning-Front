@@ -5,7 +5,7 @@
 import { Mesh } from './bake.js';
 import { poseBones, skinMesh, partColour } from './skin.js';
 import { headgearShell } from './headgear.js';
-import { addGear } from './gear.js';
+import { addGear, girthAt } from './gear.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 /** CIE L*a*b* (D65) of an sRGB hex colour. */
@@ -41,7 +41,10 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
  * (data/art/infantry.json marks and mark_palette): the whole helmet or cap, or the shape's `band` segments of it, and
  * every armband zone of the garments, each in the tone that contrasts more with what it covers (toneOn). A zone colour
  * '@id' prints pattern `id` of wardrobe.patterns (data/art/patterns.json) on that zone, fixed to the cloth in bind space;
- * net: a helmet net (pattern `net`) over the headgear. → Mesh
+ * net: a helmet net (pattern `net`) over the headgear. A zone's cloth (wardrobe.materials: { spec, noise, dirt, fold })
+ * is the garment's `materials` entry for the longest zone-name prefix, or the one a colour names after a slash
+ * ('#7A7350/twill', '@denison/smock'); fold scales how far the vertex shade S strays from 1. A figure with `webbing`
+ * (a base body that models its own belt and pouches, tools/cod/) skips the outfit's kit and keeps the class kit. → Mesh
  */
 export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap, mark, net } = {}) {
   const outfit = wardrobe.outfits[id];
@@ -60,28 +63,37 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap,
     const p = look.parts[m.part] ?? look.parts.cloth ?? {}, mat = M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0 });
     const { P, N } = skinMesh(fig, m, garment ? G : X), v = i => [P[i * 3] * k, P[i * 3 + 1] * k, P[i * 3 + 2] * k], nv = i => [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]];
     // a zone is a colour or a pattern (its own material; vertices carry only the fold shade, 200 = as printed)
-    const zc = garment ? outfit.wear[m.part].map((c, z) => (c[0] === '@' ? { pat: c.slice(1), base: hex(pattern(c.slice(1)).colours[0]) } : hex(mark && /armband/.test(wardrobe.garments[m.part]?.zones?.[z]) ? toneOn(mark, c) : c))) : null;
-    const zone = i => zc[Math.min(m.Z[i], zc.length - 1)], printed = {};
-    const patMat = pid => (printed[pid] ??= M.mat([128, 128, 128], { spec: p.spec ?? 0, noise: p.noise ?? 0.3, dirt: p.dirt ?? 0, tex: texOf(pattern(pid)) }));
-    const col = garment ? (i, print) => (print ? [200, 200, 200] : zone(i).pat ? zone(i).base : zone(i)).map(c => Math.min(255, c * m.S[i])) : partColour(fig, look, m, man);
+    const gdef = wardrobe.garments[m.part], kinds = Object.keys(gdef?.materials ?? {}).sort((a, b) => b.length - a.length);
+    const zc = garment ? outfit.wear[m.part].map((w, z) => {
+      const name = gdef?.zones?.[z] ?? '', [c, mn = gdef?.materials?.[kinds.find(k => name.startsWith(k))]] = w.split('/'), mt = mn && wardrobe.materials?.[mn];
+      if (mn && !mt) throw new Error(`outfit ${id}: no material ${mn}`);
+      const pat = c[0] === '@' ? c.slice(1) : null;
+      return { pat, rgb: hex(pat ? pattern(pat).colours[0] : mark && /armband/.test(name) ? toneOn(mark, c) : c), mt: mt || p, key: `${mn ?? ''}|${pat ?? ''}` };
+    }) : null;
+    const zone = i => zc[Math.min(m.Z[i], zc.length - 1)], mats = {};
+    const matOf = (zz, print) => (mats[zz.key + (print ? '' : '|plain')] ??= M.mat([128, 128, 128], { spec: zz.mt.spec ?? 0, noise: zz.mt.noise ?? 0.3, dirt: zz.mt.dirt ?? 0, ...(print ? { tex: texOf(pattern(zz.pat)) } : {}) }));
+    const shade = i => 1 + (m.S[i] - 1) * (zone(i).mt.fold ?? 1);
+    const col = garment ? (i, print) => (print ? [200, 200, 200] : zone(i).rgb).map(c => Math.min(255, c * shade(i))) : partColour(fig, look, m, man);
     const drop = garment ? dropped(fig, m, [...(wardrobe.garments[m.part]?.drop ?? []), ...(outfit.drop?.[m.part] ?? [])]) : null;
     const hidden = m.K ? skinHidden(m, worn, covers, keeps) : drop ? i => drop[i] : () => false;
     for (let t = 0; t < m.I.length; t += 3) {
       const [a, b, c] = [m.I[t], m.I[t + 1], m.I[t + 2]];
       if (hidden(a) && hidden(b) && hidden(c)) continue;
       const pid = garment && zone(a).pat, print = pid && zone(b).pat === pid && zone(c).pat === pid;   // a triangle across a zone edge takes the plain colour
-      if (print) M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), patMat(pid), col(a, 1), col(b, 1), col(c, 1), planeUV(m.P, a, b, c));
-      else M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), mat, col(a), col(b), col(c));
+      if (print) M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), matOf(zone(a), true), col(a, 1), col(b, 1), col(c, 1), planeUV(m.P, a, b, c));
+      else M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), garment ? matOf(zone(a), false) : mat, col(a), col(b), col(c));
     }
   }
   const hat = cap ? { shape: cap, colour: outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear;
   if (hat) addHeadgear(M, fig, wardrobe, hat, G, k, mark, net && texOf(pattern('net')));
-  for (const g of [...(outfit.kit ?? []), ...kit]) addGear(M, fig, wardrobe, outfit, g, G, k);   // the outfit's own webbing, then the class kit
+  for (const g of [...(fig.webbing ? [] : outfit.kit ?? []), ...kit]) addGear(M, fig, wardrobe, outfit, g, G, k);   // the outfit's own webbing, then the class kit
   return M;
 }
 
 /**
- * The outfit's helmet or cap: its shell tilted by `pitch` about the crown, at `at` from its bone's head (bind space),
+ * The outfit's helmet or cap: its shell scaled by `scale` (strategy-game reading, follows the body's head scale) and tilted
+ * by `pitch` about the crown, at `at` from its bone's head (bind space); on a figure other than the one headgear is authored
+ * on (wardrobe.fit_girth), its crown follows the head's top and its size the head's girth,
  * turned and moved with that bone; a mark paints it whole, or only its outer segments band[0] ≤ s < band[1]; netTex: a
  * net pattern over its outside.
  */
@@ -92,13 +104,23 @@ function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k, mark, netTex) {
   const band = mark?.on === 'band' ? hg.band ?? [0, 0] : [0, Infinity], marked = t => mark && sh.seg[t / 3] >= band[0] && sh.seg[t / 3] < band[1];
   const mat = M.mat([128, 128, 128], { spec: hg.spec ?? 0.3, noise: hg.noise ?? 0.1, dirt: 0 }), netted = netTex && M.mat([128, 128, 128], { spec: 0.05, noise: 0.3, dirt: 0, tex: netTex });
   const t = -(hg.pitch ?? 0), T = [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];   // pitch > 0: visor up, back down
-  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x + hg.at[e])).map((d, e) => (h[e] + d) * k);
+  const [sc, at] = headFit(fig.girth?.Head, wardrobe.fit_girth?.Head, hg.scale ?? 1, hg.at);
+  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x * sc + at[e])).map((d, e) => (h[e] + d) * k);
   const nv = i => rot(R, rot(T, sh.N.slice(i * 3, i * 3 + 3)));
   for (let t = 0; t < sh.I.length; t += 3) {
     const [a, bb, cc] = [sh.I[t], sh.I[t + 1], sh.I[t + 2]], base = marked(t) ? mc : c, col = i => base.map(x => x * sh.shade[i]);
     if (netted && sh.seg[t / 3] >= 0) M.tri(v(a), v(bb), v(cc), nv(a), nv(bb), nv(cc), netted, col(a), col(bb), col(cc), planeUV(sh.P, a, bb, cc));
     else M.tri(v(a), v(bb), v(cc), nv(a), nv(bb), nv(cc), mat, col(a), col(bb), col(cc));
   }
+}
+
+/** Headgear scale and offset on a head of girth g, authored on a head of girth ref (tools/lib/girth.js): same crown clearance, size by mean girth. */
+export function headFit(g, ref, scale, at) {
+  if (!g || !ref || g === ref) return [scale, at];
+  const mean = x => x.r.reduce((a, b) => a + b, 0) / x.r.length, s = mean(g) / mean(ref);
+  const c = x => [girthAt(x, 0) - girthAt(x, Math.PI), girthAt(x, Math.PI / 2) - girthAt(x, -Math.PI / 2)].map(d => d / 2);   // the skull's middle off the bone
+  const cg = c(g), cr = c(ref);
+  return [scale * s, [at[0] + cg[0] - cr[0], at[1] + cg[1] - cr[1], at[2] + (g.top - g.z) - (ref.top - ref.z)]];
 }
 
 /** Vertices of garment mesh m that hang mostly (weight > 0.5) on a bone whose name starts with one of `prefixes`. */

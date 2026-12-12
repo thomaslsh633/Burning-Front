@@ -10,6 +10,24 @@ const sub = (a, b) => a.map((x, i) => x - b[i]);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
+/** Surface distance of girth g ({ r: radii at equal angles from +x, tools/lib/girth.js }) at angle a (rad), between sectors linear. */
+export function girthAt(g, a) {
+  const n = g.r.length, t = ((((a / (2 * Math.PI)) * n) % n) + n) % n, i = Math.floor(t), f = t - i;
+  return g.r[i] * (1 - f) + g.r[(i + 1) % n] * f;
+}
+
+/**
+ * Offset `at` from a bone's head, authored on a figure of girth ref, moved for a figure of girth g: out or in by the
+ * surface's difference in its direction, and to the authored height (docs/infantry-art-plan.md §5). Bones neither girth
+ * measures keep `at`.
+ */
+export function fitAt(g, ref, bone, at) {
+  const a = g?.[bone], b = ref?.[bone];
+  if (!a || !b || g === ref) return at;
+  const d = Math.hypot(at[0], at[1]), th = Math.atan2(at[1], at[0]), dr = girthAt(a, th) - girthAt(b, th);
+  return [at[0] + (d ? (at[0] / d) * dr : 0), at[1] + (d ? (at[1] / d) * dr : 0), at[2] + b.z - a.z];
+}
+
 /** Rotation matrix (row-major 3×3) for Euler angles [x, y, z] in degrees, applied x first. */
 export function euler([x = 0, y = 0, z = 0] = []) {
   const [cx, sx, cy, sy, cz, sz] = [x, x, y, y, z, z].map((a, i) => (i % 2 ? Math.sin : Math.cos)(rad(a)));
@@ -161,7 +179,7 @@ export function addGear(M, fig, wardrobe, outfit, id, G, k) {
   for (const pl of kit) {
     const part = wardrobe.parts?.[pl.part], b = fig.bones.findIndex(x => x.name === pl.bone);
     if (!part || b < 0) throw new Error(`gear ${id}: no part ${pl.part} or bone ${pl.bone}`);
-    const { R, h } = G[b], head = fig.bones[b].head, PR = euler(pl.rot), at = pl.at ?? [0, 0, 0];
+    const { R, h } = G[b], head = fig.bones[b].head, PR = euler(pl.rot), at = fitAt(fig.girth, wardrobe.fit_girth, pl.bone, pl.at ?? [0, 0, 0]);
     for (const sh of part.shapes) {
       if (!sh.box && !sh.lathe && !sh.prism && !sh.strap) throw new Error(`gear ${id}: a shape of ${pl.part} is no box, lathe or strap`);
       const hex = sh.colour ?? outfit.paint?.[sh.paint], spec = sh.spec ?? (sh.paint === 'metal' ? 0.25 : 0.05);   // colour: the same on every outfit (glass)

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { dressedMesh, figureMesh, toneOn, headgearShell, Mesh, renderMesh, viewFor, lightFor, lathe, euler } from '../../../src/presentation/models/index.js';
+import { dressedMesh, figureMesh, toneOn, headFit, headgearShell, Mesh, renderMesh, viewFor, lightFor, lathe, euler } from '../../../src/presentation/models/index.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/art/${f}`, import.meta.url)));
 const look = read('body.json'), fig = read(`figure/${look.figure}.json`), patterns = read('patterns.json').patterns, wardrobe = { ...read('outfits.json'), patterns };
@@ -34,17 +34,18 @@ test('dressed: covered skin is gone, the head and hands stay, the fitted uniform
   assert.throws(() => dressedMesh(fig, look, wardrobe, 'no_such_outfit'), /no outfit/);
 });
 
-test('dressed: each garment vertex takes its zone colour from the outfit times its own shade', () => {
-  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+test('dressed: each garment vertex takes its zone colour from the outfit times its own shade, its strays from flat scaled by the cloth\'s fold', () => {
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), g = wardrobe.garments.uniform;
+  const fold = z => wardrobe.materials[g.materials[Object.keys(g.materials).sort((a, b) => b.length - a.length).find(k => g.zones[z].startsWith(k))]].fold;
   for (const id of ['us_m41', 'wh_m40']) {
-    const M = dressedMesh(fig, look, wardrobe, id), worn = fig.meshes.filter(m => !m.zones || wardrobe.outfits[id].wear[m.part]), tunic = worn.find(m => m.part === 'uniform'), mat = worn.indexOf(tunic);
-    const zc = wardrobe.outfits[id].wear.uniform.map(hex), t0 = M.M.indexOf(mat);
+    const tunic = fig.meshes.find(m => m.part === 'uniform'), M = dressedMesh({ ...fig, meshes: [tunic] }, look, wardrobe, id);   // the tunic alone: its first kept triangle is the mesh's first
+    const zc = wardrobe.outfits[id].wear.uniform.map(c => hex(c.split('/')[0])), t0 = 0;
     // the first source triangle the outfit keeps (not all three vertices mostly on a dropped bone)
     const pre = [...wardrobe.garments.uniform.drop, ...(wardrobe.outfits[id].drop?.uniform ?? [])], hit = fig.bones.map(b => pre.some(p => b.name.startsWith(p)));
     const gone = v => [0, 1, 2, 3].reduce((w, t) => w + (hit[tunic.J[v * 4 + t]] ? tunic.W[v * 4 + t] : 0), 0) > 0.5;
     let f = 0; while ([0, 1, 2].every(e => gone(tunic.I[f + e]))) f += 3;
     const q = tunic.I[f];
-    const want = zc[tunic.Z[q]].map(c => Math.min(255, c * tunic.S[q]));
+    const want = zc[tunic.Z[q]].map(c => Math.min(255, c * (1 + (tunic.S[q] - 1) * fold(tunic.Z[q]))));
     assert.ok(want.every((c, i) => Math.abs(M.C[t0 * 9 + i] - c) < 1e-9), `${id}: ${M.C.slice(t0 * 9, t0 * 9 + 3)} vs ${want}`);
   }
 });
@@ -114,7 +115,7 @@ test('patterns: each tile is w × h indices into its colours, with a source, aut
     assert.ok(p.rows.every(r => r.length === p.w && [...r].every(ch => +ch < p.colours.length)), `${id}: row width and indices`);
   }
   for (const [id, o] of Object.entries(wardrobe.outfits))
-    for (const c of Object.values(o.wear).flat()) if (c[0] === '@') assert.ok(patterns[c.slice(1)], `${id}: ${c}`);
+    for (const c of Object.values(o.wear).flat()) if (c[0] === '@') assert.ok(patterns[c.slice(1).split('/')[0]], `${id}: ${c}`);
   assert.throws(() => dressedMesh(fig, look, { ...wardrobe, patterns: {} }, 'wh_splinter'), /no pattern splinter_31/);
 });
 
@@ -160,4 +161,34 @@ test('goggles: the glass keeps its own colour on every outfit; each helmet\'s st
       assert.ok(r >= R - 0.001 && r <= R + 0.008, `${shape}: strap at ${r.toFixed(3)} m, shell ${R.toFixed(3)} m`);
     }
   }
+});
+
+test('dressed: a headgear scale grows the helmet about its crown by that factor', () => {
+  const pink = { light: '#FF00FF', deep: '#200020', on: 'helmet' }, size = w => {   // marked points above the shoulders: the helmet, not the armband
+    const M = dressedMesh(fig, look, w, 'us_m41', { mark: pink }), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < M.C.length; i += 3) if (M.C[i] > 20 && M.C[i + 1] === 0 && M.P[i + 2] > 1.5) for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], M.P[i + e]); hi[e] = Math.max(hi[e], M.P[i + e]); }
+    return hi.map((h, e) => h - lo[e]);
+  };
+  const shape = wardrobe.outfits.us_m41.headgear.shape, big = { ...wardrobe, headgear: { ...wardrobe.headgear, [shape]: { ...wardrobe.headgear[shape], scale: 1.2 } } };
+  const a = size(wardrobe), b = size(big);
+  a.forEach((d, e) => assert.ok(Math.abs(b[e] / d - 1.2) < 1e-6, `axis ${e}: ${b[e]} / ${d}`));
+});
+
+test('headFit: headgear keeps its fit on the head it was authored on; on another it grows with the girth and keeps its crown clearance', () => {
+  const ref = { z: 1.65, top: 1.75, r: Array(16).fill(0.1) }, big = { z: 1.6, top: 1.75, r: Array(16).fill(0.11) };
+  assert.deepEqual(headFit(ref, ref, 1.1, [0, 0, 0.2]), [1.1, [0, 0, 0.2]]);
+  const [s, at] = headFit(big, ref, 1.1, [0, 0, 0.2]);
+  assert.ok(Math.abs(s - 1.21) < 1e-9 && Math.abs(at[2] - 0.25) < 1e-9 && Math.abs(at[0]) < 1e-12 && Math.abs(at[1]) < 1e-12, `${s} ${at}`);
+});
+
+test('dressed: a colour naming /<material> wears that cloth, an unknown one throws; a figure that models its own webbing leaves out the outfit kit only', () => {
+  const us = wardrobe.outfits.us_m41, knit = { ...us, wear: { ...us.wear, uniform: us.wear.uniform.map((c, z) => (z === 21 ? c + '/knit' : c)) } };
+  const has = (M, n) => M.mats.some(m => m.noise === n);
+  assert.ok(!has(dressedMesh(fig, look, wardrobe, 'us_m41'), wardrobe.materials.knit.noise));
+  assert.ok(has(dressedMesh(fig, look, { ...wardrobe, outfits: { ...wardrobe.outfits, k: knit } }, 'k'), wardrobe.materials.knit.noise));
+  const silk = { ...us, wear: { ...us.wear, uniform: us.wear.uniform.map(c => c + '/silk') } };
+  assert.throws(() => dressedMesh(fig, look, { ...wardrobe, outfits: { ...wardrobe.outfits, s: silk } }, 's'), /no material silk/);
+  const bare = { ...wardrobe, outfits: { ...wardrobe.outfits, bare: { ...us, kit: [] } } }, tris = M => M.M.length;
+  assert.equal(tris(dressedMesh({ ...fig, webbing: true }, look, wardrobe, 'us_m41')), tris(dressedMesh(fig, look, bare, 'bare')));
+  assert.ok(tris(dressedMesh({ ...fig, webbing: true }, look, wardrobe, 'us_m41', { kit: ['pack'] })) > tris(dressedMesh(fig, look, bare, 'bare')), 'the class kit stays');
 });

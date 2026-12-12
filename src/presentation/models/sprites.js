@@ -54,8 +54,9 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   const lookKey = f => [f.outfit, f.kit.join('+'), f.cap ?? '', f.mark ? `${f.mark.on}:${f.mark.light}` : '', f.net ? 'net' : '', f.model ?? '', f.cls, f.pose, f.variant, f.frame, f.carry ? Object.values(f.carry).join(':') : '', f.reach ? JSON.stringify(f.reach) : ''].join('|');
   /** A figure's posed, dressed and armed mesh: { M, head } (head: the Head bone's base in model space, for the portrait). */
   const figureMesh = f => {
-    const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined, reach: f.reach });
-    const M = dressedMesh(art.figure, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
+    const fig = art.figures?.[art.wardrobe.outfits[f.outfit]?.base] ?? art.figure;   // a local-only base body when this copy has it (services/data LOCAL_FIGURES)
+    const p = poseFor(fig, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined, reach: f.reach });
+    const M = dressedMesh(fig, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
     if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
     if (p.weapon && f.carry) {   // the packed gun on his shoulder: its middle on the load frame, turned by carry_turn
       const c = f.carry, g = TEAM_WEAPONS[c.builder](paletteOf(art.paints[c.faction] ?? art.paints.default), { spread: 0, crew: 0, de: c.de });
@@ -64,7 +65,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       const R = mul3(p.weapon.R, euler(c.turn)), Rm = [0, 1, 2].map(e => R[e * 3] * mid[0] + R[e * 3 + 1] * mid[1] + R[e * 3 + 2] * mid[2]);
       M.add(g, R, p.weapon.h.map((x, e) => x - Rm[e]));
     }
-    return { M, head: poseBones(art.figure, p.pose, art.look.build)[art.figure.bones.findIndex(b => b.name === 'Head')].h };
+    return { M, head: poseBones(fig, p.pose, art.look.build)[fig.bones.findIndex(b => b.name === 'Head')].h };
   };
   let spent = 0, baked = 0, deferred = false;
   /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }; over the frame's budget his last shown look, or null. */

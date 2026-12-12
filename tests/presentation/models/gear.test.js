@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { euler, roundBox, lathe, prism, strapOn } from '../../../src/presentation/models/index.js';
+import { euler, roundBox, lathe, prism, strapOn, girthAt, fitAt } from '../../../src/presentation/models/index.js';
 
 const close = (a, b, e = 1e-9) => a.every((x, i) => Math.abs(x - b[i]) < e);
 const extent = P => [0, 1, 2].map(e => { let lo = Infinity, hi = -Infinity; for (let i = e; i < P.length; i += 3) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); } return [lo, hi]; });
@@ -65,4 +65,20 @@ test('strapOn: the band lies just off the cloth along the path, `width` wide', (
   const [x, y, z] = extent(P);
   assert.ok(close(z, [0.003, 0.007], 1e-9), `z ${z}`);
   assert.ok(close(y, [-0.02, 0.02], 1e-9) && close(x, [-0.08, 0.08], 1e-9));
+});
+
+test('girthAt: the surface distance at an angle, linear between the measured sectors', () => {
+  const g = { r: [0.1, 0.2, 0.3, 0.4] };   // sectors at 0, 90, 180, 270 degrees
+  assert.ok(Math.abs(girthAt(g, 0) - 0.1) < 1e-12);
+  assert.ok(Math.abs(girthAt(g, Math.PI / 4) - 0.15) < 1e-12);
+  assert.ok(Math.abs(girthAt(g, -Math.PI / 4) - 0.25) < 1e-12);   // between 270 (0.4) and 0 (0.1)
+});
+
+test('fitAt: gear stays put on the figure it was authored on; on another it moves out by the surface difference and to the authored height; unmeasured bones keep it', () => {
+  const ref = { spine_03: { z: 1.27, r: Array(16).fill(0.15) } }, big = { spine_03: { z: 1.2, r: Array(16).fill(0.2) } };
+  assert.deepEqual(fitAt(ref, ref, 'spine_03', [-0.2, 0, 0.05]), [-0.2, 0, 0.05]);
+  assert.ok(close(fitAt(big, ref, 'spine_03', [-0.2, 0, 0.05]), [-0.25, 0, 0.12]));
+  assert.ok(close(fitAt(big, ref, 'spine_03', [0, 0.1, 0]), [0, 0.15, 0.07]));
+  assert.deepEqual(fitAt(big, ref, 'thigh_l', [1, 2, 3]), [1, 2, 3]);
+  assert.deepEqual(fitAt(undefined, ref, 'spine_03', [1, 2, 3]), [1, 2, 3]);
 });

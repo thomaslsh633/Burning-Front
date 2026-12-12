@@ -47,7 +47,14 @@
         "middle",
         "ring",
         "pinky"
-      ]
+      ],
+      "materials": {
+        "skin": "skin",
+        "leather strap": "leather",
+        "armband": "wool",
+        "cloth": "wool",
+        "black": "leather"
+      }
     },
     "boots": {
       "zones": [
@@ -61,7 +68,56 @@
       "covers": [
         "foot",
         "ball"
-      ]
+      ],
+      "materials": {
+        "foot": "leather",
+        "shaft": "canvas"
+      }
+    }
+  },
+  "materials": {
+    "about": "Cloth by kind (docs/infantry-art-plan.md §4): spec (shine), noise (surface variation), dirt (ground dirt toward the feet, bake.js), fold (how far the painted fold shade strays from flat: 1 as imported). A garment names the default per zone kind (its zones' name prefix); a wear colour may name another after a slash.",
+    "wool": {
+      "spec": 0,
+      "noise": 0.35,
+      "dirt": 0.25,
+      "fold": 1
+    },
+    "twill": {
+      "spec": 0,
+      "noise": 0.25,
+      "dirt": 0.3,
+      "fold": 1.15
+    },
+    "smock": {
+      "spec": 0,
+      "noise": 0.2,
+      "dirt": 0.35,
+      "fold": 0.9
+    },
+    "canvas": {
+      "spec": 0,
+      "noise": 0.15,
+      "dirt": 0.4,
+      "fold": 0.7
+    },
+    "leather": {
+      "spec": 0.15,
+      "noise": 0.2,
+      "dirt": 0.3,
+      "fold": 0.8
+    },
+    "knit": {
+      "spec": 0,
+      "noise": 0.5,
+      "dirt": 0.1,
+      "fold": 0.6
+    },
+    "skin": {
+      "spec": 0.05,
+      "noise": 0.1,
+      "dirt": 0,
+      "fold": 0.8
     }
   },
   "headgear": {
@@ -746,6 +802,7 @@
   "outfits": {
     "us_m41": {
       "name": "US olive tunic, wool trousers, canvas leggings, russet boots",
+      "base": "us_m41",
       "wear": {
         "uniform": [
           "#DEAE90",
@@ -1086,14 +1143,14 @@
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@splinter_31",
-          "@splinter_31",
+          "@splinter_31/smock",
+          "@splinter_31/smock",
           "#2A2826",
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@splinter_31",
-          "@splinter_31",
+          "@splinter_31/smock",
+          "@splinter_31/smock",
           "#2A2826"
         ]
       },
@@ -1131,14 +1188,14 @@
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@splinter_rain",
-          "@splinter_rain",
+          "@splinter_rain/smock",
+          "@splinter_rain/smock",
           "#2A2826",
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@splinter_rain",
-          "@splinter_rain",
+          "@splinter_rain/smock",
+          "@splinter_rain/smock",
           "#2A2826"
         ]
       },
@@ -1176,14 +1233,14 @@
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@marsh_tan",
-          "@marsh_tan",
+          "@marsh_tan/smock",
+          "@marsh_tan/smock",
           "#2A2826",
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@marsh_tan",
-          "@marsh_tan",
+          "@marsh_tan/smock",
+          "@marsh_tan/smock",
           "#2A2826"
         ]
       },
@@ -1221,14 +1278,14 @@
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@telo_mimetico",
-          "@telo_mimetico",
+          "@telo_mimetico/smock",
+          "@telo_mimetico/smock",
           "#2A2826",
           "#DEAE90",
           "#3A2A1E",
           "#5E6355",
-          "@telo_mimetico",
-          "@telo_mimetico",
+          "@telo_mimetico/smock",
+          "@telo_mimetico/smock",
           "#2A2826"
         ]
       },
@@ -1266,14 +1323,14 @@
           "#DEAE90",
           "#4A3A2C",
           "#746C48",
-          "@telo_mimetico",
-          "@telo_mimetico",
+          "@telo_mimetico/smock",
+          "@telo_mimetico/smock",
           "#4A3A2C",
           "#DEAE90",
           "#4A3A2C",
           "#746C48",
-          "@telo_mimetico",
-          "@telo_mimetico",
+          "@telo_mimetico/smock",
+          "@telo_mimetico/smock",
           "#4A3A2C"
         ],
         "boots": [
@@ -1325,14 +1382,14 @@
           "#DEAE90",
           "#3A2A1E",
           "#A08B66",
-          "@denison",
-          "@denison",
+          "@denison/smock",
+          "@denison/smock",
           "#8E7A58",
           "#DEAE90",
           "#A49C78",
           "#BFA676",
-          "@denison",
-          "@denison",
+          "@denison/smock",
+          "@denison/smock",
           "#A49C78"
         ],
         "boots": [

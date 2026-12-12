@@ -3,6 +3,17 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art phase A: local base figures, materials, gear fit (2026-12-12)
+- A local build can dress soldiers on a base figure of its own (`data/art/local/`, git-ignored, never in the Pages
+  build): an outfit names its `base`, and without that figure it falls back to the committed one.
+- Cloth zones have materials (wool, twill, smock, canvas, leather, knit, skin) that set sheen, weave noise, ground dirt
+  and how strongly the fold shade shows; a wear colour can name its own (`#hex/twill`, `@pattern/smock`).
+- Gear and headgear are moved to sit on any figure: figures carry their girth (surface distance around the torso and
+  skull), and placements move by the difference to the committed figure.
+- Tools: `tools/cod/fit.py` (Blender: fits a captured soldier to our skeleton) and `tools/cod/zones.js` (zones it into
+  the uniform and boots layout, with the body's hands); `tools/import-figure.js` measures girth and takes `--centre`,
+  `--kit`, `--licence`.
+
 ## rewrite — British Stuart and Grant models (2026-12-12)
 - The British Stuart and Grant have tank models (for now the American M5A1 Stuart and M3 Lee, turrets turning on their own).
 

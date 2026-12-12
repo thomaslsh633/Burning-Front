@@ -1,0 +1,97 @@
+{
+  "about": "US M41 base (docs/infantry-art-plan.md §2): heights measured on the fitted capture at 1.75 m",
+  "boot_top": 0.26,
+  "jacket_hem": 0.88,
+  "belt": [
+    0.9,
+    1.06
+  ],
+  "armband": {
+    "bone": "upperarm_l",
+    "from": 0.3,
+    "to": 0.5
+  },
+  "webbing": true,
+  "islands": [
+    {
+      "at": [
+        0.081,
+        -0.217,
+        0.769
+      ],
+      "r": 0.05,
+      "as": "drop",
+      "what": "holster (officers get our own, plan §8)"
+    },
+    {
+      "at": [
+        -0.008,
+        -0.237,
+        0.851
+      ],
+      "r": 0.04,
+      "as": "drop",
+      "what": "holster flap"
+    },
+    {
+      "at": [
+        -0.142,
+        0.173,
+        0.994
+      ],
+      "r": 0.05,
+      "as": "belt",
+      "what": "bayonet scabbard"
+    },
+    {
+      "at": [
+        -0.138,
+        0.19,
+        0.925
+      ],
+      "r": 0.04,
+      "as": "belt",
+      "what": "bayonet scabbard"
+    },
+    {
+      "at": [
+        -0.176,
+        0.226,
+        0.709
+      ],
+      "r": 0.05,
+      "as": "belt",
+      "what": "bayonet scabbard"
+    },
+    {
+      "at": [
+        0.092,
+        0.001,
+        0.991
+      ],
+      "r": 0.06,
+      "as": "belt",
+      "what": "belt front"
+    },
+    {
+      "at": [
+        -0.167,
+        -0.101,
+        0.894
+      ],
+      "r": 0.05,
+      "as": "belt",
+      "what": "pouch"
+    },
+    {
+      "at": [
+        -0.159,
+        -0.093,
+        0.981
+      ],
+      "r": 0.04,
+      "as": "belt",
+      "what": "pouch"
+    }
+  ]
+}

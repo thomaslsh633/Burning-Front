@@ -6,6 +6,7 @@
 // node tools/import-figure.js <body.gltf> --out data/art/figure/male.json [--height 1.75]
 //   [--add <part>=<extra.gltf>]… (hair and other meshes skinned to the same skeleton, matched by bone name)
 //   [--tex <material>=<texture.png>]… (use this texture instead of the one the glTF names)
+//   [--colour <material>=r,g,b]… (a flat vertex colour for a material with no texture: the MPFB body, tools/mpfb/)
 //   [--part <material>=<part>]… (part names: skin, eyes, hair; default skin)
 //   [--skip <material>]… (leave out meshes of this material, e.g. the hands an outfit part carries)
 //   [--zones <part>=<k>]… (a garment: its vertex colours split into k colour zones by k-means, lightest first, each
@@ -16,15 +17,19 @@
 //   [--fit <part>=<static.gltf>]… (an unrigged outfit, e.g. a whole soldier made for another body, in T-pose: stretched
 //     to the body's height and arm span, centred on it, sleeves centred on the arms, each vertex taking the weights
 //     of the nearest body skin vertex)
+//   [--centre <part>] (centre the figure in plan on this part instead of skin: a fitted CoD soldier, tools/cod/)
+//   [--kit <text>] [--licence <text>] (the source written into the figure; default the Quaternius CC0 kit)
+// Every figure gets its girth (tools/lib/girth.js), so gear and headgear authored on another figure can be fitted to it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng } from './lib/png.js';
+import { measureGirth } from './lib/girth.js';
 
-const args = process.argv.slice(2), opt = { add: [], fit: [], tex: {}, part: {}, zones: {}, split: {}, skip: [], height: 1.75 };
+const args = process.argv.slice(2), opt = { add: [], fit: [], tex: {}, colour: {}, part: {}, zones: {}, split: {}, skip: [], height: 1.75, centre: 'skin', kit: 'Quaternius Universal Base Characters (Standard, free)', licence: 'CC0 1.0' };
 for (let i = 1; i < args.length; i += 2) {
   const k = args[i].slice(2), v = args[i + 1];
   if (k === 'add' || k === 'fit') opt[k].push(v.split('='));
-  else if (k === 'tex' || k === 'part' || k === 'zones' || k === 'split') { const [a, b] = v.split('='); opt[k][a] = b; }
+  else if (k === 'tex' || k === 'colour' || k === 'part' || k === 'zones' || k === 'split') { const [a, b] = v.split('='); opt[k][a] = b; }
   else if (k === 'skip') opt.skip.push(v);
   else opt[k] = k === 'height' ? +v : v;
 }
@@ -62,7 +67,7 @@ const parentOf = new Map(); body.j.nodes.forEach((n, i) => (n.children || []).fo
 const textures = new Map();
 const texture = (g, matName) => {
   const m = g.j.materials.find(x => x.name === matName), t = m?.pbrMetallicRoughness?.baseColorTexture;
-  const file = opt.tex[matName] ?? (t && path.join(g.dir, g.j.images[g.j.textures[t.index].source].uri));
+  const file = opt.tex[matName] ?? (t && path.join(g.dir, decodeURIComponent(g.j.images[g.j.textures[t.index].source].uri)));   // glTF uris are percent-encoded
   if (!file) return null;
   if (!textures.has(file)) textures.set(file, decodePng(fs.readFileSync(file)));
   return textures.get(file);
@@ -80,6 +85,7 @@ const sample = (T, [u, v]) => {
   return n ? s.map(x => Math.round(x / n)) : [128, 128, 128];
 };
 
+const flat = matName => opt.colour[matName]?.split(',').map(Number) ?? [128, 128, 128];
 const meshes = [];
 const importFrom = (g, partOverride, fromBody = false) => {
   const W = g === body ? W0 : worlds(g.j);
@@ -98,7 +104,7 @@ const importFrom = (g, partOverride, fromBody = false) => {
         const s = Wt[q].reduce((a, b) => a + b, 0), pos = [0, 0, 0], nor = [0, 0, 0];
         for (let t = 0; t < 4; t++) { const w = Wt[q][t] / s; if (!w) continue; const m = jm[J[q][t]], a = xf(m, v), b = xf(m, N[q], 0); for (let c = 0; c < 3; c++) { pos[c] += w * a[c]; nor[c] += w * b[c]; } }
         out.P.push(...toOurs(pos)); out.N.push(...toOurs(nor));
-        out.C.push(...(T ? sample(T, UV[q]) : [128, 128, 128]));
+        out.C.push(...(T ? sample(T, UV[q]) : flat(matName)));
         const ws = [0, 1, 2, 3].map(t => Math.round((Wt[q][t] / s) * 1000)); ws[ws.indexOf(Math.max(...ws))] += 1000 - ws.reduce((a, b) => a + b, 0);
         for (let t = 0; t < 4; t++) { out.J.push(ws[t] ? remap[J[q][t]] : 0); out.W.push(ws[t] / 1000); }
       });
@@ -113,7 +119,7 @@ const importStatic = (g, node, m, part) => {
     const out = { part, material: matName, fit: true, P: [], N: [], C: [], J: [], W: [], I: g.acc(p.indices) };
     g.acc(p.attributes.POSITION).forEach(v => out.P.push(...toOurs(xf(m, v))));
     g.acc(p.attributes.NORMAL).forEach(v => out.N.push(...toOurs(xf(m, v, 0))));
-    UV.forEach(uv => out.C.push(...(T ? sample(T, uv) : [128, 128, 128])));
+    UV.forEach(uv => out.C.push(...(T ? sample(T, uv) : flat(matName))));
     meshes.push(out);
   }
 };
@@ -211,8 +217,9 @@ meshes.forEach(m => delete m.fit);
 
 // scale to the height, feet on the ground, centred over the origin in plan
 let lo = Infinity, hi = -Infinity, cx = 0, cy = 0, n = 0;
-for (const m of meshes.filter(x => x.fromBody)) for (let i = 0; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i + 2]); hi = Math.max(hi, m.P[i + 2]); if (m.part === 'skin') { cx += m.P[i]; cy += m.P[i + 1]; n++; } }
+for (const m of meshes.filter(x => x.fromBody)) for (let i = 0; i < m.P.length; i += 3) { lo = Math.min(lo, m.P[i + 2]); hi = Math.max(hi, m.P[i + 2]); if (m.part === opt.centre) { cx += m.P[i]; cy += m.P[i + 1]; n++; } }
 const sc = opt.height / (hi - lo), r4 = x => Math.round(x * 1e4) / 1e4, r3 = x => Math.round(x * 1e3) / 1e3;
+if (!n) throw new Error(`no part ${opt.centre} to centre on (--centre)`);
 cx /= n; cy /= n;
 const place = v => [r4((v[0] - cx) * sc), r4((v[1] - cy) * sc), r4((v[2] - lo) * sc)];
 for (const m of meshes) {
@@ -277,8 +284,9 @@ const bones = skin0.joints.map((jn, k) => {
   return { name: boneName[k], parent: p === undefined ? -1 : boneIx.get(body.j.nodes[p].name), head: place(toOurs(xf(m, [0, 0, 0]))), rest: cols.flat() };
 });
 
-const out = { source: { kit: 'Quaternius Universal Base Characters (Standard, free)', licence: 'CC0 1.0', files: [args[0], ...opt.add.map(a => a[1]), ...opt.fit.map(a => a[1])].map(f => path.basename(f)) },
+const out = { source: { kit: opt.kit, licence: opt.licence, files: [args[0], ...opt.add.map(a => a[1]), ...opt.fit.map(a => a[1])].map(f => path.basename(f)) },
   height: opt.height, garments, bones, meshes };
+out.girth = measureGirth(out);
 fs.mkdirSync(path.dirname(opt.out), { recursive: true });
 fs.writeFileSync(opt.out, JSON.stringify(out));
 console.log(`${opt.out}: ${bones.length} bones, ${meshes.map(m => `${m.part}/${m.material} ${m.P.length / 3} v ${m.I.length / 3} t`).join(', ')}, ${(fs.statSync(opt.out).size / 1e6).toFixed(2)} MB`);

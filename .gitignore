@@ -1,3 +1,5 @@
 dist/
 node_modules/
 __pycache__/
+# local-only figures built on non-free models (docs/infantry-art-plan.md §1): never committed, never published
+data/art/local/

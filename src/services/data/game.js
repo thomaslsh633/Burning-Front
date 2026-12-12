@@ -12,8 +12,19 @@ const ART_FILES = ['models', 'figure/male', 'body', 'outfits', 'patterns', 'pose
 /** Paths (relative to the repo root) of every file the game reads, besides the compiled maps. */
 export const gameFiles = () => ['data/generated/units.json', 'data/generated/power.json', ...ART_FILES, ...BALANCE_FILES.map(n => `data/balance/${n}.json`), ...RULE_FILES.map(n => `data/rules/${n}.json`)];
 
-/** files: { path: parsed json } (gameFiles()), maps / missions: { id: compiled } → { units, power, art, balance, rules, maps, missions } */
-export function assembleGameData(files, maps, missions = {}) {
+/**
+ * Local-only figures (docs/infantry-art-plan.md §1): data/art/local/ is git-ignored and never published. Its index lists
+ * base ids, each a figure file there; an outfit with `base` wears that figure when it is present, the committed one
+ * otherwise. The game loads them when they exist (app/boot.js); tests and tools never do.
+ */
+export const LOCAL_FIGURES = 'data/art/local';
+
+/**
+ * files: { path: parsed json } (gameFiles()), maps / missions: { id: compiled }, figures: { <base id>: local figure }
+ * → { units, power, art, balance, rules, maps, missions }. art.wardrobe.fit_girth is the committed figure's girth: gear
+ * and headgear are authored on it and fitted to any other figure by the difference (garment.js, gear.js).
+ */
+export function assembleGameData(files, maps, missions = {}, figures = {}) {
   const pick = (dir, names) => Object.fromEntries(names.map(n => [n.replace('-', '_'), files[`data/${dir}/${n}.json`]]));
-  return { units: indexUnits(files['data/generated/units.json']).units, power: files['data/generated/power.json'].squads, art: { ...files['data/art/models.json'], figure: files['data/art/figure/male.json'], look: files['data/art/body.json'], wardrobe: { ...files['data/art/outfits.json'], patterns: files['data/art/patterns.json'].patterns }, poses: files['data/art/poses.json'], arms: files['data/art/small-arms.json'], infantry: files['data/art/infantry.json'] }, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
+  return { units: indexUnits(files['data/generated/units.json']).units, power: files['data/generated/power.json'].squads, art: { ...files['data/art/models.json'], figure: files['data/art/figure/male.json'], figures, look: files['data/art/body.json'], wardrobe: { ...files['data/art/outfits.json'], patterns: files['data/art/patterns.json'].patterns, fit_girth: files['data/art/figure/male.json'].girth }, poses: files['data/art/poses.json'], arms: files['data/art/small-arms.json'], infantry: files['data/art/infantry.json'] }, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
 }

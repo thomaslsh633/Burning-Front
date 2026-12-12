@@ -42,11 +42,59 @@
             "items": {
               "type": "string"
             }
+          },
+          "materials": {
+            "type": "object",
+            "description": "default material per zone kind: the longest key the zone name starts with",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": false,
         "required": [
           "zones"
+        ]
+      }
+    },
+    "materials": {
+      "type": "object",
+      "description": "cloth by kind: spec, noise, dirt (Mesh.mat) and fold (vertex shade gain)",
+      "properties": {
+        "about": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "spec": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "noise": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dirt": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "fold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "spec",
+          "noise",
+          "dirt",
+          "fold"
         ]
       }
     },
@@ -63,16 +111,9 @@
             "additionalProperties": {
               "type": "array",
               "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/Hex"
-                  },
-                  {
-                    "type": "string",
-                    "pattern": "^@[a-z0-9_]+$"
-                  }
-                ],
-                "description": "zone colour, or '@<pattern id>' of data/art/patterns.json"
+                "type": "string",
+                "pattern": "^(#[0-9A-Fa-f]{6}|@[a-z0-9_]+)(/[a-z]+)?$",
+                "description": "zone colour or '@<pattern id>' of data/art/patterns.json, optionally '/<material>' of materials"
               },
               "minItems": 1
             }
@@ -115,6 +156,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "base": {
+            "type": "string",
+            "description": "the local-only base body this outfit wears when present (data/art/local, docs/infantry-art-plan.md §1-2); the committed figure otherwise"
           }
         },
         "additionalProperties": false,
@@ -206,6 +251,12 @@
             "type": "number",
             "minimum": -0.5,
             "maximum": 0.5
+          },
+          "scale": {
+            "type": "number",
+            "description": "size × the measured shell (strategy-game reading; follows the body's head scale)",
+            "minimum": 0.8,
+            "maximum": 1.4
           },
           "band": {
             "type": "array",

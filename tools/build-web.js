@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gameFiles } from '../src/services/data/index.js';
+import { gameFiles, LOCAL_FIGURES } from '../src/services/data/index.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.join(root, 'dist/web');
 const KEEP = ['.js', '.css', '.json', '.html', '.webmanifest', '.svg', '.png'];
@@ -15,7 +15,8 @@ const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }
 
 export function webFiles() {
   return ['game.html', 'manifest.webmanifest', 'sw.js', ...walk('icons'), ...['app', 'logic', 'presentation', 'services'].flatMap(d => walk(`src/${d}`)),
-    ...gameFiles(), 'data/generated/i18n.json', ...walk('data/generated/maps'), ...walk('data/generated/missions')];
+    ...gameFiles(), 'data/generated/i18n.json', ...walk('data/generated/maps'), ...walk('data/generated/missions'),
+    ...(fs.existsSync(path.join(root, LOCAL_FIGURES)) ? walk(LOCAL_FIGURES) : [])];   // local-only figures: on this machine only (git-ignored, so never on Pages)
 }
 
 /** Write dist/web. → { files, bytes } */
