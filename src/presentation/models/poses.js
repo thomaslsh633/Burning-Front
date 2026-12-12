@@ -71,7 +71,7 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
     const pin = mul(X[k].R, hold.at).map((d, i) => X[k].h[i] + d);
     weapon = { R, h: sub(pin, mul(R, an)) };
     for (const [hand, h] of Object.entries(hold.hands ?? {})) {
-      const a = ref.anchors[h.on];
+      const a = ref.anchors[h.on] && [ref.anchors[h.on][0] + (h.slide ?? 0), ref.anchors[h.on][1], ref.anchors[h.on][2]];   // slide: along the bore from the anchor
       if (!ARM[hand] || !a) throw new Error(`pose ${name}: no hand ${hand} or anchor ${h.on}`);
       const { palm, fingers } = palmOf(fig, hand), W = mul3(mul3(R, basis(h.fingers, h.palm)), tr3(basis(fingers, BIND_PALM)));
       const into = unit(mul(R, h.palm)), at = mul(R, a).map((d, i) => weapon.h[i] + d - into[i] * (ref.radius ?? 0.015));   // the palm lies on the weapon's surface

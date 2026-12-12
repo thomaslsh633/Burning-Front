@@ -26,6 +26,12 @@
           "minimum": -30,
           "maximum": 120
         },
+        "slide": {
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2,
+          "description": "metres along the bore from the anchor (minus: toward the butt), e.g. the firing hand on the wrist of the stock behind the trigger"
+        },
         "elbow": {
           "$ref": "#/$defs/V3"
         }
@@ -208,7 +214,7 @@
           },
           "variants": {
             "type": "array",
-            "description": "Other ways to stand in this pose (each member keeps one, picked by unit id and slot): body angles over the pose's, hold fields over the class's hold (no hands: they stay on the same anchors).",
+            "description": "Other ways to stand in this pose (each member keeps one, picked by unit id and slot): body angles over the pose's, hold fields over the class's hold (hands, when given, replace the class's hands whole).",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -242,6 +248,12 @@
                       },
                       "up": {
                         "$ref": "#/$defs/V3"
+                      },
+                      "hands": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "$ref": "#/$defs/Hand"
+                        }
                       }
                     }
                   }

@@ -19,7 +19,8 @@ test('zoneCapture: kind × band zones by height and bone, armband, belt, bare sk
   const fig = { source: {}, height: 1.75, bones: BONES, meshes: [
     mesh('skin', [tri('pelvis', [0.1, 0, 1.3]), tri('pelvis', [0.1, 0, 0.95]), tri('pelvis', [0.1, 0, 0.5]), tri('pelvis', [0.1, 0, 0.15]),
       tri('upperarm_l', [0, 0.29, 1.4]), tri('hand_l', [0, 0.65, 1.4], [0, 0.6, 1.39]), tri('foot_l', [0.1, 0.1, 0.03], [0.05, 0.1, 0.04]),
-      { b: 'pelvis', at: [[0.1, -0.2, 0.7], [0.11, -0.2, 0.7], [0.1, -0.21, 0.7]] }]),   // a separate piece: a holster
+      { b: 'pelvis', at: [[0.1, -0.2, 0.7], [0.11, -0.2, 0.7], [0.1, -0.21, 0.7]] },   // a separate piece: a holster
+      tri('lowerarm_l', [0, 0.5, 1.41]), tri('lowerarm_l', [0, 0.63, 1.41])]),   // a sleeve before the wrist, and a cuff past it
     { ...mesh('head', Array.from({ length: 8 }, (_, k) => tri('Head', [0.04 + 0.06 * Math.cos(k), 0.02 + 0.06 * Math.sin(k), 1.7], [0.04, 0.02, 1.75])), [200, 150, 100]), material: 'fit_head' },
     mesh('bare', [tri('thigh_l', [0.05, 0.1, 0.6]), tri('thigh_l', [0.25, 0.1, 0.62])], [190, 140, 110]), mesh('bare', [tri('thigh_l', [0.03, 0.1, 0.7])], [90, 90, 90])] };   // a knee, a strap off the hip, a grey one
   // the hand and foot triangles hang wholly on their bones (their shared corner too)
@@ -45,6 +46,8 @@ test('zoneCapture: kind × band zones by height and bone, armband, belt, bare sk
   assert.equal(zoneAt(uniform, [0, 0.29, 1.4]), 3 * 6 + 2);   // armband: 45 % down the upper arm
   assert.equal(zoneAt(uniform, [0.1, -0.2, 0.7]), undefined); // the dropped piece
   assert.equal(zoneAt(uniform, [0, 0.65, 1.4]), undefined);   // the capture's hand
+  assert.equal(zoneAt(uniform, [0, 0.5, 1.41]), 3 * 6 + 3);   // the sleeve
+  assert.equal(zoneAt(uniform, [0, 0.63, 1.41]), undefined);  // the cuff past the wrist, over the reference hand
   assert.equal(boots.I.length, 3);                            // only the foot triangle
   assert.equal(zoneAt(boots, [0.1, 0.1, 0.03]), 0);
   assert.ok(uniform.S.every(s => s >= 0.55 && s <= 1.25));

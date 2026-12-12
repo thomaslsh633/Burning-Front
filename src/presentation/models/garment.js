@@ -105,7 +105,7 @@ function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k, mark, netTex) {
   const mat = M.mat([128, 128, 128], { spec: hg.spec ?? 0.3, noise: hg.noise ?? 0.1, dirt: 0 }), netted = netTex && M.mat([128, 128, 128], { spec: 0.05, noise: 0.3, dirt: 0, tex: netTex });
   const t = -(hg.pitch ?? 0), T = [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];   // pitch > 0: visor up, back down
   const [sc, at] = headFit(fig.girth?.Head, wardrobe.fit_girth?.Head, hg.scale ?? 1, hg.at);
-  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x * sc + at[e])).map((d, e) => (h[e] + d) * k);
+  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x * sc[e] + at[e])).map((d, e) => (h[e] + d) * k);
   const nv = i => rot(R, rot(T, sh.N.slice(i * 3, i * 3 + 3)));
   for (let t = 0; t < sh.I.length; t += 3) {
     const [a, bb, cc] = [sh.I[t], sh.I[t + 1], sh.I[t + 2]], base = marked(t) ? mc : c, col = i => base.map(x => x * sh.shade[i]);
@@ -128,13 +128,16 @@ export function wornFigure(art, f) {
   return { ...body, meshes: [...face.meshes.filter(m => m.face).map(moved), ...body.meshes.filter(m => !m.face)], girth: { ...body.girth, Head: face.girth?.Head ?? body.girth?.Head } };
 }
 
-/** Headgear scale and offset on a head of girth g, authored on a head of girth ref (tools/lib/girth.js): same crown clearance, size by mean girth. */
+/**
+ * Headgear scale [x, y, z] and offset on a head of girth g, authored on a head of girth ref (tools/lib/girth.js): same crown
+ * clearance; across and front to back it grows with the mean girth, its height (crown to rim) stays, so the rim stays above the eyes.
+ */
 export function headFit(g, ref, scale, at) {
-  if (!g || !ref || g === ref) return [scale, at];
+  if (!g || !ref || g === ref) return [[scale, scale, scale], at];
   const mean = x => x.r.reduce((a, b) => a + b, 0) / x.r.length, s = mean(g) / mean(ref);
   const c = x => [girthAt(x, 0) - girthAt(x, Math.PI), girthAt(x, Math.PI / 2) - girthAt(x, -Math.PI / 2)].map(d => d / 2);   // the skull's middle off the bone
   const cg = c(g), cr = c(ref);
-  return [scale * s, [at[0] + cg[0] - cr[0], at[1] + cg[1] - cr[1], at[2] + (g.top - g.z) - (ref.top - ref.z)]];
+  return [[scale * s, scale * s, scale], [at[0] + cg[0] - cr[0], at[1] + cg[1] - cr[1], at[2] + (g.top - g.z) - (ref.top - ref.z)]];
 }
 
 /** Vertices of garment mesh m that hang mostly (weight > 0.5) on a bone whose name starts with one of `prefixes`. */

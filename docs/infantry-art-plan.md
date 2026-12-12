@@ -33,20 +33,21 @@ Recommended setup:
 
 ## 2. Base bodies
 
-There are five CoD packs, holding 24 soldiers. Each faction keeps **one body per climate** (the user's decision,
+There are five CoD packs, holding 24 soldiers. Each faction keeps **at most one body per climate** (the user's decision,
 2026-12-13): fewer, cleaner bodies. Every other soldier only lends his head to the faction's face pool, so squads and
 portraits still show different faces. Each base is a body with no helmet; the headgear, the faction kit and the class
 gear come from our data, and outfits re-colour one body for every unit type of that climate.
 
 | Faction | Temperate | Desert | Winter |
 | --- | --- | --- | --- |
-| US | `us_temperate`: US ranger 1, M41 jacket, bloused trousers | `us_desert`: US ranger 2, HBT cottons | none in the packs |
+| US | `us_temperate`: US ranger 1, M41 jacket, bloused trousers | none: one US body (no US desert soldier in the packs, and in Tunisia the US wore the same wool and M41 jacket) | none in the packs |
 | German | `german_temperate`: Normandy German 2, M40 tunic, jackboots | `german_desert`: German Africa 1, tropical tunic, lace boots | Normandy German 1, greatcoat: held back, it fails `tools/cod/check-local.js` (a flap and a stretched glove); its head is in the pool |
 | British | `british_temperate`: British 1, battledress, anklets | `british_desert`: British Africa 1, drill shirt, shorts | none in the packs |
 
 Face pools, the cleanest three heads of each faction, each sitting on every body of the faction: American (US ranger 1, 3, 6),
 German (Normandy German 2, German Africa 1, Normandy German 1), British (British 1, 2, 3). `node tools/cod/check-local.js`
-checks every body (weights, stretch in the ready pose, parts far from their bone) and every face (no gap above the collar)
+checks every body (weights, slivers and inside-out triangles in the ready pose, against the committed figure; parts far
+from their bone) and every face (no gap above the collar)
 before any render.
 
 **No base exists** for the following:

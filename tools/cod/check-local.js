@@ -1,8 +1,12 @@
 // Integrity checks of the local base figures (tools/cod/build-local.js), run before any render: every body must pass.
 //   weights   every vertex's skin weights sum to 1 (no orphan vertex left at the origin)
-//   stretch   no triangle in the 'ready' pose grows past 12 cm and 3 times its bind size (a spike)
+//   stretch   no triangle in the 'ready' pose grows past 5 cm and twice its bind size (a spike, a sleeve sliver at the elbow)
+//   flipped   no triangle the pose turns inside out (its face against its corners' normals, when it was not at rest)
 //   detached  every vertex lies near its main bone (a hand or a coat flap left behind by a bad weight)
 //   seam      a face donor's neck shows no gap above the collar of each body of its faction
+// The shared pose folds the fingers and bends the wrists for the rifle grip: the committed figure (data/art/figure) shows
+// stretch and flips there too. So a body fails a check only where it is worse than the committed figure in the same pose
+// (worseThan), and the reference hands (the committed figure's own) are reported, never failed.
 // node tools/cod/check-local.js   → a line per figure, exit 1 if any check fails
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +15,7 @@ import { LOCAL_FIGURES } from '../../src/services/data/index.js';
 import { skinMesh, poseBones, wornFigure } from '../../src/presentation/models/index.js';
 import { poseFor } from '../../src/presentation/models/poses.js';
 
-export const LIMITS = { stretch: [0.12, 3], hand: 0.16, limb: 0.24, leg: 0.36, trunk: 0.42, seam: 0.03 };
+export const LIMITS = { stretch: [0.05, 2], hand: 0.16, limb: 0.24, leg: 0.36, trunk: 0.42, seam: 0.03 };
 const reach = name => (/^(hand|thumb|index|middle|ring|pinky)/.test(name) ? LIMITS.hand : /^(upperarm|lowerarm|clavicle)/.test(name) ? LIMITS.limb
   : /^(thigh|calf|foot|ball)/.test(name) ? LIMITS.leg : LIMITS.trunk);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -35,16 +39,36 @@ export function checkFigure(fig, pose) {
       const k = m.J[q * 4 + w.indexOf(Math.max(...w))], d = boneDist(fig, k, at(m.P, q));
       if (d > reach(fig.bones[k].name)) far.push(d);
     }
+    const flip = [];
     if (pose) {
-      const { P } = skinMesh(fig, m, pose), edge = (A, a, b) => Math.hypot(...sub(at(A, a), at(A, b)));
+      const { P, N } = skinMesh(fig, m, pose), edge = (A, a, b) => Math.hypot(...sub(at(A, a), at(A, b)));
+      const inside = (A, B, a, b, c) => { const u = sub(at(A, b), at(A, a)), v = sub(at(A, c), at(A, a)), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const s = [0, 1, 2].map(e => B[a * 3 + e] + B[b * 3 + e] + B[c * 3 + e]); return Math.hypot(...n) > 1e-8 && dot(n, s) < 0; };
       for (let t = 0; t < m.I.length; t += 3) {
         const [a, b, c] = m.I.slice(t, t + 3), r = Math.max(edge(P, a, b), edge(P, b, c), edge(P, a, c)), r0 = Math.max(edge(m.P, a, b), edge(m.P, b, c), edge(m.P, a, c));
         if (r > LIMITS.stretch[0] && r > LIMITS.stretch[1] * r0) long.push(r);
+        if (inside(P, N, a, b, c) && !inside(m.P, m.N, a, b, c)) flip.push(1);
       }
     }
-    add('weights', name, bad); add('detached', name, far); add('stretch', name, long);
+    add('weights', name, bad); add('detached', name, far); add('stretch', name, long); add('flipped', name, flip);
   });
   return out;
+}
+
+/**
+ * The problems of checkFigure a body has beyond the baseline's (the committed figure's, in the same pose), by check and part:
+ * a stretch longer than its longest, flips over a larger share of the part's triangles (meshes differ in density), any weight
+ * or detached problem it does not have; the reference hands (the committed figure's own) left out.
+ */
+export function worseThan(fig, probs, base) {
+  const mesh = (f, p) => f.meshes[+p.mesh.split(':')[0]], key = (f, p) => `${p.check}:${mesh(f, p).part}`, share = (f, p) => p.count / (mesh(f, p).I.length / 3);
+  const allowed = Object.fromEntries(base.probs.map(p => [key(base.fig, p), { worst: p.worst, share: share(base.fig, p) }]));
+  return probs.filter(p => {
+    const a = allowed[key(fig, p)];
+    if (mesh(fig, p).material === 'reference hands') return false;
+    if (!a) return true;
+    return p.check === 'stretch' ? p.worst > a.worst * 1.05 : share(fig, p) > a.share * 1.25;
+  });
 }
 
 /** How far a face's neck shows above the collar of the body it is worn on, in m: each open-edge vertex of the face below
@@ -71,10 +95,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), index = read(path.join(dir, 'index.json')), poses = read(path.join(root, 'data/art/poses.json'));
   const figs = {}, fig = id => (figs[id] ??= read(path.join(dir, `${id}.json`)));
   let failed = 0;
-  for (const [base, ids] of Object.entries(index.bases)) for (const id of ids) {
-    const f = fig(id), probs = checkFigure(f, poseBones(f, poseFor(f, poses, 'ready', 'L', { build: {} }).pose));
-    failed += probs.length > 0;
-    console.log(`${probs.length ? 'FAIL' : 'ok  '} ${base} ${id}${probs.map(p => `\n     ${p.check} ${p.mesh}: ${p.count}, worst ${p.worst.toFixed(3)}`).join('')}`);
+  const ready = f => poseBones(f, poseFor(f, poses, 'ready', 'L', { build: {} }).pose), show = ps => ps.map(p => `\n     ${p.check} ${p.mesh}: ${p.count}, worst ${p.worst.toFixed(3)}`).join('');
+  const male = read(path.join(root, 'data/art/figure/male.json')), base = { fig: male, probs: checkFigure(male, ready(male)) };
+  console.log(`base committed figure (the limit)${show(base.probs)}`);
+  for (const [b, ids] of Object.entries(index.bases)) for (const id of ids) {
+    const f = fig(id), all = checkFigure(f, ready(f)), bad = worseThan(f, all, base);
+    failed += bad.length > 0;
+    console.log(`${bad.length ? 'FAIL' : 'ok  '} ${b} ${id}${show(bad.length ? bad : [])}${bad.length ? '' : ` (${all.map(p => `${p.check} ${p.count}`).join(', ') || 'clean'})`}`);
   }
   const pools = {};   // a pool's bodies: its faction file's
   const faction = Object.fromEntries(fs.readdirSync(path.join(root, 'tools/cod/bases')).map(f => read(path.join(root, 'tools/cod/bases', f))).map(j => [j.faces, Object.values(j.bases).flatMap(b => b.variants)]));

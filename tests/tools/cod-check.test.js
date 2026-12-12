@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkFigure, neckSeam } from '../../tools/cod/check-local.js';
+import { checkFigure, neckSeam, worseThan } from '../../tools/cod/check-local.js';
 import { variantsOf } from '../../tools/cod/build-local.js';
 
 const I = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -41,4 +41,22 @@ test('variantsOf: the bodies of each base with defaults, base and own rules, the
     { id: 'a_1', base: 'warm', rules: { boot_top: 0.3, belt: [1, 2] } },
     { id: 'a_2', base: 'warm', rules: { boot_top: 0.3, belt: [0, 1] } },
     { id: 'a_3', base: null, rules: { boot_top: 0.2, belt: [1, 2] } }]);
+});
+
+test('worseThan: a body fails only beyond the committed figure: longer stretch, flips over a larger share, any problem it lacks; never on its hands', () => {
+  const m = (part, n, material) => ({ part, material, I: Array(n * 3).fill(0) }), base = { fig: { meshes: [m('uniform', 100)] }, probs: [
+    { check: 'stretch', mesh: '0:uniform', count: 9, worst: 0.2 }, { check: 'flipped', mesh: '0:uniform', count: 10, worst: 1 }] };
+  const fig = { meshes: [m('uniform', 400), m('skin', 50, 'reference hands')] };
+  const p = (check, mesh, count, worst) => ({ check, mesh, count, worst });
+  assert.deepEqual(worseThan(fig, [p('stretch', '0:uniform', 30, 0.19), p('flipped', '0:uniform', 40, 1), p('flipped', '1:skin', 50, 1)], base), [], 'denser, no worse');
+  assert.deepEqual(worseThan(fig, [p('stretch', '0:uniform', 1, 0.3), p('flipped', '0:uniform', 60, 1), p('detached', '0:uniform', 1, 0.5)], base).map(x => x.check), ['stretch', 'flipped', 'detached']);
+});
+
+test('checkFigure: a triangle the pose turns inside out is flipped; one already so at rest is not', () => {
+  const tri = { bones: BONES, meshes: [mesh([{ at: [[-0.05, -0.05, 1.2], [0.05, 0, 1.2], [0, 0.05, 1.2]], b: 0 }])] };   // facing up
+  tri.meshes[0].J[0] = 1;   // its first corner on the neck, which the pose turns half round: the corner crosses the other two
+  const turned = BONES.map((b, k) => ({ R: I, A: k === 1 ? [-1, 0, 0, 0, -1, 0, 0, 0, 1] : I, h: b.head }));
+  assert.deepEqual(checkFigure(tri, turned).filter(p => p.check === 'flipped').map(p => p.count), [1]);
+  const still = BONES.map(b => ({ R: I, A: I, h: b.head }));
+  assert.deepEqual(checkFigure(tri, still).filter(p => p.check === 'flipped'), []);
 });

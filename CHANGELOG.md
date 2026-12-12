@@ -3,6 +3,20 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art: helmet fit, joint weights, stricter checks (2026-12-13)
+- Headgear grows across and front to back with the head but keeps its height, so a wide head no longer pulls the rim over the eyes.
+- Fits blend the weights where the chest, collarbone, upper and lower arm meet (fewer sleeve slivers in the rifle pose).
+- `tools/cod/check-local.js` also finds slivers from 5 cm and triangles the pose turns inside out; a body fails where it is worse
+  than the committed figure in the same pose (the rifle grip folds the shared hands the same way on every figure).
+- One US body (no US desert soldier in the packs; in Tunisia the US wore the same wool and M41 jacket).
+- Faces are tinted by the median of their skin, as the bare limbs are; British battledress webbing and pouches darker.
+- Port arms (ready, rifle class): the rifle 3 cm further from the chest with the muzzle tilted off the face (its shadow no
+  longer blots the helmet), the firing hand 5 cm back on the wrist of the stock (a hand's `slide`), the support palm under
+  the fore-end; kneeling keeps the old hold, where the firing forearm would lie on the raised thigh.
+- Local figures: sleeves end at the wrist joint (they covered the reference hands); face texels take most of their hue
+  from the skin base and a narrower brightness range (baked highlights and grey stubble came out white or pale blue under
+  the skin tone); German black leather lifted to a dark worn black.
+
 ## rewrite — Infantry art: one base body per climate, faces per faction (2026-12-13)
 - Each faction has one local base body per climate (US temperate and desert, German temperate and desert, British
   temperate and desert); outfits name them by climate. The German greatcoat is held back until it passes the checks.

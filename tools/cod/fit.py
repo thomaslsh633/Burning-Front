@@ -163,6 +163,29 @@ bones = set(b.name for b in rig.data.bones)
 for gr in list(cod.vertex_groups):
     if gr.name not in bones: cod.vertex_groups.remove(gr)
 bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4); bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+# the shoulders and elbows: blend the weights of the two bones meeting there across a 10 cm ring (their sum per vertex kept),
+# or a tight bend tears the sleeve into slivers
+nbr = [[] for _ in cod.data.vertices]
+for e in cod.data.edges: ea, eb = e.vertices; nbr[ea].append(eb); nbr[eb].append(ea)
+def wt(gr, i):
+    try: return gr.weight(i)
+    except RuntimeError: return 0.0
+for side, (a, b) in [(s, j) for s in ('l', 'r') for j in (('spine_03', 'upperarm'), ('clavicle', 'upperarm'), ('upperarm', 'lowerarm'))]:
+    up, lo = cod.vertex_groups.get(a if a.startswith('spine') else a + '_' + side), cod.vertex_groups.get(b + '_' + side)   # the back of the shoulder: chest to arm
+    if not (up and lo): continue
+    el = np.array((Mw @ rig.pose.bones[b + '_' + side].head)[:])
+    ring = [v.index for v in cod.data.vertices if np.linalg.norm(np.array(v.co[:]) - el) < 0.1 and nbr[v.index]]
+    W = {i: (wt(up, i), wt(lo, i)) for i in set(ring) | {j for i in ring for j in nbr[i]}}
+    for _ in range(4):
+        W.update({i: tuple(0.5 * W[i][c] + 0.5 * sum(W[j][c] for j in nbr[i]) / len(nbr[i]) for c in (0, 1)) for i in ring})
+    for i in ring:
+        s0 = wt(up, i) + wt(lo, i); s1 = W[i][0] + W[i][1]
+        if s0 <= 0 or s1 <= 0: continue
+        for gr, x in ((up, W[i][0] * s0 / s1), (lo, W[i][1] * s0 / s1)):
+            if x > 1e-4: gr.add([i], x, 'REPLACE')
+            else: gr.remove([i])
+bpy.ops.object.vertex_group_limit_total(group_select_mode='ALL', limit=4); bpy.ops.object.vertex_group_normalize_all(lock_active=False)
+print('fit: shoulder and elbow weights blended')
 
 # --- undo the pose into our rest; head and hands grown by HEAD and HAND ---------------------------------------------------
 rig.pose.bones['Head'].scale = (1 / HEAD,) * 3

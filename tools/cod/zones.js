@@ -117,7 +117,12 @@ export function zoneCapture(fig, rules, ref, look) {
 
   const handTri = (m, t) => [0, 1, 2].every(e => weightOn(fig, m, m.I[t + e], HANDS) > 0.5);
   const strap = t => [0, 1, 2].every(e => bareAll.has(all.I[t + e]) && !bareSkin(all.I[t + e]));
-  const keep = t => tag.get(t) !== 'drop' && !handTri(all, t) && !strap(t);
+  // a sleeve past the wrist joint would cover the reference hands like a mitten: the cuff ends at the wrist
+  const wrists = ['l', 'r'].flatMap(sd => { const lo = fig.bones.find(b => b.name === 'lowerarm_' + sd), hd = fig.bones.find(b => b.name === 'hand_' + sd);
+    if (!lo || !hd) return []; const a = lo.head, d = hd.head.map((v, e) => v - a[e]); return [{ a, d, L: d[0] ** 2 + d[1] ** 2 + d[2] ** 2 }]; });
+  const pastWrist = q => wrists.some(({ a, d, L }) => { const p = [0, 1, 2].map(e => all.P[q * 3 + e] - a[e]), t = (p[0] * d[0] + p[1] * d[1] + p[2] * d[2]) / L; return t > 1 && Math.hypot(...p.map((v, e) => v - t * d[e])) < 0.08; });
+  const cuff = t => [0, 1, 2].some(e => pastWrist(all.I[t + e]));
+  const keep = t => tag.get(t) !== 'drop' && !handTri(all, t) && !strap(t) && !cuff(t);
   all.Z = uZ; all.S = shadeOf(uZ); const uniform = subMesh(all, keep, 'uniform');
   all.Z = bZ; all.S = shadeOf(bZ); const boots = subMesh(all, t => keep(t) && [0, 1, 2].every(e => footV(all.I[t + e])), 'boots');
   const zonesOf = (m, k) => Array.from({ length: k }, (_, zz) => { const s = [0, 0, 0]; let c = 0; m.Z.forEach((v, q) => { if (v === zz) { for (let e = 0; e < 3; e++) s[e] += m.C[q * 3 + e]; c++; } }); return c ? s.map(v => Math.round(v / c)) : [128, 128, 128]; });
@@ -126,8 +131,18 @@ export function zoneCapture(fig, rules, ref, look) {
   // skin: the face, its skin colours brought to the body texture's base; the reference body's hands on this figure's wrists
   const face = head.map(m => ({ ...m, part: 'skin', face: true })), skinLike = [];
   for (const m of face) for (let q = 0; q < m.P.length / 3; q++) { const [r, g, b] = m.C.slice(q * 3, q * 3 + 3); if (r > g && g > b && r > 90) skinLike.push([r, g, b]); }
-  const avg = [0, 1, 2].map(c => skinLike.reduce((a, v) => a + v[c], 0) / skinLike.length), base = look.parts.skin.base;
+  const avg = [0, 1, 2].map(c => skinLike.map(v => v[c]).sort((a, b) => a - b)[skinLike.length >> 1]), base = look.parts.skin.base;   // the median: highlights and stubble do not pull it
   if (skinLike.length > 20) for (const m of face) m.C = m.C.map((v, i) => Math.min(255, Math.round((v * base[i % 3]) / avg[i % 3])));   // else: no skin read, left as it is
+  // the renderer scales skin channels by tone / base (blue about twice), so a texel off the base hue comes out with its cast
+  // grown: grey stubble pale blue, blond hair yellow, a red decal redder. Each texel takes most of its hue from the base (blue
+  // irises keep theirs), and its brightness against the base is squeezed toward it, into 0.5–1.3: the capture's baked
+  // highlights (up to 1.8 times) clip to white under the key light.
+  const lumOf = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], lb = lumOf(base), PULL = 0.65;
+  for (const m of face) for (let q = 0; q < m.C.length / 3; q++) {
+    const c = m.C.slice(q * 3, q * 3 + 3); if (c[2] > c[0] * 1.15) continue;
+    const s = Math.max(0.05, lumOf(c) / lb), k = Math.min(1.3, Math.max(0.5, 1 + (s - 1) * 0.6)) / s;
+    for (let e = 0; e < 3; e++) m.C[q * 3 + e] = Math.min(255, Math.round((c[e] * (1 - PULL) + base[e] * s * PULL) * k));
+  }
   const rs = ref.meshes.find(m => m.part === 'skin');
   const hands = subMesh(rs, t => [0, 1, 2].every(e => weightOn(ref, rs, rs.I[t + e], HANDS) > 0.5), 'skin');
   const at = name => fig.bones.find(b => b.name === name).head, refAt = name => ref.bones.find(b => b.name === name).head;

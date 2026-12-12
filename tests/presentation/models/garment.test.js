@@ -174,11 +174,11 @@ test('dressed: a headgear scale grows the helmet about its crown by that factor'
   a.forEach((d, e) => assert.ok(Math.abs(b[e] / d - 1.2) < 1e-6, `axis ${e}: ${b[e]} / ${d}`));
 });
 
-test('headFit: headgear keeps its fit on the head it was authored on; on another it grows with the girth and keeps its crown clearance', () => {
+test('headFit: headgear keeps its fit on the head it was authored on; on another it grows across with the girth, keeps its height and its crown clearance', () => {
   const ref = { z: 1.65, top: 1.75, r: Array(16).fill(0.1) }, big = { z: 1.6, top: 1.75, r: Array(16).fill(0.11) };
-  assert.deepEqual(headFit(ref, ref, 1.1, [0, 0, 0.2]), [1.1, [0, 0, 0.2]]);
+  assert.deepEqual(headFit(ref, ref, 1.1, [0, 0, 0.2]), [[1.1, 1.1, 1.1], [0, 0, 0.2]]);
   const [s, at] = headFit(big, ref, 1.1, [0, 0, 0.2]);
-  assert.ok(Math.abs(s - 1.21) < 1e-9 && Math.abs(at[2] - 0.25) < 1e-9 && Math.abs(at[0]) < 1e-12 && Math.abs(at[1]) < 1e-12, `${s} ${at}`);
+  assert.ok(Math.abs(s[0] - 1.21) < 1e-9 && Math.abs(s[1] - 1.21) < 1e-9 && s[2] === 1.1 && Math.abs(at[2] - 0.25) < 1e-9 && Math.abs(at[0]) < 1e-12 && Math.abs(at[1]) < 1e-12, `${s} ${at}`);
 });
 
 test('dressed: a colour naming /<material> wears that cloth, an unknown one throws; a figure that models its own webbing leaves out the outfit kit only', () => {

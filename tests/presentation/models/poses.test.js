@@ -36,6 +36,13 @@ test('poses: every held weapon has each hand\'s palm within 2 cm of its anchor, 
   }
 });
 
+test('poses: a hand\'s slide moves its anchor along the bore (the firing hand on the stock wrist)', () => {
+  const p = poseFor(fig, poses, 'ready', 'L', { build: look.build, ref: arms.models.garand }), h = poses.poses.ready.hold.L.hands.hand_r;
+  const { R } = p.weapon, bore = [R[0], R[3], R[6]], grip = arms.models.garand.anchors[h.on], at = [0, 1, 2].map(r => p.weapon.h[r] + R[r * 3] * grip[0] + R[r * 3 + 1] * grip[1] + R[r * 3 + 2] * grip[2]);
+  const d = p.hands.hand_r.map((v, e) => v - at[e]);
+  assert.ok(h.slide < 0 && Math.abs(d[0] * bore[0] + d[1] * bore[1] + d[2] * bore[2] - h.slide) < 1e-6);
+});
+
 test('poses: a crew pose puts each palm within 2 cm of its reach point (from the ground), holding nothing', () => {
   for (const [name, def] of Object.entries(poses.poses)) for (let f = 0; f < (def.frames?.length ?? 1); f++) {
     if (!def.reach) continue;
