@@ -318,34 +318,75 @@ function buildBishop(P) {
  *  reverse-sloped windscreen, the GS body. kind: gs (canvas tilt; also the Pheasant's tractor and the repair and supply
  *  truck), medical (box ambulance body), aa (open bed with a quad .303 anti-aircraft mount). */
 function buildCMP(P, kind) {
+  // The user's reference (3d_blender_ref cmp_chevrolet_c15a_15cwt: a C15A with the No. 13 cab and the GS body, side, end,
+  // top and under views) and its 15cwt GP blueprint (orthographic: side, front, rear, top) at the published 171 in (4.34 m)
+  // length: the blueprint then has the 101 in wheelbase (2.54 m), the cab roof at 2.32 m (published 90 in) and the tilt
+  // at 2.56 m (published 97–102 in by source). Mirror arms kept inside the published 88 in (2.235 m) width.
   const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
-  for (const x of [1.15, -1.39]) axle(M, K, x, 0.8, 0.42, 0.26, { guard: x < 0, gy: 0.1 });
-  M.box(-2.3, 1.9, -0.45, 0.45, 0.55, 0.78, dark);                                                           // chassis
-  loft(M, [[1.95, [[0.55, 0.62], [0.55, 1.5]]], [1.25, [[0.6, 0.62], [0.6, 1.58]]]], hull);                   // bonnet
-  M.box(1.94, 1.98, -0.48, 0.48, 0.75, 1.42, K.grille);
-  for (const f of [1, -1]) { M.hex8([[0.6, f * 0.55, 0.95], [1.95, f * 0.55, 0.95], [1.95, f * 1.06, 0.95], [0.6, f * 1.06, 0.95], [0.6, f * 0.55, 1.0], [1.95, f * 0.55, 1.05], [1.95, f * 1.06, 1.02], [0.6, f * 1.06, 1.0]], hull);   // flat mudguards
-    lamp(M, K, 1.9, f * 0.72, 1.1, 0.08); }
-  // No. 13 cab: the windscreen leans forward at its top
-  M.hex8([[1.2, -1.0, 0.9], [1.2, 1.0, 0.9], [0.15, 1.0, 0.9], [0.15, -1.0, 0.9], [1.42, -0.98, 2.17], [1.42, 0.98, 2.17], [0.15, 0.98, 2.17], [0.15, -0.98, 2.17]], hull);   // cab
-  M.hex8([[1.28, -0.85, 1.66], [1.28, 0.85, 1.66], [1.27, 0.85, 1.66], [1.27, -0.85, 1.66], [1.44, -0.85, 2.08], [1.44, 0.85, 2.08], [1.43, 0.85, 2.08], [1.43, -0.85, 2.08]], K.glass);   // windscreen
-  const B = plan([[0.12, 1.06], [-2.35, 1.06]]);
-  deck(M, B, 1.05, K.wood);
+  for (const x of [1.535, -1.03]) {
+    axle(M, K, x, 0.85, 0.45, 0.33, { guard: false });
+    v5Rod(M, [x, -0.85, 0.45], [x, 0.85, 0.45], 0.05, dark); lathe(M, 'y', [x, -0.12, 0.45], [[0, 0], [0, 0.19], [0.24, 0.19], [0.24, 0]], 14, dark);   // axle, differential
+  }
+  M.box(-2.07, 2.0, -0.45, 0.45, 0.6, 0.8, dark);                                                              // chassis rails
+  lathe(M, 'x', [-0.2, -0.72, 0.62], [[0, 0], [0, 0.13], [0.5, 0.13], [0.5, 0]], 12, dark);                     // fuel tank
+  // No. 13 cab, lower: the block between the wheels, the bonnet sloping from the windscreen (1.62 m) down to the front panel
+  // (1.38 m; grille, lamps), the big rounded front fenders flaring out to the full width with the cab sides above them
+  const top = x => (x > 1.45 ? 1.62 - (x - 1.45) * 0.44 : 1.62);
+  loft(M, [[0.27, [[0.6, 0.75], [0.6, 1.62], [0, 1.62]]], [1.45, [[0.6, 0.75], [0.6, 1.62], [0, 1.62]]], [2.0, [[0.6, 0.8], [0.6, 1.38], [0, 1.38]]]], hull);
+  M.box(2.0, 2.02, -0.25, 0.25, 0.85, 1.34, K.grille);
+  for (const f of [1, -1]) { lathe(M, 'x', [1.97, f * 0.42, 1.2], [[0, 0], [0, 0.13], [0.05, 0.13], [0.08, 0.1], [0.08, 0]], 14, dark); lathe(M, 'x', [2.04, f * 0.42, 1.2], [[0, 0], [0, 0.09], [0.01, 0]], 12, K.glass); }
+  const arch = [[2.02, 0.8], [1.98, 1.0], [1.86, 1.15], [1.7, 1.24], [1.52, 1.27], [1.32, 1.24], [1.12, 1.13], [0.96, 0.97], [0.86, 0.8]];
+  for (let i = 0; i + 1 < arch.length; i++) {
+    const [p, q] = [arch[i], arch[i + 1]];
+    sides(M, [[p[0], p[1]], [q[0], q[1]], [q[0], top(q[0])], [p[0], top(p[0])]], 0.88, 0.93, hull);
+    for (const f of [1, -1]) M.hex8([[p[0], f * 0.6, p[1]], [q[0], f * 0.6, q[1]], [q[0], f * 1.07, q[1] - 0.04], [p[0], f * 1.07, p[1] - 0.04],
+      [p[0], f * 0.6, p[1] + 0.03], [q[0], f * 0.6, q[1] + 0.03], [q[0], f * 1.07, q[1]], [p[0], f * 1.07, p[1]]], hull);
+  }
+  sides(M, [[0.86, 0.93], [0.27, 0.93], [0.27, 1.62], [0.86, 1.62]], 0.6, 0.93, hull);
+  sides(M, [[0.85, 0.62], [0.35, 0.62], [0.35, 0.93], [0.85, 0.93]], 0.65, 0.88, dark);                          // step and battery box
+  lathe(M, 'z', [1.62, 0.95, 1.2], [[0, 0], [0, 0.08], [0.55, 0.08], [0.58, 0.05], [0.58, 0]], 12, dark);        // air cleaner on the left fender
+  // brush guard over the bumper
+  M.box(2.02, 2.17, -1.0, 1.0, 0.66, 0.82, dark);
+  for (const f of [1, -1]) v5Rod(M, [2.12, f * 0.33, 0.82], [2.12, f * 0.33, 1.22], 0.03, dark, 6);
+  v5Rod(M, [2.12, -0.33, 1.1], [2.12, 0.33, 1.1], 0.025, dark, 6);
+  // upper cab: the windscreen leaning forward to 2.2 m, the roof rising to 2.32 m at the back; glass, roof hatch, mirrors
+  M.hex8([[1.43, -0.93, 1.62], [1.43, 0.93, 1.62], [0.27, 0.93, 1.62], [0.27, -0.93, 1.62], [1.54, -0.9, 2.2], [1.54, 0.9, 2.2], [0.27, 0.9, 2.32], [0.27, -0.9, 2.32]], hull);
+  for (const f of [1, -1]) {
+    M.hex8([[1.45, f * 0.03, 1.7], [1.45, f * 0.76, 1.7], [1.44, f * 0.76, 1.7], [1.44, f * 0.03, 1.7], [1.55, f * 0.03, 2.13], [1.55, f * 0.76, 2.13], [1.54, f * 0.76, 2.13], [1.54, f * 0.03, 2.13]], K.glass);
+    M.box(0.51, 1.35, f * 0.925 - 0.005, f * 0.925 + 0.005, 1.69, 2.08, K.glass);
+    v5Rod(M, [1.45, f * 0.9, 1.7], [1.45, f * 1.06, 1.72], 0.012, dark, 6); M.box(1.43, 1.47, f * 1.06 - 0.05, f * 1.06 + 0.05, 1.66, 1.84, dark);   // mirror
+  }
+  M.box(0.6, 1.1, 0.05, 0.75, 2.24, 2.3, hull);                                                                 // roof hatch
+  // the spare wheel upright behind the cab
+  lathe(M, 'x', [-0.045, 0, 1.6], [[0, 0], [0, 0.3], [0.01, 0.32], [0.01, 0.41], [0.03, 0.45], [0.27, 0.45], [0.29, 0.41], [0.29, 0.32], [0.3, 0.3], [0.3, 0]], 20, K.tyre);
+  M.box(-0.07, -0.04, -0.08, 0.08, 0.95, 1.6, dark);
+  // body: plank sides with lockers; GS: the flat-topped tilt with rounded edges and a window each side; the ambulance's box
+  // body; or the open bed with the AA mount and the tilt hoops stripped
+  const B = plan([[-0.07, 1.08], [-2.07, 1.08]]);
+  M.box(-2.17, -2.07, -0.06, 0.06, 0.7, 0.85, dark);                                                           // tow hook
+  for (const f of [1, -1]) M.box(-2.09, -2.07, f * 0.85 - 0.06, f * 0.85 + 0.06, 1.0, 1.1, K.lamp);              // tail lamps
+  deck(M, B, 0.95, K.wood);
   if (kind === 'medical') {
-    M.box(-2.35, 0.12, -1.06, 1.06, 1.05, 2.3, K.canvas);
+    M.box(-2.07, -0.07, -1.08, 1.08, 0.95, 2.45, K.canvas);
     const white = M.mat([206, 200, 186], { spec: 0.03, noise: 0.8 });                                     // the cross's white field
-    for (const f of [1, -1]) { M.box(-1.6, -0.6, f * 1.07 - 0.005, f * 1.07 + 0.005, 1.45, 2.05, white); M.box(-1.32, -0.88, f * 1.077 - 0.003, f * 1.077 + 0.003, 1.68, 1.82, K.lamp); M.box(-1.17, -1.03, f * 1.077 - 0.003, f * 1.077 + 0.003, 1.53, 1.97, K.lamp); }
+    for (const f of [1, -1]) { M.box(-1.6, -0.6, f * 1.09 - 0.005, f * 1.09 + 0.005, 1.45, 2.05, white); M.box(-1.32, -0.88, f * 1.097 - 0.003, f * 1.097 + 0.003, 1.68, 1.82, K.lamp); M.box(-1.17, -1.03, f * 1.097 - 0.003, f * 1.097 + 0.003, 1.53, 1.97, K.lamp); }
     return M;
   }
-  const Ai = tub(M, B, B, 1.05, 1.55, 0.03, hull, K.inner);
+  const Ai = tub(M, B, B, 0.95, 1.55, 0.03, hull, K.inner);
+  deck(M, Ai, 0.97, K.inner);
+  for (const f of [1, -1]) for (const [a, b] of [[-0.9, -0.3], [-2.0, -1.45]]) M.box(a, b, f * 1.08 - 0.03, f * 1.08 + 0.03, 1.02, 1.42, hull);   // lockers
   if (kind === 'aa') {
-    lathe(M, 'z', [-1.0, 0, 1.05], [[0, 0], [0, 0.12], [0.9, 0.06], [0.9, 0]], 10, dark);                      // pedestal
-    for (const y of [0.12, -0.12]) for (const dz of [0, 0.16]) barrel(M, [-1.25, y, 1.95 + dz], [[0.45, 0.035], [0.55, 0.012]], K.gun, 8);
-    for (const y of [0.12, -0.12]) lathe(M, 'z', [-1.1, y, 2.05], [[0, 0], [0, 0.09], [0.04, 0.09], [0.04, 0]], 12, dark);   // drum magazines
-    M.box(-1.3, -0.9, -0.35, 0.35, 1.85, 2.0, dark);
+    lathe(M, 'z', [-1.05, 0, 0.97], [[0, 0], [0, 0.12], [0.9, 0.06], [0.9, 0]], 10, dark);                      // pedestal
+    for (const y of [0.12, -0.12]) for (const dz of [0, 0.16]) barrel(M, [-1.3, y, 1.87 + dz], [[0.45, 0.035], [0.55, 0.012]], K.gun, 8);
+    for (const y of [0.12, -0.12]) lathe(M, 'z', [-1.15, y, 1.97], [[0, 0], [0, 0.09], [0.04, 0.09], [0.04, 0]], 12, dark);   // drum magazines
+    M.box(-1.35, -0.95, -0.35, 0.35, 1.77, 1.92, dark);
+    for (const x of [-0.12, -1.07, -2.02]) { M.box(x - 0.025, x + 0.025, -1.06, 1.06, 2.48, 2.52, dark);         // the hoops, stripped
+      for (const f of [1, -1]) M.box(x - 0.025, x + 0.025, f * 1.06 - 0.025, f * 1.06 + 0.025, 1.55, 2.5, dark); }
     return M;
   }
-  deck(M, Ai, 1.07, K.inner);
-  loft(M, [[0.1, [[1.06, 1.55], [1.06, 2.05], [0.7, 2.29]]], [-2.33, [[1.06, 1.55], [1.06, 2.05], [0.7, 2.29]]]], K.canvas);   // tilt
+  const tilt = [[1.1, 1.55], [1.1, 2.46], [1.07, 2.52], [1.0, 2.56], [0, 2.56]];
+  loft(M, [[-0.07, tilt], [-2.08, tilt]], K.canvas);
+  for (const f of [1, -1]) M.box(-1.67, -1.3, f * 1.1 - 0.005, f * 1.1 + 0.005, 2.01, 2.25, dark);              // tilt windows
   return M;
 }
 

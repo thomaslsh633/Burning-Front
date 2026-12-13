@@ -113,6 +113,23 @@ roof hatch, hatch ring, vent pipe; rear double doors and five ammunition boxes o
 left guard, toolbox and lamp post on the right front, track links on the left front, tarpaulin roll on the right rear,
 silencer on the left rear. Status: approved by the user (2026-12-13).
 
+**CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,
+90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the
+Maple Leaf Up forum, "CMP 15-cwt dimensions: height to cab roof?"), wheelbase 101 in (2.57 m, Wikipedia). Reference
+`cmp_chevrolet_c15a_15cwt`: screenshots of a C15A No. 13 cab GS model (side, end, top, under and three-quarter views,
+perspective) and a 15cwt GP blueprint (orthographic side, front, rear, top). The blueprint at the published length
+(15.8 mm a pixel) has the 2.54 m wheelbase, the cab roof at 2.32 m and the tilt at 2.56 m (101 in), so it is drawn
+unstretched; the model's views agree in proportion (tilt 1.1 × the cab roof). Drawn 4.34 × 2.24 × 2.56 m. Wheels r 0.45
+m at x +1.535 / −1.03, track 1.70 m, tyres 0.33 m wide; axles, differentials, fuel tank. Cab: block between the wheels,
+the bonnet sloping from the windscreen base (1.62 m at x +1.45) down to the front panel (1.38 m at x +2.0) with the
+grille and two lamps, big rounded front fenders flaring out to ±1.07 m, cab sides ±0.93 m, the windscreen leaning
+forward to 2.2 m at x +1.54, the roof rising to 2.32 m at the cab back (x +0.27), side windows, a roof hatch on the left,
+the air cleaner on the left fender, mirrors (arms kept inside the published width), the brush guard over the bumper.
+Spare wheel upright behind the cab. Body x −0.07 to −2.07, ±1.08 m, floor 0.95 m, plank sides to 1.55 m with two lockers
+a side; GS: the flat-topped tilt to 2.56 m with rounded edges, ±1.10 m, a window each side; ambulance: a box body to 2.45
+m with the crosses; AA: open bed, the tilt hoops stripped, the quad mount on a pedestal. Status: approved by the user
+(2026-12-13).
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the

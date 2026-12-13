@@ -908,8 +908,9 @@
     "cmp_15cwt": {
       "class": "vehicle",
       "name": "CMP 15cwt truck, No. 13 cab",
-      "source": "CMP data 4.32 × 2.13 × 2.29 m, wheelbase 2.54 m (Gregg, Canadian Military Pattern Vehicles); no reference model: the published drawings, drawn in src/presentation/models/blueprint-vehicles.js. The Pheasant's tractor (user 2026-12-12: the 17-pdr is towed by the CMP)",
+      "source": "Published No. 13 cab GS figures 171 × 88 in, 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the Maple Leaf Up forum), wheelbase 101 in (2.57 m, Wikipedia); cab, fenders, brush guard, spare wheel, body, lockers and the flat-topped tilt measured on the user's reference (3d_blender_ref cmp_chevrolet_c15a_15cwt: the model's side, end, top and under views and its 15cwt GP blueprint) at the published length, the tilt at the blueprint's 2.56 m, drawn in src/presentation/models/blueprint-vehicles.js. The Pheasant's tractor (user 2026-12-12: the 17-pdr is towed by the CMP)",
       "builder": "cmp15",
+      "size": [4.343, 2.235, 2.56],
       "squads": ["cwt_15_truck_africa_uk", "cwt_15_truck_repair_resupply_africa_uk", "pheasant_halftrack_africa_uk"]
     },
     "cmp_15cwt_medical": {
@@ -922,7 +923,7 @@
     "cmp_15cwt_aa": {
       "class": "vehicle",
       "name": "CMP 15cwt with a quad anti-aircraft mount",
-      "source": "as cmp_15cwt, open bed with a quad .303 mount on a pedestal",
+      "source": "as cmp_15cwt, open bed with a quad .303 mount on a pedestal, the tilt hoops stripped",
       "builder": "cmp15_aa",
       "squads": ["cwt_15_quad_mount_africa_uk"]
     }
