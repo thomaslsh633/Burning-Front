@@ -146,6 +146,28 @@ the nose), engine louvres and hatch, head lamps at ±0.6 m. Variants: 250/1 angl
 aerial to 1.95 m and a pintle MG; 250/7 8 cm mortar firing over the rear (as the reference); 250/9 roofed, the open
 hexagonal turret on the roof (pivot 1.65 m). Status: approved by the user (2026-12-13).
 
+**Sd.Kfz. 7 (8 t Zugkraftwagen; the 7/1 on the same chassis)** — published 6.85 × 2.40 × 2.62 m, wheelbase 3.47 m,
+wheel track 2.0 / 1.8 m, track 0.36 m wide (Jentz and Doyle, Panzer Tracts 22-4; de.wikipedia). No free scale drawing
+exists (getoutlines has none; the-blueprints.com drawings are behind a login), so the orthographic side, top and front
+views of the user's reference renders (3d_blender_ref SDKFZ_7) stand in for the blueprint, measured at the published
+length (0.0085 m/px). The reference's tracks reach 2.52 m wide, so the widths are fitted to the published 2.40 m; its
+canvas top peaks at 2.85 m, while the windscreen top meets the published 2.62 m, so the canvas is drawn flat at the
+windscreen height with a slight sag between the bows (2.58–2.65 m). Measured: front axle at 2.87 m (tyres 0.95 m), raised
+sprocket at 1.24 m, six interleaved road wheels (R 0.40 m) and the rear idler wheel at −2.41 m, track top 1.0 m;
+arched front wings to ±1.20 m, bonnet from 1.88 m at the scuttle to 1.79 m at the radiator, windscreen at 1.43 m;
+three crew benches, the rear ammunition locker (−1.39 m back to the tail, 1.81 m high) with the rack on its rear.
+Windscreen leaning back 10° with dark glass; the canvas sags between five bows, with side valances and a rear curtain
+down to the locker; a low rack on the locker; curved lips over the track ends; front wings joined to the bonnet with
+inner arch walls, running boards and a step up to the body; dished road wheels, the inner row lighter. 7/1 (the user's
+reference render, 2026-12-13): open cab with the windscreen and the driver's bench as the bulkhead, the gun platform at
+1.25 m with mesh sides up (posts every 0.4 m, three rails). Flakvierling 38: 1.81 m over the shields, 1.3 m barrels
+(Wikipedia, "2 cm Flak 30, Flak 38 and Flakvierling 38"); proportions from the user's blueprint and renders scaled to
+that width: base cross with four feet, turntable, trunnion drum, four guns in stacked pairs 0.48 m apart elevated 20°
+through the gap between the two 4 cm shield wings (upper halves folded back), the ammunition box ahead, the seat, sight
+column and linkage behind (pivot unchanged). Shading: the dark diagonals on flat panels are cast shadows of the
+windscreen, cab and thin rails (normals are flat per face); the 7/1's cab plate that caused most of them is gone. The
+Sd.Kfz. 9 still uses this layout stretched to its size until its own rebuild. Status: approved by the user (2026-12-13).
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the

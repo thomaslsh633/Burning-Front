@@ -848,14 +848,15 @@
     "sdkfz_7": {
       "class": "vehicle",
       "name": "Sd.Kfz. 7 (8 t Zugkraftwagen)",
-      "source": "Jentz and Doyle, Panzer Tracts 22-4 (8 t Zugkraftwagen): 6.85 × 2.40 × 2.62 m; proportions measured on the user's reference renders (3d_blender_ref SDKFZ_7), drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Jentz and Doyle, Panzer Tracts 22-4 (8 t Zugkraftwagen): 6.85 × 2.40 × 2.62 m, wheelbase 3.47 m (de.wikipedia); no free scale drawing: proportions measured on the side, top and front views of the user's reference renders (3d_blender_ref SDKFZ_7) at the published length, widths fitted to 2.40 m; drawn in src/presentation/models/blueprint-vehicles.js",
+      "size": [6.85, 2.4, 2.62],
       "builder": "sdkfz7",
       "squads": ["halftrack_towed_88mm_ak"]
     },
     "sdkfz_7_1": {
       "class": "vehicle",
       "name": "Sd.Kfz. 7/1 with 2 cm Flakvierling 38",
-      "source": "as sdkfz_7: armoured cab, flat bed with folding mesh sides (Panzer Tracts 22-4); Flakvierling 38 drawn from its published layout",
+      "source": "as sdkfz_7, after the user's reference render of the 7/1: open cab with the windscreen, the gun platform with its mesh sides up (Panzer Tracts 22-4); Flakvierling 38 measured on the user's blueprint and renders",
       "builder": "sdkfz7_1",
       "pivot": [-1.2, 0, 1.25],
       "squads": ["halftrack_7_flak_ak"]
