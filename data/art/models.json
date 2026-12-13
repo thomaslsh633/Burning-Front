@@ -817,7 +817,8 @@
     "sdkfz_250": {
       "class": "vehicle",
       "name": "Sd.Kfz. 250/1 (alte)",
-      "source": "Jentz and Doyle, Panzer Tracts 15-3 (Sd.Kfz. 250): 4.56 × 1.95 × 1.66 m; proportions measured on the user's reference renders (3d_blender_ref sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11), drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Jentz and Doyle, Panzer Tracts 15-3 (Sd.Kfz. 250/1 Ausf. A): 4.56 × 1.945 × 1.66 m to the hull rim, 1.96 m to the top of the MG shield (measured on the blueprint at that length); proportions measured on the getoutlines Sd.Kfz. 250 blueprint (CC BY 4.0) and the user's reference renders (3d_blender_ref sdkfz_250_Mortar_HalfTrack), drawn in src/presentation/models/blueprint-vehicles.js",
+      "size": [4.56, 1.945, 1.96],
       "builder": "sdkfz250",
       "squads": ["halftrack_250_ak"]
     },
@@ -832,6 +833,7 @@
       "class": "vehicle",
       "name": "Sd.Kfz. 250/7 mortar carrier (alte)",
       "source": "as sdkfz_250, the 8 cm mortar in the compartment (reference renders sdkfz_250_Mortar_HalfTrack)",
+      "size": [4.56, 1.945, 1.66],
       "builder": "sdkfz250_7",
       "squads": ["halftrack_250_mortar_ak"]
     },
@@ -840,7 +842,7 @@
       "name": "Sd.Kfz. 250/9 (alte)",
       "source": "as sdkfz_250, roofed, with the open hexagonal Hängelafette 38 turret and 2 cm KwK 38 (Panzer Tracts 15-3)",
       "builder": "sdkfz250_9",
-      "pivot": [-0.85, 0, 1.46],
+      "pivot": [-0.85, 0, 1.65],
       "squads": ["halftrack_250_20mm_ak"]
     },
     "sdkfz_7": {

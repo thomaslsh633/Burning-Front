@@ -392,55 +392,82 @@ function buildCMP(P, kind) {
 
 // ---- Afrikakorps ----
 
-/** Sd.Kfz. 250 "alte" (Ausf. A, faceted hull): 4.56 × 1.95 × 1.66 m (Jentz and Doyle, Panzer Tracts 15-3); measured on the
- *  reference renders (sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11). kind: mg (250/1, shielded MG 34), radio (250/3, frame
- *  aerial), mortar (250/7, 8 cm mortar in the open compartment), 20mm (250/9, roofed, 2 cm KwK 38 in the open hexagonal turret). */
+/** Sd.Kfz. 250 "alte" (Ausf. A, faceted hull): 4.56 × 1.945 × 1.66 m (Jentz and Doyle, Panzer Tracts 15-3), the MG shield to
+ *  1.96 m; measured on the getoutlines Sd.Kfz. 250/1 blueprint (side, top and front views, CC BY 4.0) scaled to that length,
+ *  the running gear checked against the reference renders (sdkfz_250_Mortar_HalfTrack). kind: mg (250/1, shielded MG 34),
+ *  radio (250/3, frame aerial), mortar (250/7, 8 cm mortar in the open compartment), 20mm (250/9, roofed, 2 cm KwK 38 in the
+ *  open hexagonal turret). */
 function build250(P, kind) {
-  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
-  tracks(M, K, { yc: 0.82, w: 0.24, thick: 0.05, pitch: 0.11, run: [{ x: 0.42, z: 0.45, r: 0.27 }, { x: -1.62, z: 0.42, r: 0.24 }, ...[0.08, -0.27, -0.62, -0.97, -1.3].map(x => ({ x, z: 0.27, r: 0.27 }))],
-    road: [0.08, -0.27, -0.62, -0.97, -1.3], R: 0.27, rw: 0.12, sprocket: { x: 0.42, z: 0.45, r: 0.25 }, idler: { x: -1.62, z: 0.42, r: 0.22 } });
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, yc = 0.76;
+  // running gear: sprocket ahead, five interleaved road wheels (the rearmost turning the track as the idler), steered front axle
+  const road = [-0.037, -0.42, -0.776, -1.233, -1.69], sprocket = { x: 0.58, z: 0.466, r: 0.27 };
+  tracks(M, K, { yc, w: 0.26, thick: 0.06, pitch: 0.1, sprocket, run: [sprocket, ...road.map(x => ({ x, z: 0.38, r: 0.32 })), { x: -1.74, z: 0.44, r: 0.26 }] });
+  road.forEach((x, i) => { for (const f of [1, -1]) v5RoadWheel(M, x, f * (yc + (i % 2 ? -0.05 : 0.05)), 0.38, 0.31, 0.09, f, K.tyre, K.wheel, dark); });
+  for (const f of [1, -1]) v5Tyre(M, 1.743, f * 0.74, 0.4, 0.4, 0.2, f, K.tyre, K.wheel, dark, 18);
+  v5Rod(M, [1.743, -0.62, 0.4], [1.743, 0.62, 0.4], 0.04, dark);
+  // track guards and the front wings (outer edge at the published width), the step between them
+  M.box(-2.2, 0.95, 0.6, 0.9725, 0.93, 0.97, hull); M.box(-2.2, 0.95, -0.9725, -0.6, 0.93, 0.97, hull);
+  sides(M, [[0.95, 0.97], [1.4, 0.93], [1.4, 0.9], [0.95, 0.93]], 0.6, 0.9725, hull);
+  sides(M, [[1.4, 0.93], [2.22, 0.93], [2.22, 0.9], [1.4, 0.9]], 0.55, 0.9725, hull);
+  sides(M, [[2.22, 0.93], [2.3, 0.56], [2.27, 0.55], [2.19, 0.9]], 0.55, 0.9725, hull);
+  // the bonnet: the driver's visor plate falling from the rim, the roof sloping to the nose, the flared sides narrowing ahead
+  loft(M, [[0.26, [[0.58, 0.32], [0.58, 0.68], [0.86, 0.97], [0.8, 1.3], [0.5, 1.65]]], [0.4, [[0.58, 0.32], [0.58, 0.68], [0.85, 0.97], [0.79, 1.2], [0.6, 1.39]]],
+    [0.78, [[0.58, 0.32], [0.58, 0.68], [0.82, 0.97], [0.763, 1.09], [0.58, 1.355]]], [2.08, [[0.5, 0.4], [0.5, 0.68], [0.45, 0.97], [0.4, 1.01], [0.36, 1.22]]],
+    [2.27, [[0.45, 0.52], [0.45, 0.56], [0.42, 0.6], [0.4, 0.62], [0.3, 0.64]]]], hull);
+  // the crew compartment: walls in three facets (lower hull, the flare over the tracks, the upper plates leaning in to the rim),
+  // the rear plate leaning forward; under it the lower hull
+  M.box(-2.2, 0.3, -0.58, 0.58, 0.32, 0.68, hull);
+  const R = [[0.68, [[0.3, 0.58], [-1.0, 0.58], [-2.1, 0.58], [-2.267, 0.45]]], [0.97, [[0.3, 0.86], [-1.0, 0.88], [-1.95, 0.82], [-2.17, 0.55]]],
+    [1.3, [[0.3, 0.8], [-1.0, 0.91], [-1.95, 0.815], [-2.06, 0.58]]], [1.65, [[0.3, 0.5], [-1.0, 0.66], [-1.93, 0.485], [-1.95, 0.45]]]].map(([z, h]) => [z, plan(h)]);
+  const floor = tub(M, R[0][1], R[1][1], 0.68, 0.97, 0.03, hull, K.inner);
+  for (let i = 1; i < 3; i++) tub(M, R[i][1], R[i + 1][1], R[i][0], R[i + 1][0], 0.03, hull, K.inner);
+  deck(M, floor, 0.7, K.inner);
+  const rearX = z => -2.28 + (z - 0.64) * 0.327;                                                                // the rear plate
+  M.hex8([[rearX(0.75), -0.28, 0.75], [rearX(0.75) - 0.025, -0.28, 0.75], [rearX(0.75) - 0.025, 0.28, 0.75], [rearX(0.75), 0.28, 0.75],
+    [rearX(1.5), -0.28, 1.5], [rearX(1.5) - 0.025, -0.28, 1.5], [rearX(1.5) - 0.025, 0.28, 1.5], [rearX(1.5), 0.28, 1.5]], hull);   // rear door
+  // details: driver's visors, side vision ports, engine louvres and hatch, head lamps, tools and a locker on the guards
+  for (const y of [0.27, -0.27]) M.box(0.3, 0.345, y - 0.14, y + 0.14, 1.5, 1.56, dark);
+  slot(M, -0.07, 0.21, 1.44, 1.55, 0.64, dark, 0.03);
+  for (const f of [1, -1]) M.box(0.45, 0.58, f > 0 ? 0.05 : -0.33, f > 0 ? 0.33 : -0.05, 1.35, 1.4, K.grille);
+  const rz = x => 1.355 - (x - 0.78) * 0.104;
+  M.hex8([[0.79, -0.36, rz(0.79) - 0.01], [1.57, -0.36, rz(1.57) - 0.01], [1.57, 0.36, rz(1.57) - 0.01], [0.79, 0.36, rz(0.79) - 0.01],
+    [0.79, -0.36, rz(0.79) + 0.025], [1.57, -0.36, rz(1.57) + 0.025], [1.57, 0.36, rz(1.57) + 0.025], [0.79, 0.36, rz(0.79) + 0.025]], hull);
   for (const f of [1, -1]) {
-    v5Tyre(M, 1.62, f * 0.8, 0.38, 0.38, 0.18, f, K.tyre, K.wheel, K.dark, 18);
-    extrudeXZ(M, [[2.12, 0.6], [1.95, 0.86], [1.3, 0.92], [0.55, 0.8], [0.55, 0.76], [1.3, 0.88], [1.9, 0.82], [2.06, 0.58]], f > 0 ? 0.62 : -0.96, f > 0 ? 0.96 : -0.62, hull);
-    M.box(-1.95, 0.55, f > 0 ? 0.62 : -0.98, f > 0 ? 0.98 : -0.62, 0.72, 0.75, hull);                 // track guard
-    M.box(-1.6, -0.6, f * 0.93 - 0.05, f * 0.93 + 0.05, 0.75, 0.88, dark);                          // stowage box on the guard
-    lamp(M, K, 1.9, f * 0.52, 1.02, 0.08);
+    lamp(M, K, 2.03, f * 0.6, 1.1, 0.11); M.box(2.0, 2.1, f * 0.6 - 0.03, f * 0.6 + 0.03, 0.93, 1.0, dark);
+    v5Rod(M, [-1.5, f * 0.93, 1.0], [-0.45, f * 0.93, 1.0], 0.02, dark);
+    M.box(0.16, 0.77, f > 0 ? 0.8 : -0.9725, f > 0 ? 0.9725 : -0.8, 0.97, 1.07, hull);
   }
-  // lower hull and the engine bonnet
-  loft(M, [[2.22, [[0.36, 0.45], [0.42, 0.85], [0.36, 1.06]]], [1.05, [[0.55, 0.4], [0.68, 0.85], [0.55, 1.16]]], [0.45, [[0.58, 0.36], [0.85, 0.9], [0.62, 1.24]]],
-    [0.3, [[0.58, 0.35], [0.88, 0.95], [0.75, 1.3]]], [0.29, [[0.58, 0.35], [0.88, 0.95], [0.88, 0.95]]], [-1.85, [[0.58, 0.35], [0.88, 0.95], [0.88, 0.95]]], [-2.08, [[0.5, 0.45], [0.62, 0.95], [0.62, 0.95]]]], hull);
-  // crew compartment: faceted walls from the hull's knee to the rim; the front part roofed (driver, commander)
-  const A = plan([[0.3, 0.88], [-1.0, 0.9], [-1.85, 0.88], [-2.08, 0.62]]), B = plan([[0.3, 0.75], [-0.8, 0.8], [-1.7, 0.62], [-1.9, 0.48]]);
-  const Ai = tub(M, A, B, 0.95, 1.46, 0.03, hull, K.inner);
-  deck(M, Ai, 0.6, K.inner);
-  loft(M, [[0.45, [[0.62, 1.24], [0.4, 1.3]]], [0.05, [[0.77, 1.44], [0.45, 1.46]]]], hull);               // driver's plate up to the rim
-  for (const y of [0.25, -0.25]) M.box(0.26, 0.38, y - 0.12, y + 0.12, 1.36, 1.42, dark);                    // visors
-  M.box(-2.1, -2.07, -0.35, 0.35, 0.5, 1.3, dark);                                                         // rear door
+  M.box(-0.05, 0.25, -0.45, 0.45, 0.7, 1.0, K.seat);                                                            // driver's and commander's seats
+  if (kind !== 'mortar') for (const f of [1, -1]) M.box(-1.7, -0.6, f > 0 ? 0.3 : -0.55, f > 0 ? 0.55 : -0.3, 0.7, 1.0, K.seat);   // benches
   if (kind === '20mm') {
-    deck(M, B.map(([x, y]) => [Math.min(x, 0.05), y * 0.98]), 1.47, hull);                                 // roofed compartment
+    deck(M, R[3][1], 1.66, hull);                                                                              // roofed compartment
     M.grp = 1;
-    const H6 = Array.from({ length: 6 }, (_, k) => [-0.85 + 0.62 * Math.cos((k * Math.PI) / 3), 0.62 * Math.sin((k * Math.PI) / 3)]);
-    tub(M, H6, H6.map(([x, y]) => [(x + 0.85) * 0.85 - 0.85, y * 0.85]), 1.46, 1.86, 0.025, hull, K.inner);
-    barrel(M, [-0.55, 0, 1.72], [[0.25, 0.07], [0.75, 0.022], [0.12, 0.03]], K.gun, 16);                   // 2 cm KwK 38
-    M.box(-0.75, -0.45, -0.1, 0.1, 1.6, 1.8, dark); M.box(-0.6, -0.5, 0.13, 0.2, 1.66, 1.76, K.gun);       // cradle, coaxial MG 34
+    const H6 = Array.from({ length: 6 }, (_, k) => [-0.85 + 0.6 * Math.cos((k * Math.PI) / 3), 0.6 * Math.sin((k * Math.PI) / 3)]);
+    tub(M, H6, H6.map(([x, y]) => [(x + 0.85) * 0.85 - 0.85, y * 0.85]), 1.65, 2.05, 0.025, hull, K.inner);
+    barrel(M, [-0.55, 0, 1.91], [[0.25, 0.07], [0.75, 0.022], [0.12, 0.03]], K.gun, 16);                   // 2 cm KwK 38
+    M.box(-0.75, -0.45, -0.1, 0.1, 1.79, 1.99, dark); M.box(-0.6, -0.5, 0.13, 0.2, 1.85, 1.95, K.gun);     // cradle, coaxial MG 34
     for (let k = 0; k < 6; k++) {                                                                       // folding wire-mesh screens: hinged ridge frame
       const [a, b] = [H6[k], H6[(k + 1) % 6]];
-      v5Rod(M, [a[0], a[1], 1.87], [b[0], b[1], 1.87], 0.012, dark, 8);
-      v5Rod(M, [a[0], a[1], 1.87], [(a[0] + 0.85) * 0.35 - 0.85, a[1] * 0.35, 2.0], 0.01, dark, 8);
+      v5Rod(M, [a[0], a[1], 2.06], [b[0], b[1], 2.06], 0.012, dark, 8);
+      v5Rod(M, [a[0], a[1], 2.06], [(a[0] + 0.85) * 0.35 - 0.85, a[1] * 0.35, 2.19], 0.01, dark, 8);
     }
-    v5Rod(M, [-1.07, 0, 2.0], [-0.63, 0, 2.0], 0.015, dark, 8);
-    M.box(-0.68, -0.5, 0.1, 0.2, 1.72, 1.82, dark); lathe(M, 'x', [-0.7, -0.14, 1.79], [[0, 0], [0, 0.025], [0.2, 0.025], [0.2, 0]], 10, dark);   // magazine, sight
+    v5Rod(M, [-1.06, 0, 2.19], [-0.64, 0, 2.19], 0.015, dark, 8);
+    M.box(-0.68, -0.5, 0.1, 0.2, 1.91, 2.01, dark); lathe(M, 'x', [-0.7, -0.14, 1.98], [[0, 0], [0, 0.025], [0.2, 0.025], [0.2, 0]], 10, dark);   // magazine, sight
     M.grp = 0;
-  } else if (kind === 'mortar') {
-    lathe(M, 'z', [-0.95, 0, 0.6], [[0, 0], [0, 0.18], [0.03, 0.18], [0.03, 0]], 12, dark);                // base plate
-    v5Rod(M, [-0.95, 0, 0.62], [-0.55, 0, 1.6], 0.045, K.gun, 10);                                          // 8 cm tube
-    v5Rod(M, [-0.75, 0.15, 0.6], [-0.7, 0, 1.15], 0.012, dark); v5Rod(M, [-0.75, -0.15, 0.6], [-0.7, 0, 1.15], 0.012, dark);
+  } else if (kind === 'mortar') {                                                                              // 8 cm GrW 34 firing over the rear
+    lathe(M, 'z', [-1.16, 0, 0.7], [[0, 0], [0, 0.2], [0.04, 0.2], [0.04, 0]], 12, dark);                      // base plate
+    v5Rod(M, [-1.16, 0, 0.74], [-0.6, 0, 1.55], 0.045, K.gun, 10);                                             // tube
+    for (const f of [1, -1]) v5Rod(M, [-0.5, f * 0.2, 0.7], [-0.72, 0, 1.25], 0.014, dark);                    // bipod
+    for (const y of [0.4, 0.25]) M.box(-1.85, -1.55, y - 0.06, y + 0.06, 0.7, 0.95, K.wood);                    // ammunition boxes
   } else {
-    M.box(0.02, 0.06, -0.3, 0.3, 1.46, 1.8, hull);                                                         // MG shield
-    barrel(M, [0.06, 0, 1.62], [[0.15, 0.03], [0.45, 0.012]], K.gun, 8); M.box(-0.35, 0.06, -0.04, 0.04, 1.58, 1.66, K.gun);
-    if (kind === 'radio') {                                                                              // frame aerial over the compartment
-      for (const [x, y] of [[0.05, 0.8], [0.05, -0.8], [-1.65, 0.6], [-1.65, -0.6]]) v5Rod(M, [x, y, 1.46], [x * 0.95, y * 0.9, 1.95], 0.012, dark, 5);
-      for (const [a, b] of [[[0.05, 0.72], [0.05, -0.72]], [[-1.57, 0.54], [-1.57, -0.54]], [[0.05, 0.72], [-1.57, 0.54]], [[0.05, -0.72], [-1.57, -0.54]]]) v5Rod(M, [a[0], a[1], 1.95], [b[0], b[1], 1.95], 0.014, dark, 5);
+    const t = 0.02;                                                                                           // MG 34 behind its angled shield
+    if (kind === 'mg') for (const f of [1, -1]) M.hex8([[0.08, 0, 1.65], [-0.18, f * 0.37, 1.65], [-0.18 - t, f * 0.37, 1.65], [0.08 - t, 0, 1.65],
+      [0.08, 0, 1.96], [-0.18, f * 0.37, 1.96], [-0.18 - t, f * 0.37, 1.96], [0.08 - t, 0, 1.96]], hull);
+    barrel(M, [0.05, 0, 1.76], [[0.12, 0.03], [0.5, 0.012]], K.gun, 8); M.box(-0.4, 0.05, -0.04, 0.04, 1.72, 1.8, K.gun);
+    v5Rod(M, [-0.12, 0, 1.0], [-0.12, 0, 1.72], 0.025, dark);                                                   // pintle
+    if (kind === 'radio') {                                                                                  // frame aerial over the compartment
+      for (const [x, y] of [[0.2, 0.52], [0.2, -0.52], [-1.85, 0.48], [-1.85, -0.48]]) v5Rod(M, [x, y, 1.65], [x, y * 0.9, 1.95], 0.012, dark, 5);
+      for (const [a, b] of [[[0.2, 0.47], [0.2, -0.47]], [[-1.85, 0.43], [-1.85, -0.43]], [[0.2, 0.47], [-1.85, 0.43]], [[0.2, -0.47], [-1.85, -0.43]]]) v5Rod(M, [a[0], a[1], 1.95], [b[0], b[1], 1.95], 0.014, dark, 5);
     }
   }
   return M;

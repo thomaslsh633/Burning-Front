@@ -130,6 +130,22 @@ a side; GS: the flat-topped tilt to 2.56 m with rounded edges, ±1.10 m, a windo
 m with the crosses; AA: open bed, the tilt hoops stripped, the quad mount on a pedestal. Status: approved by the user
 (2026-12-13).
 
+## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
+
+**Sd.Kfz. 250 "alte" (250/1; 250/3, 250/7 and 250/9 on the same hull)** — published 250/1 Ausf. A figures 4.56 × 1.945 ×
+1.66 m to the hull rim (Jentz and Doyle, Panzer Tracts 15-3; Wikipedia). Blueprint: getoutlines.com "Sd.Kfz. 250"
+(CC BY 4.0; side, top, front and rear views of the faceted alte hull), scaled to 4.56 m (0.0044 m/px); the MG shield
+measures 1.96 m to its top at that scale, so the 250/1's `size` height is 1.96 m and the 250/7's (no shield) 1.66 m.
+Reference renders: 3d_blender_ref sdkfz_250_Mortar_HalfTrack (front wheels at 1.78 m, 0.80 m tyres, sprocket at 0.58 m:
+they match the blueprint; its hull is lower than the drawing, so the blueprint wins). Measured: sprocket ahead, five
+interleaved road wheels (R 0.31 m, centres 0.38 m up) with the rearmost turning the track, track top 0.80 m; front axle
+at 1.74 m, track ±0.74 m; guards and front wings to ±0.9725 m at 0.93–0.97 m; the hull in three facets (lower hull ±0.58,
+the flare over the tracks ±0.91 at 1.3 m, the upper plates leaning in to the rim at 1.65 m, ±0.66 m), the rear plate
+leaning forward from 0.64 m to the rim with its door; the driver's visor plate falling to the bonnet (1.39 m → 1.22 m at
+the nose), engine louvres and hatch, head lamps at ±0.6 m. Variants: 250/1 angled shield with the MG 34; 250/3 frame
+aerial to 1.95 m and a pintle MG; 250/7 8 cm mortar firing over the rear (as the reference); 250/9 roofed, the open
+hexagonal turret on the roof (pivot 1.65 m). Status: approved by the user (2026-12-13).
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the
