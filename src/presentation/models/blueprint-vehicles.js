@@ -150,26 +150,55 @@ function buildMatilda(P) {
 
 /** Humber armoured car Mk III: 4.57 × 2.18 × 2.34 m (Bovington data sheet); measured on the reference renders (HumberAC):
  *  sloped armoured hull on four large wheels with angular guards, three-man turret with the 15 mm and 7.92 mm Besas. */
+/** A flat mudguard over a wheel: top plate at zt from x a to b, end flaps down to [x, z] at each end, |y| y0 … y1, both sides. */
+function guard(M, m, a, b, zt, rear, front, y0, y1) {
+  for (const f of [1, -1]) {
+    const [ya, yb] = [f * y0, f * y1], plate = (p, q) => M.hex8([[p[0], ya, p[1]], [q[0], ya, q[1]], [q[0], yb, q[1]], [p[0], yb, p[1]],
+      [p[0], ya, p[1] + 0.03], [q[0], ya, q[1] + 0.03], [q[0], yb, q[1] + 0.03], [p[0], yb, p[1] + 0.03]], m);
+    plate([a, zt], [b, zt]); plate(rear, [a, zt]); plate([b, zt], front);
+  }
+}
 function buildHumber(P) {
+  // Measured on the reference (side, end, top views and part metrics), scaled to the published 4.57 × 2.18 × 2.39 m.
   const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
-  for (const x of [1.3, -1.3]) axle(M, K, x, 0.93, 0.47, 0.28, { guard: false });
-  for (const f of [1, -1]) for (const x of [1.3, -1.3]) M.hex8([[x - 0.62, f * 0.75, 1.0], [x + 0.62, f * 0.75, 1.0], [x + 0.62, f * 1.12, 1.0], [x - 0.62, f * 1.12, 1.0],
-    [x - 0.45, f * 0.75, 1.32], [x + 0.45, f * 0.75, 1.32], [x + 0.45, f * 1.04, 1.25], [x - 0.45, f * 1.04, 1.25]], hull);   // wheel guards
-  loft(M, [[2.15, [[0.5, 0.77], [0.55, 1.15], [0.5, 1.2]]], [1.0, [[0.55, 0.61], [0.92, 1.05], [0.72, 1.9]]], [-1.5, [[0.55, 0.61], [0.92, 1.05], [0.72, 1.9]]],
-    [-2.15, [[0.5, 0.66], [0.6, 1.1], [0.5, 1.38]]]], hull);
-  M.box(0.98, 1.06, -0.32, 0.12, 1.62, 1.72, dark);                                                              // driver's visor
-  M.box(-2.1, -1.6, -0.6, 0.6, 1.38, 1.55, dark);                                                                // engine louvres
-  for (const f of [1, -1]) { lamp(M, K, 2.1, f * 0.4, 1.2, 0.08); M.box(0.0, 0.7, f * 0.92 - 0.06, f * 0.92 + 0.06, 1.1, 1.35, dark); }   // stowage bins
+  // wheels (r 0.505, wheelbase 2.62 m), axles and differentials under the hull
+  for (const x of [1.35, -1.27]) {
+    axle(M, K, x, 0.93, 0.505, 0.28, { guard: false });
+    v5Rod(M, [x, -0.9, 0.5], [x, 0.9, 0.5], 0.055, dark); lathe(M, 'y', [x, -0.18, 0.5], [[0, 0], [0, 0.17], [0.36, 0.17], [0.36, 0]], 12, dark);
+  }
+  // hull: a box with a long glacis to the roof, the upper sides sloping in above the mudguards, the rear plate sloping under the engine deck
+  const sec = (x, w, b, t) => [x, [[w - 0.13, b], [w, b + 0.12], [w, Math.min(1.35, t - 0.1)], [w - 0.15, t - 0.02], [0, t]]];
+  loft(M, [[2.27, [[0.4, 0.9], [0.5, 0.92], [0.5, 1.06], [0.45, 1.09], [0, 1.1]]], sec(2.02, 0.55, 0.63, 1.34), sec(1.7, 0.6, 0.61, 1.6), sec(1.35, 0.63, 0.61, 1.89),
+    sec(-1.25, 0.63, 0.61, 1.89), sec(-1.84, 0.63, 0.63, 1.8), [-2.1, [[0.45, 0.7], [0.56, 0.78], [0.56, 1.35], [0.46, 1.42], [0, 1.43]]],
+    [-2.27, [[0.35, 0.95], [0.45, 0.97], [0.45, 1.04], [0.38, 1.06], [0, 1.07]]]], hull);
+  M.box(1.3, 1.6, -0.3, 0.3, 1.7, 1.84, hull); M.box(1.6, 1.61, -0.22, 0.22, 1.73, 1.79, dark);                         // driver's visor hood
+  // mudguards: flat tops with angled end flaps (side view), bins on them, the rear louvre cover and the louvred tail plate
+  guard(M, hull, 0.85, 1.85, 1.215, [0.71, 0.74], [2.05, 0.99], 0.6, 1.1);
+  guard(M, hull, -1.76, -0.7, 1.27, [-1.92, 0.94], [-0.62, 0.74], 0.6, 1.1);
+  for (const f of [1, -1]) {
+    M.box(0.87, 1.46, f > 0 ? 0.68 : -1.05, f > 0 ? 1.05 : -0.68, 1.24, 1.52, hull);                                  // front bins
+    M.box(-1.55, -0.76, f > 0 ? 0.68 : -1.05, f > 0 ? 1.05 : -0.68, 1.3, 1.54, hull);                                 // rear bins (jerrycans)
+    for (let k = 0; k < 4; k++) lathe(M, 'z', [-1.45 + k * 0.2, f * 0.87, 1.54], [[0, 0], [0, 0.04], [0.04, 0.04], [0.04, 0]], 8, dark);
+    lamp(M, K, 2.0, f * 0.7, 1.3, 0.08);
+    v5Rod(M, [1.95, f * 0.62, 1.45], [2.02, f * 0.92, 1.82], 0.012, dark); M.box(2.0, 2.03, f * 0.92 - 0.08, f * 0.92 + 0.08, 1.8, 1.9, dark);   // mirrors
+  }
+  M.hex8([[-1.82, -0.5, 1.76], [-1.2, -0.5, 1.84], [-1.2, 0.5, 1.84], [-1.82, 0.5, 1.76], [-1.82, -0.5, 1.84], [-1.2, -0.5, 1.9], [-1.2, 0.5, 1.9], [-1.82, 0.5, 1.84]], hull);
+  for (let k = 0; k < 6; k++) { const t = (k + 0.5) / 6, x = -1.86 - t * 0.38, z = 1.76 - t * 0.66; v5Rod(M, [x, -0.42, z], [x, 0.42, z], 0.025, dark, 6); }
+  // right side: the spare wheel between the axles; left side: the side door and a bin below it
+  v5Tyre(M, -0.22, -0.8, 1.2, 0.47, 0.28, -1, K.tyre, K.wheel, dark, 20);
+  M.box(-0.1, 0.62, 0.63, 0.66, 0.91, 1.47, hull); M.box(-0.75, -0.15, 0.63, 1.02, 0.74, 1.27, hull);
+  v5Rod(M, [0.65, 0.65, 1.62], [-0.15, 0.65, 1.62], 0.02, dark);                                                       // stowed rifle
+  // turret (ring centre x 0.05): sides leaning in, the 15 mm and 7.92 mm Besa in a mantlet, twin smoke dischargers on the right
   M.grp = 1;
-  const T = plan([[0.62, 0.45], [0.35, 0.55], [-0.45, 0.55], [-0.6, 0.42]]);
-  v5Stack(M, [[1.88, T], [2.36, scalePlan(T, 0.9)], [2.42, scalePlan(T, 0.86)]], hull);
-  M.box(0.55, 0.78, -0.22, 0.22, 1.95, 2.22, hull);                                                              // mantlet
-  barrel(M, [0.78, 0.05, 2.08], [[0.15, 0.05], [1.0, 0.022], [0.08, 0.03]], K.gun, 10);                          // 15 mm Besa
-  barrel(M, [0.78, -0.13, 2.07], [[0.1, 0.03], [0.4, 0.012]], K.gun, 8);                                          // 7.92 mm Besa
-  lathe(M, 'z', [-0.2, 0.22, 2.42], [[0, 0], [0, 0.2], [0.05, 0.2], [0.05, 0]], 14, dark);                       // hatch
-  v5Rod(M, [-0.5, -0.3, 2.4], [-0.5, -0.3, 3.3], 0.006, dark);
-  for (const y of [0.4, -0.4]) lathe(M, 'y', [0.1, y * 1.32, 2.3], [[0, 0], [0, 0.05], [0.09, 0.05], [0.09, 0]], 12, dark);   // smoke dischargers
-  lathe(M, 'z', [0.15, -0.25, 2.42], [[0, 0], [0, 0.1], [0.08, 0.08], [0.1, 0]], 12, dark);                         // periscope
+  lathe(M, 'z', [0.05, 0, 1.8], [[0, 0], [0, 0.72], [0.12, 0.72], [0.12, 0]], 28, hull);                              // ring collar
+  v5Stack(M, [[1.92, plan([[0.62, 0.5], [0.47, 0.78], [-0.75, 0.78], [-0.92, 0.5]])], [2.37, plan([[0.52, 0.4], [0.4, 0.64], [-0.68, 0.64], [-0.84, 0.42]])]], hull);
+  M.box(-0.48, 0.05, -0.52, 0.52, 2.37, 2.39, hull); M.box(-0.22, -0.2, -0.52, 0.52, 2.37, 2.4, dark);                 // two-piece roof hatch
+  for (const [x, y, r] of [[0.31, 0.42, 0.06], [0.34, 0.12, 0.1], [0.2, -0.41, 0.07]]) lathe(M, 'z', [x, y, 2.37], [[0, 0], [0, r], [0.04, r], [0.06, r * 0.5], [0.06, 0]], 12, hull);
+  M.box(0.55, 0.82, -0.2, 0.26, 1.93, 2.18, hull);                                                                    // mantlet
+  barrel(M, [0.82, -0.03, 2.07], [[0.25, 0.05], [1.0, 0.035], [0.1, 0.045]], K.gun);                                  // 15 mm Besa
+  barrel(M, [0.82, 0.16, 2.06], [[0.12, 0.03], [0.38, 0.013]], K.gun, 8);                                              // 7.92 mm Besa
+  for (const z of [2.07, 2.19]) lathe(M, 'x', [0.5, -0.36, z], [[0, 0], [0, 0.05], [0.25, 0.05], [0.25, 0]], 10, dark);   // smoke dischargers
+  lathe(M, 'z', [-0.86, 0.3, 2.25], [[0, 0], [0, 0.02], [0.12, 0.02], [0.13, 0.05], [0.17, 0.05], [0.17, 0]], 8, dark);   // rear lamp post
   M.grp = 0;
   return M;
 }

@@ -74,7 +74,16 @@ Running gear: idler x +2.49 (r 0.235), a leading wheel (r 0.18), 10 small road w
 guards, a rounded lower nose (bottom 0.33 m), lamps at ±0.64 m. Rear deck: 6 louvre covers, side bins, a radiator grille
 of 13 round slats in a tubular frame, silencer. Turret ring centre x +0.33 m; cast turret 1.48–2.22 m, the left roof
 (cupola) raised to 2.42 m; 2-pdr axis 1.78 m, muzzle x +2.67 m; coaxial Besa on the right; smoke dischargers on the
-right side; stowage boxes on the rear corners. Status: waiting for the user's approval.
+right side; stowage boxes on the rear corners. Status: approved by the user (2026-12-13).
+
+**Humber armoured car Mk III** — published 4.57 × 2.18 × 2.39 m, wheelbase 2.59 m (Tank Museum; White, British Armoured
+Cars 1914–1945; sources give the height as 2.34–2.39 m, the reference's turret roof is at 2.40 m); drawn 4.54 × 2.19 ×
+2.43 m. Reference `HumberAC` (01/02 are the side views, 03/04 the ends): render 4.56 × 2.25 × 2.47 m. Wheels r 0.505 m
+at x +1.35 / −1.27, track 1.86 m; hull ±0.63 m from a 0.61 m belly, long glacis from the nose (1.1 m) to the roof (1.89
+m), upper sides sloping in above the mudguards, louvred tail plate. Mudguards: flat tops (1.22 / 1.27 m) with angled end
+flaps, a bin on each; spare wheel on the right between the axles, side door and bin on the left. Turret ring centre
+x +0.05 m; turret 1.92–2.37 m, sides leaning in; 15 mm Besa (axis 2.07 m, muzzle x +2.17 m) and 7.92 mm Besa in a
+mantlet; twin smoke dischargers on the right. Status: approved by the user (2026-12-13).
 
 ## Decisions (user, 2026-12-12)
 

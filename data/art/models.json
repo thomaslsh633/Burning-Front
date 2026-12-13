@@ -882,9 +882,10 @@
     "humber_iii": {
       "class": "vehicle",
       "name": "Humber armoured car Mk III",
-      "source": "Tank Museum (Bovington) data: 4.57 × 2.18 × 2.34 m; proportions measured on the user's reference renders (3d_blender_ref HumberAC), drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Published data 4.57 × 2.18 × 2.39 m, wheelbase 2.59 m (Tank Museum, Bovington; White, British Armoured Cars 1914–1945); hull, mudguards, spare wheel, side door and turret measured on the user's reference renders (3d_blender_ref HumberAC: all 11 views and part metrics), drawn in src/presentation/models/blueprint-vehicles.js",
       "builder": "humber",
-      "pivot": [0.0, 0, 1.88],
+      "pivot": [0.05, 0, 1.8],
+      "size": [4.57, 2.18, 2.39],
       "squads": ["humber_africa_uk"]
     },
     "dingo_ii": {
