@@ -891,8 +891,10 @@
     "dingo_ii": {
       "class": "vehicle",
       "name": "Daimler Dingo scout car Mk II",
-      "source": "Daimler / Tank Museum data: 3.18 × 1.71 × 1.50 m, wheelbase 1.98 m; no reference model: the published drawings' layout, drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Published data 3.18 × 1.715 × 1.50 m to the compartment roof (Tank Museum figures as quoted by Wikipedia; the Daimler & Lanchester Owners' Club gives 3.28 × 1.75 × 1.55 m, 10 in ground clearance, 7.00-18 run-flat tyres); locker, mudguards, compartment, engine deck and the small gun turret (as rendered, 0.3 m over the roof) measured on the user's reference renders (3d_blender_ref dingo: all 11 views), drawn in src/presentation/models/blueprint-vehicles.js",
       "builder": "dingo",
+      "pivot": [0.22, 0.158, 1.49],
+      "size": [3.18, 1.715, 1.8],
       "squads": ["dingo_africa_uk"]
     },
     "bishop": {

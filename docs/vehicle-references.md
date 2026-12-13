@@ -85,6 +85,19 @@ flaps, a bin on each; spare wheel on the right between the axles, side door and 
 x +0.05 m; turret 1.92–2.37 m, sides leaning in; 15 mm Besa (axis 2.07 m, muzzle x +2.17 m) and 7.92 mm Besa in a
 mantlet; twin smoke dischargers on the right. Status: approved by the user (2026-12-13).
 
+**Daimler Dingo scout car Mk II** — published 3.18 × 1.715 × 1.50 m (Tank Museum figures via Wikipedia; the Daimler &
+Lanchester Owners' Club gives 3.28 × 1.75 × 1.55 m, 10 in ground clearance, 7.00-18 run-flat tyres). Reference `dingo`
+(arbitrary units; 03/04 are the side views, 01/02 the ends, 05 the top): at the published length it renders 1.63 m wide,
+its compartment roof at 1.46 m and a small gun turret on it to 1.75 m. The real car had no turret, so the published
+height is the roof: the width and heights are stretched to the published figures (×1.055, ×1.027); drawn 3.17 × 1.72 ×
+1.80 m with the turret (`size` holds 1.80). Wheels r 0.38 m at x +0.99 / −0.86 (wheelbase 1.85 m), track 1.40 m; lower
+hull ±0.6 m from a 0.34 m belly; full-width front locker (x +1.25 to +1.50, 0.50–0.96 m) with a perforated face and two
+blackout lamps; mudguards flat at 0.92 m with angled end plates; hexagonal compartment 1.07–1.45 m, walls leaning in,
+bins on the front and front facets, three smoke dischargers a side, vision cowls and roof stays with a crossbar at the
+rear; side doors; driver's flap open on the right; engine deck at 1.16 m with a louvred tail. Turret ring centre x +0.22
+m, 0.15 m left of the centre line; turret 1.45–1.75 m, a stub gun (axis 1.62 m, muzzle x +0.78 m), sight dome on the
+left. Status: approved by the user (2026-12-13).
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the

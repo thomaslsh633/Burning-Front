@@ -206,16 +206,50 @@ function buildHumber(P) {
 /** Daimler Dingo scout car Mk II: 3.18 × 1.71 × 1.50 m, wheelbase 1.98 m (Daimler data, Bovington); no reference model:
  *  drawn from the published drawings: low open-topped sloped hull, the roof folded back, four wheels with full guards. */
 function buildDingo(P) {
-  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull;
-  for (const x of [0.99, -0.99]) axle(M, K, x, 0.68, 0.4, 0.22, { gy: 0.06 });
-  loft(M, [[1.6, [[0.45, 0.5], [0.5, 0.75], [0.45, 0.85]]], [0.6, [[0.55, 0.32], [0.82, 0.8], [0.7, 1.3]]], [-1.2, [[0.55, 0.32], [0.82, 0.8], [0.7, 1.3]]], [-1.6, [[0.45, 0.45], [0.6, 0.8], [0.55, 1.15]]]], hull);
-  const A = plan([[0.6, 0.6], [-0.9, 0.62]]), Ai = tub(M, A, scalePlan(A, 0.95), 1.3, 1.5, 0.025, hull, K.inner);
-  deck(M, Ai, 0.9, K.inner);
-  M.box(-1.05, -0.85, -0.62, 0.62, 1.3, 1.52, K.canvas);                                                         // folded roof
-  M.box(0.62, 0.66, -0.3, 0.3, 1.38, 1.46, K.dark);                                                              // visor
-  barrel(M, [0.3, 0.3, 1.55], [[0.3, 0.035], [0.4, 0.012]], K.gun, 8);                                            // Bren on the front
-  for (const f of [1, -1]) lamp(M, K, 1.5, f * 0.35, 0.92, 0.07);
-  return M;
+  // Measured on the reference (side, end, top views) with the length at the published 3.18 m; the width (the reference is
+  // 5 % narrow) and the compartment roof (published height 1.50 m; the real car had no turret) are stretched to the
+  // published figures at the end. Front +x: the perforated locker; the engine is at the rear under a louvred deck.
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  for (const x of [0.99, -0.86]) axle(M, K, x, 0.69, 0.38, 0.2, { guard: false });
+  // lower hull between the wheels, the bonnet falling to the locker, the engine deck and its louvred tail
+  const sec = (x, w, b, t) => [x, [[w - 0.06, b], [w, b + 0.08], [w, t - 0.02], [w - 0.03, t], [0, t]]];
+  loft(M, [sec(1.48, 0.45, 0.42, 0.55), sec(1.25, 0.5, 0.42, 0.97), sec(0.72, 0.6, 0.34, 1.07), sec(-0.45, 0.6, 0.34, 1.08),
+    sec(-0.66, 0.52, 0.38, 1.16), sec(-1.42, 0.5, 0.5, 1.16), sec(-1.58, 0.42, 0.75, 1.03)], hull);
+  for (let k = 0; k < 5; k++) { const t = (k + 0.5) / 5, x = -1.43 - t * 0.14, z = 1.15 - t * 0.12; v5Rod(M, [x, -0.36, z + 0.01], [x, 0.36, z + 0.01], 0.012, dark, 6); }
+  // mudguards over both axles: flat tops with angled end plates
+  guard(M, hull, 0.5, 1.43, 0.92, [0.42, 0.53], [1.48, 0.6], 0.6, 0.81);
+  guard(M, hull, -1.17, -0.24, 0.92, [-1.36, 0.61], [-0.16, 0.53], 0.5, 0.81);
+  // full-width front locker, its face perforated, lid brackets, the blackout lamps on it
+  M.box(1.25, 1.5, -0.81, 0.81, 0.5, 0.96, hull);
+  for (let k = 0; k < 10; k++) for (const [z, dy] of [[0.79, 0], [0.67, 0.08]]) { const y = -0.72 + k * 0.16 + dy; if (y < 0.75) lathe(M, 'x', [1.5, y, z], [[0, 0], [0, 0.025], [0.008, 0.025], [0.008, 0]], 6, dark); }
+  for (const f of [1, -1]) { M.box(1.5, 1.59, f * 0.74 - 0.015, f * 0.74 + 0.015, 0.88, 0.93, dark); M.box(1.5, 1.59, f * 0.74 - 0.015, f * 0.74 + 0.015, 0.57, 0.61, dark); }
+  for (const f of [1, -1]) lathe(M, 'z', [1.12, f * 0.6, 0.96], [[0, 0], [0, 0.03], [0.04, 0.03], [0.05, 0.07], [0.1, 0.07], [0.14, 0.04], [0.16, 0]], 12, dark);
+  // fighting compartment: hexagonal, the walls leaning in to a closed roof; bins on the front, smoke dischargers on the sides
+  v5Stack(M, [[1.07, plan([[0.73, 0.53], [0.42, 0.64], [-0.26, 0.64], [-0.45, 0.42]])], [1.45, plan([[0.69, 0.45], [0.4, 0.56], [-0.22, 0.56], [-0.32, 0.36]])]], hull);
+  for (const y of [-0.3, 0.05]) M.box(0.7, 0.75, y, y + 0.22, 1.12, 1.36, hull);                                       // front bins
+  for (const f of [1, -1]) {
+    M.box(0.45, 0.62, f > 0 ? 0.55 : -0.66, f > 0 ? 0.66 : -0.55, 1.12, 1.34, hull);                                 // side bins
+    for (let k = 0; k < 3; k++) v5Rod(M, [0.2 - k * 0.06, f * 0.63, 1.2 + k * 0.05], [0.2 - k * 0.06 - 0.05, f * 0.63, 1.34 + k * 0.05], 0.03, dark, 8);   // smoke dischargers
+    M.box(-0.36, -0.2, f * 0.6 - 0.06, f * 0.6 + 0.06, 1.1, 1.22, hull); lathe(M, 'z', [-0.3, f * 0.6, 1.22], [[0, 0], [0, 0.05], [0.18, 0.04], [0.18, 0]], 10, hull);   // vision cowl
+    v5Rod(M, [-0.44, f * 0.45, 1.12], [-0.59, f * 0.45, 1.41], 0.03, dark, 8);                                       // roof stays
+    M.box(-0.12, 0.28, f * 0.6, f * 0.62, 0.59, 1.04, hull);                                                           // side doors
+  }
+  v5Rod(M, [-0.6, -0.5, 1.42], [-0.6, 0.5, 1.42], 0.035, dark, 8);
+  extrudeXZ(M, [[0.7, 1.04], [0.76, 1.02], [0.99, 1.32], [0.94, 1.36]], -0.72, -0.64, hull);                           // driver's flap, open
+  extrudeXZ(M, [[0.82, 1.0], [0.87, 0.99], [0.97, 1.12], [0.93, 1.14]], 0.64, 0.7, hull);
+  v5Rod(M, [0.33, -0.61, 0.46], [-0.22, -0.61, 0.46], 0.03, dark, 8); v5Rod(M, [-0.22, -0.61, 0.46], [-0.32, -0.61, 0.6], 0.03, dark, 8);   // exhaust
+  // turret (ring centre x 0.22, offset 0.15 to the left): sloped faces, a stub gun in a small mantlet, a sight dome, roof hatch
+  M.grp = 1;
+  const T = h => plan(h).map(([x, y]) => [x, y + 0.15]);
+  lathe(M, 'z', [0.22, 0.15, 1.43], [[0, 0], [0, 0.3], [0.03, 0.3], [0.03, 0]], 32, hull);                             // ring collar
+  v5Stack(M, [[1.45, T([[0.57, 0.22], [0.47, 0.3], [-0.05, 0.3], [-0.12, 0.22]])], [1.75, T([[0.41, 0.16], [0.36, 0.22], [0.02, 0.22], [-0.02, 0.16]])]], hull);
+  M.box(0.0, 0.18, 0.0, 0.3, 1.75, 1.765, hull); M.box(0.18, 0.37, 0.0, 0.3, 1.75, 1.765, hull);                       // two-piece hatch
+  M.hex8([[0.5, 0.02, 1.55], [0.5, 0.28, 1.55], [0.47, 0.28, 1.68], [0.47, 0.02, 1.68], [0.55, 0.02, 1.55], [0.55, 0.28, 1.55], [0.52, 0.28, 1.68], [0.52, 0.02, 1.68]], hull);   // mantlet plate
+  M.box(0.53, 0.54, 0.16, 0.26, 1.63, 1.65, dark);                                                                     // sight slit
+  barrel(M, [0.53, 0.09, 1.62], [[0.06, 0.04], [0.17, 0.022], [0.02, 0.028]], K.gun);
+  lathe(M, 'z', [0.21, 0.44, 1.6], [[0, 0], [0, 0.05], [0.07, 0.05], [0.1, 0.035], [0.11, 0]], 12, hull);                 // sight dome
+  M.grp = 0;
+  return stretch(M, 1, 1.715 / 1.625, 1.5 / 1.46);
 }
 
 /** Valentine II hull and running gear (Bishop's chassis): 5.41 × 2.63 m, six road wheels a side (the end ones larger),
