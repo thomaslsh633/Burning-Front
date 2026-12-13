@@ -900,8 +900,9 @@
     "bishop": {
       "class": "vehicle",
       "name": "Bishop (25-pdr on the Valentine II)",
-      "source": "Tank Museum (Bovington) data: 5.41 × 2.63 × 3.05 m; Valentine running gear after Fletcher, Valentine Infantry Tank (Osprey New Vanguard 238); no reference model: the published drawings, drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Published data 5.64 × 2.77 × 3.0 m (18 ft 6 in × 9 ft 1 in × 10 ft, Wikipedia after the Tank Museum); Valentine road wheels 24 in and 19.5 in (Wikipedia); hull, running gear, superstructure, 25-pdr and stowage measured on the user's blueprint (side, front, rear and top views) at the published length; the vent pipe is 2.90 m up on it (the published 10 ft is rounded), drawn in src/presentation/models/blueprint-vehicles.js",
       "builder": "bishop",
+      "size": [5.64, 2.77, 2.9],
       "squads": ["bishop_africa_uk"]
     },
     "cmp_15cwt": {

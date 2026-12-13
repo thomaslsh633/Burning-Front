@@ -98,6 +98,21 @@ rear; side doors; driver's flap open on the right; engine deck at 1.16 m with a 
 m, 0.15 m left of the centre line; turret 1.45–1.75 m, a stub gun (axis 1.62 m, muzzle x +0.78 m), sight dome on the
 left. Status: approved by the user (2026-12-13).
 
+**Bishop (25-pdr on the Valentine II)** — published 5.64 × 2.77 × 3.0 m (18 ft 6 in × 9 ft 1 in × 10 ft, Wikipedia after
+the Tank Museum); Valentine road wheels 24 in and 19.5 in (0.61 / 0.50 m). The user's blueprint (side, front, rear and
+top views) at the published length (4.46 mm a pixel): its wheels match the published sizes, so it is drawn unstretched;
+the vent pipe is 2.90 m up (the published 10 ft is rounded), aerials left out. Its side view is mirrored (the drum it
+shows on the near side is on the left in the front, rear and top views). Drawn 5.64 × 2.76 × 2.90 m. Running gear:
+front idler x +2.19 (r 0.29, 0.53 m up), rear sprocket x −2.31 (0.66 m up), two three-wheel bogies (0.61 m wheels at
+x +1.36 / −1.64, 0.50 m wheels between), no return rollers; track 0.36 m wide at ±1.09 m. Hull: lower ±0.72 m from a
+0.42 m belly, upper ±0.87 m, deck 1.3 m to x −0.6 then the engine deck at 1.17 m with louvre bars and a sloped slatted
+cover; track guards ±0.74–1.38 m, 0.64–1.0 m, out to wedge tips at ±2.82 m. Superstructure: fixed, a hexagon in plan
+(front face ±0.66 m at x +1.12, ±0.95 m from +0.65 to −0.25, rear face ±0.66 m at −0.56), roof 2.56 m with the front
+edge chamfered; gun shield box ±0.33 m in front; 25-pdr bore 1.99 m up, muzzle x +2.60 m, over its cradle and buffer;
+roof hatch, hatch ring, vent pipe; rear double doors and five ammunition boxes on the rear face. Stowage: drum on the
+left guard, toolbox and lamp post on the right front, track links on the left front, tarpaulin roll on the right rear,
+silencer on the left rear. Status: approved by the user (2026-12-13).
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the
