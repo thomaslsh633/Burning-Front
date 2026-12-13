@@ -2,6 +2,7 @@
 export { Mesh, viewFor, lightFor, renderMesh, bakeSprite, BUST, bustFrame, bakeBust } from './bake.js';
 export { tank, teamWeapon, vehicle, build } from './mesh.js';
 export { VEHICLES } from './vehicles.js';
+export { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { createModels } from './sprites.js';
 export { formation, memberWeapons, poseOf, squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';

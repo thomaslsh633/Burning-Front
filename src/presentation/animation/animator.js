@@ -5,7 +5,7 @@
 // works while its build / repair / clearing event plays (WORK, the worker in `by`). Events without a duration take effect at once.
 // It keeps a view of its own (where a moving unit is shown, units already removed from the state) and never decides an
 // outcome: every result comes from the event. Time comes in through step(ms); the page drives it with services/clock.
-const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared', 'Repaired'];
+const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared', 'Repaired', 'MineCleared'];
 const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0, ...Object.fromEntries(WORK.map(t => [t, 600])) }, FALLEN = 60, FALL = 300;
 
 /** → { push(events, before) → started, step(ms) → started, frame(), busy(), skip() → not started, speed(n?) } */
@@ -61,7 +61,7 @@ export function createAnimator() {
      * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
      * shot { unit, target (id) | at (hex), k, hit, weapon? (id) } or null, standing { unit: [member index] } (killed, shown alive until
      * their ModelKilled plays), fallen [{ unit, member, hex, facing, k }] (casualties where they fell; k < 1 while falling),
-     * work { unit, k } or null (the squad working now), focus { hex } | { unit }: where the current event happens
+     * work { unit, k, sweep? } or null (the squad working now; sweep while it clears a mine), focus { hex } | { unit }: where the current event happens
      * (the camera follows it), or null.
      */
     frame() {
@@ -72,7 +72,7 @@ export function createAnimator() {
       const ghostList = Object.values(ghosts).map(u => ({ unit: u, alpha: e?.type === 'UnitDestroyed' && e.unit === u.id ? 1 - k : 1 }));
       let shot = null;
       if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0, ...(e.weapon ? { weapon: e.weapon } : {}) };
-      const work = WORK.includes(e?.type) ? { unit: e.by, k } : null;
+      const work = WORK.includes(e?.type) ? { unit: e.by ?? e.unit, k, ...(e.type === 'MineCleared' ? { sweep: true } : {}) } : null;
       const focus = !e ? null : e.type === 'Moved' ? { hex: e.to } : e.type === 'Fired' ? (e.target ? { unit: e.target } : { hex: e.at ?? e.hex }) : { unit: work?.unit ?? e.unit };
       return { pos, ghosts: ghostList, shot, standing, fallen, work, focus };
     },

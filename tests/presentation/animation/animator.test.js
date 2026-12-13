@@ -73,6 +73,9 @@ test('a fall plays out after the queue empties; work plays for its worker and th
   assert.deepEqual([a.frame().work, a.frame().focus], [{ unit: 'u1', k: 0.5 }, { unit: 'u1' }]);
   a.step(300);
   assert.equal(a.frame().work, null);
+  a.push([{ type: 'MineCleared', unit: 'u1', hex: H(4, 4) }]);   // clearing a mine: the clearer sweeps
+  a.step(300);
+  assert.deepEqual(a.frame().work, { unit: 'u1', k: 0.5, sweep: true });
 });
 
 test('started events (for sound): instant ones at push, queued ones as they begin, the rest from skip', () => {

@@ -263,11 +263,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
-          // flinches as a hit lands on it, walks along a step and kneels at work while it builds or clears
+          // flinches as a hit lands on it, walks along a step, kneels at work while it builds or clears and sweeps for a mine it clears
           const standing = fx?.standing?.[u.id], step = fx?.pos[u.id], shot = fx?.shot, grenade = data.units.weapon[shot?.weapon]?.category === 'grenade';
           const shown = standing ? { ...u, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;
           const act = shot?.unit === u.id ? (grenade ? { throw: shot.k } : { fire: true }) : shot?.target === u.id && shot.hit && shot.k > 0.75 ? { flinch: true }
-            : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k } : undefined;
+            : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k, sweep: fx.work.sweep } : undefined;
           models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1) });
           ctx.globalAlpha = alpha;

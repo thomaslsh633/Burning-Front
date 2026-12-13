@@ -5,7 +5,7 @@
 
 ## Owns
 - the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
-  map, sky light, material noise and ground dirt, ambient occlusion; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
+  map, sky light, material noise and ground dirt, ambient occlusion, shaded in floats and clamped once so a bright face keeps its hue; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
 - vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
@@ -13,6 +13,10 @@
   M7; Tiger I, Panther, Pz.Bef.Wg. IV, Brummbär, Wirbelwind, StuG III G, Marder III M, Wespe, Hummel, Bergepanther,
   SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M5A1 Stuart, M3 Lee; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
+- vehicles from blueprints (`blueprint-vehicles.js`, D7-3 Phase 2): models with no v214 builder, from published data and
+  measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, CMP 15cwt
+  (truck, ambulance, quad AA), Sd.Kfz. 250 (/1, /3, /7, /9), 7, 7/1, 9, 254, R75 with sidecar; `BLUEPRINT_VEHICLES` by
+  `builder` id, drawn by the same `vehicle()` as Phase 1; a small kit (loft, tracks, axle with mudguards, open tub) on vehicles.js's helpers
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm
   Flak 38; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun shades from the side's paint
@@ -38,18 +42,18 @@
   staggered line; seeded spacing, turn, jitter, men kept 0.8 m apart), `memberWeapons(unit, units)` the weapon each member
   carries (firingWeapons' order: kits and loadout weapons to the first living members), `poseOf(unit, act)` poses to try from morale and
   what the squad does now (aim while firing, walk along a step, run when retreating, flinch when hit, kneel at work; one man throws a
-  grenade, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
+  grenade, one man sweeps with the mine detector while the squad clears a mine, some leaders use binoculars at rest), `squadFigures(unit, units, art, faction, act)` the figures to
   draw (each man in his own variant of the pose, fixed by unit id and slot), `casualtyFigure(unit, member, art, faction, k = 1, crew?)` a fallen man (`fall` frames while k < 1, then `dead`; at his gun slot for a crew),
   `gunScale(gun, sbps)` how much bigger than its builder's gun a squad's gun is drawn (`barrels[sbps]` ÷ `barrel`; `build(m, paint, k)` scales the mesh), `crewSlots(gun, unit)` a team weapon's slots now (`packed` while MOBILE, else `crew`; spots and grips scaled by gunScale), `crewFigures(unit, units, art, faction, gun, act)` its living soldiers at those slots in order (slot pose, own weapon if `armed`; walking along a step (guards then face ahead instead of their slot's `turn`), the push and carry cycles keep their pose; the `carry` slot shoulders the packed gun, `carry_turn`; a slot's `grip` puts the hands of a man moving the gun on its trail end, towbar or wheel by IK, given to `poseFor` as `reach`)
 
 ## Public API (`index.js`)
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha }) }` (units = data.units: squads too)
 - `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewSlots(gun, unit)`, `crewFigures(…)`, `casualtyFigure(unit, member, art, faction, k, crew)`;
-  `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k })
+  `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k } / { work: k, sweep: true })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `paletteOf`
+- `Mesh`, `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside

@@ -3,6 +3,16 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Vehicles phase 2, mine sweeping, held tools (2026-12-12)
+- 16 vehicle models with no v214 builder, drawn from published data and measurements on the user's reference renders
+  (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, CMP 15cwt (truck, ambulance, quad AA; also tows the
+  Pheasant), Sd.Kfz. 250 /1, /3, /7, /9, Sd.Kfz. 7, 7/1, 9, 254, R75 with sidecar (`blueprint-vehicles.js`).
+- A squad clearing a mine shows one man sweeping with a mine detector; leaders at rest hold real binoculars (held
+  tools are small-arms models of class U).
+- Sprites are shaded in floats and clamped once after the ambient occlusion: bright sand faces in shade no longer turn
+  pale green.
+- Face texel tint rule covered by a test (blue cast, blown-out highlight, iris).
+
 ## rewrite — Infantry art: helmet fit, joint weights, stricter checks (2026-12-13)
 - Headgear grows across and front to back with the head but keeps its height, so a wide head no longer pulls the rim over the eyes.
 - Fits blend the weights where the chest, collarbone, upper and lower arm meet (fewer sleeve slivers in the rifle pose).

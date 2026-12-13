@@ -6,7 +6,7 @@ import { Mesh, weaponFor, addWeapon } from '../../../src/presentation/models/ind
 const read = f => JSON.parse(fs.readFileSync(new URL(`../../../data/${f}`, import.meta.url)));
 const arms = read('art/small-arms.json'), I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 // anchors each handling class's poses put hands, shoulder and cheek on (docs/character-plan.md §3.1)
-const NEEDS = { L: ['grip', 'fore', 'stock', 'cheek', 'muzzle'], T: ['grip', 'fore', 'rest', 'sight', 'muzzle'], P: ['grip', 'muzzle'], F: ['grip', 'fore', 'muzzle'] };
+const NEEDS = { L: ['grip', 'fore', 'stock', 'cheek', 'muzzle'], T: ['grip', 'fore', 'rest', 'sight', 'muzzle'], P: ['grip', 'muzzle'], F: ['grip', 'fore', 'muzzle'], U: ['grip'] };   // U: a held tool
 
 test('weaponFor: the first matching rule wins; an unknown weapon or a rule to a missing model fails', () => {
   const t = { models: { a: {}, b: {} }, weapons: [{ match: '^x_scoped', model: 'b' }, { match: '^x', model: 'a' }, { match: '^y', model: 'z' }] };

@@ -48,6 +48,9 @@ test('poseOf: firing men aim, moving men walk, pinned lie in cover, suppressed c
 test('squadFigures: a working squad kneels at work, every man through the cycle with the work', () => {
   const t = squadFigures(rifles(), data.units, data.art, 'american', { work: 0.6 });
   assert.ok(t.every(f => f.pose === 'work' && f.frame === 1));
+  const s = squadFigures(rifles(), data.units, data.art, 'american', { work: 0.6, sweep: true });   // clearing a mine
+  assert.deepEqual(s.map(f => f.pose), ['work', 'sweep', ...s.slice(2).map(() => 'work')]);
+  assert.deepEqual([s[1].cls, s[1].model, s[1].frame], ['U', null, 1], 'the sweeper holds the detector, through its cycle');
 });
 
 test('squadFigures: while the squad throws, one man (not the leader) goes through the throw unarmed; at rest some leaders use binoculars', () => {

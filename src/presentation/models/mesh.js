@@ -4,6 +4,7 @@
 import { Mesh } from './bake.js';
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { VEHICLES } from './vehicles.js';
+import { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 
 /** The tank template: tracks, hull with a glacis, turret, gun. → { hull: Mesh, turret: Mesh (around its pivot), pivot: [x, y, z] } */
 export function tank(m, paint) {
@@ -39,11 +40,11 @@ export function teamWeapon(m, paint, k = 1) {
   return { hull, packed, centre: (lo + hi) / 2 };
 }
 
-/** A vehicle ported from v214 (vehicles.js): its builder's mesh in the side's paint, moved so the model's centre `x0`
+/** A vehicle ported from v214 (vehicles.js) or drawn from blueprints (blueprint-vehicles.js): its builder's mesh in the side's paint, moved so the model's centre `x0`
  *  (v214's X0) is the origin. With a `pivot` (v214's tp: the turret ring centre, builder frame) the triangles built as
  *  the turret are a mesh of their own around it. → { hull, turret?, pivot? } */
 export function vehicle(m, paint) {
-  const all = VEHICLES[m.builder](paletteOf(paint)), x0 = m.x0 ?? 0, hull = new Mesh(), turret = m.pivot && new Mesh();
+  const all = (VEHICLES[m.builder] ?? BLUEPRINT_VEHICLES[m.builder])(paletteOf(paint)), x0 = m.x0 ?? 0, hull = new Mesh(), turret = m.pivot && new Mesh();
   hull.mats = all.mats;
   if (turret) turret.mats = all.mats;
   for (let j = 0; j < all.M.length; j++) {

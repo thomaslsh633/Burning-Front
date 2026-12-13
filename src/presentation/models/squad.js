@@ -94,19 +94,20 @@ const holds = (poses, name, cls) => { const d = poses.poses[name], h = d.hold ??
  * variant, frame }], one per living soldier member, each in his own variant of the pose (CoH3-style: some kneel, some
  * stand). units = data.units; art = data.art (infantry, arms, poses); faction = the unit data's faction key; act as in
  * poseOf (a cycle's frame from how far along the step or throw). While the squad throws, its first living man after the
- * leader throws (unarmed: the grenade in his hand); at rest, the leader of some squads (art.infantry `leader`) scans with
+ * leader throws (unarmed: the grenade in his hand); while it clears a mine ({ work: k, sweep: true }) the same man sweeps
+ * with the mine detector and the rest kneel at work; at rest, the leader of some squads (art.infantry `leader`) scans with
  * binoculars.
  */
 export function squadFigures(unit, units, art, faction, act = {}) {
   const slots = formation(unit.members.length, unit.id), weapons = memberWeapons(unit, units), tries = poseOf(unit, act);
   const living = unit.members.flatMap((m, i) => (alive(m) && soldierFor(art.infantry, faction, m.ebps) ? [i] : []));
-  const thrower = act.throw !== undefined ? living.find(i => i > 0) ?? living[0] : -1;
+  const thrower = act.throw !== undefined || act.sweep ? living.find(i => i > 0) ?? living[0] : -1;
   const lookout = !Object.keys(act).length && unit.fsm.morale === 'NORMAL' && hash(unit.id, 7) < LOOKOUT && new RegExp(art.infantry.leader).test(unit.members[0].ebps) ? 0 : -1;
   return living.map(i => {
-    const dress = dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps), i), t = i === thrower ? act.throw : act.move ?? act.work;
+    const dress = dressOf(art, unit, soldierFor(art.infantry, faction, unit.members[i].ebps), i), t = i === thrower ? act.throw ?? act.work : act.move ?? act.work;
     const model = i === thrower || i === lookout ? null : weapons[i] ? weaponFor(art.arms, weapons[i]) : null;
     const cls = i === thrower || i === lookout ? 'U' : model ? art.arms.models[model].class : 'L';
-    const pose = i === thrower ? 'throw' : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
+    const pose = i === thrower ? (act.sweep ? 'sweep' : 'throw') : i === lookout ? 'binoculars' : tries.find(n => holds(art.poses, n, cls)), n = art.poses.poses[pose].frames?.length ?? 1;
     return { member: i, slot: slots[i], ...dress, ...markOf(art, unit), model, cls, pose, variant: variantOf(art.poses, pose, cls, unit, i), frame: t !== undefined ? Math.min(n - 1, Math.floor(t * n)) : 0 };
   });
 }

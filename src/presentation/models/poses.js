@@ -44,7 +44,8 @@ function palmOf(fig, hand) {
  * (a cycle's frame still over both) and its hold fields (bone, at, anchor, aim, up) over the class's hold; `only` limits it to
  * those classes (variantsOf lists the ones a class may take). `reach` { hand: { at, elbow? } } (a crewman at his gun, after
  * v214's crew poses) puts that palm by IK on `at`, metres in the figure's frame from the ground under its pelvis (x forward,
- * y left), with no weapon held; the `reach` option replaces the pose's (a slot's grip on its gun, crewFigures).
+ * y left), with no weapon held; the `reach` option replaces the pose's (a slot's grip on its gun, crewFigures). `tool`: the held tool's
+ * name, drawn by the small-arms model of that name.
  */
 export const variantsOf = (poses, name, cls) => [0, ...(poses.poses[name].variants ?? []).flatMap((v, k) => (!v.only || v.only.includes(cls) ? [k + 1] : []))];
 
@@ -106,5 +107,5 @@ export function poseFor(fig, poses, name, cls, { build = {}, girth = 1, frame = 
   const lo = lowest(fig, pose, build, girth), offset = [0, 0, -lo];
   if (weapon) weapon.h[2] -= lo;
   for (const h of Object.values(hands)) h[2] -= lo;
-  return { pose: { ...pose, offset }, weapon, hands };
+  return { pose: { ...pose, offset }, weapon, hands, ...(hold?.tool ? { tool: hold.tool } : {}) };
 }

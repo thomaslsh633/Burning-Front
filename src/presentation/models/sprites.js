@@ -57,7 +57,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     const k = `${f.body}|${f.face}`, fig = worn.get(k) ?? worn.set(k, wornFigure(art, f)).get(k);
     const p = poseFor(fig, art.poses, f.pose, f.cls, { build: art.look.build, frame: f.frame, variant: f.variant, ref: f.model ? art.arms.models[f.model] : undefined, reach: f.reach });
     const M = dressedMesh(fig, art.look, art.wardrobe, f.outfit, { pose: p.pose, kit: f.kit, cap: f.cap, mark: f.mark, net: f.net });
-    if (p.weapon && f.model) addWeapon(M, art.arms, f.model, p.weapon);
+    if (p.weapon && (f.model || p.tool)) addWeapon(M, art.arms, f.model ?? p.tool, p.weapon);   // a held tool (binoculars, detector) is a small-arms model too
     if (p.weapon && f.carry) {   // the packed gun on his shoulder: its middle on the load frame, turned by carry_turn
       const c = f.carry, g = TEAM_WEAPONS[c.builder](paletteOf(art.paints[c.faction] ?? art.paints.default), { spread: 0, crew: 0, de: c.de });
       if (c.scale !== 1) for (let i = 0; i < g.P.length; i++) g.P[i] *= c.scale;   // the squad's own gun (gunScale)

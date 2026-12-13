@@ -804,6 +804,123 @@
       "pivot": [-0.14, 0.37, 2.1],
       "stands_in": { "grant_africa_uk": "the Grant's larger cast turret with its radio bustle and no cupola is not modelled yet; the Lee stands in" },
       "squads": ["grant_africa_uk"]
+    },
+    "matilda_ii": {
+      "class": "vehicle",
+      "name": "Matilda II (A12) infantry tank",
+      "source": "Published data 5.61 × 2.59 × 2.52 m (Tank Museum, Bovington; Fletcher, Matilda Infantry Tank 1938–45, Osprey New Vanguard 8); running gear, skirt outline, deck and turret measured on the user's reference renders (3d_blender_ref Matilda_III: all 11 views and part metrics), drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "matilda",
+      "pivot": [0.33, 0, 1.48],
+      "size": [5.61, 2.59, 2.52],
+      "squads": ["matilda_africa_uk"]
+    },
+    "sdkfz_250": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 250/1 (alte)",
+      "source": "Jentz and Doyle, Panzer Tracts 15-3 (Sd.Kfz. 250): 4.56 × 1.95 × 1.66 m; proportions measured on the user's reference renders (3d_blender_ref sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11), drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "sdkfz250",
+      "squads": ["halftrack_250_ak"]
+    },
+    "sdkfz_250_3": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 250/3 Funkpanzerwagen (alte)",
+      "source": "as sdkfz_250, with the frame aerial over the compartment (Panzer Tracts 15-3)",
+      "builder": "sdkfz250_3",
+      "squads": ["halftrack_250_vampire_ak"]
+    },
+    "sdkfz_250_7": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 250/7 mortar carrier (alte)",
+      "source": "as sdkfz_250, the 8 cm mortar in the compartment (reference renders sdkfz_250_Mortar_HalfTrack)",
+      "builder": "sdkfz250_7",
+      "squads": ["halftrack_250_mortar_ak"]
+    },
+    "sdkfz_250_9": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 250/9 (alte)",
+      "source": "as sdkfz_250, roofed, with the open hexagonal Hängelafette 38 turret and 2 cm KwK 38 (Panzer Tracts 15-3)",
+      "builder": "sdkfz250_9",
+      "pivot": [-0.85, 0, 1.46],
+      "squads": ["halftrack_250_20mm_ak"]
+    },
+    "sdkfz_7": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 7 (8 t Zugkraftwagen)",
+      "source": "Jentz and Doyle, Panzer Tracts 22-4 (8 t Zugkraftwagen): 6.85 × 2.40 × 2.62 m; proportions measured on the user's reference renders (3d_blender_ref SDKFZ_7), drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "sdkfz7",
+      "squads": ["halftrack_towed_88mm_ak"]
+    },
+    "sdkfz_7_1": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 7/1 with 2 cm Flakvierling 38",
+      "source": "as sdkfz_7: armoured cab, flat bed with folding mesh sides (Panzer Tracts 22-4); Flakvierling 38 drawn from its published layout",
+      "builder": "sdkfz7_1",
+      "pivot": [-1.2, 0, 1.25],
+      "squads": ["halftrack_7_flak_ak"]
+    },
+    "sdkfz_9": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 9 (18 t Zugkraftwagen)",
+      "source": "Jentz and Doyle, Panzer Tracts 22-6 (18 t Zugkraftwagen): 8.25 × 2.60 × 2.85 m; the Sd.Kfz. 7 layout stretched to it, rear earth spade (3d_blender_ref 88_mm_Flak_37_Sfl shows the chassis)",
+      "builder": "sdkfz9",
+      "squads": ["halftrack_recovery_ak"]
+    },
+    "sdkfz_254": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 254 (Saurer RR-7/2)",
+      "source": "Jentz and Doyle, Panzer Tracts 15-3: 4.56 × 2.02 × 1.88 m; no reference model: the published drawings' layout, drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "sdkfz254",
+      "squads": ["armored_tractor_254_ak"]
+    },
+    "r75_sidecar": {
+      "class": "vehicle",
+      "name": "BMW R75 with BW 286/1 sidecar",
+      "source": "BMW data 2.40 × 1.73 × 1.00 m; the motorcycle measured on the user's reference renders (3d_blender_ref BMW r75 Motorcycle_no_sidecar), the sidecar from its published drawing",
+      "builder": "r75",
+      "squads": ["kradschutzen_motorcycle_ak"]
+    },
+    "humber_iii": {
+      "class": "vehicle",
+      "name": "Humber armoured car Mk III",
+      "source": "Tank Museum (Bovington) data: 4.57 × 2.18 × 2.34 m; proportions measured on the user's reference renders (3d_blender_ref HumberAC), drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "humber",
+      "pivot": [0.0, 0, 1.88],
+      "squads": ["humber_africa_uk"]
+    },
+    "dingo_ii": {
+      "class": "vehicle",
+      "name": "Daimler Dingo scout car Mk II",
+      "source": "Daimler / Tank Museum data: 3.18 × 1.71 × 1.50 m, wheelbase 1.98 m; no reference model: the published drawings' layout, drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "dingo",
+      "squads": ["dingo_africa_uk"]
+    },
+    "bishop": {
+      "class": "vehicle",
+      "name": "Bishop (25-pdr on the Valentine II)",
+      "source": "Tank Museum (Bovington) data: 5.41 × 2.63 × 3.05 m; Valentine running gear after Fletcher, Valentine Infantry Tank (Osprey New Vanguard 238); no reference model: the published drawings, drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "bishop",
+      "squads": ["bishop_africa_uk"]
+    },
+    "cmp_15cwt": {
+      "class": "vehicle",
+      "name": "CMP 15cwt truck, No. 13 cab",
+      "source": "CMP data 4.32 × 2.13 × 2.29 m, wheelbase 2.54 m (Gregg, Canadian Military Pattern Vehicles); no reference model: the published drawings, drawn in src/presentation/models/blueprint-vehicles.js. The Pheasant's tractor (user 2026-12-12: the 17-pdr is towed by the CMP)",
+      "builder": "cmp15",
+      "squads": ["cwt_15_truck_africa_uk", "cwt_15_truck_repair_resupply_africa_uk", "pheasant_halftrack_africa_uk"]
+    },
+    "cmp_15cwt_medical": {
+      "class": "vehicle",
+      "name": "CMP 15cwt ambulance",
+      "source": "as cmp_15cwt, with the box ambulance body",
+      "builder": "cmp15_medical",
+      "squads": ["cwt_15_truck_medical_africa_uk"]
+    },
+    "cmp_15cwt_aa": {
+      "class": "vehicle",
+      "name": "CMP 15cwt with a quad anti-aircraft mount",
+      "source": "as cmp_15cwt, open bed with a quad .303 mount on a pedestal",
+      "builder": "cmp15_aa",
+      "squads": ["cwt_15_quad_mount_africa_uk"]
     }
   }
 }

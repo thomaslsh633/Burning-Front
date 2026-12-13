@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished task: done / next / blocked.
 
+## 2026-12-12 (D7-3 Phase 2 built; sweep pose, held tools)
+- **Done:** 16 Phase 2 models in `blueprint-vehicles.js` (sources per model in `docs/vehicle-references.md`): the user's
+  `3d_blender_ref` renders measured where they exist, published drawings where not. Mine clearing plays the `sweep` pose
+  with a detector; binoculars drawn. Renderer clamps after the occlusion (fixes a pale-green cast on lit sand faces).
+  Vehicle test floor 1500 triangles (the R75 is the smallest mesh).
+- **Next:** the user approves the Phase 2 sheet; Phase 3 doctrine units (Churchill III / AVRE, L6/40, P40, M14/41,
+  Sturmtiger, Archer from renders; Semovente, Centaur, Goliath, LRDG truck, Dodge by blueprint).
+- **Blocked:** Crusader II / III / AA (the user's local work); a Pheasant carriage (optional).
+
 ## 2026-12-12 (D7-3 Phase 2: references)
 - **Done:** `docs/vehicle-references.md`: the 13 Phase 2 vehicles with squads, template, sizes to confirm and references
   to find, a tick per row for the user's review. User decisions: Humber Mk III, Dingo Mk II, CMP 15cwt Cab 13 (as

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES } from '../../../src/presentation/models/index.js';
+import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES, BLUEPRINT_VEHICLES } from '../../../src/presentation/models/index.js';
 import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { gameData } from '../../helpers/game-data.js';
@@ -55,14 +55,19 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
 
 test('vehicles (ported from v214): every builder builds in its side\'s paint, of a vehicle\'s size, the turret on its pivot inside the hull', () => {
   const vehicles = Object.entries(art.models).filter(([, m]) => m.class === 'vehicle');
-  assert.deepEqual(Object.keys(VEHICLES).sort(), [...new Set(vehicles.map(([, m]) => m.builder))].sort(), 'every builder has a model');
+  assert.deepEqual(Object.keys({ ...VEHICLES, ...BLUEPRINT_VEHICLES }).sort(), [...new Set(vehicles.map(([, m]) => m.builder))].sort(), 'every builder has a model');
   const ax = (M, k) => { let a = Infinity, b = -Infinity; for (let i = k; i < M.P.length; i += 3) { a = Math.min(a, M.P[i]); b = Math.max(b, M.P[i]); } return [a, b]; };
   for (const [id, m] of vehicles) {
     const v = build(m, OLIVE), [x, y, z] = [0, 1, 2].map(k => ax(v.hull, k));
-    assert.ok(v.hull.M.length > 5000 && v.hull.P.every(Number.isFinite) && v.hull.mats[0].c.join() === OLIVE.join(), `${id}: a full mesh in the paint`);
+    assert.ok(v.hull.M.length > 1500 && v.hull.P.every(Number.isFinite) && v.hull.mats[0].c.join() === OLIVE.join(), `${id}: a full mesh in the paint`);   // 1500: the R75 motorcycle is the smallest
     assert.ok(x[0] > -5 && x[1] < 5 && y[0] > -1.8 && y[1] < 1.8 && z[0] > -0.1 && z[1] < 4.6, `${id}: a vehicle's size ${JSON.stringify([x, y, z])}`);
     const tx = v.turret ? ax(v.turret, 0).map(t => t + v.pivot[0]) : x;   // the whole vehicle, gun included
     assert.ok(Math.abs(Math.min(x[0], tx[0]) + Math.max(x[1], tx[1])) < 1.4, `${id}: centred on x (x0)`);
+    if (m.size) {   // the published length, width, height, the whole vehicle with its turret facing ahead
+      const tw = v.turret ? [0, 1, 2].map(k => ax(v.turret, k).map(t => t + v.pivot[k])) : [x, y, z];
+      const got = [0, 1, 2].map(k => Math.max([x, y, z][k][1], tw[k][1]) - (k === 2 ? 0 : Math.min([x, y, z][k][0], tw[k][0])));
+      got.forEach((g, k) => assert.ok(Math.abs(g / m.size[k] - 1) <= 0.02, `${id}: ${['length', 'width', 'height'][k]} ${g.toFixed(3)} m, published ${m.size[k]} m`));
+    }
     for (const sq of m.squads) assert.equal(data.units.sbps[sq].kind, 'vehicle', `${id}: ${sq}`);
     for (const sq of Object.keys(m.stands_in ?? {})) assert.ok(m.squads.includes(sq), `${id}: stands in for its own squad ${sq}`);
     assert.equal(!!v.turret, !!m.pivot, `${id}: a turret exactly with a pivot`);

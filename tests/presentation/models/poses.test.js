@@ -11,7 +11,7 @@ const ix = n => fig.bones.findIndex(b => b.name === n);
 const holdOf = ([name, cls, f]) => { const d = poses.poses[name]; return (d.frames?.[f].hold ?? d.hold)?.[cls]; };
 const stand = Object.entries(poses.poses).flatMap(([name, def]) => (def.frames ?? [{}]).flatMap((fr, f) => Object.keys(fr.hold ?? def.hold ?? { U: 1 })
   .flatMap(cls => variantsOf(poses, name, cls).map(v => [name, cls, f, v]))));
-const every = [...stand, ...Object.entries(arms.models).flatMap(([id, m]) => stand.filter(pc => pc[1] === m.class && !holdOf(pc).tool).map(pc => [...pc, id]))];
+const every = [...stand, ...Object.entries(arms.models).flatMap(([id, m]) => stand.filter(pc => pc[1] === m.class && !holdOf(pc)?.tool).map(pc => [...pc, id]))];
 const posed = ([name, cls, frame, variant, model]) => { const p = poseFor(fig, poses, name, cls, { build: look.build, frame, variant, ref: arms.models[model] }); return { p, X: poseBones(fig, p.pose, look.build) }; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 /** Least distance between segments p1q1 and p2q2 (sampled every 5 %). */

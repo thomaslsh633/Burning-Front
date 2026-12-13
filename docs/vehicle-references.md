@@ -41,6 +41,41 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle | ~2.40 × 1.73 × 1.00 m (confirm) | side / top / front drawing; restored examples (many survive); DAK photos (sand, MG 34 on the sidecar?) | ☐ |
 
+## Sources used for Phase 2 (2026-12-12)
+
+The user supplied orthographic reference renders (`thomaslsh633/3d_blender_ref`, kept outside this repository) and asked
+for models with no render, or a later version than the render, to be built from blueprints. Only measurements were
+taken from the renders (silhouette lengths and heights in metres); no mesh, texture or image enters the repository.
+Each model's `source` in `data/art/models.json` names what it used:
+
+| Model | From the user's renders | From published data / drawings only |
+| --- | --- | --- |
+| Matilda II | Matilda_III | |
+| Humber Mk III | HumberAC | |
+| Sd.Kfz. 250 /1, /3, /7, /9 | sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11 | /3 frame aerial, /9 turret |
+| Sd.Kfz. 7, 7/1 | SDKFZ_7 | 7/1 bed and Flakvierling |
+| Sd.Kfz. 9 | 88_mm_Flak_37_Sfl (chassis) | stretched to the 18 t data |
+| R75 with sidecar | BMW r75 Motorcycle_no_sidecar | sidecar |
+| Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
+
+The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
+game assets: that is one more reason only numbers are taken from them.
+
+## Blueprints, model by model (UK rebuild, 2026-12-13)
+
+Each model is checked by `tests/presentation/models/models.test.js` against its `size` (published, ±2 %) and compared
+view by view with the reference renders before the user's review.
+
+**Matilda II (A12)** — published 5.61 × 2.59 × 2.52 m (Tank Museum; Fletcher, Osprey New Vanguard 8); drawn 5.60 ×
+2.62 × 2.50 m. Reference `Matilda_III` (all 11 views, part metrics): render 5.63 × 2.63 × 2.50 m (aerial left out).
+Running gear: idler x +2.49 (r 0.235), a leading wheel (r 0.18), 10 small road wheels (r 0.12) in bogies, sprocket x
+−2.21 (r 0.33), 6 return rollers; track 0.355 m wide at ±1.03 m. Skirts one plate a side (outline from the side view),
+5 mud chutes with covers. Front: a trapezoid superstructure (full width at x +1.22, ±0.55 m at +1.9) over lower track
+guards, a rounded lower nose (bottom 0.33 m), lamps at ±0.64 m. Rear deck: 6 louvre covers, side bins, a radiator grille
+of 13 round slats in a tubular frame, silencer. Turret ring centre x +0.33 m; cast turret 1.48–2.22 m, the left roof
+(cupola) raised to 2.42 m; 2-pdr axis 1.78 m, muzzle x +2.67 m; coaxial Besa on the right; smoke dischargers on the
+right side; stowage boxes on the rear corners. Status: waiting for the user's approval.
+
 ## Decisions (user, 2026-12-12)
 
 1. **Versions:** Humber Mk III, Dingo Mk II, CMP 15cwt with the Cab 13 (the cab CoH3 shows; CoH3 only decides the

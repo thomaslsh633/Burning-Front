@@ -11,6 +11,14 @@ the first model that needs one (Phase 2: British and Afrikakorps hulls with no b
 builder: the user reviews the blueprints and photos first; references and decisions in `docs/vehicle-references.md`),
 then Phase 3 and 4.
 
+Status (2026-12-12, later): **Phase 2 built, waiting for the user's sheet approval**: 16 models in
+`src/presentation/models/blueprint-vehicles.js` (Matilda II; Humber Mk III; Dingo Mk II; Bishop; CMP 15cwt Cab 13 as
+truck, ambulance and quad-AA, also the Pheasant's tractor; Sd.Kfz. 250 /1, /3, /7 mortar, /9; Sd.Kfz. 7, 7/1, 9, 254;
+R75 with sidecar). Numbers come from published data and from measurements on the user's reference renders
+(`3d_blender_ref`, outside the repository; no mesh imported); models with no reference render follow the published
+drawings. Not done in Phase 2: the Crusader II / III / AA (the user's own local work, `docs/session-handover.md` §3) and
+a Pheasant carriage (the 17-pdr team weapon keeps the `g17pdr` carriage). Kettenkrad and M29 came with Phase 1.
+
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
 No external model files are loaded, and no CoH3 art is copied. So the work is: blueprint numbers + a mesh builder per

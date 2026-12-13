@@ -3560,3 +3560,6 @@ export const VEHICLES = {
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
   pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m5: buildM5, m3lee: P => buildM3Lee(P),
 };
+
+// shared with the builders drawn from blueprints (blueprint-vehicles.js)
+export { v112Mats, extrudeXZ, v5Loft, v5Rod, v5Track, v5RoadWheel, v5Tyre, v5Stack, v5Hull2, v112Sprocket, pnRadial };

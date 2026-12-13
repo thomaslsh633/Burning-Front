@@ -182,7 +182,7 @@ export function renderMesh(mesh, o) {
   const sm = new Float32Array(SW * SH).fill(-1e9);
   raster(SL, nt, SW, SH, sm, null);
   // shade: sky (hemisphere) + key light with 3×3 PCF shadows, material noise, dirt toward the ground, a soft specular
-  const V = nrm([view.d1, view.d2, view.d3]), Hh = nrm([L[0] + V[0], L[1] + V[1], L[2] + V[2]]), img = new Uint8ClampedArray(BW * BH * 4), cov = new Uint8Array(BW * BH);
+  const V = nrm([view.d1, view.d2, view.d3]), Hh = nrm([L[0] + V[0], L[1] + V[1], L[2] + V[2]]), img = new Float32Array(BW * BH * 4), cov = new Uint8Array(BW * BH);
   for (let k = 0; k < BW * BH; k++) {
     const t = idb[k];
     if (t < 0) continue;
@@ -230,7 +230,7 @@ export function renderMesh(mesh, o) {
     const fct = Math.max(0.35, 1 - occ / 8) * (edge ? 0.6 : 1), k4 = k * 4;
     img[k4] *= fct; img[k4 + 1] *= fct; img[k4 + 2] *= fct;
   }
-  return { img, BW, BH, WP, nt, zb };
+  return { img: Uint8ClampedArray.from(img), BW, BH, WP, nt, zb };   // clamped once, after the occlusion: a lit face clipped earlier lost its hue
 }
 
 /**
