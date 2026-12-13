@@ -54,7 +54,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Humber Mk III | HumberAC | |
 | Sd.Kfz. 250 /1, /3, /7, /9 | sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11 | /3 frame aerial, /9 turret |
 | Sd.Kfz. 7, 7/1 | SDKFZ_7 | 7/1 bed and Flakvierling |
-| Sd.Kfz. 9 | 88_mm_Flak_37_Sfl (chassis) | stretched to the 18 t data |
+| Sd.Kfz. 9 | user's 9/1 drawings (Trumpeter guide, side drawing) | 9/1 crane, measured on the drawings |
 | R75 with sidecar | BMW r75 Motorcycle_no_sidecar | sidecar |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
@@ -165,8 +165,29 @@ reference render, 2026-12-13): open cab with the windscreen and the driver's ben
 that width: base cross with four feet, turntable, trunnion drum, four guns in stacked pairs 0.48 m apart elevated 20°
 through the gap between the two 4 cm shield wings (upper halves folded back), the ammunition box ahead, the seat, sight
 column and linkage behind (pivot unchanged). Shading: the dark diagonals on flat panels are cast shadows of the
-windscreen, cab and thin rails (normals are flat per face); the 7/1's cab plate that caused most of them is gone. The
-Sd.Kfz. 9 still uses this layout stretched to its size until its own rebuild. Status: approved by the user (2026-12-13).
+windscreen, cab and thin rails (normals are flat per face); the 7/1's cab plate that caused most of them is gone.
+Status: approved by the user (2026-12-13).
+
+**Sd.Kfz. 9/1 (18 t Zugkraftwagen with the 6 t Bilstein crane)** — the squad is the recovery half-track, so the 9/1 is
+drawn. Published for the Sd.Kfz. 9: 8.32 × 2.60 × 2.85 m, wheelbase 4.06 m, wheel track 2.1 / 2.0 m, tracks 0.44 m
+wide (Wikipedia; de.wikipedia). Blueprint: the user's drawings of the 9/1 (Trumpeter 09576 painting guide with side,
+top, front and rear views; a published 9/1 and 9 side drawing), scaled to 8.32 m over the couplings and 2.60 m over the
+body (0.0148 m/px); our side and top renders overlaid on the guide match it. Measured: front axle at 3.38 m (tyres
+1.12 m), sprocket at 1.67 m, eight interleaved road wheels (R 0.44 m) from 0.68 m back to −2.95 m; deep front wings
+(radius 0.8 m round the wheel, to ±1.30 m, rounded in plan at the front) running back level into the grooved step boxes
+between wing and track, inner arch walls under the bonnet edge so no gap shows, headlamps (0.34 m) on stalks on the
+wings; the bonnet a wedge in plan, ±0.50 m at the radiator (3.76 m) to the full ±1.26 m at the scuttle (1.86 m), the
+crown rounded, its top rising gently from 1.97 to 2.08 m and the cowl climbing on to the windscreen base at 2.17 m (the
+user's review, 2026-12-13: no step down behind the bonnet); framed louvre panel and the side seam; radiator shroud with
+a rounded top and filler cap; bumper with frame horns and tow shackles ahead of the radiator; windscreen to 2.69 m; open cab with low sides, the bench and the box behind it (to 2.07 m); flat deck at 1.42 m on side beams over
+the tracks, stowage boxes on the tail (to 1.80 m), curved guards over the last wheels, rear coupling to −4.16 m. Crane:
+turntable 1.78 m across centred at −0.95 m, pillar to 2.84 m with the winch drum and gears, main boom tube from the
+pillar foot (1.72 m) to the tip sheave at −5.6 m, 3.4 m high, the upper tie back to the head sheave, the boom prop,
+rope and hook. The boom tip is drawn 0.12 m shorter than the guide's −5.72 m so the model fits the game's ±5 m limit;
+the origin is moved 0.75 m back (models.json `x0`) to centre it. The guide shows the outriggers deployed (pads 2.3 m
+out); they are drawn stowed, legs upright just outside the deck edges with the pads raised, as on the move (2.92 m
+over the legs, within the ±1.8 m limit). No `size` check: the overall length with the boom is not published; the hull is 8.32 × 2.60 m by construction.
+Status: approved by the user (2026-12-13).
 
 ## Decisions (user, 2026-12-12)
 

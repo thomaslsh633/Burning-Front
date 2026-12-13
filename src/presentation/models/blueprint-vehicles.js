@@ -510,8 +510,7 @@ function build250(P, kind) {
  *  the blueprint: lengths and heights measured on them at the published length, widths fitted to the published 2.40 m.
  *  kind: tractor (three crew benches, the rear ammunition locker, the canvas top up to the windscreen), flak (7/1, after the
  *  user's reference render: open cab with the windscreen, the gun platform with its mesh sides up and the 2 cm Flakvierling
- *  38), sdkfz9 (the 18 t Sd.Kfz. 9 on the same layout, 8.25 × 2.60 × 2.85 m, Panzer Tracts 22-6: drawn as the 8 t
- *  stretched to its size, with the rear earth spade). */
+ *  38). */
 function build7(P, kind) {
   const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, yc = 0.95, bed = 1.0, aft = -3.42;
   const glass = M.mat([44, 56, 62], { spec: 0.9, shadow: false, noise: 0 }), wheelIn = M.mat(P.wheel.map(c => Math.min(255, Math.round(c * 1.3))), { spec: 0.12 });
@@ -597,10 +596,121 @@ function build7(P, kind) {
     loft(M, [[-2.62, [[1.155, 1.81], [1.155, 2.59], [1.05, 2.65], [0, 2.66]]], [-2.7, [[1.155, 1.81], [1.155, 2.59], [1.05, 2.65], [0, 2.66]]]], K.canvas);
     for (const f of [1, -1]) for (const x of bows.slice(1, 5)) v5Rod(M, [x, f * 1.1, 1.31], [x, f * 1.1, 2.32], 0.025, dark, 6);   // bows
   }
-  if (kind !== 'sdkfz9') return M;
-  stretch(M, 8.25 / 6.85, 2.6 / 2.4, 2.85 / 2.66);
-  M.hex8([[-4.12, -0.9, 0.35], [-4.2, -0.9, 0.35], [-4.2, 0.9, 0.35], [-4.12, 0.9, 0.35], [-4.08, -0.9, 1.45], [-4.16, -0.9, 1.45], [-4.16, 0.9, 1.45], [-4.08, 0.9, 1.45]], dark);   // earth spade (raised)
-  v5Rod(M, [-3.95, 0, 1.2], [-4.12, 0, 0.9], 0.05, K.steel);                                                  // winch cable lead
+  return M;
+}
+
+/** Sd.Kfz. 9/1 (18 t Zugkraftwagen with the 6 t Bilstein crane): the Sd.Kfz. 9 is 8.32 × 2.60 × 2.85 m, wheelbase 4.06 m,
+ *  wheel track 2.1 / 2.0 m, tracks 0.44 m wide (Wikipedia; de.wikipedia). Measured on the user's Sd.Kfz. 9/1 drawings
+ *  (Trumpeter 09576 painting guide: side, top, front and rear views; a published 9/1 and 9 side drawing), scaled so the
+ *  vehicle is 8.32 m over its couplings and 2.60 m over the body (0.0148 m/px). Open cab behind the wedge bonnet, the flat
+ *  deck with the crane turntable, the crane pillar and the twin-member boom overhanging the rear with its hook, the
+ *  outrigger legs stowed upright, stowage boxes on the tail. */
+function build9(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, yc = 1.0, bed = 1.42, aft = -3.61, cowl = 1.86;
+  const glass = M.mat([44, 56, 62], { spec: 0.9, shadow: false, noise: 0 }), wheelIn = M.mat(P.wheel.map(c => Math.min(255, Math.round(c * 1.3))), { spec: 0.12 });
+  const pair = (x0, x1, y0, y1, z0, z1, m) => { M.box(x0, x1, y0, y1, z0, z1, m); M.box(x0, x1, -y1, -y0, z0, z1, m); };
+  // running gear: sprocket ahead, eight interleaved road wheels (the rearmost turning the track), the steered front axle
+  const road = [0.68, 0.16, -0.4, -0.95, -1.47, -1.98, -2.47, -2.95], sprocket = { x: 1.67, z: 0.62, r: 0.4 };
+  tracks(M, K, { yc, w: 0.44, thick: 0.1, pitch: 0.17, sprocket, run: [sprocket, ...road.map(x => ({ x, z: 0.58, r: 0.46 }))] });
+  const wheel = (x, y, z, R, f, wm) => {
+    lathe(M, 'y', [x, y, z], [[-0.07 * f, 0], [-0.07 * f, R * 0.84, wm], [-0.07 * f, R * 0.86, K.tyre], [-0.055 * f, R, K.tyre], [0.055 * f, R, K.tyre], [0.07 * f, R * 0.86, K.tyre],
+      [0.07 * f, R * 0.84, wm], [0.085 * f, R * 0.8, wm], [0.08 * f, R * 0.74, wm], [0.025 * f, R * 0.66, wm], [0.025 * f, R * 0.34, wm], [0.08 * f, R * 0.28, wm], [0.08 * f, 0, wm]], 26, wm);
+    lathe(M, 'y', [x, y + 0.08 * f, z], [[0, 0], [0, R * 0.2], [0.03 * f, R * 0.16], [0.03 * f, 0]], 12, dark);
+  };
+  road.forEach((x, i) => { for (const f of [1, -1]) wheel(x, f * (yc + (i % 2 ? 0.1 : -0.1)), 0.58, 0.44, f, i % 2 ? K.wheel : wheelIn); });
+  axle(M, K, 3.38, 1.02, 0.56, 0.3, { guard: false });
+  v5Rod(M, [3.38, -0.86, 0.56], [3.38, 0.86, 0.56], 0.06, dark);
+  M.box(-3.6, 3.7, -0.45, 0.45, 0.6, 1.2, dark);                                                             // frame, engine
+  // front wings: deep arcs over the wheels, rounded in plan at the front, running back level into the step boxes; inner
+  // arch walls under the bonnet's edge so no gap shows; headlamps on stalks on the wings
+  const arc = (k, r) => { const t = (Math.PI * (14 + 10 * k)) / 180; return [3.38 + Math.cos(t) * r, 0.56 + Math.sin(t) * r]; };
+  const wout = k => 1.3 - 0.2 * Math.max(0, (46 - 10 * k) / 46) ** 2;
+  for (const f of [1, -1]) {
+    const ya = f * 0.46;
+    for (let k = 0; k < 11; k++) { const [p, q, u, v] = [arc(k, 0.78), arc(k + 1, 0.78), arc(k + 1, 0.83), arc(k, 0.83)], b0 = f * wout(k), b1 = f * wout(k + 1);
+      M.hex8([[p[0], ya, p[1]], [q[0], ya, q[1]], [u[0], ya, u[1]], [v[0], ya, v[1]], [p[0], b0, p[1]], [q[0], b1, q[1]], [u[0], b1, u[1]], [v[0], b0, v[1]]], hull); }
+    const end = arc(11, 0.83);
+    M.box(2.16, end[0] + 0.02, f > 0 ? 0.46 : -1.3, f > 0 ? 1.3 : -0.46, end[1] - 0.05, end[1], hull);             // footboard
+    extrudeXZ(M, Array.from({ length: 12 }, (_, k) => arc(k, 0.78)), f > 0 ? 0.46 : -0.5, f > 0 ? 0.5 : -0.46, hull);
+    M.box(2.16, 2.72, f > 0 ? 0.7 : -1.3, f > 0 ? 1.3 : -0.7, 0.56, end[1] - 0.05, hull);                         // step box
+    for (const z of [0.72, 0.9]) M.box(2.2, 2.68, f > 0 ? 1.3 : -1.31, f > 0 ? 1.31 : -1.3, z, z + 0.025, dark);  // its grooves
+    lathe(M, 'x', [3.66, f * 1.0, 1.5], [[0, 0], [0, 0.17], [0.12, 0.17], [0.18, 0.13], [0.18, 0]], 16, hull);    // headlamp
+    lathe(M, 'x', [3.84, f * 1.0, 1.5], [[0, 0], [0, 0.13], [0.01, 0]], 16, K.glass);
+    v5Rod(M, [3.75, f * 1.0, 1.35], [3.75, f * 1.0, 1.2], 0.03, dark, 6);
+  }
+  // the bonnet: a wedge in plan from the radiator (±0.50 m) to the full-width scuttle (±1.26 m), the crown rounded and
+  // rising gently to the cowl, which climbs on to the windscreen; the louvre panel, the side seam, the engine bay walls
+  const bw = x => 1.26 - ((x - cowl) / 1.9) * 0.76, bx = 2.0;
+  const crown = (w, zb, zs, zt) => [[w, zb], [w, zs], [w - 0.04, zs + 0.06], [w - 0.13, zt - 0.03], [w * 0.5, zt]];
+  loft(M, [[bx, crown(bw(bx), 1.3, 1.96, 2.08)], [3.76, crown(0.5, 1.22, 1.84, 1.97)]], hull);
+  loft(M, [[cowl, [[1.26, bed], [1.26, 2.04], [1.21, 2.12], [1.1, 2.16], [0.63, 2.17]]], [bx, crown(bw(bx), 1.3, 1.96, 2.08)]], hull);
+  loft(M, [[bx, [[bw(bx) - 0.05, 0.95], [bw(bx) - 0.05, 1.3]]], [3.72, [[0.46, 0.95], [0.46, 1.22]]]], dark);
+  M.box(1.74, cowl, -1.22, 1.22, bed, 2.1, hull);                                                             // dashboard
+  const side = (x0, x1, z0, z1, d0, d1, m) => { for (const f of [1, -1]) M.hex8([[x0, f * (bw(x0) + d0), z0], [x1, f * (bw(x1) + d0), z0], [x1, f * (bw(x1) + d0), z1], [x0, f * (bw(x0) + d0), z1],
+    [x0, f * (bw(x0) + d1), z0], [x1, f * (bw(x1) + d1), z0], [x1, f * (bw(x1) + d1), z1], [x0, f * (bw(x0) + d1), z1]], m); };
+  side(2.36, 3.56, 1.46, 1.82, -0.01, 0.018, hull);                                                           // louvre panel
+  for (let k = 0; k < 9; k++) { const x = 2.46 + k * 0.125; side(x, x + 0.05, 1.53, 1.76, 0.01, 0.026, dark); side(x + 0.05, x + 0.075, 1.53, 1.76, 0.01, 0.04, hull); }
+  side(bx, 3.74, 1.37, 1.39, -0.01, 0.008, dark);                                                             // panel seam
+  // radiator: shroud with its rounded top and filler cap, the grille bars; bumper and the frame horns with tow shackles
+  M.box(3.72, 3.8, -0.42, 0.42, 1.2, 1.86, hull);
+  lathe(M, 'y', [3.76, 0, 1.86], [[-0.42, 0], [-0.42, 0.06], [0.42, 0.06], [0.42, 0]], 12, hull);
+  lathe(M, 'z', [3.64, 0, 1.95], [[0, 0], [0, 0.04], [0.05, 0.04], [0.07, 0.055], [0.09, 0.055], [0.09, 0]], 12, dark);
+  M.box(3.8, 3.82, -0.34, 0.34, 1.26, 1.8, K.grille);
+  for (let k = 0; k < 9; k++) M.box(3.8, 3.84, -0.31 + k * 0.0775 - 0.012, -0.31 + k * 0.0775 + 0.012, 1.26, 1.8, hull);
+  M.box(4.02, 4.14, -1.0, 1.0, 0.68, 0.86, dark);
+  for (const f of [1, -1]) { M.box(3.7, 4.02, f * 0.4 - 0.06, f * 0.4 + 0.06, 0.7, 0.84, dark);
+    lathe(M, 'x', [4.14, f * 0.4, 0.77], [[0, 0], [0, 0.05], [0.05, 0.05], [0.05, 0]], 10, dark); }
+  // body: the flat deck on side beams over the tracks; open cab with its low sides, the bench and the box behind it
+  M.box(aft, cowl, -1.3, 1.3, bed - 0.05, bed, hull);
+  pair(aft, cowl, 1.24, 1.3, 1.12, bed, hull);
+  pair(1.3, cowl, 1.24, 1.3, bed, 1.66, hull);                                                               // cab sides
+  M.box(1.32, 1.62, -1.18, 1.18, bed, 1.72, K.seat); M.box(0.86, 1.32, -1.24, 1.24, bed, 2.07, hull);         // bench, its box
+  const ws = (y, z) => [cowl - 0.02 - (z - 2.17) * 0.1, y, z];
+  M.hex8([ws(-1.1, 2.19), [ws(0, 2.19)[0] - 0.02, -1.1, 2.19], [ws(0, 2.19)[0] - 0.02, 1.1, 2.19], ws(1.1, 2.19), ws(-1.1, 2.66), [ws(0, 2.66)[0] - 0.02, -1.1, 2.66], [ws(0, 2.66)[0] - 0.02, 1.1, 2.66], ws(1.1, 2.66)], glass);
+  for (const y of [1.14, -1.14]) v5Rod(M, ws(y, 2.16), ws(y, 2.69), 0.03, dark, 6);
+  v5Rod(M, ws(-1.16, 2.68), ws(1.16, 2.68), 0.03, dark, 6); v5Rod(M, ws(-1.16, 2.18), ws(1.16, 2.18), 0.03, dark, 6);
+  lathe(M, 'x', [1.6, 0.6, 2.12], [[0, 0], [0, 0.22], [0.04, 0.22], [0.04, 0.18], [0.01, 0.18], [0.01, 0]], 14, dark);
+  v5Rod(M, [1.6, 0.6, 2.12], [1.74, 0.6, 1.86], 0.03, dark, 6);
+  // tail: the rear guards over the last wheels, stowage boxes on the deck, the rear coupling
+  const rarc = (k, r) => { const t = (Math.PI * (90 + 8 * k)) / 180; return [-2.95 + Math.cos(t) * r, 0.62 + Math.sin(t) * r]; };
+  for (const f of [1, -1]) for (let k = 0; k < 10; k++) { const [p, q, u, v] = [rarc(k, 0.7), rarc(k + 1, 0.7), rarc(k + 1, 0.74), rarc(k, 0.74)], ya = f * 0.76, yb = f * 1.26;
+    M.hex8([[p[0], ya, p[1]], [q[0], ya, q[1]], [u[0], ya, u[1]], [v[0], ya, v[1]], [p[0], yb, p[1]], [q[0], yb, q[1]], [u[0], yb, u[1]], [v[0], yb, v[1]]], hull); }
+  pair(-3.58, -2.8, 0.45, 1.26, bed, 1.8, hull);
+  v5Rod(M, [aft, 0, 0.66], [-4.06, 0, 0.66], 0.05, dark, 8); lathe(M, 'x', [-4.16, 0, 0.66], [[0, 0], [0, 0.09], [0.1, 0.09], [0.1, 0]], 12, dark);
+  // outriggers, stowed: cross beams under the deck, the jack legs upright at the deck edges with their pads raised
+  for (const x of [0.65, -2.5]) {
+    M.box(x - 0.1, x + 0.1, -1.24, 1.24, 1.12, bed - 0.05, dark);
+    for (const f of [1, -1]) {
+      v5Rod(M, [x, f * 1.36, 0.36], [x, f * 1.36, 1.76], 0.055, dark, 8);
+      M.box(x - 0.08, x + 0.08, f > 0 ? 1.3 : -1.42, f > 0 ? 1.42 : -1.3, 1.2, 1.34, dark);
+      M.box(x - 0.12, x + 0.12, f * 1.36 - 0.1, f * 1.36 + 0.1, 0.3, 0.36, dark);
+    }
+  }
+  // the 6 t Bilstein crane: turntable, pillar with winch drum and gears, the main boom tube from the pillar foot to the
+  // tip sheave, the upper tie back to the pillar head, the boom prop, rope and hook
+  const cx = -0.95, tip = [-5.6, 3.4], foot = [-1.24, 1.72], head = [-1.5, 2.95];
+  lathe(M, 'z', [cx, 0, bed], [[0, 0], [0, 0.89], [0.08, 0.89], [0.08, 0]], 32, dark);
+  M.box(-1.42, -0.12, -0.42, 0.42, bed + 0.08, 1.66, hull);
+  extrudeXZ(M, [[-1.32, 1.66], [-0.18, 1.66], [-0.18, 2.6], [-0.3, 2.84], [-0.87, 2.84], [-1.32, 1.95]], -0.3, 0.3, hull);
+  for (const f of [1, -1]) {
+    lathe(M, 'y', [-0.62, f * 0.3, 2.2], [[0, 0], [0, 0.22], [0.12 * f, 0.22], [0.12 * f, 0]], 16, dark);         // winch drum
+    lathe(M, 'y', [-0.42, f * 0.3, 1.9], [[0, 0], [0, 0.13], [0.05 * f, 0.13], [0.05 * f, 0]], 12, dark);        // gears
+    lathe(M, 'y', [-0.62, f * 0.3, 2.6], [[0, 0], [0, 0.09], [0.05 * f, 0.09], [0.05 * f, 0]], 12, dark);
+  }
+  const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  v5Rod(M, [foot[0], 0, foot[1]], [tip[0], 0, tip[1]], 0.09, hull, 10);                                        // boom tube
+  for (const y of [0.1, -0.1]) v5Rod(M, [head[0], y, head[1]], [tip[0], y * 0.5, tip[1] + 0.05], 0.035, hull, 8);  // tie
+  lathe(M, 'y', [head[0], 0, head[1]], [[-0.07, 0], [-0.07, 0.12], [0.07, 0.12], [0.07, 0]], 14, dark);          // head sheave
+  lathe(M, 'y', [-4.13, 0, 3.22], [[-0.05, 0], [-0.05, 0.08], [0.05, 0.08], [0.05, 0]], 12, dark);              // mid sheave
+  lathe(M, 'y', [tip[0], 0, tip[1]], [[-0.08, 0], [-0.08, 0.12], [0.08, 0.12], [0.08, 0]], 14, dark);            // tip sheave
+  v5Rod(M, [-0.3, 0, 2.86], [head[0], 0, head[1] + 0.1], 0.04, hull, 8);                                       // pillar head to sheave
+  const prop = lerp([foot[0], 0, foot[1]], [tip[0], 0, tip[1]], 0.28);
+  v5Rod(M, prop, [-2.66, 0, bed], 0.035, dark, 6);                                                             // boom prop
+  v5Rod(M, [head[0], 0, head[1] + 0.12], [tip[0], 0, tip[1] + 0.12], 0.012, dark, 5);                           // rope
+  v5Rod(M, [-0.62, 0, 2.42], [head[0], 0, head[1] - 0.12], 0.012, dark, 5);
+  v5Rod(M, [tip[0], 0, tip[1]], [tip[0], 0, 2.12], 0.014, dark, 5);                                             // falls
+  M.box(tip[0] - 0.08, tip[0] + 0.08, -0.08, 0.08, 1.92, 2.12, dark);                                           // hook block
+  lathe(M, 'y', [tip[0], 0, 1.8], [[-0.02, 0.06], [-0.02, 0.11], [0.02, 0.11], [0.02, 0.06]], 12, K.steel);      // hook
   return M;
 }
 
@@ -659,5 +769,5 @@ export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
-  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: P => build7(P, 'sdkfz9'), sdkfz254: build254, r75: buildR75,
+  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75,
 };

@@ -863,8 +863,9 @@
     },
     "sdkfz_9": {
       "class": "vehicle",
-      "name": "Sd.Kfz. 9 (18 t Zugkraftwagen)",
-      "source": "Jentz and Doyle, Panzer Tracts 22-6 (18 t Zugkraftwagen): 8.25 × 2.60 × 2.85 m; the Sd.Kfz. 7 layout stretched to it, rear earth spade (3d_blender_ref 88_mm_Flak_37_Sfl shows the chassis)",
+      "name": "Sd.Kfz. 9/1 (18 t Zugkraftwagen with the 6 t Bilstein crane)",
+      "source": "Sd.Kfz. 9: 8.32 × 2.60 × 2.85 m, wheelbase 4.06 m (Wikipedia; de.wikipedia); the 9/1 measured on the user's drawings (Trumpeter 09576 painting guide, a published 9/1 and 9 side drawing) scaled to 8.32 m over the couplings and 2.60 m over the body; the crane boom overhangs the rear, so the origin is moved 0.75 m back to centre it; drawn in src/presentation/models/blueprint-vehicles.js",
+      "x0": -0.75,
       "builder": "sdkfz9",
       "squads": ["halftrack_recovery_ak"]
     },
