@@ -40,6 +40,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sd.Kfz. 7 (8 t half-track) as tractor and as 7/1 Flakvierling | `halftrack_towed_88mm_ak`, `halftrack_7_flak_ak` | half-track | ~6.85 × 2.35 × 2.62 m (tractor, confirm) | Panzer Tracts volume on the Zugkraftwagen 8 t (confirm); 4-view of the tractor and of the 7/1; museum examples; DAK photos. Reuse: the 8.8 cm Flak 36 is already a team-weapon model, the Wirbelwind's Flakvierling exists in v214 geometry | ☐ |
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle, driver and gunner aboard | 2.40 × 1.73 × 1.00 m, track 1.18 m | the user's 1:10 drawing (side, top, front, rear), model photos and crew references | ☐ |
+| Carro Armato M13/40 (Phase 3, doctrine) | `m13_40_ak`, `m13_40_command_ak` (same tank) | turreted tank | 4.915 × 2.28 × 2.37 m | the user's 4-view blueprint and the vector-templates 1:50 drawing | ☐ |
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -56,6 +57,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Sd.Kfz. 7, 7/1 | SDKFZ_7 | 7/1 bed and Flakvierling |
 | Sd.Kfz. 9 | user's 9/1 drawings (Trumpeter guide, side drawing) | 9/1 crane, measured on the drawings |
 | R75 with sidecar | BMW r75 Motorcycle_no_sidecar (cross-check only) | the user's 1:10 drawing and model photos (2026-12-14) |
+| M13/40 | Carro Armato M14-41 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint and vector-templates 1:50 drawing (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -234,6 +236,23 @@ pillion low on the carrier over the mudguard; a full teardrop tank with knee pad
 swept back symmetrically; bold finned cylinders and heads, header pipes curving down from each head into the left
 silencer; low chunky tread and 16 thicker spokes (clean at sprite size); the boat, tank and saddles smooth-shaded. Mesh
 without the riders 2.38 × 1.71 × 1.00 m (−0.7 %, −1.0 %, +0.3 %). Status: approved by the user (2026-12-14).
+
+**Carro Armato M13/40** (Phase 3, doctrine; the command squad uses the same tank) — published 4.915 × 2.28 × 2.37 m,
+14 t, 41 cm ground clearance, 47/32 gun, Breda 38 coaxial and twin in the hull ball mount (en.wikipedia "M13/40 tank";
+the M14/41 page gives the same size). Blueprints: the user's 4-view line drawing (side, top, front, rear), scaled to the
+published length (226 px/m; its width then measures 2.28 m and the periscope tops 2.37 m, so the height is over the
+periscopes, the turret roof at 2.17 m), and the vector-templates 1:50 drawing as a check. Running gear: drive sprocket
+ahead (16 teeth), idler with six spoke openings behind, eight twin road wheels a side (0.30 m, rubber tyres) on four
+rockers in two bogies under leaf springs, three return rollers; a 0.28 m link track at 0.13 m pitch. Hull ±0.80 m
+between the tracks with a 0.415 m belly; track guards ±1.14 m, level ahead and falling with the track to the tail; the
+superstructure with its front plate sloped back (driver's visor on the left, the twin Breda ball mount on the right), side
+doors with hinges and handle, stirrup steps; the front deck with two hatches, tow hooks and the tow cable looped across
+the nose; head lamps on stalks; the engine deck at 1.31 m with two hatches either side of the raised centre housing
+(pick and shovel on it), the radiator grilles and filler cap; silencer cylinders and a box on each rear guard; two spare
+road wheels on the tail and the tow pintle. Turret on a raised ring (centre x 0.2): sides and rear leaning in, the round
+mantlet with the 47/32 (muzzle 2.08 m ahead of centre), coaxial MG and sight, two periscopes and the roof hatches. Left
+off: the whip aerial (not in the published height), rivets, the turret AA mount (not on the drawing). Mesh 4.88 × 2.30 ×
+2.37 m (−0.6 %, +0.9 %, 0 %). Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

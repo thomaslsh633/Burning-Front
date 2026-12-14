@@ -889,6 +889,15 @@
       ],
       "squads": ["kradschutzen_motorcycle_ak"]
     },
+    "m13_40": {
+      "class": "vehicle",
+      "name": "Carro Armato M13/40",
+      "source": "Published data 4.915 × 2.28 × 2.37 m over the turret periscopes (en.wikipedia, M13/40 tank); positions measured on the user's 4-view blueprint scaled to that length (226 px/m) and checked on the vector-templates 1:50 drawing the user supplied; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "m13_40",
+      "pivot": [0.2, 0, 1.62],
+      "size": [4.915, 2.28, 2.37],
+      "squads": ["m13_40_ak", "m13_40_command_ak"]
+    },
     "humber_iii": {
       "class": "vehicle",
       "name": "Humber armoured car Mk III",

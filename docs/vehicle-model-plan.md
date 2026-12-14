@@ -18,6 +18,8 @@ R75 with sidecar). Numbers come from published data and from measurements on the
 (`3d_blender_ref`, outside the repository; no mesh imported); models with no reference render follow the published
 drawings. Not done in Phase 2: the Crusader II / III / AA (the user's own local work, `docs/session-handover.md` §3) and
 a Pheasant carriage (the 17-pdr team weapon keeps the `g17pdr` carriage). Kettenkrad and M29 came with Phase 1.
+Phase 3 started (2026-12-14): the Carro Armato M13/40 (`m13_40`, also the command M13/40) from the user's blueprints,
+approved by the user (2026-12-14).
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
