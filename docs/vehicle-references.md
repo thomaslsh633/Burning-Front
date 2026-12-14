@@ -45,6 +45,12 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Carro Armato P26/40 (Phase 3, doctrine) | `p26_40_ak` | turreted tank | 5.80 (over the gun) × 2.80 × 2.50 m | the user's 4-view blueprint, the War'tist side view (scale bar) and the user's model render | ☐ |
 | Carro Armato L6/40 and L6/40 Lf (Phase 3, doctrine) | `l6_40_ak`, `l6_40_flame_ak` | turreted light tank | 3.78 × 1.92 × 2.03 m | the user's reference render (3d_blender_ref L6_40) and two 4-view blueprints; no drawing of the flame projector | ☐ |
 
+## Wehrmacht
+
+| Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
+| --- | --- | --- | --- | --- | --- |
+| Sturmtiger (Phase 3, doctrine) | `sturmtiger_ger` | assault mortar (casemate) | 6.28 × 3.57 × 2.85 m | the user's two 4-view blueprints, rear and front model renders | ☐ |
+
 ## Sources used for Phase 2 (2026-12-12)
 
 The user supplied orthographic reference renders (`thomaslsh633/3d_blender_ref`, kept outside this repository) and asked
@@ -64,6 +70,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Semovente 75/18 | Carro Armato M14-41 (the chassis; the M13/40's numbers used) | the user's 4-view blueprint, side profile, Hum2D views, Rubicon box art and two model renders (2026-12-14) |
 | P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
 | L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
+| Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -312,6 +319,29 @@ centre 0.18 m to the left, sides leaning in, the round mantlet, the Breda 35 (or
 drawing of it or of the fuel tank, so the tank is not drawn), the coaxial MG, roof hatch, periscope, rear hatch, vision
 slits and pistol ports. Left off: rivets, chains, cables. Mesh 4.01 × 1.89 × 2.14 m: over the tracks 3.82 m (+0.9 %),
 width −1.4 %, turret roof 2.00 m (−1.5 %); the Lf 3.82 m long. Status: approved by the user (2026-12-14).
+
+**Sturmtiger** (Phase 3, doctrine) — published 6.28 × 3.57 × 2.85 m, 65 t, crew of five, the 38 cm RW 61 rocket mortar,
+a 7.92 mm MG 34 in the hull ball mount (en.wikipedia "Sturmtiger"); the Tiger I chassis with a casemate. The user's first
+4-view blueprint scaled to the published length (58.4 px/m: width 3.56 m, cupola 2.86 m), checked on the second drawing and
+the rear and front model renders. Running gear: the Tiger's interleaved road wheels (0.84 m, eight stations a side, three
+or two wheels each), the sprocket high ahead (18 teeth), the idler at the tail; the 0.72 m combat track, its centre at
+±1.35 m, its top run falling from the sprocket onto the road wheels and resting on them (no return rollers). Hull ±0.95 m
+between the tracks, the nose box ahead of a low ledge (1.40 m at the nose up to 1.52 m); the sponsons out to ±1.6 m, their
+underside falling from 1.31 m at the front to 1.15 m at the tail as on both drawings, the deck level at 1.80 m (both
+drawings draw it level); the side guards with their panel joints, the front mudguards sloping down over the sprocket, the
+rear mudguards hanging down behind, ending at the tail plate. Casemate: from the ledge (front plate foot at x 2.52 m) to the
+roof at 2.72 m, the front plate sloped back about 44°, the sides leaning in from ±1.62 m to ±1.35 m; the RW 61 0.34 m right
+of centre (axis 2.12 m), its ball sunk in an armoured collar on the plate, the sleeve, the barrel to 2.95 m (10 cm longer than
+the first drawing, as in the renders) and the muzzle ring with its 24 gas vents; the hull MG ball low on the right, the
+driver's visor and its guard, a vision port; the low flat cupola (2.84 m), the loading hatches, the vent, the round notched
+hatch and the periscope on the roof, the round hatch in the rear wall; the loading crane at the right rear corner on its
+brackets (post to 3.66 m, jib, brace, hook, winch and crank). Engine deck: four louvred grilles, the engine plate and cap,
+the Feifel ducts in a V from the air cleaners to the intake; on the tail the two silencers on their shelf with bolted lids
+and the four Feifel air cleaners. Left off: the aerial, spare track links, tools, Zimmerit, rivets. Mesh 6.31 × 3.58 ×
+3.66 m with the crane (+0.5 %, +0.3 %; cupola 2.84 m, −0.4 %); `size` is the whole vehicle, crane included (3.68 m).
+The user's review (2026-12-14): sponson underside sloped, rear fins removed, nose and ledge lowered, tracks widened and
+wheels enlarged, the top run resting on the wheels, the mortar lowered with its collar and vents, the MG ball, head lamp and
+visor moved, the cupola flattened, the Feifel ducts and air cleaners added. Status: waiting for the user's review.
 
 ## Decisions (user, 2026-12-12)
 

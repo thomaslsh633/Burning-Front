@@ -11,10 +11,11 @@ import { v112Mats, extrudeXZ, v5Loft, v5Rod, v5Track, v5RoadWheel, v5Tyre, v5Sta
 const sym = h => [...h, ...[...h].reverse().map(([y, z]) => [-y, z])];
 /** A hull lofted through cross-sections [x, half section] (sym), front or rear first. */
 const loft = (M, st, m) => v5Loft(M, st.map(([x, h]) => [x, sym(h)]), m);
-/** A steel link track round the wheels { x, z, r } at y = yc: their convex hull cut into links `pitch` long (each 80 %
- *  of it, so the gaps show), `thick` deep and w wide, a grouser on each link's outer face. */
-function linkTrack(M, run, yc, w, thick, pitch, m) {
-  const H = v5Hull2(run.flatMap(c => Array.from({ length: 32 }, (_, k) => [c.x + c.r * Math.cos((k * Math.PI) / 16), c.z + c.r * Math.sin((k * Math.PI) / 16)])));
+/** A steel link track round the wheels { x, z, r } at y = yc: their convex hull (or `path`, a closed [x, z] loop given
+ *  instead, e.g. a top run sagging onto the wheels) cut into links `pitch` long (each 80 % of it, so the gaps show),
+ *  `thick` deep and w wide, a grouser on each link's outer face. */
+function linkTrack(M, run, yc, w, thick, pitch, m, path) {
+  const H = path ?? v5Hull2(run.flatMap(c => Array.from({ length: 32 }, (_, k) => [c.x + c.r * Math.cos((k * Math.PI) / 16), c.z + c.r * Math.sin((k * Math.PI) / 16)])));
   const seg = H.map((p, i) => { const q = H[(i + 1) % H.length]; return [p, q, Math.hypot(q[0] - p[0], q[1] - p[1])]; }), L = seg.reduce((s, g) => s + g[2], 0);
   const c = H.reduce((q, p) => [q[0] + p[0] / H.length, q[1] + p[1] / H.length], [0, 0]);
   const at = s => { s = ((s % L) + L) % L; for (const [p, q, l] of seg) { if (s <= l) return [p[0] + ((q[0] - p[0]) * s) / l, p[1] + ((q[1] - p[1]) * s) / l]; s -= l; } return H[0]; };
@@ -1048,6 +1049,123 @@ function buildR75(P) {
 }
 
 /** The builders by `builder` id (data/art/models.json). */
+// ---- German ----
+
+/** Sturmtiger (38 cm RW 61 auf Sturmmörser Tiger): 6.28 × 3.57 × 2.85 m, 68 t, crew of five, the 380 mm RW 61 rocket
+ *  mortar (L/5.4) and an MG 34 (en.wikipedia "Sturmtiger"); built on rebuilt Tiger I chassis. Measured on the user's
+ *  4-view blueprint at that length (58.4 px/m: its width comes out 3.56 m, the cupola 2.86 m), checked on the user's second
+ *  drawing and two model renders: the drive sprocket high ahead, the idler behind, eight interleaved road-wheel stations a
+ *  side under the 0.725 m combat track, its top run resting on the wheels; the Tiger hull with its sponsons over the tracks,
+ *  their underside falling to the rear, the side guards, the front and rear mudguards; the casemate from a low front ledge,
+ *  its front plate sloped back and sides leaning in, the mortar in its ball mount and collar right of centre, the hull MG
+ *  ball, the driver's visor, the cupola, the loading hatches and the rear hatch; the loading crane on the right rear corner;
+ *  the engine deck with its four grilles and the Feifel air-cleaner ducts, the two silencers and four air cleaners on the
+ *  tail. The aerial is left off. */
+function buildSturmtiger(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  const links = M.mat([104, 106, 102], { spec: 0.25, noise: 0.6 });
+  // ---- running gear: 0.72 m track round the sprocket, the idler and the road wheels (no return rollers); the top run
+  // falls from the sprocket onto the wheels and rests on them. The stations alternate outer and inner wheels, interleaved
+  const yc = 1.35, tw = 0.72, rz = 0.52, R = 0.42, st = [1.96, 1.4, 0.88, 0.36, -0.14, -0.65, -1.16, -1.7];
+  const sprocket = { x: 2.71, z: 0.77, r: 0.36 }, idler = { x: -2.37, z: 0.57, r: 0.32 }, wheels = st.map(x => ({ x, z: rz, r: R }));
+  const pts = cs => cs.flatMap(c => Array.from({ length: 32 }, (_, k) => [c.x + c.r * Math.cos((k * Math.PI) / 16), c.z + c.r * Math.sin((k * Math.PI) / 16)]));
+  const topAt = (H, x) => H.reduce((t, p, i) => { const q = H[(i + 1) % H.length];
+    return (p[0] - x) * (q[0] - x) > 0 || p[0] === q[0] ? t : Math.max(t, p[1] + ((q[1] - p[1]) * (x - p[0])) / (q[0] - p[0])); }, -Infinity);
+  const run = v5Hull2(pts([sprocket, idler, ...wheels])).flatMap((p, i, H) => { const q = H[(i + 1) % H.length], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.04);
+    return Array.from({ length: n }, (_, k) => [p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n]); });
+  const front = v5Hull2(pts([sprocket, wheels[0]])), rest = v5Hull2(pts([...wheels, idler]));
+  const path = run.map(([x, z]) => (z < topAt(run, x) - 1e-6 ? [x, z] : [x, Math.max(topAt(front, x), topAt(rest, x))]));
+  for (const f of [1, -1]) {
+    const y = f * yc;
+    linkTrack(M, null, y, tw, 0.07, 0.15, links, path);
+    for (const [k, x] of st.entries()) for (const o of k % 2 ? [0.25, 0.01, -0.23] : [0.13, -0.11]) disc(M, K, x, y + f * o, rz, R, 0.1, f, 8, 0.05);
+    disc(M, K, sprocket.x, y, sprocket.z, 0.33, 0.3, f, 10, 0.05);                                                       // sprocket and its 18 teeth a side
+    for (let k = 0; k < 18; k++) { const t = (k * 2 * Math.PI) / 18, Q = (r, w, yy) => [sprocket.x + Math.cos(t) * r - Math.sin(t) * w, yy, sprocket.z + Math.sin(t) * r + Math.cos(t) * w];
+      for (const yy of [y - 0.17, y + 0.13]) M.hex8([Q(0.31, -0.035, yy), Q(0.39, -0.015, yy), Q(0.39, 0.015, yy), Q(0.31, 0.035, yy), Q(0.31, -0.035, yy + 0.04), Q(0.39, -0.015, yy + 0.04), Q(0.39, 0.015, yy + 0.04), Q(0.31, 0.035, yy + 0.04)], hull); }
+    disc(M, K, idler.x, y, idler.z, 0.32, 0.3, f, 0, 0.04);
+    for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4, cx = idler.x + Math.cos(t) * 0.2, cz = idler.z + Math.sin(t) * 0.2;   // its spokes' openings
+      M.box(cx - 0.035, cx + 0.035, f > 0 ? y + 0.15 : y - 0.155, f > 0 ? y + 0.155 : y - 0.15, cz - 0.035, cz + 0.035, dark); }
+  }
+  // ---- hull: between the tracks (±0.95 m, belly 0.45 m) the nose box and the tail plate (x −2.64); the sponsons (±1.6 m)
+  // over the tracks, their underside falling from 1.31 m at the front to 1.15 m at the tail, the deck level at 1.80 m and
+  // a low ledge ahead of the casemate (1.40 m at the nose up to 1.52 m)
+  const gz = x => 1.15 + (x + 2.62) * 0.03;
+  loft(M, [[3.06, [[0.95, 0.92], [0.95, 1.42]]], [2.86, [[0.95, 0.55], [0.95, 1.46]]], [2.62, [[0.95, 0.45], [0.95, 1.5]]], [2.5, [[0.95, 0.45], [0.95, 1.8]]],
+    [-2.5, [[0.95, 0.45], [0.95, 1.8]]], [-2.64, [[0.95, 0.62], [0.95, 1.8]]]], hull);
+  loft(M, [[2.95, [[1.6, gz(2.95)], [1.6, 1.4]]], [2.52, [[1.6, gz(2.52)], [1.6, 1.52]]], [2.5, [[1.6, gz(2.5)], [1.6, 1.8]]], [-2.64, [[1.6, gz(-2.64)], [1.6, 1.8]]]], hull);
+  for (const f of [1, -1]) {
+    const [a, b] = f > 0 ? [1.6, 1.78] : [-1.6, -1.78], [c, d] = f > 0 ? [1.0, 1.78] : [-1.0, -1.78];
+    M.hex8([[2.95, a, gz(2.95) - 0.025], [-2.64, a, gz(-2.64) - 0.025], [-2.64, a, gz(-2.64)], [2.95, a, gz(2.95)],                 // side guard, its outer edge down 4 cm
+      [2.95, b, gz(2.95) - 0.065], [-2.64, b, gz(-2.64) - 0.065], [-2.64, b, gz(-2.64) - 0.04], [2.95, b, gz(2.95) - 0.04]], hull);
+    for (const x of [1.5, 0.0, -1.4]) M.box(x - 0.02, x + 0.02, f > 0 ? 1.6 : -1.79, f > 0 ? 1.79 : -1.6, gz(x) - 0.07, gz(x) + 0.005, dark);   // its panel joints
+    M.hex8([[2.95, c, gz(2.95) - 0.03], [3.2, c, 1.1], [3.2, c, 1.13], [2.95, c, gz(2.95)], [2.95, d, gz(2.95) - 0.07], [3.2, d, 1.06], [3.2, d, 1.09], [2.95, d, gz(2.95) - 0.04]], hull);   // front mudguard
+    M.hex8([[-2.62, c, 1.12], [-2.86, c, 0.9], [-2.86, c, 0.93], [-2.62, c, 1.15], [-2.62, d, 1.08], [-2.86, d, 0.88], [-2.86, d, 0.91], [-2.62, d, 1.11]], hull);   // rear mudguard, hanging
+    lathe(M, 'x', [3.04, f * 0.62, 1.1], [[0, 0], [0, 0.07], [0.1, 0.07], [0.12, 0.04], [0.12, 0]], 8, dark);          // tow shackles
+    lathe(M, 'x', [-2.64, f * 0.62, 0.8], [[0, 0], [0, 0.07], [-0.1, 0.07], [-0.12, 0.04], [-0.12, 0]], 8, dark);
+  }
+  v5Rod(M, [2.62, 1.22, 1.5], [2.62, 1.22, 1.6], 0.025, dark, 6); lamp(M, K, 2.6, 1.22, 1.66, 0.09);                 // head lamp over the left track
+  // ---- casemate: from the ledge (1.52 m, ±1.62 m, the front plate's foot at x 2.52) up the deck (1.80 m) to the roof at
+  // 2.72 m (±1.35 m, the front edge at x 1.36), the rear wall at x −1.05
+  const xf = z => 2.52 - ((z - 1.52) * 1.16) / 1.2, nx = 0.719, nz = 0.695, fp = (y, z, d) => [xf(z) + nx * d, y, z + nz * d];
+  v5Stack(M, [[1.52, plan([[2.52, 1.62], [-1.05, 1.62]])], [1.8, plan([[xf(1.8), 1.62], [-1.05, 1.62]])], [2.72, plan([[1.36, 1.35], [-1.05, 1.35]])]], hull);
+  const onFront = (y0, y1, z0, z1, d, m) => M.hex8([fp(y0, z0, 0), fp(y1, z0, 0), fp(y1, z1, 0), fp(y0, z1, 0), fp(y0, z0, d), fp(y1, z0, d), fp(y1, z1, d), fp(y0, z1, d)], m);
+  // the RW 61: its armoured collar round a recess in the plate, the ball in it, the sleeve and the barrel to 2.95 m, the
+  // muzzle ring with its ring of gas vents round the 0.38 m bore
+  const my = -0.34, mz = 2.12, x0 = xf(mz);
+  const ring = (d, r) => Array.from({ length: 24 }, (_, k) => { const t = (k * 2 * Math.PI) / 24, u = r * Math.cos(t);
+    return [x0 - 0.695 * u + nx * d, my + r * Math.sin(t), mz + 0.719 * u + nz * d]; });                         // a circle in the plate, d proud of it
+  rings(M, [[-0.1, 0.62], [0.12, 0.62], [0.2, 0.55], [0.2, 0.5]].map(([d, r]) => ring(d, r)), hull);                    // collar
+  rings(M, [ring(0.18, 0.5), ring(0.205, 0.5)], dark);                                                                  // the recess round the ball
+  lathe(M, 'x', [1.82, my, mz], Array.from({ length: 9 }, (_, k) => { const t = Math.PI - (k * Math.PI) / 8; return [0.43 * Math.cos(t), 0.43 * Math.sin(t)]; }), 24, K.gun);   // ball
+  lathe(M, 'x', [2.15, my, mz], [[0, 0], [0, 0.38], [0.27, 0.3], [0.68, 0.29], [0.68, 0.34], [0.8, 0.34], [0.8, 0.19], [0.45, 0.19], [0.45, 0]], 24, K.gun);   // sleeve, barrel, muzzle ring
+  lathe(M, 'x', [2.6, my, mz], [[0, 0], [0, 0.19], [0.005, 0.19], [0.005, 0]], 16, dark);                              // bore
+  for (let k = 0; k < 24; k++) { const t = (k * 2 * Math.PI) / 24, vy = my + Math.cos(t) * 0.265, vz = mz + Math.sin(t) * 0.265; M.box(2.945, 2.952, vy - 0.018, vy + 0.018, vz - 0.018, vz + 0.018, dark); }
+  // hull MG 34 in its ball, low on the right; the driver's visor block and its guard on the left, a vision port above
+  const mg = fp(-1.25, 1.87, 0);
+  lathe(M, 'x', [mg[0] - 0.12, -1.25, 1.87], [[0, 0], [0, 0.22], [0.14, 0.21], [0.18, 0.16], [0.18, 0]], 14, hull);
+  lathe(M, 'x', [mg[0] - 0.02, -1.25, 1.87], [[0, 0], [0, 0.13], [0.1, 0.11], [0.15, 0.05], [0.16, 0]], 12, dark);
+  barrel(M, [mg[0] + 0.12, -1.25, 1.87], [[0.22, 0.02]], K.gun, 8);
+  onFront(0.42, 0.72, 1.9, 2.27, 0.07, hull); onFront(0.47, 0.67, 2.06, 2.11, 0.08, dark);                              // driver's visor
+  onFront(0.29, 0.72, 1.63, 1.83, 0.05, hull); onFront(0.3, 0.38, 2.38, 2.45, 0.03, dark);
+  // ---- roof: the commander's cupola (low, flat), the loading hatches, the vent, the round hatch with its notched ring, the
+  // driver's periscope; the round hatch in the rear wall with its hinge and handle
+  lathe(M, 'z', [0.8, -0.88, 2.72], [[0, 0], [0, 0.27], [0.08, 0.27], [0.12, 0.23], [0.12, 0]], 18, hull);
+  M.box(0.0, 0.76, -0.55, 0.05, 2.72, 2.75, hull); M.box(0.36, 0.4, -0.56, 0.06, 2.72, 2.755, dark);
+  lathe(M, 'z', [-0.47, -0.25, 2.72], [[0, 0], [0, 0.13], [0.06, 0.13], [0.09, 0.09], [0.09, 0]], 12, hull);
+  lathe(M, 'z', [-0.51, 0.57, 2.72], [[0, 0], [0, 0.27], [0.04, 0.27], [0.04, 0]], 20, hull);
+  for (let k = 0; k < 12; k++) { const t = (k * 2 * Math.PI) / 12, cx = -0.51 + Math.cos(t) * 0.25, cy = 0.57 + Math.sin(t) * 0.25; M.box(cx - 0.025, cx + 0.025, cy - 0.025, cy + 0.025, 2.76, 2.78, dark); }
+  M.box(1.12, 1.28, 0.46, 0.64, 2.72, 2.8, hull);
+  lathe(M, 'x', [-1.05, 0, 2.21], [[0, 0], [0, 0.39], [-0.04, 0.39], [-0.055, 0.35], [-0.055, 0]], 20, hull);
+  M.box(-1.12, -1.1, 0.3, 0.44, 2.05, 2.37, dark); M.box(-1.12, -1.1, -0.1, 0.1, 2.0, 2.06, dark);
+  // loading crane on the right rear corner: the post on its brackets, the jib forward over the roof with its brace, the
+  // hook, the winch and its crank
+  const cy = -1.2, cx = -1.12;
+  v5Rod(M, [cx, cy, 1.8], [cx, cy, 3.66], 0.06, hull, 8);
+  for (const z of [2.0, 2.6]) M.box(cx, -1.04, cy - 0.04, cy + 0.04, z - 0.04, z + 0.04, dark);
+  v5Rod(M, [cx, cy, 3.62], [0.05, cy, 3.45], 0.04, hull, 6); v5Rod(M, [cx, cy, 3.2], [-0.4, cy, 3.56], 0.03, hull, 6);
+  v5Rod(M, [0.05, cy, 3.45], [0.05, cy, 3.2], 0.012, dark, 5); M.box(0.0, 0.1, cy - 0.04, cy + 0.04, 3.14, 3.2, dark);
+  M.box(cx - 0.1, cx + 0.06, cy - 0.16, cy - 0.04, 2.45, 2.65, dark); v5Rod(M, [cx - 0.02, cy - 0.16, 2.55], [cx - 0.02, cy - 0.3, 2.55], 0.015, dark, 5);
+  v5Rod(M, [cx - 0.02, cy - 0.3, 2.55], [cx - 0.02, cy - 0.3, 2.4], 0.015, dark, 5);
+  // ---- engine deck: four louvred grilles over the radiators, the engine plate and its round cap between them, the
+  // Feifel ducts in a V from the air cleaners at the tail to the engine intake
+  for (const f of [1, -1]) for (const [g0, g1] of [[-1.83, -1.22], [-2.6, -2.3]]) {
+    M.box(g0, g1, f > 0 ? 0.75 : -1.55, f > 0 ? 1.55 : -0.75, 1.8, 1.815, dark);
+    const n = Math.round((g1 - g0) / 0.1);
+    for (let k = 0; k <= n; k++) { const x = g0 + 0.03 + (k * (g1 - g0 - 0.06)) / n; M.box(x - 0.015, x + 0.015, f > 0 ? 0.76 : -1.54, f > 0 ? 1.54 : -0.76, 1.815, 1.83, hull); }
+  }
+  M.box(-2.4, -1.3, -0.45, 0.45, 1.8, 1.84, hull); lathe(M, 'z', [-1.9, 0, 1.84], [[0, 0], [0, 0.26], [0.04, 0.26], [0.06, 0.2], [0.06, 0]], 16, hull);
+  for (const f of [1, -1]) { v5Rod(M, [-2.78, f * 1.1, 1.92], [-1.62, f * 0.34, 1.89], 0.07, hull, 8); M.box(-1.7, -1.5, f * 0.34 - 0.1, f * 0.34 + 0.1, 1.8, 1.92, hull); }
+  // ---- tail: the two silencers on their shelf, bolted lids; two Feifel air cleaners at each upper corner
+  M.box(-2.9, -2.64, -0.75, 0.75, 0.7, 0.75, hull);
+  for (const f of [1, -1]) {
+    lathe(M, 'z', [-2.88, f * 0.42, 0.75], [[0, 0], [0, 0.22], [1.04, 0.22], [1.06, 0.19], [1.06, 0]], 16, hull);
+    for (let k = 0; k < 6; k++) { const t = (k * Math.PI) / 3, bx = -2.88 + Math.cos(t) * 0.16, by = f * 0.42 + Math.sin(t) * 0.16; M.box(bx - 0.015, bx + 0.015, by - 0.015, by + 0.015, 1.81, 1.83, dark); }
+    for (const z of [1.0, 1.55]) lathe(M, 'z', [-2.88, f * 0.42, z], [[0, 0], [0, 0.23], [0.04, 0.23], [0.04, 0]], 16, dark);
+    for (const y of [1.08, 1.42]) lathe(M, 'z', [-2.82, f * y, 1.32], [[0, 0], [0, 0.17], [0.22, 0.17], [0.3, 0.12], [0.38, 0.17], [0.6, 0.17], [0.63, 0.12], [0.63, 0]], 14, dark);
+  }
+  return M;
+}
+
 // ---- Italian ----
 
 /** The M13/40 chassis, shared by the tank and the Semovente 75/18 (built on it): the running gear, the hull between the
@@ -1446,5 +1564,5 @@ export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
-  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
+  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
 };

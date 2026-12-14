@@ -889,6 +889,14 @@
       ],
       "squads": ["kradschutzen_motorcycle_ak"]
     },
+    "sturmtiger": {
+      "class": "vehicle",
+      "name": "Sturmtiger",
+      "source": "Published data 6.28 × 3.57 × 2.85 m to the cupola (en.wikipedia, Sturmtiger); positions measured on the user's 4-view blueprint at that length (58.4 px/m: width 3.56 m, cupola 2.86 m) and checked on the user's second drawing, its front, rear and top views, and two model renders; size is the whole vehicle: the loading crane stands to 3.68 m; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "sturmtiger",
+      "size": [6.28, 3.57, 3.68],
+      "squads": ["sturmtiger_ger"]
+    },
     "m13_40": {
       "class": "vehicle",
       "name": "Carro Armato M13/40",
