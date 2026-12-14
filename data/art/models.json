@@ -966,6 +966,14 @@
       "size": [5.64, 2.77, 2.9],
       "squads": ["bishop_africa_uk"]
     },
+    "archer": {
+      "class": "vehicle",
+      "name": "Archer (17-pdr SP Valentine)",
+      "source": "Published data 6.68 × 2.76 × 2.25 m over the gun (en.wikipedia, Archer (tank destroyer)); the Valentine chassis as the Bishop's, turned round so the model faces the gun's way; the fighting compartment, 17-pdr, stowage, track guards and covers and the engine deck measured on the user's reference render (3d_blender_ref GB44_Archer_Custom_guns: six views and part metrics, its hull 5.72 m) and laid out on the user's 4-view drawing, whose gun reaches 0.96 m past the tail at the render's hull length (6.68 m over all); drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "archer",
+      "size": [6.68, 2.76, 2.25],
+      "squads": ["archer_africa_uk"]
+    },
     "cmp_15cwt": {
       "class": "vehicle",
       "name": "CMP 15cwt truck, No. 13 cab",

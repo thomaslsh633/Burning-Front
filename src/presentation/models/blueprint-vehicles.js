@@ -78,16 +78,17 @@ const slot = (M, x0, x1, z0, z1, y, m, d = 0.012) => { M.box(x0, x1, y - d, y + 
 /** A turned head lamp facing forward. */
 const lamp = (M, K, x, y, z, r = 0.09) => { lathe(M, 'x', [x, y, z], [[0, 0], [0, r], [r * 0.6, r], [r * 0.9, r * 0.75], [r * 0.9, 0]], 12, K.dark); lathe(M, 'x', [x + r * 0.9, y, z], [[0, 0], [0, r * 0.7], [0.01, 0]], 12, K.glass); };
 
-/** Open-topped walls (crew compartments, beds): plan ring A at z0 leaning to ring B at z1, t m thick; the inside in mi. */
+/** Open-topped walls (crew compartments, beds): plan ring A at z0 leaning to ring B at z1 (a height, or a function of x
+ *  for a rim that rises along the vehicle), t m thick; the inside in mi. */
 function tub(M, A, B, z0, z1, t, m, mi = m) {
-  const n = A.length, c = A.reduce((q, p) => [q[0] + p[0] / n, q[1] + p[1] / n], [0, 0]);
+  const n = A.length, c = A.reduce((q, p) => [q[0] + p[0] / n, q[1] + p[1] / n], [0, 0]), Z = typeof z1 === 'function' ? z1 : () => z1;
   const inset = R => R.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], l = Math.hypot(dx, dy) || 1; return [x - (dx / l) * t, y - (dy / l) * t]; });
-  const Ai = inset(A), Bi = inset(B), zm = (z0 + z1) / 2;
+  const Ai = inset(A), Bi = inset(B), zt = Z(c[0]), zm = (z0 + zt) / 2, top = ([x, y]) => [x, y, Z(x)];
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n, mx = (A[i][0] + A[j][0]) / 2, my = (A[i][1] + A[j][1]) / 2, far = [c[0] + (mx - c[0]) * 9, c[1] + (my - c[1]) * 9, zm];
-    M.quad([A[i][0], A[i][1], z0], [A[j][0], A[j][1], z0], [B[j][0], B[j][1], z1], [B[i][0], B[i][1], z1], m, [c[0], c[1], zm]);
-    M.quad([Ai[i][0], Ai[i][1], z0], [Ai[j][0], Ai[j][1], z0], [Bi[j][0], Bi[j][1], z1], [Bi[i][0], Bi[i][1], z1], mi, far);
-    M.quad([B[i][0], B[i][1], z1], [B[j][0], B[j][1], z1], [Bi[j][0], Bi[j][1], z1], [Bi[i][0], Bi[i][1], z1], m, [c[0], c[1], z1 - 1]);
+    M.quad([A[i][0], A[i][1], z0], [A[j][0], A[j][1], z0], top(B[j]), top(B[i]), m, [c[0], c[1], zm]);
+    M.quad([Ai[i][0], Ai[i][1], z0], [Ai[j][0], Ai[j][1], z0], top(Bi[j]), top(Bi[i]), mi, far);
+    M.quad(top(B[i]), top(B[j]), top(Bi[j]), top(Bi[i]), m, [c[0], c[1], zt - 1]);
   }
   return Ai;
 }
@@ -329,26 +330,50 @@ function buildDingo(P) {
 /** Valentine II hull and running gear (Bishop's chassis): 5.41 × 2.63 m, six road wheels a side (the end ones larger),
  *  three return rollers, front idler, rear sprocket (Fletcher, Valentine Infantry Tank, Osprey New Vanguard 238). */
 /** The Valentine chassis (the Bishop's), from the user's Bishop blueprint at the published 5.64 m over the track guards:
- *  front idler and rear sprocket raised, three-wheel bogies (0.61 and 0.50 m wheels, Valentine data), no return
- *  rollers (the top run lies inside the guards), lower hull ±0.72 m from a 0.42 m belly, the upper hull ±0.87 m, track
- *  guards ±0.74–1.38 m (0.64–1.0 m) running out to wedge tips. The hull deck is 1.3 m up to x −0.6, the engine deck 1.17 m. */
-function valentine(M, K) {
+ *  front idler and rear sprocket raised, three-wheel bogies (0.61 and 0.50 m wheels, Valentine data), their brackets and
+ *  arms, three return rollers under the top run, lower hull ±0.72 m from a 0.42 m belly, the upper hull ±0.87 m, track
+ *  guards ±0.74–1.38 m (0.64–1.0 m) running out to wedge tips. The hull deck is 1.3 m up to x −0.6, the engine deck 1.17 m
+ *  with its louvre bars and the sloped engine cover. own: running gear and hull only (the Archer draws its own guards
+ *  and engine deck). */
+function valentine(M, K, own = false) {
   const big = [1.355, -1.641], small = [0.802, 0.299, -0.571, -1.074];
   const wheels = [...big.map(x => ({ x, z: 0.345, r: 0.296 })), ...small.map(x => ({ x, z: 0.285, r: 0.237 }))];
   tracks(M, K, { yc: 1.09, w: 0.36, thick: 0.045, run: [{ x: 2.193, z: 0.526, r: 0.29 }, { x: -2.309, z: 0.66, r: 0.29 }, ...wheels],
     sprocket: { x: -2.309, z: 0.66, r: 0.29 }, idler: { x: 2.193, z: 0.526, r: 0.29 } });
   for (const f of [1, -1]) for (const { x, z, r } of wheels) v5RoadWheel(M, x, f * 1.09, z, r, 0.26, f, K.tyre, K.wheel, K.dark);
+  // suspension, measured on the Archer render: per bogie a bracket tapering down from the hull side (feet either side),
+  // an arm to the big wheel and one to the beam of the small pair, the stub axles; a return roller on each bracket and
+  // one between, under the top run
+  const run = x => 0.816 + ((2.193 - x) / 4.502) * 0.134;                                                          // the top run's underside
+  for (const f of [1, -1]) {
+    const y = v => f * v;
+    for (const [xc, b, s1, s2] of [[0.875, 1.355, 0.802, 0.299], [-1.155, -1.641, -1.074, -0.571]]) {
+      M.hex8([[xc - 0.27, y(0.72), 0.9], [xc + 0.27, y(0.72), 0.9], [xc + 0.095, y(0.72), 0.53], [xc - 0.095, y(0.72), 0.53],
+        [xc - 0.27, y(0.9), 0.9], [xc + 0.27, y(0.9), 0.9], [xc + 0.095, y(0.9), 0.53], [xc - 0.095, y(0.9), 0.53]], K.hull);
+      for (const d of [-1, 1]) M.box(xc + d * 0.25 - 0.07, xc + d * 0.25 + 0.07, Math.min(y(0.72), y(0.8)), Math.max(y(0.72), y(0.8)), 0.74, 0.81, K.hull);
+      const P = [xc, y(0.88), 0.56], mid = [(s1 + s2) / 2, y(0.88), 0.32];
+      v5Rod(M, P, [b, y(0.88), 0.345], 0.045, K.dark, 6); v5Rod(M, P, mid, 0.045, K.dark, 6);
+      v5Rod(M, [s1, y(0.88), 0.285], [s2, y(0.88), 0.285], 0.04, K.dark, 6);
+    }
+    for (const { x, z } of wheels) v5Rod(M, [x, y(0.8), z], [x, y(0.97), z], 0.05, K.dark, 6);
+    for (const x of [0.875, -0.14, -1.155]) lathe(M, 'y', [x, f > 0 ? 0.88 : -1.26, run(x) - 0.1], [[0, 0], [0, 0.095], [0.38, 0.095], [0.38, 0]], 8, K.wheel);
+  }
   const sec = (x, zb, w, zt, zr) => [x, [[w - 0.08, zb], [w, zb + 0.08], [w, 1.0], [0.87, 1.0], [0.87, zt], [0.75, zr], [0, zr]]];
   loft(M, [[2.62, [[0.5, 0.72], [0.6, 0.78], [0.6, 0.95], [0.6, 0.96], [0.6, 0.97], [0.5, 1.0], [0, 1.0]]], sec(2.35, 0.42, 0.72, 1.15, 1.3),
     sec(-0.6, 0.42, 0.72, 1.15, 1.3), sec(-0.7, 0.42, 0.72, 1.12, 1.17), sec(-2.38, 0.45, 0.72, 1.12, 1.17),
     [-2.6, [[0.55, 0.62], [0.62, 0.7], [0.62, 0.8], [0.62, 0.82], [0.62, 0.84], [0.5, 0.86], [0, 0.86]]]], K.hull);
   // track guards: box sections out to wedge tips (front low, rear higher)
   const g = (x, z0, z1) => [x, [[0.74, z0], [1.3, z0], [1.38, z0 + Math.min(0.1, (z1 - z0) / 3)], [1.38, z1], [0.74, z1]]];
-  for (const f of [1, -1]) v5Loft(M, [g(2.82, 0.62, 0.68), g(2.55, 0.64, 1.0), g(-2.55, 0.64, 1.0), g(-2.82, 0.72, 0.8)].map(([x, s]) => [x, s.map(([y, z]) => [f * y, z])]), K.hull);
+  if (!own) for (const f of [1, -1]) v5Loft(M, [g(2.82, 0.62, 0.68), g(2.55, 0.64, 1.0), g(-2.55, 0.64, 1.0), g(-2.82, 0.72, 0.8)].map(([x, s]) => [x, s.map(([y, z]) => [f * y, z])]), K.hull);
   // nose: the louvred plate, lamps, the driver's hood
   for (let k = 0; k < 4; k++) M.box(2.6, 2.63, -0.33, 0.33, 0.8 + k * 0.05, 0.82 + k * 0.05, K.dark);
   for (const y of [-0.45, 0.55]) lamp(M, K, 2.5, y, 0.96, 0.09);
   M.box(1.46, 1.81, -0.25, 0.25, 1.3, 1.4, K.hull);
+  // engine deck: louvre bars, the sloped engine cover with its slats
+  if (own) return;
+  for (const x of [-0.69, -0.87, -1.05, -1.23]) v5Rod(M, [x, -0.68, 1.22], [x, 0.68, 1.22], 0.03, K.dark, 6);
+  M.hex8([[-1.5, -0.6, 1.17], [-1.5, 0.6, 1.17], [-2.5, 0.6, 1.17], [-2.5, -0.6, 1.17], [-1.5, -0.6, 1.42], [-1.5, 0.6, 1.42], [-2.5, 0.6, 1.22], [-2.5, -0.6, 1.22]], K.hull);
+  for (let k = 0; k < 7; k++) { const t = (k + 0.5) / 7; M.box(-1.55 - t * 0.9, -1.5 - t * 0.9 + 0.04, -0.55, 0.55, 1.405 - t * 0.2, 1.43 - t * 0.2, K.dark); }
 }
 function buildBishop(P) {
   // The user's Bishop blueprint (side, front, rear, top), scaled to the published 5.64 × 2.77 m; the vent pipe is 2.90 m
@@ -371,10 +396,6 @@ function buildBishop(P) {
   M.box(-0.565, -0.555, -0.005, 0.005, 1.4, 2.3, dark);
   for (const y of [-0.55, 0.55]) for (const z of [1.55, 1.95, 2.25]) M.box(-0.6, -0.555, y - 0.04, y + 0.04, z, z + 0.05, dark);   // hinges
   for (let k = 0; k < 5; k++) M.box(-0.88, -0.555, -0.05, 0.25, 1.75 + k * 0.155, 1.87 + k * 0.155, hull);
-  // engine deck: louvre bars, the sloped engine cover with its slats, the rear plate
-  for (const x of [-0.69, -0.87, -1.05, -1.23]) v5Rod(M, [x, -0.68, 1.22], [x, 0.68, 1.22], 0.03, dark, 6);
-  M.hex8([[-1.5, -0.6, 1.17], [-1.5, 0.6, 1.17], [-2.5, 0.6, 1.17], [-2.5, -0.6, 1.17], [-1.5, -0.6, 1.42], [-1.5, 0.6, 1.42], [-2.5, 0.6, 1.22], [-2.5, -0.6, 1.22]], hull);
-  for (let k = 0; k < 7; k++) { const t = (k + 0.5) / 7; M.box(-1.55 - t * 0.9, -1.5 - t * 0.9 + 0.04, -0.55, 0.55, 1.405 - t * 0.2, 1.43 - t * 0.2, dark); }
   // stowage on the guards: the drum (left, rear), toolbox (right, front), track links (left, front), tarpaulin roll (right, rear),
   // the lamp post (right, front), silencer (left, rear)
   lathe(M, 'x', [-1.4, 1.15, 1.44], [[0, 0], [0, 0.2], [1.1, 0.2], [1.1, 0]], 16, hull);
@@ -384,6 +405,80 @@ function buildBishop(P) {
   lathe(M, 'x', [-2.19, -1.08, 1.13], [[0, 0], [0, 0.13], [0.79, 0.13], [0.79, 0]], 12, K.canvas);
   v5Rod(M, [2.33, -1.08, 1.0], [2.33, -1.08, 1.42], 0.015, dark, 6); M.box(2.3, 2.38, -1.13, -1.03, 1.42, 1.5, dark);
   lathe(M, 'x', [-2.52, 0.85, 1.08], [[0, 0], [0, 0.08], [0.32, 0.08], [0.32, 0]], 12, dark);
+  return M;
+}
+
+/** Archer (17-pdr SP Valentine): 6.68 × 2.76 × 2.25 m over the gun, 15 t, crew of four, the 17-pdr facing over the
+ *  engine deck (en.wikipedia "Archer (tank destroyer)"). The Valentine chassis (the Bishop's) turned round: the model's
+ *  front is the gun's way, the Valentine's tail (the fixed gun fires inside an arc round the hull's front). The fighting
+ *  compartment and the gun measured on the user's reference render (3d_blender_ref GB44_Archer_Custom_guns: its six
+ *  views and part metrics, 142.6 px/m) and laid out on the user's 4-view drawing: the open compartment on the Valentine's
+ *  nose, its front plate sloped on from the glacis, the sides leaning in, the rim rising to the arrow-shaped gun shield;
+ *  the 17-pdr through the shield's point, the barrel out 1.0 m past the tail; the breech, ammunition racks and floor
+ *  inside; the searchlight, the stowage tube on the front plate, the silencer and its pipes, the cable reel; the
+ *  Archer's own track guards and side skirts, the stowage boxes on the track covers and the engine deck between them with its louvred
+ *  cooling grilles, the gun's travelling lock under the barrel. The aerials are left off. */
+function buildArcher(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  valentine(M, K, true);
+  stretch(M, -1, -1, 1);                                                                                          // turned round: the Valentine's tail is +x
+  // ---- fighting compartment: walls from the deck (1.3 m) flaring to ±1.06 m at 1.55 m, then leaning in to the rim,
+  // which rises from 1.98 m over the front plate to 2.22 m at the shield; the shield an arrow pointing to the gun's way
+  const A0 = plan([[-2.5, 0.42], [-2.3, 0.87], [-0.75, 0.9], [0.1, 0.8], [0.7, 0.03]]);
+  const A1 = plan([[-2.3, 0.45], [-2.05, 1.06], [-0.75, 1.08], [0.0, 0.92], [0.6, 0.03]]);
+  const B = plan([[-1.97, 0.5], [-1.78, 0.93], [-0.62, 0.95], [0.02, 0.62], [0.36, 0.03]]);
+  const rim = x => { const P0 = [[-2.0, 1.98], [-0.75, 2.12], [-0.35, 2.2], [0.4, 2.16]]; for (let i = 1; i < P0.length; i++) if (x <= P0[i][0] || i === P0.length - 1)
+    return P0[i - 1][1] + ((P0[i][1] - P0[i - 1][1]) * Math.max(0, x - P0[i - 1][0])) / (P0[i][0] - P0[i - 1][0]); };
+  tub(M, A0, A1, 1.3, 1.55, 0.03, hull, K.inner);
+  const Ai = tub(M, A1, B, 1.55, rim, 0.03, hull, K.inner);
+  deck(M, Ai, 1.42, K.inner);
+  // ---- 17-pdr: out through a hole in the shield's point (its collar and hood), the mantlet recessed behind it, the barrel (out to 3.82 m) and its muzzle brake; breech and recoil guard
+  const gz = 1.74;
+  lathe(M, 'x', [0.42, 0, gz], [[0, 0.105], [0, 0.15], [0.17, 0.15], [0.19, 0.13], [0.19, 0.105]], 6, hull);     // the port's collar at the shield's point
+  lathe(M, 'x', [0.46, 0, gz], [[0, 0], [0, 0.105], [0.01, 0.105], [0.01, 0]], 16, dark);                        // the hole, dark round the barrel
+  lathe(M, 'x', [0.16, 0, gz], [[0, 0], [0, 0.12], [0.24, 0.11], [0.28, 0.09], [0.28, 0]], 14, hull);            // mantlet, recessed behind it
+  M.box(0.36, 0.52, -0.1, 0.1, 1.9, 2.02, hull);                                                                  // the sight hood over the port
+  barrel(M, [0.44, 0, gz], [[0.66, 0.072], [2.57, 0.056], [0.15, 0.075]], K.gun);
+  M.box(3.71, 3.78, -0.08, 0.08, gz - 0.025, gz + 0.025, dark);                                                   // the brake's ports
+  M.box(-0.5, 0.4, -0.17, 0.17, gz - 0.12, gz + 0.12, K.gun); M.box(-0.95, -0.5, -0.2, 0.2, gz - 0.02, gz + 0.02, dark);   // breech, recoil guard
+  lathe(M, 'y', [-0.1, -0.22, gz - 0.05], [[0, 0], [0, 0.1], [-0.02, 0.1], [-0.02, 0]], 10, dark);              // elevating handwheel
+  for (const f of [1, -1]) for (let k = 0; k < 4; k++) lathe(M, 'x', [-1.85, f * (0.62 + (k % 2) * 0.12), 1.5 + Math.floor(k / 2) * 0.12], [[0, 0], [0, 0.05], [0.7, 0.05], [0.7, 0]], 8, K.gun);   // rounds in their racks
+  // ---- on the rim and the front plate: the searchlight, the stowage tube
+  v5Rod(M, [-1.05, 0.96, rim(-1.05)], [-1.05, 0.96, 2.15], 0.03, dark, 6);
+  lathe(M, 'x', [-1.13, 0.96, 2.18], [[0, 0], [0, 0.07], [0.12, 0.07], [0.15, 0.05], [0.15, 0]], 12, dark);
+  v5Rod(M, [-2.72, -0.33, 1.15], [-2.08, -0.62, 1.97], 0.075, hull, 10);
+  // ---- on the guards: the silencer and its pipes (right), the cable reel (left, front)
+  lathe(M, 'x', [-1.0, -1.15, 1.39], [[0, 0], [0, 0.065], [0.65, 0.065], [0.65, 0]], 12, dark);
+  v5Rod(M, [-0.35, -1.15, 1.39], [0.45, -0.95, 1.3], 0.035, dark, 6); v5Rod(M, [-1.0, -1.15, 1.39], [-1.55, -1.2, 1.2], 0.035, dark, 6);
+  for (const x of [-0.85, -0.5]) M.box(x - 0.03, x + 0.03, -1.18, -1.08, 1.0, 1.33, dark);
+  lathe(M, 'y', [-2.45, 1.08, 1.2], [[0, 0], [0, 0.17], [0.14, 0.17], [0.14, 0]], 14, dark);
+  // ---- track guards (the render's): ±0.78–1.39 m, the top 1.17 m, the side skirt down to 0.9 m amidships and to 0.72 m
+  // towards the wedge tips at both ends
+  const g = (x, z0, z1) => [x, [[0.78, z0], [1.33, z0], [1.39, z0 + Math.min(0.05, (z1 - z0) / 3)], [1.39, z1], [0.78, z1]]];
+  const G = [g(-2.86, 0.8, 0.98), g(-2.5, 0.72, 1.17), g(-2.2, 0.72, 1.17), g(-1.2, 0.86, 1.17), g(-0.6, 0.9, 1.17), g(1.2, 0.9, 1.17),
+    g(1.8, 0.78, 1.17), g(2.25, 0.72, 1.17), g(2.45, 0.72, 1.16), g(2.8, 0.85, 0.95)];
+  for (const f of [1, -1]) v5Loft(M, G.map(([x, sec]) => [x, sec.map(([y, z]) => [f * y, z])]), hull);
+  // ---- over the engine, between the compartment and the tail: the stowage boxes on the track covers (left 0.23–1.66 m,
+  // right 0.44–1.66 m and a small one behind it, ±0.75–1.3 m, 1.38 and 1.33 m high), the engine deck between them (1.5 m
+  // falling to 1.42 m, then the tail plate sloping to 1.15 m) with its louvred cooling grilles
+  M.box(0.23, 1.66, 0.755, 1.3, 1.17, 1.38, hull);
+  M.box(0.44, 1.66, -1.29, -0.75, 1.17, 1.38, hull);
+  M.box(1.7, 2.0, -1.23, -0.84, 1.17, 1.33, hull);
+  const dz = x => 1.5 - (x - 0.3) * 0.044;
+  M.hex8([[0.3, -0.78, 1.17], [2.1, -0.78, 1.17], [2.1, -0.78, dz(2.1)], [0.3, -0.78, 1.5], [0.3, 0.78, 1.17], [2.1, 0.78, 1.17], [2.1, 0.78, dz(2.1)], [0.3, 0.78, 1.5]], hull);
+  M.hex8([[2.1, -0.78, 1.0], [2.62, -0.78, 0.86], [2.62, -0.78, 1.15], [2.1, -0.78, dz(2.1)], [2.1, 0.78, 1.0], [2.62, 0.78, 0.86], [2.62, 0.78, 1.15], [2.1, 0.78, dz(2.1)]], hull);
+  for (const f of [1, -1]) for (const [x0, x1] of [[0.62, 1.45], [1.55, 2.0]]) {
+    const [a, b] = f > 0 ? [0.12, 0.7] : [-0.7, -0.12], n = Math.round((x1 - x0) / 0.09);
+    M.box(x0, x1, a, b, dz(x1) - 0.01, dz(x1) + 0.005, dark);
+    for (let k = 0; k <= n; k++) { const x = x0 + 0.03 + (k * (x1 - x0 - 0.06)) / n; M.box(x - 0.018, x + 0.018, a + 0.01, b - 0.01, dz(x) - 0.005, dz(x) + 0.015, hull); }
+  }
+  for (let k = 0; k < 4; k++) { const t = (k + 0.5) / 4, x = 2.15 + t * 0.4, z = dz(2.1) - t * 0.27; M.box(x - 0.02, x + 0.02, -0.5, 0.5, z, z + 0.02, dark); }   // tail grille
+  v5Rod(M, [0.3, 1.05, 1.43], [1.35, 1.05, 1.43], 0.025, dark, 6);                                                     // handrail on the left box
+  for (const x of [0.32, 1.33]) M.box(x - 0.02, x + 0.02, 1.03, 1.07, 1.38, 1.43, dark);
+  // ---- the gun's travelling lock on the tail, under the barrel: an A-frame and the cradle round the barrel
+  for (const f of [1, -1]) v5Rod(M, [2.4, f * 0.2, 1.16], [2.55, f * 0.05, 1.63], 0.035, dark, 6);
+  M.box(2.48, 2.62, -0.1, 0.1, 1.6, 1.67, dark);
+  for (const f of [1, -1]) M.box(2.48, 2.62, f > 0 ? 0.065 : -0.1, f > 0 ? 0.1 : -0.065, 1.67, 1.79, dark);
   return M;
 }
 
@@ -1561,7 +1656,7 @@ function buildL6(P, flame = false) {
 }
 
 export const BLUEPRINT_VEHICLES = {
-  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
+  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),

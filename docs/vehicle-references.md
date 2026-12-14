@@ -30,6 +30,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | CMP 15cwt truck, **Cab 13** (user: the cab CoH3 shows) | `cwt_15_truck_africa_uk`, `cwt_15_truck_repair_resupply_africa_uk`; conversions `cwt_15_quad_mount_africa_uk`, `cwt_15_truck_medical_africa_uk` | truck | length, width, wheelbase ? | 4-view with the Cab 13; restored examples; desert photos (open cab, sand tyres); the AA and medical bodies | ☐ |
 | 17-pounder "Pheasant" gun towed by the CMP 15cwt Cab 13 (user) | `pheasant_halftrack_africa_uk` | truck (the CMP above) + towed gun | the Pheasant carriage: 17-pdr barrel on a 25-pdr carriage (the existing `g17pdr` team weapon is the standard split-trail carriage); towing hitch height ? | 17-pdr Pheasant drawing or kit plan; photos of the gun; CoH3 data: a towing tractor that deploys the gun as an emplacement | ☐ |
 | Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | Phase 3 (doctrine), listed here because it shares the truck template | 4-view; LRDG photos (stowage, guns) | ☐ |
+| Archer (Phase 3, doctrine) | `archer_africa_uk` | open-top SPG on the Valentine | 6.68 (over the gun) × 2.76 × 2.25 m | the user's 4-view drawing and reference render (3d_blender_ref GB44_Archer_Custom_guns) | ☐ |
 
 ## Afrikakorps
 
@@ -70,6 +71,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Semovente 75/18 | Carro Armato M14-41 (the chassis; the M13/40's numbers used) | the user's 4-view blueprint, side profile, Hum2D views, Rubicon box art and two model renders (2026-12-14) |
 | P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
 | L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
+| Archer | GB44_Archer_Custom_guns (all views and part metrics, 2026-12-14) | the user's 4-view drawing (2026-12-14) |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
@@ -119,7 +121,8 @@ top views) at the published length (4.46 mm a pixel): its wheels match the publi
 the vent pipe is 2.90 m up (the published 10 ft is rounded), aerials left out. Its side view is mirrored (the drum it
 shows on the near side is on the left in the front, rear and top views). Drawn 5.64 × 2.76 × 2.90 m. Running gear:
 front idler x +2.19 (r 0.29, 0.53 m up), rear sprocket x −2.31 (0.66 m up), two three-wheel bogies (0.61 m wheels at
-x +1.36 / −1.64, 0.50 m wheels between), no return rollers; track 0.36 m wide at ±1.09 m. Hull: lower ±0.72 m from a
+x +1.36 / −1.64, 0.50 m wheels between) on brackets tapering down from the hull side (measured on the Archer render),
+with arms and stub axles, three return rollers under the top run; track 0.36 m wide at ±1.09 m. Hull: lower ±0.72 m from a
 0.42 m belly, upper ±0.87 m, deck 1.3 m to x −0.6 then the engine deck at 1.17 m with louvre bars and a sloped slatted
 cover; track guards ±0.74–1.38 m, 0.64–1.0 m, out to wedge tips at ±2.82 m. Superstructure: fixed, a hexagon in plan
 (front face ±0.66 m at x +1.12, ±0.95 m from +0.65 to −0.25, rear face ±0.66 m at −0.56), roof 2.56 m with the front
@@ -127,6 +130,34 @@ edge chamfered; gun shield box ±0.33 m in front; 25-pdr bore 1.99 m up, muzzle 
 roof hatch, hatch ring, vent pipe; rear double doors and five ammunition boxes on the rear face. Stowage: drum on the
 left guard, toolbox and lamp post on the right front, track links on the left front, tarpaulin roll on the right rear,
 silencer on the left rear. Status: approved by the user (2026-12-13).
+
+**Archer (17-pdr SP Valentine)** (Phase 3, doctrine) — published 6.68 × 2.76 × 2.25 m over the gun (21 ft 11 in × 9 ft ×
+7 ft 4 in), 15 t, crew of four, the 17-pdr facing rearward over the engine deck (en.wikipedia "Archer (tank destroyer)").
+The user's reference render (3d_blender_ref GB44_Archer_Custom_guns, read here, nothing copied; its metrics file is headed
+"crusader_mk3" but its parts are the Archer's) at 142.6 px/m: hull 5.72 × 2.75 m, the compartment rim 2.16 m, the
+searchlight 2.25 m; its gun stops inside the hull's length. The user's 4-view drawing (a small image, its views not to one
+vertical scale) at the render's hull length has the gun 0.96 m past the tail, which gives the published 6.68 m. Chassis: the
+Bishop's Valentine (one shared function, the engine deck now in it), which lies on the render's running gear, guards and
+hull; turned round, so the model faces the gun's way (the game's fixed gun fires in an arc round the hull's front; in a
+move the Archer drives tail first). Fighting compartment, open, on the Valentine's nose: walls from the deck (1.3 m)
+flaring to ±1.06 m at 1.55 m, then leaning in to the rim, which rises from 1.98 m over the front plate to 2.2 m at the
+shield; the front plate sloped on from the glacis; the shield an arrow in plan pointing to the gun. The 17-pdr out through a hole in
+the shield's point (axis 1.74 m; a hexagonal collar and a sight hood round it, the mantlet recessed behind), barrel to 3.82 m with its muzzle brake; breech, recoil guard, handwheel, racked rounds and the
+floor inside; the searchlight on the left of the rim, the stowage tube on the front plate, the silencer and its pipes on the
+right guard, the cable reel on the left front. Measured on the render: the track guards ±0.78–1.39 m, top 1.17 m,
+the side skirt down to 0.9 m amidships and 0.72 m towards the wedge tips; on the track covers the stowage boxes (left x 0.23–1.66 m
+with its handrail, right 0.44–1.66 m and a small one at 1.70–2.0 m; ±0.75–1.3 m, 1.38 and 1.33 m high); the engine deck between them
+(1.5 m falling to 1.42 m, then the tail plate to 1.15 m) with four louvred grilles and a tail grille; the travelling lock
+(an A-frame and cradle) under the barrel on the tail. The user's review (2026-12-14): the guards slimmed to 0.22 m with level
+tips (an option of the shared chassis; the Bishop keeps its own), the lockers on the guards removed, the grilles and the
+travelling lock added, a port round the barrel in the shield with the mantlet recessed behind it, the small parts thickened;
+the Valentine's six road wheels a side were already right. Second review (2026-12-14): the barrel now comes out through
+a hole with clearance instead of meeting the shield; the guards, side skirts and upper track covers rebuilt from the
+render's measurements (the shared chassis draws neither guards nor engine deck for the Archer; the Bishop keeps its own);
+the gap over the engine filled with the raised deck. Third review (2026-12-14): the road wheels joined to the hull by
+the Valentine's bogie brackets, arms, stub axles and return rollers (in the shared chassis, so the Bishop has them too,
+mostly under its guards); the boxes on the track covers cut to the render's size. Left off: the aerials, crew, tools. Mesh 6.68 × 2.78 × 2.27 m (0, +0.7 %, +1.0 %). Status: approved by
+the user (2026-12-14).
 
 **CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,
 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the
