@@ -20,7 +20,7 @@ drawings. Not done in Phase 2: the Crusader II / III / AA (the user's own local 
 a Pheasant carriage (the 17-pdr team weapon keeps the `g17pdr` carriage). Kettenkrad and M29 came with Phase 1.
 Phase 3 started (2026-12-14): the Carro Armato M13/40 (`m13_40`, also the command M13/40) from the user's blueprints,
 approved by the user (2026-12-14); the P26/40 (`p26_40`) from the user's blueprints, approved (2026-12-14); the L6/40 and L6/40 Lf (`l6_40`,
-`l6_40_flame`) from the user's reference render and blueprints (rebuilt on the render 2026-12-14), approved (2026-12-14). The Semovente 75/18 (`semovente_75_18`) on the shared M13/40 chassis, its casemate from the user's blueprint, approved (2026-12-14; the shared guards raised clear of the track). The Sturmtiger (`sturmtiger`) from the user's 4-view blueprints and renders, waiting for the user's review.
+`l6_40_flame`) from the user's reference render and blueprints (rebuilt on the render 2026-12-14), approved (2026-12-14). The Semovente 75/18 (`semovente_75_18`) on the shared M13/40 chassis, its casemate from the user's blueprint, approved (2026-12-14; the shared guards raised clear of the track). The Sturmtiger (`sturmtiger`) from the user's 4-view blueprints and renders, approved (2026-12-14, after one review).
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.

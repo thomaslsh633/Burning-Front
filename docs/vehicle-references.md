@@ -341,7 +341,7 @@ and the four Feifel air cleaners. Left off: the aerial, spare track links, tools
 3.66 m with the crane (+0.5 %, +0.3 %; cupola 2.84 m, −0.4 %); `size` is the whole vehicle, crane included (3.68 m).
 The user's review (2026-12-14): sponson underside sloped, rear fins removed, nose and ledge lowered, tracks widened and
 wheels enlarged, the top run resting on the wheels, the mortar lowered with its collar and vents, the MG ball, head lamp and
-visor moved, the cupola flattened, the Feifel ducts and air cleaners added. Status: waiting for the user's review.
+visor moved, the cupola flattened, the Feifel ducts and air cleaners added. Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 
