@@ -880,8 +880,13 @@
     "r75_sidecar": {
       "class": "vehicle",
       "name": "BMW R75 with BW 286/1 sidecar",
-      "source": "BMW data 2.40 × 1.73 × 1.00 m; the motorcycle measured on the user's reference renders (3d_blender_ref BMW r75 Motorcycle_no_sidecar), the sidecar from its published drawing",
+      "source": "BMW data 2.40 × 1.73 × 1.00 m, 4.50-16 tyres, sidecar wheel track 1.18 m (de.wikipedia, BMW R 75 Gespann); positions measured on the user's 1:10 drawing (side and top views) scaled ×1.095 to the published width and height; stowage (two flat spare wheels, nose ammunition cans, MG 34 on the Krad-Lafette) and the riders after the user's model photos and crew references",
       "builder": "r75",
+      "size": [2.4, 1.73, 1.0],
+      "riders": [
+        { "at": [-0.24, 0.39, 0.224], "pose": "ride-moto", "entity": "crew_motorcycle_driver", "grip": [[0.2, 0.0, 0.974], [0.2, 0.78, 0.974]] },
+        { "at": [-0.22, -0.35, 0.4], "pose": "ride-sidecar", "entity": "crew_sidecar_gunner", "grip": [[0.28, -0.36, 0.9], [0.36, -0.29, 0.99]] }
+      ],
       "squads": ["kradschutzen_motorcycle_ak"]
     },
     "humber_iii": {

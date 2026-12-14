@@ -5,7 +5,7 @@ import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh, wornFigure } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, crewFigures, crewSlots, gunScale, casualtyFigure, leaderFigure } from './squad.js';
+import { squadFigures, crewFigures, crewSlots, riderFigures, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { euler } from './gear.js';
 import { poseBones } from './skin.js';
@@ -40,7 +40,14 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   const meshes = new Map(), frames = new Map();
   const mesh = (id, faction, size = 1) => {   // size: a team weapon's gunScale
     const k = `${id}|${faction}|${size}`;
-    if (!meshes.has(k)) meshes.set(k, build(art.models[id], art.paints[faction] ?? art.paints.default, size));
+    if (!meshes.has(k)) {
+      const m = art.models[id], parts = build(m, art.paints[faction] ?? art.paints.default, size);
+      if (m.riders && art.figure) for (const f of riderFigures(m, art, faction, id)) {   // riders baked in: the vehicle hides what is inside it
+        const t = (-f.turn * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t);
+        parts.hull.add(figureMesh(f).M, [c, -s, 0, s, c, 0, 0, 0, 1], [f.slot[0] - (m.x0 ?? 0), f.slot[1], f.z]);
+      }
+      meshes.set(k, parts);
+    }
     return meshes.get(k);
   };
   /** One part baked at a 15° step: { canvas, ox, oy } (the model origin inside the canvas). */
@@ -84,6 +91,8 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   return {
     startFrame() { spent = 0; baked = 0; deferred = false; },
     pending: () => deferred,
+    /** A model's baked parts ({ hull, turret?, pivot? …}; a vehicle's riders in its hull) in a faction's paint. */
+    mesh: (id, faction) => mesh(id, faction),
     has: sbps => sbps in bySquad || isSquad(sbps),
     /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act }) {

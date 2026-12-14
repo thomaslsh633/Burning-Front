@@ -30,10 +30,18 @@ function linkTrack(M, run, yc, w, thick, pitch, m) {
     M.hex8([P(g0, thick, ya), P(g1, thick, ya), P(h1, thick + 0.028, ya), P(h0, thick + 0.028, ya), P(g0, thick, yb), P(g1, thick, yb), P(h1, thick + 0.028, yb), P(h0, thick + 0.028, yb)], m);
   }
 }
-/** A hull through rings of points [x, y, z] (each ring listed the same way round), closed flat at both ends. */
-function rings(M, R, m) {
+/** A hull through rings of points [x, y, z] (each ring listed the same way round), closed flat at both ends; `smooth`:
+ *  the sides shaded with normals averaged over the faces round each point (a rounded body), the ends flat. */
+function rings(M, R, m, smooth = false) {
   const all = R.flat(), c = [0, 1, 2].map(k => all.reduce((s, p) => s + p[k], 0) / all.length);
-  for (let s = 0; s + 1 < R.length; s++) for (let i = 0; i < R[s].length; i++) { const j = (i + 1) % R[s].length; M.quad(R[s][i], R[s][j], R[s + 1][j], R[s + 1][i], m, c); }
+  const face = (a, b, d) => { const u = [0, 1, 2].map(k => b[k] - a[k]), v = [0, 1, 2].map(k => d[k] - a[k]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    return n[0] * (a[0] - c[0]) + n[1] * (a[1] - c[1]) + n[2] * (a[2] - c[2]) < 0 ? n.map(t => -t) : n; };
+  const acc = R.map(r => r.map(() => [0, 0, 0])), unit = v => { const l = Math.hypot(...v) || 1; return v.map(t => t / l); };
+  for (let s = 0; s + 1 < R.length; s++) for (let i = 0; i < R[s].length; i++) { const j = (i + 1) % R[s].length;
+    if (!smooth) { M.quad(R[s][i], R[s][j], R[s + 1][j], R[s + 1][i], m, c); continue; }
+    const n = face(R[s][i], R[s][j], R[s + 1][i]); for (const [t, k] of [[s, i], [s, j], [s + 1, j], [s + 1, i]]) for (let e = 0; e < 3; e++) acc[t][k][e] += n[e]; }
+  if (smooth) for (let s = 0; s + 1 < R.length; s++) for (let i = 0; i < R[s].length; i++) { const j = (i + 1) % R[s].length, N = (t, k) => unit(acc[t][k]);
+    M.tri(R[s][i], R[s][j], R[s + 1][j], N(s, i), N(s, j), N(s + 1, j), m); M.tri(R[s][i], R[s + 1][j], R[s + 1][i], N(s, i), N(s + 1, j), N(s + 1, i), m); }
   for (const P of [R[0], R[R.length - 1]]) { const o = [0, 1, 2].map(k => P.reduce((s, p) => s + p[k], 0) / P.length);
     for (let i = 0; i < P.length; i++) M.quad(P[i], P[(i + 1) % P.length], o, o, m, c); }
 }
@@ -855,35 +863,186 @@ function build254(P) {
   return M;
 }
 
-/** BMW R75 with the BW 286/1 sidecar: 2.40 × 1.73 × 1.00 m (BMW data); the motorcycle measured on the reference renders
- *  (BMW r75 Motorcycle_no_sidecar), the sidecar from its published drawing: boat body on the right, its wheel driven,
- *  spare wheel on the tail, MG 34 pintle at the front. No riders (crews are not drawn on vehicles). */
+/** BMW R75 with the BW 286/1 sidecar: 2.40 × 1.73 × 1.00 m, 4.50-16 tyres, sidecar wheel track 1.18 m (BMW data,
+ *  de.wikipedia "BMW R 75 Gespann"). Positions measured on the user's 1:10 drawing (side and top views) scaled ×1.095 to
+ *  the published width and height (its wheelbase comes out 1.52 m, 5 % over BMW's 1.444); the stowage and the gun mount
+ *  after the user's model photos. Bike centreline at y = +0.39 so the combination is centred; the sidecar on the right
+ *  (−y): its wheel outboard under a mudguard on a swing arm, two spare wheels lying flat on the tail deck, the MG 34 on the
+ *  raised Krad-Lafette ahead of the cockpit, ammunition cans hung on the nose, a box on the outer wall. The driver and the
+ *  gunner are figures (models.json `riders`, baked in by sprites): the seats, grips, foot rests and gun fit them. */
 function buildR75(P) {
-  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, R = 0.34;
-  for (const x of [0.79, -0.77]) {
-    lathe(M, 'y', [x, 0, R], [[-0.06, 0], [-0.06, R * 0.75], [-0.055, R * 0.8], [-0.05, R], [0.05, R], [0.055, R * 0.8], [0.06, R * 0.75], [0.06, 0]], 22, K.tyre);
-    lathe(M, 'y', [x, 0, R], [[-0.03, 0], [-0.03, R * 0.72], [0.03, R * 0.72], [0.03, 0]], 16, K.wheel);
-    M.hex8([[x - 0.32, -0.07, R + 0.33], [x + 0.32, -0.07, R + 0.2], [x + 0.32, 0.07, R + 0.2], [x - 0.32, 0.07, R + 0.33],
-      [x - 0.32, -0.07, R + 0.38], [x + 0.32, -0.07, R + 0.26], [x + 0.32, 0.07, R + 0.26], [x - 0.32, 0.07, R + 0.38]], hull);   // mudguard
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, alu = M.mat([128, 128, 120], { spec: 0.3, noise: 0.5 });
+  const R = 0.335, yb = 0.39, yc = -0.35, XF = 0.813, XR = -0.704, XS = -0.522, YS = -0.78;
+  const poly = (pts, r, m, n = 6) => { for (let i = 0; i + 1 < pts.length; i++) v5Rod(M, pts[i], pts[i + 1], r, m, n); };
+  const turn = (f, prof) => (f > 0 ? prof : prof.map(([a, r]) => [-a, r]).reverse());          // a lathe profile mirrored to −y, faces kept outward
+  const tyre = (R, w) => [[-0.3 * w, R - 0.1], [-0.48 * w, R - 0.075], [-0.5 * w, R - 0.045], [-0.4 * w, R - 0.012], [-0.18 * w, R], [0.18 * w, R],
+    [0.4 * w, R - 0.012], [0.5 * w, R - 0.045], [0.48 * w, R - 0.075], [0.3 * w, R - 0.1], [-0.3 * w, R - 0.1]];
+  /** A box turned by yaw about z round its centre [x, y, z]. */
+  const obox = ([x, y, z], lx, ly, lz, yaw, m) => { const c = Math.cos(yaw), s = Math.sin(yaw), Q = (u, v, w) => [x + c * u - s * v, y + s * u + c * v, z + w];
+    M.hex8([Q(-lx / 2, -ly / 2, -lz / 2), Q(lx / 2, -ly / 2, -lz / 2), Q(lx / 2, ly / 2, -lz / 2), Q(-lx / 2, ly / 2, -lz / 2),
+      Q(-lx / 2, -ly / 2, lz / 2), Q(lx / 2, -ly / 2, lz / 2), Q(lx / 2, ly / 2, lz / 2), Q(-lx / 2, ly / 2, lz / 2)], m); };
+  /** An upright spoked wheel: tyre with low, chunky tread blocks, rim, 16 spokes, the 250 mm brake drum on side f. */
+  const wheel = (x, y, z, f) => {
+    lathe(M, 'y', [x, y, z], tyre(R, 0.115), 28, K.tyre);
+    for (let k = 0; k < 44; k++) { const a = (k * 2 * Math.PI) / 44, c = Math.cos(a), s = Math.sin(a), y0 = y + (k % 2 ? -0.005 : -0.05), y1 = y0 + 0.055;
+      const Q = (r, w, yy) => [x + c * r - s * w, yy, z + s * r + c * w];
+      M.hex8([Q(R - 0.006, -0.024, y0), Q(R + 0.008, -0.022, y0), Q(R + 0.008, 0.022, y0), Q(R - 0.006, 0.024, y0), Q(R - 0.006, -0.024, y1), Q(R + 0.008, -0.022, y1), Q(R + 0.008, 0.022, y1), Q(R - 0.006, 0.024, y1)], K.tyre); }
+    lathe(M, 'y', [x, y, z], [[-0.03, 0.2], [-0.03, 0.237], [0.03, 0.237], [0.03, 0.2], [-0.03, 0.2]], 24, K.wheel);
+    lathe(M, 'y', [x, y, z], turn(f, [[-0.045, 0], [-0.045, 0.06], [0, 0.07], [0, 0.12], [0.05, 0.12], [0.06, 0.08], [0.07, 0.03], [0.07, 0]]), 16, dark);
+    for (let k = 0; k < 16; k++) { const a = (k * 2 * Math.PI) / 16, d = k % 2 ? 1 : -1;
+      v5Rod(M, [x + 0.06 * Math.cos(a), y + d * 0.035, z + 0.06 * Math.sin(a)], [x + 0.205 * Math.cos(a + 0.3), y + d * 0.008, z + 0.205 * Math.sin(a + 0.3)], 0.009, K.steel, 4); }
+  };
+  /** A mudguard over a wheel: a band r out from [x, z] between angles a0 … a1 (from +x toward +z), w wide, with valances. */
+  const fender = (x, y, z, r, w, a0, a1, n = 18) => { const at = (t, rr) => [x + Math.cos(t) * rr, z + Math.sin(t) * rr];
+    for (let k = 0; k < n; k++) { const t0 = a0 + ((a1 - a0) * k) / n, t1 = a0 + ((a1 - a0) * (k + 1)) / n;
+      const band = (r0, r1, ya, yz) => { const [a, b, c, d] = [at(t0, r0), at(t1, r0), at(t1, r1), at(t0, r1)];
+        M.hex8([[a[0], ya, a[1]], [b[0], ya, b[1]], [c[0], ya, c[1]], [d[0], ya, d[1]], [a[0], yz, a[1]], [b[0], yz, b[1]], [c[0], yz, c[1]], [d[0], yz, d[1]]], hull); };
+      band(r, r + 0.012, y - w / 2, y + w / 2); band(r - 0.05, r, y - w / 2, y - w / 2 + 0.01); band(r - 0.05, r, y + w / 2 - 0.01, y + w / 2); } };
+  /** A ring of a rounded section at x round [y, z0 … z1], hw half wide, from its +y half `half` ([share of hw, share of the height]). */
+  const ring = (x, y, hw, z0, z1, half) => { const h = z1 - z0, side = s => half.map(([a, b]) => [x, y + s * a * hw, z0 + b * h]); return [...side(1), ...side(-1).reverse()]; };
+  const round = [[0.45, 0], [0.8, 0.1], [0.97, 0.3], [1, 0.52], [0.96, 0.75], [0.8, 0.93], [0.45, 1]];
+  /** A sprung leather saddle (Pagusa): narrow nose to a broad seat, rolled edges, dished on top; sections [x, hw, z0, z1]. */
+  const saddle = st => rings(M, st.map(([x, hw, z0, z1]) => ring(x, yb, hw, z0, z1, [[0.7, 0], [1, 0.35], [0.95, 0.85], [0.7, 1], [0.3, 0.88]])), K.seat, true);
+
+  // ---- the motorcycle ----
+  wheel(XF, yb, R, -1); wheel(XR, yb, R, -1);
+  fender(XF, yb, R, 0.385, 0.15, 0.45, 2.75); fender(XR, yb, R, 0.385, 0.15, 0.7, 3.45);
+  M.hex8([[1.1, yb - 0.004, 0.69], [0.81, yb - 0.004, 0.75], [0.81, yb - 0.004, 0.82], [1.1, yb - 0.004, 0.74],
+    [1.1, yb + 0.004, 0.69], [0.81, yb + 0.004, 0.75], [0.81, yb + 0.004, 0.82], [1.1, yb + 0.004, 0.74]], M.mat([150, 148, 138], { spec: 0.05 }));   // number plate
+  v5Rod(M, [1.0, yb, 0.7], [1.0, yb, 0.68], 0.012, dark, 4);
+  // telescopic fork (sliders, gaiters, shrouds), crowns, headlamp, short swept-back bars to the grips the driver holds
+  const ax = t => [XF + (0.565 - XF) * t, R + (0.93 - R) * t];
+  for (const f of [1, -1]) { const y = yb + f * 0.08, p = t => [ax(t)[0], y, ax(t)[1]];
+    v5Rod(M, p(0), p(0.45), 0.036, hull, 8); v5Rod(M, p(0.45), p(0.78), 0.028, dark, 8); v5Rod(M, p(0.78), p(1), 0.038, hull, 8);
+    poly([[0.565, yb, 0.945], [0.5, yb + f * 0.13, 0.95], [0.34, yb + f * 0.28, 0.968], [0.235, yb + f * 0.345, 0.974]], 0.016, dark, 8);
+    v5Rod(M, [0.235, yb + f * 0.345, 0.974], [0.165, yb + f * 0.445, 0.974], 0.021, K.tyre, 8);                  // grip
+    v5Rod(M, [0.27, yb + f * 0.31, 0.985], [0.2, yb + f * 0.39, 0.965], 0.007, dark, 4);                            // lever
+    v5Rod(M, [0.66, yb + f * 0.09, 0.875], [ax(0.9)[0], yb + f * 0.08, 0.875], 0.012, dark, 4); }                  // lamp bracket
+  for (const t of [0.78, 0.97]) { const [x, z] = ax(t); M.box(x - 0.04, x + 0.04, yb - 0.11, yb + 0.11, z - 0.015, z + 0.015, dark); }
+  lathe(M, 'x', [0.63, yb, 0.875], [[0, 0], [0, 0.06], [0.06, 0.095], [0.15, 0.098], [0.16, 0.09], [0.16, 0]], 14, hull);
+  lathe(M, 'x', [0.79, yb, 0.875], [[0, 0], [0, 0.085], [0.012, 0]], 14, K.glass);
+  // twin-loop frame
+  for (const f of [1, -1]) { const y = yb + f * 0.085;
+    poly([[0.555, y, 0.86], [0, y, 0.64], [-0.3, y, 0.6], [XR, y, 0.4]], 0.018, dark);
+    poly([[0.545, y, 0.82], [0.42, y, 0.2], [0.05, y, 0.11], [-0.3, y, 0.13], [XR, y, 0.33]], 0.018, dark);
+    v5Rod(M, [-0.22, y, 0.62], [-0.24, y, 0.13], 0.016, dark); }
+  // boxer engine: the round crankcase, the two cylinders standing out on each side with bold fins and their heads (to
+  // |y| 0.38), carburettors, the gearbox behind, shaft drive on the right; header pipes curving down from the front of
+  // each head and back along the bottom into the silencer on the left
+  lathe(M, 'x', [0.04, yb, 0.32], [[0, 0], [0, 0.15], [0.04, 0.17], [0.28, 0.17], [0.32, 0.13], [0.32, 0]], 16, alu);
+  M.box(-0.22, 0.04, yb - 0.1, yb + 0.1, 0.2, 0.46, dark);
+  v5Rod(M, [-0.2, yb - 0.1, 0.36], [XR, yb - 0.1, R], 0.034, dark, 8);
+  const fins = [[0.12, 0], [0.12, 0.068]];
+  for (let a = 0.13; a < 0.25; a += 0.024) fins.push([a, 0.068], [a, 0.108], [a + 0.012, 0.108], [a + 0.012, 0.068]);
+  fins.push([0.26, 0.068], [0.26, 0]);
+  for (const f of [1, -1]) {
+    lathe(M, 'y', [0.18, yb, 0.36], turn(f, fins), 16, K.steel);
+    lathe(M, 'y', [0.18, yb, 0.36], turn(f, [[0.26, 0], [0.26, 0.112], [0.32, 0.112], [0.335, 0.09], [0.34, 0.075], [0.37, 0.062], [0.38, 0]]), 16, alu);
+    lathe(M, 'y', [0.04, yb, 0.43], turn(f, [[0.17, 0], [0.17, 0.035], [0.25, 0.035], [0.25, 0]]), 8, alu);      // carburettor
+    v5Rod(M, [0.04, yb + f * 0.18, 0.46], [0.1, yb + f * 0.05, 0.8], 0.016, dark, 5);                              // intake to the tank-top filter
+    poly([[0.27, yb + f * 0.3, 0.31], [0.32, yb + f * 0.29, 0.27], [0.335, yb + f * 0.26, 0.21], [0.3, yb + f * 0.23, 0.165], [0.2, yb + f * 0.21, 0.145],
+      [-0.25, yb + f * 0.19, 0.15]], 0.024, K.steel, 8);
+    v5Rod(M, [-0.05, yb + f * 0.12, 0.21], [-0.05, yb + f * 0.3, 0.21], 0.017, K.tyre, 6);                           // foot rest under the boot
+    poly([[0.0, yb + f * 0.25, 0.21], [0.07, yb + f * 0.26, 0.24], [0.1, yb + f * 0.26, 0.26]], 0.01, dark, 4);   // brake pedal (right), gear lever (left)
   }
-  v5Rod(M, [0.79, 0, R], [0.5, 0, 0.98], 0.03, dark); v5Rod(M, [0.5, 0, 0.98], [-0.2, 0, 0.62], 0.025, dark); v5Rod(M, [-0.2, 0, 0.62], [-0.77, 0, R], 0.025, dark);   // fork and frame
-  v5Rod(M, [0.5, 0, 0.3], [-0.77, 0, 0.3], 0.025, dark); v5Rod(M, [0.45, 0, 0.3], [0.5, 0, 0.98], 0.025, dark);
-  lathe(M, 'x', [-0.1, 0, 0.88], [[0, 0], [0, 0.11], [0.2, 0.13], [0.42, 0.12], [0.55, 0.08], [0.6, 0]], 12, hull);   // fuel tank
-  M.box(0.0, 0.32, -0.16, 0.16, 0.18, 0.5, dark); lathe(M, 'y', [0.15, -0.38, 0.38], [[0, 0], [0, 0.07], [0.76, 0.07], [0.76, 0]], 10, K.steel);   // boxer engine
-  v5Rod(M, [0.45, 0.38, 1.05], [0.45, -0.38, 1.05], 0.015, dark);                                                     // handlebar
-  lathe(M, 'x', [0.62, 0, 0.88], [[0, 0], [0, 0.09], [0.1, 0.09], [0.1, 0]], 12, dark);                               // headlamp
-  M.box(-0.45, -0.15, -0.12, 0.12, 0.78, 0.84, K.seat); M.box(-0.95, -0.6, -0.13, 0.13, 0.9, 0.96, K.seat);         // saddles
-  for (const f of [1, -1]) M.box(-1.05, -0.55, f * 0.22 - 0.06, f * 0.22 + 0.06, 0.48, 0.78, dark);                   // panniers
-  // sidecar on the right (−y)
-  const y = -0.95;
-  lathe(M, 'y', [-0.2, -1.17, R], [[-0.05, 0], [-0.05, R], [0.05, R], [0.05, 0]], 18, K.tyre);
-  lathe(M, 'y', [-0.2, -1.17, R], [[-0.06, 0], [-0.06, R * 0.7], [0.06, R * 0.7], [0.06, 0]], 14, K.wheel);
-  const sec = (x, hw, z0, z1) => [x, [[y + hw * 0.8, z0], [y + hw, (z0 + z1) / 2], [y + hw * 0.8, z1], [y - hw * 0.8, z1], [y - hw, (z0 + z1) / 2], [y - hw * 0.8, z0]]];
-  v5Loft(M, [sec(0.95, 0.05, 0.52, 0.6), sec(0.55, 0.28, 0.35, 0.8), sec(-0.6, 0.31, 0.35, 0.82), sec(-1.0, 0.2, 0.45, 0.78)], hull);   // boat body
-  M.box(-0.35, 0.0, y - 0.2, y + 0.2, 0.8, 0.84, K.inner);                                                             // seat opening
-  v5Rod(M, [-0.2, -0.05, 0.3], [-0.2, -1.17, 0.3], 0.025, dark); v5Rod(M, [0.5, -0.05, 0.3], [0.5, y, 0.35], 0.025, dark);
-  lathe(M, 'x', [-1.05, y, 0.65], [[0, 0], [0, R * 0.9], [0.1, R * 0.9], [0.1, 0]], 16, K.tyre);                     // spare wheel
-  v5Rod(M, [0.45, y, 0.84], [0.45, y, 1.0], 0.015, dark); barrel(M, [0.3, y, 1.02], [[0.2, 0.035], [0.55, 0.012]], K.gun, 8);   // MG 34
+  poly([[-0.25, yb - 0.19, 0.15], [-0.34, yb - 0.1, 0.15], [-0.4, yb + 0.1, 0.17], [-0.43, yb + 0.2, 0.21]], 0.024, K.steel, 8);
+  v5Rod(M, [-0.25, yb + 0.19, 0.15], [-0.43, yb + 0.21, 0.21], 0.024, K.steel, 8);
+  lathe(M, 'x', [-1.0, yb + 0.21, 0.24], [[0, 0], [0, 0.03], [0.04, 0.055], [0.53, 0.055], [0.58, 0.035], [0.58, 0]], 14, K.steel);   // silencer, left
+  v5Rod(M, [-1.0, yb + 0.21, 0.24], [-1.05, yb + 0.21, 0.23], 0.015, dark, 5);
+  v5Rod(M, [-0.12, yb + 0.12, 0.36], [-0.3, yb + 0.15, 0.31], 0.014, dark, 5);                                     // kick-start lever
+  // a full teardrop tank, the rubber knee pads in its flanks, the tool box lid flush on top, the air filter under its
+  // helmet, the filler cap
+  rings(M, [[0.47, 0.05, 0.8, 0.85], [0.42, 0.11, 0.72, 0.885], [0.3, 0.145, 0.65, 0.905], [0.12, 0.155, 0.61, 0.9], [-0.05, 0.135, 0.62, 0.88],
+    [-0.15, 0.09, 0.66, 0.85], [-0.2, 0.04, 0.72, 0.8]].map(([x, hw, z0, z1]) => ring(x, yb, hw, z0, z1, round)), hull, true);
+  for (const f of [1, -1]) M.box(0.0, 0.14, yb + f * 0.153 - 0.006, yb + f * 0.153 + 0.006, 0.69, 0.79, K.tyre);
+  M.box(0.2, 0.38, yb - 0.065, yb + 0.065, 0.895, 0.91, hull); M.box(0.35, 0.37, yb - 0.02, yb + 0.02, 0.905, 0.915, dark);
+  lathe(M, 'z', [0.08, yb, 0.865], [[0, 0], [0, 0.08], [0.03, 0.076], [0.055, 0.048], [0.065, 0]], 16, hull);
+  lathe(M, 'z', [-0.07, yb, 0.85], [[0, 0], [0, 0.028], [0.025, 0.028], [0.025, 0]], 8, dark);
+  // the driver's sprung saddle; the pillion tight over the rear mudguard on the low carrier; panniers; tail lamp; the
+  // Einheitsprotzhaken at the rear
+  saddle([[-0.04, 0.03, 0.775, 0.8], [-0.14, 0.07, 0.765, 0.795], [-0.25, 0.12, 0.76, 0.8], [-0.36, 0.135, 0.765, 0.815], [-0.41, 0.1, 0.775, 0.815]]);
+  v5Rod(M, [-0.04, yb, 0.77], [0.0, yb, 0.66], 0.016, dark, 5);
+  saddle([[-0.6, 0.03, 0.79, 0.81], [-0.68, 0.08, 0.785, 0.81], [-0.78, 0.115, 0.785, 0.825], [-0.87, 0.115, 0.79, 0.83], [-0.91, 0.085, 0.795, 0.83]]);
+  for (const f of [1, -1]) {
+    for (let k = 0; k < 5; k++) v5Rod(M, [-0.36, yb + f * 0.085, 0.765 - k * 0.03], [-0.36, yb + f * 0.085, 0.75 - k * 0.03], 0.024, dark, 8);   // saddle springs
+    v5Rod(M, [-0.36, yb + f * 0.085, 0.765], [-0.37, yb + f * 0.085, 0.6], 0.008, dark, 4);
+    v5Rod(M, [-0.45, yb + f * 0.1, 0.7], [-1.02, yb + f * 0.1, 0.76], 0.014, dark, 5);                              // carrier
+    for (const x of [-0.66, -0.86]) v5Rod(M, [x, yb + f * 0.09, 0.745], [x, yb + f * 0.09, 0.795], 0.016, dark, 6);
+    const y0 = yb + f * 0.14, y1 = yb + f * 0.27, lo = Math.min(y0, y1), hi = Math.max(y0, y1);
+    M.box(-0.81, -0.47, lo, hi, 0.3, 0.57, hull); M.box(-0.82, -0.46, lo - 0.005, hi + 0.005, 0.57, 0.61, hull);    // pannier and lid
+    for (const x of [-0.56, -0.72]) M.box(x - 0.015, x + 0.015, f > 0 ? hi : lo - 0.006, f > 0 ? hi + 0.006 : lo, 0.42, 0.6, dark);   // straps
+    v5Rod(M, [-0.64, yb + f * 0.14, 0.55], [-0.64, yb + f * 0.1, 0.72], 0.012, dark, 4);
+  }
+  M.box(-1.08, -1.02, yb - 0.04, yb + 0.04, 0.55, 0.62, dark);
+  M.box(-1.16, -1.06, yb - 0.03, yb + 0.03, 0.4, 0.5, dark); v5Rod(M, [-1.16, yb, 0.43], [-1.21, yb, 0.43], 0.025, dark, 6);
+  v5Rod(M, [-1.06, yb, 0.5], [-0.98, yb, 0.755], 0.015, dark, 5);
+
+  // ---- the BW 286/1 sidecar ----
+  // the boat: a bullet nose tapering in width and height, straight sides, a full tail under the spare-wheel deck; the
+  // deck edge drawn as one continuous bead
+  const boat = [[0.86, 0.04, 0.55, 0.6], [0.83, 0.12, 0.5, 0.64], [0.77, 0.2, 0.46, 0.67], [0.68, 0.26, 0.43, 0.695], [0.56, 0.31, 0.41, 0.71], [0.42, 0.34, 0.39, 0.72],
+    [0.25, 0.347, 0.38, 0.72], [-0.95, 0.347, 0.38, 0.72], [-1.08, 0.33, 0.4, 0.72], [-1.16, 0.29, 0.44, 0.718], [-1.2, 0.22, 0.5, 0.712]];
+  const hullHalf = [[0.5, 0], [0.78, 0.12], [0.93, 0.3], [1, 0.52], [0.99, 0.72], [0.95, 0.9], [0.9, 1]];
+  rings(M, boat.map(([x, hw, z0, z1]) => ring(x, yc, hw, z0, z1, hullHalf)), hull, true);
+  const edge = boat.map(([x, hw, , z1]) => [x, 0.9 * hw, z1 + 0.004]);
+  poly([...edge.map(([x, h, z]) => [x, yc + h, z]), ...[...edge].reverse().map(([x, h, z]) => [x, yc - h, z])], 0.014, hull, 6);
+  // cockpit: the dark opening the gunner sits in (his legs hidden in the hull), its padded rim, a thin reclined back rest
+  const pit = []; for (const [cx, cy, a0] of [[0.08, yc + 0.19, 0], [-0.34, yc + 0.19, 0.5], [-0.34, yc - 0.19, 1], [0.08, yc - 0.19, 1.5]])
+    for (let k = 0; k <= 3; k++) { const t = (a0 + k / 6) * Math.PI; pit.push([cx + 0.08 * Math.cos(t), cy + 0.08 * Math.sin(t)]); }
+  M.prismXY(pit, 0.7, 0.724, dark);
+  poly([...pit, pit[0]].map(([x, y]) => [x, y, 0.735]), 0.022, K.seat);
+  M.hex8([[-0.4, yc - 0.2, 0.72], [-0.37, yc - 0.2, 0.72], [-0.44, yc - 0.2, 0.85], [-0.47, yc - 0.2, 0.85],
+    [-0.4, yc + 0.2, 0.72], [-0.37, yc + 0.2, 0.72], [-0.44, yc + 0.2, 0.85], [-0.47, yc + 0.2, 0.85]], K.seat);
+  // wheel outboard under its mudguard (a position lamp on top), on a swing arm from the chassis with a leaf spring; the
+  // chassis rails under the boat, the nose hoop, and the three struts to the bike
+  wheel(XS, YS, R, 1); fender(XS, YS, R, 0.395, 0.17, 0.05, 3.1);
+  lathe(M, 'x', [-0.4, YS, 0.72], [[0, 0], [0, 0.035], [0.06, 0.035], [0.06, 0]], 10, dark); lathe(M, 'x', [-0.34, YS, 0.72], [[0, 0], [0, 0.026], [0.008, 0]], 10, K.lamp);
+  for (const d of [0.24, -0.24]) v5Rod(M, [0.62, yc + d, 0.34], [-0.98, yc + d, 0.34], 0.03, dark, 8);
+  poly([[0.62, yc + 0.24, 0.34], [0.74, yc + 0.12, 0.37], [0.77, yc, 0.38], [0.74, yc - 0.12, 0.37], [0.62, yc - 0.24, 0.34]], 0.03, dark, 8);
+  for (const x of [0.3, -0.42, -0.95]) v5Rod(M, [x, yc + 0.24, 0.34], [x, yc - 0.24, 0.34], 0.026, dark, 8);
+  M.hex8([[-0.2, yc - 0.27, 0.31], [XS, YS + 0.07, R - 0.03], [XS, YS + 0.07, R + 0.03], [-0.2, yc - 0.27, 0.37],
+    [-0.2, yc - 0.21, 0.31], [XS, YS + 0.13, R - 0.03], [XS, YS + 0.13, R + 0.03], [-0.2, yc - 0.21, 0.37]], dark);   // swing arm
+  for (let k = 0; k < 3; k++) M.box(-0.95 + k * 0.08, -0.5 - k * 0.08, YS + 0.13, YS + 0.19, 0.3 - k * 0.02, 0.315 - k * 0.02, dark);   // leaf spring
+  v5Rod(M, [-0.5, YS + 0.16, 0.3], [XS, YS + 0.1, R], 0.016, dark, 5);
+  v5Rod(M, [0.3, yc + 0.24, 0.34], [0.3, yb - 0.085, 0.17], 0.028, dark, 8); v5Rod(M, [-0.42, yc + 0.24, 0.34], [-0.42, yb - 0.085, 0.14], 0.028, dark, 8);
+  v5Rod(M, [-0.15, yc + 0.32, 0.66], [-0.22, yb - 0.085, 0.6], 0.024, dark, 8);
+  // two MG 34 ammunition cans on each side of the nose, flush with its taper on hanger plates; a box with hinges and a
+  // latch upright on the flat outer wall ahead of the mudguard, beside the gunner's knee
+  const hwAt = x => { for (let i = 0; i + 1 < boat.length; i++) { const [xa, ha] = boat[i], [xb, hb] = boat[i + 1]; if (x <= xa && x >= xb) return ha + ((hb - ha) * (xa - x)) / (xa - xb); } return 0.347; };
+  for (const f of [-1, 1]) for (const x of [0.62, 0.47]) {
+    const yaw = -f * Math.atan((hwAt(x - 0.05) - hwAt(x + 0.05)) / 0.1), o = yc + f * (hwAt(x) + 0.05);
+    obox([x, o, 0.56], 0.14, 0.09, 0.24, yaw, dark); obox([x, o, 0.685], 0.15, 0.1, 0.012, yaw, dark);          // can and its lid lip
+    obox([x, yc + f * (hwAt(x) + 0.006), 0.66], 0.06, 0.012, 0.09, yaw, dark);                                   // hanger
+  }
+  M.box(0.04, 0.34, yc - 0.347 - 0.1, yc - 0.347, 0.46, 0.7, hull);
+  M.box(0.03, 0.35, yc - 0.347 - 0.108, yc - 0.347 + 0.005, 0.7, 0.72, hull);                                    // lid
+  for (const x of [0.1, 0.28]) M.box(x - 0.02, x + 0.02, yc - 0.347 - 0.112, yc - 0.347 - 0.1, 0.68, 0.73, dark); // hinges
+  M.box(0.17, 0.21, yc - 0.347 - 0.112, yc - 0.347 - 0.1, 0.62, 0.69, dark);                                     // latch
+  // MG 34 on the Krad-Lafette: base plate on the nose deck, post and swivel head, cradle; the gun raised over the rim with
+  // its butt clear of the gunner's chest: butt, pistol grip (his right hand), receiver and feed cover (his left), the
+  // 50-round drum on the left, the perforated jacket ahead of it, muzzle, folded bipod
+  M.box(0.44, 0.56, yc - 0.06, yc + 0.06, 0.712, 0.728, dark); v5Rod(M, [0.5, yc, 0.72], [0.5, yc, 0.885], 0.026, dark, 8);
+  lathe(M, 'z', [0.5, yc, 0.885], [[0, 0], [0, 0.042], [0.03, 0.042], [0.03, 0]], 10, dark);
+  M.box(0.43, 0.57, yc - 0.03, yc + 0.03, 0.915, 0.932, dark);
+  const gz = 0.955;
+  M.hex8([[0.06, yc - 0.022, 0.89], [0.26, yc - 0.022, 0.935], [0.26, yc - 0.022, 0.972], [0.06, yc - 0.022, 0.97],
+    [0.06, yc + 0.022, 0.89], [0.26, yc + 0.022, 0.935], [0.26, yc + 0.022, 0.972], [0.06, yc + 0.022, 0.97]], K.gun);   // butt
+  M.hex8([[0.255, yc - 0.013, 0.935], [0.3, yc - 0.013, 0.935], [0.285, yc - 0.013, 0.86], [0.25, yc - 0.013, 0.86],
+    [0.255, yc + 0.013, 0.935], [0.3, yc + 0.013, 0.935], [0.285, yc + 0.013, 0.86], [0.25, yc + 0.013, 0.86]], K.gun);  // pistol grip
+  M.box(0.26, 0.5, yc - 0.024, yc + 0.024, gz - 0.022, gz + 0.022, K.gun);                                       // receiver
+  M.box(0.33, 0.46, yc - 0.03, yc + 0.03, gz + 0.022, gz + 0.034, K.gun);                                       // feed cover
+  lathe(M, 'y', [0.4, yc + 0.028, 0.92], [[0, 0], [0, 0.05], [0.065, 0.05], [0.065, 0]], 14, K.gun);              // drum
+  barrel(M, [0.5, yc, gz], [[0.45, 0.024], [0.02, 0.016], [0.06, 0.011], [0.05, 0.02]], K.gun, 10);
+  for (let k = 0; k < 6; k++) lathe(M, 'x', [0.56 + k * 0.065, yc, gz], [[0, 0], [0, 0.0255], [0.014, 0.0255], [0.014, 0]], 10, dark);   // jacket holes
+  for (const d of [0.015, -0.015]) v5Rod(M, [0.9, yc + d, 0.93], [0.62, yc + d, 0.93], 0.006, K.gun, 4);
+  // two spare wheels stacked flat on the tail deck, the top one showing rim and spokes, held by the hub bolt and wing nut
+  const [sx, sy] = [-0.84, yc];
+  for (const z of [0.7725, 0.8675]) lathe(M, 'z', [sx, sy, z], tyre(R, 0.095), 28, K.tyre);
+  lathe(M, 'z', [sx, sy, 0.86], [[-0.025, 0.2], [-0.025, 0.237], [0.025, 0.237], [0.025, 0.2], [-0.025, 0.2]], 24, K.wheel);
+  lathe(M, 'z', [sx, sy, 0.86], [[-0.05, 0], [-0.05, 0.08], [0.06, 0.08], [0.06, 0]], 14, dark);
+  for (let k = 0; k < 16; k++) { const a = (k * 2 * Math.PI) / 16;
+    v5Rod(M, [sx + 0.07 * Math.cos(a), sy + 0.07 * Math.sin(a), 0.9], [sx + 0.205 * Math.cos(a + 0.3), sy + 0.205 * Math.sin(a + 0.3), 0.875], 0.009, K.steel, 4); }
+  v5Rod(M, [sx, sy, 0.92], [sx, sy, 0.955], 0.014, dark, 6); M.box(sx - 0.045, sx + 0.045, sy - 0.012, sy + 0.012, 0.94, 0.965, dark);
   return M;
 }
 

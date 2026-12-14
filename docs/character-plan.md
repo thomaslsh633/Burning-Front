@@ -139,7 +139,10 @@ shapes) in `presentation/models/`. Each step updates `docs/art-direction.md` whe
 
 1. ~~Bake engine~~ decided 2026-12-03 (user): port v214's renderer, with a more natural human figure than v214's.
 2. **Vehicle crews** (commanders in hatches, gun crews on open vehicles): left out for now (2026-12-03); the pose set has
-   room for **hatch** and **seated** later.
+   room for **hatch** and **seated** later. 2026-12-14 (user): the R75 combination carries its driver and sidecar gunner —
+   a vehicle model's `riders` (data/art/models.json) are figures baked into its hull mesh (the sidecar hides the gunner's
+   legs), dressed for the faction, posed `ride-moto` / `ride-sidecar`, hands on the grips and the gun by IK. They are not
+   squad members and do not fall. Other vehicles still have none.
 3. ~~Base body~~ decided 2026-12-05 (user): retune the free CC0 "Superhero" man by bone scale to a regular build
    first (§9); the paid "Regular" man only if that fails.
 4. ~~Close view~~ decided 2026-12-05 (user): a 3/4 bust portrait of the squad leader on the expanded unit card,

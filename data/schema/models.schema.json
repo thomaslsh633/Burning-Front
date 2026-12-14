@@ -76,10 +76,23 @@
         "pivot": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "m, builder frame: the turret ring centre; the turret part turns on its own" },
         "stands_in": { "type": "object", "description": "squad id → why this model stands in for its vehicle", "additionalProperties": { "type": "string" } },
         "size": { "type": "array", "items": { "$ref": "#/$defs/Metres" }, "minItems": 3, "maxItems": 3, "description": "m: published length, width, height (no aerial); the drawn mesh matches it within 2 %" },
+        "riders": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/RiderSlot" }, "description": "figures baked into the vehicle (a motorcycle's driver and sidecar gunner); not squad members" },
         "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
       },
       "additionalProperties": false,
       "required": ["class", "name", "source", "builder", "squads"]
+    },
+    "RiderSlot": {
+      "type": "object",
+      "properties": {
+        "at": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "m, builder frame: under the pelvis, at the height of the figure's lowest point" },
+        "turn": { "type": "number", "minimum": -180, "maximum": 180 },
+        "pose": { "type": "string" },
+        "entity": { "type": "string", "description": "the soldier entity the dress is picked by (data/art/infantry.json rules)" },
+        "grip": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "minItems": 2, "maxItems": 2, "description": "m, builder frame: [right hand, left hand]" }
+      },
+      "additionalProperties": false,
+      "required": ["at", "pose", "entity"]
     },
     "CrewSlot": {
       "type": "object",

@@ -39,7 +39,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sd.Kfz. 254 (Saurer RK-7 wheel-and-track tractor) | `armored_tractor_254_ak` | half-track, drawn in wheel mode | 4.56 × 2.02 (2.20 over the wheels) × 1.88 m (2.20 on the wheels) | the user's 1:35 drawing (sides, ends, top) and renders | ☐ |
 | Sd.Kfz. 7 (8 t half-track) as tractor and as 7/1 Flakvierling | `halftrack_towed_88mm_ak`, `halftrack_7_flak_ak` | half-track | ~6.85 × 2.35 × 2.62 m (tractor, confirm) | Panzer Tracts volume on the Zugkraftwagen 8 t (confirm); 4-view of the tractor and of the 7/1; museum examples; DAK photos. Reuse: the 8.8 cm Flak 36 is already a team-weapon model, the Wirbelwind's Flakvierling exists in v214 geometry | ☐ |
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
-| BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle | ~2.40 × 1.73 × 1.00 m (confirm) | side / top / front drawing; restored examples (many survive); DAK photos (sand, MG 34 on the sidecar?) | ☐ |
+| BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle, driver and gunner aboard | 2.40 × 1.73 × 1.00 m, track 1.18 m | the user's 1:10 drawing (side, top, front, rear), model photos and crew references | ☐ |
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -55,7 +55,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Sd.Kfz. 250 /1, /3, /7, /9 | sdkfz_250_Mortar_HalfTrack, goh_sdkfz250_11 | /3 frame aerial, /9 turret |
 | Sd.Kfz. 7, 7/1 | SDKFZ_7 | 7/1 bed and Flakvierling |
 | Sd.Kfz. 9 | user's 9/1 drawings (Trumpeter guide, side drawing) | 9/1 crane, measured on the drawings |
-| R75 with sidecar | BMW r75 Motorcycle_no_sidecar | sidecar |
+| R75 with sidecar | BMW r75 Motorcycle_no_sidecar (cross-check only) | the user's 1:10 drawing and model photos (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -212,6 +212,28 @@ the glacis; right side the crew door with seams, hinges and handle; the double r
 pistol port; tow pintle; headlamps on stalk brackets with blackout hoods, the Notek, tow jaw and front shackles.
 Shading: faces are flat; the square blotches in close renders are the renderer's surface noise and ambient occlusion,
 which vanish at sprite size. Status: approved by the user (2026-12-14).
+
+**BMW R75 with the BW 286/1 sidecar** — published 2.40 × 1.73 × 1.00 m, wheelbase 1.444 m, sidecar wheel track
+1.18 m, 4.50-16 tyres on all three wheels, 250 mm drum brakes (de.wikipedia "BMW R 75 Gespann"). Blueprint: the user's
+1:10 drawing "BMW R75 with sidecar and MG34" (side, top, front and rear views). At its own scale bar it is about 9 % under
+the published size except the labelled 1385 mm wheelbase, so it is scaled ×1.095 (0.00321 m/px) to the published width
+and height and the 4.50-16 tyre; the wheelbase then comes out 1.52 m, 5 % over BMW's 1.444 m (the drawing is followed so
+every part keeps its place). The top view settles the layout: the sidecar wheel sits outboard of the body under its own
+mudguard, 1.17 m from the bike's centreline (published 1.18 m), 0.18 m ahead of the bike's rear wheel; the circle on the
+tail is the spare wheel lying flat. The front view is not used (its vertical scale does not match the other views); the
+drawing's side view puts the MG about 0.3 m further back than its top view, and the gun is placed for the gunner instead.
+Rework after the user's review and crew references (2026-12-14): the driver and the sidecar gunner ride it (models.json
+`riders`, baked into the hull: the boat hides the gunner's legs, his chest and head show above the rim; the driver
+upright, leaning a little, boots on the foot rests behind the cylinders, hands on the grips); the MG 34 raised on the
+Krad-Lafette (base plate, post, swivel head, cradle) on the nose deck, its butt clear of the gunner's chest, pistol grip
+and feed cover under his hands, the drum on the left apart from the perforated jacket; a bullet nose tapering in width and
+height with one continuous deck-edge bead; the two spare wheels flat on a full tail deck under the hub bolt and wing nut;
+chassis rails, nose hoop, cross tubes, the swing arm and leaf spring of the sidecar wheel and three struts to the bike;
+ammunition cans flush with the nose on hangers, a box with hinges and latch upright on the outer wall; Pagusa saddles, the
+pillion low on the carrier over the mudguard; a full teardrop tank with knee pads and a flush tool-box lid; short bars
+swept back symmetrically; bold finned cylinders and heads, header pipes curving down from each head into the left
+silencer; low chunky tread and 16 thicker spokes (clean at sprite size); the boat, tank and saddles smooth-shaded. Mesh
+without the riders 2.38 × 1.71 × 1.00 m (−0.7 %, −1.0 %, +0.3 %). Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { gameData } from '../../helpers/game-data.js';
 import { createUnit } from '../../../src/logic/state/index.js';
-import { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, createModels, variantsOf, leaderFigure, bustFrame, renderMesh, dressedMesh, poseFor, poseBones, BUST } from '../../../src/presentation/models/index.js';
+import { formation, memberWeapons, poseOf, squadFigures, casualtyFigure, riderFigures, build, createModels, variantsOf, leaderFigure, bustFrame, renderMesh, dressedMesh, poseFor, poseBones, BUST } from '../../../src/presentation/models/index.js';
 
 const data = gameData(), rifles = (id = 'u7') => createUnit({ id, team: 'blue', sbps: 'riflemen_us', pos: { q: 0, r: 0 } }, data);
 const kill = (u, i) => ({ ...u, members: u.members.map((m, k) => (k === i ? { ...m, hp: 0 } : m)) });
@@ -194,4 +194,18 @@ test('squadFigures: with the local figures each man wears a body of his outfit\'
   men.slice(1).forEach((f, i) => assert.notEqual(f.face, men[i].face, 'neighbours differ'));
   assert.deepEqual(squadFigures(rifles(), data.units, art, 'american').map(f => [f.body, f.face]), men.map(f => [f.body, f.face]));
   assert.ok(squadFigures(rifles(), data.units, data.art, 'american').every(f => !('body' in f) && !('face' in f)), 'no local figures: the committed one');
+});
+
+test('riderFigures: a vehicle\'s riders in their slots, dressed for the faction, palms on their grips; baked into its hull', () => {
+  const { art } = data, m = art.models.r75_sidecar, figs = riderFigures(m, art, 'afrika_korps', 'r75_sidecar');
+  assert.deepEqual(figs.map(f => [f.pose, f.outfit, f.model, ...f.slot, f.z]), m.riders.map(s => [s.pose, art.infantry.outfits.afrika_korps, null, ...s.at]));
+  for (const [k, f] of figs.entries()) {
+    const p = poseFor(art.figure, art.poses, f.pose, f.cls, { build: art.look.build, reach: f.reach });
+    m.riders[k].grip.forEach((g, h) => { const at = p.hands[h ? 'hand_l' : 'hand_r'].map((v, e) => v + [...f.slot, f.z][e]);
+      assert.ok(Math.hypot(...at.map((v, e) => v - g[e])) < 0.02, `rider ${k} hand ${h} on its grip`); });
+  }
+  const bare = build(m, art.paints.afrika_korps).hull, hull = createModels(art, () => ({}), data.units).mesh('r75_sidecar', 'afrika_korps').hull;
+  assert.ok(hull.M.length > bare.M.length + 1000, 'the riders are in the hull mesh');
+  assert.ok(hull.C.some(c => c >= 0), 'with their vertex colours');
+  assert.equal(createModels({ ...art, figure: undefined }, () => ({})).mesh('r75_sidecar', 'afrika_korps').hull.M.length, bare.M.length, 'without the figure art, the bare vehicle');
 });

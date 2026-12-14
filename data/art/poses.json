@@ -5704,6 +5704,128 @@
           }
         }
       ]
+    },
+    "ride-moto": {
+      "from": "the user's references (R75 models with crew, 2026-12-14): astride, knees out round the tank, boots on the foot rests, leaning to the grips",
+      "body": {
+        "spine_01": [
+          0,
+          14,
+          0
+        ],
+        "spine_02": [
+          0,
+          8,
+          0
+        ],
+        "thigh_l": [
+          14,
+          -62,
+          0
+        ],
+        "calf_l": [
+          0,
+          85,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -14,
+          -62,
+          0
+        ],
+        "calf_r": [
+          0,
+          85,
+          0
+        ],
+        "foot_r": [
+          0,
+          -20,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.44,
+            -0.39,
+            0.75
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.44,
+            0.39,
+            0.75
+          ]
+        }
+      }
+    },
+    "ride-sidecar": {
+      "from": "the user's references (R75 models with crew, 2026-12-14): sitting low in a sidecar, legs stretched into its nose, hands on the pintle MG",
+      "body": {
+        "spine_01": [
+          0,
+          8,
+          0
+        ],
+        "spine_02": [
+          0,
+          4,
+          0
+        ],
+        "thigh_l": [
+          5,
+          -88,
+          0
+        ],
+        "calf_l": [
+          0,
+          6,
+          0
+        ],
+        "foot_l": [
+          0,
+          -20,
+          0
+        ],
+        "thigh_r": [
+          -5,
+          -88,
+          0
+        ],
+        "calf_r": [
+          0,
+          6,
+          0
+        ],
+        "foot_r": [
+          0,
+          -20,
+          0
+        ]
+      },
+      "reach": {
+        "hand_r": {
+          "at": [
+            0.5,
+            -0.01,
+            0.5
+          ]
+        },
+        "hand_l": {
+          "at": [
+            0.58,
+            0.06,
+            0.59
+          ]
+        }
+      }
     }
   }
 }

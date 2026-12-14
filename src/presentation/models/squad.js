@@ -158,6 +158,18 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
 }
 
 /**
+ * The riders of a vehicle model (data/art/models.json `riders`: a motorcycle's driver, its sidecar gunner): one figure per
+ * slot, dressed for the faction by the slot's `entity` (soldierFor), unarmed, in the slot's pose at its spot, turn and
+ * height, its hands on the slot's `grip` points (handlebar grips, the gun) by IK. They belong to the vehicle, not to a
+ * squad: sprites bakes them into its mesh. id: the model id (their looks vary by it).
+ */
+export function riderFigures(model, art, faction, id) {
+  return (model.riders ?? []).map((s, k) => ({ member: k, slot: [s.at[0], s.at[1]], z: s.at[2], turn: s.turn ?? 0,
+    ...dressOf(art, { id, sbps: '' }, soldierFor(art.infantry, faction, s.entity), k), model: null, cls: 'U', pose: s.pose, variant: 0, frame: 0,
+    ...(s.grip ? { reach: gripReach(s) } : {}) }));
+}
+
+/**
  * The casualty of member i where he fell: his slot and dress, unarmed, falling (k 0–1 through the `fall` frames) and then
  * in his variant of the `dead` pose (k 1); null if he is no soldier. crew: a team weapon's slots (crewSlots), so he
  * lies at his gun; unit is the squad as it was when he fell.
