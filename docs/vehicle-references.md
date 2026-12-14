@@ -41,6 +41,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle, driver and gunner aboard | 2.40 × 1.73 × 1.00 m, track 1.18 m | the user's 1:10 drawing (side, top, front, rear), model photos and crew references | ☐ |
 | Carro Armato M13/40 (Phase 3, doctrine) | `m13_40_ak`, `m13_40_command_ak` (same tank) | turreted tank | 4.915 × 2.28 × 2.37 m | the user's 4-view blueprint and the vector-templates 1:50 drawing | ☐ |
+| Carro Armato P26/40 (Phase 3, doctrine) | `p26_40_ak` | turreted tank | 5.80 (over the gun) × 2.80 × 2.50 m | the user's 4-view blueprint, the War'tist side view (scale bar) and the user's model render | ☐ |
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -58,6 +59,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Sd.Kfz. 9 | user's 9/1 drawings (Trumpeter guide, side drawing) | 9/1 crane, measured on the drawings |
 | R75 with sidecar | BMW r75 Motorcycle_no_sidecar (cross-check only) | the user's 1:10 drawing and model photos (2026-12-14) |
 | M13/40 | Carro Armato M14-41 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint and vector-templates 1:50 drawing (2026-12-14) |
+| P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -253,6 +255,24 @@ road wheels on the tail and the tow pintle. Turret on a raised ring (centre x 0.
 mantlet with the 47/32 (muzzle 2.08 m ahead of centre), coaxial MG and sight, two periscopes and the roof hatches. Left
 off: the whip aerial (not in the published height), rivets, the turret AA mount (not on the drawing). Mesh 4.88 × 2.30 ×
 2.37 m (−0.6 %, +0.9 %, 0 %). Status: approved by the user (2026-12-14).
+
+**Carro Armato P26/40** (Phase 3, doctrine) — published 5.80 × 2.80 × 2.50 m, 26 t, Ansaldo 75/34, one or two Breda 38
+(coaxial and an optional anti-aircraft gun; no hull MG) (en.wikipedia "P26/40 tank"). The War'tist side view's scale bar
+(123.5 px/m) gives 5.77 m over the gun and 5.47 m over the tracks, so the published length is over the gun. Blueprint: the
+user's 4-view line drawing scaled to that length (76.2 px/m); its width then measures 2.72 m against the published 2.80 m,
+so the tracks and guards are set 4 cm further out on each side and everything else follows the drawing; the turret roof is
+at 2.32 m and the hatch loop at 2.47 m. Checked on the War'tist side view (a pre-production tank: its turret differs
+slightly) and on the user's model render. Running gear: drive sprocket ahead (18 teeth), idler with five spoke openings
+behind, eight twin road wheels a side (0.34 m) on four rockers in two bogies under leaf springs, three return rollers hidden
+behind the skirts; a 0.40 m link track. Hull ±0.90 m between the tracks, belly 0.38 m; the guard plates over the tracks
+(±1.39 m) with the long side skirts hanging over the return run, their panel joints and two stowage rails; the
+superstructure (±1.0 m, sides leaning in) with the front plate sloped back, the driver's visor and the radio operator's
+plate, four spare-track frames with cross bars on each side, running back into the engine deck that falls to the tail,
+with the radiator grille and the rear grille; silencers on the rear guards; tow hooks, the transmission hatch and the head
+lamps ahead; the spare road wheel on the tail plate and the tow pintle. Turret on its ring (centre x 0.3): faceted, sides
+and rear leaning in, the rounded mantlet with its two lobes, the 75/34 (muzzle 3.02 m ahead of centre), coaxial MG, pistol
+ports, two periscope hoods and the roof hatch with its loop. Left off: the aerial and the anti-aircraft MG (not in the
+published height), rivets. Mesh 5.84 × 2.81 × 2.47 m (+0.7 %, +0.5 %, −1.0 %). Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

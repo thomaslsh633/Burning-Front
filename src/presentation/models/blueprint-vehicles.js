@@ -1172,9 +1172,112 @@ function buildM13(P) {
   return M;
 }
 
+/** Carro Armato P26/40: 5.80 (over the gun) × 2.80 × 2.50 m (en.wikipedia "P26/40 tank"; the War'tist drawing's scale bar
+ *  gives 5.77 m over the gun, 5.47 m over the tracks). Positions measured on the user's 4-view blueprint at that length
+ *  (76.2 px/m; its width comes out 2.72 m, so the tracks and guards are set 4 cm further out to the published 2.80 m),
+ *  checked on the War'tist side view and the user's model render: drive sprocket ahead, idler behind, eight twin road
+ *  wheels a side in two leaf-sprung bogies, the return run hidden behind the long side skirts with their stowage rails;
+ *  the superstructure with the sloped front plate, the driver's visor and the spare-track frames on its sides, running
+ *  back into the sloped engine deck with its grilles; the silencers on the rear guards, the spare road wheel on the tail;
+ *  the turret with the 75/34 in its rounded mantlet, the roof hatch with its loop and two periscopes. No hull MG (the
+ *  P40 had none); the aerial and the anti-aircraft MG are left off (not in the published height). */
+function buildP26(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  const links = M.mat([104, 106, 102], { spec: 0.25, noise: 0.6 });
+  // ---- running gear: a 0.40 m link track round the sprocket, idler, rollers and road wheels
+  const yc = 1.18, tw = 0.4, R = 0.17, rz = 0.268;
+  const road = [1.66, 1.11, 0.78, 0.22, -0.27, -0.8, -1.15, -1.7];
+  const sprocket = { x: 2.3, z: 0.8, r: 0.33 }, idler = { x: -2.37, z: 0.63, r: 0.27 };
+  const topRun = x => idler.z + idler.r + ((x - idler.x) * (sprocket.z + sprocket.r - idler.z - idler.r)) / (sprocket.x - idler.x);
+  const rollers = [1.4, 0.0, -1.3].map(x => ({ x, z: topRun(x) - 0.12, r: 0.12 }));
+  const tyreRing = (x, y, z, r0, r1, wd, f) => lathe(M, 'y', [x, y, z], [[-wd / 2 * f, r0], [-wd / 2 * f, r1], [wd / 2 * f, r1], [wd / 2 * f, r0]], 20, K.tyre);
+  for (const f of [1, -1]) {
+    const y = f * yc;
+    linkTrack(M, [sprocket, idler, ...rollers, ...road.map(x => ({ x, z: rz, r: R }))], y, tw, 0.07, 0.14, links);
+    for (const x of road) for (const o of [0.1, -0.1]) { tyreRing(x, y + o, rz, 0.125, R, 0.13, f); disc(M, K, x, y + o, rz, 0.125, 0.125, f, 6, 0.02); }   // twin road wheels
+    for (const r of rollers) { tyreRing(r.x, y, r.z, 0.09, r.r, 0.16, f); disc(M, K, r.x, y, r.z, 0.09, 0.15, f, 5, 0.02); }                              // return rollers
+    disc(M, K, sprocket.x, y, sprocket.z, 0.3, 0.2, f, 10, 0.06);                                                       // drive sprocket and its 18 teeth
+    for (let k = 0; k < 18; k++) { const t = (k * 2 * Math.PI) / 18, Q = (r, w, yy) => [sprocket.x + Math.cos(t) * r - Math.sin(t) * w, yy, sprocket.z + Math.sin(t) * r + Math.cos(t) * w];
+      M.hex8([Q(0.28, -0.035, y - 0.07), Q(0.35, -0.014, y - 0.07), Q(0.35, 0.014, y - 0.07), Q(0.28, 0.035, y - 0.07), Q(0.28, -0.035, y + 0.07), Q(0.35, -0.014, y + 0.07), Q(0.35, 0.014, y + 0.07), Q(0.28, 0.035, y + 0.07)], hull); }
+    disc(M, K, idler.x, y, idler.z, 0.25, 0.2, f, 0, 0.05);                                                              // idler with its five spoke openings
+    for (let k = 0; k < 5; k++) { const t = (k * 2 * Math.PI) / 5 + 0.3, cx = idler.x + Math.cos(t) * 0.15, cz = idler.z + Math.sin(t) * 0.15;
+      M.box(cx - 0.045, cx + 0.045, f > 0 ? y + 0.125 : y - 0.13, f > 0 ? y + 0.13 : y - 0.125, cz - 0.045, cz + 0.045, dark); }
+    for (const i of [0, 4]) {                                                                                           // bogies
+      const c = (road[i + 1] + road[i + 2]) / 2;
+      M.hex8([[c - 0.34, f * 0.9, 0.4], [c + 0.34, f * 0.9, 0.4], [c + 0.18, f * 0.9, 0.66], [c - 0.18, f * 0.9, 0.66], [c - 0.34, f * (yc + 0.02), 0.4], [c + 0.34, f * (yc + 0.02), 0.4], [c + 0.18, f * (yc + 0.02), 0.66], [c - 0.18, f * (yc + 0.02), 0.66]], hull);
+      for (let k = 0; k < 6; k++) { const h = 0.5 - k * 0.065; M.box(c - h, c + h, y - 0.08, y + 0.08, 0.6 + k * 0.026, 0.624 + k * 0.026, dark); }   // leaf spring
+      for (const [w0, w1, s] of [[road[i], road[i + 1], 1], [road[i + 2], road[i + 3], -1]]) {
+        const mid = (w0 + w1) / 2, yo = y + f * 0.19;
+        M.hex8([[w0, yo - 0.012, rz - 0.045], [w1, yo - 0.012, rz - 0.045], [w1, yo - 0.012, rz + 0.045], [w0, yo - 0.012, rz + 0.045], [w0, yo + 0.012, rz - 0.045], [w1, yo + 0.012, rz - 0.045], [w1, yo + 0.012, rz + 0.045], [w0, yo + 0.012, rz + 0.045]], hull);   // rocker
+        lathe(M, 'y', [mid, yo, rz + 0.07], [[-0.015 * f, 0], [-0.015 * f, 0.06], [0.015 * f, 0.06], [0.015 * f, 0]], 10, hull);                              // its pivot
+        v5Rod(M, [mid, yo, rz + 0.07], [c + s * 0.47, y + f * 0.06, 0.6], 0.03, dark, 6);                                                               // shackle up to the spring end
+      }
+    }
+  }
+  // ---- hull between the tracks (±0.90, belly 0.38 m): the nose plates, the deck at 1.30, the tail plate
+  loft(M, [[2.74, [[0.86, 0.95], [0.86, 1.2]]], [2.6, [[0.9, 0.58], [0.9, 1.25]]], [2.25, [[0.9, 0.38], [0.9, 1.3]]], [-2.45, [[0.9, 0.38], [0.9, 1.3]]],
+    [-2.72, [[0.9, 0.55], [0.9, 1.3]]]], hull);
+  // track guards: the plate over each track and the long side skirt hanging off its outer edge over the return run
+  const gt = x => (x > 2.41 ? 1.29 - (x - 2.41) * 0.33 : 1.29 - ((2.41 - x) * 0.2) / 5.12), gb = x => (x > 2.34 ? 0.89 + (x - 2.34) * 0.81 : 0.89 - ((2.34 - x) * 0.19) / 4.89);
+  const gx = [2.71, 2.41, 1.0, -0.6, -2.0, -2.71];
+  const top = gx.map(x => [x, gt(x)]);
+  sides(M, [...top, ...[...top].reverse().map(([x, z]) => [x, z - 0.025])], 0.9, 1.39, hull);
+  sides(M, [...top, ...[-2.71, -1.0, 0.5, 2.0].map(x => [x, gb(x)]), [2.34, 0.89]], 1.36, 1.39, hull);
+  for (const x of [1.95, 0.6, -0.45, -1.55]) for (const f of [1, -1]) M.box(x - 0.02, x + 0.02, f > 0 ? 1.39 : -1.4, f > 0 ? 1.4 : -1.39, gb(x) + 0.03, gt(x) - 0.02, dark);   // skirt panel joints
+  for (const z of [0.03, 0.17]) for (const f of [1, -1]) v5Rod(M, [2.2, f * 1.398, gt(2.2) - z - 0.08], [-2.55, f * 1.398, gt(-2.55) - z - 0.08], 0.01, dark, 5);   // stowage rails
+  // superstructure and engine deck: sides leaning in, the front plate sloped back, the deck falling to the tail
+  loft(M, [[1.71, [[1.0, 1.3], [1.0, 1.32]]], [1.34, [[1.0, 1.3], [0.92, 1.72]]], [-0.57, [[1.0, 1.3], [0.92, 1.72]]], [-2.6, [[1.0, 1.3], [0.92, 1.45]]],
+    [-2.72, [[1.0, 1.3], [0.92, 1.31]]]], hull);
+  const fx = z => 1.71 - ((z - 1.3) * 0.37) / 0.42, fp = (y, z, d) => [fx(z) + d * 0.75, y, z + d * 0.66];
+  const onFront = (y0, y1, z0, z1, d0, d1, m) => M.hex8([fp(y0, z0, d0), fp(y1, z0, d0), fp(y1, z1, d0), fp(y0, z1, d0), fp(y0, z0, d1), fp(y1, z0, d1), fp(y1, z1, d1), fp(y0, z1, d1)], m);
+  onFront(0.2, 0.66, 1.36, 1.6, 0, 0.05, hull); onFront(0.28, 0.58, 1.46, 1.5, 0.05, 0.06, dark);                    // driver's visor and slit
+  onFront(-0.66, -0.2, 1.36, 1.56, 0, 0.02, hull);                                                                    // the radio operator's plate
+  // spare-track frames on the superstructure sides: four a side, each with its cross bars
+  const sy = z => 1.0 - ((z - 1.3) * 0.08) / 0.42;
+  for (const f of [1, -1]) for (const [a, b] of [[0.9, 1.23], [0.24, 0.57], [-0.11, 0.18], [-0.48, -0.22]]) {
+    const P3 = (x, z) => [x, f * (sy(z) + 0.03), z];
+    for (const [p, q] of [[[a, 1.36], [b, 1.36]], [[a, 1.66], [b, 1.66]], [[a, 1.36], [a, 1.66]], [[b, 1.36], [b, 1.66]], [[a, 1.38], [b, 1.64]], [[b, 1.38], [a, 1.64]]]) v5Rod(M, P3(...p), P3(...q), 0.012, dark, 5);
+  }
+  // front: tow hooks, the transmission hatch, head lamps on the guards
+  for (const f of [1, -1]) { lathe(M, 'x', [2.66, f * 0.67, 0.9], [[0, 0], [0, 0.05], [0.12, 0.05], [0.12, 0]], 8, dark); lamp(M, K, 2.2, f * 1.25, gt(2.2) + 0.1, 0.08); }
+  M.box(1.92, 2.3, 0.22, 0.6, 1.3, 1.315, hull); M.box(2.0, 2.06, 0.36, 0.46, 1.315, 1.33, dark);
+  // engine deck: the radiator grille between the angled plates, the rear grille, filler cap; silencers on the rear guards
+  const dz = x => 1.72 - ((-0.57 - x) * 0.27) / 2.03, onDeck = (x0, x1, y0, y1, h, m) => M.hex8([[x0, y0, dz(x0)], [x1, y0, dz(x1)], [x1, y1, dz(x1)], [x0, y1, dz(x0)], [x0, y0, dz(x0) + h], [x1, y0, dz(x1) + h], [x1, y1, dz(x1) + h], [x0, y1, dz(x0) + h]], m);
+  onDeck(-1.85, -0.8, -0.5, 0.5, 0.012, dark); onDeck(-2.38, -1.9, -0.86, 0.86, 0.012, dark);
+  for (let k = 0; k < 12; k++) { const y = -0.46 + k * 0.084; onDeck(-1.83, -0.82, y - 0.012, y + 0.012, 0.035, hull); }
+  for (let k = 0; k < 9; k++) { const x = -1.93 - k * 0.05; onDeck(x - 0.012, x + 0.012, -0.84, 0.84, 0.035, hull); }
+  for (const f of [1, -1]) {
+    lathe(M, 'x', [-1.8, f * 1.12, gt(-1.45) + 0.12], [[0, 0], [0, 0.1], [0.7, 0.1], [0.7, 0]], 14, dark);
+    for (const x of [-1.7, -1.25]) M.box(x, x + 0.04, f * 1.08, f * 1.16, gt(x), gt(x) + 0.12, hull);
+  }
+  // tail: the spare road wheel, tow pintle, the louvred plate under the deck edge
+  lathe(M, 'x', [-2.8, -0.28, 1.12], [[0, 0.13], [0, R], [0.1, R], [0.1, 0.13]], 20, K.tyre);
+  lathe(M, 'x', [-2.8, -0.28, 1.12], [[0, 0], [0, 0.13], [-0.01, 0.1], [-0.02, 0.03], [-0.02, 0]], 16, hull);
+  M.box(-2.76, -2.66, -0.88, 0.88, 1.3, 1.33, dark);
+  M.box(-2.78, -2.72, -0.1, 0.1, 0.6, 0.72, dark); v5Rod(M, [-2.78, 0, 0.66], [-2.82, 0, 0.66], 0.03, dark, 6);
+  // ---- turret (ring centre x 0.3): faceted, its sides and rear leaning in; the rounded mantlet with the 75/34
+  lathe(M, 'z', [0.3, 0, 1.7], [[0, 0], [0, 0.85], [0.04, 0.85], [0.04, 0]], 28, hull);
+  M.grp = 1;
+  const lo = [[1.3, 0.55], [0.95, 0.92], [0.2, 0.95], [-0.45, 0.8], [-0.72, 0.45]];
+  const hi = [[1.14, 0.45], [0.85, 0.63], [0.2, 0.65], [-0.25, 0.55], [-0.36, 0.3]];
+  const mix = k => plan(lo.map(([x, y], i) => [x + (hi[i][0] - x) * k, y + (hi[i][1] - y) * k]));
+  v5Stack(M, [[1.72, mix(0)], [2.28, mix(0.93)], [2.32, mix(1)]], hull);
+  lathe(M, 'y', [1.18, 0, 2.0], [[-0.42, 0], [-0.42, 0.22], [0.42, 0.22], [0.42, 0]], 18, hull);                     // mantlet
+  barrel(M, [1.4, 0, 2.01], [[0.45, 0.085], [1.1, 0.058], [0.07, 0.068]], K.gun);                                   // 75/34
+  barrel(M, [1.36, 0.27, 1.97], [[0.12, 0.022]], K.gun, 8);                                                           // coaxial Breda 38
+  for (const y of [0.21, -0.21]) lathe(M, 'z', [1.3, y, 1.82], [[0, 0], [0, 0.075], [0.36, 0.075], [0.36, 0]], 12, hull);   // the mantlet's two lobes
+  for (const f of [1, -1]) lathe(M, 'y', [0.15, f * 0.83, 1.95], [[0, 0], [0, 0.05], [0.035 * f, 0.045], [0.035 * f, 0]], 10, dark);   // pistol ports
+  for (const [x, y] of [[0.9, -0.46], [0.9, 0.39]]) M.box(x - 0.08, x + 0.08, y - 0.07, y + 0.07, 2.3, 2.4, hull);  // periscope hoods
+  M.box(0.32, 0.8, -0.28, 0.28, 2.32, 2.35, hull); M.box(0.3, 0.82, -0.3, 0.3, 2.315, 2.33, dark);                   // roof hatch
+  for (const f of [1, -1]) v5Rod(M, [0.57, f * 0.08, 2.35], [0.57, f * 0.08, 2.46], 0.015, dark, 5);
+  v5Rod(M, [0.57, -0.08, 2.46], [0.57, 0.08, 2.46], 0.015, dark, 5);                                                   // its loop
+  M.grp = 0;
+  return M;
+}
+
 export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
-  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13,
+  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, p26_40: buildP26,
 };
