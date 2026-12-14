@@ -33,6 +33,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Archer (Phase 3, doctrine) | `archer_africa_uk` | open-top SPG on the Valentine | 6.68 (over the gun) × 2.76 × 2.25 m | the user's 4-view drawing and reference render (3d_blender_ref GB44_Archer_Custom_guns) | ☐ |
 | Churchill IV (Phase 3, doctrine) | `churchill_africa_uk` | heavy infantry tank, 6-pdr turret | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III) | ☐ |
 | Churchill AVRE (Phase 3, doctrine) | `churchill_avre_africa_uk` | the Churchill IV with the Petard | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III AVRE) | ☐ |
+| Centaur IV (A27L, Phase 3, doctrine) | `centaur_africa_uk` | cruiser tank, 95 mm howitzer | 6.35 × 2.91 × 2.49 m | the user's two 4-view drawings, a Cromwell IV sheet, an IBG render and model photos | ✓ |
 
 ## Afrikakorps
 
@@ -85,6 +86,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Churchill AVRE | Churchill MK.III AVRE (all views and part metrics, 2026-12-14) | |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Flakpanzer IV Wirbelwind | flakpanzer-iv-wirbelwind (all views and part metrics, 2026-12-14) | |
+| Centaur IV | | the user's line and colour 4-view drawings (the colour plate with a 3 m bar), a Cromwell IV marking sheet, an IBG kit render and built-model photos (2026-12-14) |
 | HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
@@ -204,6 +206,30 @@ trough 0.78 m long and 0.37 m across on the axis 2.35 m up, from x 1.63 to the m
 (±0.39/0.33 m, 2.2–2.6 m) with the spigot block behind, a lower bracket, the side lever and two stays; at the
 Churchill's axis scales the trough is 0.67 × 0.30 m, as published. Mesh 7.45 × 3.25 × 2.50 m (+0.1 %, 0, +0.4 %).
 Status: approved by the user (2026-12-14).
+
+**Cruiser Tank Mk VIII Centaur IV (A27L, 95 mm close support)** (Phase 3, doctrine) — published 6.35 × 2.91 × 2.49 m
+(dday-overlord.com "Mk IV Centaur"; wwiitanks.co.uk "Cruiser Mk VIII (Centaur IV)" gives 6.40 × 2.92 × 2.49 m;
+en.wikipedia "Cromwell tank" gives 6.35 × 2.908 × 2.49 m for the outwardly identical Cromwell). No reference render: the
+user's line 4-view drawing measured at the published length (77 px/m), checked on the colour plate (its 3 m bar gives 6.27 m
+long), the Cromwell IV sheet, the IBG render and the built-model photos for shapes. Both drawings give 2.33–2.35 m over the
+turret periscope, so the mesh is scaled ×1.06 in height to the published 2.49 m (figures below before that scale). Running
+gear: five dual Christie road wheels a side (0.76 m, pairs 0.32 m wide, 0.93 m apart, the track's top run resting on
+them), the 0.46 m idler ahead, the sprocket behind; the 0.36 m track at ±1.25 m (2.49 m tread, front view). Hull: the lower
+hull ±1.04 m between the tracks (belly 0.42 m, nose plate at x 2.97 m with tow hooks and the towing bar, rear plate at
+−2.92 m with the box, lamps and shackles); over the tracks, out to ±1.45 m, a narrow lip (1.10–1.17 m, riveted) from
+x −1.07 to 1.40 m with the riveted hull side set back under it, the guard tops at 1.17 m, the front and rear guards
+deepening as wedges to their ends (front to 0.78 m at x 2.64 m and on to the nose at 3.19 m; rear to 0.87 m at −2.53 m
+and on to the tip at −3.17 m, after the colour plate), their joint straps; the louvred bins
+on the guards (1.17–1.31 m) ahead of and behind the tools (shovel, crowbar); the superstructure ±0.94 m to 1.47 m, its
+upright driver's plate at x 2.20 m with the visor and the Besa ball mount, the driver's hatch and periscopes, the rear
+sloping down over the rear plate; the engine deck with the access frame, the rear hatches with hinges, the fillers and the
+louvred grille. Turret: six faces in plan (front ±0.70 m at x 1.46 m, widest ±0.88 m at 0.27 m, rear ±0.58 m at −0.51 m)
+from 1.47 to 2.04 m, the roof rising to 2.17 m at x 0.25 m; bolts on every face, the pistol ports; the external mantlet box
+with the sight, the 95 mm howitzer (axis 1.74 m) with its muzzle counterweight (x 2.13–2.48 m); the commander's twin-flap
+hatch, the loader's hatch, the vent, the periscope (2.33 m), lifting eyes. The IBG render has no front guards; the drawings
+do, so they are drawn. Left off: aerials, the tow cable, the turret's smoke bomb thrower. Mesh 6.36 × 2.92 × 2.49 m
+(+0.2 %, +0.5 %, −0.2 %). The user's review (2026-12-14, the colour plate): the side skirts redrawn as the lip and
+the two wedge guards. Status: approved by the user (2026-12-14).
 
 **CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,
 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the

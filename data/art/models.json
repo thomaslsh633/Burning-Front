@@ -994,6 +994,15 @@
       "size": [7.44, 3.25, 2.49],
       "squads": ["churchill_avre_africa_uk"]
     },
+    "centaur": {
+      "class": "vehicle",
+      "name": "Centaur IV (A27L, 95 mm close support)",
+      "source": "Published 6.35 × 2.91 × 2.49 m (dday-overlord.com, Mk IV Centaur; wwiitanks.co.uk, Cruiser Mk VIII (Centaur IV): 6.40 × 2.92 × 2.49 m; en.wikipedia, Cromwell tank: 6.35 × 2.908 × 2.49 m for the outwardly identical Cromwell); hull, Christie running gear, guards, bins, turret, mantlet and the 95 mm howitzer with its muzzle counterweight measured on the user's two 4-view drawings (line drawing at the published length, 77 px/m; the colour plate's 3 m bar gives 6.27 m long) with the user's Cromwell IV sheet and model photos (IBG render, built model) for shapes; the drawings give 2.33–2.35 m over the turret periscope, so the height is scaled ×1.06 to the published 2.49 m; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "centaur",
+      "pivot": [0.48, 0, 1.56],
+      "size": [6.35, 2.91, 2.49],
+      "squads": ["centaur_africa_uk"]
+    },
     "cmp_15cwt": {
       "class": "vehicle",
       "name": "CMP 15cwt truck, No. 13 cab",
