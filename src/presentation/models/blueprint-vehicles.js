@@ -482,6 +482,83 @@ function buildArcher(P) {
   return M;
 }
 
+/** Churchill IV (A22) infantry tank: 7.44 × 3.25 × 2.49 m (en.wikipedia "Churchill tank"), the 6-pdr turret. Drawn on
+ *  the user's reference render (3d_blender_ref Churchill MK.III: side, top, front views and part metrics) in its own
+ *  frame, then scaled to the published size: length over the track horns (its 8.64 m → 7.44 m), width over the air
+ *  intakes (4.09 → 3.25 m, which brings its track to 0.59 m, the published 22 in), height to the cupola (3.00 →
+ *  2.49 m). The tracks wrap the panniers: eleven small road wheels a side under the side plates, the idler and sprocket
+ *  high at the horns; the track guards over the top run running out to the horn caps; the side escape doors and the air
+ *  intakes; the plated guard tops; the driver's plate with the hull Besa and the visor over a lower nose; the welded
+ *  hexagonal turret (the user's Churchill III/IV drawing) with its bustle, mantlet,
+ *  6-pdr and coaxial Besa, the commander's cupola. Left off: the rear jettison fuel tank and its pipe (not part of the
+ *  published length), aerials, tools. */
+function buildChurchill(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  // running gear (reference frame: x forward, the render's metres): eleven 0.445 m road wheels, the end ones raised,
+  // idler ahead and sprocket behind, 0.46 m, 1.32 m up
+  const road = [2.605, 2.033, 1.461, 0.888, 0.316, -0.256, -0.828, -1.4, -1.973];
+  const idler = { x: 3.942, z: 1.321, r: 0.4645 }, sprocket = { x: -3.289, z: 1.321, r: 0.4645 }, ends = [{ x: 3.359, z: 0.473, r: 0.215 }, { x: -2.702, z: 0.531, r: 0.215 }];
+  tracks(M, K, { yc: 1.368, w: 0.748, thick: 0.08, pitch: 0.24, road, R: 0.2225, rz: 0.302, rw: 0.5, sprocket, idler,
+    run: [idler, sprocket, ...ends, ...road.map(x => ({ x, z: 0.302, r: 0.2225 }))] });
+  for (const f of [1, -1]) for (const { x, z, r } of ends) v5RoadWheel(M, x, f * 1.368, z, r, 0.5, f, K.tyre, K.wheel, dark);
+  // hull between the tracks: the lower nose ahead, the driver's plate, the roof, the lower engine deck to the tail
+  const h = (zb, zt) => [[0.97, zb], [0.97, zt], [0, zt]];
+  loft(M, [[3.7, h(0.62, 1.36)], [3.62, h(0.53, 1.38)], [2.96, h(0.53, 1.5)], [2.95, h(0.53, 1.82)], [2.85, h(0.53, 1.97)],
+    [-1.6, h(0.53, 1.97)], [-1.8, h(0.53, 1.82)], [-3.85, h(0.53, 1.82)], [-3.96, h(0.7, 1.7)]], hull);
+  // panniers: the side plate between the runs (its lower lip), the recessed band under the guard, the track guard over
+  // the top run out to the horn caps
+  sides(M, [[3.55, 1.52], [3.75, 1.3], [3.55, 0.95], [3.0, 0.62], [-2.75, 0.62], [-2.95, 0.95], [-2.9, 1.52]], 0.97, 1.76, hull);
+  sides(M, [[3.6, 1.75], [3.6, 1.52], [-3.0, 1.52], [-3.0, 1.75]], 0.97, 1.7, hull);
+  slot(M, -2.7, 2.95, 0.7, 0.81, 1.77, hull, 0.015);
+  sides(M, [[4.69, 1.55], [4.55, 1.8], [4.3, 1.95], [4.0, 2.02], [2.7, 2.0], [-2.98, 2.0], [-3.55, 1.95], [-3.8, 1.82], [-3.96, 1.6], [-3.96, 1.4],
+    [-3.85, 1.33], [-3.5, 1.33], [-3.2, 1.55], [-3.0, 1.75], [3.0, 1.75], [3.5, 1.55], [3.9, 1.44], [4.4, 1.25], [4.6, 1.31]], 0.97, 1.81, hull);
+  // the guard tops: a row of overlapping rectangular plates along the straight run (the drawing's top view)
+  for (const f of [1, -1]) for (let k = 0; k < 15; k++) {
+    const x0 = 2.7 - k * 0.379, x1 = x0 - 0.379, [a, b] = f > 0 ? [1.0, 1.78] : [-1.78, -1.0];
+    M.hex8([[x1, a, 2.0], [x0, a, 2.0], [x0, a, 2.005], [x1, a, 2.04], [x1, b, 2.0], [x0, b, 2.0], [x0, b, 2.005], [x1, b, 2.04]], hull);
+    M.box(x1 - 0.012, x1 + 0.012, a + 0.02, b - 0.02, 2.0, 2.043, dark);                                            // the seam
+  }
+  for (const f of [1, -1]) {
+    // air intake on the pannier; the round escape door with its hinge straps
+    const [o, i] = [f * 2.047, f * 1.76], c = (y, z0, z1) => [[-2.172, y, z0], [-0.384, y, z0], [-0.384, y, z1], [-2.172, y, z1]];
+    M.hex8(f > 0 ? [...c(i, 1.13, 1.9), ...c(o, 1.2, 1.62)] : [...c(o, 1.2, 1.62), ...c(i, 1.13, 1.9)], hull);
+    lathe(M, 'y', [1.713, f * 1.76, 1.2], [[0, 0], [0, 0.36], [0.05 * f, 0.36], [0.06 * f, 0.33], [0.06 * f, 0]], 16, hull);
+    for (const z of [1.15, 1.38]) M.box(1.95, 2.3, f > 0 ? 1.76 : -1.8, f > 0 ? 1.8 : -1.76, z, z + 0.06, hull);
+  }
+  // driver's plate: the hull Besa in its ball (left), the visor and its hinge bars (right); roof hatches and periscopes;
+  // the engine deck doors
+  lathe(M, 'x', [2.95, 0.348, 1.53], [[0, 0], [0, 0.148], [0.08, 0.13], [0.12, 0.08], [0.13, 0]], 12, hull);
+  barrel(M, [3.06, 0.348, 1.53], [[0.2, 0.022]], K.gun, 8);
+  lathe(M, 'x', [2.95, -0.48, 1.62], [[0, 0], [0, 0.24], [0.04, 0.22], [0.04, 0]], 14, hull);
+  for (const z of [1.52, 1.68]) M.box(2.95, 2.99, -0.8, -0.55, z, z + 0.05, hull);
+  M.box(1.66, 2.32, 0.02, 0.7, 1.97, 2.0, hull); M.box(1.66, 2.32, -0.77, -0.09, 1.97, 2.0, hull); M.box(1.985, 1.99, -0.77, 0.7, 2.0, 2.005, dark);
+  for (const y of [-0.68, 0.04, 0.6]) lathe(M, 'z', [2.5, y, 1.97], [[0, 0], [0, 0.09], [0.12, 0.09], [0.12, 0]], 8, hull);
+  for (const f of [1, -1]) M.box(-3.7, -2.63, f > 0 ? 0.44 : -0.89, f > 0 ? 0.89 : -0.44, 1.82, 1.87, hull);
+  M.box(-3.7, -2.63, -0.01, 0.01, 1.82, 1.875, dark);
+  // ---- turret (ring centre x 0.33): welded, an uneven hexagon in plan (the drawing's top view at the render's size): the
+  // wide front face, the sides spreading to their widest (the cupola's side further back), two rear plates closing to a
+  // narrow rear face; upright walls, the roof edge chamfered and rounded down to the front face; the bustle box, the mantlet with the 6-pdr and the coaxial Besa, the roof hatches and periscopes
+  M.grp = 1;
+  lathe(M, 'z', [0.33, 0, 1.97], [[0, 0], [0, 0.95], [0.13, 0.95], [0.13, 0]], 24, hull);
+  const hex = (d, df) => [[1.6 - df, 0.96 - d], [-0.35, 1.17 - d], [-0.93 + d, 0.51 - d / 2], [-0.93 + d, -0.51 + d / 2], [0.17, -1.14 + d], [1.6 - df, -0.96 + d]];
+  v5Stack(M, [[2.1, hex(0, 0)], [2.68, hex(0, 0)], [2.79, hex(0.05, 0.15)], [2.86, hex(0.12, 0.45)]], hull);
+  M.box(-1.486, -0.9, -0.48, 0.45, 2.13, 2.787, hull);
+  M.box(1.244, 1.7, -0.2, 0.35, 2.08, 2.59, hull);
+  barrel(M, [1.7, -0.065, 2.369], [[1.8, 0.055], [0.15, 0.07], [0.2, 0.1]], K.gun);
+  barrel(M, [1.7, 0.141, 2.408], [[0.22, 0.022]], K.gun, 8);
+  M.box(-0.074, 0.41, -0.92, -0.29, 2.856, 2.876, hull); M.box(-0.39, 0.09, -0.846, -0.217, 2.856, 2.88, hull);
+  for (const y of [-0.54, 0.61]) lathe(M, 'z', [0.64, y, 2.86], [[0, 0], [0, 0.07], [0.06, 0.07], [0.06, 0]], 8, hull);
+  lathe(M, 'z', [0.75, 0.04, 2.86], [[0, 0], [0, 0.12], [0.03, 0.12], [0.03, 0]], 10, hull);
+  M.grp = 0;
+  stretch(M, 0.861, 0.794, 0.83);                                                                                   // to the published size
+  // the commander's cupola, drawn at the final size so it stays round (centre x 0.03, y 0.35, on the roof at 2.37 m)
+  M.grp = 1;
+  lathe(M, 'z', [0.034, 0.355, 2.36], [[0, 0], [0, 0.41], [0.07, 0.41], [0.08, 0.36], [0.1, 0.34], [0.1, 0]], 12, hull);
+  M.box(-0.19, 0.25, 0.23, 0.35, 2.46, 2.48, hull); M.box(-0.19, 0.25, 0.37, 0.49, 2.46, 2.48, hull);
+  M.grp = 0;
+  return M;
+}
+
 /** CMP (Canadian Military Pattern) 15cwt 4×4 with the No. 13 cab: 4.32 × 2.13 × 2.29 m, wheelbase 2.54 m (CMP data,
  *  Gregg, Canadian Military Pattern Vehicles); no reference model: the published drawings: the short bonnet, the
  *  reverse-sloped windscreen, the GS body. kind: gs (canvas tilt; also the Pheasant's tractor and the repair and supply
@@ -1656,7 +1733,7 @@ function buildL6(P, flame = false) {
 }
 
 export const BLUEPRINT_VEHICLES = {
-  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher,
+  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),

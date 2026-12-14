@@ -974,6 +974,15 @@
       "size": [6.68, 2.76, 2.25],
       "squads": ["archer_africa_uk"]
     },
+    "churchill": {
+      "class": "vehicle",
+      "name": "Churchill IV (A22) infantry tank",
+      "source": "Published data 7.44 × 3.25 × 2.49 m (en.wikipedia, Churchill tank); drawn on the user's reference render (3d_blender_ref Churchill MK.III: side, top, front views and part metrics) in its own frame and scaled to the published size by axis (length over the track horns 8.64 → 7.44 m, width over the air intakes 4.09 → 3.25 m, which gives the published 22 in track, height to the cupola 3.00 → 2.49 m); the welded hexagonal turret and the plated guard tops from the user's Churchill III/IV drawing; the rear jettison fuel tank left off; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "churchill",
+      "pivot": [0.28, 0, 1.74],
+      "size": [7.44, 3.25, 2.49],
+      "squads": ["churchill_africa_uk"]
+    },
     "cmp_15cwt": {
       "class": "vehicle",
       "name": "CMP 15cwt truck, No. 13 cab",

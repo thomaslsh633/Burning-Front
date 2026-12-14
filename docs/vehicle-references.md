@@ -31,6 +31,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | 17-pounder "Pheasant" gun towed by the CMP 15cwt Cab 13 (user) | `pheasant_halftrack_africa_uk` | truck (the CMP above) + towed gun | the Pheasant carriage: 17-pdr barrel on a 25-pdr carriage (the existing `g17pdr` team weapon is the standard split-trail carriage); towing hitch height ? | 17-pdr Pheasant drawing or kit plan; photos of the gun; CoH3 data: a towing tractor that deploys the gun as an emplacement | ☐ |
 | Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | Phase 3 (doctrine), listed here because it shares the truck template | 4-view; LRDG photos (stowage, guns) | ☐ |
 | Archer (Phase 3, doctrine) | `archer_africa_uk` | open-top SPG on the Valentine | 6.68 (over the gun) × 2.76 × 2.25 m | the user's 4-view drawing and reference render (3d_blender_ref GB44_Archer_Custom_guns) | ☐ |
+| Churchill IV (Phase 3, doctrine) | `churchill_africa_uk` | heavy infantry tank, 6-pdr turret | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III) | ☐ |
 
 ## Afrikakorps
 
@@ -72,6 +73,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
 | L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
 | Archer | GB44_Archer_Custom_guns (all views and part metrics, 2026-12-14) | the user's 4-view drawing (2026-12-14) |
+| Churchill IV | Churchill MK.III (all views and part metrics, 2026-12-14) | the user's Churchill III/IV/V drawing (side, top, front, rear), a Mk III render and an in-game shot (2026-12-14) |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
@@ -158,6 +160,29 @@ the gap over the engine filled with the raised deck. Third review (2026-12-14): 
 the Valentine's bogie brackets, arms, stub axles and return rollers (in the shared chassis, so the Bishop has them too,
 mostly under its guards); the boxes on the track covers cut to the render's size. Left off: the aerials, crew, tools. Mesh 6.68 × 2.78 × 2.27 m (0, +0.7 %, +1.0 %). Status: approved by
 the user (2026-12-14).
+
+**Churchill IV (A22)** (Phase 3, doctrine) — published 7.44 × 3.25 × 2.49 m (24 ft 5 in × 10 ft 8 in × 8 ft 2 in;
+en.wikipedia "Churchill tank"; dday-overlord.com gives 7.65 × 3.25 × 2.45 m for the Mk IV). CoH3's Churchill IV carries
+the 6-pdr (its main gun's penetration 180/125/110). The user's reference render (3d_blender_ref Churchill MK.III, read
+here, nothing copied; its metrics file is headed "crusader_mk3" again) at 87.2 px/m is larger than the tank and not to
+one scale: over the track horns 8.64 m, over the air intakes 4.09 m, to the cupola 3.00 m. Drawn in the render's frame
+and scaled by axis to the published size: length × 0.861, width × 0.794 (over the intakes; this brings the render's
+0.75 m track to 0.59 m, the published 22 in), height × 0.83. Running gear (render metres): eleven 0.445 m road wheels a
+side at 0.302 m, the end ones 0.43 m and raised, idler ahead and sprocket behind (0.93 m, 1.32 m up), track 0.75 m at
+±1.37 m. Hull between the tracks ±0.97 m: the lower nose to x 3.70 (top 1.36–1.5 m), the driver's plate at x 2.95 with
+the hull Besa (left) and the visor (right), the roof at 1.97 m with the two front hatches and three periscopes, the engine
+deck at 1.82 m from x −1.8 with its doors. Panniers: the side plate ±1.76 m (0.62–1.52 m) with its lip, the recessed band
+under the guard, the track guard over the top run (±0.97–1.81 m, top 2.0 m) running out to the horn caps (nose x 4.69 m,
+tail −3.96 m), its straight top covered with fifteen overlapping rectangular plates (0.38 m, dark seams); the round escape doors (x 1.71 m) with their hinge straps; the air intakes (x −0.38 … −2.17 m, out to
+±2.05 m). Turret on a ring at x 0.33 m: welded, an uneven hexagon in plan from the user's Churchill III/IV drawing (top view) at
+the render's size: the front face ±0.96 m at x 1.60 m, the sides spreading to −1.14 m at x 0.17 m and (the cupola's
+side) +1.17 m at x −0.35 m, two rear plates closing to the rear face ±0.51 m at x −0.93 m; upright walls 2.1–2.86 m,
+the roof edge chamfered and rounded down to the front face; the bustle box; the mantlet with the 6-pdr (axis 2.37 m, muzzle at x 3.85 m)
+and the coaxial Besa; the roof hatches and periscopes; the commander's cupola (drawn at the final size so it stays
+round). Left off: the rear jettison fuel tank and its pipe (outside the published length), aerials, tools. Mesh 7.45 ×
+3.25 × 2.50 m (+0.1 %, 0, +0.4 %). The user's review (2026-12-14, with the Churchill III/IV/V drawing, a 3D-print
+render of the Mk III and an in-game shot): the plated guard tops added, the turret made the welded uneven hexagon.
+Status: approved by the user (2026-12-14).
 
 **CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,
 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the
