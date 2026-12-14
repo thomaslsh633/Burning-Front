@@ -55,6 +55,12 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sturmtiger (Phase 3, doctrine) | `sturmtiger_ger` | assault mortar (casemate) | 6.28 × 3.57 × 2.85 m | the user's two 4-view blueprints, rear and front model renders | ☐ |
 | Flakpanzer IV Wirbelwind (replaces the v214 port) | `wirbelwind_ger` | open nine-sided turret on the Panzer IV | 5.92 × 2.90 × 2.76 m | reference render (3d_blender_ref Flakpanzer IV Wirbelwind) | ✓ |
 
+## US
+
+| Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
+| --- | --- | --- | --- | --- | --- |
+| HMC M8 Scott, late production (replaces the v214 port) | `scott_us` | open turret on the M5 light tank | 4.98 × 2.32 × 2.72 m (with sand shields, over the AA MG) | reference render (3d_blender_ref AEF_M8_A1_HMC_ Scott), the user's 1:35 late-production drawing | ✓ |
+
 ## Sources used for Phase 2 (2026-12-12)
 
 The user supplied orthographic reference renders (`thomaslsh633/3d_blender_ref`, kept outside this repository) and asked
@@ -79,6 +85,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Churchill AVRE | Churchill MK.III AVRE (all views and part metrics, 2026-12-14) | |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Flakpanzer IV Wirbelwind | flakpanzer-iv-wirbelwind (all views and part metrics, 2026-12-14) | |
+| HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -437,6 +444,33 @@ gunner's seat and sight with its reflex-sight frame, the loaders' seats and the 
 rivets, the jerrycan racks. Mesh 5.92 × 2.90 × 2.78 m (0, −0.1 %, +0.7 %). The user's review (2026-12-14, with a
 Wirbelwind drawing and a model photo): the guards raised over the track, the hull detailed with sloped and tapered parts
 in place of plain blocks. Status: approved by the user (2026-12-14).
+
+**75 mm Howitzer Motor Carriage M8 (Scott), late production** — published 4.98 × 2.32 × 2.72 m with the sand shields, over
+the AA MG (en.wikipedia "Howitzer Motor Carriage M8"; afvdatabase.com gives the same, with a 1.87 m tread and a 1.38 m turret
+ring), on the M5 light tank chassis. Replaces the v214 `m8hmc` port. The user's reference render (3d_blender_ref
+AEF_M8_A1_HMC_ Scott, read here, nothing copied) has no sand shields: measured at the 4.46 m shield-less length (12.5
+units/m), its tread is 1.74 m, so the mesh is scaled ×1.056 in width to the published tread. The late-production parts
+come from the user's 1:35 drawing: the front and side sand shields, the .50 cal M2 on its ring mount at the turret rear,
+the rear box, the bogie wheel spacing and the upright grousers on the turret sides; the turret plan, the mantlet and the
+rear hull from its top, front and rear views. Running gear: two VVSS bogies
+a side (0.49 m wheels 0.67 m apart; tapered brackets, volute springs, arms), three return rollers on brackets, the 0.66 m
+sprocket ahead and the spoked 0.73 m trailing idler on its arm behind; the 0.30 m track at ±0.87 m. Hull: the lower hull
+±0.71 m with the rounded final-drive nose, tow eyes and pintle; the upper hull over the tracks (±1.07 m from 1.09 m), its
+nose deck rising to the steep glacis with the driver's and assistant's hatches, the cheeks angled in at the front to x 0.85 m; the
+periscopes with guards, the head lamps with brush guards; the engine housing raised behind the turret (a ramp from
+x −0.28 m, the deck at 1.79 m from −0.5 to −1.54 m, the rear plate sloping to 1.49 m at −1.94 m, then upright) with its
+ventilator caps, grille strip, fuel fillers and hand rails; the rear box (±0.56 m, 1.25–1.80 m, out to −2.45 m) over the
+slope with two grilles on its back; grilles on the lower rear plate. The sand shields one cover a side: from the nose over
+the sprocket (to x 2.50 m), along the side at 0.94–1.23 m, and down over the idler to 0.68 m at x −2.04 m, the top plates
+curving over the sprocket and closing over the idler. Turret: open, a horseshoe in plan (±0.88 m at the foot, ±0.74 m at
+the 2.31 m rim, the rear face ±0.65 m at x −0.82 m), the sides rounding forward to a nose at the howitzer's axis (1.97 m);
+behind x −0.26 m the bustle's foot steps up to 1.88 m, clear of the raised engine housing. The howitzer: a curved shield
+±0.46 m wide across the turret's front on the trunnion axis, the flared sleeve, the barrel (muzzle x 1.84 m); inside, the
+cradle and breech, recoil cylinders, two seats, the ready rack on the bustle's floor; the M2 on its ring mount over the
+bustle, the pintle on the ring's rear (barrel aft, top 2.68 m). Left off: rivets on the turret, the radio, crew stowage.
+Mesh 4.98 × 2.35 × 2.71 m (0, +1.2 %, −0.5 %). The user's review (2026-12-14, the drawing marked up): the turret's rear
+raised clear of a raised rear hull, the mantlet and barrel redrawn, the side covers one piece, the rear as drawn.
+Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

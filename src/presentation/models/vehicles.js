@@ -851,49 +851,6 @@ function v5M5Chassis(M, P, G) {
   }
   return { hull, dark, gun, glass, steel, grille, L, HW, DZ };
 }
-function buildM8HMC(paint) {
-  const P = paint, M = new Mesh();
-  const K = v5M5Chassis(M, P, { FZ: 1.20, DZ: 1.61, EZ: 1.76, XF: 2.27, ZN: .98, XB: 2.21, ZB: 1.10, XG: 1.65, ZG: 1.21, XT: 1.06, XE0: -.65, XFF: .83, glacisHatches: true, HX: 1.85,
-    S1: [1.90, .59], S2: [-1.64, .44], WX: [1.43, .71, .07, -.63], WZ: .29, RX: [.89, -.03, -.81], RZ: .87 });
-  const { hull, dark, gun, glass, steel, L, DZ } = K, inner = M.mat([88, 94, 62], { spec: .03, noise: .8 }), canvas = M.mat([112, 108, 80], { spec: .03, noise: 1.2 });
-  // ---- open-topped turret: rounded rectangle in plan (X .89 → -.85, ±.87), walls leaning in slightly ----
-  const TZ0 = DZ + .02, TZ1 = 2.21, n = 48;
-  const rr = (x0, x1, w, rf, rb, d) => { const pts = []; const arc = (cx, cy, r, a0, a1) => { for (let k = 0; k <= 6; k++) { const a = a0 + (a1 - a0) * k / 6; pts.push([cx + (r - d) * Math.cos(a), cy + (r - d) * Math.sin(a)]); } };
-    arc(x0 - rf, -w + rf, rf, 0, -Math.PI / 2); arc(x1 + rb, -w + rb, rb, -Math.PI / 2, -Math.PI); arc(x1 + rb, w - rb, rb, Math.PI, Math.PI / 2); arc(x0 - rf, w - rf, rf, Math.PI / 2, 0); return v5Hull2(pts); };
-  const cx = .02, ring = (ol, d) => Array.from({ length: n }, (_, k) => { const a = k * 2 * Math.PI / n, r = v5Ray(ol.map(([x, y]) => [x - cx, y]), a) - d; return [cx + r * Math.cos(a), r * Math.sin(a)]; });
-  const OB = rr(.89, -.85, .87, .36, .46, 0), OT = rr(.85, -.82, .83, .34, .44, 0);
-  v5LoftZ(M, ring(OB, 0), ring(OT, 0), TZ0, TZ1, hull, false);
-  v5LoftZ(M, ring(OT, .025), ring(OB, .03), TZ1, TZ0 + .12, inner, false);
-  { const A = ring(OT, 0), B = ring(OT, .025); for (let i = 0; i < n; i++) { const j = (i + 1) % n; M.quad([A[i][0], A[i][1], TZ1], [A[j][0], A[j][1], TZ1], [B[j][0], B[j][1], TZ1], [B[i][0], B[i][1], TZ1], hull, [cx, 0, 0]); } }
-  { const A = ring(OT, -.012), B = ring(OT, .01); for (let i = 0; i < n; i++) { const j = (i + 1) % n;                 // rolled top lip
-    M.hex8([[A[i][0], A[i][1], TZ1 - .07], [A[j][0], A[j][1], TZ1 - .07], [B[j][0], B[j][1], TZ1 - .07], [B[i][0], B[i][1], TZ1 - .07], [A[i][0], A[i][1], TZ1 + .005], [A[j][0], A[j][1], TZ1 + .005], [B[j][0], B[j][1], TZ1 + .005], [B[i][0], B[i][1], TZ1 + .005]], hull); } }
-  M.prismXY(ring(OB, .04), TZ0 + .10, TZ0 + .12, inner);
-  L('z', [.02, 0, DZ - .01], [[0, 0], [0, .80], [.04, .80], [.04, 0]], 32, dark);
-  for (const sy of [-1, 1]) { for (let k = 0; k < 5; k++) L('x', [-.65 + k * .22, sy * .66, TZ0 + .465], [[0, 0], [0, .045], [.18, .045], [.18, 0]], 10, gun); M.box(-.70, .40, sy > 0 ? .55 : -.78, sy > 0 ? .78 : -.55, TZ0 + .12, TZ0 + .42, dark); }   // ammunition racks
-  M.box(-.62, -.30, -.25, .10, TZ0 + .12, TZ0 + .55, canvas);
-  // ---- 75 mm howitzer: horseshoe mantlet, cradle, barrel with muzzle ring; breech inside ----
-  extrudeXZ(M, [[.69, 1.65], [1.06, 1.62], [1.22, 1.82], [1.27, 2.00], [1.21, 2.20], [1.06, 2.31], [.69, 2.30]], -.30, .30, hull);
-  for (const sy of [-1, 1]) extrudeXZ(M, [[.80, 1.70], [1.10, 1.70], [1.20, 1.90], [1.12, 2.18], [.80, 2.22]], sy > 0 ? .30 : -.34, sy > 0 ? .34 : -.30, hull);   // side cheeks of the shield
-  const GZ = 1.95;
-  L('x', [1.20, 0, GZ], [[0, 0], [0, .11], [.06, .10], [.06, .09], [.46, .085], [.46, .10], [.59, .10], [.59, 0]], 18, gun);
-  L('x', [1.10, 0, GZ - .16], [[0, 0], [0, .05], [.22, .05], [.22, 0]], 12, gun);
-  M.box(-.05, .70, -.14, .14, GZ - .14, GZ + .12, gun); L('x', [-.25, 0, GZ], [[0, 0], [0, .13], [.25, .13], [.25, 0]], 14, gun);   // cradle + breech
-  M.box(.40, .60, .32, .40, GZ + .10, GZ + .22, dark); M.box(.44, .56, .13, .33, GZ + .10, GZ + .14, dark); M.box(.59, .61, .33, .39, GZ + .13, GZ + .19, glass);                      // sight
-  // ---- .50 cal M2HB on the rear ring mount, trained forward ----
-  { const rx = -.38, ry = -.09, rz = TZ1 + .03, r = .37;
-    L('z', [rx, ry, rz - .03], [[0, r - .03], [0, r], [.04, r], [.04, r - .03]], 32, dark);
-    v5Rod(M, [rx - r + .02, ry, rz], [rx + r - .02, ry, rz], .03, dark, 4); v5Rod(M, [rx, ry - r + .02, rz], [rx, ry + r - .02, rz], .025, dark, 4);   // carriage beams across the ring
-    v5Rod(M, [rx, ry - r, rz - .01], [rx, -.80, TZ1 - .01], .03, dark, 4); v5Rod(M, [rx - r, ry, rz - .01], [-.81, ry, TZ1 - .01], .03, dark, 4);   // brackets to the right and rear walls
-    v5Rod(M, [rx - r * .7, ry - r * .7, rz - .01], [-.74, -.62, TZ1 - .01], .03, dark, 4);
-    v5Rod(M, [rx + r * .7, ry + r * .7, rz - .02], [rx + r * .7, ry + r * .7, TZ0 + .12], .035, dark, 6);           // support post down to the turret floor
-    const px = -.10, pz = 2.46;
-    M.box(px - .03, px + .03, ry - .03, ry + .03, rz, pz - .05, dark);
-    M.box(px - .48, px + .20, ry - .06, ry + .06, pz - .07, pz + .06, gun); M.box(px - .52, px - .44, ry - .05, ry + .05, pz - .04, pz + .04, dark);
-    L('x', [px + .20, ry, pz], [[0, 0], [0, .03], [.30, .03], [.30, .02], [.92, .018], [.94, .026], [.98, .026], [.98, 0]], 10, gun);
-    M.box(px - .20, px - .05, ry + .06, ry + .20, pz - .14, pz + .0, dark); }
-  L('z', [-.80, -.52, TZ1 - .10], [[0, 0], [0, .04], [.05, .04], [.05, .025], [.10, .025], [.10, 0]], 10, dark);              // antenna base
-  return M;
-}
 
 function v5Hex(zb, bb, zw, w, zr, r) { return [[-bb, zb], [-w, zw], [-r, zr], [r, zr], [w, zw], [bb, zb]]; }
 function buildM8Grey(paint) {
@@ -3410,7 +3367,7 @@ function buildM5(paint) {
 /** The ported builders by `builder` id (data/art/models.json), as v214 keyed them. */
 export const VEHICLES = {
   m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
-  m3amb: buildM3Amb, m18: buildM18, m8hmc: buildM8HMC, m8grey: buildM8Grey, m7: buildM7,
+  m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
   tiger: buildTiger2, panther: buildPanther2, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
   stug3g: buildStuG3G, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, bergepanther: buildBergepanther,
   sdkfz251: buildSdKfz251, stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
