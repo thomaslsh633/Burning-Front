@@ -15,7 +15,7 @@
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - vehicles from blueprints (`blueprint-vehicles.js`, D7-3 Phase 2): models with no v214 builder, from published data and
   measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, CMP 15cwt
-  (truck, ambulance, quad AA), Sd.Kfz. 250 (/1, /3, /7, /9), 7, 7/1, 9, 254, R75 with sidecar, Carro Armato M13/40, P26/40, L6/40 (and the flame L6/40 Lf); `BLUEPRINT_VEHICLES` by
+  (truck, ambulance, quad AA), Sd.Kfz. 250 (/1, /3, /7, /9), 7, 7/1, 9, 254, R75 with sidecar, Carro Armato M13/40, the Semovente 75/18 on its chassis, P26/40, L6/40 (and the flame L6/40 Lf); `BLUEPRINT_VEHICLES` by
   `builder` id, drawn by the same `vehicle()` as Phase 1; a small kit (loft, tracks, axle with mudguards, open tub) on vehicles.js's helpers
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm

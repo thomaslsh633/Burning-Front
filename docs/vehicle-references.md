@@ -41,6 +41,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle, driver and gunner aboard | 2.40 × 1.73 × 1.00 m, track 1.18 m | the user's 1:10 drawing (side, top, front, rear), model photos and crew references | ☐ |
 | Carro Armato M13/40 (Phase 3, doctrine) | `m13_40_ak`, `m13_40_command_ak` (same tank) | turreted tank | 4.915 × 2.28 × 2.37 m | the user's 4-view blueprint and the vector-templates 1:50 drawing | ☐ |
+| Semovente da 75/18 (Phase 3, doctrine) | `semovente_75_18_ak` | assault gun (casemate) | 4.915 × 2.28 × 1.85 m | the M13/40 chassis; the user's 4-view blueprint, side profile, Hum2D views and model renders | ☐ |
 | Carro Armato P26/40 (Phase 3, doctrine) | `p26_40_ak` | turreted tank | 5.80 (over the gun) × 2.80 × 2.50 m | the user's 4-view blueprint, the War'tist side view (scale bar) and the user's model render | ☐ |
 | Carro Armato L6/40 and L6/40 Lf (Phase 3, doctrine) | `l6_40_ak`, `l6_40_flame_ak` | turreted light tank | 3.78 × 1.92 × 2.03 m | the user's reference render (3d_blender_ref L6_40) and two 4-view blueprints; no drawing of the flame projector | ☐ |
 
@@ -60,6 +61,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Sd.Kfz. 9 | user's 9/1 drawings (Trumpeter guide, side drawing) | 9/1 crane, measured on the drawings |
 | R75 with sidecar | BMW r75 Motorcycle_no_sidecar (cross-check only) | the user's 1:10 drawing and model photos (2026-12-14) |
 | M13/40 | Carro Armato M14-41 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint and vector-templates 1:50 drawing (2026-12-14) |
+| Semovente 75/18 | Carro Armato M14-41 (the chassis; the M13/40's numbers used) | the user's 4-view blueprint, side profile, Hum2D views, Rubicon box art and two model renders (2026-12-14) |
 | P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
 | L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
@@ -275,6 +277,20 @@ lamps ahead; the spare road wheel on the tail plate and the tow pintle. Turret o
 and rear leaning in, the rounded mantlet with its two lobes, the 75/34 (muzzle 3.02 m ahead of centre), coaxial MG, pistol
 ports, two periscope hoods and the roof hatch with its loop. Left off: the aerial and the anti-aircraft MG (not in the
 published height), rivets. Mesh 5.84 × 2.81 × 2.47 m (+0.7 %, +0.5 %, −1.0 %). Status: approved by the user (2026-12-14).
+
+**Semovente da 75/18** (Phase 3, doctrine) — published 4.915 × 2.28 × 1.85 m, 13.1 t, crew of three, the 75 mm obice
+da 75/18 mod. 34 (18 calibres), an 8 mm Breda 38 (en.wikipedia "Semovente da 75/18"); built on the M13/40, M14/41 and
+M15/42 chassis: the M.41 is drawn. The chassis is the M13/40 model's (one shared function: running gear, hull, guards,
+front and engine decks, silencers); the published 4.915 m is over the tracks, as on the M13/40. Casemate: the user's 4-view
+blueprint scaled to the chassis' tracks (66.5 px/m; its width comes out 2.26 m, its height 1.80 m), checked on the user's
+side profile, the Hum2D views (scale bar: 5.0 m over the tracks) and the model renders: out over the tracks to ±0.96 m from
+the front deck (x 1.18 m) to the engine deck (−0.52 m), the front plate leaning back, the upper side edges cut in to the
+roof (1.80 m front, 1.74 m rear); the 75/18 in its round ball mount 0.09 m right of centre (axis 1.53 m), the muzzle at
+2.04 m; the driver's visor on the left, a periscope at the front right, the roof doors and hinges, head lamps on the front
+corners, a jerrycan on each side, the spare road wheel on the tail. Left off: the aerial and the roof machine gun (not in
+the published height), rivets. Mesh 4.88 × 2.30 × 1.86 m (−0.6 %, +0.9 %, +0.5 %). The user's review: the track's top run showed through the
+guards (on the M13/40 too): the shared guards now fall less to the tail (4.5 cm/m), their underside clearing the track's
+grousers by 1.4 cm or more. Status: approved by the user (2026-12-14).
 
 **Carro Armato L6/40 and L6/40 Lf** (Phase 3, doctrine) — published 3.78 × 1.92 × 2.03 m, 6.8 t, crew of two, 20 mm
 Breda 35 and coaxial 8 mm Breda 38; the Lf "main gun was replaced by a flamethrower with 200 litres of fuel" (en.wikipedia

@@ -1050,15 +1050,11 @@ function buildR75(P) {
 /** The builders by `builder` id (data/art/models.json). */
 // ---- Italian ----
 
-/** Carro Armato M13/40: 4.915 × 2.28 × 2.37 m (en.wikipedia "M13/40 tank"; height over the turret periscopes). Positions
- *  measured on the user's 4-view blueprint at that length (226 px/m) and checked on the vector-templates 1:50 drawing:
- *  drive sprocket ahead, idler behind, eight twin road wheels in two leaf-sprung bogies a side, three return rollers; the
- *  riveted box hull with its track guards sloping down to the rear, the superstructure with the sloped front plate (driver's
- *  visor on the left, the twin Breda 38 ball mount on the right) and side doors; the engine deck with its two hatches, raised
- *  centre housing, radiator grilles and the two spare road wheels on the tail; the riveted turret with the 47/32 in its
- *  round mantlet, two periscopes and the roof hatches. The whip aerial is left off (it is not in the published height). */
-function buildM13(P) {
-  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+/** The M13/40 chassis, shared by the tank and the Semovente 75/18 (built on it): the running gear, the hull between the
+ *  tracks, the track guards, the front deck with its hatches and tow cable, the engine deck with its grilles and tools,
+ *  the silencers and boxes on the rear guards, the tow pintle. Returns the guards' height along x. */
+function m13Chassis(M, K) {
+  const hull = K.hull, dark = K.dark;
   const links = M.mat([104, 106, 102], { spec: 0.25, noise: 0.6 });
   // ---- running gear: link track (0.28 m, 0.13 m pitch) round the sprocket, idler, rollers and road wheels
   const yc = 0.99, tw = 0.28, rz = 0.238, R = 0.15;
@@ -1095,21 +1091,12 @@ function buildM13(P) {
   loft(M, [[2.37, [[0.74, 0.8], [0.74, 1.08]]], [2.31, [[0.8, 0.64], [0.8, 1.15]]], [2.05, [[0.8, 0.415], [0.8, 1.15]]], [-0.5, [[0.8, 0.415], [0.8, 1.15]]],
     [-0.52, [[0.8, 0.415], [0.8, 1.31]]], [-1.94, [[0.8, 0.415], [0.8, 1.31]]], [-2.03, [[0.8, 0.52], [0.8, 1.08]]]], hull);
   // track guards: a plate over each track from the nose to the tail, following the track down to the rear, its outer lip
-  const gz = x => (x > 1.96 ? 1.16 - (x - 1.96) * 0.18 : 1.16 - (1.96 - x) * 0.0645);
+  // their underside clears the track top (its grousers over the return rollers) by 1.4 cm or more along the whole run
+  const gz = x => (x > 1.96 ? 1.17 - (x - 1.96) * 0.18 : 1.17 - (1.96 - x) * 0.045);
   const gx = [2.3, 2.22, 2.1, 1.96, 0.5, -1.0, -2.2, -2.34];
   const top = gx.map(x => [x, gz(x)]);
   sides(M, [...top, ...[...top].reverse().map(([x, z]) => [x, z - 0.025])], 0.8, 1.14, hull);
   sides(M, [...top, ...[...top].reverse().map(([x, z]) => [x, z - 0.09])], 1.115, 1.14, hull);
-  // superstructure: sloped front plate, vertical sides, roof at 1.62 m; its rounded top front edge
-  const fx = z => 1.4 - ((z - 1.15) * 0.3) / 0.47;
-  v5Stack(M, [[1.15, plan([[1.4, 0.5], [1.4, 0.8], [-0.52, 0.8]])], [1.57, plan([[fx(1.57), 0.5], [fx(1.57) - 0.05, 0.8], [-0.52, 0.8]])],
-    [1.62, plan([[1.07, 0.47], [1.02, 0.77], [-0.52, 0.8]])]], hull);
-  const fp = (y, z, d) => [fx(z) + d * 0.83, y, z + d * 0.55];                                                     // a point d m proud of the front plate
-  const onFront = (y0, y1, z0, z1, d0, d1, m) => M.hex8([fp(y0, z0, d0), fp(y1, z0, d0), fp(y1, z1, d0), fp(y0, z1, d0), fp(y0, z0, d1), fp(y1, z0, d1), fp(y1, z1, d1), fp(y0, z1, d1)], m);
-  onFront(0.14, 0.68, 1.31, 1.53, 0, 0.05, hull); onFront(0.24, 0.58, 1.4, 1.44, 0.05, 0.06, dark);                 // driver's visor and its slit
-  const bm = fp(-0.52, 1.36, 0.04);
-  lathe(M, 'x', [bm[0] - 0.12, -0.52, 1.36], [[0, 0], [0, 0.14], [0.1, 0.14], [0.16, 0.1], [0.19, 0]], 14, hull);   // twin Breda 38 ball mount
-  for (const y of [-0.47, -0.57]) { v5Rod(M, [bm[0], y, 1.37], [bm[0] + 0.22, y, 1.37], 0.03, dark, 8); v5Rod(M, [bm[0] + 0.22, y, 1.37], [1.79, y, 1.37], 0.014, K.gun, 6); }
   // front deck: the two transmission hatches, tow hooks and the tow cable looped across the nose plate
   for (const f of [1, -1]) {
     M.box(1.62, 2.2, f > 0 ? 0.18 : -0.76, f > 0 ? 0.66 : -0.27, 1.15, 1.165, hull); M.box(1.7, 1.76, f > 0 ? 0.36 : -0.58, f > 0 ? 0.48 : -0.46, 1.165, 1.18, dark);
@@ -1117,18 +1104,6 @@ function buildM13(P) {
   }
   const cab = Array.from({ length: 17 }, (_, k) => { const t = (k * 2 * Math.PI) / 16; return [2.36, 0.6 * Math.cos(t), 0.86 + 0.07 * Math.sin(t) * (Math.cos(t) > 0 ? 1 : 0.7)]; });
   for (let k = 0; k < 16; k++) v5Rod(M, cab[k], cab[k + 1], 0.016, dark, 5);
-  // head lamps on stalks off the guards
-  for (const f of [1, -1]) { v5Rod(M, [1.1, f * 1.0, gz(1.1)], [1.1, f * 1.0, 1.37], 0.02, dark, 6); lamp(M, K, 1.04, f * 1.0, 1.43, 0.075); }
-  // side doors with their hinges and handle, the stirrup step under each
-  for (const f of [1, -1]) {
-    const yo = f * 0.8;
-    M.box(-0.17, 0.58, f > 0 ? yo : yo - 0.025, f > 0 ? yo + 0.025 : yo, 1.19, 1.59, hull);
-    M.box(-0.19, 0.6, f > 0 ? yo - 0.002 : yo - 0.008, f > 0 ? yo + 0.008 : yo + 0.002, 1.17, 1.61, dark);
-    for (const z of [1.26, 1.52]) M.box(0.5, 0.62, f > 0 ? yo : yo - 0.04, f > 0 ? yo + 0.04 : yo, z - 0.03, z + 0.03, dark);
-    v5Rod(M, [-0.1, yo + f * 0.035, 1.32], [-0.1, yo + f * 0.035, 1.46], 0.012, dark, 5);
-    for (const x of [0.12, 0.32]) v5Rod(M, [x, yo + f * 0.25, gz(x)], [x, yo + f * 0.25, 0.9], 0.015, dark, 5);
-    v5Rod(M, [0.12, yo + f * 0.25, 0.9], [0.32, yo + f * 0.25, 0.9], 0.015, dark, 5);
-  }
   // engine deck: the two hatches either side of the raised centre housing, the radiator grilles behind, the filler cap
   M.prismXY(plan([[-0.57, 0.31], [-1.53, 0.18]]), 1.31, 1.5, hull);
   for (const f of [1, -1]) {
@@ -1146,13 +1121,48 @@ function buildM13(P) {
     for (const x of [-1.6, -1.0]) { lathe(M, 'x', [x, f * 0.97, 1.2], [[0, 0], [0, 0.13], [0.05, 0.13], [0.05, 0]], 14, hull); M.box(x, x + 0.05, f * 0.93, f * 1.01, gz(x), 1.1, hull); }
     M.box(-0.9, -0.56, f > 0 ? 0.84 : -1.1, f > 0 ? 1.1 : -0.84, gz(-0.56), 1.22, hull);
   }
+  M.box(-2.12, -2.02, -0.1, 0.1, 0.55, 0.68, dark); v5Rod(M, [-2.12, 0, 0.61], [-2.2, 0, 0.61], 0.03, dark, 6);
+  return gz;
+}
+
+/** Carro Armato M13/40: 4.915 × 2.28 × 2.37 m (en.wikipedia "M13/40 tank"; height over the turret periscopes). Positions
+ *  measured on the user's 4-view blueprint at that length (226 px/m) and checked on the vector-templates 1:50 drawing:
+ *  drive sprocket ahead, idler behind, eight twin road wheels in two leaf-sprung bogies a side, three return rollers; the
+ *  riveted box hull with its track guards sloping down to the rear, the superstructure with the sloped front plate (driver's
+ *  visor on the left, the twin Breda 38 ball mount on the right) and side doors; the engine deck with its two hatches, raised
+ *  centre housing, radiator grilles and the two spare road wheels on the tail; the riveted turret with the 47/32 in its
+ *  round mantlet, two periscopes and the roof hatches. The whip aerial is left off (it is not in the published height). */
+function buildM13(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  const gz = m13Chassis(M, K);
+  // superstructure: sloped front plate, vertical sides, roof at 1.62 m; its rounded top front edge
+  const fx = z => 1.4 - ((z - 1.15) * 0.3) / 0.47;
+  v5Stack(M, [[1.15, plan([[1.4, 0.5], [1.4, 0.8], [-0.52, 0.8]])], [1.57, plan([[fx(1.57), 0.5], [fx(1.57) - 0.05, 0.8], [-0.52, 0.8]])],
+    [1.62, plan([[1.07, 0.47], [1.02, 0.77], [-0.52, 0.8]])]], hull);
+  const fp = (y, z, d) => [fx(z) + d * 0.83, y, z + d * 0.55];                                                     // a point d m proud of the front plate
+  const onFront = (y0, y1, z0, z1, d0, d1, m) => M.hex8([fp(y0, z0, d0), fp(y1, z0, d0), fp(y1, z1, d0), fp(y0, z1, d0), fp(y0, z0, d1), fp(y1, z0, d1), fp(y1, z1, d1), fp(y0, z1, d1)], m);
+  onFront(0.14, 0.68, 1.31, 1.53, 0, 0.05, hull); onFront(0.24, 0.58, 1.4, 1.44, 0.05, 0.06, dark);                 // driver's visor and its slit
+  const bm = fp(-0.52, 1.36, 0.04);
+  lathe(M, 'x', [bm[0] - 0.12, -0.52, 1.36], [[0, 0], [0, 0.14], [0.1, 0.14], [0.16, 0.1], [0.19, 0]], 14, hull);   // twin Breda 38 ball mount
+  for (const y of [-0.47, -0.57]) { v5Rod(M, [bm[0], y, 1.37], [bm[0] + 0.22, y, 1.37], 0.03, dark, 8); v5Rod(M, [bm[0] + 0.22, y, 1.37], [1.79, y, 1.37], 0.014, K.gun, 6); }
+  // head lamps on stalks off the guards
+  for (const f of [1, -1]) { v5Rod(M, [1.1, f * 1.0, gz(1.1)], [1.1, f * 1.0, 1.37], 0.02, dark, 6); lamp(M, K, 1.04, f * 1.0, 1.43, 0.075); }
+  // side doors with their hinges and handle, the stirrup step under each
+  for (const f of [1, -1]) {
+    const yo = f * 0.8;
+    M.box(-0.17, 0.58, f > 0 ? yo : yo - 0.025, f > 0 ? yo + 0.025 : yo, 1.19, 1.59, hull);
+    M.box(-0.19, 0.6, f > 0 ? yo - 0.002 : yo - 0.008, f > 0 ? yo + 0.008 : yo + 0.002, 1.17, 1.61, dark);
+    for (const z of [1.26, 1.52]) M.box(0.5, 0.62, f > 0 ? yo : yo - 0.04, f > 0 ? yo + 0.04 : yo, z - 0.03, z + 0.03, dark);
+    v5Rod(M, [-0.1, yo + f * 0.035, 1.32], [-0.1, yo + f * 0.035, 1.46], 0.012, dark, 5);
+    for (const x of [0.12, 0.32]) v5Rod(M, [x, yo + f * 0.25, gz(x)], [x, yo + f * 0.25, 0.9], 0.015, dark, 5);
+    v5Rod(M, [0.12, yo + f * 0.25, 0.9], [0.32, yo + f * 0.25, 0.9], 0.015, dark, 5);
+  }
   // tail: the two spare road wheels on the sloped plate, the tow pintle
   for (const f of [1, -1]) {
     lathe(M, 'x', [-2.12, f * 0.5, 1.05], [[0, 0.11], [0, 0.15], [0.09, 0.15], [0.09, 0.11]], 20, K.tyre);
     lathe(M, 'x', [-2.12, f * 0.5, 1.05], [[0, 0], [0, 0.11], [-0.03, 0.08], [-0.04, 0.03], [-0.04, 0]], 16, hull);
     M.box(-2.04, -1.98, f * 0.5 - 0.03, f * 0.5 + 0.03, 0.96, 1.14, dark);
   }
-  M.box(-2.12, -2.02, -0.1, 0.1, 0.55, 0.68, dark); v5Rod(M, [-2.12, 0, 0.61], [-2.2, 0, 0.61], 0.03, dark, 6);
   // ---- turret (ring centre x 0.2): riveted, its sides and rear leaning in, the round mantlet ahead with the 47/32 and coaxial MG
   lathe(M, 'z', [0.2, 0, 1.6], [[0, 0], [0, 0.72], [0.07, 0.72], [0.07, 0]], 28, hull);                            // turret ring collar
   M.grp = 1;
@@ -1169,6 +1179,42 @@ function buildM13(P) {
   M.box(0.3, 0.55, -0.15, 0.16, 2.17, 2.2, hull); M.box(-0.17, 0.14, -0.28, 0.41, 2.17, 2.195, hull);               // roof hatches
   M.box(-0.2, -0.15, -0.24, 0.37, 2.195, 2.22, dark); v5Rod(M, [0.05, -0.1, 2.21], [0.05, 0.2, 2.21], 0.012, dark, 5);
   M.grp = 0;
+  return M;
+}
+
+/** Semovente da 75/18 (M.41, on the M14/41 chassis): 4.915 × 2.28 × 1.85 m, 13.1 t, crew of three, the 75 mm obice da
+ *  75/18 mod. 34 (en.wikipedia "Semovente da 75/18"). The chassis as the M13/40's; the casemate measured on the user's
+ *  4-view blueprint scaled to the chassis' tracks (66.5 px/m) and checked on the user's side profile and model renders:
+ *  the riveted casemate out over the tracks (±0.96 m) from the front deck to the engine deck, its front plate leaning
+ *  back, the upper side edges cut in to the roof; the 75/18 in its round ball mount right of centre, the driver's visor on
+ *  the left, a periscope at the front right, the roof doors; head lamps on the front corners, a jerrycan on each side, the
+ *  spare road wheel on the tail. The aerial and the roof machine gun are left off (not in the published height). */
+function buildSemovente(P) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  m13Chassis(M, K);
+  // ---- casemate: rings front to rear of its half section [y, z] (deck, top of the side, roof edge), the front leaning back
+  const xf = z => 1.18 - ((z - 1.15) * 0.08) / 0.65, half = (hw, hs, zr, zs = 1.64) => [[hw, 1.15], [hw, zs], [hs, zr]];
+  const ring = (x, h) => [...h, ...[...h].reverse().map(([y, z]) => [-y, z])].map(([y, z]) => [x ?? xf(z), y, z]);
+  rings(M, [ring(null, half(0.9, 0.5, 1.8)), ring(1.04, half(0.96, 0.55, 1.795)), ring(-0.52, half(0.96, 0.68, 1.74))], hull);
+  const gy = -0.09, gz = 1.53;
+  lathe(M, 'x', [xf(gz) - 0.02, gy, gz], [[0, 0], [0, 0.32], [0.04, 0.32], [0.05, 0.22], [0.1, 0.2], [0.12, 0.12], [0.17, 0.1], [0.17, 0]], 20, hull);   // ball mount
+  barrel(M, [xf(gz) + 0.15, gy, gz], [[0.5, 0.06], [0.24, 0.075]], K.gun);                                                 // 75/18 and its muzzle
+  lathe(M, 'x', [2.035, gy, gz], [[0, 0], [0, 0.05], [0.01, 0.05], [0.01, 0]], 10, dark);
+  const fp = (y, z, d) => [xf(z) + d, y, z];
+  M.hex8([fp(0.14, 1.4, 0), fp(0.5, 1.4, 0), fp(0.5, 1.58, -0.01), fp(0.14, 1.58, -0.01), fp(0.14, 1.4, 0.04), fp(0.5, 1.4, 0.04), fp(0.5, 1.58, 0.03), fp(0.14, 1.58, 0.03)], hull);   // driver's visor
+  M.box(xf(1.49) + 0.035, xf(1.49) + 0.045, 0.2, 0.44, 1.47, 1.51, dark);
+  lathe(M, 'z', [0.98, -0.42, 1.79], [[0, 0], [0, 0.06], [0.04, 0.06], [0.06, 0.045], [0.07, 0]], 10, hull);              // periscope
+  for (const f of [1, -1]) {
+    M.box(-0.4, 0.85, f > 0 ? 0.03 : -0.62, f > 0 ? 0.62 : -0.03, 1.765, 1.8, hull);                                    // roof doors, raised a little
+    for (const x of [-0.2, 0.6]) M.box(x - 0.05, x + 0.05, f * 0.04 - 0.02, f * 0.04 + 0.02, 1.8, 1.825, dark);          // their hinges
+    M.box(1.02, 1.1, f * 0.96 - 0.03, f * 0.96 + 0.06, 1.44, 1.5, dark); lamp(M, K, 1.1, f * 1.01, 1.47, 0.06);          // head lamps on brackets
+    M.box(-0.32, -0.08, f > 0 ? 0.96 : -1.1, f > 0 ? 1.1 : -0.96, 1.22, 1.58, hull);                                     // jerrycan
+    M.box(-0.24, -0.16, f > 0 ? 1.1 : -1.115, f > 0 ? 1.115 : -1.1, 1.52, 1.56, dark);
+  }
+  // tail: the spare road wheel on the sloped plate
+  lathe(M, 'x', [-2.12, 0.5, 1.05], [[0, 0.11], [0, 0.15], [0.09, 0.15], [0.09, 0.11]], 20, K.tyre);
+  lathe(M, 'x', [-2.12, 0.5, 1.05], [[0, 0], [0, 0.11], [-0.03, 0.08], [-0.04, 0.03], [-0.04, 0]], 16, hull);
+  M.box(-2.04, -1.98, 0.47, 0.53, 0.96, 1.14, dark);
   return M;
 }
 
@@ -1400,5 +1446,5 @@ export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
-  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
+  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
 };

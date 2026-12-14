@@ -898,6 +898,14 @@
       "size": [4.915, 2.28, 2.37],
       "squads": ["m13_40_ak", "m13_40_command_ak"]
     },
+    "semovente_75_18": {
+      "class": "vehicle",
+      "name": "Semovente da 75/18",
+      "source": "Published data 4.915 × 2.28 × 1.85 m (en.wikipedia, Semovente da 75/18; the M.41 on the M14/41 chassis); the chassis as m13_40; the casemate measured on the user's 4-view blueprint scaled to the chassis' tracks (66.5 px/m) and checked on the user's side profile, the Hum2D views and model renders; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "semovente_75_18",
+      "size": [4.915, 2.28, 1.85],
+      "squads": ["semovente_75_18_ak"]
+    },
     "p26_40": {
       "class": "vehicle",
       "name": "Carro Armato P26/40",
