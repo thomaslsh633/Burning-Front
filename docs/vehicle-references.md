@@ -53,6 +53,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
 | --- | --- | --- | --- | --- | --- |
 | Sturmtiger (Phase 3, doctrine) | `sturmtiger_ger` | assault mortar (casemate) | 6.28 × 3.57 × 2.85 m | the user's two 4-view blueprints, rear and front model renders | ☐ |
+| Flakpanzer IV Wirbelwind (replaces the v214 port) | `wirbelwind_ger` | open nine-sided turret on the Panzer IV | 5.92 × 2.90 × 2.76 m | reference render (3d_blender_ref Flakpanzer IV Wirbelwind) | ✓ |
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -77,6 +78,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Churchill IV | Churchill MK.III (all views and part metrics, 2026-12-14) | the user's Churchill III/IV/V drawing (side, top, front, rear), a Mk III render and an in-game shot (2026-12-14) |
 | Churchill AVRE | Churchill MK.III AVRE (all views and part metrics, 2026-12-14) | |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
+| Flakpanzer IV Wirbelwind | flakpanzer-iv-wirbelwind (all views and part metrics, 2026-12-14) | |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -410,6 +412,31 @@ and the four Feifel air cleaners. Left off: the aerial, spare track links, tools
 The user's review (2026-12-14): sponson underside sloped, rear fins removed, nose and ledge lowered, tracks widened and
 wheels enlarged, the top run resting on the wheels, the mortar lowered with its collar and vents, the MG ball, head lamp and
 visor moved, the cupola flattened, the Feifel ducts and air cleaners added. Status: approved by the user (2026-12-14).
+
+**Flakpanzer IV (2 cm Flakvierling 38) Wirbelwind** — published 5.92 × 2.90 × 2.76 m (historyofwar.org "Flakpanzer IV
+Wirbelwind"; en.wikipedia "Wirbelwind" gives 5.89 × 2.88 × 2.76 m), the Panzer IV chassis with an open nine-sided turret
+and the quadruple 2 cm Flak 38. Replaces the v214 `wirbelwind` port. The user's reference render (3d_blender_ref
+flakpanzer-iv-wirbelwind, read here, nothing copied) measured at the published length (19.75 units/m); it is then 2.85 m
+wide and 2.87 m high, so the mesh is scaled by axis to the published width and height (×1.012, ×0.963). Running gear:
+eight 0.48 m road wheels a side in four leaf-spring bogie pairs (stations 0.51 m apart), four return rollers, the 0.83 m
+sprocket ahead and the 0.65 m idler behind; the 0.38 m track centred at ±1.20 m, its top run falling from the sprocket to
+the idler, wrapping the sprocket's pitch circle (0.72 m) so the top run stays under the guards. Hull ±0.93 m between the
+tracks from the belly (0.50 m) to the bow (1.31 m): the lower nose plate, the nose and the glacis with spare track links on
+a rack, the two brake hatches and the ventilator on the bow, the tow lugs; the rear plates with the silencer and its
+outlet, the auxiliary silencer and the tow coupling. The superstructure over the tracks (±1.15 m, 1.21–1.71 m), its front
+plate leaning back 10° and angled in at the corners (±0.93 m at x 1.8 m), with the driver's visor block and the
+Kugelblende ball MG; the guards at 1.21 m with rolled edges and sloped mudguards; the stowage bins along the engine bay
+with lids sloping out (the render's dark band is their face); the two spare road wheels and a box on the left, the jack,
+crowbar and shovel on the right; the head and convoy lamps, the crew hatches and roof vent, the engine deck hatches with
+louvres, the aerial. Running gear shaped after the user's drawing: trapezoid bogie housings with arched leaf springs and
+bump stops, tapered roller brackets, the spoked double idler. Turret: a nine-sided ring (front point at x 1.05 m, ±1.25 m
+wide, rear face ±0.51 m at x −1.59 m) at the 2.27 m waist, the walls leaning in to the floor (1.80 m) and to the rim
+(2.84 m), a slot in each front facet at ±0.35 m for the guns; inside, the pedestal, cradle drum and cheeks, the four guns
+in two stacked pairs (axes 2.06 and 2.36 m, muzzles at x 1.79 m) with receivers, side magazines and flash hiders, the
+gunner's seat and sight with its reflex-sight frame, the loaders' seats and the ammunition racks. Left off: Zimmerit,
+rivets, the jerrycan racks. Mesh 5.92 × 2.90 × 2.78 m (0, −0.1 %, +0.7 %). The user's review (2026-12-14, with a
+Wirbelwind drawing and a model photo): the guards raised over the track, the hull detailed with sloped and tapered parts
+in place of plain blocks. Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

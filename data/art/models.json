@@ -657,10 +657,10 @@
     "wirbelwind": {
       "class": "vehicle",
       "name": "Flakpanzer IV Wirbelwind",
-      "source": "v214 wirbelwind builder: open nine-sided turret with the 2 cm Flakvierling on the Panzer IV chassis (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "source": "Published data 5.92 × 2.90 × 2.76 m (historyofwar.org, Flakpanzer IV Wirbelwind; en.wikipedia, Wirbelwind gives 5.89 × 2.88 × 2.76 m); drawn on the user's reference render (3d_blender_ref Flakpanzer IV Wirbelwind: side, top, front views and part metrics) at the published length and scaled to the published width and height (2.85 → 2.90 m, 2.87 → 2.76 m); the Panzer IV chassis, the open nine-sided turret and the 2 cm Flakvierling 38; drawn in src/presentation/models/blueprint-vehicles.js",
       "builder": "wirbelwind",
-      "x0": 0.05,
-      "pivot": [-0.15, 0, 1.76],
+      "pivot": [-0.3, 0, 1.65],
+      "size": [5.92, 2.9, 2.76],
       "squads": ["wirbelwind_ger"]
     },
     "stug_iii_g": {
