@@ -907,6 +907,23 @@
       "size": [5.8, 2.8, 2.5],
       "squads": ["p26_40_ak"]
     },
+    "l6_40": {
+      "class": "vehicle",
+      "name": "Carro Armato L6/40",
+      "source": "Published data 3.78 × 1.92 × 2.03 m (en.wikipedia, L6/40 tank): the hull over the tracks, the width, the turret roof; running gear, hull, guards, stowage and turret measured on the user's reference renders (3d_blender_ref L6_40: all 11 views at 205.8 px/m and part metrics) and the user's two 4-view blueprints; size is the whole vehicle: over the gun 4.0 m, to the periscope 2.14 m; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "l6_40",
+      "pivot": [0.13, 0.18, 1.5],
+      "size": [4.0, 1.9, 2.14],
+      "squads": ["l6_40_ak"]
+    },
+    "l6_40_flame": {
+      "class": "vehicle",
+      "name": "Carro Armato L6/40 Lf (flame)",
+      "source": "as l6_40, the 20 mm gun replaced by a flame projector (en.wikipedia: 'the main gun was replaced by a flamethrower'; no drawing of the projector or its fuel tank: a short projector is drawn)",
+      "builder": "l6_40_flame",
+      "pivot": [0.13, 0.18, 1.5],
+      "squads": ["l6_40_flame_ak"]
+    },
     "humber_iii": {
       "class": "vehicle",
       "name": "Humber armoured car Mk III",

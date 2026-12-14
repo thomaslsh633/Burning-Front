@@ -42,6 +42,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle, driver and gunner aboard | 2.40 × 1.73 × 1.00 m, track 1.18 m | the user's 1:10 drawing (side, top, front, rear), model photos and crew references | ☐ |
 | Carro Armato M13/40 (Phase 3, doctrine) | `m13_40_ak`, `m13_40_command_ak` (same tank) | turreted tank | 4.915 × 2.28 × 2.37 m | the user's 4-view blueprint and the vector-templates 1:50 drawing | ☐ |
 | Carro Armato P26/40 (Phase 3, doctrine) | `p26_40_ak` | turreted tank | 5.80 (over the gun) × 2.80 × 2.50 m | the user's 4-view blueprint, the War'tist side view (scale bar) and the user's model render | ☐ |
+| Carro Armato L6/40 and L6/40 Lf (Phase 3, doctrine) | `l6_40_ak`, `l6_40_flame_ak` | turreted light tank | 3.78 × 1.92 × 2.03 m | the user's reference render (3d_blender_ref L6_40) and two 4-view blueprints; no drawing of the flame projector | ☐ |
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -60,6 +61,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | R75 with sidecar | BMW r75 Motorcycle_no_sidecar (cross-check only) | the user's 1:10 drawing and model photos (2026-12-14) |
 | M13/40 | Carro Armato M14-41 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint and vector-templates 1:50 drawing (2026-12-14) |
 | P26/40 | P40 (offered, not used: the user supplied blueprints instead) | the user's 4-view blueprint, War'tist drawing and model render (2026-12-14) |
+| L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -273,6 +275,27 @@ lamps ahead; the spare road wheel on the tail plate and the tow pintle. Turret o
 and rear leaning in, the rounded mantlet with its two lobes, the 75/34 (muzzle 3.02 m ahead of centre), coaxial MG, pistol
 ports, two periscope hoods and the roof hatch with its loop. Left off: the aerial and the anti-aircraft MG (not in the
 published height), rivets. Mesh 5.84 × 2.81 × 2.47 m (+0.7 %, +0.5 %, −1.0 %). Status: approved by the user (2026-12-14).
+
+**Carro Armato L6/40 and L6/40 Lf** (Phase 3, doctrine) — published 3.78 × 1.92 × 2.03 m, 6.8 t, crew of two, 20 mm
+Breda 35 and coaxial 8 mm Breda 38; the Lf "main gun was replaced by a flamethrower with 200 litres of fuel" (en.wikipedia
+"L6/40 tank"). Rebuilt (2026-12-14, the user's request) on the user's reference render (3d_blender_ref L6_40, read here,
+nothing copied): its orthographic views at 205.8 px/m (3.99 m over the gun, 3.80 m over the tracks, 1.90 m wide, the turret
+roof at 2.00 m, the periscope at 2.14 m) and its part metrics; the published length is over the tracks, the published
+height to the turret roof. The user's two 4-view blueprints agree on the layout. Running gear (part metrics): sprocket
+ahead (centre 1.54 m, 0.62 m up, 13 teeth through the track), the large idler down at the tail on the ground run, four twin
+road wheels a side (0.41 m) on two bogies, each bogie on an arched arm from a hub on the hull side, the idler on its crank,
+three return rollers; a 0.26 m plate track, its centre at ±0.756 m. Hull: ±0.585 m between the tracks, belly 0.30 m; the
+glacis from the compartment (1.00 m) to the nose (0.84 m) with its hatch, tow hooks and eye; the fighting compartment out
+over the tracks (±0.80 m, roof 1.50 m) with its front corners cut back, the lamps on them, the driver's visor and the right
+side door; the engine deck at 1.36 m with two louvred hatches; the radiator grille an arch over the tail (six facets
+across), falling to the sides and to the rear plate, its slats following it; the round fan cover under it, bevelled to a
+low cone; the guards ±0.918 m, flat to behind the compartment, then down over the idler, ending at the rear plate so the
+track's curve shows past them; on them the hand rails, the stowage boxes, the silencer (right) behind its box, the spare
+road wheel (left), the pick and shovel and the extinguisher; the aerial folded along the right. Turret: octagonal, ring
+centre 0.18 m to the left, sides leaning in, the round mantlet, the Breda 35 (or, on the Lf, a short flame projector: no
+drawing of it or of the fuel tank, so the tank is not drawn), the coaxial MG, roof hatch, periscope, rear hatch, vision
+slits and pistol ports. Left off: rivets, chains, cables. Mesh 4.01 × 1.89 × 2.14 m: over the tracks 3.82 m (+0.9 %),
+width −1.4 %, turret roof 2.00 m (−1.5 %); the Lf 3.82 m long. Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 

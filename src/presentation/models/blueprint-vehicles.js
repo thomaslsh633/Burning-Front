@@ -1275,9 +1275,130 @@ function buildP26(P) {
   return M;
 }
 
+/** Carro Armato L6/40: 3.78 × 1.92 × 2.03 m (en.wikipedia "L6/40 tank"). Positions measured on the user's 4-view blueprint
+ *  at 124.5 px/m (its tracks 3.75 m, width 1.90 m, periscope top 2.05 m; the 20 mm gun adds 0.09 m ahead) and checked on
+ *  the user's second 4-view: drive sprocket ahead, the idler low behind, four road wheels a side in two swing-arm bogies,
+ *  two small rollers ahead of the idler and one behind the sprocket, three return rollers; the box hull with the sponsons
+ *  over the tracks, the glacis falling to the nose, the low engine deck with its grilles and hatches and the round access
+ *  hatch on the tail; the one-man octagonal turret offset to the left with the Breda 35 (or, `flame`, the flame projector
+ *  in its place) and the coaxial Breda 38. The aerial is left off (it is not in the published height). */
+function buildL6(P, flame = false) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
+  const links = M.mat([104, 106, 102], { spec: 0.25, noise: 0.6 });
+  // a curved casting through points [x, z] (the suspension arms), y0 … y1 wide, 2t thick
+  const arch = (pts, y0, y1, t) => { for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
+    const Q = (p, s, y) => [p[0] + n[0] * s, y, p[1] + n[1] * s]; M.hex8([Q(a, -t, y0), Q(b, -t, y0), Q(b, t, y0), Q(a, t, y0), Q(a, -t, y1), Q(b, -t, y1), Q(b, t, y1), Q(a, t, y1)], hull); } };
+  const bez = (p, c, q, n = 6) => Array.from({ length: n + 1 }, (_, k) => { const t = k / n; return [0, 1].map(i => (1 - t) ** 2 * p[i] + 2 * t * (1 - t) * c[i] + t * t * q[i]); });
+  const tyre = (x, y, z, r0, r1, wd) => lathe(M, 'y', [x, y, z], [[-wd / 2, r0], [-wd / 2, r1], [wd / 2, r1], [wd / 2, r0]], 20, K.tyre);
+  // ---- running gear: a 0.26 m plate track; four twin road wheels on two bogies, each bogie on an arched arm from a hub
+  // on the hull side; the toothed sprocket ahead, the large idler at the tail down on the ground run, three return rollers
+  const yc = 0.756, tw = 0.26, rz = 0.24, road = [0.859, 0.33, -0.237, -0.763], bogies = [0.595, -0.5];
+  const sprocket = { x: 1.543, z: 0.617, r: 0.207 }, idler = { x: -1.7, z: 0.315, r: 0.265 };
+  const rollers = [{ x: 1.069, z: 0.718, r: 0.0975 }, { x: 0.057, z: 0.681, r: 0.0975 }, { x: -0.939, z: 0.64, r: 0.0975 }];
+  const hubs = [[1.22, 0.45, 0.085], [-1.09, 0.4, 0.08], [-1.33, 0.39, 0.065]];
+  for (const f of [1, -1]) {
+    const y = f * yc, yo = y + f * 0.125;
+    linkTrack(M, [sprocket, idler, ...rollers, ...road.map(x => ({ x, z: rz, r: 0.19 }))], y, tw, 0.022, 0.09, links);
+    for (const x of road) { for (const d of [-0.06, 0.06]) tyre(x, f * 0.767 + d, rz, 0.15, 0.204, 0.085); disc(M, K, x, f * 0.767, rz, 0.15, 0.2, f, 6, 0.025); }
+    for (const r of rollers) { tyre(r.x, y, r.z, 0.06, r.r, 0.1); disc(M, K, r.x, y, r.z, 0.06, 0.12, f, 0, 0.015); lathe(M, 'y', [r.x, f * 0.585, r.z], [[0, 0], [0, 0.03], [y - f * 0.585, 0.03], [y - f * 0.585, 0]], 8, dark); }
+    // bogies: the plate from hub to hub over the bogie pivot, the arched arm up from the pivot and over to its hub
+    for (const [k, bx] of bogies.entries()) {
+      const a = road[k * 2], b = road[k * 2 + 1];
+      for (const [p, q] of [[a, bx], [bx, b]]) { const za = p === bx ? 0.33 : rz, zb = q === bx ? 0.33 : rz;
+        M.hex8([[p, yo - 0.02, za - 0.055], [q, yo - 0.02, zb - 0.055], [q, yo - 0.02, zb + 0.055], [p, yo - 0.02, za + 0.055], [p, yo + 0.02, za - 0.055], [q, yo + 0.02, zb - 0.055], [q, yo + 0.02, zb + 0.055], [p, yo + 0.02, za + 0.055]], hull); }
+      lathe(M, 'y', [bx, f * 0.585, 0.33], [[0, 0], [0, 0.055], [yo - f * 0.585, 0.055], [yo - f * 0.585, 0]], 12, hull);
+      arch(k === 0 ? bez([bx, 0.33], [0.8, 0.78], [1.22, 0.45]) : bez([bx, 0.33], [-0.72, 0.8], [-1.09, 0.4]), y - 0.1, y + 0.1, 0.035);
+    }
+    for (const [x, z, r] of hubs) lathe(M, 'y', [x, f * 0.585, z], [[0, 0], [0, r], [yo - f * 0.585, r], [yo - f * 0.585, 0]], 14, hull);
+    M.hex8([[-1.33, yo - 0.02, 0.34], [idler.x, yo - 0.02, idler.z - 0.05], [idler.x, yo - 0.02, idler.z + 0.05], [-1.33, yo - 0.02, 0.44], [-1.33, yo + 0.02, 0.34], [idler.x, yo + 0.02, idler.z - 0.05], [idler.x, yo + 0.02, idler.z + 0.05], [-1.33, yo + 0.02, 0.44]], hull);   // idler crank
+    // sprocket with 13 teeth through the track, the final drive behind it; the idler with its oval openings
+    disc(M, K, sprocket.x, f * 0.74, sprocket.z, 0.2, 0.15, f, 8, 0.05);
+    lathe(M, 'y', [sprocket.x, f * 0.585, sprocket.z], [[0, 0], [0, 0.13], [f * 0.08, 0.13], [f * 0.08, 0]], 14, dark);
+    for (let k = 0; k < 13; k++) { const t = (k * 2 * Math.PI) / 13, Q = (r, w, yy) => [sprocket.x + Math.cos(t) * r - Math.sin(t) * w, yy, sprocket.z + Math.sin(t) * r + Math.cos(t) * w];
+      M.hex8([Q(0.19, -0.03, y - 0.04), Q(0.262, -0.012, y - 0.04), Q(0.262, 0.012, y - 0.04), Q(0.19, 0.03, y - 0.04), Q(0.19, -0.03, y + 0.04), Q(0.262, -0.012, y + 0.04), Q(0.262, 0.012, y + 0.04), Q(0.19, 0.03, y + 0.04)], hull); }
+    disc(M, K, idler.x, y, idler.z, 0.265, 0.17, f, 0, 0.04);
+    for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4, cx = idler.x + Math.cos(t) * 0.18, cz = idler.z + Math.sin(t) * 0.18;
+      M.box(cx - 0.025, cx + 0.025, f > 0 ? y + 0.085 : y - 0.09, f > 0 ? y + 0.09 : y - 0.085, cz - 0.04, cz + 0.04, dark); }
+  }
+  // ---- hull, ±0.585 between the tracks: the nose and the glacis rising to the fighting compartment, the belly at 0.30 m;
+  // the engine bay behind at 1.36 m; the radiator grille over the tail an arch falling to the sides and to the rear plate
+  const gl = x => 1.0 - ((x - 0.74) * 0.165) / 0.905;   // the glacis: 1.00 m at the compartment, 0.835 m at the nose
+  loft(M, [[1.645, [[0.585, 0.44], [0.585, gl(1.645)]]], [1.45, [[0.585, 0.3], [0.585, gl(1.45)]]], [0.74, [[0.585, 0.3], [0.585, 1.0]]], [-0.53, [[0.585, 0.3], [0.585, 1.0]]]], hull);
+  loft(M, [[-0.53, [[0.585, 0.3], [0.585, 1.36]]], [-1.3, [[0.585, 0.3], [0.585, 1.36]]]], hull);
+  // the arch: per ring [x, belly, edge height, rise to the crown], across each half at y 0.585, 0.42, 0.2, 0 (6 facets wide)
+  const AR = [[-1.3, 0.3, 1.22, 0.14], [-1.45, 0.33, 1.21, 0.12], [-1.6, 0.36, 1.18, 0.1], [-1.7, 0.4, 1.14, 0.07], [-1.76, 0.44, 1.1, 0.05]];
+  const AY = [0.585, 0.42, 0.2, 0], AF = [0, 0.6, 0.93, 1];
+  loft(M, AR.map(([x, b, e, h]) => [x, [[0.585, b], ...AY.map((y, i) => [y, e + h * AF[i]])]]), hull);
+  const archZ = (x, y) => { const i = Math.min(AR.length - 2, AR.findIndex(r => r[0] < x) - 1), [xa, , ea, ha] = AR[Math.max(0, i)], [xb, , eb, hb] = AR[Math.max(0, i) + 1];
+    const t = (x - xa) / (xb - xa), e = ea + (eb - ea) * t, h = ha + (hb - ha) * t, a = Math.abs(y), j = AY.findIndex((v, k) => a >= AY[k + 1]);
+    return e + h * (AF[j] + ((AF[j + 1] - AF[j]) * (AY[j] - a)) / (AY[j] - AY[j + 1])); };
+  // fighting compartment over the tracks (±0.80), its front corners cut back, the roof at 1.50 m
+  v5Stack(M, [[0.98, plan([[0.74, 0.62], [0.6, 0.8], [-0.53, 0.8]])], [1.5, plan([[0.74, 0.62], [0.6, 0.8], [-0.53, 0.8]])]], hull);
+  M.box(0.74, 0.79, -0.45, -0.07, 1.1, 1.31, hull); M.box(0.79, 0.795, -0.4, -0.12, 1.2, 1.24, dark);                 // driver's visor
+  for (const f of [1, -1]) lamp(M, K, 0.645, f * 0.74, 1.229, 0.075);                                                  // lamps on the cut corners
+  M.box(-0.25, 0.44, -0.82, -0.8, 0.95, 1.39, hull); v5Rod(M, [0.3, -0.83, 1.1], [0.3, -0.83, 1.25], 0.01, dark, 5);   // side door, right
+  M.hex8([[1.15, -0.386, gl(1.15)], [1.49, -0.386, gl(1.49)], [1.49, 0.386, gl(1.49)], [1.15, 0.386, gl(1.15)], [1.15, -0.386, gl(1.15) + 0.025], [1.49, -0.386, gl(1.49) + 0.025], [1.49, 0.386, gl(1.49) + 0.025], [1.15, 0.386, gl(1.15) + 0.025]], hull);   // glacis hatch
+  for (const f of [1, -1]) lathe(M, 'x', [1.64, f * 0.4, 0.6], [[0, 0], [0, 0.04], [0.1, 0.04], [0.1, 0]], 8, dark);      // tow hooks
+  lathe(M, 'z', [1.67, 0, 0.82], [[0, 0.03], [0, 0.06], [0.02, 0.06], [0.02, 0.03]], 10, dark);                         // tow eye
+  // track guards ±0.585 … 0.918: flat at 0.98 m to behind the compartment, then down over the idler; a lip on the outer edge
+  for (const f of [1, -1]) {
+    const [a, b] = f > 0 ? [0.585, 0.918] : [-0.918, -0.585], e = f * 0.918;
+    M.box(-0.5, 1.69, a, b, 0.96, 0.98, hull); M.box(-0.5, 1.69, e - 0.01, e + 0.01, 0.9, 0.98, hull);
+    M.hex8([[-1.6, a, 0.8], [-0.5, a, 0.96], [-0.5, a, 0.98], [-1.6, a, 0.82], [-1.6, b, 0.8], [-0.5, b, 0.96], [-0.5, b, 0.98], [-1.6, b, 0.82]], hull);
+    M.hex8([[-1.75, a, 0.68], [-1.6, a, 0.8], [-1.6, a, 0.82], [-1.75, a, 0.7], [-1.75, b, 0.68], [-1.6, b, 0.8], [-1.6, b, 0.82], [-1.75, b, 0.7]], hull);   // ends at the rear plate
+    // the hand rail hanging from the guard, the stowage box behind the compartment
+    for (const x of [0.23, -0.2]) v5Rod(M, [x, f * 0.935, 0.97], [x, f * 0.935, 0.52], 0.012, dark, 5);
+    v5Rod(M, [0.23, f * 0.935, 0.52], [-0.2, f * 0.935, 0.52], 0.012, dark, 5);
+    M.box(-0.958, -0.497, f > 0 ? 0.594 : -0.87, f > 0 ? 0.87 : -0.594, 0.97, 1.21, hull);
+  }
+  // left guard: the spare road wheel, the pick and shovel ahead; right guard: the silencer, the fire extinguisher ahead
+  for (const d of [-0.06, 0.06]) tyre(-1.49, 0.751 + d, 1.03, 0.15, 0.204, 0.085);
+  disc(M, K, -1.49, 0.751, 1.03, 0.15, 0.2, 1, 6, 0.025);
+  for (const [y, r] of [[0.687, 0.014], [0.811, 0.02]]) v5Rod(M, [0.72, y, 1.0], [1.58, y, 1.0], r, K.wood, 6);
+  lathe(M, 'x', [-1.65, -0.758, 1.03], [[0, 0], [0, 0.06], [0.06, 0.09], [0.6, 0.09], [0.66, 0.06], [0.66, 0]], 12, dark);   // silencer behind the box
+  lathe(M, 'x', [-1.83, -0.758, 1.03], [[0, 0.025], [0, 0.04], [0.18, 0.035], [0.18, 0]], 10, dark);
+  for (const x of [-1.1, -1.5]) M.box(x - 0.02, x + 0.02, -0.8, -0.72, 0.8 + ((x + 1.6) * 0.16) / 1.1, 0.96, dark);   // its straps
+  lathe(M, 'z', [0.943, -0.749, 0.98], [[0, 0], [0, 0.06], [0.2, 0.06], [0.22, 0.03], [0.22, 0]], 10, hull);
+  // engine deck: the two louvred hatches, the louvred grilles falling to the tail, the folded aerial along the right
+  for (const [y0, y1, x0, x1] of [[-0.065, 0.585, -1.1, -0.49], [-0.6, -0.11, -1.1, -0.58]]) {
+    M.box(x0, x1, y0, y1, 1.36, 1.4, hull);
+    for (let k = 0; k < 7; k++) { const y = y0 + 0.08 + k * ((y1 - y0 - 0.16) / 6); M.box(x0 + 0.12, x1 - 0.12, y - 0.012, y + 0.012, 1.4, 1.42, dark); }
+  }
+  for (const f of [1, -1]) for (let k = 0; k < 9; k++) for (let i = 0; i < 3; i++) {   // grille slats following the arch
+    const x = -1.34 - k * 0.04, ya = f * [0.04, 0.2, 0.42][i], yb = f * [0.2, 0.42, 0.55][i], za = archZ(x, ya), zb = archZ(x, yb);
+    M.hex8([[x - 0.012, ya, za], [x + 0.012, ya, za], [x + 0.012, ya, za + 0.02], [x - 0.012, ya, za + 0.02], [x - 0.012, yb, zb], [x + 0.012, yb, zb], [x + 0.012, yb, zb + 0.02], [x - 0.012, yb, zb + 0.02]], dark); }
+  v5Rod(M, [0.36, -0.6, 1.53], [-1.14, -0.6, 1.53], 0.012, dark, 5); M.box(-1.16, -1.1, -0.62, -0.58, 1.36, 1.53, dark);
+  // tail: the round fan cover under the arch, bevelled to a low cone, its handle; the tail lamp, the tow hitch
+  lathe(M, 'x', [-1.76, 0, 0.78], [[0, 0], [0, 0.32], [-0.025, 0.32], [-0.045, 0.28], [-0.1, 0.12], [-0.11, 0.09], [-0.11, 0]], 16, hull);
+  v5Rod(M, [-1.885, -0.07, 0.75], [-1.885, 0.07, 0.75], 0.014, dark, 5);
+  lathe(M, 'x', [-1.76, 0.474, 0.993], [[0, 0], [0, 0.035], [-0.06, 0.035], [-0.06, 0]], 8, K.glass);
+  M.box(-1.82, -1.74, -0.05, 0.05, 0.38, 0.46, dark);
+  // ---- turret: octagonal, offset 0.18 m to the left (ring centre [0.13, 0.18]), sides leaning in, the round mantlet ahead
+  const tc = [0.13, 0.18];
+  lathe(M, 'z', [tc[0], tc[1], 1.5], [[0, 0], [0, 0.5], [0.02, 0.5], [0.02, 0]], 24, hull);
+  M.grp = 1;
+  const oct = (x0, x1, hy, c) => plan([[x1, hy - c], [x1 - c, hy], [x0 + c, hy], [x0, hy - c]]).map(([x, y]) => [x, y + tc[1]]);
+  v5Stack(M, [[1.5, oct(-0.48, 0.66, 0.56, 0.2)], [1.91, oct(-0.36, 0.72, 0.43, 0.15)], [1.97, oct(-0.3, 0.3, 0.4, 0.12)]], hull);
+  const gy = 0.182, gz = 1.734;
+  lathe(M, 'y', [0.68, tc[1], gz], [[-0.24, 0], [-0.24, 0.14], [0.24, 0.14], [0.24, 0]], 16, hull);                 // mantlet
+  if (flame) {
+    barrel(M, [0.8, gy, gz], [[0.3, 0.06], [0.35, 0.035], [0.06, 0.045]], K.gun);                                     // flame projector
+    lathe(M, 'x', [1.51, gy, gz], [[0, 0.02], [0, 0.03], [0.02, 0.03], [0.02, 0.02]], 10, dark);
+  } else barrel(M, [0.8, gy, gz], [[0.47, 0.045], [0.725, 0.026]], K.gun);                                          // Breda 35, its jacket
+  barrel(M, [0.78, 0.322, 1.698], [[0.08, 0.018]], K.gun, 8);                                                          // coaxial Breda 38
+  M.box(-0.26, 0.18, tc[1] - 0.3, tc[1] + 0.25, 1.97, 1.996, hull); M.box(-0.27, 0.19, tc[1] - 0.31, tc[1] + 0.26, 1.965, 1.98, dark);   // roof hatch
+  lathe(M, 'z', [-0.04, 0.5, 1.94], [[0, 0], [0, 0.06], [0.04, 0.06], [0.06, 0.045], [0.2, 0.035], [0.2, 0]], 10, hull);   // periscope
+  M.hex8([[-0.49, tc[1] - 0.23, 1.55], [-0.49, tc[1] + 0.23, 1.55], [-0.38, tc[1] + 0.23, 1.92], [-0.38, tc[1] - 0.23, 1.92],
+    [-0.465, tc[1] - 0.23, 1.55], [-0.465, tc[1] + 0.23, 1.55], [-0.355, tc[1] + 0.23, 1.92], [-0.355, tc[1] - 0.23, 1.92]], hull);   // rear hatch
+  for (const f of [1, -1]) { M.box(0.0, 0.25, tc[1] + f * 0.51 - 0.008, tc[1] + f * 0.51 + 0.008, 1.66, 1.7, dark);     // vision slits
+    lathe(M, 'y', [-0.2, tc[1] + f * 0.49, 1.7], [[0, 0], [0, 0.05], [f * 0.025, 0.045], [f * 0.025, 0]], 10, hull); }   // pistol ports
+  M.grp = 0;
+  return M;
+}
+
 export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop,
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
-  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, p26_40: buildP26,
+  sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, m13_40: buildM13, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
 };
