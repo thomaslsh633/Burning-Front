@@ -14,7 +14,7 @@
   SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M5A1 Stuart, M3 Lee; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - vehicles from blueprints (`blueprint-vehicles.js`, D7-3 Phase 2): models with no v214 builder, from published data and
-  measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, the Archer on its chassis, Churchill IV, CMP 15cwt
+  measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, the Archer on its chassis, Churchill IV and AVRE, CMP 15cwt
   (truck, ambulance, quad AA), Sd.Kfz. 250 (/1, /3, /7, /9), 7, 7/1, 9, 254, R75 with sidecar, Carro Armato M13/40, the Semovente 75/18 on its chassis, P26/40, L6/40 (and the flame L6/40 Lf), Sturmtiger; `BLUEPRINT_VEHICLES` by
   `builder` id, drawn by the same `vehicle()` as Phase 1; a small kit (loft, tracks, axle with mudguards, open tub) on vehicles.js's helpers
 - team weapons (`team-weapons.js`, D7-2h): v214's crew-served weapon builders ported unchanged without their crews (57 mm,

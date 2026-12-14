@@ -491,8 +491,9 @@ function buildArcher(P) {
  *  intakes; the plated guard tops; the driver's plate with the hull Besa and the visor over a lower nose; the welded
  *  hexagonal turret (the user's Churchill III/IV drawing) with its bustle, mantlet,
  *  6-pdr and coaxial Besa, the commander's cupola. Left off: the rear jettison fuel tank and its pipe (not part of the
- *  published length), aerials, tools. */
-function buildChurchill(P) {
+ *  published length), aerials, tools. avre: the AVRE (the user's reference render Churchill MK.III AVRE): the Petard's
+ *  loading trough (26 in long, 9½ in bore) on its mounting plate in place of the 6-pdr and the coaxial Besa. */
+function buildChurchill(P, avre = false) {
   const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
   // running gear (reference frame: x forward, the render's metres): eleven 0.445 m road wheels, the end ones raised,
   // idler ahead and sprocket behind, 0.46 m, 1.32 m up
@@ -544,8 +545,17 @@ function buildChurchill(P) {
   v5Stack(M, [[2.1, hex(0, 0)], [2.68, hex(0, 0)], [2.79, hex(0.05, 0.15)], [2.86, hex(0.12, 0.45)]], hull);
   M.box(-1.486, -0.9, -0.48, 0.45, 2.13, 2.787, hull);
   M.box(1.244, 1.7, -0.2, 0.35, 2.08, 2.59, hull);
-  barrel(M, [1.7, -0.065, 2.369], [[1.8, 0.055], [0.15, 0.07], [0.2, 0.1]], K.gun);
-  barrel(M, [1.7, 0.141, 2.408], [[0.22, 0.022]], K.gun, 8);
+  if (avre) {
+    // the Petard: mounting plate, spigot block, the trough (bore dark), its lower bracket, side lever and stays
+    M.box(1.6, 1.66, -0.39, 0.33, 2.2, 2.6, hull); M.box(1.5, 1.66, -0.12, 0.06, 2.27, 2.44, hull);
+    lathe(M, 'x', [1.63, -0.03, 2.35], [[0, 0], [0, 0.15], [0.05, 0.183], [0.72, 0.183], [0.775, 0.17], [0.775, 0.125], [0.7, 0.125], [0.7, 0]], 18, K.gun);
+    lathe(M, 'x', [2.32, -0.03, 2.35], [[0, 0], [0, 0.124], [0.01, 0.124], [0.01, 0]], 16, dark);
+    M.box(1.6, 1.72, -0.25, 0.14, 2.03, 2.2, hull); M.box(1.7, 1.78, 0.1, 0.34, 2.32, 2.47, hull);
+    for (const x of [1.98, 1.7]) v5Rod(M, [x, -0.03, 2.17], [x, -0.03, 2.03], 0.022, dark, 6);
+  } else {
+    barrel(M, [1.7, -0.065, 2.369], [[1.8, 0.055], [0.15, 0.07], [0.2, 0.1]], K.gun);
+    barrel(M, [1.7, 0.141, 2.408], [[0.22, 0.022]], K.gun, 8);
+  }
   M.box(-0.074, 0.41, -0.92, -0.29, 2.856, 2.876, hull); M.box(-0.39, 0.09, -0.846, -0.217, 2.856, 2.88, hull);
   for (const y of [-0.54, 0.61]) lathe(M, 'z', [0.64, y, 2.86], [[0, 0], [0, 0.07], [0.06, 0.07], [0.06, 0]], 8, hull);
   lathe(M, 'z', [0.75, 0.04, 2.86], [[0, 0], [0, 0.12], [0.03, 0.12], [0.03, 0]], 10, hull);
@@ -1733,7 +1743,7 @@ function buildL6(P, flame = false) {
 }
 
 export const BLUEPRINT_VEHICLES = {
-  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill,
+  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, true),
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),

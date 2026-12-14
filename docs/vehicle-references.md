@@ -32,6 +32,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | Phase 3 (doctrine), listed here because it shares the truck template | 4-view; LRDG photos (stowage, guns) | ☐ |
 | Archer (Phase 3, doctrine) | `archer_africa_uk` | open-top SPG on the Valentine | 6.68 (over the gun) × 2.76 × 2.25 m | the user's 4-view drawing and reference render (3d_blender_ref GB44_Archer_Custom_guns) | ☐ |
 | Churchill IV (Phase 3, doctrine) | `churchill_africa_uk` | heavy infantry tank, 6-pdr turret | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III) | ☐ |
+| Churchill AVRE (Phase 3, doctrine) | `churchill_avre_africa_uk` | the Churchill IV with the Petard | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III AVRE) | ☐ |
 
 ## Afrikakorps
 
@@ -74,6 +75,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | L6/40, L6/40 Lf | L6_40 (all views and part metrics, 2026-12-14) | the user's two 4-view blueprints (2026-12-14) |
 | Archer | GB44_Archer_Custom_guns (all views and part metrics, 2026-12-14) | the user's 4-view drawing (2026-12-14) |
 | Churchill IV | Churchill MK.III (all views and part metrics, 2026-12-14) | the user's Churchill III/IV/V drawing (side, top, front, rear), a Mk III render and an in-game shot (2026-12-14) |
+| Churchill AVRE | Churchill MK.III AVRE (all views and part metrics, 2026-12-14) | |
 | Sturmtiger | | the user's two 4-view blueprints, rear and front model renders (2026-12-14) |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
@@ -182,6 +184,16 @@ and the coaxial Besa; the roof hatches and periscopes; the commander's cupola (d
 round). Left off: the rear jettison fuel tank and its pipe (outside the published length), aerials, tools. Mesh 7.45 ×
 3.25 × 2.50 m (+0.1 %, 0, +0.4 %). The user's review (2026-12-14, with the Churchill III/IV/V drawing, a 3D-print
 render of the Mk III and an in-game shot): the plated guard tops added, the turret made the welded uneven hexagon.
+Status: approved by the user (2026-12-14).
+
+**Churchill AVRE (Petard)** (Phase 3, doctrine) — converted from the Churchill III and IV: the Churchill IV model above
+(7.44 × 3.25 × 2.49 m) with the Petard in place of the 6-pdr and the coaxial Besa. The Petard's loading trough is 26 in
+(0.66 m) long with a 9½ in (0.24 m) bore (historyofwar.org "Churchill AVRE"; the "290 mm" often quoted is a misreading of
+the 29 mm spigot, en.wikipedia "Armoured Vehicle Royal Engineers"). The user's reference render (3d_blender_ref Churchill
+MK.III AVRE, read here, nothing copied; the same model as the Churchill's with the mortar part) gives, in its frame, the
+trough 0.78 m long and 0.37 m across on the axis 2.35 m up, from x 1.63 to the muzzle at 2.41 m, on a mounting plate
+(±0.39/0.33 m, 2.2–2.6 m) with the spigot block behind, a lower bracket, the side lever and two stays; at the
+Churchill's axis scales the trough is 0.67 × 0.30 m, as published. Mesh 7.45 × 3.25 × 2.50 m (+0.1 %, 0, +0.4 %).
 Status: approved by the user (2026-12-14).
 
 **CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,

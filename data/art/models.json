@@ -983,6 +983,15 @@
       "size": [7.44, 3.25, 2.49],
       "squads": ["churchill_africa_uk"]
     },
+    "churchill_avre": {
+      "class": "vehicle",
+      "name": "Churchill AVRE (Petard)",
+      "source": "The Churchill IV's hull and turret at the published 7.44 × 3.25 × 2.49 m (en.wikipedia, Churchill tank; the AVRE was converted from the Mk III and IV); the Petard's loading trough (26 in long, 9½ in inside diameter: historyofwar.org, Churchill AVRE) and its mounting measured on the user's reference render (3d_blender_ref Churchill MK.III AVRE: side, front views and part metrics) at the Churchill's axis scales, which give the trough 0.67 m and 0.30 m; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "churchill_avre",
+      "pivot": [0.28, 0, 1.74],
+      "size": [7.44, 3.25, 2.49],
+      "squads": ["churchill_avre_africa_uk"]
+    },
     "cmp_15cwt": {
       "class": "vehicle",
       "name": "CMP 15cwt truck, No. 13 cab",
