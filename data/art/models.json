@@ -872,7 +872,8 @@
     "sdkfz_254": {
       "class": "vehicle",
       "name": "Sd.Kfz. 254 (Saurer RR-7/2)",
-      "source": "Jentz and Doyle, Panzer Tracts 15-3: 4.56 × 2.02 × 1.88 m; no reference model: the published drawings' layout, drawn in src/presentation/models/blueprint-vehicles.js",
+      "source": "Chamberlain and Doyle via Wikipedia: 4.56 × 2.02 m (2.20 m over the wheels) × 1.88 m on the tracks; measured on the user's 1:35 Saurer RK-7 drawing (both sides, front, rear, top) at the 4.56 m length, in wheel mode as its front, rear and upper side views (de.wikipedia: 2.20 m high on the wheels, the frame aerial's top); drawn in src/presentation/models/blueprint-vehicles.js",
+      "size": [4.56, 2.2, 2.2],
       "builder": "sdkfz254",
       "squads": ["armored_tractor_254_ak"]
     },

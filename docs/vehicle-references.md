@@ -36,7 +36,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
 | --- | --- | --- | --- | --- | --- |
 | Sd.Kfz. 250 (alte, Ausf. A) and variants 250/3, 250/9, mortar | `halftrack_250_ak`; conversions `halftrack_250_vampire_ak` (250/3 radio), `halftrack_250_20mm_ak` (250/9 turret), `halftrack_250_mortar_ak` | half-track | ~4.56 × 1.95 × 1.66 m (250/1 alte: confirm) | Panzer Tracts volume on the Sd.Kfz. 250 (Jentz and Doyle: confirm the number); 4-views of /1, /3 (frame aerial), /9 (open turret); museum examples; DAK photos | ☐ |
-| Sd.Kfz. 254 (Saurer RR-7 wheel-and-track tractor) | `armored_tractor_254_ak` | half-track (wheels lowered?) | length, width, height ? | drawings of the Sd.Kfz. 254; photos (few made: wartime photos likely the main source) | ☐ |
+| Sd.Kfz. 254 (Saurer RK-7 wheel-and-track tractor) | `armored_tractor_254_ak` | half-track, drawn in wheel mode | 4.56 × 2.02 (2.20 over the wheels) × 1.88 m (2.20 on the wheels) | the user's 1:35 drawing (sides, ends, top) and renders | ☐ |
 | Sd.Kfz. 7 (8 t half-track) as tractor and as 7/1 Flakvierling | `halftrack_towed_88mm_ak`, `halftrack_7_flak_ak` | half-track | ~6.85 × 2.35 × 2.62 m (tractor, confirm) | Panzer Tracts volume on the Zugkraftwagen 8 t (confirm); 4-view of the tractor and of the 7/1; museum examples; DAK photos. Reuse: the 8.8 cm Flak 36 is already a team-weapon model, the Wirbelwind's Flakvierling exists in v214 geometry | ☐ |
 | Sd.Kfz. 9 (18 t half-track) | `halftrack_recovery_ak` | half-track | ~8.25 × 2.60 × 2.85 m (confirm) | Panzer Tracts volume on the Zugkraftwagen 18 t (confirm); 4-view; museum example; recovery stowage photos | ☐ |
 | BMW R75 with sidecar | `kradschutzen_motorcycle_ak` | motorcycle | ~2.40 × 1.73 × 1.00 m (confirm) | side / top / front drawing; restored examples (many survive); DAK photos (sand, MG 34 on the sidecar?) | ☐ |
@@ -188,6 +188,30 @@ the origin is moved 0.75 m back (models.json `x0`) to centre it. The guide shows
 out); they are drawn stowed, legs upright just outside the deck edges with the pads raised, as on the move (2.92 m
 over the legs, within the ±1.8 m limit). No `size` check: the overall length with the boom is not published; the hull is 8.32 × 2.60 m by construction.
 Status: approved by the user (2026-12-13).
+
+**Sd.Kfz. 254 (Saurer RK-7 wheel-and-track tractor)** — published 4.56 × 2.02 m (2.20 m over the wheels) × 1.88 m on
+the tracks, 2.20 m on the wheels (Chamberlain and Doyle, via Wikipedia; de.wikipedia). Blueprint: the user's 1:35
+Saurer RK-7 drawing (both sides, front, rear and top views) scaled to the 4.56 m length (0.00485 m/px), checked against
+the user's renders. Drawn in wheel mode, as the front, rear and upper side views (the user's review, 2026-12-13): the
+tyres (0.88 m) on the ground at −1.04 and 1.34 m, ±0.96 m, on swing arms to the bogie beam; the body and tracks 0.14 m
+higher than in track mode (the lower side view), which puts the frame aerial's top at the published 2.20 m. The two
+side views place the running gear 0.11 m apart along the hull; the lower one is followed. The top view is not used (its
+roof hatch sits 0.7 m further forward than in both side views). Running gear, remade after the user's colour profile
+(2026-12-13): a thin steel link track (links 0.09 m, 3.5 cm deep, a grouser on each) ±0.63 m, 0.22 m wide, with a gap to
+the tyres; the toothed drive sprocket at 1.82 m and the deep-dished rear idler at −1.96 m (the track 0.54 m behind the
+hull), six small road wheels and two return rollers, all painted dished discs with bolt circles, in front of the painted
+track-frame plate that fills the loop; outside the track the painted bogie beam with its two brackets and horizontal
+springs, the swing arms and angled coil springs; tyres with a fine tread on painted dished wheels with a rim ring, a domed
+cap and the hub nut; stub axles and the two axles with their differentials under the belly. Body: vertical lower sides ±0.81 m over the tracks, upper sides
+leaning in from the shoulder (1.55 m, falling to 1.27 m at the nose) to the roof (±0.62 m, 1.80 m in track mode); the
+driver's visor plate and the long glacis to the nose (±0.53 m); the rear plate sloping back with narrowed lower corners;
+the belly tapering inward below the tracks' tops and raised for ground clearance. Details: the raised commander's hatch
+with two flaps, hinges and handles; the rear roof hatch; driver's and side visors; frame aerial on four posts leaning
+out, its front end dropping gently; left side the silencer on straps with its pipes and turned-down tailpipe, tools on
+the glacis; right side the crew door with seams, hinges and handle; the double rear door with hinges, latch bars and
+pistol port; tow pintle; headlamps on stalk brackets with blackout hoods, the Notek, tow jaw and front shackles.
+Shading: faces are flat; the square blotches in close renders are the renderer's surface noise and ambient occlusion,
+which vanish at sprite size. Status: approved by the user (2026-12-14).
 
 ## Decisions (user, 2026-12-12)
 
