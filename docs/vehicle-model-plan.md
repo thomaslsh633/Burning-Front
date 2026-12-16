@@ -22,6 +22,48 @@ Phase 3 started (2026-12-14): the Carro Armato M13/40 (`m13_40`, also the comman
 approved by the user (2026-12-14); the P26/40 (`p26_40`) from the user's blueprints, approved (2026-12-14); the L6/40 and L6/40 Lf (`l6_40`,
 `l6_40_flame`) from the user's reference render and blueprints (rebuilt on the render 2026-12-14), approved (2026-12-14). The Semovente 75/18 (`semovente_75_18`) on the shared M13/40 chassis, its casemate from the user's blueprint, approved (2026-12-14; the shared guards raised clear of the track). The Sturmtiger (`sturmtiger`) from the user's 4-view blueprints and renders, approved (2026-12-14, after one review). The Archer (`archer`) on the Valentine chassis turned round, from the user's drawing and reference render, approved (2026-12-14, after three reviews). The Churchill IV (`churchill`) from the user's reference render, scaled by axis to the published size, its turret and guard tops from the user's drawing, approved (2026-12-14, after one review). The Churchill AVRE (`churchill_avre`): the Churchill IV with the Petard measured on the user's AVRE reference render, approved (2026-12-14). The Flakpanzer IV Wirbelwind (`wirbelwind`) rebuilt from the user's reference render, scaled by axis to the published size, in place of the v214 port, approved (2026-12-14, after one review). The HMC M8 Scott (`m8_scott`), late production, rebuilt from the user's reference render and 1:35 drawing (sand shields, ring-mount M2, rear box) in place of the v214 port, approved (2026-12-14, after one review). The Centaur IV (`centaur`) from the user's 4-view drawings and photos, scaled to the published height, approved (2026-12-14, after one review). The desert M3 Stuart (`m3_stuart`, Stuart I) from the user's reference render, in place of the M5A1 stand-in, approved (2026-12-16).
 
+## Reuse plan (2026-12-16, user): finish with the v214 models and shared hulls
+
+The user stopped the per-model rebuilds (the M4A3(76)W rebuild was discarded): every vehicle left gets a v214 model or
+the model of a vehicle on the same hull (`stands_in`), all in one batch, one review sheet and one commit. Models already
+drawn from blueprints stay as they are.
+
+Status: A, B and C approved by the user on one review sheet (2026-12-16); the Crusaders wait for the user's model.
+
+**A. Port the v214 Sherman family** (`legacy/js/0350_17e_models-2-*`, unchanged as in Phase 1, the white stars left out):
+
+| Model (builder) | Squads | Note |
+| --- | --- | --- |
+| `m4_sherman` (`sherman`) | `sherman_us`, `sherman_africa_uk`, `sherman_firefly_africa_uk` | Firefly: the 75 mm Sherman stands in (17-pounder not drawn) |
+| `m4a3e8_sherman` (`easyeight`) | `sherman_easy_8_us`, `sherman_76mm_us` | 76 mm: the same T23 turret and gun, HVSS instead of VVSS |
+| `m4_105_dozer` (`shermandozer`) | `sherman_bulldozer_us` | M4(105) with the M1 dozer blade |
+| `m4_calliope` (`whizbang`) | `sherman_whizbang_us` | the T34 launcher; the turret does not turn on its own (as in v214) |
+
+**B. Replace the two `tank`-template boxes with v214 models already in `vehicles.js`:** `sherman_us`,
+`sherman_africa_uk` → `m4_sherman`; `panzer_iv_ger`, `panzer_iv_ak` → v214 `panzer4` (`buildPanzer4b`, already ported for
+the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_sherman` and the old `panzer_iv_h` record are gone, and the
+`tank` template in `mesh.js` with them (its bake-engine test now measures the ported M4).
+
+**C. Same hull, data only (`stands_in`, no new geometry):**
+
+| Model | Squads it also draws | Why it fits |
+| --- | --- | --- |
+| `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk`, `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | the same A22 hull and running gear; only the gun, aerials, turret or trailer differ |
+| `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
+| the user's Crusader II (local work, not in the repository) | `crusader_africa_uk`, `crusader_aa_africa_uk` | wait for the user's commit; then the AA Crusader stands in on it |
+
+**D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
+Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L), StuG III D for Wehrmacht and Afrikakorps (Ausf. G),
+Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), Nashorn (Hummel), fuel
+truck (Opel Blitz), assault half-track (M3). Phase 4's part variants are dropped unless the user asks for one.
+
+**Not reused:** v214's Pershing, the older Tiger and Panther, the CCKW, the M8 HMC and M5A1 builders: no producible squad
+needs them (`pershing_us` and the 6x6 truck are not in production); port one only if its squad comes back.
+
+**How it ships:** A + B + C in one change: models.json entries and `stands_in` reasons, the schema builder enum, the
+references table rows (source: v214 builder), `src/presentation/models/README.md`, `npm test` and `npm run check`; one
+review sheet with every changed squad (one iso view each, afrika_korps paint) for the user's approval, then one commit.
+
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
 No external model files are loaded, and no CoH3 art is copied. So the work is: blueprint numbers + a mesh builder per
@@ -33,7 +75,7 @@ hull, checked on a baked sprite sheet.
 | --- | --- | --- |
 | Infantry (all squads) | figure rules (`data/art/infantry.json`) | — |
 | Team weapons | 24 models (every produced one) | — |
-| Vehicles | M4A1 Sherman, Panzer IV H (`tank` template); US: M24, M31, jeep, M29, M3 / M3 GMC / M16 / M3 ambulance, M18, M8 Scott, M8 Greyhound, M7 (`vehicle`, ported) | **101 vehicles → 54 shared models** (26 have a v214 builder to port, 4 partial, 24 new) |
+| Vehicles | see the reuse plan above (2026-12-16); at planning time: M4A1 Sherman, Panzer IV H (`tank` template, removed 2026-12-16); US: M24, M31, jeep, M29, M3 / M3 GMC / M16 / M3 ambulance, M18, M8 Scott, M8 Greyhound, M7 (`vehicle`, ported) | **101 vehicles → 54 shared models** (26 have a v214 builder to port, 4 partial, 24 new) |
 
 By unlock: 43 base, 41 doctrine, 4 research, 13 conversion (upgrade) targets. The list below was made at commit
 `f3dbf48` (266 squads); regenerate it if production or doctrines change.

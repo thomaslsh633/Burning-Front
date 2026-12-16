@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Tank: length (hull), width, height (overall), turret { x (ring centre ahead of the hull centre), length, width, height, slope }, gun { length (beyond the turret front), radius }, glacis (m). Vehicle (D7-3): `builder` (a v214 vehicle mesh in src/presentation/models/vehicles.js, ported unchanged), `x0` (m: the model centre on the builder's x axis, v214 X0), `pivot` [x, y, z] (m, builder frame: the turret ring centre; the turret part turns on its own), `stands_in` { squad: why the model is borrowed until that squad's vehicle has its own }. Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Vehicle (D7-3): `builder` (a v214 vehicle mesh in src/presentation/models/vehicles.js, ported unchanged), `x0` (m: the model centre on the builder's x axis, v214 X0), `pivot` [x, y, z] (m, builder frame: the turret ring centre; the turret part turns on its own), `stands_in` { squad: why the model is borrowed until that squad's vehicle has its own }. Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -8,30 +8,6 @@
     "default": [110, 110, 104]
   },
   "models": {
-    "m4a1_sherman": {
-      "class": "tank",
-      "name": "M4A1 Sherman (75 mm)",
-      "source": "Hunnicutt, Sherman: A History of the American Medium Tank (1978): 5.84 × 2.62 × 2.74 m",
-      "length": 5.84,
-      "width": 2.62,
-      "height": 2.74,
-      "glacis": 1.1,
-      "turret": { "x": 0.25, "length": 1.9, "width": 1.75, "height": 0.85, "slope": 0.35 },
-      "gun": { "length": 1.9, "radius": 0.07 },
-      "squads": ["sherman_us", "sherman_africa_uk"]
-    },
-    "panzer_iv_h": {
-      "class": "tank",
-      "name": "Panzer IV Ausf. H",
-      "source": "Jentz and Doyle, Panzer Tracts 4-3 (2001): hull 5.89 m, 7.02 m with gun, 2.88 × 2.68 m",
-      "length": 5.89,
-      "width": 2.88,
-      "height": 2.68,
-      "glacis": 0.6,
-      "turret": { "x": 0.1, "length": 2.0, "width": 1.8, "height": 0.75, "slope": 0.3 },
-      "gun": { "length": 2.4, "radius": 0.06 },
-      "squads": ["panzer_iv_ger", "panzer_iv_ak"]
-    },
     "g57": {
       "class": "team_weapon",
       "name": "57 mm Gun M1 on Carriage M1A1",
@@ -639,6 +615,15 @@
       "pivot": [-0.1, 0, 1.88],
       "squads": ["panther_ger"]
     },
+    "panzer_iv_h": {
+      "class": "vehicle",
+      "name": "Panzer IV Ausf. H",
+      "source": "v214 panzer4 builder: Panzer IV Ausf. H drawing, long 7.5 cm KwK 40, Schürzen (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "builder": "pz4",
+      "x0": 0.35,
+      "pivot": [-0.1, 0.067, 1.66],
+      "squads": ["panzer_iv_ger", "panzer_iv_ak"]
+    },
     "panzer_iv_command": {
       "class": "vehicle",
       "name": "Panzerbefehlswagen IV",
@@ -797,6 +782,42 @@
       "pivot": [0.1, 0, 1.72],
       "size": [4.53, 2.24, 2.64],
       "squads": ["stuart_africa_uk"]
+    },
+    "m4_sherman": {
+      "class": "vehicle",
+      "name": "M4 Sherman (75 mm, VVSS)",
+      "source": "v214 sherman builder: welded M4, cast 3-piece final-drive cover, VVSS, 75 mm M3 in the M34 mantlet, drawn over the M4 drawings (legacy/js/0350_17e_models-2-*), ported to src/presentation/models/vehicles.js",
+      "builder": "sherman",
+      "pivot": [-0.12, 0, 1.86],
+      "stands_in": { "sherman_firefly_africa_uk": "the Firefly's 17-pounder and turret bustle box are not modelled yet; the 75 mm Sherman stands in" },
+      "squads": ["sherman_us", "sherman_africa_uk", "sherman_firefly_africa_uk"]
+    },
+    "m4a3e8_sherman": {
+      "class": "vehicle",
+      "name": "M4A3E8 Sherman (Easy Eight)",
+      "source": "v214 easyeight builder: M4A3E8 3-view drawing (6.27 m hull, 2.99 m wide): 47° glacis, T23 turret, 76 mm M1A2 with muzzle brake, HVSS (legacy/js/0350_17e_models-2-*), ported to src/presentation/models/vehicles.js",
+      "builder": "easyeight",
+      "x0": 0.5,
+      "pivot": [0.3, 0, 1.9],
+      "stands_in": { "sherman_76mm_us": "the M4A1(76) is the same T23 turret and 76 mm on the older VVSS hull; the Easy Eight stands in" },
+      "squads": ["sherman_easy_8_us", "sherman_76mm_us"]
+    },
+    "m4_105_dozer": {
+      "class": "vehicle",
+      "name": "M4(105) Sherman with M1 bulldozer",
+      "source": "v214 bulldozer builder: the M4 with the 105 mm howitzer in the M52 mantlet and the M1 dozer kit (Britannica side view) (legacy/js/0350_17e_models-2-*), ported to src/presentation/models/vehicles.js",
+      "builder": "shermandozer",
+      "x0": 0.55,
+      "pivot": [-0.12, 0, 1.86],
+      "squads": ["sherman_bulldozer_us"]
+    },
+    "m4_calliope": {
+      "class": "vehicle",
+      "name": "M4 Sherman with T34 Calliope (Whizbang)",
+      "source": "v214 whizbang builder: the M4 carrying the T34 60-tube launcher, measured from its side view; the turret does not turn on its own (as in v214) (legacy/js/0350_17e_models-2-*), ported to src/presentation/models/vehicles.js",
+      "builder": "whizbang",
+      "x0": 0.15,
+      "squads": ["sherman_whizbang_us"]
     },
     "m3_lee": {
       "class": "vehicle",
@@ -983,7 +1004,15 @@
       "builder": "churchill",
       "pivot": [0.28, 0, 1.74],
       "size": [7.44, 3.25, 2.49],
-      "squads": ["churchill_africa_uk"]
+      "stands_in": {
+        "churchill_75mm_africa_uk": "the 75 mm Churchill is the same A22 hull and cast-welded turret with the 75 mm instead of the 6-pounder; the Churchill IV stands in",
+        "churchill_na75_75mm_africa_uk": "the NA75 is a Churchill IV with a Sherman's 75 mm and mantlet; the Churchill IV stands in",
+        "command_churchill_africa_uk": "the command Churchill differs only by its radios and aerials; the Churchill IV stands in",
+        "churchill_arv_africa_uk": "the ARV is the Churchill hull with a fixed superstructure and jib instead of the turret; the Churchill IV stands in",
+        "churchill_black_prince_africa_uk": "the Black Prince is a wider Churchill with a large 17-pounder turret; the Churchill IV stands in",
+        "churchill_crocodile_africa_uk": "the Crocodile is a Churchill VII with a flame projector and a fuel trailer; the Churchill IV stands in"
+      },
+      "squads": ["churchill_africa_uk", "churchill_75mm_africa_uk", "churchill_na75_75mm_africa_uk", "command_churchill_africa_uk", "churchill_arv_africa_uk", "churchill_black_prince_africa_uk", "churchill_crocodile_africa_uk"]
     },
     "churchill_avre": {
       "class": "vehicle",
@@ -1009,7 +1038,11 @@
       "source": "Published No. 13 cab GS figures 171 × 88 in, 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the Maple Leaf Up forum), wheelbase 101 in (2.57 m, Wikipedia); cab, fenders, brush guard, spare wheel, body, lockers and the flat-topped tilt measured on the user's reference (3d_blender_ref cmp_chevrolet_c15a_15cwt: the model's side, end, top and under views and its 15cwt GP blueprint) at the published length, the tilt at the blueprint's 2.56 m, drawn in src/presentation/models/blueprint-vehicles.js. The Pheasant's tractor (user 2026-12-12: the 17-pdr is towed by the CMP)",
       "builder": "cmp15",
       "size": [4.343, 2.235, 2.56],
-      "squads": ["cwt_15_truck_africa_uk", "cwt_15_truck_repair_resupply_africa_uk", "pheasant_halftrack_africa_uk"]
+      "stands_in": {
+        "cwt_lrdg_truck_africa_uk_uk": "the LRDG's Chevrolet 30-cwt is a larger open truck of the same Canadian pattern; the CMP 15cwt stands in",
+        "cwt_lrdg_truck_2pdr_africa_uk": "the LRDG's Chevrolet 30-cwt with a 2-pounder on its bed; the CMP 15cwt stands in"
+      },
+      "squads": ["cwt_15_truck_africa_uk", "cwt_15_truck_repair_resupply_africa_uk", "pheasant_halftrack_africa_uk", "cwt_lrdg_truck_africa_uk_uk", "cwt_lrdg_truck_2pdr_africa_uk"]
     },
     "cmp_15cwt_medical": {
       "class": "vehicle",

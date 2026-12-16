@@ -1,6 +1,6 @@
 // presentation/models — the bake engine, unit meshes and baked sprites (D7).
 export { Mesh, viewFor, lightFor, renderMesh, bakeSprite, BUST, bustFrame, bakeBust } from './bake.js';
-export { tank, teamWeapon, vehicle, build } from './mesh.js';
+export { teamWeapon, vehicle, build } from './mesh.js';
 export { VEHICLES } from './vehicles.js';
 export { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';

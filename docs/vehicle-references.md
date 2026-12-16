@@ -63,6 +63,14 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | --- | --- | --- | --- | --- | --- |
 | HMC M8 Scott, late production (replaces the v214 port) | `scott_us` | open turret on the M5 light tank | 4.98 × 2.32 × 2.72 m (with sand shields, over the AA MG) | reference render (3d_blender_ref AEF_M8_A1_HMC_ Scott), the user's 1:35 late-production drawing | ✓ |
 
+## Reused models (2026-12-16, user)
+
+The remaining vehicles take a v214 model or the model of a vehicle on the same hull (`docs/vehicle-model-plan.md`, reuse
+plan): the v214 Sherman family (M4 75 mm for the Sherman, British Sherman and Firefly; M4A3E8 for the Easy Eight and the
+76 mm Sherman; M4(105) dozer; Calliope) and Panzer IV H, ported unchanged; the Churchill IV for the 75 mm, NA75, command,
+ARV, Black Prince and Crocodile Churchills; the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
+(`source` in `data/art/models.json`); no new blueprint work. The Crusaders wait for the user's own model.
+
 ## Sources used for Phase 2 (2026-12-12)
 
 The user supplied orthographic reference renders (`thomaslsh633/3d_blender_ref`, kept outside this repository) and asked

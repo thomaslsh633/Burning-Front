@@ -7,11 +7,11 @@
 - the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion, shaded in floats and clamped once so a bright face keeps its hue; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
-- vehicle templates (`mesh.js`): `tank` from blueprint sizes in `data/art/models.json`; `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
+- model templates (`mesh.js`): `vehicle` (below); `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
 - vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
   and markings v214 added: M24, M31, jeep, M29, M3 half-track (M3, 75 mm GMC, M16, ambulance), M18, M8 Greyhound,
   M7; Tiger I, Panther, Pz.Bef.Wg. IV, Brummbär, StuG III G, Marder III M, Wespe, Hummel, Bergepanther,
-  SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M3 Lee; `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
+  SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M3 Lee; the Sherman family (M4 75 mm, M4A3E8, M4(105) with the M1 dozer, the T34 Calliope) and the Panzer IV H (2026-12-16, reuse plan); `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - vehicles from blueprints (`blueprint-vehicles.js`, D7-3 Phase 2): models with no v214 builder, from published data and
   measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, the Archer on its chassis, Churchill IV and AVRE, Centaur IV, CMP 15cwt
@@ -53,7 +53,7 @@
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `tank`, `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
+- `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside

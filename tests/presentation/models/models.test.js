@@ -5,7 +5,7 @@ import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { gameData } from '../../helpers/game-data.js';
 
-const data = gameData(), art = data.art, sherman = art.models.m4a1_sherman, OLIVE = art.paints.american;
+const data = gameData(), art = data.art, sherman = art.models.m4_sherman, OLIVE = art.paints.american;
 const extent = polys => { const xs = polys.flatMap(p => p.pts.map(q => q[0])), ys = polys.flatMap(p => p.pts.map(q => q[1])); return { w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; };
 
 test('models: every squad a model names exists; every model has a source and fits its blueprint', () => {
@@ -19,8 +19,9 @@ test('bake engine: true scale (side view as long as the hull, end-on as wide), t
   const m = build(sherman, OLIVE), S = 10, view = viewFor(0, (35 * Math.PI) / 180), L = lightFor(0);
   const span = yaw => { const r = renderMesh(m.hull, { yaw, S, ss: 1, W: 120, H: 80, px: 60, py: 50, view, L }); let a = 1e9, b = -1e9;
     for (let k = 0; k < r.BW * r.BH; k++) if (r.img[k * 4 + 3]) { const x = k % r.BW; a = Math.min(a, x); b = Math.max(b, x); } return b - a + 1; };
-  assert.ok(Math.abs(span(0) - sherman.length * S) <= 2, `side ${span(0)}`);
-  assert.ok(Math.abs(span(Math.PI / 2) - sherman.width * S) <= 2, `end ${span(Math.PI / 2)}`);
+  const ext = k => { let a = Infinity, b = -Infinity; for (let i = k; i < m.hull.P.length; i += 3) { a = Math.min(a, m.hull.P[i]); b = Math.max(b, m.hull.P[i]); } return b - a; };
+  assert.ok(Math.abs(span(0) - ext(0) * S) <= 2, `side ${span(0)}`);
+  assert.ok(Math.abs(span(Math.PI / 2) - ext(1) * S) <= 2, `end ${span(Math.PI / 2)}`);
   const box = new Mesh(), red = box.mat([200, 0, 0], { noise: 0, dirt: 0 }), blue = box.mat([0, 0, 200], { noise: 0, dirt: 0 });
   box.box(-1, 1, -1, 1, 0, 1, red); box.box(-0.5, 0.5, -0.5, 0.5, 1, 3, blue);   // a tall blue block on a red slab
   const r = renderMesh(box, { yaw: 0, S: 10, ss: 1, W: 60, H: 60, px: 30, py: 45, view, L }), at = (x, y) => [...r.img.slice((y * r.BW + x) * 4, (y * r.BW + x) * 4 + 3)];
@@ -28,7 +29,6 @@ test('bake engine: true scale (side view as long as the hull, end-on as wide), t
   assert.ok(top[2] > top[0], `the column's top shows blue, not the slab behind: ${top}`);
   const left = at(23, 40), right = at(37, 40);
   assert.ok(left[2] + left[0] >= right[2] + right[0], 'the face toward the upper-left light is not darker');
-  assert.deepEqual(m.pivot, [sherman.turret.x, 0, sherman.height - sherman.turret.height]);
 });
 
 test('renderer: a unit with a model is drawn as it, facing and turret on screen; the cache bakes each frame once', () => {
