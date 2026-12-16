@@ -5,8 +5,8 @@ unchanged to `src/presentation/models/vehicles.js` (template `vehicle` in `mesh.
 variants (Phase 4). Wehrmacht: every produced vehicle but the Sturmtiger (Phase 3; v214 also had the Kettenkrad and
 Wirbelwind), plus the Afrikakorps squads on the same vehicles (Tigers, command Pz IV, StuG D, Marder, Walking Stuka,
 Opel Blitz). Afrikakorps: Panzer III L (also the Flammpanzer III) and the 8-Rad (also the command 8-Rad); its other
-vehicles have no v214 builder (Phase 2 / 3). British: v214's M5A1 stands in for the desert Stuart and its M3 Lee for the
-Grant (their own models later). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
+vehicles have no v214 builder (Phase 2 / 3). British: v214's M3 Lee stands in for the Grant (its own model later); v214's M5A1 stood in for
+the desert Stuart until the M3 Stuart was drawn (2026-12-16; the M5A1 builder was then removed, no squad used it). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
 the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 2 (base units with no
 builder: the user reviews the blueprints and photos first; references and decisions in `docs/vehicle-references.md`),
 then Phase 3 and 4.
@@ -20,7 +20,7 @@ drawings. Not done in Phase 2: the Crusader II / III / AA (the user's own local 
 a Pheasant carriage (the 17-pdr team weapon keeps the `g17pdr` carriage). Kettenkrad and M29 came with Phase 1.
 Phase 3 started (2026-12-14): the Carro Armato M13/40 (`m13_40`, also the command M13/40) from the user's blueprints,
 approved by the user (2026-12-14); the P26/40 (`p26_40`) from the user's blueprints, approved (2026-12-14); the L6/40 and L6/40 Lf (`l6_40`,
-`l6_40_flame`) from the user's reference render and blueprints (rebuilt on the render 2026-12-14), approved (2026-12-14). The Semovente 75/18 (`semovente_75_18`) on the shared M13/40 chassis, its casemate from the user's blueprint, approved (2026-12-14; the shared guards raised clear of the track). The Sturmtiger (`sturmtiger`) from the user's 4-view blueprints and renders, approved (2026-12-14, after one review). The Archer (`archer`) on the Valentine chassis turned round, from the user's drawing and reference render, approved (2026-12-14, after three reviews). The Churchill IV (`churchill`) from the user's reference render, scaled by axis to the published size, its turret and guard tops from the user's drawing, approved (2026-12-14, after one review). The Churchill AVRE (`churchill_avre`): the Churchill IV with the Petard measured on the user's AVRE reference render, approved (2026-12-14). The Flakpanzer IV Wirbelwind (`wirbelwind`) rebuilt from the user's reference render, scaled by axis to the published size, in place of the v214 port, approved (2026-12-14, after one review). The HMC M8 Scott (`m8_scott`), late production, rebuilt from the user's reference render and 1:35 drawing (sand shields, ring-mount M2, rear box) in place of the v214 port, approved (2026-12-14, after one review). The Centaur IV (`centaur`) from the user's 4-view drawings and photos, scaled to the published height, approved (2026-12-14, after one review).
+`l6_40_flame`) from the user's reference render and blueprints (rebuilt on the render 2026-12-14), approved (2026-12-14). The Semovente 75/18 (`semovente_75_18`) on the shared M13/40 chassis, its casemate from the user's blueprint, approved (2026-12-14; the shared guards raised clear of the track). The Sturmtiger (`sturmtiger`) from the user's 4-view blueprints and renders, approved (2026-12-14, after one review). The Archer (`archer`) on the Valentine chassis turned round, from the user's drawing and reference render, approved (2026-12-14, after three reviews). The Churchill IV (`churchill`) from the user's reference render, scaled by axis to the published size, its turret and guard tops from the user's drawing, approved (2026-12-14, after one review). The Churchill AVRE (`churchill_avre`): the Churchill IV with the Petard measured on the user's AVRE reference render, approved (2026-12-14). The Flakpanzer IV Wirbelwind (`wirbelwind`) rebuilt from the user's reference render, scaled by axis to the published size, in place of the v214 port, approved (2026-12-14, after one review). The HMC M8 Scott (`m8_scott`), late production, rebuilt from the user's reference render and 1:35 drawing (sand shields, ring-mount M2, rear box) in place of the v214 port, approved (2026-12-14, after one review). The Centaur IV (`centaur`) from the user's 4-view drawings and photos, scaled to the published height, approved (2026-12-14, after one review). The desert M3 Stuart (`m3_stuart`, Stuart I) from the user's reference render, in place of the M5A1 stand-in, approved (2026-12-16).
 
 Burning Front draws every unit from **code**: a mesh is built in `src/presentation/models/` (templates in `mesh.js`,
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
@@ -45,7 +45,7 @@ By unlock: 43 base, 41 doctrine, 4 research, 13 conversion (upgrade) targets. Th
 | 0 | New templates in `mesh.js` beside `tank`: casemate, open-top SPG, half-track, wheeled armoured car, truck, light tracked / motorcycle | 6 templates | every later model is a template + numbers |
 | 1 | Port v214 builders unchanged (as the team weapons were): Tiger, Panther, Pz III, Brummbär, StuG / Jagdpanzer, Marder, Wespe, Hummel / Nashorn, M7 Priest, M18, M3 / M16 half-track, SdKfz 251, 221, 231 8-Rad, M8 Greyhound, M24, Lee / Grant, M5 Stuart, jeep, Opel Blitz, Bergepanther, Wanze | ~26 | most base units, geometry already reviewed in v214 (`legacy/js/0340–0410_17e_models-*.js`) |
 | 2 | Base units with no builder, from published dimensions: Crusader, Matilda II, Humber, Dingo, Bishop, CMP 15cwt, SdKfz 250 / 254 / 7 / 9, Kettenkrad, M29 Weasel, R75 motorcycle, Pheasant | ~14 | everything you can build at the start has a model |
-| 3 | Doctrine units: Churchill family, M13/40, P26/40, L6/40, Semovente, Sturmtiger, Archer, Centaur, Wirbelwind, M8 Scott, Goliath | ~14 | battlegroup units |
+| 3 | Doctrine units: Churchill family, M13/40, P26/40, L6/40, Semovente, Sturmtiger, Archer, Centaur, Wirbelwind, M8 Scott (Goliath cut from the roster, 2026-12-14) | ~13 | battlegroup units |
 | 4 | Variants as parts on a shared hull (`stands_in` until then): command aerials, Whizbang rocket rack, dozer blade, Crocodile trailer, AVRE petard, flame guns, 76 mm / Firefly guns | parts | many units, little geometry |
 
 One commit per faction batch inside each phase; each batch gives the user a baked sprite sheet to approve.
@@ -96,7 +96,7 @@ in `docs/session-handover.md` §4. Unity and Godot don't fit (Burning Front has 
 | M13/40 | no | Afrikakorps | m13_40_ak | Carro Armato M13/40 Light Tank | doctrine |
 | M13/40 | no | Afrikakorps | m13_40_command_ak | — | doctrine |
 | M24 Chaffee | yes: 0390 M24 | US | chaffee_us | M24 Chaffee Light Tank | base |
-| M3/M5 Stuart | yes: 0380 M5 | British | stuart_africa_uk | M3 Stuart Light Tank | base |
+| M3 Stuart | no (v214's M5 stood in) | British | stuart_africa_uk | M3 Stuart Light Tank | base |
 | Matilda II | no | British | matilda_africa_uk | Matilda II Heavy Tank | base |
 | P26/40 | no | Afrikakorps | p26_40_ak | P26/40 Medium Tank | doctrine |
 | Panther | yes: 0340 Panther | Wehrmacht | panther_ger | Panther Heavy Tank | doctrine |
@@ -145,12 +145,6 @@ in `docs/session-handover.md` §4. Unity and Godot don't fit (Burning Front has 
 | StuG III / Jagdpanzer IV | yes: 0370 StuG | Wehrmacht | stug_iii_d_ger | StuG III D Assault Gun | doctrine |
 | StuG III / Jagdpanzer IV | yes: 0370 StuG | Wehrmacht | stug_iii_ger | StuG III G Assault Gun | base |
 | Sturmtiger | no | Wehrmacht | sturmtiger_ger | Sturmtiger Heavy Tank | doctrine |
-
-### B casemate (tiny)
-
-| Model (shared hull) | v214 builder | Faction | Unit id | Name | Unlock |
-| --- | --- | --- | --- | --- | --- |
-| Goliath | no | Afrikakorps | goliath_ak | Goliath Demolition Vehicle | doctrine |
 
 ### C open-top SPG
 

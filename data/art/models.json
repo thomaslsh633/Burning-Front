@@ -789,13 +789,13 @@
       "stands_in": { "armored_car_8_rad_command_ak": "the Sd.Kfz. 232 frame aerial is not modelled yet; the 231 stands in" },
       "squads": ["armored_car_8_rad_ak", "armored_car_8_rad_command_ak"]
     },
-    "m5a1_stuart": {
+    "m3_stuart": {
       "class": "vehicle",
-      "name": "M5A1 Stuart light tank",
-      "source": "v214 m5 builder: 4-view (side / top / front / rear, 116.2 px/m) and colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
-      "builder": "m5",
-      "pivot": [0.05, 0, 1.7],
-      "stands_in": { "stuart_africa_uk": "the desert M3 Stuart (riveted hull, radial engine, cupola) is not modelled yet; the M5A1 stands in" },
+      "name": "M3 light tank (Stuart I), early production",
+      "source": "Published 4.53 × 2.24 m, 2.64 m over the AA MG mount (afvdatabase.com, M3 Stuart: 453.1 × 224 cm, 264 cm over the MG mount for early and mid production; dday-overlord.com, M3 Stuart light tank: 4.53 m long); hull, VVSS running gear, sand shields, stowage, turret, cupola, mantlet and guns measured on the user's reference render (side, top, front, rear views and part metrics, 4.54 × 2.26 m); the render's AA MG is raised to 3.12 m, so it is drawn lowered to the published height; drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "m3_stuart",
+      "pivot": [0.1, 0, 1.72],
+      "size": [4.53, 2.24, 2.64],
       "squads": ["stuart_africa_uk"]
     },
     "m3_lee": {

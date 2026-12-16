@@ -34,6 +34,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Churchill IV (Phase 3, doctrine) | `churchill_africa_uk` | heavy infantry tank, 6-pdr turret | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III) | ☐ |
 | Churchill AVRE (Phase 3, doctrine) | `churchill_avre_africa_uk` | the Churchill IV with the Petard | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III AVRE) | ☐ |
 | Centaur IV (A27L, Phase 3, doctrine) | `centaur_africa_uk` | cruiser tank, 95 mm howitzer | 6.35 × 2.91 × 2.49 m | the user's two 4-view drawings, a Cromwell IV sheet, an IBG render and model photos | ✓ |
+| M3 light tank, Stuart I, early production (replaces the M5A1 stand-in) | `stuart_africa_uk` | light tank, riveted hull, VVSS | 4.53 × 2.24 m, 2.64 m over the AA MG mount | reference render (3d_blender_ref Stuart_I) | ✓ |
 
 ## Afrikakorps
 
@@ -88,6 +89,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Flakpanzer IV Wirbelwind | flakpanzer-iv-wirbelwind (all views and part metrics, 2026-12-14) | |
 | Centaur IV | | the user's line and colour 4-view drawings (the colour plate with a 3 m bar), a Cromwell IV marking sheet, an IBG kit render and built-model photos (2026-12-14) |
 | HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
+| M3 Stuart (Stuart I) | Stuart_I (all views and part metrics, 2026-12-16) | |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -230,6 +232,25 @@ hatch, the loader's hatch, the vent, the periscope (2.33 m), lifting eyes. The I
 do, so they are drawn. Left off: aerials, the tow cable, the turret's smoke bomb thrower. Mesh 6.36 × 2.92 × 2.49 m
 (+0.2 %, +0.5 %, −0.2 %). The user's review (2026-12-14, the colour plate): the side skirts redrawn as the lip and
 the two wedge guards. Status: approved by the user (2026-12-14).
+
+**M3 light tank, Stuart I (early production, desert)** (base; replaces the M5A1 that stood in) — published 4.53 × 2.24 m,
+2.64 m over the AA MG mount (afvdatabase.com "M3 Stuart": 453.1 × 224 cm, 264 cm over the MG mount for early and mid
+production; dday-overlord.com "M3 Stuart light tank": 4.53 m long). Measured on the user's reference render Stuart_I (side,
+top, front, rear views at 180.8 px/m and its part metrics: 4.54 × 2.26 m over the sand shields). Running gear (VVSS, the
+M8 Scott's, now a shared kit function): two bogies a side at x 1.04 and −0.25 m, 0.51 m road wheels 0.71 m apart, three
+return rollers, the 0.70 m sprocket ahead at x 1.83 m, the 0.78 m trailing idler at −1.53 m on the ground; the track at
+±0.92 m. Hull: the lower hull ±0.72 m (belly 0.30 m) with the rounded final-drive nose (x 2.11 m), the near-flat glacis
+(1.12–1.25 m) with its bolt rows, the bow MG housing at y −0.43 m and the siren; the superstructure over the tracks
+(±1.10 m, 1.14–1.67 m, x −1.05 to 0.88 m) with its front corners cut back, the driver's front plate sloping back to
+x 0.68 m with two visors, the rivet rows, the sponson pistol ports, the roof ventilators and the ring guard; the engine deck
+(±0.85 m, 1.60 m) with its doors and the sloped rear plate (tools, tail lamps, tow eyes); the stowage box across the deck,
+the boxes on the rear fenders, the two air cleaners, the aerial at the right rear. The sand shields are one plate a side
+from the nose (x 2.27 m) to over the idler, with the fender tops ahead of and behind the superstructure and the head lamps
+on their brush guards. Turret: eight riveted faces (front ±0.36 m at x 0.79 m, widest ±0.66 m) from 1.72 to 2.27 m, the
+roof at 2.47 m sloping down to the front plate; the hexagonal cupola (to 2.58 m) with vision blocks; the rounded mantlet,
+the 37 mm gun (axis 1.97 m, muzzle at x 2.08 m), the coaxial .30 and the sight; the pistol ports. The render's AA .30 is
+raised on its pintle to 3.12 m; it is drawn lowered (receiver at 2.57–2.66 m) to the published height over the mount.
+Mesh 4.51 × 2.28 × 2.66 m (−0.5 %, +1.6 %, +0.8 %). Status: approved by the user (2026-12-16).
 
 **CMP 15cwt, No. 13 cab (GS; ambulance and AA bodies on the same chassis)** — published No. 13 cab GS figures 171 × 88 in,
 90 in to the cab roof, 97–102 in to the canopy by source (4.34 × 2.24 × 2.29 / 2.46–2.59 m; publications compiled on the
