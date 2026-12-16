@@ -1023,6 +1023,19 @@
       "size": [7.44, 3.25, 2.49],
       "squads": ["churchill_avre_africa_uk"]
     },
+    "crusader": {
+      "class": "vehicle",
+      "name": "Crusader II (A15 Mk VI A) cruiser tank",
+      "source": "Published 6.31 m long (with the rear jettison tank), 2.77 m wide, 2.24 m high (en.wikipedia, Crusader tank: 20 ft 8.5 in, 9 ft 1 in, 7 ft 4 in); hull, Christie running gear, side plates, bins and tank measured on the user's Crusader III reference render, the turret, internal mantlet, 2-pounder and hull Besa turret on the user's Crusader II render (both 1:1: their 0.81 m wheels are the published 32 in); drawn in src/presentation/models/blueprint-vehicles.js",
+      "builder": "crusader",
+      "pivot": [0.3, 0, 1.47],
+      "size": [6.31, 2.77, 2.24],
+      "stands_in": {
+        "crusader_57mm_africa_uk": "the Crusader III is the same hull with the 6-pounder in a flat-fronted turret and no Besa turret; the Crusader II stands in",
+        "crusader_aa_africa_uk": "the Crusader AA is the same hull with an open twin-Oerlikon turret; the Crusader II stands in"
+      },
+      "squads": ["crusader_africa_uk", "crusader_57mm_africa_uk", "crusader_aa_africa_uk"]
+    },
     "centaur": {
       "class": "vehicle",
       "name": "Centaur IV (A27L, 95 mm close support)",

@@ -22,7 +22,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 
 | Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
 | --- | --- | --- | --- | --- | --- |
-| Crusader II (A15 Mk VI, 2-pdr) and Crusader III (6-pdr) | `crusader_africa_uk`, `crusader_57mm_africa_uk`; later `crusader_aa_africa_uk` (Phase 3) | tank | ~5.97 × 2.77 × 2.24 m; 5 large road wheels a side; turret differs II / III | 4-view of Mk II and Mk III; Tank Museum (Bovington) Crusader; desert photos (sand shields, hull MG turret on the II) | ☐ |
+| Crusader II (A15 Mk VI A, 2-pdr; also draws the Crusader III and AA) | `crusader_africa_uk`; stands in: `crusader_57mm_africa_uk`, `crusader_aa_africa_uk` | cruiser tank, Christie | 6.31 m with the rear tank, 2.77 × 2.24 m | reference renders (3d_blender_ref crusader_mk3: hull and running gear; crusader_mk2: turret) | ☐ |
 | Matilda II (A12) | `matilda_africa_uk` | tank | ~5.61 × 2.59 × 2.52 m; skirted running gear with mud chutes | 4-view; Bovington or Australian War Memorial example; desert photos (Caunter scheme only as a reference for shape) | ☐ |
 | Humber armoured car **Mk III** (user) | `humber_africa_uk` | armoured car | ~4.6 × 2.2 × 2.3 m (confirm for the Mk III) | 4-view of the Mk III; surviving example; desert photos | ☐ |
 | Daimler Dingo scout car **Mk II** (user) | `dingo_africa_uk` | armoured car | ~3.18 × 1.71 × 1.50 m; wheelbase ? | 4-view; surviving example (open top, folding roof); desert photos | ☐ |
@@ -69,7 +69,8 @@ The remaining vehicles take a v214 model or the model of a vehicle on the same h
 plan): the v214 Sherman family (M4 75 mm for the Sherman, British Sherman and Firefly; M4A3E8 for the Easy Eight and the
 76 mm Sherman; M4(105) dozer; Calliope) and Panzer IV H, ported unchanged; the Churchill IV for the 75 mm, NA75, command,
 ARV, Black Prince and Crocodile Churchills; the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
-(`source` in `data/art/models.json`); no new blueprint work. The Crusaders wait for the user's own model.
+(`source` in `data/art/models.json`); no new blueprint work. The Crusader II was then drawn (below) and also draws the
+Crusader III and AA.
 
 ## Sources used for Phase 2 (2026-12-12)
 
@@ -98,6 +99,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Centaur IV | | the user's line and colour 4-view drawings (the colour plate with a 3 m bar), a Cromwell IV marking sheet, an IBG kit render and built-model photos (2026-12-14) |
 | HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
 | M3 Stuart (Stuart I) | Stuart_I (all views and part metrics, 2026-12-16) | |
+| Crusader II | crusader_mk3 (hull, running gear, side plates, bins, tank) and crusader_mk2 (turret, mantlet, 2-pdr, Besa turret), all views and part metrics (2026-12-16); both 1:1 | |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -276,6 +278,20 @@ Spare wheel upright behind the cab. Body x −0.07 to −2.07, ±1.08 m, floor 0
 a side; GS: the flat-topped tilt to 2.56 m with rounded edges, ±1.10 m, a window each side; ambulance: a box body to 2.45
 m with the crosses; AA: open bed, the tilt hoops stripped, the quad mount on a pedestal. Status: approved by the user
 (2026-12-13).
+
+**Crusader II (A15 Mk VI A)** (2026-12-16, user: built from the Crusader III) — published 6.31 m long with the rear
+jettison tank, 2.77 m wide, 2.24 m high ([en.wikipedia, Crusader tank](https://en.wikipedia.org/wiki/Crusader_tank):
+20 ft 8.5 in, 9 ft 1 in, 7 ft 4 in; one set for the type, not per mark), 32 in (0.81 m) road wheels. The user's renders
+crusader_mk3 and crusader_mk2 are 1:1 (their wheels are 0.813 m; 129.8 px/m on the views) and share the hull. From the
+Mk III render: five Christie wheels a side (x 1.85, 0.98, 0.12, −0.75, −1.61 m, 0.465 m up) with their leading arms,
+the rear sprocket (x −2.39 m), the front idler (x 2.75 m), the 0.275 m track at ±1.16 m; the hull ±0.98 m with its nose
+plates; the riveted side plates (±1.36 m, 0.62–1.09 m) with shaped ends and panel joints, the guard tops, front guard
+boxes, the bins (x −1.46…1.54 m) and rear air cleaners on the guards; the superstructure (1.40–1.47 m), engine deck,
+grille, exhausts; the jettison tank (r 0.24 m, 1.2 m wide) behind. From the Mk II render: the faceted turret (pivot
+x 0.30 m; 1.47–2.08 m, ±0.98 m at its widest, x −0.89…1.0 m), split roof hatch, vent, periscopes, the rear box; the
+internal mantlet (a drum r 0.24 m across the front), the 2-pounder (axis 1.66 m, muzzle x 2.53 m), the coaxial Besa;
+the driver's hood (right) and the Besa turret (left) on the front plate. Mesh 6.40 × 2.74 × 2.22 m (+1.5 %, −1.2 %,
+−1.1 %). Status: built, waiting for the user's review (2026-12-16).
 
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 

@@ -16,7 +16,7 @@ Status (2026-12-12, later): **Phase 2 built, waiting for the user's sheet approv
 truck, ambulance and quad-AA, also the Pheasant's tractor; Sd.Kfz. 250 /1, /3, /7 mortar, /9; Sd.Kfz. 7, 7/1, 9, 254;
 R75 with sidecar). Numbers come from published data and from measurements on the user's reference renders
 (`3d_blender_ref`, outside the repository; no mesh imported); models with no reference render follow the published
-drawings. Not done in Phase 2: the Crusader II / III / AA (the user's own local work, `docs/session-handover.md` §3) and
+drawings. Not done in Phase 2: the Crusader II / III / AA (drawn later, 2026-12-16, from the user's Crusader III and II renders) and
 a Pheasant carriage (the 17-pdr team weapon keeps the `g17pdr` carriage). Kettenkrad and M29 came with Phase 1.
 Phase 3 started (2026-12-14): the Carro Armato M13/40 (`m13_40`, also the command M13/40) from the user's blueprints,
 approved by the user (2026-12-14); the P26/40 (`p26_40`) from the user's blueprints, approved (2026-12-14); the L6/40 and L6/40 Lf (`l6_40`,
@@ -28,7 +28,7 @@ The user stopped the per-model rebuilds (the M4A3(76)W rebuild was discarded): e
 the model of a vehicle on the same hull (`stands_in`), all in one batch, one review sheet and one commit. Models already
 drawn from blueprints stay as they are.
 
-Status: A, B and C approved by the user on one review sheet (2026-12-16); the Crusaders wait for the user's model.
+Status: A, B and C approved by the user on one review sheet (2026-12-16); the Crusader II then drawn from the user's Crusader III and II renders (2026-12-16), waiting for the user's review.
 
 **A. Port the v214 Sherman family** (`legacy/js/0350_17e_models-2-*`, unchanged as in Phase 1, the white stars left out):
 
@@ -50,7 +50,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 | --- | --- | --- |
 | `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk`, `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | the same A22 hull and running gear; only the gun, aerials, turret or trailer differ |
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
-| the user's Crusader II (local work, not in the repository) | `crusader_africa_uk`, `crusader_aa_africa_uk` | wait for the user's commit; then the AA Crusader stands in on it |
+| `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | `crusader_57mm_africa_uk`, `crusader_aa_africa_uk` | the same hull; the Mk III's 6-pounder turret and the AA turret are not drawn |
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
 Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L), StuG III D for Wehrmacht and Afrikakorps (Ausf. G),
