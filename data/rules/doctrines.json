@@ -401,7 +401,6 @@
       "armoured": {
         "units": [
           "armored_car_8_rad_command_ak",
-          "goliath_ak",
           "panzer_iii_flame_ak",
           "panzer_iv_ak",
           "panzer_iv_command_ak"

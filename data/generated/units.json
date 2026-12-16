@@ -7956,46 +7956,6 @@
        "blocks_vehicles": true
       }
      },
-     "goliath_ak": {
-      "coh3_ref": "ebps/races/afrika_korps/vehicles/goliath_ak",
-      "tags": [
-       "goliath",
-       "vehicle"
-      ],
-      "hp": 120,
-      "target_size": 3,
-      "armor": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "directional_damage": {
-       "front": 1,
-       "side": 1,
-       "rear": 1
-      },
-      "resist": {
-       "ballistic": 1,
-       "explosive": 1,
-       "flame": 1,
-       "true": 1
-      },
-      "cost": {
-       "manpower": 75,
-       "munition": 75
-      },
-      "traits": [
-       "repairable"
-      ],
-      "move": {
-       "hex": 5,
-       "pass": "infantry"
-      },
-      "sight": {
-       "hex": 3,
-       "detect_hex": 1
-      }
-     },
      "halftrack_250_20mm_ak": {
       "coh3_ref": "ebps/races/afrika_korps/vehicles/halftrack_250_20mm_ak",
       "tags": [
@@ -11401,39 +11361,6 @@
       "veterancy": {
        "set": "elefant_tank_destroyer_ak"
       },
-      "supply": {
-       "ammo": 18
-      }
-     },
-     "goliath_ak": {
-      "coh3_ref": "sbps/races/afrika_korps/vehicles/goliath_ak",
-      "kind": "vehicle",
-      "role": "logistics",
-      "members": [
-       {
-        "entity": "goliath_ak",
-        "count": 1
-       }
-      ],
-      "price": {
-       "cost": {
-        "manpower": 75,
-        "munition": 75
-       },
-       "from": "coh3stats"
-      },
-      "pop": 0,
-      "build_turns": 3,
-      "tags": [
-       "goliath",
-       "vehicle"
-      ],
-      "source": "coh3stats",
-      "abilities": [
-       "goliath_detonate_ak",
-       "goliath_camo_in_cover_ak",
-       "goliath_auto_detonate_ak"
-      ],
       "supply": {
        "ammo": 18
       }
@@ -16492,13 +16419,6 @@
        "anim_class": "infantry"
       }
      },
-     "goliath_ak": {
-      "name": "entity.goliath_ak.name",
-      "model": {
-       "id": "goliath_ak",
-       "anim_class": "tank_medium"
-      }
-     },
      "guastatori_ak": {
       "name": "entity.guastatori_ak.name",
       "model": {
@@ -16913,16 +16833,6 @@
       "icon": "folgore_paratroopers_ak",
       "menu": {
        "tab": "infantry",
-       "order": 0
-      }
-     },
-     "goliath_ak": {
-      "name": "unit.goliath_ak.name",
-      "short_name": "unit.goliath_ak.short",
-      "desc": "unit.goliath_ak.desc",
-      "icon": "goliath_ak",
-      "menu": {
-       "tab": "vehicles",
        "order": 0
       }
      },

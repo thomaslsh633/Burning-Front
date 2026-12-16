@@ -295,9 +295,7 @@
             "stug_iii_d_ak",
             "truck_2_5_medical_ak"
           ],
-          "doctrine": [
-            "goliath_ak"
-          ],
+          "doctrine": [],
           "research": [],
           "build": {
             "cost": {

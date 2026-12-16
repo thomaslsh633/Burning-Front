@@ -417,9 +417,10 @@ Confirmed 2026-11-25 (rewrite):
   duplicates and unnamed squads — US Sherman Bulldozer ×2, second 4×4, 6×6 and medical 4×4 trucks, the three partisan
   squads; German 222 specialist, tank-hunter Panzergrenadiers; British CWT 15 flatbed and Australian supply truck, the
   unnamed T1 squads (sniper, SAS, Indian infantry, officer, medic), commando Vickers, Marmon-Herrington, Valentine.
+  Afrikakorps' Goliath is cut too (2026-12-14, user).
   Afrikakorps' Stuka and 88 half-tracks are made only in the Heavy Weapon Kompanie (T3A), not both T3 branches.
   Every unit coh3stats.com lists with an English name is in the roster too (e.g. Assault Grenadiers, Guastatori, Folgore,
-  Goliath, Panzer IV for Afrikakorps); squad price, population and build time come from coh3stats where it has the unit.
+  Panzer IV for Afrikakorps); squad price, population and build time come from coh3stats where it has the unit.
 - No battlegroup call-ins and no doctrine buildings (2026-11-26, 2026-11-28): units no CoH3 production building makes
   (doctrine / battlegroup units, restored v214 units) join a tier building — of their CoH3 tier tag when they have one, the
   most similar one otherwise. Doctrine-unlocked: CoH3 battlegroup units (only called in by an ability, only listed on

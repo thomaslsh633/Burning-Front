@@ -195,7 +195,6 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Marder III Tank Destroyer ✓ | `marder_iii_ak` | Base |
 | StuG III D Assault Gun ✓ | `stug_iii_d_ak` | Base |
 | 2.5-tonne Medical Truck ✓ | `truck_2_5_medical_ak` | Base |
-| Goliath Demolition Vehicle ✓ | `goliath_ak` | Doctrine |
 
 ### T3A — `heavy_weapon_kompanie_ak`
 

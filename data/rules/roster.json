@@ -51,7 +51,8 @@
     "panzer_ii_command_ak": "unnamed command variant",
     "royal_engineers_armored_car_ger": "captured German vehicle",
     "royal_engineers_tiger_ger": "captured German vehicle",
-    "royal_engineers_wirbelwind_ger": "captured German vehicle"
+    "royal_engineers_wirbelwind_ger": "captured German vehicle",
+    "goliath_ak": "removed by the user (2026-12-14)"
   },
   "restore": {
     "german": [
