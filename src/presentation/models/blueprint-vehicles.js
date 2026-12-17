@@ -726,6 +726,100 @@ function buildCMP(P, kind) {
   return M;
 }
 
+/** Chevrolet WB 30-cwt 4×2 as the Long Range Desert Group stripped it: 5.3 × 2.1 m, 1.8 m to the body (IWM, the
+ *  recovered LRDG truck), 134 in (3.40 m) wheelbase (truck-encyclopedia); no reference model: the published description.
+ *  Doors, windscreen and roof removed, the condenser can on the bumper, single sand tyres, the steel body with sand
+ *  channels on its sides, fuel tins and bedrolls. kind: mg (twin Vickers K forward of the passenger, a Vickers on a pedestal
+ *  over the tail) or 2pdr (the twin Vickers K and a 2-pounder on its platform in the body, firing over the tail). */
+function buildLRDG(P, kind) {
+  const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark, R = 0.46, FX = 1.8, RX = -1.6;
+  // axle beams ending on the wheel discs (the rear one in the differential), U-bolts, leaf springs, chassis rails on them
+  const WI = 0.8 - 0.135;                                                                                      // the wheels' inner faces
+  for (const x of [FX, RX]) {
+    axle(M, K, x, 0.8, R, 0.27, { guard: false });
+    for (const [a, b] of x === RX ? [[-WI, -0.12], [0.12, WI]] : [[-WI, WI]]) M.box(x - 0.05, x + 0.05, a, b, R - 0.05, R + 0.05, dark);
+    for (const f of [1, -1]) { M.box(x - 0.05, x + 0.05, f * 0.4 - 0.05, f * 0.4 + 0.05, R + 0.05, 0.57, dark); M.box(x - 0.45, x + 0.45, f * 0.4 - 0.05, f * 0.4 + 0.05, 0.53, 0.57, dark); }
+  }
+  lathe(M, 'y', [RX, -0.12, R], [[0, 0], [0, 0.19], [0.24, 0.19], [0.24, 0]], 14, dark);                       // differential
+  M.box(-2.55, 2.45, -0.45, 0.45, 0.57, 0.74, dark);                                                           // chassis rails
+  // front: bumper with the condenser can and its pipe, the radiator grille, the rounded bonnet
+  M.box(2.45, 2.57, -0.95, 0.95, 0.55, 0.7, dark);
+  for (const f of [1, -1]) M.box(2.4, 2.46, f * 0.4 - 0.04, f * 0.4 + 0.04, 0.55, 0.72, dark);
+  lathe(M, 'z', [2.51, 0.3, 0.7], [[0, 0], [0, 0.09], [0.36, 0.09], [0.38, 0.05], [0.38, 0]], 12, dark);
+  v5Rod(M, [2.51, 0.3, 1.06], [2.36, 0.3, 1.24], 0.025, dark, 6);
+  loft(M, [[2.38, [[0.4, 0.74], [0.42, 1.2], [0.3, 1.32], [0, 1.34]]], [1.28, [[0.45, 0.74], [0.47, 1.26], [0.34, 1.38], [0, 1.4]]]], hull);
+  M.box(2.38, 2.41, -0.3, 0.3, 0.78, 1.22, K.grille);
+  for (let k = 0; k < 7; k++) { const y = -0.27 + k * 0.09; M.box(2.4, 2.42, y - 0.012, y + 0.012, 0.78, 1.22, dark); }
+  for (const f of [1, -1]) for (let k = 0; k < 4; k++) { const x = 1.5 + k * 0.12, y = 0.41 + ((2.38 - x) / 1.1) * 0.05; M.box(x - 0.025, x + 0.025, f * y - 0.008, f * y + 0.008, 1.0, 1.18, K.grille); }   // bonnet louvres
+  // front wings over the wheels down to the running boards, the head lamps on their stalks
+  const arc = Array.from({ length: 10 }, (_, k) => { const t = 0.12 + (k / 9) * (Math.PI - 0.24); return [FX + Math.cos(t) * 0.6, R + Math.sin(t) * 0.6]; });
+  arc.push([1.0, 0.76], [0.4, 0.76]);
+  for (let i = 0; i + 1 < arc.length; i++) { const [p, q] = [arc[i], arc[i + 1]];
+    for (const f of [1, -1]) M.hex8([[p[0], f * 0.44, p[1]], [q[0], f * 0.44, q[1]], [q[0], f * 1.0, q[1]], [p[0], f * 1.0, p[1]],
+      [p[0], f * 0.44, p[1] + 0.035], [q[0], f * 0.44, q[1] + 0.035], [q[0], f * 1.0, q[1] + 0.035], [p[0], f * 1.0, p[1] + 0.035]], hull); }
+  const wz = x => { for (let i = 0; i + 1 < arc.length; i++) { const [p, q] = [arc[i], arc[i + 1]]; if ((x - p[0]) * (x - q[0]) <= 0) return p[1] + ((x - p[0]) / (q[0] - p[0])) * (q[1] - p[1]) + 0.035; } };   // the wing's top at x
+  for (const f of [1, -1]) { v5Rod(M, [2.18, f * 0.66, wz(2.18)], [2.18, f * 0.66, 1.03], 0.025, dark, 6); lamp(M, K, 2.15, f * 0.66, 1.12, 0.09); }
+  // the open cab: scuttle and dash, floor, bench seat, right-hand steering, the sun compass on the dash
+  M.box(1.08, 1.28, -0.72, 0.72, 0.74, 1.45, hull);
+  M.box(0.38, 1.08, -0.72, 0.72, 0.74, 0.8, K.inner);
+  M.box(0.45, 0.85, -0.7, 0.7, 0.8, 1.0, K.seat); M.box(0.38, 0.48, -0.7, 0.7, 1.0, 1.4, K.seat);
+  v5Rod(M, [1.08, -0.4, 1.15], [0.9, -0.4, 1.36], 0.025, dark, 6);
+  lathe(M, 'z', [0.9, -0.4, 1.34], [[0, 0.17], [0, 0.2], [0.03, 0.2], [0.03, 0.17], [0, 0.17]], 18, K.black);   // steering wheel rim
+  M.box(0.88, 0.92, -0.58, -0.22, 1.35, 1.37, K.black);
+  v5Rod(M, [1.2, -0.12, 1.45], [1.2, -0.12, 1.55], 0.015, dark, 5); lathe(M, 'z', [1.2, -0.12, 1.55], [[0, 0], [0, 0.08], [0.015, 0.08], [0.02, 0]], 14, K.wheel);   // sun compass
+  // body: subframe on the rails, steel sides, the sand channels in brackets along both sides, tail lamps, tow hook
+  M.box(-2.65, 0.35, -0.45, 0.45, 0.74, 1.03, dark);
+  const B = plan([[0.35, 1.0], [-2.65, 1.0]]);
+  const Ai = tub(M, B, B, 1.03, 1.45, 0.03, hull, K.inner);
+  deck(M, Ai, 1.05, K.wood);
+  for (const f of [1, -1]) {
+    const [ya, yb] = onSide(f, 1.0, 1.05);                                                                    // on the wall's outer face
+    for (const [z0, z1] of [[1.04, 1.22], [1.25, 1.43]]) { M.box(-2.35, -0.15, ya, yb, z0, z1, dark);
+      M.box(-2.33, -0.17, f * 1.05 - 0.004, f * 1.05 + 0.004, z0 + 0.05, z1 - 0.05, K.black); }                   // channel and its groove
+    for (const x of [-0.4, -2.1]) M.box(x - 0.04, x + 0.04, ...onSide(f, 1.0, 1.06), 1.04, 1.45, K.black);        // brackets
+    M.box(-2.67, -2.65, f * 0.85 - 0.06, f * 0.85 + 0.06, 1.1, 1.2, K.lamp);
+  }
+  M.box(-2.75, -2.65, -0.06, 0.06, 0.62, 0.74, dark);
+  // load: fuel tins against the front board, bedrolls and ammunition boxes
+  for (let i = 0; i < 6; i++) for (const f of [1, -1]) { const y = f * (0.12 + i * 0.14); M.box(0.0, 0.3, y - 0.065, y + 0.065, 1.05, 1.4, i % 2 ? K.canvas : dark); }
+  for (const [x, y] of [[-0.55, 0.55], [-0.55, -0.55]]) lathe(M, 'y', [x, y - 0.35, 1.17], [[0, 0], [0, 0.12], [0.7, 0.12], [0.7, 0]], 12, K.canvas);
+  for (const [x, y] of [[-1.15, 0.7], [-1.15, -0.7], [-2.3, 0.6], [-2.3, -0.6]]) M.box(x - 0.2, x + 0.2, y - 0.12, y + 0.12, 1.05, 1.3, dark);
+  // twin Vickers K on a post forward of the passenger (left), pan magazines on top
+  v5Rod(M, [1.2, 0.45, 1.45], [1.2, 0.45, 1.62], 0.03, dark, 8);
+  M.box(1.02, 1.36, 0.37, 0.53, 1.62, 1.72, K.gun);
+  for (const y of [0.4, 0.5]) { barrel(M, [1.36, y, 1.67], [[0.5, 0.018], [0.06, 0.026]], K.gun, 8); lathe(M, 'z', [1.17, y, 1.72], [[0, 0], [0, 0.07], [0.03, 0.07], [0.03, 0]], 12, dark); }
+  for (const y of [0.4, 0.5]) v5Rod(M, [1.02, y, 1.67], [0.92, y, 1.6], 0.012, dark, 5);                            // spade grips
+  if (kind === '2pdr') {
+    // the 2-pounder on its platform in the body, firing over the tail: hub, top carriage, cheeks, the shield leaning back
+    // from the muzzle side, the tube (L/52, to x −2.6), recoil cylinders, breech ring
+    const xt = -1.0, zt = 1.8, sx = z => xt - 0.34 + (z - 1.35) * 0.36;
+    lathe(M, 'z', [xt - 0.1, 0, 1.05], [[0, 0], [0, 0.26], [0.18, 0.24], [0.18, 0]], 20, hull);
+    M.box(xt - 0.25, xt + 0.5, -0.24, 0.24, 1.23, 1.37, hull);
+    for (const f of [1, -1]) M.box(xt - 0.05, xt + 0.45, ...onSide(f, 0.135, 0.185), 1.37, 1.71, hull);           // cheeks up to the cradle
+    const sh = (y0, y1, y2, y3, z0, z1) => M.hex8([[sx(z0), y0, z0], [sx(z0), y1, z0], [sx(z1), y3, z1], [sx(z1), y2, z1],
+      [sx(z0) + 0.012, y0, z0], [sx(z0) + 0.012, y1, z0], [sx(z1) + 0.012, y3, z1], [sx(z1) + 0.012, y2, z1]], hull);
+    for (const f of [1, -1]) { const [a, b] = onSide(f, 0.06, 0.62), [c, d] = onSide(f, 0.06, 0.48);
+      sh(a, b, a, b, 1.35, 2.01); sh(a, b, c, d, 2.01, 2.15); }                                                  // shield halves, top outer corners cut
+    M.hex8([[sx(1.35), -0.06, 1.35], [sx(1.35), 0.06, 1.35], [sx(1.67), 0.06, 1.67], [sx(1.67), -0.06, 1.67],
+      [sx(1.35) + 0.012, -0.06, 1.35], [sx(1.35) + 0.012, 0.06, 1.35], [sx(1.67) + 0.012, 0.06, 1.67], [sx(1.67) + 0.012, -0.06, 1.67]], hull);
+    for (const f of [1, -1]) { const [y0, y1] = onSide(f, 0.185, 0.3), b = z => sx(z) + 0.012;                      // brackets: shield back to the cheeks
+      M.hex8([[b(1.51), y0, 1.51], [xt - 0.05, y0, 1.51], [xt - 0.05, y1, 1.51], [b(1.51), y1, 1.51], [b(1.57), y0, 1.57], [xt - 0.05, y0, 1.57], [xt - 0.05, y1, 1.57], [b(1.57), y1, 1.57]], dark); }
+    M.box(xt - 0.7, xt + 0.7, -0.135, 0.135, 1.62, 1.71, hull);                                                   // cradle (the recoil cylinders in it)
+    M.box(xt + 0.42, xt + 0.7, -0.09, 0.09, 1.71, zt + 0.1, K.gun);                                               // breech ring on the cradle
+    barrel(M, [xt - 1.6, 0, zt], [[0.02, 0.04], [1.38, 0.034], [0.02, 0.04], [0.6, 0.048]], K.gun, 14);           // L/52 tube to the breech
+    M.box(xt + 0.15, xt + 0.4, 0.1, 0.16, 1.71, 1.85, dark);                                                      // sight
+  } else {
+    // Vickers on a pedestal over the tail: column, cradle, receiver, the water-jacketed barrel, ammunition box
+    lathe(M, 'z', [-1.85, 0, 1.05], [[0, 0], [0, 0.12], [0.06, 0.08], [0.69, 0.06], [0.69, 0]], 12, dark);
+    M.box(-2.0, -1.72, -0.08, 0.08, 1.74, 1.84, dark);
+    M.box(-1.95, -1.62, -0.07, 0.07, 1.84, 1.98, K.gun);
+    barrel(M, [-2.61, 0, 1.91], [[0.06, 0.03], [0.6, 0.055]], K.gun, 12);
+    M.box(-1.86, -1.66, 0.07, 0.23, 1.8, 1.94, dark);
+    for (const f of [1, -1]) v5Rod(M, [-1.62, f * 0.05, 1.9], [-1.5, f * 0.05, 1.86], 0.012, dark, 5);
+  }
+  return M;
+}
+
 /** The Crusader III turret (grp 1): a flat front plate with the 6-pounder in a box mantlet, the sides pointed at x 0.55 m. */
 function crusader3Turret(M, K) {
   const hull = K.hull, lv = (z, h) => [z, plan(h)];
@@ -2493,7 +2587,7 @@ function buildL6(P, flame = false) {
 
 export const BLUEPRINT_VEHICLES = {
   matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, 'avre'), churchill_bp: P => buildChurchill(P, 'bp'), churchill_croc: P => buildChurchill(P, 'croc'), churchill_75: P => buildChurchill(P, '75'), churchill_na75: P => buildChurchill(P, 'na75'), churchill_cmd: P => buildChurchill(P, 'cmd'), churchill_arv: P => buildChurchill(P, 'arv'), centaur: buildCentaur, crusader: buildCrusader, crusader3: P => buildCrusader(P, 3), crusader_aa: P => buildCrusader(P, 'aa'),
-  cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
+  cmp15: P => buildCMP(P, 'gs'), lrdg: P => buildLRDG(P, 'mg'), lrdg_2pdr: P => buildLRDG(P, '2pdr'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, wirbelwind: buildWirbelwind, m8_scott: buildM8Scott, m3_stuart: buildM3Stuart, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
 };

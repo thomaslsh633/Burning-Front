@@ -29,7 +29,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 | Bishop (25-pdr on the Valentine II chassis) | `bishop_africa_uk` | casemate | length, height of the box superstructure ? | 4-view; photos (few survive: wartime photos may be the main source) | ☐ |
 | CMP 15cwt truck, **Cab 13** (user: the cab CoH3 shows) | `cwt_15_truck_africa_uk`, `cwt_15_truck_repair_resupply_africa_uk`; conversions `cwt_15_quad_mount_africa_uk`, `cwt_15_truck_medical_africa_uk` | truck | length, width, wheelbase ? | 4-view with the Cab 13; restored examples; desert photos (open cab, sand tyres); the AA and medical bodies | ☐ |
 | 17-pounder "Pheasant" gun towed by the CMP 15cwt Cab 13 (user) | `pheasant_halftrack_africa_uk` | truck (the CMP above) + towed gun | the Pheasant carriage: 17-pdr barrel on a 25-pdr carriage (the existing `g17pdr` team weapon is the standard split-trail carriage); towing hitch height ? | 17-pdr Pheasant drawing or kit plan; photos of the gun; CoH3 data: a towing tractor that deploys the gun as an emplacement | ☐ |
-| Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | Phase 3 (doctrine), listed here because it shares the truck template | 4-view; LRDG photos (stowage, guns) | ☐ |
+| Chevrolet 30cwt LRDG truck | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | truck | 5.3 × 2.1 × 1.8 m to the body (IWM), 134 in wheelbase | published description only, no drawing (Phase 4 #12, 2026-12-17) | ☑ |
 | Archer (Phase 3, doctrine) | `archer_africa_uk` | open-top SPG on the Valentine | 6.68 (over the gun) × 2.76 × 2.25 m | the user's 4-view drawing and reference render (3d_blender_ref GB44_Archer_Custom_guns) | ☐ |
 | Churchill IV (Phase 3, doctrine) | `churchill_africa_uk` | heavy infantry tank, 6-pdr turret | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III) | ☐ |
 | Churchill AVRE (Phase 3, doctrine) | `churchill_avre_africa_uk` | the Churchill IV with the Petard | 7.44 × 3.25 × 2.49 m | reference render (3d_blender_ref Churchill MK.III AVRE) | ☐ |
@@ -68,7 +68,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 The remaining vehicles take a v214 model or the model of a vehicle on the same hull (`docs/vehicle-model-plan.md`, reuse
 plan): the v214 Sherman family (M4 75 mm for the Sherman and British Sherman, and the Firefly below; M4A3E8 for the Easy Eight and the
 76 mm Sherman; M4(105) dozer; Calliope) and Panzer IV H, ported unchanged; the Churchill IV for the 75 mm, NA75, command,
-ARV, Black Prince and Crocodile Churchills (all since drawn on it, Phase 4); the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
+ARV, Black Prince and Crocodile Churchills (all since drawn on it, Phase 4); the CMP 15cwt for both LRDG trucks (since given their own model, Phase 4). Their sources are the v214 builders'
 (`source` in `data/art/models.json`); no new blueprint work. The Crusader II was then drawn (below) and also draws the
 Crusader III and AA.
 
@@ -263,10 +263,16 @@ unchanged (same mesh hashes) and no new part floats.
 - **Priest Kangaroo** (`priest_kangaroo`): the M7 with the howitzer removed and its opening plated over, the pulpit .50 kept
   ([en.wikipedia, Kangaroo](https://en.wikipedia.org/wiki/Kangaroo_(armoured_personnel_carrier))).
 - **M7B1 Priest (British)**: stays on the M7 model (outwardly the same, on the M4A3 chassis); its stand-in note is gone.
-- **LRDG trucks**: still on the CMP 15cwt. The Chevrolet WB 30-cwt has a 134 in wheelbase
-  ([truck-encyclopedia](https://truck-encyclopedia.com/ww2/us/chevrolet-WB-30cwt.php)) against the CMP's 101 in, with no
-  doors, windscreen or roof, so it needs a new model rather than a part change; no published overall size was found
-  (scale drawings: [the-blueprints](https://the-blueprints.com/blueprints/trucks/chevrolet/25539/view/chevrolet_wb_30cwt_4x2)).
+- **LRDG trucks** (`lrdg_truck`, `lrdg_truck_2pdr`, new builder `buildLRDG`): the Chevrolet WB 30-cwt is a different, larger
+  truck than the CMP 15cwt that stood in, so it got its own model. Published 5.3 × 2.1 × 1.8 m for the recovered LRDG truck
+  ([IWM](https://www.iwm.org.uk/collections/item/object/70000266)) and the 134 in (3.40 m) wheelbase
+  ([truck-encyclopedia](https://truck-encyclopedia.com/ww2/us/chevrolet-WB-30cwt.php)); no reference render or drawing was
+  used. Drawn as the LRDG stripped it (no doors, windscreen or roof; condenser can; single sand tyres; sand channels on the
+  body sides; fuel tins and bedrolls; right-hand drive, sun compass). Armament from CoH3: twin Vickers K forward of the
+  passenger (`vickers_twin_cwt_lrdg_uk`) and a Vickers on a pedestal over the tail (`vickers_rear_cwt_lrdg_uk`); the 2-pounder
+  truck has the twin Vickers K and a 2-pounder on its platform in the body firing over the tail (`2pdr_cwt_lrdg_uk`). Mesh
+  5.35 × 2.12 m (+0.9 %, +1.0 %; the tow hook and sand-channel brackets), 2.00 m to the rear Vickers and 2.17 m to the
+  2-pounder's shield, so no size is checked. The IWM's 1.8 m height is for the wreck; the body sides here stand at 1.45 m.
 
 **M3 Grant (Grant I)** (Phase 4, 2026-12-17) — published 5.64 × 2.72 m
 ([en.wikipedia, M3 Lee](https://en.wikipedia.org/wiki/M3_Lee); 3.12 m high for the Lee) and 119 in (3.02 m) high to the
