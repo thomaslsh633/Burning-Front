@@ -342,13 +342,27 @@ the v214 StuG III G running gear, which the D keeps (`ausfD` option of `buildStu
 blueprint: a fighting compartment of 1.0 m half-width with a flat roof at 1.90 m; in front of it (x 0.85–1.63 m) the
 driver's block on the left (upright front to 1.60 m, sloped top, outer side leaning in, the visor) and a lower block on
 the right (front to 1.52 m); between them the open gun recess (y −0.50 to 0.22 m) with the gun housing (user, 2026-12-17: a rectangular box,
-its front leaning forward, with the cylindrical recoil sleeve coming out of its front face) and the short 7.5 cm StuK 37 L/24 (axis 1.58 m, muzzle at x 2.16 m, inside the hull length); armoured boxes with sloped
+its front leaning forward, with the cylindrical recoil sleeve coming out of its front face; the recess behind it
+filled with a sloped plate flush with the blocks) and the short 7.5 cm StuK 37 L/24 (axis 1.58 m, muzzle at x 2.16 m, inside the hull length); armoured boxes with sloped
 fronts on both fenders (x −0.60 to 0.84 m, to 1.75 m); split crew hatches, the gunner's sight hood and the periscope cover
 on the roof. No cupola, MG shield or smoke dischargers (the blueprint is a later long-gun StuG; only its casemate layout
 was used). Mesh 5.60 × 2.92 × 1.97 m (height +1.0 %; the hull is 5.44 m, +1.1 %, the rear tow hooks add the rest, +4.1 %),
 so no `size` check. The G's floating parts were attached in the shared code: the smoke-discharger rack sits on the
 casemate side, the rear tow brackets and towing eye on the sloped lower plate (the same fix in the Pz III L). Every part
 reaches the ground through others (checked as for the Nashorn).
+
+**Sd.Kfz. 251/16 mittlerer Flammpanzerwagen** (2026-12-17) — the Sd.Kfz. 251 is published 5.80 m long, 2.10 m wide,
+1.75 m high ([en.wikipedia, Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251); no separate figures for the 251/16).
+The user's sd_kfz 251 Flammpanzer render is drawn 1.167 times too large (hull 6.77 × 2.45 m); at 1/1.167, aligned on the
+front wheels, its sprocket lands on the v214 251's. The 251/16 is the v214 251 (`flamm` option of `buildSdKfz251`) with
+the render's parts: a flame projector on a pintle and swivel at each side of the rim, the right one at x −0.75 m and the
+left one at −1.59 m (axis 1.92 m; body, tube and nozzle, grip and valve block), the V-shaped front MG shield, and a
+tarpaulin over the troop compartment (crest 2.18 m) with side drapes and rolled front and rear flaps. The render shows
+the projectors square to the side, reaching 2.12 m from the centreline; that is past the 1.8 m a vehicle may reach in its
+hex (models test), so they are swung 45° forward on their swivels (1.73 m). Mesh 5.87 × 3.47 × 2.21 m (+1.2 % on the
+published length); no `size` check, the projectors and tarpaulin being outside the published hull figures. The 251's
+floating parts were attached in the shared code (the 251/1 has them too): the rear door handles and seam lie on the
+sloped rear plate, the radiator armour slats stay within the narrowing flap.
 
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 

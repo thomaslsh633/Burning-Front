@@ -1788,7 +1788,7 @@ function buildStuG3G(paint, opt = {}) {
     wedge(XS - .01, XF, YL, W, FZ, 1.60, RZ - .05, hull, YL, W - .12);                                   // driver's block: upright front, sloped top, outer side leaning in
     wedge(XS - .01, XF, -W, YR, FZ, 1.52, RZ - .05, hull, -W + .12, YR);                                 // lower right block
     M.box(XS - .01, XF, YR - .005, YL + .005, FZ, 1.42, hull);                                            // recess floor and lower front plate
-    M.box(XS - .012, XS, YR + .02, YL - .02, 1.42, RZ - .07, dark);                                      // recess back wall, in shadow
+    wedge(XS - .01, 1.16, YR - .005, YL + .005, 1.42, 1.74, RZ - .05, hull);                               // recess filled behind the gun housing (user, 2026-12-17)
     M.box(XF, XF + .05, .40, .86, 1.35, 1.52, hull); M.box(XF + .045, XF + .055, .48, .78, 1.42, 1.46, black);   // driver's visor
     for (let k = 0; k < 6; k++) L('x', [XF, -.85 + k * .34, 1.36], [[0, 0], [0, .016], [.012, .016], [.012, 0]], 6, dark);
     // gun housing (user, 2026-12-17): a rectangular box standing in the recess, its front leaning forward, with the cylindrical
@@ -2425,8 +2425,8 @@ function v5StAt(T, x) {
   if (x >= T[0][0]) return T[0][1]; for (let i = 0; i + 1 < T.length; i++) if (x >= T[i + 1][0]) { const t = (x - T[i][0]) / (T[i + 1][0] - T[i][0]); return T[i][1].map((a, k) => a + (T[i + 1][1][k] - a) * t); }
   return T[T.length - 1][1];
 }
-function buildSdKfz251(paint) {
-  const P = paint, M = new Mesh();
+function buildSdKfz251(paint, opt = {}) {   // opt.flamm: the 251/16's two side flame projectors, V-shaped MG shield and tarpaulin
+  const P = paint, M = new Mesh(), FL = !!opt.flamm;
   const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
   const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
   const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 });
@@ -2481,7 +2481,7 @@ function buildSdKfz251(paint) {
     for (let k = 0; k < 7; k++) { const xx = 2.24 - k * .14; v5FacePlate(M, [sp(xx, .30), sp(xx - .06, .30), sp(xx - .06, .65), sp(xx, .65)], .03, [1.8, 0, .9], grille); }
   }
   M.hex8([[2.89, -.44, .62], [2.89, .44, .62], [2.89, .30, 1.20], [2.89, -.30, 1.20], [2.91, -.44, .62], [2.91, .44, .62], [2.91, .30, 1.20], [2.91, -.30, 1.20]], dark);   // radiator armour flaps
-  for (let k = 0; k < 5; k++) M.box(2.905, 2.93, -.36, .36, .72 + k * .10, .75 + k * .10, hull);
+  for (let k = 0; k < 5; k++) { const w = .42 - (.72 + k * .10 - .62) / .58 * .14; M.box(2.905, 2.93, -w, w, .72 + k * .10, .75 + k * .10, hull); }   // slats within the narrowing flap
   for (const sy of [-1, 1]) {
     L('x', [2.70, sy * .55, 1.15], [[0, 0], [0, .08], [.05, .10], [.16, .10], [.18, .085], [.18, 0]], 16, dark);
     L('x', [2.88, sy * .55, 1.15], [[0, 0], [0, .085], [.008, .082], [.008, 0]], 16, glass);
@@ -2509,14 +2509,39 @@ function buildSdKfz251(paint) {
     M.box(-.30, .30, sy > 0 ? .95 : -1.0, sy > 0 ? 1.0 : -.95, .93, 1.02, wood);                                                                            // pick / shovel
   }
   // ---- MG 34 with shield at the front of the compartment, rear MG 34 on its AA mount, rear door handles ----
-  M.hex8([[.59, -.42, TZ - .03], [.59, .42, TZ - .03], [.57, .42, 2.22], [.57, -.42, 2.22], [.61, -.42, TZ - .03], [.61, .42, TZ - .03], [.59, .42, 2.22], [.59, -.42, 2.22]], hull);   // MG shield on the front rim
+  if (FL) for (const sy of [-1, 1]) v5FacePlate(M, [[.64, 0, TZ - .08], [.47, sy * .34, TZ - .08], [.47, sy * .34, 2.18], [.64, 0, 2.18]], .02, [0, 0, 2.0], hull);   // V-shaped MG shield (render)
+  else M.hex8([[.59, -.42, TZ - .03], [.59, .42, TZ - .03], [.57, .42, 2.22], [.57, -.42, 2.22], [.61, -.42, TZ - .03], [.61, .42, TZ - .03], [.59, .42, 2.22], [.59, -.42, 2.22]], hull);   // MG shield on the front rim
   M.box(.52, .62, -.05, .05, TZ - .06, TZ + .02, dark);
   L('x', [.40, 0, 2.02], [[0, 0], [0, .03], [.25, .03], [.25, .022], [.72, .022], [.72, .012], [.84, .012], [.86, .02], [.88, 0]], 10, gun);
   M.box(.25, .58, -.03, .04, 1.98, 2.06, gun); M.box(.54, .58, -.03, .03, TZ, 1.98, dark); L('y', [.38, .04, 2.00], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 12, dark);
   L('z', [-2.56, 0, TZ - .04], [[0, 0], [0, .025], [.26, .025], [.26, 0]], 8, dark); M.box(-2.62, -2.50, -.06, .06, TZ - .06, TZ, dark);
   L('x', [-2.55, 0, 2.08], [[0, 0], [0, .025], [.22, .025], [.22, .02], [.52, .02], [.52, 0]], 10, gun); M.box(-2.70, -2.42, -.03, .04, 2.03, 2.11, gun);
-  for (const yy of [-.10, .10]) L('x', [-2.80, yy, 1.58], [[0, 0], [0, .02], [-.06, .02], [-.06, 0]], 6, dark);
-  M.box(-2.86, -2.80, -.012, .012, 1.42, 1.72, dark);
+  const rp = (y, z) => [-2.88 + (z - 1.44) / .38 * .33, y, z];                                                                                               // on the sloped rear plate
+  for (const yy of [-.10, .10]) v5FacePlate(M, [rp(yy - .02, 1.56), rp(yy + .02, 1.56), rp(yy + .02, 1.60), rp(yy - .02, 1.60)], .05, [0, 0, 1.6], dark);   // door handles
+  v5FacePlate(M, [rp(-.012, 1.46), rp(.012, 1.46), rp(.012, 1.72), rp(-.012, 1.72)], .01, [0, 0, 1.6], dark);                                                // door seam
+  if (FL) {
+    // ---- 251/16 (user's Flammpanzer render, scaled 1/1.167 onto this hull): a flame projector on a pintle at each side of the rim
+    // (right one forward, left one aft), swung 45° forward of the beam so the vehicle stays inside its hex (the render shows them
+    // square to the side, 2.12 m out); tarpaulin over the troop compartment with rolled ends and side drapes ----
+    for (const [sy, x] of [[-1, -.75], [1, -1.59]]) {
+      const d = [Math.SQRT1_2, sy * Math.SQRT1_2, 0], at = t => [x + d[0] * t, sy * .69 + d[1] * t, 1.92];
+      L('z', [x, sy * .69, 1.78], [[0, 0], [0, .03], [.13, .03], [.13, 0]], 10, dark);                                                                     // pintle
+      L('z', [x, sy * .69, 1.85], [[0, 0], [0, .05], [.04, .05], [.04, 0]], 12, dark);                                                                     // swivel
+      v5Rod(M, at(-.19), at(.23), .065, gun, 14); v5Rod(M, at(.23), at(1.33), .034, gun, 10); v5Rod(M, at(1.33), at(1.43), .046, gun, 12);   // body, tube, nozzle
+      const cap = (t, r, f) => { const c = at(t), nn = d.map(q => q * f), ring = Array.from({ length: 14 }, (_, k) => { const w = k * Math.PI / 7; return [c[0] - d[1] * Math.sin(w) * r, c[1] + d[0] * Math.sin(w) * r, c[2] + Math.cos(w) * r]; });
+        for (let k = 0; k < 14; k++) { const j = (k + 1) % 14; M.tri(c, ring[k], ring[j], nn, nn, nn, gun); M.tri(c, ring[j], ring[k], nn, nn, nn, gun); } };   // two-sided end discs
+      cap(-.19, .065, -1); cap(.23, .065, 1); cap(1.33, .046, -1); cap(1.43, .046, 1);
+      const g = at(-.10), v = at(.12);
+      M.box(g[0] - .03, g[0] + .03, g[1] - .03, g[1] + .03, 1.77, 1.865, gun);                                                                                // grip
+      M.box(v[0] - .05, v[0] + .05, v[1] - .05, v[1] + .05, 1.88, 1.97, gun);                                                                                 // valve block
+    }
+    const canvas = M.mat([112, 108, 80], { spec: .03, noise: 1.2 });
+    const sec = (x, crest, w = TR) => [x, [[-w, TZ], [-w * .75, crest - .10], [0, crest], [w * .75, crest - .10], [w, TZ]]];
+    v5Loft(M, [sec(.50, TZ + .10), sec(.05, 2.02), sec(-.60, 2.06), sec(-1.10, 2.18), sec(-1.80, 2.10), sec(-2.52, TZ + .12, TR - .02)], canvas);
+    for (const sy of [-1, 1]) v5Slab(M, [[.50, sy * TR, TZ + .005], [-2.52, sy * (TR - .02), TZ + .005], [-2.52, sy * (TR + .005), TZ - .10], [.50, sy * (TR + .025), TZ - .10]], [0, sy * .012, 0], canvas);   // drapes
+    L('y', [.50, -.62, TZ + .07], [[0, 0], [0, .07], [1.24, .07], [1.24, 0]], 14, canvas);                                                                   // rolled front flap
+    L('y', [-2.52, -.55, TZ + .10], [[0, 0], [0, .08], [1.10, .08], [1.10, 0]], 14, canvas);                                                                 // rolled rear flap
+  }
   for (const sy of [-1, 1]) L('x', [-2.70, sy * .60, 1.30], [[0, 0], [0, .04], [-.05, .04], [-.05, 0]], 10, M.mat([120, 40, 34], { shadow: false }));
   // ---- running gear: steered front wheels, front sprocket, interleaved road wheels, rear idler, track ----
   const YT = .74;
@@ -3738,7 +3763,7 @@ export const VEHICLES = {
   m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
   tiger: buildTiger2, panther: buildPanther2, pz4: buildPanzer4b, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
   stug3g: buildStuG3G, stug3d: buildStuG3D, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, nashorn: buildNashorn, bergepanther: buildBergepanther,
-  sdkfz251: buildSdKfz251, stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
+  sdkfz251: buildSdKfz251, flamm251: P => buildSdKfz251(P, { flamm: true }), stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
   pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3lee: P => buildM3Lee(P),
 };

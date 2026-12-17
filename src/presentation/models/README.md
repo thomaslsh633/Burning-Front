@@ -11,7 +11,7 @@
 - vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
   and markings v214 added: M24, M31, jeep, M29, M3 half-track (M3, 75 mm GMC, M16, ambulance), M18, M8 Greyhound,
   M7; Tiger I, Panther, Pz.Bef.Wg. IV, Brummbär, StuG III G (and the Ausf. D on it), Marder III M, Wespe, Hummel (and the Nashorn on it), Bergepanther,
-  SdKfz 251/1, 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M3 Lee; the Sherman family (M4 75 mm, the Firefly's 17-pounder, M4A3E8, M4(105) with the M1 dozer, the T34 Calliope) and the Panzer IV H (2026-12-16, reuse plan); `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
+  SdKfz 251/1 (and the 251/16 on it), 251/9, 251/8, 221, Wanze, Opel Blitz (cargo, ambulance), Kettenkrad; Panzer III L, Sd.Kfz. 231 8-Rad; M3 Lee; the Sherman family (M4 75 mm, the Firefly's 17-pounder, M4A3E8, M4(105) with the M1 dozer, the T34 Calliope) and the Panzer IV H (2026-12-16, reuse plan); `VEHICLES` by `builder` id; `vehicle(m, paint)` (mesh.js) moves the mesh under the model's centre (`x0`) and splits off
   the triangles built as the turret (`Mesh.grp` → `Mesh.G`) around its `pivot`
 - vehicles from blueprints (`blueprint-vehicles.js`, D7-3 Phase 2): models with no v214 builder, from published data and
   measurements on the user's reference renders (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, the Archer on its chassis, Churchill IV and AVRE, Centaur IV, CMP 15cwt

@@ -711,8 +711,15 @@
       "name": "Sd.Kfz. 251/1 Ausf. D",
       "source": "v214 sdkfz251 builder: side / top / front / rear drawing and colour render (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "sdkfz251",
-      "stands_in": { "halftrack_flame_ger": "the 251/16 flame projectors are not modelled yet; the 251/1 stands in", "halftrack_251_stuka_ak": "the Walking Stuka rocket frames are not modelled yet; the 251/1 stands in" },
-      "squads": ["halftrack_ger", "halftrack_flame_ger", "halftrack_251_stuka_ak"]
+      "stands_in": { "halftrack_251_stuka_ak": "the Walking Stuka rocket frames are not modelled yet; the 251/1 stands in" },
+      "squads": ["halftrack_ger", "halftrack_251_stuka_ak"]
+    },
+    "sdkfz_251_flamm": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 251/16 mittlerer Flammpanzerwagen",
+      "source": "The v214 Sd.Kfz. 251 (src/presentation/models/vehicles.js) with the 251/16 parts from the user's sd_kfz 251 Flammpanzer reference render, whose parts were placed at 1/1.167 (its hull is 6.77 × 2.45 m against the published 5.80 × 2.10 m, en.wikipedia Sd.Kfz. 251): a flame projector on a pintle at each side of the rim (the right one at x -0.75 m, the left one at -1.59 m, axis 1.92 m), swung 45° forward of the beam so the vehicle stays inside its hex (the render shows them square to the side, reaching 2.12 m from the centreline), the V-shaped front MG shield and the tarpaulin over the troop compartment (crest 2.18 m) with rolled ends and side drapes. No size check: the projectors make it 3.5 m wide, and the tarpaulin stands above the published 1.75 m",
+      "builder": "flamm251",
+      "squads": ["halftrack_flame_ger"]
     },
     "sdkfz_251_stummel": {
       "class": "vehicle",

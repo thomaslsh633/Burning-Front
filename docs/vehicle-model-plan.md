@@ -82,7 +82,7 @@ each approved before its commit.
 | 3 | `crusader_aa_africa_uk` | `crusader` → `crusader_aa` (built; the render's length kept) | the AA Mk I's open 40 mm Bofors turret (CoH3 gives it a 40 mm) | Crusader_AA_Mk_I render |
 | 4 | `nashorn_ger` | `hummel` → `nashorn` (built; the render's width and height kept) | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
 | 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` → `stug_iii_d` (built; superstructure remade from the user's 3/4 render and blueprint) | short 7.5 cm, the Ausf. D superstructure and fender boxes | STUG_III_d render (drawn 1.28× too large), StuG III render + blueprint |
-| 6 | `halftrack_flame_ger` | `sdkfz251` | flame projectors | sd_kfz 251 Flammpanzer render |
+| 6 | `halftrack_flame_ger` | `sdkfz251` → `sdkfz_251_flamm` (built; projectors swung 45° forward to stay in the hex) | flame projectors, V-shaped MG shield, tarpaulin | sd_kfz 251 Flammpanzer render (drawn 1.167× too large) |
 | 7 | `halftrack_251_stuka_ak` | `sdkfz251` | rocket frames on the sides | SKDFZ_251 Walking Stuka render |
 | 8 | `marder_iii_ak` | `marder_iii_m` | the Ausf. H (front engine, rear gun shield) | Marder III H render |
 | 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` | wider hull and turret, 17-pdr; the fuel trailer | published drawings |
