@@ -54,7 +54,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
 Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L), StuG III D for Wehrmacht and Afrikakorps (Ausf. G),
-Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), Nashorn (Hummel), fuel
+Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), fuel
 truck (Opel Blitz), assault half-track (M3). Phase 4's part variants are dropped unless the user asks for one.
 
 **Not reused:** v214's Pershing, the older Tiger and Panther, the CCKW, the M8 HMC and M5A1 builders: no producible squad
@@ -80,7 +80,7 @@ each approved before its commit.
 | 1 | `crusader_57mm_africa_uk` | `crusader` → `crusader_iii` (built; the render's 2.14 m height kept) | flat-fronted turret, 6-pounder, cover over the Besa turret | crusader_mk3 render |
 | 2 | `sherman_firefly_africa_uk` | `m4_sherman` → `sherman_firefly` (built) | 17-pounder, turret bustle box, no hull MG | Sherman_Firefly render (not to scale) |
 | 3 | `crusader_aa_africa_uk` | `crusader` → `crusader_aa` (built; the render's length kept) | the AA Mk I's open 40 mm Bofors turret (CoH3 gives it a 40 mm) | Crusader_AA_Mk_I render |
-| 4 | `nashorn_ger` | `hummel` | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
+| 4 | `nashorn_ger` | `hummel` → `nashorn` (built; the render's width and height kept) | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
 | 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` | short 7.5 cm, the Ausf. D hull and no MG shield | STUG_III_d render |
 | 6 | `halftrack_flame_ger` | `sdkfz251` | flame projectors | sd_kfz 251 Flammpanzer render |
 | 7 | `halftrack_251_stuka_ak` | `sdkfz251` | rocket frames on the sides | SKDFZ_251 Walking Stuka render |

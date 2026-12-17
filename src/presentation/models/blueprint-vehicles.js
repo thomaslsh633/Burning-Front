@@ -665,7 +665,7 @@ function crusader3Turret(M, K) {
   lathe(M, 'z', [0.9, 0.22, 1.96], [[0, 0], [0, 0.11], [0.05, 0.09], [0.07, 0]], 12, hull);                          // vent
   for (const [x, y] of [[0.7, 0.45], [0.55, -0.33], [-0.25, -0.15]]) frustum(M, x - 0.07, x + 0.07, y - 0.05, y + 0.05, 2.0, 2.14, 0.01, 0.01, K.dark);   // periscopes
   for (const [x, z] of [[1.08, 1.86], [-0.5, 2.03]]) for (const f of [1, -1]) lathe(M, 'z', [x, f * 0.53, z], [[0, 0], [0, 0.09], [0.07, 0.07], [0.1, 0]], 10, hull);   // domes
-  frustum(M, -0.98, -0.66, -0.54, 0.54, 1.56, 1.95, 0.06, 0, hull);                                                  // rear stowage box
+  frustum(M, -0.98, -0.56, -0.54, 0.54, 1.56, 1.95, 0.06, 0, hull);                                                  // rear stowage box
   frustum(M, 1.3, 1.37, -0.13, 0.32, 1.54, 1.78, 0, 0, hull);                                                         // box mantlet
   barrel(M, [1.37, 0, 1.6], [[0.13, 0.08], [1.25, 0.06], [0.23, 0.075]], K.gun, 12);                                 // 6-pounder
   barrel(M, [1.37, 0.17, 1.68], [[0.12, 0.022]], K.gun, 8);                                                           // coaxial Besa
@@ -683,12 +683,12 @@ function crusaderAATurret(M, K) {
   frustum(M, -0.17, 0.43, -0.5, -0.1, 1.53, 1.75, 0.05, 0.05, dark);                                               // the mount's base
   lathe(M, 'x', [1.38, 0, 1.85], [[0, 0], [0, 0.09], [0.35, 0.09], [0.35, 0.06], [0.4, 0.06], [0.4, 0]], 14, K.gun);
   barrel(M, [1.78, 0, 1.85], [[1.33, 0.045], [0.15, 0.06]], K.gun, 12);
-  lathe(M, 'y', [-0.19, 0, 2.47], [[-0.71, 0], [-0.71, 0.075], [0.71, 0.075], [0.71, 0]], 12, K.canvas);              // rolled sheet over the rear wall
+  lathe(M, 'y', [-0.16, 0, 2.47], [[-0.71, 0], [-0.71, 0.075], [0.71, 0.075], [0.71, 0]], 12, K.canvas);              // rolled sheet over the rear wall
   v5Rod(M, [-0.42, 0.15, 1.66], [-0.19, 0.15, 2.33], 0.07, dark, 10);                                               // spare barrel case
   lathe(M, 'z', [0.48, -0.42, 1.53], [[0, 0], [0, 0.05], [0.3, 0.05], [0.3, 0.17], [0.36, 0.17], [0.36, 0]], 14, dark);   // gunner's seat
   v5Rod(M, [0.6, -0.5, 2.2], [1.25, -0.5, 2.2], 0.015, dark, 6);                                                     // the sight bar and its ring sight
   lathe(M, 'x', [1.05, -0.5, 2.2], [[0, 0], [0, 0.09], [0.012, 0.09], [0.012, 0.075], [0, 0.075]], 16, dark);
-  lathe(M, 'y', [0.62, 0.22, 1.88], [[0, 0], [0, 0.11], [0.025, 0.11], [0.025, 0]], 14, dark);                       // elevation handwheel
+  lathe(M, 'y', [0.62, 0.16, 1.88], [[0, 0], [0, 0.11], [0.025, 0.11], [0.025, 0]], 14, dark);                       // elevation handwheel
 }
 
 /** Crusader II (A15 Mk VI A, 2-pounder) on the user's Crusader III reference render: the same hull, Christie running gear,
@@ -713,7 +713,7 @@ function buildCrusader(P, mark = 2) {
   for (const f of [1, -1]) {
     lamp(M, K, 2.9, f * 0.52, 1.0, 0.075);                                                                           // head lamps on the nose
     lathe(M, 'x', [2.97, f * 0.3, 0.74], [[0, 0], [0, 0.06], [0.04, 0.05], [0.04, 0]], 8, dark);                     // tow hooks
-    lathe(M, 'x', [-2.95, f * 0.5, 0.62], [[0, 0], [0, 0.06], [-0.04, 0.05], [-0.04, 0]], 8, dark);
+    lathe(M, 'x', [-2.82, f * 0.5, 0.62], [[0, 0], [0, 0.06], [-0.04, 0.05], [-0.04, 0]], 8, dark);
   }
   // ---- over the tracks: the riveted side plates with their shaped ends, the guard tops, the bins and air cleaners
   const side = [[-2.95, 0.63], [2.85, 0.62], [2.98, 0.77], [2.82, 1.09], [-2.8, 1.09], [-2.99, 0.88]];
@@ -727,7 +727,7 @@ function buildCrusader(P, mark = 2) {
     frustum(M, 0.22, 1.54, ...onSide(f, 0.98, 1.31), 1.12, 1.42, 0.01, 0.01, hull);                                  // bins
     frustum(M, -1.46, 0.21, ...onSide(f, 0.98, 1.31), 1.12, 1.4, 0.01, 0.01, hull);
     for (const x of [0.88, -0.62]) frustum(M, x - 0.01, x + 0.01, ...onSide(f, 0.97, 1.32), 1.2, 1.38, 0, 0, dark);  // their lid hinges
-    lathe(M, 'x', [-2.75, f * 1.14, 1.27], [[0, 0], [0, 0.12], [0.75, 0.12], [0.75, 0]], 14, hull);                  // air cleaners
+    lathe(M, 'x', [-2.75, f * 1.14, 1.235], [[0, 0], [0, 0.12], [0.75, 0.12], [0.75, 0]], 14, hull);                 // air cleaners
     for (const x of [-2.6, -2.2]) frustum(M, x - 0.03, x + 0.03, ...onSide(f, 1.0, 1.28), 1.12, 1.3, 0, 0, dark);
   }
   // ---- superstructure: the front plate with the driver's hood (right) and the Besa turret (left), the deck, the engine deck
@@ -742,7 +742,7 @@ function buildCrusader(P, mark = 2) {
   }
   frustum(M, -1.62, -0.92, -0.7, 0.7, 1.47, 1.5, 0.02, 0.02, hull);                                                  // engine deck plates
   for (const y of [-0.5, 0, 0.5]) frustum(M, -2.75, -1.98, y - 0.2, y + 0.2, 1.4, 1.43, 0.01, 0.01, hull);
-  for (let k = 0; k < 7; k++) frustum(M, -2.7 + k * 0.1, -2.66 + k * 0.1, -0.88, 0.88, 1.43, 1.44, 0, 0, dark);       // grille slats
+  for (let k = 0; k < 7; k++) frustum(M, -2.7 + k * 0.1, -2.66 + k * 0.1, -0.88, 0.88, 1.4, 1.44, 0, 0, dark);        // grille slats
   for (const f of [1, -1]) v5Rod(M, [-2.3, f * 0.78, 1.4], [-2.3, f * 0.78, 1.55], 0.04, dark, 8), v5Rod(M, [-2.3, f * 0.78, 1.55], [-2.05, f * 0.9, 1.55], 0.04, dark, 8);   // exhaust pipes
   // ---- the jettison fuel tank on its frame behind the rear plate
   lathe(M, 'y', [-3.08, 0, 1.385], [[-0.6, 0], [-0.6, 0.2], [-0.58, 0.24], [0.58, 0.24], [0.6, 0.2], [0.6, 0]], 20, hull);
@@ -759,7 +759,7 @@ function buildCrusader(P, mark = 2) {
   lathe(M, 'z', [0.14, 0, 2.08], [[0, 0], [0, 0.12], [0.06, 0.1], [0.08, 0]], 12, hull);                             // vent
   for (const [x, y] of [[0.55, -0.35], [0.15, -0.55], [-0.2, 0.5]]) frustum(M, x - 0.07, x + 0.07, y - 0.05, y + 0.05, 2.08, 2.2, 0.01, 0.01, dark);   // periscopes
   for (const f of [1, -1]) lathe(M, 'z', [0.86, f * 0.55, 2.0], [[0, 0], [0, 0.08], [0.06, 0.06], [0.09, 0]], 10, hull);   // lamp / vision domes
-  frustum(M, -1.02, -0.84, -0.45, 0.45, 1.62, 1.95, 0.06, 0, hull);                                                  // rear stowage box
+  frustum(M, -1.02, -0.6, -0.45, 0.45, 1.62, 1.95, 0.06, 0, hull);                                                   // rear stowage box
   // the internal mantlet (a drum across the front), the 2-pounder, the coaxial Besa
   lathe(M, 'y', [1.13, 0, 1.75], [[-0.42, 0], [-0.42, 0.21], [-0.38, 0.24], [0.38, 0.24], [0.42, 0.21], [0.42, 0]], 18, hull);
   barrel(M, [1.3, 0, 1.66], [[0.25, 0.055], [0.98, 0.038]], K.gun, 12);

@@ -682,8 +682,15 @@
       "source": "v214 hummel builder: side 4-view (46.9 px/m), top / front / rear, colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "hummel",
       "x0": 0.1,
-      "stands_in": { "nashorn_ger": "the Nashorn is the same chassis with the 8.8 cm PaK 43 instead of the 15 cm howitzer, not modelled yet" },
-      "squads": ["hummel_ger", "nashorn_ger"]
+      "squads": ["hummel_ger"]
+    },
+    "nashorn": {
+      "class": "vehicle",
+      "name": "Nashorn (Sd.Kfz. 164)",
+      "source": "The v214 Hummel (src/presentation/models/vehicles.js, the same Geschuetzwagen III/IV chassis) with the Nashorn's lower front walls (2.57 m), the shield column and the 8.8 cm PaK 43/1 (axis 2.26 m, the thick tube, clamp ring and double-baffle muzzle brake), measured on the user's Nashorn reference render (1:1: its 0.47 m road wheels are the Pz IV's 470 mm; placed by the wheels' midpoint, the v214 running gear being 6 % longer). Published 8.44 m long with the gun, 2.95 m wide, 2.65 m high (en.wikipedia, Nashorn); the muzzle placed for 8.44 m. No size check: the render, like the v214 Hummel, is 3.17 m over the fenders and exhaust pipes (+7.5 % on the hull's 2.95 m), and its shield column stands to 2.75 m (+3.8 % on 2.65 m; other sources give 2.94 m)",
+      "builder": "nashorn",
+      "x0": 0.8,
+      "squads": ["nashorn_ger"]
     },
     "bergepanther": {
       "class": "vehicle",

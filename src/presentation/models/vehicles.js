@@ -2079,8 +2079,9 @@ function buildWespe(paint) {
 }
 
 
-function buildHummel(paint) {
+function buildHummel(paint, opt = {}) {   // opt.nashorn: the Nashorn's lower front walls, gun shield and 8.8 cm PaK 43/1 on the same chassis
   const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m);
+  const NAS = !!opt.nashorn, zF = NAS ? 2.57 : 2.70;                                                // the walls' front top
   const { hull, dark, gun, wheel, trk, trkR, tyre, black, grille, inner, glass } = K;
   const HW = .98, FZ = 1.30, FW = 1.485, YT = 1.26, LEAN = .2607, Yw = z => FW - (z - FZ) * LEAN;   // side wall half-width at height z
   // ---- hull: nose plate, glacis, driver's superstructure, deck under the fighting compartment, rear plate ----
@@ -2093,9 +2094,9 @@ function buildHummel(paint) {
   // driver's visor (left) + periscope ports, small visor right, headlights, Notek
   M.hex8([[fp(1.48) + .005, .30, 1.48], [fp(1.48) + .005, .70, 1.48], [fp(1.64) + .005, .70, 1.64], [fp(1.64) + .005, .30, 1.64], [fp(1.48) + .06, .30, 1.48], [fp(1.48) + .06, .70, 1.48], [fp(1.64) + .06, .70, 1.64], [fp(1.64) + .06, .30, 1.64]], hull);
   M.box(fp(1.56) + .055, fp(1.56) + .065, .38, .62, 1.55, 1.58, black);
-  M.box(fp(1.56) + .005, fp(1.56) + .04, -.62, -.40, 1.50, 1.62, hull); M.box(fp(1.56) + .035, fp(1.56) + .045, -.58, -.44, 1.55, 1.57, black);
+  M.box(fp(1.62) - .005, fp(1.56) + .04, -.62, -.40, 1.50, 1.62, hull); M.box(fp(1.56) + .035, fp(1.56) + .045, -.58, -.44, 1.55, 1.57, black);
   for (const sy of [-1, 1]) { L('x', [2.18, sy * .82, 1.47], [[0, 0], [0, .07], [.04, .085], [.13, .085], [.14, .07], [.14, 0]], 14, dark); L('x', [2.32, sy * .82, 1.47], [[0, 0], [0, .072], [.006, .07], [.006, 0]], 14, glass); M.box(2.16, 2.26, sy * .82 - .02, sy * .82 + .02, 1.30, 1.40, dark); }
-  L('z', [2.10, .55, 1.77], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 10, dark);
+  L('z', [1.92, .55, 1.77], [[0, 0], [0, .05], [.06, .05], [.06, 0]], 10, dark);
   // superstructure roof: two round hatches (driver / radio operator), periscopes
   for (const yy of [.52, -.50]) { L('z', [1.62, yy, 1.77], [[0, 0], [0, .24], [.03, .24], [.03, .20], [.045, .20], [.045, 0]], 22, hull); M.box(1.50, 1.74, yy - .015, yy + .015, 1.815, 1.83, dark); }
   M.box(1.10, 1.30, -.90, -.62, 1.77, 1.83, dark);
@@ -2113,28 +2114,45 @@ function buildHummel(paint) {
   // ---- fighting compartment (open top): side walls on the fenders, cheek plates, front plate, rear plate with door; inner faces, floor, ammunition racks ----
   for (const sy of [-1, 1]) {
     const S = (x, z) => [x, sy * Yw(z), z];
-    v5Slab(M, [S(.76, FZ), S(-3.15, FZ), S(-2.97, 2.28), S(-.10, 2.70)], [0, -sy * .025, -.007], hull);                              // side wall
-    v5Slab(M, [[.70, sy * (Yw(FZ) - .03), FZ + .01], [-3.10, sy * (Yw(FZ) - .03), FZ + .01], [-2.94, sy * (Yw(2.28) - .03), 2.27], [-.08, sy * (Yw(2.69) - .03), 2.68]], [0, -sy * .004, 0], inner);
-    v5Slab(M, [[1.14, sy * 1.0, FZ], S(.76, FZ), S(-.10, 2.70), [.27, sy * 1.0, 2.67]], [-.018, -sy * .012, 0], hull);            // cheek plate
+    v5Slab(M, [S(.76, FZ), S(-3.15, FZ), S(-2.97, 2.28), S(-.10, zF)], [0, -sy * .025, -.007], hull);                              // side wall
+    v5Slab(M, [[.70, sy * (Yw(FZ) - .03), FZ + .01], [-3.10, sy * (Yw(FZ) - .03), FZ + .01], [-2.94, sy * (Yw(2.28) - .03), 2.27], [-.08, sy * (Yw(zF - .01) - .03), zF - .02]], [0, -sy * .004, 0], inner);
+    v5Slab(M, [[1.14, sy * 1.0, FZ], S(.76, FZ), S(-.10, zF), [.27, sy * 1.0, zF - .03]], [-.018, -sy * .012, 0], hull);            // cheek plate
     L('x', [-2.97, sy * (Yw(2.28) - .01), 2.28], [[0, 0], [0, .012], [2.87, .012], [2.87, 0]], 6, dark);
     // air louvres (engine intake) on the lower front of the side wall: frame + 4 slats
     const W = (x, z, o = 0) => [x, sy * (Yw(z) + o), z];
     v5FacePlate(M, [W(.48, 1.33), W(-.80, 1.33), W(-.80, 1.71), W(.48, 1.71)], .03, [-.2, 0, 1.6], dark);
     for (let k = 0; k < 4; k++) { const z = 1.37 + k * .085; v5FacePlate(M, [W(.44, z, .028), W(-.76, z, .028), W(-.76, z + .05, .018), W(.44, z + .05, .018)], .012, [-.2, 0, 1.6], grille); }
     for (const x of [.30, -.15, -.60]) v5FacePlate(M, [W(x + .015, 1.34, .03), W(x - .015, 1.34, .03), W(x - .015, 1.70, .03), W(x + .015, 1.70, .03)], .012, [-.2, 0, 1.6], dark);
-    for (let k = 0; k < 10; k++) { const x = .55 - k * .37; v5FacePlate(M, [W(x + .012, 2.18 - k * .01), W(x - .012, 2.18 - k * .01), W(x - .012, 2.21 - k * .01), W(x + .012, 2.21 - k * .01)], .012, [-.2, 0, 1.6], dark); }   // rivet line
+    for (let k = 0; k < 10; k++) { const x = .55 - k * .37; if (x + .012 > .76 - (2.21 - k * .01 - FZ) / (zF - FZ) * .86) continue; v5FacePlate(M, [W(x + .012, 2.18 - k * .01), W(x - .012, 2.18 - k * .01), W(x - .012, 2.21 - k * .01), W(x + .012, 2.21 - k * .01)], .012, [-.2, 0, 1.6], dark); }   // rivet line
     M.box(-2.90, -1.10, sy > 0 ? 1.08 : -1.42, sy > 0 ? 1.42 : -1.08, FZ, FZ + .42, inner);                                         // ammunition racks
     for (let k = 0; k < 7; k++) L('z', [-1.25 - k * .25, sy * 1.25, FZ + .42], [[0, 0], [0, .075], [.012, .075], [.012, 0]], 12, M.mat([168, 132, 60], { spec: .5, noise: .3 }));
   }
-  v5Slab(M, [[.84, -1.0, 1.77], [.84, 1.0, 1.77], [.27, 1.0, 2.67], [.27, -1.0, 2.67]], [-.025, 0, -.016], hull);                    // front plate
+  v5Slab(M, [[.84, -1.0, 1.77], [.84, 1.0, 1.77], [.27, 1.0, zF - .03], [.27, -1.0, zF - .03]], [-.025, 0, -.016], hull);                    // front plate
   v5Slab(M, [[-2.97, -Yw(2.28), 2.28], [-2.97, Yw(2.28), 2.28], [-3.15, FW, FZ], [-3.15, -FW, FZ]], [.025, 0, -.005], hull);           // rear plate
   { const R = (y, z) => [-2.97 - (2.28 - z) / .98 * .18 - .004, y, z];                                                                 // rear door (two leaves) + hinges
     for (const [y0, y1] of [[-.40, -.01], [.01, .40]]) { v5FacePlate(M, [R(y0, 1.45), R(y1, 1.45), R(y1, 2.15), R(y0, 2.15)], .014, [-2.5, 0, 1.8], hull);
       const ye = Math.abs(y0) > Math.abs(y1) ? y0 : y1; for (const z of [1.60, 2.00]) { const p = R(ye, z); M.box(p[0] - .04, p[0], ye - .05, ye + .05, z - .03, z + .03, dark); } } }
   M.box(-3.0, .80, -1.45, 1.45, FZ, FZ + .02, inner);                                                                              // floor
   // ---- rear: muffler across the plate, tow brackets, idler housings ----
-  L('y', [-3.20, -.95, 1.08], [[0, 0], [0, .10], [1.90, .10], [1.90, 0]], 14, dark);
+  L('y', [-3.10, -.95, 1.08], [[0, 0], [0, .10], [1.90, .10], [1.90, 0]], 14, dark);
   for (const yy of [-.70, .70]) { M.box(-3.12, -3.00, yy - .06, yy + .06, .70, .90, dark); L('y', [-3.10, yy - .07, .80], [[0, 0], [0, .045], [.14, .045], [.14, 0]], 10, dark); }
+  if (NAS) {   // ---- 8.8 cm PaK 43/1 (L/71): axis Z 2.26, the thick tube to X 2.55, the clamp ring, the muzzle brake to X 5.04; recoil cylinder below,
+    //   the shield column round the cradle, breech, sight, top carriage on the floor ----
+    const BZ = 2.26;
+    M.box(-1.45, -.60, -.20, .20, BZ - .20, BZ + .20, gun);                                                                         // breech ring + block
+    L('x', [-.60, 0, BZ], [[0, 0], [0, .12], [1.15, .10], [3.15, .10], [3.15, .085], [3.30, .085], [3.30, .062], [5.09, .062], [5.09, .09],
+      [5.36, .09], [5.36, .07], [5.40, .07], [5.40, .09], [5.64, .09], [5.64, 0]], 18, gun);                                      // tube, clamp ring, double-baffle brake
+    v120Bore(M, K, 5.04, 0, BZ, .088);
+    L('x', [-.30, 0, BZ - .16], [[0, 0], [0, .06], [1.85, .06], [1.85, 0]], 12, gun);                                               // recoil cylinder below
+    M.box(-.60, .55, -.16, .16, BZ - .26, BZ - .08, hull);                                                                           // cradle
+    M.hex8([[.12, -.15, 1.95], [.55, -.15, 1.95], [.55, .15, 1.95], [.12, .15, 1.95], [.12, -.13, 2.75], [.43, -.13, 2.75], [.43, .13, 2.75], [.12, .13, 2.75]], hull);   // the shield column
+    M.box(-.70, -.40, .20, .30, BZ + .05, BZ + .32, dark); M.box(-.705, -.695, .22, .28, BZ + .18, BZ + .27, glass);              // sight (left)
+    L('y', [-.80, .20, BZ - .10], [[0, 0], [0, .13], [.02, .13], [.02, 0]], 16, dark); L('y', [-.60, -.20, BZ - .10], [[0, 0], [0, .12], [-.02, .12], [-.02, 0]], 16, dark);
+    M.box(-.90, -.20, -.50, .50, FZ, BZ - .26, hull);                                                                                // top carriage on the floor
+    for (const sy of [-1, 1]) v5Rod(M, [2.64, sy * .90, 1.12], [2.64, sy * .06, BZ - .12], .035, dark, 6);                         // travel lock on the nose
+    v5Rod(M, [2.64, -.62, 1.70], [2.64, .62, 1.70], .025, dark, 6);
+    M.box(2.58, 2.70, -.14, .14, BZ - .14, BZ - .08, dark); for (const sy of [-1, 1]) M.box(2.58, 2.70, sy * .12 - .025, sy * .12 + .025, BZ - .14, BZ + .1, dark);
+  } else
   // ---- 15 cm sFH 18/1: trunnion (−.51, 2.23), bore .17 above → Z 2.40: L/29.5 tube 4.44 m to the muzzle X 3.66 (thick to X 1.59), recuperator above
   //   (X −.81 … .71, Z 2.73), recoil brake below (X .59 … 1.33), armoured cradle housing in the front plate (X .69 … .99), breech, sight, handwheels ----
   { const TX = -.51, TZr = 2.23, BZ = TZr + .17;
@@ -2148,7 +2166,7 @@ function buildHummel(paint) {
     for (const x of [-.05, .45]) M.box(x, x + .06, -.17, .17, TZr - .02, TZr + .58, dark);                                          // cradle bands
     M.box(.69, .99, -.21, .21, 2.15, 2.58, hull); M.box(.97, 1.00, -.17, .17, 2.19, 2.54, dark);                                   // armoured cradle housing
     M.box(TX - .55, TX - .20, .21, .31, TZr + .10, TZr + .40, dark); M.box(TX - .555, TX - .545, .23, .29, TZr + .25, TZr + .34, glass);   // sight (left)
-    L('y', [TX - .35, .30, TZr - .05], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 16, dark); L('y', [TX - .15, -.30, TZr - .05], [[0, 0], [0, .13], [-.02, .13], [-.02, 0]], 16, dark);
+    L('y', [TX - .35, .30, TZr - .05], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 16, dark); L('y', [TX - .15, -.21, TZr - .05], [[0, 0], [0, .13], [-.02, .13], [-.02, 0]], 16, dark);
     M.box(TX - .30, TX + .30, -.50, .50, FZ, TZr - .25, hull);                                                                      // mount / top carriage on the floor
     // travel lock: A-frame on the nose, clamp round the tube
     for (const sy of [-1, 1]) v5Rod(M, [2.64, sy * .90, 1.12], [2.64, sy * .06, BZ - .17], .035, dark, 6);
@@ -2167,7 +2185,7 @@ function buildHummel(paint) {
     for (let k = 0; k < 8; k++) p4Wheel(M, WX[k], ys, WZ, f, wheel, tyre, dark, L);
     for (let k = 0; k < 8; k += 2) {
       const xc = (WX[k] + WX[k + 1]) / 2;
-      M.box(xc - .16, xc + .16, sy > 0 ? 1.04 : -1.14, sy > 0 ? 1.14 : -1.04, .56, .74, dark);
+      M.box(xc - .16, xc + .16, sy > 0 ? HW : -1.14, sy > 0 ? 1.14 : -HW, .56, .74, dark);
       M.box(xc - .13, xc + .13, sy * 1.15 - .015, sy * 1.15 + .015, .58, .72, wheel);
       L('x', [xc - .25, sy * 1.13, .44], [[0, 0], [0, .06], [.50, .06], [.50, 0]], 10, dark);
       M.box(xc - .25, xc + .25, sy > 0 ? 1.05 : -1.17, sy > 0 ? 1.17 : -1.05, .40, .47, dark);
@@ -2184,11 +2202,14 @@ function buildHummel(paint) {
     L('y', [C2[0], ys, C2[1]], [[-.11 * f, 0], [-.11 * f, .295, wheel], [-.06 * f, .31, wheel], [.06 * f, .31, wheel], [.11 * f, .295, wheel], [.11 * f, .20, wheel], [.07 * f, .17, dark], [.07 * f, .09, dark], [.13 * f, .09, wheel], [.13 * f, 0, wheel]], 26, wheel);
     for (let k = 0; k < 8; k++) pnRadial(M, C2[0], C2[1], k * Math.PI / 4 + .1, .09, .295, .05, .03, ys + .09 * f - .01, ys + .09 * f + .01, dark);
     L('y', [C2[0], ys + .13 * f, C2[1]], [[0, 0], [0, .09], [.03 * f, .09], [.03 * f, .05], [.05 * f, .05], [.05 * f, 0]], 14, dark);
-    extrudeXZ(M, [[-2.15, .95], [-2.48, .66], [-2.62, .50], [-2.26, .56]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);
-    extrudeXZ(M, [[2.45, 1.0], [2.72, .76], [2.62, .62], [2.34, .90]], sy > 0 ? 1.00 : -1.07, sy > 0 ? 1.07 : -1.00, dark);
+    extrudeXZ(M, [[-2.15, .95], [-2.48, .66], [-2.62, .50], [-2.26, .56]], sy > 0 ? HW : -1.14, sy > 0 ? 1.14 : -HW, dark);
+    extrudeXZ(M, [[2.45, 1.0], [2.72, .76], [2.62, .62], [2.34, .90]], sy > 0 ? HW : -1.14, sy > 0 ? 1.14 : -HW, dark);
+    L('y', [C1[0], sy * HW, C1[1]], [[0, 0], [0, .17], [(ys - .12 * f) - sy * HW, .17], [(ys - .12 * f) - sy * HW, 0]], 16, dark);   // final drive housing
   }
   return M;
 }
+
+function buildNashorn(paint) { return buildHummel(paint, { nashorn: true }); }
 
 function buildBergepanther(paint) {
   const P = paint, M = new Mesh();
@@ -3677,7 +3698,7 @@ export const VEHICLES = {
   m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
   m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
   tiger: buildTiger2, panther: buildPanther2, pz4: buildPanzer4b, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
-  stug3g: buildStuG3G, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, bergepanther: buildBergepanther,
+  stug3g: buildStuG3G, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, nashorn: buildNashorn, bergepanther: buildBergepanther,
   sdkfz251: buildSdKfz251, stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
   pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3lee: P => buildM3Lee(P),

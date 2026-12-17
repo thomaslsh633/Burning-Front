@@ -316,6 +316,23 @@ and spare barrel case on the rear wall; the round cover over the old Besa turret
 6.59 × 2.74 × 2.56 m: the render's gun reaches 0.19 m past the nose (+4.4 % on 6.31 m), the height is +1.2 % on 2.53 m;
 no `size` check, as with the Crusader III.
 
+**Nashorn (Sd.Kfz. 164)** (2026-12-17) — published 8.44 m long with the gun, 2.95 m wide, 2.65 m high
+([en.wikipedia, Nashorn](https://en.wikipedia.org/wiki/Nashorn); some sources give 2.94 m). The v214 Hummel on the same
+chassis (`nashorn` option of `buildHummel`), placed on the user's Nashorn render (1:1 by its 0.47 m road wheels) by the
+wheels' midpoint (the v214 running gear is 6 % longer): the walls' front top lowered to 2.57 m, the shield column to
+2.75 m, the 8.8 cm PaK 43/1 (axis 2.26 m; the thick tube to x 2.55 m, the clamp ring, the double-baffle muzzle brake),
+the recoil cylinder, breech, sight, top carriage and the travel lock at the gun's height. The muzzle is placed for the
+published 8.44 m (the render's is 0.18 m further on the v214 hull). Mesh 8.45 × 3.17 × 2.78 m: the render, like the
+v214 Hummel, is 3.17 m over the fenders and exhaust pipes (+7.5 % on 2.95 m) and 2.75 m to the shield column (+3.8 % on
+2.65 m); no `size` check, as with the Crusader III.
+Attached parts (2026-12-17, user: "connect track, wheels and body; no mesh in the air"): the bogies start on the hull side,
+a final-drive housing runs from the hull to each sprocket, the idler and final-drive brackets span hull to wheel, the
+muffler sits on the rear plate, the Notek on the roof, the rivet line stops at the wall's edge, the handwheels and sight
+sit on the breech (in the shared Hummel builder, so the Hummel has them too). Checked by splitting the mesh into its
+connected parts and joining parts where a vertex of one lies within 1.5 cm of the other's surface: every part reaches the
+ground through others, but for parts that pass through another (tow shackles, the travel-lock crossbar).
+
+
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 
 **Sd.Kfz. 250 "alte" (250/1; 250/3, 250/7 and 250/9 on the same hull)** — published 250/1 Ausf. A figures 4.56 × 1.945 ×
