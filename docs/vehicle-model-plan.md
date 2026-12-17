@@ -34,7 +34,7 @@ Status: A, B and C approved by the user on one review sheet (2026-12-16); the Cr
 
 | Model (builder) | Squads | Note |
 | --- | --- | --- |
-| `m4_sherman` (`sherman`) | `sherman_us`, `sherman_africa_uk`, `sherman_firefly_africa_uk` | Firefly: the 75 mm Sherman stands in (17-pounder not drawn) |
+| `m4_sherman` (`sherman`) | `sherman_us`, `sherman_africa_uk` | the Firefly got its own model (`sherman_firefly`, Phase 4 #2) |
 | `m4a3e8_sherman` (`easyeight`) | `sherman_easy_8_us`, `sherman_76mm_us` | 76 mm: the same T23 turret and gun, HVSS instead of VVSS |
 | `m4_105_dozer` (`shermandozer`) | `sherman_bulldozer_us` | M4(105) with the M1 dozer blade |
 | `m4_calliope` (`whizbang`) | `sherman_whizbang_us` | the T34 launcher; the turret does not turn on its own (as in v214) |
@@ -50,7 +50,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 | --- | --- | --- |
 | `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk`, `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | the same A22 hull and running gear; only the gun, aerials, turret or trailer differ |
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
-| `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | `crusader_57mm_africa_uk`, `crusader_aa_africa_uk` | the same hull; the Mk III's 6-pounder turret and the AA turret are not drawn |
+| `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | `crusader_aa_africa_uk` | the same hull; the AA turret is not drawn (the Crusader III got its own model, Phase 4 #1) |
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
 Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L), StuG III D for Wehrmacht and Afrikakorps (Ausf. G),
@@ -68,6 +68,29 @@ Burning Front draws every unit from **code**: a mesh is built in `src/presentati
 blueprint sizes in `data/art/models.json`), then baked into sprites (24 directions, per faction paint) by `bake.js`.
 No external model files are loaded, and no CoH3 art is copied. So the work is: blueprint numbers + a mesh builder per
 hull, checked on a baked sprite sheet.
+
+## Phase 4 priority (2026-12-16, user: "make a priority list and proceed")
+
+The 26 stand-ins get their own models in this order: first a visibly wrong gun or turret with a reference render in
+`3d_blender_ref`, then the same without a render (published drawings), then small changes. One model at a time,
+each approved before its commit.
+
+| # | Squad(s) | Draws now | Change | Reference |
+| --- | --- | --- | --- | --- |
+| 1 | `crusader_57mm_africa_uk` | `crusader` → `crusader_iii` (built; the render's 2.14 m height kept) | flat-fronted turret, 6-pounder, cover over the Besa turret | crusader_mk3 render |
+| 2 | `sherman_firefly_africa_uk` | `m4_sherman` → `sherman_firefly` (built) | 17-pounder, turret bustle box, no hull MG | Sherman_Firefly render (not to scale) |
+| 3 | `crusader_aa_africa_uk` | `crusader` | open twin-Oerlikon turret | Crusader_AA_Mk_I render |
+| 4 | `nashorn_ger` | `hummel` | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
+| 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` | short 7.5 cm, the Ausf. D hull and no MG shield | STUG_III_d render |
+| 6 | `halftrack_flame_ger` | `sdkfz251` | flame projectors | sd_kfz 251 Flammpanzer render |
+| 7 | `halftrack_251_stuka_ak` | `sdkfz251` | rocket frames on the sides | SKDFZ_251 Walking Stuka render |
+| 8 | `marder_iii_ak` | `marder_iii_m` | the Ausf. H (front engine, rear gun shield) | Marder III H render |
+| 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` | wider hull and turret, 17-pdr; the fuel trailer | published drawings |
+| 10 | `grant_africa_uk` | `m3_lee` | the low British turret with its rear bustle | m3-lee render + published drawings |
+| 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` | the gun, aerials, a dummy gun / jib | published drawings |
+| 12 | `panzer_iii_flame_ak`, `halftrack_assault_us`, `armored_car_8_rad_command_ak`, `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk`, `priest_africa_uk`, `priest_kangaroo_us` | their hulls | small part changes | published drawings |
+| — | `ambulance_us`, `truck_2_5_fuel_ger` | M3 ambulance, Opel Blitz | the same class of vehicle; stay | — |
+| — | `sherman_76mm_us` | `m4a3e8_sherman` | the user discarded a rebuild (2026-12-16); stays unless asked | AEF_m4a3_sherman_76mm render |
 
 ## Where things stand
 

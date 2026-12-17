@@ -789,8 +789,17 @@
       "source": "v214 sherman builder: welded M4, cast 3-piece final-drive cover, VVSS, 75 mm M3 in the M34 mantlet, drawn over the M4 drawings (legacy/js/0350_17e_models-2-*), ported to src/presentation/models/vehicles.js",
       "builder": "sherman",
       "pivot": [-0.12, 0, 1.86],
-      "stands_in": { "sherman_firefly_africa_uk": "the Firefly's 17-pounder and turret bustle box are not modelled yet; the 75 mm Sherman stands in" },
-      "squads": ["sherman_us", "sherman_africa_uk", "sherman_firefly_africa_uk"]
+      "squads": ["sherman_us", "sherman_africa_uk"]
+    },
+    "sherman_firefly": {
+      "class": "vehicle",
+      "name": "Sherman Firefly (17-pounder)",
+      "source": "Published 7.77 m long with the gun ahead (5.89 m hull), 2.64 m wide, 2.74 m high (en.wikipedia, Sherman Firefly: 25 ft 6 in, 8 ft 8 in, 9 ft 0 in); the v214 M4 Sherman (src/presentation/models/vehicles.js) with the 17-pounder, its double-baffle muzzle brake, the radio box on the turret rear and the bow MG plated over, proportioned on the user's Sherman_Firefly reference render (not to scale: 8.66 m overall)",
+      "builder": "firefly",
+      "x0": 0.9,
+      "pivot": [-0.12, 0, 1.86],
+      "size": [7.77, 2.64, 2.74],
+      "squads": ["sherman_firefly_africa_uk"]
     },
     "m4a3e8_sherman": {
       "class": "vehicle",
@@ -1031,10 +1040,17 @@
       "pivot": [0.3, 0, 1.47],
       "size": [6.31, 2.77, 2.24],
       "stands_in": {
-        "crusader_57mm_africa_uk": "the Crusader III is the same hull with the 6-pounder in a flat-fronted turret and no Besa turret; the Crusader II stands in",
         "crusader_aa_africa_uk": "the Crusader AA is the same hull with an open twin-Oerlikon turret; the Crusader II stands in"
       },
-      "squads": ["crusader_africa_uk", "crusader_57mm_africa_uk", "crusader_aa_africa_uk"]
+      "squads": ["crusader_africa_uk", "crusader_aa_africa_uk"]
+    },
+    "crusader_iii": {
+      "class": "vehicle",
+      "name": "Crusader III (A15 Mk VIII) cruiser tank",
+      "source": "Published 6.31 m long (with the rear jettison tank), 2.77 m wide, 2.24 m high (en.wikipedia, Crusader tank; one set for the type); the Crusader II's hull and running gear (measured on the user's Crusader III reference render), with the Mk III's flat-fronted turret, box mantlet, 6-pounder and the round cover over the old Besa turret position measured on the same render (1:1); drawn in src/presentation/models/blueprint-vehicles.js. No size check: the render's turret roof is at 2.05 m (2.14 m to the periscopes), below the type's published 2.24 m, and the user kept the render's height (2026-12-17); length and width are the Crusader II's (+1.5 %, -1.2 %)",
+      "builder": "crusader3",
+      "pivot": [0.3, 0, 1.47],
+      "squads": ["crusader_57mm_africa_uk"]
     },
     "centaur": {
       "class": "vehicle",

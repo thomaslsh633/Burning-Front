@@ -22,7 +22,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 
 | Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
 | --- | --- | --- | --- | --- | --- |
-| Crusader II (A15 Mk VI A, 2-pdr; also draws the Crusader III and AA) | `crusader_africa_uk`; stands in: `crusader_57mm_africa_uk`, `crusader_aa_africa_uk` | cruiser tank, Christie | 6.31 m with the rear tank, 2.77 × 2.24 m | reference renders (3d_blender_ref crusader_mk3: hull and running gear; crusader_mk2: turret) | ☐ |
+| Crusader II (A15 Mk VI A, 2-pdr; also draws the AA) and Crusader III (6-pdr, `crusader_iii`) | `crusader_africa_uk`, `crusader_57mm_africa_uk`; stands in: `crusader_aa_africa_uk` | cruiser tank, Christie | 6.31 m with the rear tank, 2.77 × 2.24 m | reference renders (3d_blender_ref crusader_mk3: hull and running gear; crusader_mk2: turret) | ☐ |
 | Matilda II (A12) | `matilda_africa_uk` | tank | ~5.61 × 2.59 × 2.52 m; skirted running gear with mud chutes | 4-view; Bovington or Australian War Memorial example; desert photos (Caunter scheme only as a reference for shape) | ☐ |
 | Humber armoured car **Mk III** (user) | `humber_africa_uk` | armoured car | ~4.6 × 2.2 × 2.3 m (confirm for the Mk III) | 4-view of the Mk III; surviving example; desert photos | ☐ |
 | Daimler Dingo scout car **Mk II** (user) | `dingo_africa_uk` | armoured car | ~3.18 × 1.71 × 1.50 m; wheelbase ? | 4-view; surviving example (open top, folding roof); desert photos | ☐ |
@@ -66,7 +66,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 ## Reused models (2026-12-16, user)
 
 The remaining vehicles take a v214 model or the model of a vehicle on the same hull (`docs/vehicle-model-plan.md`, reuse
-plan): the v214 Sherman family (M4 75 mm for the Sherman, British Sherman and Firefly; M4A3E8 for the Easy Eight and the
+plan): the v214 Sherman family (M4 75 mm for the Sherman and British Sherman, and the Firefly below; M4A3E8 for the Easy Eight and the
 76 mm Sherman; M4(105) dozer; Calliope) and Panzer IV H, ported unchanged; the Churchill IV for the 75 mm, NA75, command,
 ARV, Black Prince and Crocodile Churchills; the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
 (`source` in `data/art/models.json`); no new blueprint work. The Crusader II was then drawn (below) and also draws the
@@ -99,7 +99,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Centaur IV | | the user's line and colour 4-view drawings (the colour plate with a 3 m bar), a Cromwell IV marking sheet, an IBG kit render and built-model photos (2026-12-14) |
 | HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
 | M3 Stuart (Stuart I) | Stuart_I (all views and part metrics, 2026-12-16) | |
-| Crusader II | crusader_mk3 (hull, running gear, side plates, bins, tank) and crusader_mk2 (turret, mantlet, 2-pdr, Besa turret), all views and part metrics (2026-12-16); both 1:1 | |
+| Crusader II, Crusader III | crusader_mk3 (hull, running gear, side plates, bins, tank; the Mk III turret and 6-pdr) and crusader_mk2 (turret, mantlet, 2-pdr, Besa turret), all views and part metrics (2026-12-16); both 1:1 | |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -292,6 +292,20 @@ x 0.30 m; 1.47–2.08 m, ±0.98 m at its widest, x −0.89…1.0 m), split roof 
 internal mantlet (a drum r 0.24 m across the front), the 2-pounder (axis 1.66 m, muzzle x 2.53 m), the coaxial Besa;
 the driver's hood (right) and the Besa turret (left) on the front plate. Mesh 6.40 × 2.74 × 2.22 m (+1.5 %, −1.2 %,
 −1.1 %). Status: built, waiting for the user's review (2026-12-16).
+
+**Crusader III (A15 Mk VIII)** (2026-12-16) — the Crusader II's hull and running gear with the Mk III's parts from
+the user's crusader_mk3 render (1:1): the flat-fronted turret (pivot x 0.30 m; 1.47–2.05 m, its front plate at x 1.30 m,
+pointed sides ±0.98 m at x 0.55 m, the rear at −0.68 m), the box mantlet, the 6-pounder (axis 1.60 m, muzzle x 2.98 m),
+the coaxial Besa, the split roof hatch, periscopes, domes and rear box; a round cover where the Besa turret was. Mesh
+6.40 × 2.74 × 2.14 m: the height is the render's (roof 2.05 m), −4.5 % on the type's published 2.24 m; the user kept the
+render's height (2026-12-17), so `crusader_iii` has no `size` check.
+
+**Sherman Firefly** (2026-12-17) — published 7.77 m long with the gun ahead (5.89 m hull), 2.64 m wide, 2.74 m high
+([en.wikipedia, Sherman Firefly](https://en.wikipedia.org/wiki/Sherman_Firefly): 25 ft 6 in, 8 ft 8 in, 9 ft 0 in). The
+v214 M4 Sherman (`firefly` option of `buildSherman`) with the 17-pounder (3.53 m from the mantlet, the double-baffle muzzle
+brake at its end), the radio box on the turret rear (0.9 m wide, 2.10–2.50 m), the bow MG plated over and no .50 cal. The
+user's Sherman_Firefly render is not to scale (8.66 m overall) and gave the proportions; at its wheels' scale its barrel
+ends about 0.3 m short of the published length, which governs. Mesh 7.72 × 2.62 × 2.73 m (−0.6 %, −0.8 %, −0.4 %).
 
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 

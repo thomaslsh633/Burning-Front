@@ -3273,7 +3273,8 @@ function patchGrid(M, surf, x0, x1, z0, z1, nx, nz, ny, m) {
   }
 }
 function buildSherman(paint, opt) {      // opt.howitzer: M4(105) with the stout 105 mm howitzer + M52 mantlet; opt.dozer: adds the M1 bulldozer kit
-  opt = opt || {}; const HOW = !!opt.howitzer, CAL = !!opt.calliope;   // CAL: T34 Calliope rocket launcher on the turret (Whizbang)
+  // opt.firefly: the Firefly's 17-pounder with its muzzle brake, the radio box on the turret rear, the bow MG plated over, no .50 cal
+  opt = opt || {}; const HOW = !!opt.howitzer, CAL = !!opt.calliope, FF = !!opt.firefly;   // CAL: T34 Calliope rocket launcher on the turret (Whizbang)
   const P = paint, M = new Mesh();
   const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
   const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
@@ -3304,7 +3305,7 @@ function buildSherman(paint, opt) {      // opt.howitzer: M4(105) with the stout
     plateBlock(M, G0, G1, .20, sy * .96, .10, .10, .075, glass);                      // lens
     plateBlock(M, G0, G1, .27, sy * .96, .20, .03, .06, dark);                        // lamp guard bar
   }
-  plateBlock(M, G0, G1, .28, -.53, .28, .28, .035, hull); mgBall(M, G0, G1, .28, -.53, dark, gun);
+  plateBlock(M, G0, G1, .28, -.53, .28, .28, .035, hull); if (!FF) mgBall(M, G0, G1, .28, -.53, dark, gun);
   // siren / lamp domes and lifting eyes on the front fender tops (side view detail)
   for (const sy of [-1, 1]) { L('z', [2.30, sy * 1.12, 1.20], [[0, 0], [0, .09], [.07, .09], [.12, .05], [.12, 0]], 14, dark); M.box(1.58, 1.68, sy * 1.00 - .02, sy * 1.00 + .02, 1.50, 1.62, dark); }
 
@@ -3342,8 +3343,12 @@ function buildSherman(paint, opt) {      // opt.howitzer: M4(105) with the stout
     L('x', [2.442, 0, 2.16], [[-.002, 0], [-.002, .066], [.008, .066], [.008, 0]], 14, dark);        // bore
   } else {
     L('x', [1.09, 0, 2.16], [[0, 0], [0, .135], [.10, .135], [.10, .115], [.17, .112], [.17, 0]], 22, gun);
-    L('x', [1.25, 0, 2.16], [[0, 0], [0, .105], [.30, .100], [.55, .092], [1.39, .072], [1.44, .078], [1.47, .078], [1.47, 0]], 18, gun);
+    if (FF) L('x', [1.25, 0, 2.16], [[0, 0], [0, .105], [.30, .100], [.60, .085], [3.25, .064], [3.25, .095], [3.33, .095], [3.33, .07],
+      [3.43, .07], [3.43, .095], [3.53, .095], [3.53, 0]], 18, gun);                                // 17-pounder, double-baffle muzzle brake
+    else L('x', [1.25, 0, 2.16], [[0, 0], [0, .105], [.30, .100], [.55, .092], [1.39, .072], [1.44, .078], [1.47, .078], [1.47, 0]], 18, gun);
   }
+  if (FF) { const rings = [[-1.05, .45, 2.50, 2.10], [-1.70, .45, 2.50, 2.10], [-1.75, .41, 2.46, 2.14]].map(([x, W, zT, zB]) => sqRing(x, W, zT, zB, 24, .5));
+    smoothGrid(M, rings, hull, [-1, 0, 0], [-1, 0, 0]); }                                          // radio box on the turret rear
   M.box(.98, 1.04, .22, .34, 2.20, 2.28, glass);                                                   // gunner's sight opening
   L('x', [1.04, -.13, 2.10], [[0, 0], [0, .03], [.05, .03], [.05, 0]], 10, dark);                  // co-axial MG muzzle
   // roof: commander's cupola with vision slits + .50 cal M2 on its pintle (right rear), loader's hatch (left), gunner's periscope guard, vent dome, antenna mount
@@ -3351,7 +3356,7 @@ function buildSherman(paint, opt) {      // opt.howitzer: M4(105) with the stout
   L('z', [ccx, ccy, zr - .02], [[0, 0], [0, .44], [.05, .44], [.05, .38], [.12, .38], [.12, 0]], 36, hull);
   L('z', [ccx, ccy, zr + .10], [[0, 0], [0, .30], [.025, .30], [.025, 0]], 28, dark);
   for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .3; M.box(ccx + Math.cos(a) * .38 - .05, ccx + Math.cos(a) * .38 + .05, ccy + Math.sin(a) * .38 - .05, ccy + Math.sin(a) * .38 + .05, zr + .05, zr + .12, glass); }
-  if (!CAL) {   // no pintle .50 cal under the rocket launcher
+  if (!CAL && !FF) {   // no pintle .50 cal under the rocket launcher or on the Firefly
   L('z', [ccx + .30, ccy, zr + .10], [[0, 0], [0, .035], [.23, .035], [.23, .05], [.26, .05], [.26, 0]], 12, dark);   // MG pintle post
   L('x', [-.52, ccy, 3.00], [[0, 0], [0, .045], [.45, .045], [.45, .036], [1.40, .034], [1.62, .028], [1.62, 0]], 14, gun);   // M2HB receiver + barrel jacket
   M.box(-.50, -.08, ccy - .06, ccy + .06, 2.95, 3.07, gun);
@@ -3621,6 +3626,7 @@ function addDozerBlade(M, P) {
   }
   M.box(2.62, 2.74, -.30, .30, .58, .74, dark);
 }
+function buildFirefly(paint) { return buildSherman(paint, { firefly: true }); }
 function buildShermanDozer(paint) { return buildSherman(paint, { howitzer: true, dozer: true }); }
 
 // ======================================================================
@@ -3667,7 +3673,7 @@ function addCalliope(M, P) {
 function buildWhizbang(paint) { return buildSherman(paint, { calliope: true }); }
 
 export const VEHICLES = {
-  sherman: buildSherman, easyeight: buildEasyEight, shermandozer: buildShermanDozer, whizbang: buildWhizbang,
+  sherman: buildSherman, firefly: buildFirefly, easyeight: buildEasyEight, shermandozer: buildShermanDozer, whizbang: buildWhizbang,
   m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
   m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
   tiger: buildTiger2, panther: buildPanther2, pz4: buildPanzer4b, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
