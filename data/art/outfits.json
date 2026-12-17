@@ -1,5 +1,5 @@
 {
-  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Colours are the game palette of docs/character-design.md §7 (chosen for readability on the map, not taken from photos). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). parts: reusable kit pieces (src/presentation/models/gear.js), each a few shapes sized from the real item (`source`): `box` [x, y, z] m with edges rounded by `round`, `lathe` [[r, z], …] turned about z (top first) with `squash` [sx, sy], or `strap`: a bind-space path from the bone head pressed onto the uniform, `width` m; a shape sits at `at` (m) turned by `rot` (Euler degrees) in the part, `mirror` adds its left-right twin, `paint` is a key of the wearing outfit's `paint` (canvas, web, metal, wood) times `shade`. gear: class kit items, each a list of parts placed at `at` from a bone head (bind space, x forward, y left, z up) turned by `rot`; several kits share the same parts. `paint.cap`: the colour of the soft cap a class wears instead of the helmet. Which soldier wears which outfit, kit and cap: data/art/infantry.json. headgear `band`: the outer profile segments [from, to) a squad-type band mark paints (data/art/infantry.json marks with on: band), the lower dome of a helmet or a cap's hat band. A wear colour '@<pattern>' prints that pattern of data/art/patterns.json on the zone (camouflage smocks: the skirt and jacket bands' cloth zones).",
+  "about": "Outfits (D7-2d, docs/character-plan.md §2, §5, §10.1; colours: docs/character-design.md §7). garments: the garment meshes imported into the figure (tools/import-figure.js --zones; the uniform is a whole CC0 soldier fitted onto the body with --fit and split at 0.44, 0.8 and 0.97 m into boot, trouser, skirt and jacket bands; the skirt band, the tunic below the belt, takes the trouser colours where the real jacket ends at the waist: US M41, British BD, KD shirt tucked in), with `covers`: bones whose skin the garment always hides (on top of the skin it covers by ray at import), `drop`: bones whose skin the garment must not cover (a vertex mostly on a matching bone is left out, e.g. the CC0 sleeves' fantasy gloves) and `zones`: what each colour zone is, lightest first (the boot shaft's zones follow the foot's). headgear: helmet and cap shells (src/presentation/models/headgear.js), each turned about the head from front, side and back profiles [r, z] in metres (crown first, crown at z = 0) traced from orthographic photos of the real helmet scaled to its measured size (`source`), tilted by `pitch` (rad, visor up) about the crown and set at `at` from the Head bone as the helmet is worn. outfits: per outfit, the garments it wears and one colour per zone; each vertex keeps its own shade, so painted folds stay. Colours are the game palette of docs/character-design.md §7 (chosen for readability on the map, not taken from photos). An outfit's own `drop` leaves out more of a garment (the tunic's short over-sleeves where long sleeves are worn). parts: reusable kit pieces (src/presentation/models/gear.js), each a few shapes sized from the real item (`source`): `box` [x, y, z] m with edges rounded by `round`, `lathe` [[r, z], …] turned about z (top first) with `squash` [sx, sy], or `strap`: a bind-space path from the bone head pressed onto the uniform, `width` m; a shape sits at `at` (m) turned by `rot` (Euler degrees) in the part, `mirror` adds its left-right twin, `paint` is a key of the wearing outfit's `paint` (canvas, web, leather, metal, wood) times `shade`. gear: class kit items, each a list of parts placed at `at` from a bone head (bind space, x forward, y left, z up) turned by `rot`; several kits share the same parts. `paint.cap`: the colour of the soft cap a class wears instead of the helmet. Which soldier wears which outfit, kit and cap: data/art/infantry.json. headgear `band`: the outer profile segments [from, to) a squad-type band mark paints (data/art/infantry.json marks with on: band), the lower dome of a helmet or a cap's hat band. A wear colour '@<pattern>' prints that pattern of data/art/patterns.json on the zone (camouflage smocks: the skirt and jacket bands' cloth zones).",
   "garments": {
     "uniform": {
       "zones": [
@@ -855,7 +855,8 @@
         "web": "#767C5E",
         "metal": "#4B4C3C",
         "wood": "#5A4430",
-        "cap": "#545A3A"
+        "cap": "#545A3A",
+        "leather": "#5E3B24"
       },
       "kit": [
         "belt_us"
@@ -902,7 +903,8 @@
         "web": "#3B3833",
         "metal": "#3A3B37",
         "wood": "#5A4430",
-        "cap": "#5E6355"
+        "cap": "#5E6355",
+        "leather": "#2A2622"
       },
       "kit": [
         "belt_wh"
@@ -963,7 +965,8 @@
         "web": "#6B6A4E",
         "metal": "#4C4C3E",
         "wood": "#5A4430",
-        "cap": "#605B44"
+        "cap": "#605B44",
+        "leather": "#6B6A4E"
       },
       "kit": [
         "webbing_37"
@@ -1024,7 +1027,8 @@
         "web": "#A49C78",
         "metal": "#4C4C3E",
         "wood": "#5A4430",
-        "cap": "#BFA676"
+        "cap": "#BFA676",
+        "leather": "#A49C78"
       },
       "kit": [
         "webbing_37"
@@ -1085,7 +1089,8 @@
         "web": "#7A4E32",
         "metal": "#4A4A3C",
         "wood": "#5A4430",
-        "cap": "#746C48"
+        "cap": "#746C48",
+        "leather": "#7A4E32"
       },
       "kit": [
         "belt_wh"
@@ -1130,7 +1135,8 @@
         "web": "#3A2E24",
         "metal": "#3A3A36",
         "wood": "#5A4430",
-        "cap": "#2F2C29"
+        "cap": "#2F2C29",
+        "leather": "#3A2E24"
       }
     },
     "wh_splinter": {
@@ -1172,7 +1178,8 @@
         "web": "#2A2826",
         "metal": "#3A3B37",
         "wood": "#5A4430",
-        "cap": "#5E6355"
+        "cap": "#5E6355",
+        "leather": "#2A2622"
       },
       "kit": [
         "belt_wh"
@@ -1217,7 +1224,8 @@
         "web": "#2A2826",
         "metal": "#3A3B37",
         "wood": "#5A4430",
-        "cap": "#5E6355"
+        "cap": "#5E6355",
+        "leather": "#2A2622"
       },
       "kit": [
         "belt_wh"
@@ -1262,7 +1270,8 @@
         "web": "#2A2826",
         "metal": "#3A3B37",
         "wood": "#5A4430",
-        "cap": "#5E6355"
+        "cap": "#5E6355",
+        "leather": "#2A2622"
       },
       "kit": [
         "belt_wh"
@@ -1307,7 +1316,8 @@
         "web": "#2A2826",
         "metal": "#3A3B37",
         "wood": "#5A4430",
-        "cap": "#5E6355"
+        "cap": "#5E6355",
+        "leather": "#2A2622"
       },
       "kit": [
         "belt_wh"
@@ -1366,7 +1376,8 @@
         "web": "#7A4E32",
         "metal": "#4A4A3C",
         "wood": "#5A4430",
-        "cap": "#746C48"
+        "cap": "#746C48",
+        "leather": "#7A4E32"
       },
       "kit": [
         "belt_wh"
@@ -1425,7 +1436,8 @@
         "web": "#A49C78",
         "metal": "#4C4C3E",
         "wood": "#5A4430",
-        "cap": "#BFA676"
+        "cap": "#BFA676",
+        "leather": "#A49C78"
       },
       "kit": [
         "webbing_37"
@@ -1455,20 +1467,6 @@
       {
         "part": "straps",
         "bone": "spine_03"
-      },
-      {
-        "part": "canteen",
-        "bone": "pelvis",
-        "at": [
-          -0.05,
-          -0.19,
-          0.005
-        ],
-        "rot": [
-          0,
-          0,
-          -110
-        ]
       }
     ],
     "radio": [
@@ -1484,20 +1482,6 @@
       {
         "part": "straps",
         "bone": "spine_03"
-      },
-      {
-        "part": "canteen",
-        "bone": "pelvis",
-        "at": [
-          -0.05,
-          -0.19,
-          0.005
-        ],
-        "rot": [
-          0,
-          0,
-          -110
-        ]
       }
     ],
     "rocket_bag": [
@@ -1513,20 +1497,6 @@
       {
         "part": "straps",
         "bone": "spine_03"
-      },
-      {
-        "part": "canteen",
-        "bone": "pelvis",
-        "at": [
-          -0.05,
-          -0.19,
-          0.005
-        ],
-        "rot": [
-          0,
-          0,
-          -110
-        ]
       }
     ],
     "satchel": [
@@ -1751,6 +1721,34 @@
           0,
           -92
         ]
+      },
+      {
+        "part": "canteen",
+        "bone": "pelvis",
+        "at": [
+          -0.05,
+          -0.19,
+          0.005
+        ],
+        "rot": [
+          0,
+          0,
+          -110
+        ]
+      },
+      {
+        "part": "bayonet_us",
+        "bone": "pelvis",
+        "at": [
+          -0.035,
+          0.197,
+          0.1
+        ],
+        "rot": [
+          0,
+          0,
+          10
+        ]
       }
     ],
     "belt_wh": [
@@ -1837,6 +1835,48 @@
           0,
           -70
         ]
+      },
+      {
+        "part": "canteen_de",
+        "bone": "pelvis",
+        "at": [
+          -0.116,
+          -0.138,
+          0.04
+        ],
+        "rot": [
+          0,
+          0,
+          -130
+        ]
+      },
+      {
+        "part": "shovel_de",
+        "bone": "pelvis",
+        "at": [
+          -0.106,
+          0.126,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          130
+        ]
+      },
+      {
+        "part": "bayonet_de",
+        "bone": "pelvis",
+        "at": [
+          -0.106,
+          0.17,
+          0.08
+        ],
+        "rot": [
+          0,
+          0,
+          32
+        ]
       }
     ],
     "webbing_37": [
@@ -1866,6 +1906,34 @@
           0,
           0,
           -30
+        ]
+      },
+      {
+        "part": "canteen",
+        "bone": "pelvis",
+        "at": [
+          -0.085,
+          -0.181,
+          0.005
+        ],
+        "rot": [
+          0,
+          0,
+          -115
+        ]
+      },
+      {
+        "part": "bayonet_uk",
+        "bone": "pelvis",
+        "at": [
+          -0.035,
+          0.197,
+          0.1
+        ],
+        "rot": [
+          0,
+          0,
+          10
         ]
       }
     ],
@@ -2040,6 +2108,64 @@
           0,
           0,
           -24
+        ]
+      }
+    ],
+    "binoculars": [
+      {
+        "part": "binoculars",
+        "bone": "spine_03",
+        "at": [
+          0.135,
+          0,
+          -0.03
+        ]
+      },
+      {
+        "part": "neck_strap",
+        "bone": "spine_03"
+      }
+    ],
+    "officer": [
+      {
+        "part": "binoculars",
+        "bone": "spine_03",
+        "at": [
+          0.135,
+          0,
+          -0.03
+        ]
+      },
+      {
+        "part": "neck_strap",
+        "bone": "spine_03"
+      },
+      {
+        "part": "holster",
+        "bone": "pelvis",
+        "at": [
+          0.105,
+          -0.182,
+          0.035
+        ],
+        "rot": [
+          0,
+          0,
+          -60
+        ]
+      },
+      {
+        "part": "map_case",
+        "bone": "pelvis",
+        "at": [
+          0.11,
+          0.191,
+          0.03
+        ],
+        "rot": [
+          0,
+          0,
+          60
         ]
       }
     ]
@@ -3100,6 +3226,605 @@
           "mirror": true,
           "paint": "canvas",
           "shade": 0.92
+        }
+      ]
+    },
+    "bayonet_us": {
+      "source": "M1 bayonet, 10 in blade, 14.5 in overall, in the M7 olive drab scabbard (hilt up, origin at the throat)",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0
+            ],
+            [
+              0.016,
+              -0.004
+            ],
+            [
+              0.016,
+              -0.21600000000000003
+            ],
+            [
+              0.01,
+              -0.26
+            ],
+            [
+              0,
+              -0.27
+            ]
+          ],
+          "squash": [
+            1,
+            0.45
+          ],
+          "paint": "web",
+          "shade": 0.85
+        },
+        {
+          "box": [
+            0.036,
+            0.018,
+            0.02
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            0,
+            0.004
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.05,
+            0.016,
+            0.012
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            0,
+            0.02
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.026,
+            0.02,
+            0.1
+          ],
+          "round": 0.008,
+          "at": [
+            0.004,
+            0,
+            0.076
+          ],
+          "paint": "wood",
+          "shade": 0.8
+        },
+        {
+          "box": [
+            0.03,
+            0.022,
+            0.016
+          ],
+          "round": 0.005,
+          "at": [
+            0.004,
+            0,
+            0.134
+          ],
+          "paint": "metal"
+        }
+      ]
+    },
+    "bayonet_de": {
+      "source": "S84/98 III bayonet, 385 mm overall, 252 mm blade (en.wikipedia.org/wiki/S84/98_III_bayonet; IWM 30002253: 384 mm), steel scabbard in a leather frog",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0
+            ],
+            [
+              0.016,
+              -0.004
+            ],
+            [
+              0.016,
+              -0.21600000000000003
+            ],
+            [
+              0.01,
+              -0.26
+            ],
+            [
+              0,
+              -0.27
+            ]
+          ],
+          "squash": [
+            1,
+            0.45
+          ],
+          "paint": "metal",
+          "shade": 1
+        },
+        {
+          "box": [
+            0.036,
+            0.018,
+            0.02
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            0,
+            0.004
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.04,
+            0.016,
+            0.012
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            0,
+            0.02
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.026,
+            0.02,
+            0.11
+          ],
+          "round": 0.008,
+          "at": [
+            0.004,
+            0,
+            0.081
+          ],
+          "paint": "wood",
+          "shade": 0.8
+        },
+        {
+          "box": [
+            0.03,
+            0.022,
+            0.016
+          ],
+          "round": 0.005,
+          "at": [
+            0.004,
+            0,
+            0.14400000000000002
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.045,
+            0.012,
+            0.1
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            -0.012,
+            -0.04
+          ],
+          "paint": "leather"
+        }
+      ]
+    },
+    "bayonet_uk": {
+      "source": "No. 4 spike bayonet, about 250 mm overall in its scabbard, in the 37 pattern web frog (hilt up, origin at the throat)",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0
+            ],
+            [
+              0.011,
+              -0.003
+            ],
+            [
+              0.011,
+              -0.17
+            ],
+            [
+              0.007,
+              -0.2
+            ],
+            [
+              0,
+              -0.21
+            ]
+          ],
+          "paint": "metal"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.045
+            ],
+            [
+              0.012,
+              0.043
+            ],
+            [
+              0.012,
+              0.0
+            ],
+            [
+              0,
+              -0.002
+            ]
+          ],
+          "paint": "metal",
+          "shade": 1.15
+        },
+        {
+          "box": [
+            0.04,
+            0.012,
+            0.09
+          ],
+          "round": 0.004,
+          "at": [
+            0,
+            -0.012,
+            -0.035
+          ],
+          "paint": "web"
+        }
+      ]
+    },
+    "canteen_de": {
+      "source": "German M31 canteen, 0.8 l, about 220 mm tall with its cup, in a brown felt cover; the black cup on top under the strap; thin axis x",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.08
+            ],
+            [
+              0.03,
+              0.078
+            ],
+            [
+              0.05,
+              0.07
+            ],
+            [
+              0.06,
+              0.05
+            ],
+            [
+              0.062,
+              -0.06
+            ],
+            [
+              0.055,
+              -0.075
+            ],
+            [
+              0.035,
+              -0.082
+            ],
+            [
+              0,
+              -0.083
+            ]
+          ],
+          "squash": [
+            0.55,
+            1
+          ],
+          "paint": "canvas"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.135
+            ],
+            [
+              0.042,
+              0.135
+            ],
+            [
+              0.046,
+              0.09
+            ],
+            [
+              0.042,
+              0.078
+            ],
+            [
+              0,
+              0.078
+            ]
+          ],
+          "squash": [
+            0.8,
+            1
+          ],
+          "paint": "metal",
+          "shade": 0.8
+        },
+        {
+          "box": [
+            0.006,
+            0.02,
+            0.23
+          ],
+          "round": 0.002,
+          "at": [
+            0.036,
+            0,
+            0.03
+          ],
+          "paint": "leather"
+        }
+      ]
+    },
+    "shovel_de": {
+      "source": "German short entrenching tool (Kleines Schanzzeug), about 21 in overall, blade about 7.5 × 5.75 in (ima-usa.com dealer listings), the blade up in its leather carrier, helve down; thin axis x",
+      "shapes": [
+        {
+          "box": [
+            0.034,
+            0.16,
+            0.2
+          ],
+          "round": 0.014,
+          "paint": "leather"
+        },
+        {
+          "box": [
+            0.036,
+            0.03,
+            0.2
+          ],
+          "round": 0.006,
+          "at": [
+            0.002,
+            0,
+            0
+          ],
+          "paint": "leather",
+          "shade": 1.15
+        },
+        {
+          "lathe": [
+            [
+              0,
+              -0.09
+            ],
+            [
+              0.016,
+              -0.095
+            ],
+            [
+              0.016,
+              -0.43
+            ],
+            [
+              0.012,
+              -0.44
+            ],
+            [
+              0,
+              -0.442
+            ]
+          ],
+          "paint": "wood"
+        }
+      ]
+    },
+    "holster": {
+      "source": "pistol holster with a closed flap, about 230 × 110 mm (M1916 for the M1911, 37 pattern web for the Webley, P38 leather); thin axis x",
+      "shapes": [
+        {
+          "box": [
+            0.04,
+            0.09,
+            0.2
+          ],
+          "round": 0.015,
+          "paint": "leather"
+        },
+        {
+          "box": [
+            0.046,
+            0.096,
+            0.07
+          ],
+          "round": 0.012,
+          "at": [
+            0.003,
+            0,
+            0.07
+          ],
+          "paint": "leather",
+          "shade": 1.12
+        },
+        {
+          "box": [
+            0.048,
+            0.04,
+            0.05
+          ],
+          "round": 0.006,
+          "at": [
+            -0.004,
+            0,
+            0.115
+          ],
+          "paint": "leather",
+          "shade": 0.9
+        }
+      ]
+    },
+    "map_case": {
+      "source": "officer's map case (German Kartentasche, US M1938 dispatch case), about 260 × 190 × 30 mm, hanging from the belt; thin axis x",
+      "shapes": [
+        {
+          "box": [
+            0.03,
+            0.19,
+            0.24
+          ],
+          "round": 0.012,
+          "paint": "leather"
+        },
+        {
+          "box": [
+            0.034,
+            0.192,
+            0.09
+          ],
+          "round": 0.01,
+          "at": [
+            0.003,
+            0,
+            0.08
+          ],
+          "paint": "leather",
+          "shade": 1.12
+        },
+        {
+          "box": [
+            0.04,
+            0.02,
+            0.04
+          ],
+          "round": 0.005,
+          "at": [
+            -0.004,
+            0.06,
+            0.13
+          ],
+          "mirror": true,
+          "paint": "leather",
+          "shade": 0.9
+        }
+      ]
+    },
+    "binoculars": {
+      "source": "6×30 binoculars, about 160 × 115 × 55 mm (6×30 glasses of the period and today: Vixen Atrek 160 × 115 × 54 mm), hung on the chest objectives down",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.075
+            ],
+            [
+              0.016,
+              0.075
+            ],
+            [
+              0.018,
+              0.05
+            ],
+            [
+              0.025,
+              0.035
+            ],
+            [
+              0.025,
+              -0.06
+            ],
+            [
+              0.022,
+              -0.075
+            ],
+            [
+              0,
+              -0.075
+            ]
+          ],
+          "at": [
+            0,
+            0.033,
+            0
+          ],
+          "mirror": true,
+          "paint": "metal",
+          "shade": 0.75
+        },
+        {
+          "box": [
+            0.03,
+            0.04,
+            0.03
+          ],
+          "round": 0.008,
+          "at": [
+            -0.004,
+            0,
+            0.045
+          ],
+          "paint": "metal",
+          "shade": 0.75
+        }
+      ]
+    },
+    "neck_strap": {
+      "source": "binocular neck strap (bind-space path from the spine_03 head, over the left side of the neck; mirror gives the right)",
+      "shapes": [
+        {
+          "strap": [
+            [
+              0.13,
+              0.033,
+              0.05
+            ],
+            [
+              0.125,
+              0.045,
+              0.12
+            ],
+            [
+              0.08,
+              0.065,
+              0.19
+            ],
+            [
+              0.01,
+              0.075,
+              0.22
+            ],
+            [
+              -0.06,
+              0.055,
+              0.21
+            ],
+            [
+              -0.085,
+              0.0,
+              0.2
+            ]
+          ],
+          "width": 0.014,
+          "mirror": true,
+          "paint": "leather"
         }
       ]
     }

@@ -145,7 +145,7 @@
           },
           "paint": {
             "type": "object",
-            "description": "colours of the kit this outfit carries, by the parts' paint key (canvas, web, metal, wood); cap: the soft cap a class wears instead of the helmet",
+            "description": "colours of the kit this outfit carries, by the parts' paint key (canvas, web, leather, metal, wood); cap: the soft cap a class wears instead of the helmet",
             "additionalProperties": {
               "$ref": "#/$defs/Hex"
             }

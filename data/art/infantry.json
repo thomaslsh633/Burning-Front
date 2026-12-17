@@ -27,8 +27,16 @@
       ]
     },
     {
+      "match": "observer|scout",
+      "kit": [
+        "binoculars"
+      ]
+    },
+    {
       "match": "captain|officer|lieutenant",
-      "kit": [],
+      "kit": [
+        "officer"
+      ],
       "cap": "cap"
     },
     {

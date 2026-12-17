@@ -241,7 +241,7 @@ Every row lists: **base** · **cloth and mapping** · **colours** (§7.1 codes) 
 
 | Need | Items |
 | --- | --- |
-| Most squads | canteen, bayonet / scabbard, binoculars, holster, map case, shovel |
+| Most squads | **done** (2026-12-17): canteens on every belt (US M1910, German M31, British 37 pattern), bayonets (US M1 in the M7 scabbard, German S84/98 in its frog over the short shovel, British No. 4 spike), German short shovel on the left hip; `officer` kit (holster, map case, binoculars on a neck strap) for officers; `binoculars` for observers and scouts. Paint key `leather` per outfit |
 | Faction kit | gas-mask canister, bread bag, mess kit, Y-straps (WH); tent quarter roll (DAK); small square pack (UK) |
 | Class | mine detector (US and WH pole, UK hoop), pick, stick grenades, assault vest (US and FJ), Panzerschreck frame, signal panel roll, reserve chute, leg ties, musette bag, MG belts, ammo cans and boxes |
 | Headgear | knit / watch cap, cap comforter, berets (done as colours on one shape), FJ helmet, M2, M33 (+ plume), M35, Italian para helmet, Adrian, peaked / service cap, M43 cap, tropical visored cap, Bordmütze, slouch hat, Gurkha hat, pagri, shemagh, flat cap, hunting hat |

@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art phase C: most-squads gear (2026-12-17)
+- Every belt carries a canteen and a bayonet: US M1910 canteen and M1 bayonet; German M31 canteen, S84/98 bayonet in its
+  frog over the short shovel on the left hip; British 37 pattern water bottle and No. 4 spike bayonet. The canteen left the
+  pack, radio and rocket-bag kits for the belts.
+- Officers carry a holster, a map case and binoculars on a neck strap (`officer` kit); observers and scouts binoculars and
+  no pack. Outfits have a `leather` paint (US russet, German black, Afrikakorps brown, British web).
+
 ## rewrite — Vehicles phase 2, mine sweeping, held tools (2026-12-12)
 - 16 vehicle models with no v214 builder, drawn from published data and measurements on the user's reference renders
   (numbers only): Matilda II, Humber Mk III, Dingo Mk II, Bishop, CMP 15cwt (truck, ambulance, quad AA; also tows the

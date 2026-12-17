@@ -34,6 +34,19 @@ test('every produced soldier entity is dressed: its outfit, kit and cap exist an
   assert.ok(seen.size > 40, `${seen.size} soldiers`);
 });
 
+test('most-squads gear (docs/infantry-art-plan.md §8): every belt carries a canteen and a bayonet; officers a holster, map case and binoculars; observers and scouts binoculars', () => {
+  const parts = g => wardrobe.gear[g].map(p => p.part);
+  for (const o of Object.values(wardrobe.outfits)) for (const belt of o.kit ?? []) {
+    assert.ok(parts(belt).some(p => p.startsWith('canteen')), `${belt}: canteen`);
+    assert.ok(parts(belt).some(p => p.startsWith('bayonet')), `${belt}: bayonet`);
+  }
+  for (const [entity, want] of [['captain_us', ['holster', 'map_case', 'binoculars']], ['coastal_officer_ger', ['holster', 'map_case', 'binoculars']],
+    ['officer_tommy_africa_uk', ['holster', 'map_case', 'binoculars']], ['artillery_observer_us', ['binoculars']], ['scout_us', ['binoculars']]]) {
+    const kit = soldierFor(table, 'american', entity).kit.flatMap(parts);
+    for (const p of want) assert.ok(kit.includes(p), `${entity}: ${p}`);
+  }
+});
+
 // Mark colours are WWII camouflage dyes (docs/squad-colour-plan.md §1; user 2026-12-05: no neon, no rainbow; 2026-12-06: no
 // desaturated pinks, sky blues or purples, no low-saturation colours, take them from WWII camouflage patterns; then: khaki,
 // brown or grey from military colour codes instead of green on helmets). CIE Lab (D65).
