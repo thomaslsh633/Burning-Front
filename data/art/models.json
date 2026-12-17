@@ -711,8 +711,14 @@
       "name": "Sd.Kfz. 251/1 Ausf. D",
       "source": "v214 sdkfz251 builder: side / top / front / rear drawing and colour render (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "sdkfz251",
-      "stands_in": { "halftrack_251_stuka_ak": "the Walking Stuka rocket frames are not modelled yet; the 251/1 stands in" },
-      "squads": ["halftrack_ger", "halftrack_251_stuka_ak"]
+      "squads": ["halftrack_ger"]
+    },
+    "sdkfz_251_stuka": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 251/1 Wurfrahmen 40 (Walking Stuka)",
+      "source": "The v214 Sd.Kfz. 251 (src/presentation/models/vehicles.js) with the rocket frames from the user's SKDFZ_251 Halftrack Walking Stuka reference render, placed at 1/1.167 by its front wheels (its hull is 6.77 m against the published 5.80 m, en.wikipedia Sd.Kfz. 251): three Wurfrahmen 40 cages a side (1.13 × 0.455 × 0.45 m, centred 1.36 m out, at x 0.30, -1.00 and -2.30 m), each with one 28 cm rocket, warhead forward and pitched 10° up; lower arms from the hull side, diagonal braces to a rail on the rim, and a cross bar over the front. No size check: the frames make it 3.21 m wide against the published 2.10 m",
+      "builder": "stuka251",
+      "squads": ["halftrack_251_stuka_ak"]
     },
     "sdkfz_251_flamm": {
       "class": "vehicle",

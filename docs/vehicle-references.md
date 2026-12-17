@@ -364,6 +364,15 @@ published length); no `size` check, the projectors and tarpaulin being outside t
 floating parts were attached in the shared code (the 251/1 has them too): the rear door handles and seam lie on the
 sloped rear plate, the radiator armour slats stay within the narrowing flap.
 
+**Sd.Kfz. 251/1 Wurfrahmen 40 ("Walking Stuka")** (2026-12-17) — the same 251 hull (5.80 × 2.10 × 1.75 m published,
+[en.wikipedia, Sd.Kfz. 251](https://en.wikipedia.org/wiki/Sd.Kfz._251)). The user's SKDFZ_251 Halftrack Walking Stuka
+render is drawn at the same 1.167 times as the Flammpanzer render; placed at 1/1.167 by its front wheels. The `stuka`
+option of `buildSdKfz251` adds three Wurfrahmen 40 cages a side from the render's part metrics: 1.13 × 0.455 × 0.45 m
+steel cages (end, middle and corner bars) centred 1.36 m out at x 0.30, −1.00 and −2.30 m and rising 1.29 → 1.56 m to the
+rear, each holding one 28 cm rocket (motor tube aft, bulbous warhead forward) pitched 10° nose up on cradle straps; lower
+arms from the hull side, diagonal braces up to a rail on the rim, and a cross bar over the front. Mesh 5.90 × 3.21 ×
+2.22 m; no `size` check (the frames are outside the published width). Every part reaches the ground through others.
+
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 
 **Sd.Kfz. 250 "alte" (250/1; 250/3, 250/7 and 250/9 on the same hull)** — published 250/1 Ausf. A figures 4.56 × 1.945 ×

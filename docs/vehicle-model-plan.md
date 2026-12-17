@@ -52,7 +52,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
 | `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | — | the Crusader III and AA got their own models (Phase 4 #1, #3) |
 
-**D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
+**D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231),
 Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L),
 Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), fuel
 truck (Opel Blitz), assault half-track (M3). Phase 4's part variants are dropped unless the user asks for one.
@@ -83,7 +83,7 @@ each approved before its commit.
 | 4 | `nashorn_ger` | `hummel` → `nashorn` (built; the render's width and height kept) | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
 | 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` → `stug_iii_d` (built; superstructure remade from the user's 3/4 render and blueprint) | short 7.5 cm, the Ausf. D superstructure and fender boxes | STUG_III_d render (drawn 1.28× too large), StuG III render + blueprint |
 | 6 | `halftrack_flame_ger` | `sdkfz251` → `sdkfz_251_flamm` (built; projectors swung 45° forward to stay in the hex) | flame projectors, V-shaped MG shield, tarpaulin | sd_kfz 251 Flammpanzer render (drawn 1.167× too large) |
-| 7 | `halftrack_251_stuka_ak` | `sdkfz251` | rocket frames on the sides | SKDFZ_251 Walking Stuka render |
+| 7 | `halftrack_251_stuka_ak` | `sdkfz251` → `sdkfz_251_stuka` (built) | rocket frames on the sides | SKDFZ_251 Walking Stuka render (drawn 1.167× too large) |
 | 8 | `marder_iii_ak` | `marder_iii_m` | the Ausf. H (front engine, rear gun shield) | Marder III H render |
 | 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` | wider hull and turret, 17-pdr; the fuel trailer | published drawings |
 | 10 | `grant_africa_uk` | `m3_lee` | the low British turret with its rear bustle | m3-lee render + published drawings |

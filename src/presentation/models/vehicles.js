@@ -2425,8 +2425,8 @@ function v5StAt(T, x) {
   if (x >= T[0][0]) return T[0][1]; for (let i = 0; i + 1 < T.length; i++) if (x >= T[i + 1][0]) { const t = (x - T[i][0]) / (T[i + 1][0] - T[i][0]); return T[i][1].map((a, k) => a + (T[i + 1][1][k] - a) * t); }
   return T[T.length - 1][1];
 }
-function buildSdKfz251(paint, opt = {}) {   // opt.flamm: the 251/16's two side flame projectors, V-shaped MG shield and tarpaulin
-  const P = paint, M = new Mesh(), FL = !!opt.flamm;
+function buildSdKfz251(paint, opt = {}) {   // opt.flamm: the 251/16's flame projectors, V-shaped MG shield, tarpaulin; opt.stuka: the 251/1 Walking Stuka's rocket frames
+  const P = paint, M = new Mesh(), FL = !!opt.flamm, ST = !!opt.stuka;
   const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
   const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
   const grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 }), black = M.mat([22, 24, 26], { shadow: false, noise: 0 });
@@ -2543,6 +2543,42 @@ function buildSdKfz251(paint, opt = {}) {   // opt.flamm: the 251/16's two side 
     L('y', [-2.52, -.55, TZ + .10], [[0, 0], [0, .08], [1.10, .08], [1.10, 0]], 14, canvas);                                                                 // rolled rear flap
   }
   for (const sy of [-1, 1]) L('x', [-2.70, sy * .60, 1.30], [[0, 0], [0, .04], [-.05, .04], [-.05, 0]], 10, M.mat([120, 40, 34], { shadow: false }));
+  if (ST) {
+    // ---- 251/1 Walking Stuka (user's SKDFZ_251 Walking Stuka render, scaled 1/1.167 and placed by its front wheels): three
+    // Wurfrahmen 40 cages a side, each holding one 28 cm rocket, warhead forward and pitched 10° up; lower arms from the
+    // hull side, diagonal braces to a rail on the rim, a cross bar over the front ----
+    const th = 10 * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th), CL = 1.13, CH = .45, CW = .455, R = .016;
+    const steel = dark, yh = z => WW + (TR - WW) * (z - WZ0) / (TZ - WZ0);                  // the leaning upper side plate
+    const disc = (o, d, r, m) => { const a = Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0], u0 = [d[1] * a[2] - d[2] * a[1], d[2] * a[0] - d[0] * a[2], d[0] * a[1] - d[1] * a[0]], lu = Math.hypot(...u0), u = u0.map(t => t / lu),
+      v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
+      const ring = Array.from({ length: 12 }, (_, k) => { const w = k * Math.PI / 6, cs = Math.cos(w) * r, sw = Math.sin(w) * r; return [o[0] + u[0] * cs + v[0] * sw, o[1] + u[1] * cs + v[1] * sw, o[2] + u[2] * cs + v[2] * sw]; });
+      for (let k = 0; k < 12; k++) { const j = (k + 1) % 12; M.tri(o, ring[k], ring[j], d, d, d, m); M.tri(o, ring[j], ring[k], d, d, d, m); } };
+    const rod = (a, b, r, m, n = 6) => { v5Rod(M, a, b, r, m, n); const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d); disc(a, d.map(t => -t / l), r, m); disc(b, d.map(t => t / l), r, m); };   // capped rod
+    const RAIL = TZ + .08, RY = TR - .01;
+    for (const sy of [-1, 1]) {
+      rod([.50, sy * RY, RAIL], [-2.48, sy * RY, RAIL], R, steel);                                                                   // rail along the rim
+      for (const x of [.50, -.40, -1.30, -2.10, -2.48]) rod([x, sy * RY, TZ - .04], [x, sy * RY, RAIL], R, steel);                     // its posts
+      for (const [cx, cz, ts] of [[.30, 1.29, [-.30, .30]], [-1.00, 1.43, [-.30, .30]], [-2.30, 1.56, [-.12, .30]]]) {
+        const cy = sy * 1.36, P3 = (t, v, h) => [cx + t * c - h * sn, cy + v, cz + t * sn + h * c];     // t along the rocket, v across, h up the cage
+        const vi = -sy * CW / 2, vo = sy * CW / 2;
+        for (const t of [-CL / 2, 0, CL / 2]) {                                                                                       // end and middle frames
+          const q = [P3(t, vi, -CH / 2), P3(t, vo, -CH / 2), P3(t, vo, CH / 2), P3(t, vi, CH / 2)];
+          for (let k = 0; k < 4; k++) rod(q[k], q[(k + 1) % 4], R, steel);
+        }
+        for (const [v, h] of [[vi, -CH / 2], [vo, -CH / 2], [vo, CH / 2], [vi, CH / 2]]) rod(P3(-CL / 2, v, h), P3(CL / 2, v, h), R, steel);   // corner bars
+        // the 28 cm rocket: motor tube aft, tail ring, the bulbous warhead forward with a tapered nose
+        for (const [t0, t1, r, m] of [[-.50, -.46, .085, steel], [-.46, .02, .065, gun], [.02, .08, .10, gun], [.08, .36, .125, gun], [.36, .43, .10, gun], [.43, .48, .06, gun]])
+          rod(P3(t0, 0, 0), P3(t1, 0, 0), r, m, 12);
+        for (const [t, r] of [[-.30, .065], [.30, .125]]) { rod(P3(t, vi, -CH / 2), P3(t, vo, -CH / 2), R, steel); rod(P3(t, 0, -r + .004), P3(t, 0, -CH / 2), .012, steel); }   // cross bars and cradle straps under the rocket
+        for (const t of ts) {                                                                                                         // lower arm from the hull side, brace up to the rail
+          const lo = P3(t, vi, -CH / 2), hi = P3(t, vi, CH / 2);
+          rod([lo[0], sy * (yh(lo[2]) - .02), lo[2]], lo, R * 1.4, steel);
+          rod([hi[0], sy * RY, RAIL], hi, R, steel);
+        }
+      }
+    }
+    rod([.50, -RY, RAIL], [.50, RY, RAIL], R, steel);                                                                                // cross bar over the front
+  }
   // ---- running gear: steered front wheels, front sprocket, interleaved road wheels, rear idler, track ----
   const YT = .74;
   for (const sy of [-1, 1]) { v5Tyre(M, 2.39, sy * .75, .44, .44, .20, sy, tyre, wheel, dark, 24); L('y', [2.39, sy * .30, .44], [[0, 0], [0, .05], [sy * .35, .05], [sy * .35, 0]], 10, dark); }
@@ -3763,7 +3799,7 @@ export const VEHICLES = {
   m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
   tiger: buildTiger2, panther: buildPanther2, pz4: buildPanzer4b, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
   stug3g: buildStuG3G, stug3d: buildStuG3D, marder3m: buildMarder3M, wespe: buildWespe, hummel: buildHummel, nashorn: buildNashorn, bergepanther: buildBergepanther,
-  sdkfz251: buildSdKfz251, flamm251: P => buildSdKfz251(P, { flamm: true }), stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
+  sdkfz251: buildSdKfz251, flamm251: P => buildSdKfz251(P, { flamm: true }), stuka251: P => buildSdKfz251(P, { stuka: true }), stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
   pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3lee: P => buildM3Lee(P),
 };
