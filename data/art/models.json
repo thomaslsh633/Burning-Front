@@ -1039,10 +1039,7 @@
       "builder": "crusader",
       "pivot": [0.3, 0, 1.47],
       "size": [6.31, 2.77, 2.24],
-      "stands_in": {
-        "crusader_aa_africa_uk": "the Crusader AA is the same hull with an open twin-Oerlikon turret; the Crusader II stands in"
-      },
-      "squads": ["crusader_africa_uk", "crusader_aa_africa_uk"]
+      "squads": ["crusader_africa_uk"]
     },
     "crusader_iii": {
       "class": "vehicle",
@@ -1051,6 +1048,14 @@
       "builder": "crusader3",
       "pivot": [0.3, 0, 1.47],
       "squads": ["crusader_57mm_africa_uk"]
+    },
+    "crusader_aa": {
+      "class": "vehicle",
+      "name": "Crusader III AA Mk I (40 mm Bofors)",
+      "source": "The Crusader II's hull and running gear with the open-topped 40 mm Bofors turret and the round cover over the old Besa turret position, measured on the user's Crusader_AA_Mk_I reference render (1:1: its 0.81 m wheels are the published 32 in); drawn in src/presentation/models/blueprint-vehicles.js. Published 5.99 x 2.64 x 2.53 m (en.valka.cz) or, for the gun tank, 6.31 x 2.77 x 2.24 m (en.wikipedia, Crusader tank). No size check: the render's Bofors reaches 0.19 m past the nose (6.59 m with the rear tank, +4.4 % on 6.31 m) and the hull is the Crusader II's (2.74 m wide, -1.2 % on 2.77 m, +3.6 % on 2.64 m); the height, 2.56 m, is +1.2 % on 2.53 m",
+      "builder": "crusader_aa",
+      "pivot": [0.3, 0, 1.47],
+      "squads": ["crusader_aa_africa_uk"]
     },
     "centaur": {
       "class": "vehicle",

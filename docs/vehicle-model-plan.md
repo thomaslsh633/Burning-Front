@@ -50,7 +50,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 | --- | --- | --- |
 | `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk`, `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | the same A22 hull and running gear; only the gun, aerials, turret or trailer differ |
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
-| `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | `crusader_aa_africa_uk` | the same hull; the AA turret is not drawn (the Crusader III got its own model, Phase 4 #1) |
+| `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | — | the Crusader III and AA got their own models (Phase 4 #1, #3) |
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231), Walking Stuka (251/1),
 Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L), StuG III D for Wehrmacht and Afrikakorps (Ausf. G),
@@ -79,7 +79,7 @@ each approved before its commit.
 | --- | --- | --- | --- | --- |
 | 1 | `crusader_57mm_africa_uk` | `crusader` → `crusader_iii` (built; the render's 2.14 m height kept) | flat-fronted turret, 6-pounder, cover over the Besa turret | crusader_mk3 render |
 | 2 | `sherman_firefly_africa_uk` | `m4_sherman` → `sherman_firefly` (built) | 17-pounder, turret bustle box, no hull MG | Sherman_Firefly render (not to scale) |
-| 3 | `crusader_aa_africa_uk` | `crusader` | open twin-Oerlikon turret | Crusader_AA_Mk_I render |
+| 3 | `crusader_aa_africa_uk` | `crusader` → `crusader_aa` (built; the render's length kept) | the AA Mk I's open 40 mm Bofors turret (CoH3 gives it a 40 mm) | Crusader_AA_Mk_I render |
 | 4 | `nashorn_ger` | `hummel` | the long 8.8 cm Pak 43 in the same open casemate | Nashorn render |
 | 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` | short 7.5 cm, the Ausf. D hull and no MG shield | STUG_III_d render |
 | 6 | `halftrack_flame_ger` | `sdkfz251` | flame projectors | sd_kfz 251 Flammpanzer render |

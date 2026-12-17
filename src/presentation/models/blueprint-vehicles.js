@@ -671,11 +671,32 @@ function crusader3Turret(M, K) {
   barrel(M, [1.37, 0.17, 1.68], [[0.12, 0.022]], K.gun, 8);                                                           // coaxial Besa
 }
 
+/** The Crusader AA Mk I turret (grp 1): open-topped sloped walls round the 40 mm Bofors, a slot up the front plate for it. */
+function crusaderAATurret(M, K) {
+  const hull = K.hull, dark = K.dark, fn = [0.815, 0.58];                                                         // the front plate's outward normal
+  const Ai = tub(M, plan([[1.57, 0.97], [-0.39, 0.97]]), plan([[0.83, 0.73], [-0.07, 0.73]]), 1.5, 2.54, 0.03, hull, K.inner);
+  deck(M, Ai, 1.53, K.inner);
+  slab(M, [1.485, 1.62], [0.83, 2.54], -0.12, 0.22, fn, 0.006, K.black);                                         // the gun slot
+  // the Bofors: cradle and receiver, the auto-loader guides, the recoil spring housing, the barrel and its flash hider
+  M.box(0.33, 1.38, -0.16, 0.16, 1.7, 1.98, dark);
+  M.box(0.43, 0.75, -0.1, 0.1, 1.98, 2.28, dark);
+  frustum(M, -0.17, 0.43, -0.5, -0.1, 1.53, 1.75, 0.05, 0.05, dark);                                               // the mount's base
+  lathe(M, 'x', [1.38, 0, 1.85], [[0, 0], [0, 0.09], [0.35, 0.09], [0.35, 0.06], [0.4, 0.06], [0.4, 0]], 14, K.gun);
+  barrel(M, [1.78, 0, 1.85], [[1.33, 0.045], [0.15, 0.06]], K.gun, 12);
+  lathe(M, 'y', [-0.19, 0, 2.47], [[-0.71, 0], [-0.71, 0.075], [0.71, 0.075], [0.71, 0]], 12, K.canvas);              // rolled sheet over the rear wall
+  v5Rod(M, [-0.42, 0.15, 1.66], [-0.19, 0.15, 2.33], 0.07, dark, 10);                                               // spare barrel case
+  lathe(M, 'z', [0.48, -0.42, 1.53], [[0, 0], [0, 0.05], [0.3, 0.05], [0.3, 0.17], [0.36, 0.17], [0.36, 0]], 14, dark);   // gunner's seat
+  v5Rod(M, [0.6, -0.5, 2.2], [1.25, -0.5, 2.2], 0.015, dark, 6);                                                     // the sight bar and its ring sight
+  lathe(M, 'x', [1.05, -0.5, 2.2], [[0, 0], [0, 0.09], [0.012, 0.09], [0.012, 0.075], [0, 0.075]], 16, dark);
+  lathe(M, 'y', [0.62, 0.22, 1.88], [[0, 0], [0, 0.11], [0.025, 0.11], [0.025, 0]], 14, dark);                       // elevation handwheel
+}
+
 /** Crusader II (A15 Mk VI A, 2-pounder) on the user's Crusader III reference render: the same hull, Christie running gear,
  *  side plates, bins and jettison tank; the Mk II's own turret, internal mantlet, 2-pounder and the hull Besa turret from the
  *  user's Crusader II render (both 1:1: the 0.81 m wheels are the published 32 in). Rear sprocket, front idler.
- *  `mk3`: the Crusader III from its render: the flat-fronted turret, the 6-pounder, a round cover where the Besa turret was. */
-function buildCrusader(P, mk3 = false) {
+ *  `mark` 3: the Crusader III from its render: the flat-fronted turret, the 6-pounder, a round cover where the Besa turret was;
+ *  'aa': the Crusader III AA Mk I from its render: the same cover, the open 40 mm Bofors turret. */
+function buildCrusader(P, mark = 2) {
   const M = new Mesh(), K = v112Mats(M, P), hull = K.hull, dark = K.dark;
   // ---- running gear: five 0.81 m Christie wheels (pairs 0.30 m wide) 0.865 m apart, the idler ahead, the sprocket behind
   const yc = 1.158, R = 0.4065, rz = 0.465, road = [1.847, 0.982, 0.117, -0.748, -1.613];
@@ -714,7 +735,7 @@ function buildCrusader(P, mk3 = false) {
   M.prismXZ([[1.37, 1.47], [1.37, 1.56], [2.0, 1.56], [2.22, 1.44]], -0.81, -0.09, hull);                            // driver's hood
   frustum(M, 2.1, 2.16, -0.62, -0.28, 1.46, 1.52, 0, 0, K.black);                                                     // its visor
   frustum(M, 1.5, 1.85, -0.72, -0.18, 1.56, 1.58, 0.01, 0.01, hull);
-  if (mk3) lathe(M, 'z', [1.9, 0.39, 1.44], [[0, 0], [0, 0.32], [0.04, 0.31], [0.06, 0.2], [0.065, 0]], 18, hull);   // cover plate
+  if (mark !== 2) lathe(M, 'z', [1.9, 0.39, 1.44], [[0, 0], [0, 0.32], [0.04, 0.31], [0.06, 0.2], [0.065, 0]], 18, hull);   // cover plate
   else {
     lathe(M, 'z', [1.86, 0.42, 1.28], [[0, 0], [0, 0.3], [0.18, 0.3], [0.24, 0.24], [0.27, 0.12], [0.28, 0]], 18, hull);   // Besa turret
     barrel(M, [2.12, 0.42, 1.38], [[0.12, 0.04], [0.4, 0.018]], K.gun, 8);
@@ -730,7 +751,7 @@ function buildCrusader(P, mk3 = false) {
   // ---- turret (grp 1): the Mk II's faceted turret, wider over its sloped lower plates, the roof hatches and vents
   M.grp = 1;
   const lv = (z, h) => [z, plan(h)];
-  if (mk3) { crusader3Turret(M, K); M.grp = 0; return M; }
+  if (mark !== 2) { (mark === 3 ? crusader3Turret : crusaderAATurret)(M, K); M.grp = 0; return M; }
   v5Stack(M, [lv(1.47, [[0.92, 0.68], [0.48, 0.86], [-0.76, 0.66]]), lv(1.62, [[1.0, 0.785], [0.51, 0.98], [-0.89, 0.77]]),
     lv(1.7, [[1.0, 0.78], [0.5, 0.96], [-0.87, 0.75]]), lv(2.08, [[0.97, 0.52], [0.45, 0.62], [-0.6, 0.47]])], hull);
   frustum(M, -0.55, -0.05, -0.36, 0.36, 2.08, 2.11, 0.01, 0.01, hull);                                              // split roof hatch
@@ -2400,7 +2421,7 @@ function buildL6(P, flame = false) {
 }
 
 export const BLUEPRINT_VEHICLES = {
-  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, true), centaur: buildCentaur, crusader: buildCrusader, crusader3: P => buildCrusader(P, true),
+  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, true), centaur: buildCentaur, crusader: buildCrusader, crusader3: P => buildCrusader(P, 3), crusader_aa: P => buildCrusader(P, 'aa'),
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, wirbelwind: buildWirbelwind, m8_scott: buildM8Scott, m3_stuart: buildM3Stuart, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),

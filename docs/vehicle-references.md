@@ -22,7 +22,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 
 | Vehicle (version to draw) | Squads | Template | Data to confirm | Drawings and photos to find | Reviewed |
 | --- | --- | --- | --- | --- | --- |
-| Crusader II (A15 Mk VI A, 2-pdr; also draws the AA) and Crusader III (6-pdr, `crusader_iii`) | `crusader_africa_uk`, `crusader_57mm_africa_uk`; stands in: `crusader_aa_africa_uk` | cruiser tank, Christie | 6.31 m with the rear tank, 2.77 × 2.24 m | reference renders (3d_blender_ref crusader_mk3: hull and running gear; crusader_mk2: turret) | ☐ |
+| Crusader II (A15 Mk VI A, 2-pdr), Crusader III (6-pdr, `crusader_iii`) and Crusader III AA Mk I (40 mm, `crusader_aa`) | `crusader_africa_uk`, `crusader_57mm_africa_uk`, `crusader_aa_africa_uk` | cruiser tank, Christie | 6.31 m with the rear tank, 2.77 × 2.24 m | reference renders (3d_blender_ref crusader_mk3: hull and running gear; crusader_mk2: turret) | ☐ |
 | Matilda II (A12) | `matilda_africa_uk` | tank | ~5.61 × 2.59 × 2.52 m; skirted running gear with mud chutes | 4-view; Bovington or Australian War Memorial example; desert photos (Caunter scheme only as a reference for shape) | ☐ |
 | Humber armoured car **Mk III** (user) | `humber_africa_uk` | armoured car | ~4.6 × 2.2 × 2.3 m (confirm for the Mk III) | 4-view of the Mk III; surviving example; desert photos | ☐ |
 | Daimler Dingo scout car **Mk II** (user) | `dingo_africa_uk` | armoured car | ~3.18 × 1.71 × 1.50 m; wheelbase ? | 4-view; surviving example (open top, folding roof); desert photos | ☐ |
@@ -99,7 +99,7 @@ Each model's `source` in `data/art/models.json` names what it used:
 | Centaur IV | | the user's line and colour 4-view drawings (the colour plate with a 3 m bar), a Cromwell IV marking sheet, an IBG kit render and built-model photos (2026-12-14) |
 | HMC M8 Scott | AEF_M8_A1_HMC_ Scott (all views and part metrics, 2026-12-14) | the user's 1:35 "75mm HMC M8 Scott Late Production" drawing (side, top, front, rear) and a wartime photo (2026-12-14) |
 | M3 Stuart (Stuart I) | Stuart_I (all views and part metrics, 2026-12-16) | |
-| Crusader II, Crusader III | crusader_mk3 (hull, running gear, side plates, bins, tank; the Mk III turret and 6-pdr) and crusader_mk2 (turret, mantlet, 2-pdr, Besa turret), all views and part metrics (2026-12-16); both 1:1 | |
+| Crusader II, III, AA | Crusader_AA_Mk_I (the AA turret and Bofors; 1:1, 127.1 px/m, x 0 at column 506.8 by its wheels); crusader_mk3 (hull, running gear, side plates, bins, tank; the Mk III turret and 6-pdr) and crusader_mk2 (turret, mantlet, 2-pdr, Besa turret), all views and part metrics (2026-12-16); both 1:1 | |
 | Dingo Mk II, Bishop, CMP 15cwt (all bodies), Sd.Kfz. 254 | | ✓ |
 
 The ☐ columns above stay open until the user approves each model's sheet. The renders' names suggest some come from
@@ -306,6 +306,15 @@ v214 M4 Sherman (`firefly` option of `buildSherman`) with the 17-pounder (3.53 m
 brake at its end), the radio box on the turret rear (0.9 m wide, 2.10–2.50 m), the bow MG plated over and no .50 cal. The
 user's Sherman_Firefly render is not to scale (8.66 m overall) and gave the proportions; at its wheels' scale its barrel
 ends about 0.3 m short of the published length, which governs. Mesh 7.72 × 2.62 × 2.73 m (−0.6 %, −0.8 %, −0.4 %).
+
+**Crusader III AA Mk I** (2026-12-17) — CoH3 arms `crusader_aa_africa_uk` with a 40 mm, as the AA Mk I. The Crusader II
+hull with the user's Crusader_AA_Mk_I render (1:1, placed by its wheels): the open-topped turret (sloped walls from 1.50 m,
+x −0.39…1.57 m, ±0.97 m, to the opening at 2.54 m, x −0.07…0.83 m, ±0.73 m), the slot up its front plate, the Bofors
+(axis 1.85 m: receiver, loader guides, recoil spring housing, the barrel and flash hider to x 3.26 m), the rolled sheet
+and spare barrel case on the rear wall; the round cover over the old Besa turret position. Published 5.99 × 2.64 × 2.53 m
+([en.valka.cz](https://en.valka.cz/topic/view/41079)), or for the gun tank 6.31 × 2.77 × 2.24 m (Wikipedia). Mesh
+6.59 × 2.74 × 2.56 m: the render's gun reaches 0.19 m past the nose (+4.4 % on 6.31 m), the height is +1.2 % on 2.53 m;
+no `size` check, as with the Crusader III.
 
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 
