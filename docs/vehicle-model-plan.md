@@ -53,7 +53,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 | `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | — | the Crusader III and AA got their own models (Phase 4 #1, #3) |
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231),
-Marder III Sd.Kfz. 139 (Ausf. M), Flammpanzer III (Pz III L),
+Flammpanzer III (Pz III L),
 Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), fuel
 truck (Opel Blitz), assault half-track (M3). Phase 4's part variants are dropped unless the user asks for one.
 
@@ -84,7 +84,7 @@ each approved before its commit.
 | 5 | `stug_iii_d_ak`, `stug_iii_d_ger` | `stug_iii_g` → `stug_iii_d` (built; superstructure remade from the user's 3/4 render and blueprint) | short 7.5 cm, the Ausf. D superstructure and fender boxes | STUG_III_d render (drawn 1.28× too large), StuG III render + blueprint |
 | 6 | `halftrack_flame_ger` | `sdkfz251` → `sdkfz_251_flamm` (built; projectors swung 45° forward to stay in the hex) | flame projectors, V-shaped MG shield, tarpaulin | sd_kfz 251 Flammpanzer render (drawn 1.167× too large) |
 | 7 | `halftrack_251_stuka_ak` | `sdkfz251` → `sdkfz_251_stuka` (built) | rocket frames on the sides | SKDFZ_251 Walking Stuka render (drawn 1.167× too large) |
-| 8 | `marder_iii_ak` | `marder_iii_m` | the Ausf. H (front engine, rear gun shield) | Marder III H render |
+| 8 | `marder_iii_ak` | `marder_iii_m` → `marder_iii_h` (built) | the Ausf. H: 38(t) hull kept whole (bow MG, rear engine), open casemate mid-hull, PaK 40/3 | Marder III H render (1:1) |
 | 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` | wider hull and turret, 17-pdr; the fuel trailer | published drawings |
 | 10 | `grant_africa_uk` | `m3_lee` | the low British turret with its rear bustle | m3-lee render + published drawings |
 | 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` | the gun, aerials, a dummy gun / jib | published drawings |

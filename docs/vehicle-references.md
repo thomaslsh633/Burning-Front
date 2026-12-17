@@ -373,6 +373,20 @@ rear, each holding one 28 cm rocket (motor tube aft, bulbous warhead forward) pi
 arms from the hull side, diagonal braces up to a rail on the rim, and a cross bar over the front. Mesh 5.90 × 3.21 ×
 2.22 m; no `size` check (the frames are outside the published width). Every part reaches the ground through others.
 
+**Marder III Ausf. H (Sd.Kfz. 138)** (2026-12-17) — published 5.77 × 2.16 × 2.51 m
+([historyofwar.org, Panzerjäger 38(t) Ausf. H](https://www.historyofwar.org/articles/weapons_panzerjager_38_sdkfz_138_ausf_H.html)).
+CoH3's `marder_iii_ak` carries the 75 mm PaK 40, so this is the Ausf. H, not the Sd.Kfz. 139 with the 7.62 cm PaK 36(r)
+that the old stand-in note named. The user's Marder III H render is 1:1 (road wheels 775 mm, the 38(t)'s) and was read
+at 141.6 px/m from its side, front and top views. New `buildMarder3H`: the 38(t) hull kept whole (low front deck, the
+driver's plate with the bow MG34 ball and two visors, rear engine), an open casemate on the old turret position (a
+three-plate front leaning back under a roof that covers the gun, sides leaning in from 1.05 to 0.77 m half-width and
+overhanging the tracks, 1.47 to 2.34 m), the 7.5 cm PaK 40/3 (axis 2.0 m, double-baffle muzzle brake at 2.92 m) on a
+pedestal with ammunition racks on the side walls, a wire basket with a tarpaulin on the engine deck, the exhaust loop
+on the rear plate. The 38(t) running gear (sprocket, four road wheels on two leaf-spring bogies, two return rollers,
+idler) moved out of `buildMarder3M` into `pz38tRunningGear`, which both builders call (the Ausf. M mesh is unchanged,
+vertex for vertex). Mesh 5.84 × 2.16 m (+1.2 %, +0 %) and 2.53 m to the canvas hoop (+0.9 %); no `size` check, the
+aerial taking the mesh to 3.28 m. Every part reaches the ground through others.
+
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 
 **Sd.Kfz. 250 "alte" (250/1; 250/3, 250/7 and 250/9 on the same hull)** — published 250/1 Ausf. A figures 4.56 × 1.945 ×

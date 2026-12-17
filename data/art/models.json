@@ -671,8 +671,14 @@
       "source": "v214 marder3m builder: painting guide (side / top, 94.3 px/m) and line drawing (front / rear, 77 px/m) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "marder3m",
       "x0": -0.4,
-      "stands_in": { "marder_iii_ak": "the Sd.Kfz. 139 with the 7.62 cm PaK 36(r) is not modelled yet; the Ausf. M stands in" },
-      "squads": ["marder_iii_ger", "marder_iii_ak"]
+      "squads": ["marder_iii_ger"]
+    },
+    "marder_iii_h": {
+      "class": "vehicle",
+      "name": "Marder III Ausf. H (Sd.Kfz. 138)",
+      "source": "New marder3h builder (src/presentation/models/vehicles.js) from the user's Marder III H render (1:1: its road wheels are the 38(t)'s 775 mm) and published figures. The whole Panzer 38(t) hull with the driver's plate (bow MG34 ball, two visors), an open casemate on the old turret position (three-plate front leaning back with a roof over the gun, sides leaning in and overhanging the tracks, 1.47 to 2.34 m), the 7.5 cm PaK 40/3 (axis 2.0 m, muzzle brake at 2.92 m), a wire basket with a tarpaulin on the rear engine deck; the 38(t) running gear shared with the Ausf. M (pz38tRunningGear). CoH3 arms marder_iii_ak with the 75 mm PaK 40, so the Ausf. H (Sd.Kfz. 138), not the Sd.Kfz. 139. Published 5.77 × 2.16 × 2.51 m (historyofwar.org). Mesh 5.84 × 2.16 m (+1.2 %, +0 %), 2.53 m to the canvas hoop (+0.9 %); no size check: the aerial takes the mesh to 3.28 m",
+      "builder": "marder3h",
+      "squads": ["marder_iii_ak"]
     },
     "wespe": {
       "class": "vehicle",
