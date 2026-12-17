@@ -535,8 +535,15 @@
       "source": "v214 m3ht builder: side / top / front / rear drawings (wheelbase 3.44 m, body 1.96 m wide) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "m3ht",
       "x0": 0.1,
-      "stands_in": { "halftrack_assault_us": "the assault carrier is an M3 with more machine guns, not modelled yet" },
-      "squads": ["halftrack_us", "halftrack_assault_us"]
+      "squads": ["halftrack_us"]
+    },
+    "m3_assault_carrier": {
+      "class": "vehicle",
+      "name": "M3 halftrack, assault carrier",
+      "source": "The M3 halftrack model (buildM3HT, assault) with sandbags laid on the armoured hood, a field addition standing for the CoH3 assault carrier's extra protection (CoH3: more health than the M3, damage reduced at high health, the same .50 cal). The rest of the mesh is the M3's",
+      "builder": "m3ht_assault",
+      "x0": 0.1,
+      "squads": ["halftrack_assault_us"]
     },
     "m3_gmc": {
       "class": "vehicle",
@@ -592,10 +599,16 @@
     "m7_priest": {
       "class": "vehicle",
       "name": "M7 Priest 105 mm howitzer motor carriage",
-      "source": "v214 m7 builder: 4-view blueprint (144 px/m) + cutaway render: M3 chassis, 105 mm offset left, .50 in the pulpit (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
+      "source": "v214 m7 builder: 4-view blueprint (144 px/m) + cutaway render: M3 chassis, 105 mm offset left, .50 in the pulpit (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js. Also draws the British M7B1 (priest_africa_uk): outwardly the M7, on the M4A3 chassis",
       "builder": "m7",
-      "stands_in": { "priest_africa_uk": "the British M7B1 is the M7 on the M4A3 chassis, outwardly the same", "priest_kangaroo_us": "the Kangaroo is a Priest with the howitzer removed, not modelled yet" },
-      "squads": ["priest_us", "priest_africa_uk", "priest_kangaroo_us"]
+      "squads": ["priest_us", "priest_africa_uk"]
+    },
+    "priest_kangaroo": {
+      "class": "vehicle",
+      "name": "Priest Kangaroo carrier",
+      "source": "The M7 Priest model (buildM7, kangaroo) with the 105 mm howitzer removed and its opening plated over on the front plate; the pulpit and .50 cal kept (CoH3: 50cal_halftrack_us; en.wikipedia, Kangaroo (armoured personnel carrier))",
+      "builder": "m7_kangaroo",
+      "squads": ["priest_kangaroo_us"]
     },
     "tiger_i": {
       "class": "vehicle",
@@ -794,8 +807,16 @@
       "builder": "pz3l",
       "x0": 0.3,
       "pivot": [0.3, 0, 1.635],
-      "stands_in": { "panzer_iii_flame_ak": "the Flammpanzer III flame gun is not modelled yet; the Ausf. L stands in" },
-      "squads": ["panzer_iii_50mm_long_ak", "panzer_iii_flame_ak"]
+      "squads": ["panzer_iii_50mm_long_ak"]
+    },
+    "panzer_iii_flame": {
+      "class": "vehicle",
+      "name": "Flammpanzer III Ausf. M",
+      "source": "The Panzer III Ausf. L model (buildPanzer3L, flame) with the 5 cm L/60 replaced by the 1.5 m flame projector tube in its thick sleeve, the coaxial and hull MG 34 kept (CoH3: flamethrower_panzer_iii_ak, mg34_coaxial_panzer_iii_ak, mg34_hull_panzer_iii_ak; en.wikipedia, Flammpanzer III). The tube ends 0.58 m short of the L/60's muzzle; the rest of the mesh is the Ausf. L's",
+      "builder": "pz3l_flame",
+      "x0": 0.3,
+      "pivot": [0.3, 0, 1.635],
+      "squads": ["panzer_iii_flame_ak"]
     },
     "sdkfz_231_8_rad": {
       "class": "vehicle",
@@ -803,8 +824,15 @@
       "source": "v214 sdkfz231 builder: dimensioned 3-view (5.85 × 2.20 × 2.35 m, wheelbase 1.35 + 1.40 + 1.35 m), 1:35 side / top drawing and colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "sdkfz231",
       "pivot": [0.55, 0, 1.83],
-      "stands_in": { "armored_car_8_rad_command_ak": "the Sd.Kfz. 232 frame aerial is not modelled yet; the 231 stands in" },
-      "squads": ["armored_car_8_rad_ak", "armored_car_8_rad_command_ak"]
+      "squads": ["armored_car_8_rad_ak"]
+    },
+    "sdkfz_232_8_rad": {
+      "class": "vehicle",
+      "name": "Sd.Kfz. 232 (8-Rad) radio armoured car",
+      "source": "The Sd.Kfz. 231 (8-Rad) model (buildSdKfz231, radio) with the 232's frame aerial over the hull: the rectangular frame on two legs on the rear deck and a bearing post on the turret's rotation axis under its cross bar, so the turret turns under it (en.wikipedia, Schwerer Panzerspähwagen). CoH3 arms the command car with an MG 34 only; the 2 cm turret is kept as drawn",
+      "builder": "sdkfz232",
+      "pivot": [0.55, 0, 1.83],
+      "squads": ["armored_car_8_rad_command_ak"]
     },
     "m3_stuart": {
       "class": "vehicle",

@@ -250,6 +250,24 @@ the rear earth spade ([en.wikipedia, list of Churchill variants](https://en.wiki
 size for it, mesh 7.59 × 3.25 × 3.12 m with the jib and spade. The 75 mm and NA75 meshes measure 7.45 × 3.25 × 2.50 m.
 The Churchill IV, AVRE, Black Prince and Crocodile meshes are unchanged.
 
+**Small changes on existing hulls** (Phase 4 #12, 2026-12-17) — each a kind of its base builder; the base meshes are
+unchanged (same mesh hashes) and no new part floats.
+- **Flammpanzer III** (`panzer_iii_flame`): the Panzer III Ausf. L with the 5 cm L/60 replaced by the 1.5 m flame projector
+  tube in a thick sleeve, the coaxial and hull MG 34 kept (CoH3 `flamethrower_panzer_iii_ak`;
+  [en.wikipedia, Flammpanzer III](https://en.wikipedia.org/wiki/Flammpanzer_III)). Mesh 5.94 × 2.92 × 2.47 m.
+- **Sd.Kfz. 232 (8-Rad)** (`sdkfz_232_8_rad`): the 231 with the frame aerial over the hull, on two legs on the rear deck
+  and a bearing post on the turret's rotation axis under the cross bar, so the turret still turns
+  ([en.wikipedia, Schwerer Panzerspähwagen](https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen)). Mesh 5.89 × 2.18 × 2.58 m.
+- **M3 assault carrier** (`m3_assault_carrier`): the M3 halftrack with sandbags on the armoured hood, standing for the CoH3
+  unit's extra protection (more health, damage reduced at high health, the same .50 cal); no CoH3 art was consulted.
+- **Priest Kangaroo** (`priest_kangaroo`): the M7 with the howitzer removed and its opening plated over, the pulpit .50 kept
+  ([en.wikipedia, Kangaroo](https://en.wikipedia.org/wiki/Kangaroo_(armoured_personnel_carrier))).
+- **M7B1 Priest (British)**: stays on the M7 model (outwardly the same, on the M4A3 chassis); its stand-in note is gone.
+- **LRDG trucks**: still on the CMP 15cwt. The Chevrolet WB 30-cwt has a 134 in wheelbase
+  ([truck-encyclopedia](https://truck-encyclopedia.com/ww2/us/chevrolet-WB-30cwt.php)) against the CMP's 101 in, with no
+  doors, windscreen or roof, so it needs a new model rather than a part change; no published overall size was found
+  (scale drawings: [the-blueprints](https://the-blueprints.com/blueprints/trucks/chevrolet/25539/view/chevrolet_wb_30cwt_4x2)).
+
 **M3 Grant (Grant I)** (Phase 4, 2026-12-17) — published 5.64 × 2.72 m
 ([en.wikipedia, M3 Lee](https://en.wikipedia.org/wiki/M3_Lee); 3.12 m high for the Lee) and 119 in (3.02 m) high to the
 turret periscope for the Grant I ([historyofwar.org, Medium Tank M3/Grant/Lee](https://www.historyofwar.org/articles/weapons_medium_tank_M3_grant_lee.html)).

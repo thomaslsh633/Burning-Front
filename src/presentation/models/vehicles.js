@@ -521,8 +521,14 @@ function buildM3HT(paint, variant) {
   }
 
   // ---- variants ----
-  if (variant !== 'm3') { M.box(BXR - .30, BXR - .02, -.55, .55, 1.05, 1.08, dark); for (const sy of [-1, 1]) M.box(BXR - .30, BXR - .02, sy * .55 - .02, sy * .55 + .02, 1.05, 1.62, dark);   // rear stowage rack
+  if (variant !== 'm3' && variant !== 'assault') { M.box(BXR - .30, BXR - .02, -.55, .55, 1.05, 1.08, dark); for (const sy of [-1, 1]) M.box(BXR - .30, BXR - .02, sy * .55 - .02, sy * .55 + .02, 1.05, 1.62, dark);   // rear stowage rack
     M.box(BXR - .28, BXR - .04, -.53, .53, 1.08, 1.50, canvas); }
+  if (variant === 'assault') {                                                                                   // field-added sandbags laid on the armoured hood
+    const sand = M.mat([150, 132, 96], { spec: .02, noise: 1.4 }), hz = x => 1.39 + (2.42 - x) / 1.28 * .14;
+    for (const [x0, x1] of [[2.30, 1.96], [1.93, 1.59], [1.56, 1.22]]) for (let c = 0; c < 4; c++) { const y0 = -.38 + c * .19 + .005, y1 = y0 + .18;
+      M.hex8([[x0, y0, hz(x0) - .005], [x1, y0, hz(x1) - .005], [x1, y1, hz(x1) - .005], [x0, y1, hz(x0) - .005],
+        [x0 - .02, y0 + .02, hz(x0) + .11], [x1 + .02, y0 + .02, hz(x1) + .11], [x1 + .02, y1 - .02, hz(x1) + .11], [x0 - .02, y1 - .02, hz(x0) + .11]], sand); }
+  }
   if (variant === 'm16') { M.box(2.78, 3.30, -.45, .45, .62, 1.02, dark); L('y', [3.08, -.38, .82], [[0, 0], [0, .16], [.76, .16], [.76, 0]], 16, steel); }   // front winch
   if (variant === 'gmc') {
     // 75 mm M1897A4 on the M2A3 mount: gabled box shield over the front of the body, gun over the cab, ammo racks
@@ -908,7 +914,9 @@ function buildM7(paint, o = {}) {
     M.box(gx - .30, gx + .32, gy - .06, gy + .06, gz - .07, gz + .08, K.gun); L('x', [gx + .32, gy, gz], [[0, 0], [0, .045], [.24, .045], [.26, .022], [.95, .02], [.98, .03], [1.02, .03], [1.02, 0]], 10, K.gun);
     for (const s of [-1, 1]) v5Rod(M, [gx - .30, gy + s * .06, gz - .02], [gx - .36, gy + s * .06, gz + .05], .014, K.dark, 5); M.box(gx - .10, gx + .10, gy + .06, gy + .18, gz - .12, gz + .02, K.gun); }
   // ---- 105 mm howitzer: mantlet on the front plate, tube, recoil cylinders above, travel lock, breech in the compartment ----
-  { const gy = -.21, gz = 1.83;
+  // (the Kangaroo: howitzer removed, its opening plated over on the front plate)
+  if (o.kangaroo) v5Slab(M, [[fx(1.33), -.53, 1.33], [fx(1.33), .11, 1.33], [fx(1.73), .11, 1.73], [fx(1.73), -.53, 1.73]], [.03, 0, 0], K.hull);
+  else { const gy = -.21, gz = 1.83;
     M.hex8([[2.24, gy - .30, 1.22], [2.24, gy + .30, 1.22], [1.62, gy + .30, 1.70], [1.62, gy - .30, 1.70], [2.36, gy - .30, 1.40], [2.36, gy + .30, 1.40], [1.70, gy + .30, 1.86], [1.70, gy - .30, 1.86]], K.hull);   // lower mantlet / travel lock
     M.box(1.57, 2.21, gy - .22, gy + .22, 1.62, 2.04, K.hull);
     L('x', [2.21, gy, gz], [[0, 0], [0, .085], [.20, .082], [.21, .090], [.29, .090], [.30, .076], [.60, .070], [.62, .078], [.65, .078], [.65, 0]], 16, K.gun);   // v117: tube + bearing ring
@@ -3236,7 +3244,7 @@ function buildSdKfz2(paint) {
   return M;
 }
 
-function buildPanzer3L(paint) {
+function buildPanzer3L(paint, flame = false) {
   const P = paint, M = new Mesh();
   const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
   const trk = M.mat([58, 54, 48], { spec: .06, noise: 1.4 }), trkR = M.mat([70, 64, 56], { shadow: false, noise: 1.4 }), tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 });
@@ -3314,8 +3322,13 @@ function buildPanzer3L(paint) {
   for (const [yy, zz] of [[-.24, 1.78], [.24, 1.78], [-.24, 2.02], [.24, 2.02], [0, 2.045], [0, 1.755]]) L('x', [1.665, yy, zz], [[0, 0], [0, .013], [.008, .013], [.008, 0]], 6, dark);
   M.box(1.664, 1.668, .12, .20, 1.93, 1.95, black);                                                                             // sight aperture (left)
   L('x', [1.57, -.17, GZ], [[0, 0], [0, .028], [.14, .028], [.14, .014], [.18, .014], [.18, 0]], 10, gun);                       // coaxial MG 34 (right)
-  L('x', [1.57, 0, GZ], [[0, 0], [0, .092], [.10, .09], [.10, .082], [.45, .074], [.47, .052], [2.03, .044], [2.03, .047], [2.08, .047], [2.08, 0]], 18, gun);   // sleeve + L/60 tube to X 3.65
-  v120Bore(M, { black }, 3.65, 0, GZ, .05);
+  if (flame) {                                                                                                  // Flammpanzer III: the 1.5 m flame projector tube in a thick sleeve, to X 3.07
+    L('x', [1.57, 0, GZ], [[0, 0], [0, .092], [.10, .09], [.10, .078], [1.38, .066], [1.38, .074], [1.50, .074], [1.50, 0]], 18, gun);
+    v120Bore(M, { black }, 3.07, 0, GZ, .03);
+  } else {
+    L('x', [1.57, 0, GZ], [[0, 0], [0, .092], [.10, .09], [.10, .082], [.45, .074], [.47, .052], [2.03, .044], [2.03, .047], [2.08, .047], [2.08, 0]], 18, gun);   // sleeve + L/60 tube to X 3.65
+    v120Bore(M, { black }, 3.65, 0, GZ, .05);
+  }
   // roof: cupola (rear centre) with five armoured visors and the two-piece hatch, signal port, ventilator, loader's / gunner's roof ports, lifting hooks
   { const cx = -.23;
     L('z', [cx, 0, TT], [[0, 0], [0, .33], [.03, .33], [.03, .30], [.19, .30], [.19, .32], [.21, .32], [.21, 0]], 30, hull);
@@ -3375,7 +3388,7 @@ function buildPanzer3L(paint) {
 
 
 
-function buildSdKfz231(paint) {
+function buildSdKfz231(paint, radio = false) {
   const P = paint, M = new Mesh();
   const hull = M.mat(P.hull, { spec: .08 }), dark = M.mat(P.dark, { spec: .05 }), gun = M.mat(P.gun, { spec: .22, noise: .5 });
   const tyre = M.mat([30, 31, 33], { noise: .6 }), wheel = M.mat(P.wheel, { spec: .12 }), grille = M.mat([34, 36, 38], { shadow: false, noise: .5 }), glass = M.mat([200, 205, 190], { spec: .9, shadow: false, noise: 0 });
@@ -3464,6 +3477,12 @@ function buildSdKfz231(paint) {
     onR(-.40, .40, .95, 1.33, .02, dark); onR(-.37, .37, .98, 1.30, .028, grille); for (let k = 0; k < 6; k++) { const zz = 1.01 + k * .05; onR(-.37, .37, zz, zz + .014, .034, dark); } }
   for (const sy of [-1, 1]) { L('x', [-2.70, sy * .62, 1.24], [[0, 0], [0, .045], [-.06, .045], [-.06, 0]], 10, red); M.box(-2.92, -2.84, sy * .30 - .04, sy * .30 + .04, .80, .88, dark); }
   L('z', [-2.45, -.48, dz(-2.45)], [[0, 0], [0, .05], [.06, .05], [.06, .03], [.12, .03], [.12, 0]], 10, dark);
+  if (radio) {                                                                                                   // Sd.Kfz. 232: the frame aerial over the hull, on two rear legs
+    const FZ = 2.55, FY = .80, fr = (a, b) => v5Rod(M, a, b, .018, dark, 6);
+    for (const f of [1, -1]) { fr([1.30, f * FY, FZ], [-2.35, f * FY, FZ]); v5Rod(M, [-2.30, f * .50, dz(-2.30)], [-2.30, f * FY, FZ], .025, dark, 6); }
+    for (const x of [1.30, .55, -.90, -2.35]) fr([x, -FY, FZ], [x, FY, FZ]);                                    // end bars, the bar over the turret's bearing, a stiffener
+    for (const f of [1, -1]) M.box(-2.38, -2.22, f * .50 - .08, f * .50 + .08, dz(-2.30) - .01, dz(-2.30) + .03, dark);   // leg feet
+  }
   M.grp = 1;   // v192: turret part (rotates on its own)
   // ---- turret: six-sided frustum, roof rising from the front (Z 2.19) to 2.32, split roof hatches, vision ports, 2 cm KwK 30 + MG 34 ----
   const TZ0 = 1.83, A = [[1.47, -.50], [.75, -.77], [-.04, -.55], [-.04, .55], [.75, .77], [1.47, .50]], B = [[1.36, -.37], [.75, -.52], [.20, -.37], [.20, .37], [.75, .52], [1.36, .37]];
@@ -3486,6 +3505,7 @@ function buildSdKfz231(paint) {
   L('x', [1.55, -.02, 2.02], [[0, 0], [0, .03], [.55, .025], [.55, 0]], 12, gun);
   L('x', [2.10, -.02, 2.02], [[0, 0], [0, .04], [.15, .04], [.15, 0]], 10, gun);                                                                              // flash hider
   L('x', [1.45, .22, 2.02], [[0, 0], [0, .045], [.06, .045], [.06, .022], [.22, .022], [.22, .012], [.32, .012], [.32, 0]], 10, gun);                       // coaxial MG 34
+  if (radio) v5Rod(M, [.55, 0, 2.30], [.55, 0, 2.55 - .018], .03, dark, 8);                                      // bearing post on the rotation axis, under the frame's cross bar
   M.grp = 0;
   // ---- running gear: 8 wheels (all driven & steered), axle beams, differentials ----
   const WX = [2.05, .70, -.70, -2.05], WR = .45, WY = .83;
@@ -3932,13 +3952,13 @@ function buildWhizbang(paint) { return buildSherman(paint, { calliope: true }); 
 
 export const VEHICLES = {
   sherman: buildSherman, firefly: buildFirefly, easyeight: buildEasyEight, shermandozer: buildShermanDozer, whizbang: buildWhizbang,
-  m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
-  m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: buildM7,
+  m24: buildM24, m31: buildM31, jeep: buildJeep, m29: buildM29, m3ht: P => buildM3HT(P, 'm3'), m3ht_assault: P => buildM3HT(P, 'assault'), m16: P => buildM3HT(P, 'm16'), m3gmc: P => buildM3HT(P, 'gmc'),
+  m3amb: buildM3Amb, m18: buildM18, m8grey: buildM8Grey, m7: P => buildM7(P), m7_kangaroo: P => buildM7(P, { kangaroo: true }),
   tiger: buildTiger2, panther: buildPanther2, pz4: buildPanzer4b, pz4cmd: P => buildPanzer4b(P, { cmd: true }), brummbar: buildBrummbar,
   stug3g: buildStuG3G, stug3d: buildStuG3D, marder3m: buildMarder3M, marder3h: buildMarder3H, wespe: buildWespe, hummel: buildHummel, nashorn: buildNashorn, bergepanther: buildBergepanther,
   sdkfz251: buildSdKfz251, flamm251: P => buildSdKfz251(P, { flamm: true }), stuka251: P => buildSdKfz251(P, { stuka: true }), stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
-  pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3grant: P => buildM3Medium(P),
+  pz3l: P => buildPanzer3L(P), pz3l_flame: P => buildPanzer3L(P, true), sdkfz231: P => buildSdKfz231(P), sdkfz232: P => buildSdKfz231(P, true), m3grant: P => buildM3Medium(P),
 };
 
 // shared with the builders drawn from blueprints (blueprint-vehicles.js)
