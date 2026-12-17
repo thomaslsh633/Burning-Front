@@ -48,7 +48,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 
 | Model | Squads it also draws | Why it fits |
 | --- | --- | --- |
-| `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | the same A22 hull and running gear; only the gun, aerials or turret differ (the Black Prince and Crocodile got their own models, Phase 4 #9) |
+| `churchill` (Churchill IV) | — | the Black Prince and Crocodile (Phase 4 #9), the 75 mm, NA75, command and ARV Churchills (#11) got their own models |
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
 | `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | — | the Crusader III and AA got their own models (Phase 4 #1, #3) |
 
@@ -87,7 +87,7 @@ each approved before its commit.
 | 8 | `marder_iii_ak` | `marder_iii_m` → `marder_iii_h` (built) | the Ausf. H: 38(t) hull kept whole (bow MG, rear engine), open casemate mid-hull, PaK 40/3 | Marder III H render (1:1) |
 | 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` → `churchill_black_prince`, `churchill_crocodile` (built; the Crocodile's trailer left off, user 2026-12-17) | wider hull and turret, 17-pdr; the flame projector | published figures and photographs (no render) |
 | 10 | `grant_africa_uk` | `m3_lee` → `m3_grant` (built; the Lee turret replaced, the Lee itself kept only in `legacy/`) | the low British turret with its rear bustle | published descriptions (the m3-lee render is a Lee) |
-| 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` | the gun, aerials, a dummy gun / jib | published drawings |
+| 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` → `churchill_75mm`, `churchill_na75`, `churchill_command`, `churchill_arv` (built) | the gun, aerials, a dummy gun / jib | published drawings |
 | 12 | `panzer_iii_flame_ak`, `halftrack_assault_us`, `armored_car_8_rad_command_ak`, `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk`, `priest_africa_uk`, `priest_kangaroo_us` | their hulls | small part changes | published drawings |
 | — | `ambulance_us`, `truck_2_5_fuel_ger` | M3 ambulance, Opel Blitz | the same class of vehicle; stay | — |
 | — | `sherman_76mm_us` | `m4a3e8_sherman` | the user discarded a rebuild (2026-12-16); stays unless asked | AEF_m4a3_sherman_76mm render |

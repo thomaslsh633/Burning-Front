@@ -68,7 +68,7 @@ Dimensions below are starting values to be **confirmed from the reviewed source*
 The remaining vehicles take a v214 model or the model of a vehicle on the same hull (`docs/vehicle-model-plan.md`, reuse
 plan): the v214 Sherman family (M4 75 mm for the Sherman and British Sherman, and the Firefly below; M4A3E8 for the Easy Eight and the
 76 mm Sherman; M4(105) dozer; Calliope) and Panzer IV H, ported unchanged; the Churchill IV for the 75 mm, NA75, command,
-ARV, Black Prince and Crocodile Churchills; the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
+ARV, Black Prince and Crocodile Churchills (all since drawn on it, Phase 4); the CMP 15cwt for both LRDG trucks. Their sources are the v214 builders'
 (`source` in `data/art/models.json`); no new blueprint work. The Crusader II was then drawn (below) and also draws the
 Crusader III and AA.
 
@@ -236,6 +236,19 @@ turret; the hull Besa gives way to the flame projector in an armoured housing, a
 The 6.5-ton armoured fuel trailer is left off (user, 2026-12-17): no published size was found, and scale models (Tamiya
 1/35, 340 mm with the trailer) put the pair near 12 m, past the 10 m a vehicle model may be. Mesh 7.53 × 3.25 × 2.50 m
 (+1.3 % with the coupling). The Churchill IV and AVRE meshes are unchanged.
+
+**Churchill 75 mm, NA75, command and ARV** (Phase 4, 2026-12-17) — all on the Churchill IV model (`buildChurchill`, kinds
+`75`, `na75`, `cmd`, `arv`) at its published 7.44 × 3.25 × 2.49 m
+([en.wikipedia, Churchill tank](https://en.wikipedia.org/wiki/Churchill_tank)). The 75 mm (CoH3 `75mm_churchill_uk`) swaps
+the 6-pdr for the longer, thicker QF 75 mm. The NA75 (CoH3 `75mm_churchill_he_uk`) carries the North African conversion:
+the M3 75 mm in the Sherman M34 mantlet welded into the turret front, with its coaxial gun. The command tank keeps the 6-pdr
+(CoH3 gives it the base gun) and adds two radio aerials on the turret roof (to 4.40 m, so its size is not checked). The
+ARV Mk II, unarmed in CoH3, has the turret replaced by a fixed box superstructure with a dummy gun and a roof hatch, the
+front A-frame jib raised over the nose and stayed back to the superstructure, its hook block, a winch drum on the deck and
+the rear earth spade ([en.wikipedia, list of Churchill variants](https://en.wikipedia.org/wiki/Churchill_Ark);
+[2ndww, armoured recovery vehicles](https://2ndww.blogspot.com/2006/02/armoured-recovery-vehicles.html)); no published
+size for it, mesh 7.59 × 3.25 × 3.12 m with the jib and spade. The 75 mm and NA75 meshes measure 7.45 × 3.25 × 2.50 m.
+The Churchill IV, AVRE, Black Prince and Crocodile meshes are unchanged.
 
 **M3 Grant (Grant I)** (Phase 4, 2026-12-17) — published 5.64 × 2.72 m
 ([en.wikipedia, M3 Lee](https://en.wikipedia.org/wiki/M3_Lee); 3.12 m high for the Lee) and 119 in (3.02 m) high to the

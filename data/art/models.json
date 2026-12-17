@@ -1044,13 +1044,40 @@
       "builder": "churchill",
       "pivot": [0.28, 0, 1.74],
       "size": [7.44, 3.25, 2.49],
-      "stands_in": {
-        "churchill_75mm_africa_uk": "the 75 mm Churchill is the same A22 hull and cast-welded turret with the 75 mm instead of the 6-pounder; the Churchill IV stands in",
-        "churchill_na75_75mm_africa_uk": "the NA75 is a Churchill IV with a Sherman's 75 mm and mantlet; the Churchill IV stands in",
-        "command_churchill_africa_uk": "the command Churchill differs only by its radios and aerials; the Churchill IV stands in",
-        "churchill_arv_africa_uk": "the ARV is the Churchill hull with a fixed superstructure and jib instead of the turret; the Churchill IV stands in"
-      },
-      "squads": ["churchill_africa_uk", "churchill_75mm_africa_uk", "churchill_na75_75mm_africa_uk", "command_churchill_africa_uk", "churchill_arv_africa_uk"]
+      "squads": ["churchill_africa_uk"]
+    },
+    "churchill_75mm": {
+      "class": "vehicle",
+      "name": "Churchill IV (75 mm) infantry tank",
+      "source": "The Churchill IV model (buildChurchill, kind '75') with the 6-pdr replaced by the longer, thicker QF 75 mm (CoH3: 75mm_churchill_uk). Published 7.44 × 3.25 × 2.49 m (en.wikipedia, Churchill tank). Mesh 7.45 × 3.25 × 2.50 m",
+      "builder": "churchill_75",
+      "pivot": [0.28, 0, 1.74],
+      "size": [7.44, 3.25, 2.49],
+      "squads": ["churchill_75mm_africa_uk"]
+    },
+    "churchill_na75": {
+      "class": "vehicle",
+      "name": "Churchill IV (NA75) infantry tank",
+      "source": "The Churchill IV model (buildChurchill, kind 'na75'): the North African NA75 conversion, the M3 75 mm gun in the Sherman M34 mantlet welded into the turret front, with its coaxial gun (CoH3: 75mm_churchill_he_uk; en.wikipedia, Churchill tank, Churchill NA75). Published 7.44 × 3.25 × 2.49 m. Mesh 7.45 × 3.25 × 2.50 m",
+      "builder": "churchill_na75",
+      "pivot": [0.28, 0, 1.74],
+      "size": [7.44, 3.25, 2.49],
+      "squads": ["churchill_na75_75mm_africa_uk"]
+    },
+    "churchill_command": {
+      "class": "vehicle",
+      "name": "Churchill IV command tank",
+      "source": "The Churchill IV model (buildChurchill, kind 'cmd') with the 6-pdr kept (CoH3 gives the command tank the base turret gun) and two radio aerials on the turret roof. Published 7.44 × 3.25 × 2.49 m; no size checked, the aerials reach 4.40 m. Mesh 7.45 × 3.25 m",
+      "builder": "churchill_cmd",
+      "pivot": [0.28, 0, 1.74],
+      "squads": ["command_churchill_africa_uk"]
+    },
+    "churchill_arv": {
+      "class": "vehicle",
+      "name": "Churchill ARV Mk II",
+      "source": "The Churchill IV hull (buildChurchill, kind 'arv') as the ARV Mk II: the turret replaced by a fixed box superstructure with a dummy gun, the front A-frame jib raised over the nose with its hook block, a winch drum on the deck and the rear earth spade on the tail (en.wikipedia, list of Churchill variants; 2ndww.blogspot, armoured recovery vehicles). No published size for the ARV; the hull is the Churchill's 7.44 × 3.25 m. Mesh 7.59 × 3.25 × 3.12 m with the jib and spade",
+      "builder": "churchill_arv",
+      "squads": ["churchill_arv_africa_uk"]
     },
     "churchill_black_prince": {
       "class": "vehicle",

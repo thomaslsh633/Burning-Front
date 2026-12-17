@@ -554,7 +554,7 @@ function buildChurchill(P, kind) {
   // ---- turret (ring centre x 0.33): welded, an uneven hexagon in plan (the drawing's top view at the render's size): the
   // wide front face, the sides spreading to their widest (the cupola's side further back), two rear plates closing to a
   // narrow rear face; upright walls, the roof edge chamfered and rounded down to the front face; the bustle box, the mantlet with the 6-pdr and the coaxial Besa, the roof hatches and periscopes
-  if (kind !== 'bp') {
+  if (kind !== 'bp' && kind !== 'arv') {
   M.grp = 1;
   lathe(M, 'z', [0.33, 0, 1.97], [[0, 0], [0, 0.95], [0.13, 0.95], [0.13, 0]], 24, hull);
   const hex = (d, df) => [[1.6 - df, 0.96 - d], [-0.35, 1.17 - d], [-0.93 + d, 0.51 - d / 2], [-0.93 + d, -0.51 + d / 2], [0.17, -1.14 + d], [1.6 - df, -0.96 + d]];
@@ -568,9 +568,20 @@ function buildChurchill(P, kind) {
     lathe(M, 'x', [2.32, -0.03, 2.35], [[0, 0], [0, 0.124], [0.01, 0.124], [0.01, 0]], 16, dark);
     M.box(1.6, 1.72, -0.25, 0.14, 2.03, 2.2, hull); M.box(1.7, 1.78, 0.1, 0.34, 2.32, 2.47, hull);
     for (const x of [1.98, 1.7]) v5Rod(M, [x, -0.03, 2.17], [x, -0.03, 2.03], 0.022, dark, 6);
+  } else if (kind === 'na75') {
+    // the NA75: a Sherman's M34 mount welded on the front, the 75 mm M3 and a coaxial .30 (CoH3 75mm_churchill_he_uk)
+    M.box(1.7, 1.8, -0.47, 0.4, 2.13, 2.61, hull);
+    lathe(M, 'x', [1.8, -0.065, 2.369], [[0, 0], [0, 0.21], [0.1, 0.18], [0.16, 0.12], [0.16, 0]], 14, hull);
+    barrel(M, [1.96, -0.065, 2.369], [[2.5, 0.05]], K.gun);
+    barrel(M, [1.8, 0.2, 2.42], [[0.22, 0.022]], K.gun, 8);
   } else {
-    barrel(M, [1.7, -0.065, 2.369], [[1.8, 0.055], [0.15, 0.07], [0.2, 0.1]], K.gun);
+    // the 6-pounder with its muzzle counterweight, or the OQF 75 mm (CoH3 75mm_churchill_uk): longer, thicker, a plain collar
+    barrel(M, [1.7, -0.065, 2.369], kind === '75' ? [[2.25, 0.065], [0.12, 0.076]] : [[1.8, 0.055], [0.15, 0.07], [0.2, 0.1]], K.gun);
     barrel(M, [1.7, 0.141, 2.408], [[0.22, 0.022]], K.gun, 8);
+  }
+  if (kind === 'cmd') for (const [x, y] of [[-0.55, 0.45], [-0.6, -0.5]]) {                                    // the command tank's two aerials on the turret roof
+    lathe(M, 'z', [x, y, 2.86], [[0, 0], [0, 0.06], [0.08, 0.05], [0.08, 0]], 8, dark);
+    v5Rod(M, [x, y, 2.94], [x, y, 5.3], 0.01, dark, 5);
   }
   M.box(-0.074, 0.41, -0.92, -0.29, 2.856, 2.876, hull); M.box(-0.39, 0.09, -0.846, -0.217, 2.856, 2.88, hull);
   for (const y of [-0.54, 0.61]) lathe(M, 'z', [0.64, y, 2.86], [[0, 0], [0, 0.07], [0.06, 0.07], [0.06, 0]], 8, hull);
@@ -579,12 +590,38 @@ function buildChurchill(P, kind) {
   }
   stretch(M, 0.861, kind === 'bp' ? 0.794 * 3.44 / 3.25 : 0.794, 0.83);                                            // to the published size (the A43's wider hull)
   if (kind === 'bp') { blackPrinceTurret(M, K); return M; }
+  if (kind === 'arv') { churchillARV(M, K); return M; }
   // the commander's cupola, drawn at the final size so it stays round (centre x 0.03, y 0.35, on the roof at 2.37 m)
   M.grp = 1;
   lathe(M, 'z', [0.034, 0.355, 2.36], [[0, 0], [0, 0.41], [0.07, 0.41], [0.08, 0.36], [0.1, 0.34], [0.1, 0]], 12, hull);
   M.box(-0.19, 0.25, 0.23, 0.35, 2.46, 2.48, hull); M.box(-0.19, 0.25, 0.37, 0.49, 2.46, 2.48, hull);
   M.grp = 0;
   return M;
+}
+
+/** The Churchill ARV Mk II (drawn at the final size on the Churchill IV hull): the turret replaced by a fixed box
+ *  superstructure with a dummy gun and a roof hatch, the front A-frame jib raised over the nose on its hull brackets and
+ *  stayed back to the superstructure, the hook block, the rear earth spade folded up on the tail, a winch drum. */
+function churchillARV(M, K) {
+  const hull = K.hull, dark = K.dark, R = 1.635;                                                                 // the hull roof
+  v5Stack(M, [[R, plan([[1.1, 0.7], [0.9, 0.9], [-0.75, 0.9]])], [2.2, plan([[0.95, 0.6], [0.8, 0.8], [-0.7, 0.8]])]], hull);
+  M.box(-0.45, 0.25, -0.35, 0.35, 2.2, 2.24, hull); M.box(-0.11, -0.09, -0.35, 0.35, 2.24, 2.245, dark);          // roof hatch
+  const fx = z => 1.1 - (z - R) / (2.2 - R) * 0.15;                                                              // the superstructure front at z
+  barrel(M, [fx(1.95), -0.05, 1.95], [[0.25, 0.08], [1.55, 0.045]], K.gun, 10);                                  // dummy gun
+  // the A-frame jib: hull brackets on the nose, two legs to the head over the nose, stays back to the superstructure
+  const head = [3.55, 0, 3.0];
+  for (const f of [1, -1]) {
+    M.box(2.56, 2.74, f * 0.6 - 0.06, f * 0.6 + 0.06, 1.24, 1.42, dark);
+    v5Rod(M, [2.65, f * 0.6, 1.36], [head[0], f * 0.1, head[2]], 0.055, hull, 8);
+    v5Rod(M, [head[0] - 0.05, f * 0.1, head[2] - 0.02], [0.95, f * 0.4, 2.2], 0.02, dark, 5);
+  }
+  M.box(head[0] - 0.12, head[0] + 0.12, -0.16, 0.16, head[2] - 0.1, head[2] + 0.1, dark);                         // head block
+  v5Rod(M, [head[0], 0, head[2] - 0.1], [head[0], 0, 2.05], 0.012, K.black, 4); M.box(head[0] - 0.08, head[0] + 0.08, -0.08, 0.08, 1.85, 2.05, dark);   // hoist cable, hook block
+  // winch drum on the engine deck behind the superstructure, the earth spade folded up on the tail
+  lathe(M, 'y', [-1.3, -0.55, 1.82], [[0, 0], [0, 0.18], [1.1, 0.18], [1.1, 0]], 14, dark);                    // sits on the deck
+  for (const f of [1, -1]) M.box(-1.42, -1.18, f * 0.55, f * 0.61, R, 1.86, dark);                              // brackets against the drum ends
+  M.box(-3.52, -3.41, -0.85, 0.85, 0.9, 1.5, hull);
+  for (const f of [1, -1]) M.box(-3.55, -3.41, f * 0.7 - 0.05, f * 0.7 + 0.05, 0.85, 1.55, dark);
 }
 
 /** The Black Prince (A43) turret (grp 1), drawn at the final size on the Churchill's ring (x 0.28): a large welded box
@@ -2455,7 +2492,7 @@ function buildL6(P, flame = false) {
 }
 
 export const BLUEPRINT_VEHICLES = {
-  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, 'avre'), churchill_bp: P => buildChurchill(P, 'bp'), churchill_croc: P => buildChurchill(P, 'croc'), centaur: buildCentaur, crusader: buildCrusader, crusader3: P => buildCrusader(P, 3), crusader_aa: P => buildCrusader(P, 'aa'),
+  matilda: buildMatilda, humber: buildHumber, dingo: buildDingo, bishop: buildBishop, archer: buildArcher, churchill: buildChurchill, churchill_avre: P => buildChurchill(P, 'avre'), churchill_bp: P => buildChurchill(P, 'bp'), churchill_croc: P => buildChurchill(P, 'croc'), churchill_75: P => buildChurchill(P, '75'), churchill_na75: P => buildChurchill(P, 'na75'), churchill_cmd: P => buildChurchill(P, 'cmd'), churchill_arv: P => buildChurchill(P, 'arv'), centaur: buildCentaur, crusader: buildCrusader, crusader3: P => buildCrusader(P, 3), crusader_aa: P => buildCrusader(P, 'aa'),
   cmp15: P => buildCMP(P, 'gs'), cmp15_medical: P => buildCMP(P, 'medical'), cmp15_aa: P => buildCMP(P, 'aa'),
   sdkfz250: P => build250(P, 'mg'), sdkfz250_3: P => build250(P, 'radio'), sdkfz250_7: P => build250(P, 'mortar'), sdkfz250_9: P => build250(P, '20mm'),
   sdkfz7: P => build7(P, 'tractor'), sdkfz7_1: P => build7(P, 'flak'), sdkfz9: build9, sdkfz254: build254, r75: buildR75, sturmtiger: buildSturmtiger, wirbelwind: buildWirbelwind, m8_scott: buildM8Scott, m3_stuart: buildM3Stuart, m13_40: buildM13, semovente_75_18: buildSemovente, p26_40: buildP26, l6_40: P => buildL6(P), l6_40_flame: P => buildL6(P, true),
