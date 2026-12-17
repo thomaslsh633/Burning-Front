@@ -656,8 +656,14 @@
       "source": "v214 stug3g builder: side / top / front / rear drawing (72.1 px/m) and photo (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "stug3g",
       "x0": 0.45,
-      "stands_in": { "stug_iii_d_ger": "the Ausf. D (short 7.5 cm L/24, no skirts) is not modelled yet; the Ausf. G stands in", "stug_iii_d_ak": "the Ausf. D (short 7.5 cm L/24, no skirts) is not modelled yet; the Ausf. G stands in" },
-      "squads": ["stug_iii_ger", "jagdpanzer_iv_sdkfz_162_ger", "stug_iii_d_ger", "stug_iii_d_ak"]
+      "squads": ["stug_iii_ger", "jagdpanzer_iv_sdkfz_162_ger"]
+    },
+    "stug_iii_d": {
+      "class": "vehicle",
+      "name": "Sturmgeschütz III Ausf. D (Sd.Kfz. 142)",
+      "source": "The v214 StuG III G running gear and hull (src/presentation/models/vehicles.js, the same Panzer III chassis) with the Ausf. D superstructure drawn from the user's StuG III render (3/4 view) and a StuG III 4-view blueprint: a 1.0 m half-width fighting compartment with a flat 1.90 m roof, the driver's block (left front) and a lower block (right front) with upright fronts and sloped tops, the open gun recess between them holding the gun housing (a rectangular box with the cylindrical recoil sleeve coming out of its front) and the short 7.5 cm StuK 37 L/24 (axis 1.58 m, muzzle at 2.16 m), armoured boxes with sloped fronts on both fenders, split crew hatches and the sight hood; no cupola, no MG shield, no smoke dischargers. The STUG_III_d part metrics (drawn 1.283 times too large) placed the running gear and gun. Published 5.38 × 2.92 m (wwiitanks.co.uk; historyofwar.org gives 5.40 × 2.93 m), about 1.95 m high. Mesh 5.60 × 2.92 × 1.97 m; no size check: the hull is 5.44 m (+1.1 %) but the rear tow hooks bring the length to 5.60 m (+4.1 %)",
+      "builder": "stug3d",
+      "squads": ["stug_iii_d_ger", "stug_iii_d_ak"]
     },
     "marder_iii_m": {
       "class": "vehicle",

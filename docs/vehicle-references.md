@@ -332,6 +332,23 @@ sit on the breech (in the shared Hummel builder, so the Hummel has them too). Ch
 connected parts and joining parts where a vertex of one lies within 1.5 cm of the other's surface: every part reaches the
 ground through others, but for parts that pass through another (tow shackles, the travel-lock crossbar).
 
+**StuG III Ausf. D (Sd.Kfz. 142)** (2026-12-17) — published 5.38 m long, 2.92 m wide
+([wwiitanks.co.uk, StuG III C/D](https://www.wwiitanks.co.uk/FORM-Tank_Data.php?I=147);
+[historyofwar.org, StuG III Ausf D](https://www.historyofwar.org/articles/weapons_StuG_III_Ausf_D.html) gives 5.40 × 2.93 m;
+1.95 m high is cited, e.g. [panzerworld.com](https://panzerworld.com/sturmgeschutz-iii), but not for a named variant).
+The STUG_III_d part metrics are drawn 1.283 times too large (6.90 × 3.73 m); at 1/1.283 their sprocket and idler land on
+the v214 StuG III G running gear, which the D keeps (`ausfD` option of `buildStuG3G`). The superstructure was remade
+(user, 2026-12-17: "remake the superstructure") from the user's StuG III render (3/4 view) and a StuG III 4-view
+blueprint: a fighting compartment of 1.0 m half-width with a flat roof at 1.90 m; in front of it (x 0.85–1.63 m) the
+driver's block on the left (upright front to 1.60 m, sloped top, outer side leaning in, the visor) and a lower block on
+the right (front to 1.52 m); between them the open gun recess (y −0.50 to 0.22 m) with the gun housing (user, 2026-12-17: a rectangular box,
+its front leaning forward, with the cylindrical recoil sleeve coming out of its front face) and the short 7.5 cm StuK 37 L/24 (axis 1.58 m, muzzle at x 2.16 m, inside the hull length); armoured boxes with sloped
+fronts on both fenders (x −0.60 to 0.84 m, to 1.75 m); split crew hatches, the gunner's sight hood and the periscope cover
+on the roof. No cupola, MG shield or smoke dischargers (the blueprint is a later long-gun StuG; only its casemate layout
+was used). Mesh 5.60 × 2.92 × 1.97 m (height +1.0 %; the hull is 5.44 m, +1.1 %, the rear tow hooks add the rest, +4.1 %),
+so no `size` check. The G's floating parts were attached in the shared code: the smoke-discharger rack sits on the
+casemate side, the rear tow brackets and towing eye on the sloped lower plate (the same fix in the Pz III L). Every part
+reaches the ground through others (checked as for the Nashorn).
 
 ## Blueprints, model by model (Afrikakorps rebuild, 2026-12-13)
 
