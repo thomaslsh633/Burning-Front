@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art phase C: class gear, first batch (2026-12-17)
+- Engineers, pioneers and sappers carry a pick-mattock and a T-handle shovel crossed on the back instead of the pack.
+- Stormtroopers carry four Model 24 stick grenades behind the belt; assault engineers and Rangers wear the US assault
+  vest's chest pockets.
+
 ## rewrite — Infantry art phase C: most-squads gear (2026-12-17)
 - Every belt carries a canteen and a bayonet: US M1910 canteen and M1 bayonet; German M31 canteen, S84/98 bayonet in its
   frog over the short shovel on the left hip; British 37 pattern water bottle and No. 4 spike bayonet. The canteen left the

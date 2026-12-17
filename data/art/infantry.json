@@ -42,7 +42,7 @@
     {
       "match": "engineer|pioneer|sapper",
       "kit": [
-        "pack",
+        "tools",
         "satchel"
       ]
     },
@@ -305,7 +305,10 @@
   "squads": {
     "stormtrooper_ger": {
       "outfit": "wh_splinter",
-      "from": "assault: Heer splinter smock (CoH3 stormtroopers wear camouflage smocks)"
+      "from": "assault: Heer splinter smock (CoH3 stormtroopers wear camouflage smocks); stick grenades in the belt (spiky silhouette)",
+      "gear": [
+        "stick_grenades"
+      ]
     },
     "sniper_ger": {
       "outfit": "wh_splinter",
@@ -320,9 +323,10 @@
     },
     "assault_engineer_us": {
       "gear": [
-        "goggles_m1"
+        "goggles_m1",
+        "assault_vest"
       ],
-      "from": "assault engineers: goggles, apart from the engineers"
+      "from": "assault engineers: goggles, apart from the engineers; assault vest with big chest pockets"
     },
     "pathfinder_us": {
       "gear": [
@@ -403,6 +407,12 @@
     "commando_lmg_africa_uk": {
       "outfit": "uk_denison",
       "from": "commandos: Denison smock"
+    },
+    "ranger_us": {
+      "from": "Rangers: assault vest",
+      "gear": [
+        "assault_vest"
+      ]
     }
   },
   "colour_codes": {

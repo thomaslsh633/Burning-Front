@@ -47,6 +47,17 @@ test('most-squads gear (docs/infantry-art-plan.md §8): every belt carries a can
   }
 });
 
+test('class gear (docs/infantry-art-plan.md §8): engineers carry tools on the back and no pack; stormtroopers stick grenades; assault engineers and Rangers the assault vest', () => {
+  const parts = g => wardrobe.gear[g].map(p => p.part);
+  for (const e of ['engineer_us', 'pioneer_ger', 'sapper_uk', 'panzerpioneer_ak']) {
+    const kit = soldierFor(table, 'american', e).kit;
+    assert.ok(kit.flatMap(parts).includes('pick_mattock'), `${e}: tools`);
+    assert.ok(!kit.includes('pack'), `${e}: no pack`);
+  }
+  for (const [sq, g] of [['stormtrooper_ger', 'stick_grenades'], ['assault_engineer_us', 'assault_vest'], ['ranger_us', 'assault_vest']])
+    assert.ok(table.squads[sq].gear.includes(g) && wardrobe.gear[g], `${sq}: ${g}`);
+});
+
 // Mark colours are WWII camouflage dyes (docs/squad-colour-plan.md §1; user 2026-12-05: no neon, no rainbow; 2026-12-06: no
 // desaturated pinks, sky blues or purples, no low-saturation colours, take them from WWII camouflage patterns; then: khaki,
 // brown or grey from military colour codes instead of green on helmets). CIE Lab (D65).

@@ -2168,6 +2168,160 @@
           60
         ]
       }
+    ],
+    "tools": [
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      },
+      {
+        "part": "pick_mattock",
+        "bone": "spine_03",
+        "at": [
+          -0.185,
+          0.0,
+          -0.06
+        ],
+        "rot": [
+          32,
+          0,
+          0
+        ]
+      },
+      {
+        "part": "etool",
+        "bone": "spine_03",
+        "at": [
+          -0.21,
+          0.0,
+          0.03
+        ],
+        "rot": [
+          -28,
+          0,
+          0
+        ]
+      }
+    ],
+    "stick_grenades": [
+      {
+        "part": "stick_grenade",
+        "bone": "spine_01",
+        "at": [
+          0.15,
+          0.045,
+          0.13
+        ],
+        "rot": [
+          -6,
+          8,
+          0
+        ]
+      },
+      {
+        "part": "stick_grenade",
+        "bone": "spine_01",
+        "at": [
+          0.15,
+          -0.045,
+          0.13
+        ],
+        "rot": [
+          6,
+          8,
+          0
+        ]
+      },
+      {
+        "part": "stick_grenade",
+        "bone": "spine_01",
+        "at": [
+          -0.02,
+          0.224,
+          0.13
+        ],
+        "rot": [
+          0,
+          0,
+          95
+        ]
+      },
+      {
+        "part": "stick_grenade",
+        "bone": "spine_01",
+        "at": [
+          -0.02,
+          -0.224,
+          0.13
+        ],
+        "rot": [
+          0,
+          0,
+          -95
+        ]
+      }
+    ],
+    "assault_vest": [
+      {
+        "part": "vest_pocket",
+        "bone": "spine_03",
+        "at": [
+          0.135,
+          0.075,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          25
+        ]
+      },
+      {
+        "part": "vest_pocket",
+        "bone": "spine_03",
+        "at": [
+          0.135,
+          -0.075,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          -25
+        ]
+      },
+      {
+        "part": "vest_pocket",
+        "bone": "spine_02",
+        "at": [
+          0.13,
+          0.08,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          28
+        ]
+      },
+      {
+        "part": "vest_pocket",
+        "bone": "spine_02",
+        "at": [
+          0.13,
+          -0.08,
+          0.05
+        ],
+        "rot": [
+          0,
+          0,
+          -28
+        ]
+      },
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      }
     ]
   },
   "parts": {
@@ -3825,6 +3979,203 @@
           "width": 0.014,
           "mirror": true,
           "paint": "leather"
+        }
+      ]
+    },
+    "pick_mattock": {
+      "source": "M1910 intrenching pick-mattock, about 20 in overall with a head about 12 in across (pick one end, mattock blade the other); helve along z, origin at its middle",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.24
+            ],
+            [
+              0.014,
+              0.238
+            ],
+            [
+              0.016,
+              0.22
+            ],
+            [
+              0.016,
+              -0.21
+            ],
+            [
+              0.012,
+              -0.22
+            ],
+            [
+              0,
+              -0.222
+            ]
+          ],
+          "paint": "wood"
+        },
+        {
+          "box": [
+            0.034,
+            0.05,
+            0.045
+          ],
+          "round": 0.008,
+          "at": [
+            0,
+            0,
+            0.215
+          ],
+          "paint": "metal"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.16
+            ],
+            [
+              0.004,
+              0.15
+            ],
+            [
+              0.014,
+              0.03
+            ],
+            [
+              0.014,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ]
+          ],
+          "rot": [
+            -90,
+            0,
+            0
+          ],
+          "at": [
+            0,
+            0.02,
+            0.215
+          ],
+          "paint": "metal"
+        },
+        {
+          "box": [
+            0.008,
+            0.12,
+            0.055
+          ],
+          "round": 0.003,
+          "at": [
+            0,
+            -0.08,
+            0.21
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "paint": "metal"
+        }
+      ]
+    },
+    "stick_grenade": {
+      "source": "Model 24 stick grenade, 365 mm long, head 70 mm across (en.wikipedia.org/wiki/Stielhandgranate_24); head up, origin at the head's centre",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.05
+            ],
+            [
+              0.03,
+              0.05
+            ],
+            [
+              0.035,
+              0.044
+            ],
+            [
+              0.035,
+              -0.04
+            ],
+            [
+              0.03,
+              -0.05
+            ],
+            [
+              0,
+              -0.05
+            ]
+          ],
+          "paint": "metal",
+          "shade": 1.1
+        },
+        {
+          "lathe": [
+            [
+              0,
+              -0.05
+            ],
+            [
+              0.015,
+              -0.05
+            ],
+            [
+              0.015,
+              -0.3
+            ],
+            [
+              0.017,
+              -0.305
+            ],
+            [
+              0.017,
+              -0.315
+            ],
+            [
+              0,
+              -0.315
+            ]
+          ],
+          "paint": "wood",
+          "shade": 1.1
+        }
+      ]
+    },
+    "vest_pocket": {
+      "source": "US assault vest (1944) pocket, about 130 × 130 × 50 mm, with its flap; thin axis x",
+      "shapes": [
+        {
+          "box": [
+            0.05,
+            0.13,
+            0.12
+          ],
+          "round": 0.014,
+          "paint": "canvas",
+          "shade": 1.05
+        },
+        {
+          "box": [
+            0.054,
+            0.134,
+            0.045
+          ],
+          "round": 0.012,
+          "at": [
+            0.003,
+            0,
+            0.045
+          ],
+          "paint": "canvas",
+          "shade": 1.15
         }
       ]
     }
