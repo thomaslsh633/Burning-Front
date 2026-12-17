@@ -219,6 +219,24 @@ trough 0.78 m long and 0.37 m across on the axis 2.35 m up, from x 1.63 to the m
 Churchill's axis scales the trough is 0.67 × 0.30 m, as published. Mesh 7.45 × 3.25 × 2.50 m (+0.1 %, 0, +0.4 %).
 Status: approved by the user (2026-12-14).
 
+**Black Prince (A43)** (Phase 4, 2026-12-17) — published 8.81 × 3.44 × 2.74 m with the gun
+([en.wikipedia, Black Prince (tank)](https://en.wikipedia.org/wiki/Black_Prince_(tank)); the same figures on
+[historyofwar.org](https://www.historyofwar.org/articles/weapons_infantry_tank_A43_Black_Prince.html)). No reference
+render: the Churchill IV model's hull and running gear (`buildChurchill`, kind `bp`) widened from 3.25 to 3.44 m (the tracks
+with it, 23.3 in for the A43's 24 in), and a new turret (`blackPrinceTurret`) from published photographs: a large welded
+box on the Churchill's ring, the front leaning back behind a wide external mantlet, the sides and the overhanging bustle
+leaning in, a chamfered roof at 2.50 m; the 17-pounder (CoH3 `76mm_churchill_black_prince_uk`) with its muzzle at 8.81 m
+from the tail, the coaxial Besa, the commander's cupola (left, to 2.74 m), the loader's hatch, periscopes, the 2-inch smoke
+bomb thrower (CoH3 gives it smoke), side bins; the hull Besa kept. Mesh 8.81 × 3.44 × 2.74 m.
+
+**Churchill Crocodile** (Phase 4, 2026-12-17) — the Churchill VII's 7.44 × 3.25 × 2.49 m
+([en.wikipedia, Churchill Crocodile](https://en.wikipedia.org/wiki/Churchill_Crocodile)). CoH3 arms it with the base
+Churchill's turret gun and `flamethrower_crocodile_uk`, so the Churchill IV model (`buildChurchill`, kind `croc`) keeps its
+turret; the hull Besa gives way to the flame projector in an armoured housing, and the trailer coupling sits on the tail.
+The 6.5-ton armoured fuel trailer is left off (user, 2026-12-17): no published size was found, and scale models (Tamiya
+1/35, 340 mm with the trailer) put the pair near 12 m, past the 10 m a vehicle model may be. Mesh 7.53 × 3.25 × 2.50 m
+(+1.3 % with the coupling). The Churchill IV and AVRE meshes are unchanged.
+
 **Cruiser Tank Mk VIII Centaur IV (A27L, 95 mm close support)** (Phase 3, doctrine) — published 6.35 × 2.91 × 2.49 m
 (dday-overlord.com "Mk IV Centaur"; wwiitanks.co.uk "Cruiser Mk VIII (Centaur IV)" gives 6.40 × 2.92 × 2.49 m;
 en.wikipedia "Cromwell tank" gives 6.35 × 2.908 × 2.49 m for the outwardly identical Cromwell). No reference render: the

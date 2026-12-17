@@ -1049,11 +1049,28 @@
         "churchill_75mm_africa_uk": "the 75 mm Churchill is the same A22 hull and cast-welded turret with the 75 mm instead of the 6-pounder; the Churchill IV stands in",
         "churchill_na75_75mm_africa_uk": "the NA75 is a Churchill IV with a Sherman's 75 mm and mantlet; the Churchill IV stands in",
         "command_churchill_africa_uk": "the command Churchill differs only by its radios and aerials; the Churchill IV stands in",
-        "churchill_arv_africa_uk": "the ARV is the Churchill hull with a fixed superstructure and jib instead of the turret; the Churchill IV stands in",
-        "churchill_black_prince_africa_uk": "the Black Prince is a wider Churchill with a large 17-pounder turret; the Churchill IV stands in",
-        "churchill_crocodile_africa_uk": "the Crocodile is a Churchill VII with a flame projector and a fuel trailer; the Churchill IV stands in"
+        "churchill_arv_africa_uk": "the ARV is the Churchill hull with a fixed superstructure and jib instead of the turret; the Churchill IV stands in"
       },
-      "squads": ["churchill_africa_uk", "churchill_75mm_africa_uk", "churchill_na75_75mm_africa_uk", "command_churchill_africa_uk", "churchill_arv_africa_uk", "churchill_black_prince_africa_uk", "churchill_crocodile_africa_uk"]
+      "squads": ["churchill_africa_uk", "churchill_75mm_africa_uk", "churchill_na75_75mm_africa_uk", "command_churchill_africa_uk", "churchill_arv_africa_uk"]
+    },
+    "churchill_black_prince": {
+      "class": "vehicle",
+      "name": "Black Prince (A43) infantry tank",
+      "source": "The Churchill IV model's hull and running gear (buildChurchill, kind 'bp') widened to the A43's published 3.44 m (the tracks with it, 22 → 23.3 in; the A43 had 24 in) with a new turret drawn from published photographs (no reference render): a large welded box on the Churchill's ring, the front leaning back behind a wide external mantlet, sides and the overhanging rear bustle leaning in, a chamfered roof; the 17-pounder (CoH3 76mm_churchill_black_prince_uk) with its muzzle at 5.40 m, the coaxial Besa, the commander's cupola (left), the loader's hatch, periscopes, the 2-inch smoke bomb thrower, side stowage bins; the hull Besa kept. Published 8.81 × 3.44 × 2.74 m with the gun (en.wikipedia, Black Prince (tank)). Mesh 8.81 × 3.44 × 2.74 m",
+      "builder": "churchill_bp",
+      "x0": 1.0,
+      "pivot": [0.28, 0, 1.74],
+      "size": [8.81, 3.44, 2.74],
+      "squads": ["churchill_black_prince_africa_uk"]
+    },
+    "churchill_crocodile": {
+      "class": "vehicle",
+      "name": "Churchill Crocodile flame tank",
+      "source": "The Churchill IV model (buildChurchill, kind 'croc') with the hull Besa replaced by the flame projector in an armoured housing (CoH3 gives the Crocodile the base Churchill's turret gun and flamethrower_crocodile_uk in the hull) and the trailer coupling on the tail. The 6.5-ton armoured fuel trailer is left off at the user's choice (2026-12-17): no published size was found, scale models put tank and trailer near 12 m, past the 10 m a vehicle model may be. Published 7.44 × 3.25 × 2.49 m for the tank (en.wikipedia, Churchill Crocodile; the Churchill VII's figures). Mesh 7.53 × 3.25 × 2.50 m (+1.3 % with the coupling)",
+      "builder": "churchill_croc",
+      "pivot": [0.28, 0, 1.74],
+      "size": [7.44, 3.25, 2.49],
+      "squads": ["churchill_crocodile_africa_uk"]
     },
     "churchill_avre": {
       "class": "vehicle",

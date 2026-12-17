@@ -48,7 +48,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 
 | Model | Squads it also draws | Why it fits |
 | --- | --- | --- |
-| `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk`, `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | the same A22 hull and running gear; only the gun, aerials, turret or trailer differ |
+| `churchill` (Churchill IV) | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | the same A22 hull and running gear; only the gun, aerials or turret differ (the Black Prince and Crocodile got their own models, Phase 4 #9) |
 | `cmp_15cwt` | `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk` | the LRDG's 30-cwt is the same class of open CMP-type truck |
 | `crusader` (Crusader II, drawn 2026-12-16 from the user's renders) | — | the Crusader III and AA got their own models (Phase 4 #1, #3) |
 
@@ -85,7 +85,7 @@ each approved before its commit.
 | 6 | `halftrack_flame_ger` | `sdkfz251` → `sdkfz_251_flamm` (built; projectors swung 45° forward to stay in the hex) | flame projectors, V-shaped MG shield, tarpaulin | sd_kfz 251 Flammpanzer render (drawn 1.167× too large) |
 | 7 | `halftrack_251_stuka_ak` | `sdkfz251` → `sdkfz_251_stuka` (built) | rocket frames on the sides | SKDFZ_251 Walking Stuka render (drawn 1.167× too large) |
 | 8 | `marder_iii_ak` | `marder_iii_m` → `marder_iii_h` (built) | the Ausf. H: 38(t) hull kept whole (bow MG, rear engine), open casemate mid-hull, PaK 40/3 | Marder III H render (1:1) |
-| 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` | wider hull and turret, 17-pdr; the fuel trailer | published drawings |
+| 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` → `churchill_black_prince`, `churchill_crocodile` (built; the Crocodile's trailer left off, user 2026-12-17) | wider hull and turret, 17-pdr; the flame projector | published figures and photographs (no render) |
 | 10 | `grant_africa_uk` | `m3_lee` | the low British turret with its rear bustle | m3-lee render + published drawings |
 | 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` | the gun, aerials, a dummy gun / jib | published drawings |
 | 12 | `panzer_iii_flame_ak`, `halftrack_assault_us`, `armored_car_8_rad_command_ak`, `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk`, `priest_africa_uk`, `priest_kangaroo_us` | their hulls | small part changes | published drawings |
