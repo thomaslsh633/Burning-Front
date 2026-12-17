@@ -237,6 +237,20 @@ The 6.5-ton armoured fuel trailer is left off (user, 2026-12-17): no published s
 1/35, 340 mm with the trailer) put the pair near 12 m, past the 10 m a vehicle model may be. Mesh 7.53 × 3.25 × 2.50 m
 (+1.3 % with the coupling). The Churchill IV and AVRE meshes are unchanged.
 
+**M3 Grant (Grant I)** (Phase 4, 2026-12-17) — published 5.64 × 2.72 m
+([en.wikipedia, M3 Lee](https://en.wikipedia.org/wiki/M3_Lee); 3.12 m high for the Lee) and 119 in (3.02 m) high to the
+turret periscope for the Grant I ([historyofwar.org, Medium Tank M3/Grant/Lee](https://www.historyofwar.org/articles/weapons_medium_tank_M3_grant_lee.html)).
+The user's m3-lee render is a Lee (cupola on the turret), so the hull stays v214's and the Grant turret follows the
+published descriptions: the wider but lower cast turret with the rear bustle for the No. 19 wireless set and no cupola, a
+simple split hatch instead. `buildM3Medium` (renamed from `buildM3Lee`; the M31 recovery vehicle is its `m31` variant)
+draws it: a cast cylinder 0.86 m at the ring cut by the sloping front face (rotor shield, M6 37 mm, coaxial .30), the
+bustle overhanging the deck, the split hatch and a periscope to 2.92 m. The Lee turret is gone from `src/` (no squad used
+it; v214 keeps it). `v113CutCyl`, shared with the M31, now solves each wall column's top by bisection and fills the cut
+face only from the columns the plane cuts: before, the rear full-height columns joined the fill and warped the face, so
+nothing on it (rotor shield, gun) touched the turret. The headlights got brackets, the tail lamps sit on the rear boxes
+(both the M31's too). Mesh 6.22 m with the 75 mm (hull 5.52 m) × 2.65 × 2.92 m; no `size` check, the v214 hull being
+2–2.5 % under the published figures.
+
 **Cruiser Tank Mk VIII Centaur IV (A27L, 95 mm close support)** (Phase 3, doctrine) — published 6.35 × 2.91 × 2.49 m
 (dday-overlord.com "Mk IV Centaur"; wwiitanks.co.uk "Cruiser Mk VIII (Centaur IV)" gives 6.40 × 2.92 × 2.49 m;
 en.wikipedia "Cromwell tank" gives 6.35 × 2.908 × 2.49 m for the outwardly identical Cromwell). No reference render: the

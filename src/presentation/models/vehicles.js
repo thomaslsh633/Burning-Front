@@ -189,20 +189,25 @@ function v113CutCyl(M, cx, cy, prof, cut, N, m) {
   const rT = R(zT), xj = cut.x - (zT - cut.z) / cut.s, cj = (xj - cx) / rT;
   let tj = null; if (Math.abs(cj) < 1) { tj = Math.acos(cj); ang.push(tj, 2 * Math.PI - tj); }
   ang.sort((a, b) => a - b);
-  const col = ang.map(a => { let z = zT; for (let it = 0; it < 12; it++) z = Math.max(z0 + .01, Math.min(zT, Zp(cx + R(z) * Math.cos(a)))); return { a, zt: z }; });
+  const col = ang.map(a => {                                                                                           // the wall's top: where it meets the cut plane (bisection; the rounded top edge defeats a fixed-point solve)
+    const g = z => z - Zp(cx + R(z) * Math.cos(a)); let lo = z0 + .01, hi = zT;
+    if (g(lo) >= 0) return { a, zt: lo }; if (g(hi) <= 0) return { a, zt: hi };
+    for (let it = 0; it < 40; it++) { const mid = (lo + hi) / 2; if (g(mid) < 0) lo = mid; else hi = mid; } return { a, zt: (lo + hi) / 2 }; });
   const T = [0, .45, .7, .84, .92, .96, .985, 1];
   const P = col.map(({ a, zt }) => T.map(t => { const z = z0 + (zt - z0) * t, r = R(z); return [cx + r * Math.cos(a), cy + r * Math.sin(a), z]; }));
   const Nr = col.map(({ a, zt }) => T.map(t => { const z = z0 + (zt - z0) * t, dz = .02, dr = (R(z + dz) - R(z - dz)) / (2 * dz); return nrm([Math.cos(a), Math.sin(a), -dr]); }));
   for (let i = 0; i < col.length; i++) { const j = (i + 1) % col.length; for (let k = 0; k + 1 < T.length; k++) { M.tri(P[i][k], P[j][k], P[j][k + 1], Nr[i][k], Nr[j][k], Nr[j][k + 1], m); M.tri(P[i][k], P[j][k + 1], P[i][k + 1], Nr[i][k], Nr[j][k + 1], Nr[i][k + 1], m); } }
   const top = i => P[i][T.length - 1], flat = [], slope = [];
-  col.forEach((c, i) => { if (c.zt >= zT - 1e-4) flat.push(i); if (c.zt <= Zp(top(i)[0]) + 1e-4) slope.push(i); });
+  col.forEach((c, i) => { if (c.zt >= zT - 1e-4) flat.push(i); if (c.zt < zT - 1e-4 || Math.abs(c.zt - Zp(top(i)[0])) <= 1e-4) slope.push(i); });   // slope: the columns the plane cuts, the junctions included
   const fan = (idx, n) => { if (idx.length < 3) return; const pts = idx.map(top), c = pts.reduce((q, p) => [q[0] + p[0] / pts.length, q[1] + p[1] / pts.length, q[2] + p[2] / pts.length], [0, 0, 0]);
     const ord = pts.map(p => [Math.atan2(p[1] - c[1], p[0] - c[0]), p]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
     for (let i = 0; i < ord.length; i++) M.tri(c, ord[i], ord[(i + 1) % ord.length], n, n, n, m); };
   fan(flat, [0, 0, 1]); fan(slope, nrm([cut.s, 0, 1]));
 }
 
-function buildM3Lee(paint, variant) {
+// Medium Tank M3: the hull, sponson 75 mm and VVSS running gear; the Grant's British turret (wider cast cylinder, the No. 19
+// radio's rear bustle, a flat split hatch and a periscope instead of the Lee's cupola), or with variant 'm31' the recovery vehicle.
+function buildM3Medium(paint, variant) {
   const P = paint, M = new Mesh(), K = v112Mats(M, P), L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m), trv = variant === 'm31';
   const HW = 1.26, RZ = 2.10, BZ = 1.12;
   // ---- lower hull between the tracks; three-piece bolted transmission housing ----
@@ -233,7 +238,7 @@ function buildM3Lee(paint, variant) {
     M.box(fx(2.06) - .10, fx(1.78), -.12, .30, 1.78, 2.06, K.hull); M.box(fx(1.92) + .01, fx(1.92) + .02, -.06, .24, 1.90, 1.94, K.black);
     for (const yy of [.50, .64]) L('x', [fx(1.40) - .02, yy, 1.40], [[0, 0], [0, .03], [.26, .025], [.26, 0]], 8, K.gun);
     for (const sy2 of [-1, 1]) { L('x', [2.20, sy2 * .68, 1.30], [[0, 0], [0, .06], [.04, .07], [.10, .07], [.12, .05], [.12, 0]], 12, K.dark); L('x', [2.32, sy2 * .68, 1.30], [[0, 0], [0, .055], [.005, .05], [.005, 0]], 12, K.glass);
-      v5Poly(M, [[2.18, sy2 * .58, 1.22], [2.36, sy2 * .58, 1.24], [2.36, sy2 * .78, 1.24], [2.18, sy2 * .78, 1.22]], .01, K.dark); } }
+      v5Poly(M, [[2.18, sy2 * .58, 1.22], [2.36, sy2 * .58, 1.24], [2.36, sy2 * .78, 1.24], [2.18, sy2 * .78, 1.22]], .01, K.dark); M.box(2.24, 2.37, sy2 * .68 - .02, sy2 * .68 + .02, 1.18, 1.23, K.dark); } }
   // ---- 75 mm cast cylinder sponson on the right front (R .49) with the rotor shield and the M2 gun ----
   L('z', [1.05, -.81, 1.26], [[0, 0], [0, .49], [RZ - 1.26 - .04, .49], [RZ - 1.26 + .02, .45], [RZ - 1.26 + .04, .38], [RZ - 1.26 + .04, 0]], 30, K.hull);
   L('x', [1.50, -.81, 1.73], [[0, 0], [0, .22], [.08, .21], [.16, .12], [.16, 0]], 18, K.hull);
@@ -245,7 +250,7 @@ function buildM3Lee(paint, variant) {
   v5Slab(M, Array.from({ length: 24 }, (_, k) => { const a = k * Math.PI / 12, x = -2.02 + .55 * Math.cos(a); return [x, .04 + .55 * Math.sin(a), dz(x) + .004]; }), [0, 0, .022], K.hull);   // engine access plate
   if (!trv) for (const sy of [-1, 1]) { M.box(-2.37, -1.33, sy > 0 ? .84 : -HW + .02, sy > 0 ? HW - .02 : -.80, 1.48, 1.89, K.dark); M.box(-2.35, -1.35, sy > 0 ? .86 : -HW + .04, sy > 0 ? HW - .04 : -.82, 1.89, 1.91, K.hull); }
   if (!trv) v5Rod(M, [-1.40, -.65, dz(-1.40) + .03], [-2.25, -.65, dz(-2.25) + .03], .025, K.wood, 6);
-  for (const sy of [-1, 1]) { L('x', [-2.72, sy * 1.05, 1.40], [[0, 0], [0, .045], [-.04, .045], [-.04, 0]], 10, K.lamp); L('x', [-2.70, sy * .45, .72], [[0, 0], [0, .08], [-.18, .08], [-.18, 0]], 12, K.dark); }
+  for (const sy of [-1, 1]) { L('x', [-2.70, sy * 1.05, 1.40], [[0, 0], [0, .045], [-.04, .045], [-.04, 0]], 10, K.lamp); L('x', [-2.70, sy * .45, .72], [[0, 0], [0, .08], [-.18, .08], [-.18, 0]], 12, K.dark); }
   // ---- VVSS running gear ----
   for (const sy of [-1, 1]) {
     const yc = sy * 1.05, f = sy;
@@ -263,20 +268,24 @@ function buildM3Lee(paint, variant) {
     for (let k = 0; k < 6; k++) pnRadial(M, -2.39, .70, k * Math.PI / 3, .10, .27, .05, .04, yc + .12 * f, yc + .15 * f, K.dark);
   }
   if (!trv) {
-    // ---- 37 mm turret: cylinder with its front cut away by an inclined plane; rotor shield + M6 on the cut face; cupola with the .30 ----
-    M.grp = 1;   // v191: the 37 mm turret (cylinder, mantlet, M6, cupola, roof hatch) is the turret part; the sponson 75 mm stays on the hull
+    // ---- Grant turret: a wider cast cylinder with its front cut away by an inclined plane, the rear bustle for the No. 19 set;
+    //      rotor shield + M6 37 mm and coaxial .30 on the cut face; flat split hatch, periscope, pistol port ----
+    M.grp = 1;
     const TX = -.14, TY = .37;
-    v113CutCyl(M, TX, TY, [[RZ, .80], [2.50, .78], [2.64, .74], [2.71, .69], [2.75, .62], [2.76, .56]], { x: .60, z: RZ, s: 1.20 }, 48, K.hull);
-    const fz = 2.46, fx = .60 - (fz - RZ) / 1.20;                                                                      // gun axis on the cut face
-    M.hex8([[fx - .02, TY - .30, fz - .17], [fx - .02, TY + .12, fz - .17], [fx + .16, TY + .12, fz - .14], [fx + .16, TY - .30, fz - .14], [fx - .14, TY - .30, fz + .17], [fx - .14, TY + .12, fz + .17], [fx + .06, TY + .12, fz + .17], [fx + .06, TY - .30, fz + .17]], K.hull);   // rotor shield
-    L('x', [fx + .14, TY - .10, fz], [[0, 0], [0, .09], [.06, .08], [.09, .05], [.09, 0]], 14, K.hull);
-    L('x', [fx + .20, TY - .10, fz], [[0, 0], [0, .045], [.12, .04], [.86, .032], [.88, .04], [.90, .04], [.90, 0]], 14, K.gun);   // M6 to X 1.70
-    L('x', [fx + .14, TY + .05, fz], [[0, 0], [0, .02], [.16, .02], [.16, 0]], 8, K.gun);
-    const CX = -.40, CY = .66;
-    L('z', [CX, CY, 2.70], [[0, 0], [0, .37], [.06, .37], [.06, .34], [.26, .33], [.30, .29], [.30, 0]], 24, K.hull);    // cupola, top Z 3.0
-    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + .4; M.box(CX + .33 * Math.cos(a) - .04, CX + .33 * Math.cos(a) + .04, CY + .33 * Math.sin(a) - .04, CY + .33 * Math.sin(a) + .04, 2.84, 2.90, K.black); }
-    L('x', [CX + .30, CY - .08, 2.88], [[0, 0], [0, .022], [.40, .018], [.40, 0]], 8, K.gun);                         // cupola .30
-    L('z', [-.62, .10, 2.76], [[0, 0], [0, .20], [.03, .20], [.04, .17], [.04, 0]], 16, K.hull);                       // turret roof hatch / vent
+    v113CutCyl(M, TX, TY, [[RZ, .86], [2.50, .845], [2.63, .80], [2.71, .74], [2.75, .66], [2.76, .58]], { x: .62, z: RZ, s: 1.20 }, 48, K.hull);
+    const fz = 2.46;                                                                                                   // gun axis height
+    const cx = z => .62 - (z - RZ) / 1.20, sf = cx(fz) + .13;                                                         // the cut face's x at z; the shield's front at the axis
+    M.hex8([[cx(fz - .17), TY - .30, fz - .17], [cx(fz - .17), TY + .12, fz - .17], [cx(fz - .17) + .15, TY + .12, fz - .17], [cx(fz - .17) + .15, TY - .30, fz - .17],
+      [cx(fz + .17), TY - .30, fz + .17], [cx(fz + .17), TY + .12, fz + .17], [cx(fz + .17) + .11, TY + .12, fz + .17], [cx(fz + .17) + .11, TY - .30, fz + .17]], K.hull);   // rotor shield on the cut face
+    L('x', [sf, TY - .10, fz], [[0, 0], [0, .09], [.06, .08], [.09, .05], [.09, 0]], 14, K.hull);
+    L('x', [sf + .06, TY - .10, fz], [[0, 0], [0, .045], [.12, .04], [.86, .032], [.88, .04], [.90, .04], [.90, 0]], 14, K.gun);   // M6
+    L('x', [sf - .005, TY + .05, fz], [[0, 0], [0, .02], [.16, .02], [.16, 0]], 8, K.gun);
+    { const lv = (z, r, w) => [z, Array.from({ length: 11 }, (_, k) => { const a = Math.PI / 2 + k * Math.PI / 10; return [TX - .55 + r * Math.cos(a), TY + w * Math.sin(a)]; }).concat([[TX - .30, TY - w], [TX - .30, TY + w]])];
+      v5Stack(M, [lv(2.26, .58, .56), lv(2.40, .62, .58), lv(2.64, .58, .52)], K.hull); }                              // radio bustle overhanging the deck
+    for (const sy of [-1, 1]) M.box(TX - .60, TX - .20, TY + sy * .02 + (sy > 0 ? 0 : -.30), TY + sy * .02 + (sy > 0 ? .30 : 0), 2.76, 2.79, K.hull);   // split hatch
+    M.box(TX - .62, TX - .18, TY - .005, TY + .005, 2.76, 2.785, K.dark);
+    M.box(TX - .02, TX + .10, TY + .28, TY + .38, 2.76, 2.92, K.hull); M.box(TX + .10, TX + .105, TY + .29, TY + .37, 2.82, 2.88, K.black);   // periscope
+    L('z', [TX + .05, TY - .40, 2.72], [[0, 0], [0, .07], [.05, .06], [.06, 0]], 10, K.hull);                          // signal port / vent
     M.grp = 0;
   } else {
     // ---- M31 (overlaid on the 3-view, 46 px/m): round cast turret R .80 at (−.21, +.28), top Z 2.83 with a rounded front edge, the rear cut by the sloping face
@@ -308,7 +317,7 @@ function buildM3Lee(paint, variant) {
   }
   return M;
 }
-function buildM31(paint) { return buildM3Lee(paint, 'm31'); }
+function buildM31(paint) { return buildM3Medium(paint, 'm31'); }
 
 function v5Tyre(M, x, y, z, R, w, f, tyre, wheel, dark, lugs = 22) {
   const L = (ax, o, prof, seg, m) => M.lathe(ax, o, prof, seg, m), h = w / 2;
@@ -3929,7 +3938,7 @@ export const VEHICLES = {
   stug3g: buildStuG3G, stug3d: buildStuG3D, marder3m: buildMarder3M, marder3h: buildMarder3H, wespe: buildWespe, hummel: buildHummel, nashorn: buildNashorn, bergepanther: buildBergepanther,
   sdkfz251: buildSdKfz251, flamm251: P => buildSdKfz251(P, { flamm: true }), stuka251: P => buildSdKfz251(P, { stuka: true }), stummel: P => buildSdKfz251D(P, 'stummel'), amb251: P => buildSdKfz251D(P, 'amb'), sdkfz221: P => buildSdKfz221(P),
   wanze: buildWanze, blitz: P => buildOpelBlitz(P, false), blitzamb: P => buildOpelBlitz(P, true), sdkfz2: buildSdKfz2,
-  pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3lee: P => buildM3Lee(P),
+  pz3l: buildPanzer3L, sdkfz231: buildSdKfz231, m3grant: P => buildM3Medium(P),
 };
 
 // shared with the builders drawn from blueprints (blueprint-vehicles.js)

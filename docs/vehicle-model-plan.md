@@ -5,7 +5,7 @@ unchanged to `src/presentation/models/vehicles.js` (template `vehicle` in `mesh.
 variants (Phase 4). Wehrmacht: every produced vehicle but the Sturmtiger (Phase 3; v214 also had the Kettenkrad and
 Wirbelwind), plus the Afrikakorps squads on the same vehicles (Tigers, command Pz IV, StuG D, Marder, Walking Stuka,
 Opel Blitz). Afrikakorps: Panzer III L (also the Flammpanzer III) and the 8-Rad (also the command 8-Rad); its other
-vehicles have no v214 builder (Phase 2 / 3). British: v214's M3 Lee stands in for the Grant (its own model later); v214's M5A1 stood in for
+vehicles have no v214 builder (Phase 2 / 3). British: the Grant on v214's M3 hull with its own turret (Phase 4 #10); v214's M5A1 stood in for
 the desert Stuart until the M3 Stuart was drawn (2026-12-16; the M5A1 builder was then removed, no squad used it). v214 also had builders for the M29 Weasel and M8 Scott, so they came in Phase 1. Phase 0 templates wait for
 the first model that needs one (Phase 2: British and Afrikakorps hulls with no builder). Next: Phase 2 (base units with no
 builder: the user reviews the blueprints and photos first; references and decisions in `docs/vehicle-references.md`),
@@ -54,7 +54,7 @@ the command Pz IV; x0 0.35, pivot [-0.10, 0.067, 1.66]). The `tank` boxes `m4a1_
 
 **D. Stand-ins already on the same hull stay as the final models:** command 8-Rad (231),
 Flammpanzer III (Pz III L),
-Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), Grant (Lee), British Priest (M7), fuel
+Dodge WC54 ambulance (M3 medical half-track), Kangaroo (Priest), British Priest (M7), fuel
 truck (Opel Blitz), assault half-track (M3). Phase 4's part variants are dropped unless the user asks for one.
 
 **Not reused:** v214's Pershing, the older Tiger and Panther, the CCKW, the M8 HMC and M5A1 builders: no producible squad
@@ -86,7 +86,7 @@ each approved before its commit.
 | 7 | `halftrack_251_stuka_ak` | `sdkfz251` → `sdkfz_251_stuka` (built) | rocket frames on the sides | SKDFZ_251 Walking Stuka render (drawn 1.167× too large) |
 | 8 | `marder_iii_ak` | `marder_iii_m` → `marder_iii_h` (built) | the Ausf. H: 38(t) hull kept whole (bow MG, rear engine), open casemate mid-hull, PaK 40/3 | Marder III H render (1:1) |
 | 9 | `churchill_black_prince_africa_uk`, `churchill_crocodile_africa_uk` | `churchill` → `churchill_black_prince`, `churchill_crocodile` (built; the Crocodile's trailer left off, user 2026-12-17) | wider hull and turret, 17-pdr; the flame projector | published figures and photographs (no render) |
-| 10 | `grant_africa_uk` | `m3_lee` | the low British turret with its rear bustle | m3-lee render + published drawings |
+| 10 | `grant_africa_uk` | `m3_lee` → `m3_grant` (built; the Lee turret replaced, the Lee itself kept only in `legacy/`) | the low British turret with its rear bustle | published descriptions (the m3-lee render is a Lee) |
 | 11 | `churchill_75mm_africa_uk`, `churchill_na75_75mm_africa_uk`, `command_churchill_africa_uk`, `churchill_arv_africa_uk` | `churchill` | the gun, aerials, a dummy gun / jib | published drawings |
 | 12 | `panzer_iii_flame_ak`, `halftrack_assault_us`, `armored_car_8_rad_command_ak`, `cwt_lrdg_truck_africa_uk_uk`, `cwt_lrdg_truck_2pdr_africa_uk`, `priest_africa_uk`, `priest_kangaroo_us` | their hulls | small part changes | published drawings |
 | — | `ambulance_us`, `truck_2_5_fuel_ger` | M3 ambulance, Opel Blitz | the same class of vehicle; stay | — |

@@ -860,13 +860,12 @@
       "x0": 0.15,
       "squads": ["sherman_whizbang_us"]
     },
-    "m3_lee": {
+    "m3_grant": {
       "class": "vehicle",
-      "name": "M3 Lee medium tank",
-      "source": "v214 m3lee builder: 4-view line drawing (68.3 px/m): 75 mm M2 in the right sponson, 37 mm turret with cupola (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
-      "builder": "m3lee",
+      "name": "M3 Grant (Grant I) medium tank",
+      "source": "v214's M3 medium tank (src/presentation/models/vehicles.js, buildM3Medium: hull, sponson 75 mm M2, VVSS running gear, 4-view line drawing at 68.3 px/m) with the Grant's British turret in place of the Lee's: a wider cast cylinder (0.86 m at the ring) cut by the sloping front face that carries the rotor shield, the M6 37 mm and the coaxial .30, the rear bustle for the No. 19 wireless set overhanging the deck, a flat split hatch and a periscope instead of the cupola (historyofwar.org, Medium Tank M3/Grant/Lee; the user's m3-lee render shows the Lee turret, so only the published descriptions shape it). Published 5.64 × 2.72 m (en.wikipedia, M3 Lee), 119 in (3.02 m) high to the turret periscope (historyofwar.org). Mesh: hull 5.52 m long with the 75 mm to 6.22 m, 2.65 m wide, 2.92 m to the periscope; no size check: the v214 hull is 2–2.5 % under the published figures",
+      "builder": "m3grant",
       "pivot": [-0.14, 0.37, 2.1],
-      "stands_in": { "grant_africa_uk": "the Grant's larger cast turret with its radio bustle and no cupola is not modelled yet; the Lee stands in" },
       "squads": ["grant_africa_uk"]
     },
     "matilda_ii": {
