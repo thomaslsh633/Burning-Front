@@ -1003,7 +1003,8 @@ function buildTiger2(paint) {
   L('x', [XFr + .08, -.51, 1.52], [[0, 0], [0, .10], [.04, .10], [.04, 0]], 14, steel);
   for (const sy of [-1, 1]) { M.box(3.00, 3.14, sy * .86 - .035, sy * .86 + .035, .72, 1.20, dark); M.box(3.04, 3.18, sy * .86 - .06, sy * .86 + .06, .70, .78, steel); }
   for (const sy of [-1, 1]) { L('z', [2.30, sy * 1.39, 1.74], [[0, 0], [0, .06], [.07, .06], [.07, 0]], 12, steel); M.box(2.30, 2.40, sy * 1.74 - .02, sy * 1.74 + .02, 1.47, 1.53, dark); }   // wing lifting bolts / shelf brackets
-  M.box(3.10, 3.17, .18, .45, .50, .68, dark);                                                                                               // jack block on the lower nose plate
+  { const nx = z => 2.50 + (z - .45) / .21 * .45, n = [.423, -.906], t = .07, q = (z, y, o) => [nx(z) + n[0] * o, y, z + n[1] * o];   // jack block on the lower nose plate
+    M.hex8([q(.50, .18, 0), q(.62, .18, 0), q(.62, .45, 0), q(.50, .45, 0), q(.50, .18, t), q(.62, .18, t), q(.62, .45, t), q(.50, .45, t)], dark); }
   // wing tools: shovel + crowbar on the right wing, jack + pioneer tools on the left wing
   M.box(.55, 1.65, -1.70, -1.64, 1.47, 1.495, steel); M.box(1.65, 1.82, -1.72, -1.62, 1.47, 1.50, dark); M.box(.20, .50, -1.66, -1.58, 1.47, 1.52, crate2);
   M.box(-1.90, -1.30, 1.58, 1.74, 1.47, 1.60, dark); M.box(-1.86, -1.34, 1.60, 1.72, 1.60, 1.64, steel); M.box(-.6, .9, 1.68, 1.72, 1.47, 1.49, steel);
@@ -1015,7 +1016,7 @@ function buildTiger2(paint) {
     M.rectZ(x + .02, y, .45, .17, .09, DZ + .07, DZ + .09, steel);
   }
   for (const sy of [-1, 1]) { M.box(-2.20, 1.90, sy * (HW + .010) - .010, sy * (HW + .010) + .010, 1.55, 1.575, cable); M.box(-2.20, 1.90, sy * (HW + .010) - .010, sy * (HW + .010) + .010, 1.63, 1.655, cable); }
-  L('z', [-.92, -1.35, 1.47], [[0, 0], [0, .05], [.04, .05], [.07, .035], [.20, .03], [.20, 0]], 12, dark);
+  L('z', [-.92, -1.35, DZ], [[0, 0], [0, .05], [.04, .05], [.07, .035], [.20, .03], [.20, 0]], 12, dark);                                     // antenna base on the deck
   // engine deck: louvred grille panels with fan covers, rear mesh panels (raised), centre filler, exhaust piping, four rear mufflers
   for (const sy of [-1, 1]) {
     const y0 = sy > 0 ? .64 : -1.45, y1 = sy > 0 ? 1.45 : -.64;
@@ -1056,7 +1057,7 @@ function buildTiger2(paint) {
   const GZ = 2.135;
   L('x', [1.53, 0, GZ], [[0, 0], [0, .215], [.05, .22], [.14, .22], [.15, .165], [.84, .165], [.86, .15], [.90, .15], [.90, .125], [1.66, .125], [1.70, .0785], [3.31, .0785], [3.31, 0]], 22, gun);   // collar, sleeve (X 1.67–2.37), Ø .25 barrel, thin barrel
   L('x', [1.665, 0, GZ], [[0, .164], [0, .185], [.03, .185], [.03, .164]], 22, dark);                                                          // sleeve clamp ring
-  L('x', [2.30, 0, GZ], [[0, .1245], [0, .145], [.05, .145], [.05, .1245]], 20, steel);                                                         // sleeve band
+  L('x', [2.44, 0, GZ], [[0, .1245], [0, .145], [.05, .145], [.05, .1245]], 20, steel);                                                         // band where the barrel leaves the sleeve
   L('x', [4.84, 0, GZ], [[0, .0785], [0, .12], [.07, .145], [.40, .145], [.46, .10], [.46, 0]], 18, gun);                                      // double-baffle muzzle brake
   for (const sy of [-1, 1]) for (const x of [5.00, 5.15]) M.box(x, x + .065, sy * .136, sy * .152, GZ - .055, GZ + .055, dark);              // brake ports
   L('x', [5.30, 0, GZ], [[-.004, 0], [-.004, .06], [.006, .06], [.006, 0]], 12, dark);
@@ -1119,11 +1120,11 @@ function buildTiger2(paint) {
       const x = 1.941 - .5135 * k, yc = sy * (k % 2 === 0 ? 1.575 : 1.375), outerRow = k % 2 === 0;
       L('y', [x, yc, WZ], [[-.065 * f, 0], [-.065 * f, RW, tyre], [.065 * f, RW, tyre], [.065 * f, RW - .075, tyre], [.05 * f, RW - .08, wheel], [.05 * f, .30, wheel], [.03 * f, .27, dark], [.03 * f, .12, dark], [.075 * f, .12, wheel], [.075 * f, 0, wheel]], 26, wheel);
       if (outerRow) { M.box(x - .06, x + .06, yc + sy * .07, yc + sy * .085, WZ - .008, WZ + .008, dark); M.box(x - .008, x + .008, yc + sy * .07, yc + sy * .085, WZ - .06, WZ + .06, dark);
-        for (let q = 0; q < 6; q++) { const a = q * Math.PI / 3; L('y', [x + .20 * Math.cos(a), yc, WZ + .20 * Math.sin(a)], [[.055 * f, 0], [.055 * f, .018, steel], [.068 * f, .018, steel], [.068 * f, 0]], 6, steel); } }
+        for (let q = 0; q < 6; q++) { const a = q * Math.PI / 3; L('y', [x + .20 * Math.cos(a), yc, WZ + .20 * Math.sin(a)], [[.03 * f, 0], [.03 * f, .018, steel], [.05 * f, .018, steel], [.05 * f, 0]], 6, steel); } }   // bolts on the dish (y .03)
     }
     // drive sprocket (front): disc with ten radial spokes + toothed rim; hub with bolts
     L('y', [C1[0], sy * 1.36, C1[1]], [[-.07 * f, 0], [-.07 * f, .30, wheel], [.05 * f, .30, wheel], [.05 * f, .36, dark], [.09 * f, .36, wheel], [.09 * f, .13, wheel], [.12 * f, .13, wheel], [.12 * f, 0, wheel]], 24, wheel);
-    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; L('y', [C1[0] + .21 * Math.cos(a), sy * 1.36, C1[1] + .21 * Math.sin(a)], [[.05 * f, 0], [.05 * f, .045, dark], [.062 * f, .045, dark], [.062 * f, 0]], 8, dark); }   // spoke windows
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; L('y', [C1[0] + .21 * Math.cos(a), sy * 1.36, C1[1] + .21 * Math.sin(a)], [[.088 * f, 0], [.088 * f, .045, dark], [.096 * f, .045, dark], [.096 * f, 0]], 8, dark); }   // spoke windows, on the disc face (y .09)
     for (let k = 0; k < 18; k++) { const a = k * Math.PI / 9; extrudeXZ(M, [[C1[0] + .30 * Math.cos(a - .09), C1[1] + .30 * Math.sin(a - .09)], [C1[0] + .395 * Math.cos(a - .05), C1[1] + .395 * Math.sin(a - .05)], [C1[0] + .395 * Math.cos(a + .05), C1[1] + .395 * Math.sin(a + .05)], [C1[0] + .30 * Math.cos(a + .09), C1[1] + .30 * Math.sin(a + .09)]], sy * 1.36 - .05, sy * 1.36 + .05, wheel); }
     // idler (rear): rimmed disc, eight holes, hub
     L('y', [C2[0], sy * 1.36, C2[1]], [[-.065 * f, 0], [-.065 * f, .36, wheel], [.05 * f, .36, wheel], [.05 * f, .31, dark], [.07 * f, .31, wheel], [.07 * f, .11, wheel], [.10 * f, .11, wheel], [.10 * f, 0, wheel]], 24, wheel);
@@ -1280,12 +1281,12 @@ function buildPanther2(paint) {
   M.box(-.03, .06, -.37 - .02, -.37 + .02, 2.69, 2.71, dark);
   for (const sy of [-1, 1]) {
     L('y', [-.69, sy * 1.015, 2.23], [[0, 0], [0, .15], [.035 * sy, .15], [.035 * sy, 0]], 16, dark);          // crew escape hatches in the turret sides
-    L('y', [-.21, sy * 1.065, 2.29], [[0, 0], [0, .03], [.03 * sy, .03], [.03 * sy, 0]], 8, dark);              // pistol ports
+    L('y', [-.21, sy * .985, 2.29], [[0, 0], [0, .03], [.05 * sy, .03], [.05 * sy, 0]], 8, dark);               // pistol ports, from the leaning turret side
   }
   L('z', [-1.20, 0, 2.70], [[0, 0], [0, .07], [.02, .07], [.02, 0]], 10, dark);                              // rear roof port
   M.grp = 0;
-  // antenna base on the right rear spare-track rack
-  L('z', [-1.96, -1.40, 1.95], [[0, 0], [0, .055], [.03, .055], [.03, .03], [.10, .03], [.10, 0]], 10, dark);
+  // antenna base on the right rear deck edge
+  L('z', [-1.96, -1.20, 1.90], [[0, 0], [0, .055], [.03, .055], [.03, .03], [.10, .03], [.10, 0]], 10, dark);
 
   // ---- tracks & running gear ----
   const C1 = [2.82, .86], R1 = .50, C2 = [-2.51, .74], R2 = .42, pts = [];
@@ -1316,7 +1317,7 @@ function buildPanther2(paint) {
     for (let k = 0; k < 8; k++) {
       const x = 2.05 - .565 * k, yc = sy * (k % 2 === 1 ? 1.40 : 1.20);
       L('y', [x, yc, WZ], [[-.07 * f, 0], [-.07 * f, RW, wheel], [.04 * f, RW, tyre], [.04 * f, RW - .08, tyre], [.06 * f, RW - .09, wheel], [.035 * f, .22, wheel], [.035 * f, .10, wheel], [.075 * f, .10, wheel], [.075 * f, 0, wheel]], 24, wheel);
-      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .075 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.016 * f, .017], [.016 * f, 0]], 6, dark); }   // hub bolt ring
+      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .035 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.03 * f, .017], [.03 * f, 0]], 6, dark); }   // hub bolt ring, on the flat dish (y .035)
       L('y', [x, yc + .075 * f, WZ], [[0, 0], [0, .06], [.02 * f, .06], [.02 * f, 0]], 10, dark);   // hub cap
     }
     // drive sprocket (front): disc, 10 lightening holes, 16 teeth, hub cap
@@ -2493,7 +2494,7 @@ function buildBergepanther(paint) {
     sh(-.18, .18, 2.82, 2.82); for (const sy of [-1, 1]) sh(sy * .18, sy * .52, 2.82, 2.42);
     M.box(gx - .25, gx + .25, -.08, .08, gz - .07, gz + .07, gun); M.box(gx - .10, gx + .05, .08, .20, gz - .14, gz + .02, dark);   // receiver + magazine
     L('x', [gx + .25, 0, gz], [[0, 0], [0, .035], [.22, .035], [.22, .025], [1.20, .022], [1.24, .03], [1.30, .03], [1.30, 0]], 12, gun);
-    M.box(gx - .05, gx + .08, -.20, -.10, gz + .04, gz + .14, dark); }                                                   // sight
+    M.box(gx - .05, gx + .08, -.20, -.08, gz + .04, gz + .14, dark); }                                                   // sight, against the receiver
   L('z', [1.10, -1.10, DZ], [[0, 0], [0, .03], [.40, .03], [.40, 0]], 8, dark); L('x', [1.10, -1.10, 2.36], [[0, 0], [0, .025], [.55, .022], [.55, 0]], 8, gun);   // MG 34 on a post
   // ---- A-frame jib crane on the left rear corner: mast, jib, chain, hook block, back stays ----
   { const mx = -1.60, my = 1.42, mzt = 4.35, tip = [1.62, .20, 3.62], base = [mx, my, 2.50];
@@ -2551,7 +2552,7 @@ function buildBergepanther(paint) {
     for (let k = 0; k < 8; k++) {
       const x = 2.05 - .565 * k, yc = sy * (k % 2 === 1 ? 1.40 : 1.20);
       L('y', [x, yc, WZ], [[-.07 * f, 0], [-.07 * f, RW, wheel], [.04 * f, RW, tyre], [.04 * f, RW - .08, tyre], [.06 * f, RW - .09, wheel], [.035 * f, .22, wheel], [.035 * f, .10, wheel], [.075 * f, .10, wheel], [.075 * f, 0, wheel]], 24, wheel);
-      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .075 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.016 * f, .017], [.016 * f, 0]], 6, dark); }   // hub bolt ring
+      for (let b = 0; b < 8; b++) { const a = b * Math.PI / 4 + .2; L('y', [x + .155 * Math.cos(a), yc + .035 * f, WZ + .155 * Math.sin(a)], [[0, 0], [0, .017], [.03 * f, .017], [.03 * f, 0]], 6, dark); }   // hub bolt ring, on the flat dish (y .035)
       L('y', [x, yc + .075 * f, WZ], [[0, 0], [0, .06], [.02 * f, .06], [.02 * f, 0]], 10, dark);   // hub cap
     }
     // drive sprocket (front): disc, 10 lightening holes, 16 teeth, hub cap
