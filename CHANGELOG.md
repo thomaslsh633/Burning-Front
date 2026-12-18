@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Roads and trenches on the painted ground (2026-12-18)
+- Roads, town streets and trenches run as smooth curves through the hexes, meeting their neighbours at the middle of
+  each shared edge: straight, bending, joining at junctions, ending at the hex centre, running off the map edge and over
+  bridges. A desert track shows dark edges and two ruts; a trench a dark cut in its spoil.
+- A road is painted on the ground around it (sand on sand, hardpan on hardpan).
+
 ## rewrite — Painted ground (2026-12-18)
 - The map ground is painted as continuous land in the theatre's colours (sand, hardpan, sea, wadi water, fields) with
   soft, irregular borders and a slow tint over the whole map, instead of grey hexes; it stays seamless at every turn and

@@ -19,6 +19,10 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - `groundField({ cols, rows, colourAt, seed })` → (u, v) → [r, g, b]: noise-warped hex lookup (≤ 0.2 radius), smoothstep
   border blend over 15 % of the radius, macro tint and material noise; `hexOfPoint(u, v)`, `lookOf(art, theatre, id)`,
   `valueNoise(seed)`, `hexRgb`, `rgbCss`
+- `featureNetworks(m, rules, lookAt)` → [{ id, look, width, pieces }] (features.js, T2): roads, streets and trenches by the
+  edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
+  link of every triangle (a branch keeps its straightest link); `drawFeatures(g, networks, image, rgb)` draws them into
+  the ground image (berms, surface, ruts; a trench's spoil, cut and bottom), each layer one stroke; `midpoint(h, d)`
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

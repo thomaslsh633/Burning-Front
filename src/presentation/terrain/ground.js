@@ -5,6 +5,7 @@
 // run over everything. No light, no direction, no grid: those belong to the view.
 import { neighbour } from '../../logic/hex/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
+import { featureNetworks, drawFeatures } from './features.js';
 
 const ROOT3 = Math.sqrt(3), APOTHEM = ROOT3 / 2;
 const WARP = 0.2, BAND = 0.15, MACRO = 0.06, DETAIL = 0.025;
@@ -69,18 +70,25 @@ export function groundField({ cols, rows, colourAt, seed = 1 }) {
  * The ground of the shown map as one world image, made once per map and shared by every camera.
  * art: data/art/terrain.json; makeCanvas(w, h) → canvas. → {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
- *   lookAt(state, data, id) → look | null, colourOf(state, data, h) → [r, g, b] of the hex's ground }
+ *   lookAt(state, data, id) → look | null, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
+ *   the commonest ground around it), faceOf(state, data, h) }. The image carries the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
   let cache = null;
   const theatreOf = m => m.theatre ?? art.default_theatre;
-  const groundRgb = (m, rules, id) => {   // a feature ground (road, street) lies on the default ground until T2 draws it
-    const look = lookOf(art, theatreOf(m), id);
-    return hexRgb((look?.class === 'ground' ? look : lookOf(art, theatreOf(m), rules.default_ground) ?? { colour: '#808080' }).colour);
+  const isGround = (m, id) => lookOf(art, theatreOf(m), id)?.class === 'ground';
+  /** The ground id a hex is painted with: its own, or under a feature (road, street) the commonest ground around it. */
+  const groundIdOf = (m, rules, h) => {
+    const own = m.hexes[`${h.c},${h.r}`]?.ground ?? rules.default_ground;
+    if (isGround(m, own)) return own;
+    const count = {};
+    for (let d = 0; d < 6; d++) { const n = neighbour(h, d), id = m.hexes[`${n.c},${n.r}`]?.ground ?? rules.default_ground; if (isGround(m, id)) count[id] = (count[id] ?? 0) + 1; }
+    return Object.entries(count).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? rules.default_ground;
   };
+  const rgbOf = (m, id) => hexRgb(lookOf(art, theatreOf(m), id)?.colour ?? '#808080');
   return {
     lookAt: (state, data, id) => lookOf(art, theatreOf(mapOf(state, data)), id),
-    colourOf(state, data, h) { const m = mapOf(state, data), rules = data.rules.terrain; return groundRgb(m, rules, m.hexes[`${h.c},${h.r}`]?.ground ?? rules.default_ground); },
+    colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
     /** A terrace's cliff face under hex h: its ground darkened ~30–35 L* and cooled toward the theatre's shadow tint (§11.4). */
     faceOf(state, data, h) {
       const top = this.colourOf(state, data, h), tint = hexRgb(art.theatres[theatreOf(mapOf(state, data))].shadow_tint);
@@ -90,7 +98,7 @@ export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
       const m = mapOf(state, data);
       if (cache?.m === m) return cache.image;
       const rules = data.rules.terrain, rgb = {};
-      const colourAt = (c, r) => { const id = m.hexes[`${c},${r}`]?.ground ?? rules.default_ground; return (rgb[id] ??= groundRgb(m, rules, id)); };
+      const colourAt = (c, r) => (rgb[`${c},${r}`] ??= rgbOf(m, groundIdOf(m, rules, { c, r })));
       const field = groundField({ cols: m.cols, rows: m.rows, colourAt, seed: [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff });
       const u0 = -2, v0 = -2, k = pxPerRadius;
       const W = Math.ceil((ROOT3 * (m.cols + 0.5) + 4) * k), H = Math.ceil((1.5 * (m.rows - 1) + 6) * k);
@@ -100,6 +108,7 @@ export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
         px[o] = r; px[o + 1] = gg; px[o + 2] = b; px[o + 3] = 255;
       }
       g.putImageData(img, 0, 0);
+      drawFeatures(g, featureNetworks(m, rules, id => lookOf(art, theatreOf(m), id)), { k, u0, v0 }, hexRgb);
       cache = { m, image: { canvas, k, u0, v0 } };
       return cache.image;
     },

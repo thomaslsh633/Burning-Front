@@ -307,7 +307,8 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   `data/art/models.json` (sizes, source, squads; paints per faction), not one file per model.
 - Terrain (2026-12-18, docs/terrain-asset-plan.md T1): the ground is painted in world space (`presentation/terrain`),
   perturbed and blended borders, macro tint, terraces with dark cliff faces, the grid a 10 % overlay. Still to come:
-  material variants inside a ground, perturbed cliff lips, light per turn, roads and water features (T2), props (T4–T6).
+  material variants inside a ground, perturbed cliff lips, light per turn, props (T4–T6). Roads, streets and trenches (T2) follow
+  §11.2 (edge midpoints, widths, one curve per hex); shallow water is a ground region with a perturbed bank, not a 30 % stream.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

@@ -66,8 +66,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     };
     const mark = (h, t) => {   // shortcut: flat marks stand in for props and buildings, until T4–T6 draw their models
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
-      const colour = t.featureKind === 'wreck' ? '#4E4A44' : id && ground.lookAt(state, data, id)?.colour;
-      if (!colour) return;
+      const look = id && ground.lookAt(state, data, id), colour = t.featureKind === 'wreck' ? '#4E4A44' : look?.colour;
+      if (!colour || (look.class === 'feature' && m.hexes[`${h.c},${h.r}`]?.object === id)) return;   // a map trench: in the ground image (T2)
       if (t.featureKind === 'structure') hexPath(ctx, h, size * 0.86, t.elev);   // a building: its footprint; anything else a soft round clump
       else {   // jittered and sized by the hex key, so a forest is no dot lattice
         const j = k => (((h.c * 92821 + h.r * 68917 + k * 7919) % 1009) + 1009) % 1009 / 1009, w = world(h), p = project(w.x + (j(1) - 0.5) * 0.4 * size, w.y + (j(2) - 0.5) * 0.4 * size, t.elev), rad = size * (0.45 + 0.2 * j(3));

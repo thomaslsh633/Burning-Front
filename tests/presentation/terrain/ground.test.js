@@ -10,7 +10,8 @@ import { testMatch } from '../../helpers/match.js';
 const art = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../../data/art/terrain.json'), 'utf8'));
 const ROOT3 = Math.sqrt(3), centreOf = ({ c, r }) => [ROOT3 * (c + (r & 1) / 2), 1.5 * r];
 const fakeCanvas = (width, height) => {
-  const c = { width, height, puts: 0, getContext: () => ({ createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), putImageData: img => { c.image = img; c.puts++; } }) };
+  const g = { createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }), putImageData: img => { c.image = img; c.puts++; }, strokes: [] };
+  const c = { width, height, puts: 0, getContext: () => new Proxy(g, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => o.strokes.push(o.strokeStyle) : () => {}), set: (o, k, v) => { o[k] = v; return true; } }) };
   return c;
 };
 
