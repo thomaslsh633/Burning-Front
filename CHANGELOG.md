@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — British Priest barrage (2026-12-18)
+- The British (North Africa) Priest fires its 25-pdr barrage: 6 CoH3 shells, converted to the turn cadence like the
+  other barrages. CoH3 runs this ability in a state tree, so it is a designer override (`data/units/british/priest_africa_uk`).
+- New check: every vehicle and team weapon outside the logistics role can fire.
+
 ## rewrite — Infantry art phase C: knit caps and berets (2026-12-18)
 - Scouts and the SSF wear wool knit caps, commandos the cap comforter; the commando LMG team and the Special Service
   Brigade green berets, Polish lancers black berets. The SSF and SSB lose their helmet nets: the soft cap tells them apart.

@@ -58890,6 +58890,29 @@
        "munition": 30
       },
       "fog": true
+     },
+     "barrage_priest_uk": {
+      "coh3_ref": "abilities/british/vehicles/barrage_priest_uk",
+      "target": "hex",
+      "weapon": "25pdr_bishop_uk",
+      "shells": 1,
+      "accuracy": {
+       "near": 0.36,
+       "mid": 0.11,
+       "far": 0.04
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 14
+      },
+      "spread_hex": 1,
+      "cooldown_turns": 1,
+      "fog": true
      }
     },
     "smoke": {

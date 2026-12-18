@@ -97,9 +97,11 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),
   Nebelwerfer 42, Land Mattress, Anzio Annie, Obice 210 (no sandbags), torch Obice (campaign entity), the British medic
   (no weapon / sight), plus the goon gun pit weapon. They fire through abilities in CoH3 (placeholder weapons).
-- **Imported but cannot fire yet (48):** unarmed by design (trucks, ambulances, medical / recovery vehicles, tunnels)
-  and ability-only artillery / demolition (Priest, Bishop, Wespe, Hummel, 25-pdr, 5.5-inch, Obice 210, Walking Stuka,
-  20 mm AA fortification, Goliath, Wanze): needs barrages / abilities.
+- **Imported but cannot fire (2026-12-18):** every vehicle and team weapon outside the logistics role fires a weapon or
+  an ability (`tests/data/firing.test.js`; the British Priest barrage was the last, a designer override). Still silent:
+  logistics units (by design), garrison structures (fighting positions, bunkers: their occupants fire), and the built
+  25-pdr howitzer emplacements, goon gun pit and 20 mm AA point fortification, whose barrages CoH3 runs in state trees
+  (no shell count published): they need a hand-written ability like the Priest's.
 - **Korean text:** 1409 of 1528 text keys in use have no Korean text (English: 782 missing after `node tools/i18n/seed.js`).
 - **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades.
 - **Barrages / blind fire / counter-battery:** rules in SPEC §10 and `data/balance/indirect.json`; not wired into combat

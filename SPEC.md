@@ -19,6 +19,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Range: weapon max range / 7 m, then +1 for direct-fire weapons only; heavy-weapon teams (and emplacements) and indirect fire keep their range (v200).
   Ranges follow v214 with riflemen at 6 (2026-11-28): 57 of the 59 v214 units match; Stuart 6, Scott 9, Brummbär 6, Stummel 7 are
   designer overrides (`data/units`); Priest and Whizbang fire their artillery by ability (ability ranges).
+  The British Priest's 25-pdr barrage is a designer override (CoH3 runs it in a state tree): its item fires the Bishop's
+  25-pdr weapon, 6 CoH3 shells (as the Bishop), converted like any barrage (2026-12-18).
 - Sight: +1 for every unit (v200). A sight line that runs exactly between two hexes is traced on both sides and the clearer
   one counts; a shot entering a hex at a corner gets the better of the two edges' cover (2026-12-02, D6: one fixed side
   favoured one half of a map turned 180°).

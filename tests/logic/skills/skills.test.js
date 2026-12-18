@@ -114,3 +114,14 @@ test('veterancy ability cost and cooldown: the price × ability_cost and the rec
   assert.equal(r.state.teams.blue.resources.munition, 185);
   assert.equal(r.state.units.u1.cooldowns.grenade_m24_stick_grenadier_ger, 2, '3 × 0.5 = 1.5 → 2');
 });
+
+test('the British Priest fires its 25-pdr barrage (written by hand: CoH3 runs it in a state tree; 6 shells, 2026-12-18)', () => {
+  const { state, data } = testMatch([blue('priest_africa_uk', H(1, 5), { facing: 0 }), red('grenadier_ger', H(9, 5))]);
+  const ab = data.units.ability.barrage_priest_uk, b = { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'barrage_priest_uk', hex: H(9, 5) };
+  assert.equal(ab.weapon, '25pdr_bishop_uk', 'CoH3: the Priest barrage item fires the 25-pdr Bishop weapon');
+  assert.equal(skills.validateUseSkill(state, b, data), null);
+  assert.equal(skills.validateUseSkill(state, { ...b, hex: H(2, 5) }, data), 'too_close');
+  const r = run(state, data, b);
+  assert.equal(r.events.find(e => e.type === 'Fired').shots, ab.shells);
+  assert.equal(r.state.units.u1.cooldowns.barrage_priest_uk, ab.cooldown_turns);
+});
