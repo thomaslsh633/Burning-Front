@@ -253,7 +253,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   the action and reveals and sound-ranges its gun when ordered, but its shells land at the start of the firing side's next
   own turn (the `strikes` phase), each as the gun fired it, even if the gun has died, moved or packed up since. The area
   (aimed hex + spread) is shown to both sides as red hatched hexes until then. Rocket volleys, assault guns, grenades and
-  normal indirect fire land at once. Forward-observer abilities are not built.
+  normal indirect fire land at once. Forward-observer abilities are not built. The AI scores a delayed barrage at a target
+  that can walk away (not a structure, set-up team weapon or garrison) × `ai.json` attack.delayed_factor (0.5).
 - Emplacements: large (7 hexes: centre + 6 neighbours, all open ground) = 105 mm howitzer pit 320/60, 210 mm 360/60, 88 mm Flak 320/65;
   Pak bunker, 20 mm Flak, mortar pit stay 1 hex. Any footprint hex selects the emplacement and blocks movement (v134, v212).
 - Marks: packed = yellow badge, emplacing this turn = yellow tripod, emplaced = no mark (v206).

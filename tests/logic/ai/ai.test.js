@@ -255,3 +255,12 @@ test('AI fortifies an own point while no enemy is seen (mine toward the enemy fi
   const { state: m0 } = testMatch([{ team: 'blue', sbps: 'mortar_81mm_us', pos: H(1, 5), stance: 'EMPLACED' }, { team: 'red', sbps: 'grenadier_ger', pos: H(11, 9) }], pts);
   assert.deepEqual(unitCommand(own(m0), 'blue', data, 'u1'), { type: 'AttackHex', side: 'blue', unit: 'u1', hex: H(9, 5) });
 });
+
+test('delayed barrages (2026-12-18): the AI discounts a target that can walk away before the shells land', () => {
+  const { state, data: d0 } = testMatch([{ team: 'blue', sbps: 'priest_us', pos: H(1, 4), facing: 0 }, { team: 'red', sbps: 'riflemen_us', pos: H(5, 1) },
+    { team: 'red', sbps: 'at_gun_75mm_ger', pos: H(5, 7), stance: 'EMPLACED' }], { cols: 14, rows: 10 });
+  const withFactor = f => ({ ...d0, balance: { ...d0.balance, ai: { ...d0.balance.ai, attack: { ...d0.balance.ai.attack, delayed_factor: f } } } });
+  assert.equal(d0.balance.ai.attack.delayed_factor, 0.5);
+  assert.deepEqual(unitCommand(state, 'blue', withFactor(1), 'u1')?.hex, H(5, 1), 'undiscounted: the Riflemen are worth more');
+  assert.deepEqual(unitCommand(state, 'blue', d0, 'u1')?.hex, H(5, 7), 'discounted: the set-up gun will still be there');
+});

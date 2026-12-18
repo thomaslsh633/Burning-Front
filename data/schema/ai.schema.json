@@ -19,13 +19,20 @@
         "point_bonus": {
           "type": "number",
           "minimum": 0
+        },
+        "delayed_factor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Score × for a delayed barrage (lands next turn) at a target that can walk away."
         }
       },
       "additionalProperties": false,
       "required": [
         "min_score",
         "kill_bonus",
-        "point_bonus"
+        "point_bonus",
+        "delayed_factor"
       ]
     },
     "move": {

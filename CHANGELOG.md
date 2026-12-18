@@ -8,6 +8,8 @@ New entries go on top, one short block per delivered version.
   area both sides see (red hatched hexes); the shells land even if the gun is destroyed or moves meanwhile. Rocket
   volleys, assault guns, grenades and normal fire still land at once (`data/balance/indirect.json` `delayed`).
 - Fix: a gun whose crew dies on a mine while moving no longer ends up with negative move points.
+- The computer player prefers delayed barrages on targets that stay put (set-up guns, garrisons, structures): one at
+  a target that can walk away counts half (`data/balance/ai.json` `attack.delayed_factor`).
 
 ## rewrite — British Priest barrage (2026-12-18)
 - The British (North Africa) Priest fires its 25-pdr barrage: 6 CoH3 shells, converted to the turn cadence like the

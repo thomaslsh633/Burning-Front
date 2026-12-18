@@ -19,7 +19,7 @@ import { producers, offers, priceOf, canAfford, doctrinesOf, grossIncome, slotBu
 import { unitsOf, enemyOf } from '../state/index.js';
 import { mapOf, isUnbuilt, isCollapsed, hexCover, mineKeys, structureAt } from '../terrain/index.js';
 import { rebuildOf, tierReady, fortifyKinds, canSweep, detectedMines } from '../build/index.js';
-import { abilitiesOf, isSmoke, useOf } from '../skills/index.js';
+import { abilitiesOf, isSmoke, useOf, isDelayed } from '../skills/index.js';
 import { orderOf } from '../mission/index.js';
 import { validateCrewMove, towedOnly } from '../crew/index.js';
 import { passengers, validateEnter } from '../transport/index.js';
@@ -100,7 +100,11 @@ export function goalOf(state, data, team, u) {
  * The best attack, with the unit's weapons or one of its weapon abilities (grenades, anti-tank grenades, satchels; a hex
  * ability aimed at the enemy's hex): expected HP loss share × target value / 100 + kills × kill_bonus, + point_bonus when
  * the target stands in a capture point's zone (cheap squads holding points are what decide capture mode), at least min_score.
+ * A delayed barrage (lands next turn) counts × delayed_factor unless the target cannot walk away (stays).
  */
+/** Will the unit still be on its hex next turn? Structures, team weapons set up or setting up, garrisons. */
+const stays = u => u.kind === 'structure' || u.fsm.stance !== 'MOBILE' || u.fsm.location === 'GARRISONED';
+
 function bestAttack(state, data, u, enemies) { return bestAttackOf(state, data, u, enemies)?.cmd ?? null; }
 
 function bestAttackOf(state, data, u, enemies, withSkills = true) {
@@ -111,7 +115,8 @@ function bestAttackOf(state, data, u, enemies, withSkills = true) {
     ...skills.map(a => ({ type: 'UseSkill', side: u.team, unit: u.id, ability: a, ...(data.units.ability[a].target === 'unit' ? { target: e.id } : { hex: e.pos }) }))]) {
     if (validate(state, cmd, data)) continue;
     const p = previewAttack(state, data, u.id, e.id, cmd.ability ? useOf(state, cmd, data) : null), max = fullHp(e, data);
-    const score = (max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0);
+    const late = cmd.ability && isDelayed(data, cmd.ability) && !stays(e) ? w.delayed_factor : 1;
+    const score = late * ((max ? p.hpLoss.reduce((a, b) => a + b, 0) / max : 0) * unitValue(e, data) / 100 + p.expectedKills * w.kill_bonus + (zones.has(key(e.pos)) ? w.point_bonus : 0));
     if (score >= w.min_score && (!best || score > best.score)) best = { cmd, score };
   }
   return best;
