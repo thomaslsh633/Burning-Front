@@ -248,7 +248,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Whizbang 2/1/4 · 150 mm sFH 18 and Hummel 1/1/5 · Wespe 1/1/4 · 210 mm 1/2/3 · Nebelwerfer 2/2/5. A reloading unit cannot fire or return fire.
 - 105 mm concentrated barrage ability: 6 shells (CoH3 HE barrage), cooldown 4 turns (v214).
 - Rocket volley ability (Whizbang, Nebelwerfer): 5 rockets, radius 2, all land in the turn it is fired (v212).
-  Pending (next own turn) barrages remain for the mortar / 105 / 150 mm concentrated fire and forward-observer abilities.
+  Delayed barrages (built 2026-12-18, user; v214 concentrated fire): a barrage ability whose weapon is of a `delayed` indirect
+  class (`data/balance/indirect.json`: mortar, light gun, SPG, heavy howitzer — 38 abilities) is paid, cools down, spends
+  the action and reveals and sound-ranges its gun when ordered, but its shells land at the start of the firing side's next
+  own turn (the `strikes` phase), each as the gun fired it, even if the gun has died, moved or packed up since. The area
+  (aimed hex + spread) is shown to both sides as red hatched hexes until then. Rocket volleys, assault guns, grenades and
+  normal indirect fire land at once. Forward-observer abilities are not built.
 - Emplacements: large (7 hexes: centre + 6 neighbours, all open ground) = 105 mm howitzer pit 320/60, 210 mm 360/60, 88 mm Flak 320/65;
   Pak bunker, 20 mm Flak, mortar pit stay 1 hex. Any footprint hex selects the emplacement and blocks movement (v134, v212).
 - Marks: packed = yellow badge, emplacing this turn = yellow tripod, emplaced = no mark (v206).

@@ -32,6 +32,12 @@ test('spend: move and action in either order; EXHAUSTED when both are gone', () 
   assert.deepEqual(permits([ACTION], b.state.units.u1, 'Move'), { ok: false, axis: 'action', state: 'EXHAUSTED', reason: 'no_actions_left' });
 });
 
+test('spend: a unit that left ACTIVE during the command (crew killed on the way) keeps its empty budget', () => {
+  const { state } = testMatch([{ team: 'blue', sbps: 'at_gun_57mm_us', pos: H(2, 2) }]);
+  const gone = tweak(state, 'u1', { fsm: { ...state.units.u1.fsm, life: 'DECREWED', action: 'EXHAUSTED' }, budget: { ...state.units.u1.budget, move: 0, action: 0, counter: 0 } });
+  assert.equal(spend(gone, 'u1', { move: 2 }).state, gone, 'no negative move points (self-play 2026-12-18)');
+});
+
 test('budget check', () => {
   const { state } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 2) }]);
   const u = state.units.u1;

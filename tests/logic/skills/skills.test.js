@@ -63,8 +63,10 @@ test('requirements: the Riflemen grenade needs its CoH3 research; a barrage need
   assert.equal(skills.validateUseSkill(set, b, data), null, 'into the fog: CoH3 barrages may target unseen ground');
   assert.equal(skills.validateUseSkill(set, { ...b, hex: H(3, 3) }, data), 'too_close');
   const r = run(set, data, b);
-  assert.equal(r.events.filter(e => e.type === 'Fired').length, 1);
-  assert.equal(r.events.find(e => e.type === 'Fired').shots, data.units.ability.barrage_81mm_mortar_us.shells, 'CoH3 shells over the turn cadence');
+  assert.equal(r.events.filter(e => e.type === 'Fired').length, 0, 'a mortar barrage lands next own turn (SPEC §10)');
+  const landed = run(run(r.state, data, { type: 'EndTurn', side: 'blue' }).state, data, { type: 'EndTurn', side: 'red' }).events.filter(e => e.type === 'Fired');
+  assert.equal(landed.length, 1);
+  assert.equal(landed[0].shots, data.units.ability.barrage_81mm_mortar_us.shells, 'CoH3 shells over the turn cadence');
   assert.equal(data.units.ability.barrage_81mm_mortar_us.shells, 2, '6 shells over 20 s recharge + 22 s firing → 1.4 a turn → 2');
 });
 
@@ -117,11 +119,33 @@ test('veterancy ability cost and cooldown: the price × ability_cost and the rec
 
 test('the British Priest fires its 25-pdr barrage (written by hand: CoH3 runs it in a state tree; 6 shells, 2026-12-18)', () => {
   const { state, data } = testMatch([blue('priest_africa_uk', H(1, 5), { facing: 0 }), red('grenadier_ger', H(9, 5))]);
-  const ab = data.units.ability.barrage_priest_uk, b = { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'barrage_priest_uk', hex: H(9, 5) };
-  assert.equal(ab.weapon, '25pdr_bishop_uk', 'CoH3: the Priest barrage item fires the 25-pdr Bishop weapon');
+  const b = { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'barrage_priest_uk', hex: H(9, 5) };
+  assert.equal(data.units.ability.barrage_priest_uk.weapon, '25pdr_bishop_uk', 'CoH3: the Priest barrage item fires the 25-pdr Bishop weapon');
   assert.equal(skills.validateUseSkill(state, b, data), null);
   assert.equal(skills.validateUseSkill(state, { ...b, hex: H(2, 5) }, data), 'too_close');
+});
+
+test('a delayed barrage (SPEC §10, 2026-12-18): ordered now, marked for both sides, lands at the next own turn start even if its gun is gone', () => {
+  const { state, data } = testMatch([blue('priest_africa_uk', H(1, 5), { facing: 0 }), red('grenadier_ger', H(9, 5))]);
+  const ab = data.units.ability.barrage_priest_uk, b = { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'barrage_priest_uk', hex: H(9, 5) };
+  assert.ok(skills.isDelayed(data, 'barrage_priest_uk'), 'SPG class: delayed');
+  assert.ok(!skills.isDelayed(data, 'barrage_nebelwerfer_150mm_ger'), 'rockets land at once');
+  assert.ok(!skills.isDelayed(data, 'grenade_riflemen_us'));
   const r = run(state, data, b);
-  assert.equal(r.events.find(e => e.type === 'Fired').shots, ab.shells);
+  assert.deepEqual(r.events.filter(e => e.type === 'Fired'), [], 'nothing lands yet');
+  assert.ok(r.events.some(e => e.type === 'StrikeOrdered' && e.unit === 'u1' && e.hex.c === 9));
+  assert.equal(skills.strikesOf(r.state, 'blue').length, 1);
+  assert.equal(skills.strikeHexes(r.state, data).length, 7, 'the aimed hex and the spread ring, shown to both sides');
   assert.equal(r.state.units.u1.cooldowns.barrage_priest_uk, ab.cooldown_turns);
+  assert.ok(r.state.map.changes.sound['1,5'], 'sound-ranged when it fired (counter-battery)');
+  const enemyTurn = run(r.state, data, { type: 'EndTurn', side: 'blue' }).state;
+  assert.equal(skills.strikesOf(enemyTurn, 'blue').length, 1, 'still on its way during the enemy turn');
+  const { u1, ...rest } = enemyTurn.units, gone = { ...enemyTurn, units: rest };   // the Priest is destroyed before its shells land
+  const back = run(gone, data, { type: 'EndTurn', side: 'red' }), fired = back.events.filter(e => e.type === 'Fired');
+  assert.equal(fired.length, 1);
+  assert.equal(fired[0].unit, 'u1');
+  assert.deepEqual(fired[0].hex, H(9, 5));
+  assert.equal(fired[0].shots, ab.shells);
+  assert.deepEqual(skills.strikesOf(back.state, 'blue'), [], 'landed and cleared');
+  assertOwnsOnly('skills', state, skills.orderStrike(state, b, data).state);
 });

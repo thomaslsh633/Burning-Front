@@ -16,7 +16,7 @@ export const EVENT = Object.freeze(Object.fromEntries([
   // crew and lifecycle
   'Emplacing', 'Emplaced', 'Packing', 'Packed', 'CrewWiped', 'Abandoned', 'Recrewed', 'Captured', 'Wrecked', 'WreckClearing', 'WreckCleared', 'Converted', 'UpgradeFitted', 'Garrisoned', 'Boarded', 'Exited', 'ConstructionStarted', 'ConstructionFinished', 'Repaired', 'Healed', 'Fortified', 'MineExploded', 'MineCleared', 'StructureRepaired', 'ResearchStarted', 'ResearchCompleted', 'DoctrineChosen',
   // map features
-  'FeatureDamaged', 'FeatureDestroyed', 'StructureCollapsed', 'StructureRebuilding', 'StructureRebuilt', 'WreckPlaced', 'Crushed', 'SmokeLaid', 'Resupplied',
+  'FeatureDamaged', 'FeatureDestroyed', 'StructureCollapsed', 'StructureRebuilding', 'StructureRebuilt', 'WreckPlaced', 'Crushed', 'SmokeLaid', 'Resupplied', 'StrikeOrdered',
   // points and economy
   'PointProgress', 'PointNeutralised', 'PointCaptured', 'IncomeReceived', 'UpkeepPaid', 'TicketsLost', 'UnitProduced',
   // missions

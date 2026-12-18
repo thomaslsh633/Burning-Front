@@ -14,7 +14,7 @@ import * as combat from '../combat/index.js';
 import { distance } from '../hex/index.js';
 import { ev } from '../events/index.js';
 import { unitsOf, enemyOf } from '../state/index.js';
-import { chain, ifUnit, overwatchStep, finishSite, abandonGun } from './steps.js';
+import { chain, ifUnit, overwatchStep, finishSite, abandonGun, landStrikes } from './steps.js';
 import * as build from '../build/index.js';
 import * as mission from '../mission/index.js';
 
@@ -87,10 +87,9 @@ function eachUnit(state, d, rng, team, hooks) {
 /**
  * Side turn start in SPEC §2 order: strikes → status → capture tick → victory settlement → income.
  * status: the side's units run their turn-start hooks; the other side's units get their counter fire for this turn.
- * Phases with run null are filled by later systems (skills: pending strikes).
  */
 export const SIDE_TURN_START = Object.freeze([
-  { phase: 'strikes', run: null },
+  { phase: 'strikes', run: landStrikes },   // delayed barrages land (logic/skills)
   { phase: 'status', run: (s, d, rng) => chain(s, [
     x => eachUnit(x, d, rng, x.match.side, UNIT_TURN_START),
     x => eachUnit(x, d, rng, enemyOf(x, x.match.side), [{ run: (y, dd, r, id) => turn.armCounter(y, id, dd) }]),

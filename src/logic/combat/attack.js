@@ -172,12 +172,13 @@ const blindFactor = (w, data) => {
  * use (an ability, logic/skills): { weapons, hex? } — fire these weapons instead, at the hex when given (targetId null): every
  * shell lands there or within the spread and hits whatever stands where it lands; no ammo is spent (the ability's cost is paid).
  * use.own: the unit's own fire at a hex (blind fire): ammo is spent; use.blind: accuracy × blindFactor, spread + extra_spread_hex.
+ * use.shooter: fire as this unit (a delayed barrage lands as its unit was when it fired; the unit may be gone since).
  * → { state, events, suppression: { unitId: points }, criticals: [{ unit, critical }], featureHits: [{ hex | edge, amount, pen, weapon }] }
  */
 export function resolveAttack(state, data, attackerId, targetId, rng, use = null) {
   const c = data.balance.combat;
   let s = state;
-  const att = s.units[attackerId], events = [], suppression = {}, criticals = [], featureHits = [];
+  const att = use?.shooter ?? s.units[attackerId], events = [], suppression = {}, criticals = [], featureHits = [];
   let perShotAmmo = 0;
   for (const w of use?.weapons ?? firingWeapons(att, data)) {
     const tgt0 = targetId ? s.units[targetId] : null, aim = use?.hex ?? tgt0.pos;
@@ -235,9 +236,11 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
     if (!indirect && misses && distance(att.pos, tgt0.pos) > 1) featureHits.push({ edge: [coverEntry(s, data, att.pos, tgt0.pos), { ...tgt0.pos }], amount: misses * m.damage, pen, weapon: w.weapon });
     events.push(ev('Fired', { unit: attackerId, target: targetId, ...(use?.hex ? { hex: { ...aim } } : {}), weapon: w.id, band: b, shots, hits, penetrations: pens }), ...shotEvents);
   }
-  const a = s.units[attackerId], spent = Math.min(a.ammo, perShotAmmo);
-  s = putUnit(s, { ...a, ammo: a.ammo - spent });
-  events.push(ev('AmmoSpent', { unit: attackerId, amount: spent, left: a.ammo - spent }));
+  const a = s.units[attackerId], spent = a ? Math.min(a.ammo, perShotAmmo) : 0;
+  if (a) {
+    s = putUnit(s, { ...a, ammo: a.ammo - spent });
+    events.push(ev('AmmoSpent', { unit: attackerId, amount: spent, left: a.ammo - spent }));
+  }
   for (const id of Object.keys(suppression)) suppression[id] = Math.round(suppression[id]);
   return { state: s, events, suppression, criticals, featureHits };
 }

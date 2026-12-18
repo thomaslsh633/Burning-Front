@@ -104,8 +104,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   (no shell count published): they need a hand-written ability like the Priest's.
 - **Korean text:** 1409 of 1528 text keys in use have no Korean text (English: 782 missing after `node tools/i18n/seed.js`).
 - **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades.
-- **Barrages / blind fire / counter-battery:** rules in SPEC §10 and `data/balance/indirect.json`; not wired into combat
-  commands yet (only normal indirect fire).
+- **Barrages / blind fire / counter-battery:** built (blind fire and counter-battery 2026-12-11, delayed barrages
+  2026-12-18, SPEC §5). The AI still scores a delayed barrage as if it landed at once, and forward-observer calls are not built.
 - **Veterancy `hp_add`:** in the data but not applied (there is no max-HP field on members yet).
 - **Ownership:** `timers.smoke` and `marks` have no owner yet (`src/logic/state/ownership.js`).
 - **Crews without guns (D2-7):** a crew whose towed gun is destroyed or abandoned stays a `team_weapon` unit of the same

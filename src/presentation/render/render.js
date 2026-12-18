@@ -116,7 +116,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       return best && best.d <= size * size ? { c: best.c, r: best.r } : null;
     },
     /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
-    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [] }, fx = null) {
+    draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [], strikes: [] }, fx = null) {
       elevAt = h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
@@ -140,6 +140,14 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.fillStyle = '#3A3631'; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
         if (list === hl.found) { ctx.beginPath(); ctx.moveTo(p.x - r, p.y - r); ctx.lineTo(p.x + r, p.y + r); ctx.moveTo(p.x + r, p.y - r); ctx.lineTo(p.x - r, p.y + r); ctx.stroke(); }
+      }
+      for (const st of hl.strikes ?? []) {   // a delayed barrage on its way: red hatched hexes, seen by both sides (SPEC §10)
+        const h = fromKey(st.hex), c = centre(h, elevAt(h));
+        hexPath(ctx, h, size * 0.92); ctx.fillStyle = 'rgba(200,60,50,0.22)'; ctx.fill();
+        ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(248,113,113,0.9)'; ctx.stroke(); ctx.setLineDash([]);
+        ctx.save(); hexPath(ctx, h, size * 0.92); ctx.clip(); ctx.beginPath();
+        for (let i = -2; i <= 2; i++) { ctx.moveTo(c.x + i * size * 0.4 - size, c.y + size); ctx.lineTo(c.x + i * size * 0.4 + size, c.y - size); }
+        ctx.strokeStyle = 'rgba(248,113,113,0.5)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
       }
       for (const k of hl.sound ?? []) {   // counter-battery: where enemy guns fired from (amber dashed ring)
         hexPath(ctx, fromKey(k), size * 0.6); ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ctx.strokeStyle = '#D9A62E'; ctx.stroke(); ctx.setLineDash([]);

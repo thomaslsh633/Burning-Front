@@ -43,9 +43,13 @@ export function budgetCheck(unit, commandType, cost = 0) {
   return unit.budget.action > 0 ? null : 'no_action_left';
 }
 
-/** Pay for a command: { move?, action?, fired? } → state with the budget spent; EXHAUSTED when nothing is left. */
+/**
+ * Pay for a command: { move?, action?, fired? } → state with the budget spent; EXHAUSTED when nothing is left.
+ * A unit that left ACTIVE during the command (a crew killed by a mine on the way) has nothing left to pay: unchanged.
+ */
 export function spend(state, unitId, { move = 0, action = 0, fired = false }) {
   const u = state.units[unitId];
+  if (u.fsm.life !== 'ACTIVE') return { state, events: [] };
   const budget = { ...u.budget, move: u.budget.move - move, action: u.budget.action - action,
     moved: u.budget.moved || move > 0, fired: u.budget.fired || fired };
   let unit = { ...u, budget };

@@ -19,7 +19,7 @@ import * as skills from '../skills/index.js';
 import * as mission from '../mission/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { MACHINES, chain, ifUnit, featureSteps, fire, counterFire, moveStep, finishSite, abandonGun } from './steps.js';
+import { MACHINES, chain, ifUnit, featureSteps, fire, orderStrike, counterFire, moveStep, finishSite, abandonGun } from './steps.js';
 import { startTurn, endTurn, retreatWalk } from './phases.js';
 
 export { MACHINES };
@@ -224,7 +224,8 @@ export const ROUTES = {
     apply: (s, c, d, rng) => chain(s, [
       x => economy.pay(x, x.units[c.unit].team, skills.abilityCost(x.units[c.unit], d.units.ability[c.ability], d)),
       x => (skills.isSmoke(d, c.ability) ? terrain.placeSmoke(x, skills.smokeHexes(x, c, d), d.balance.vision.smoke_turns)
-        : fire(x, d, rng, c.unit, c.target ?? null, skills.useOf(x, c, d))),
+        : skills.isDelayed(d, c.ability) ? orderStrike(x, d, c)   // lands at the side's next turn start (SPEC §10)
+          : fire(x, d, rng, c.unit, c.target ?? null, skills.useOf(x, c, d))),
       ifUnit(c.unit, x => skills.startCooldown(x, c.unit, c.ability, d)),
       ifUnit(c.unit, x => turn.spend(x, c.unit, { action: 1, fired: true })),
       x => (c.target ? counterFire(x, d, rng, c.target, c.unit) : { state: x, events: [] }),

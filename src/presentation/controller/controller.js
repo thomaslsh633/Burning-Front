@@ -17,7 +17,7 @@ import { overwatchWeapon } from '../../logic/turn/index.js';
 import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, canAfford, population, hasUnlock, buildingOf } from '../../logic/economy/index.js';
 import { passengers } from '../../logic/transport/index.js';
 import { buildable, rebuildOf, rebuildCost, fortifyKinds, canSweep, detectedMines } from '../../logic/build/index.js';
-import { abilitiesOf, skillReady } from '../../logic/skills/index.js';
+import { abilitiesOf, skillReady, strikeHexes } from '../../logic/skills/index.js';
 import { mapOf, mineKeys } from '../../logic/terrain/index.js';
 import { deploying } from '../../logic/mission/index.js';
 import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst, soundHexes } from '../../logic/vision/index.js';
@@ -84,13 +84,14 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc, fog, hidden, path, los, cover }
    * (move … icons: the mode's own, see its file). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
    * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
-   * cover the destination gives against the nearest seen enemy; mines: the side's own mines (hex keys); found: enemy mines its detectors show; sound: hexes enemy indirect fire came from last turn.
+   * cover the destination gives against the nearest seen enemy; mines: the side's own mines (hex keys); found: enemy mines its detectors show; sound: hexes enemy indirect fire came from last turn;
+   * strikes: [{ team, hex }] where delayed barrages will land at their side's next turn start (both sides see them).
    * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns), or a long-pressed unit's range
    *   with its longest weapon (any arc) — { pos, facing, deg, range, hexes (in range and arc) };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
-    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [] }, keys = list => list.map(key);
+    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [], strikes: strikeHexes(s, data) }, keys = list => list.map(key);
     if (side) {   // fog of war for the side to move (hot-seat: the curtain hides the switch, D3-4)
       const f = fogOf(s, side);
       out.fog = f.fog; out.hidden = f.hidden;

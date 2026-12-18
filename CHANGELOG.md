@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Delayed barrages (2026-12-18)
+- Mortar, light gun, self-propelled and heavy howitzer barrages land at the start of the firing side's next turn, on an
+  area both sides see (red hatched hexes); the shells land even if the gun is destroyed or moves meanwhile. Rocket
+  volleys, assault guns, grenades and normal fire still land at once (`data/balance/indirect.json` `delayed`).
+- Fix: a gun whose crew dies on a mine while moving no longer ends up with negative move points.
+
 ## rewrite — British Priest barrage (2026-12-18)
 - The British (North Africa) Priest fires its 25-pdr barrage: 6 CoH3 shells, converted to the turn cadence like the
   other barrages. CoH3 runs this ability in a state tree, so it is a designer override (`data/units/british/priest_africa_uk`).

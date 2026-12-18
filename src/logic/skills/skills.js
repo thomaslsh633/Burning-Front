@@ -1,6 +1,9 @@
 // Abilities (SPEC §10, 2026-11-28): an ability fires its own weapon `shells` times at a hex (each shell lands there or within
 // the spread and hits whatever stands where it lands) or at a unit, paid in resources, once per cooldown. Owns cooldowns.
 // Smoke abilities lay smoke on the target hex (or the unit's own) and the hexes within radius_hex (logic/terrain, vision).
+// Delayed barrages (SPEC §10, 2026-12-18): a barrage whose weapon's indirect class is `delayed` (data/balance/indirect.json)
+// lands at the start of the firing side's next own turn. Stored in state.map.changes.strikes: [{ team, unit, ability, hex,
+// shooter }] — shooter: the firing unit as it was when it fired; the shells land whatever happens to it since.
 // Data: data.units.ability (groups weapon, smoke; buffs, toggles and off-map strikes are not built).
 import { putUnit } from '../state/index.js';
 import { inside, key, disk, distance } from '../hex/index.js';
@@ -8,6 +11,7 @@ import { canAttack, weaponReach } from '../combat/index.js';
 import { visibleHexes } from '../vision/index.js';
 import { canAfford, requirementsMet } from '../economy/index.js';
 import { rankMods } from '../status/index.js';
+import { ev } from '../events/index.js';
 
 /** Ability ids the unit has that the rules can play (an ability record exists). */
 export const abilitiesOf = (unit, data) => (data.units.sbps[unit.sbps].abilities || []).filter(id => data.units.ability[id]);
@@ -94,3 +98,33 @@ export function tickCooldowns(state, unitId) {
   if (!Object.keys(u.cooldowns).length) return { state, events: [] };
   return { state: putUnit(state, { ...u, cooldowns: Object.fromEntries(left) }), events: [] };
 }
+
+/** Does this ability's barrage land next own turn? (a hex weapon ability of a `delayed` indirect class) */
+export function isDelayed(data, abilityId) {
+  const ab = data.units.ability[abilityId], cls = data.units.weapon[ab?.weapon]?.indirect?.class;
+  return ab?.target === 'hex' && !!ab.weapon && !!data.balance.indirect.classes[cls]?.delayed;
+}
+
+const withStrikes = (state, strikes) => ({ ...state, map: { ...state.map, changes: { ...state.map.changes, strikes } } });
+
+/** UseSkill of a delayed barrage: the shells are on their way; they land at the side's next turn start. → { state, events } */
+export function orderStrike(state, cmd, data) {
+  const u = state.units[cmd.unit], strike = { team: u.team, unit: u.id, ability: cmd.ability, hex: { ...cmd.hex }, shooter: u };
+  return { state: withStrikes(state, [...(state.map.changes.strikes ?? []), strike]),
+    events: [ev('StrikeOrdered', { unit: u.id, team: u.team, ability: cmd.ability, hex: { ...cmd.hex } })] };
+}
+
+/** The side's barrages on their way, in the order they were fired. */
+export const strikesOf = (state, team) => (state.map.changes.strikes ?? []).filter(s => s.team === team);
+
+/** Drop the side's barrages (they have landed). → { state, events } */
+export const clearStrikes = (state, team) => ({ state: withStrikes(state, (state.map.changes.strikes ?? []).filter(s => s.team !== team)), events: [] });
+
+/** What combat needs to land a barrage: the ability's weapon as the shooter fired it, at the hex. */
+export const strikeUse = (strike, data) => ({ weapons: [abilityWeapon(strike.shooter, strike.ability, data)], hex: strike.hex, shooter: strike.shooter, landing: true });
+
+/** Hexes the barrages on their way may hit (both sides see them): [{ team, hex: "c,r" }]. */
+export const strikeHexes = (state, data) => (state.map.changes.strikes ?? []).flatMap(s => {
+  const spread = abilityWeapon(s.shooter, s.ability, data).weapon.indirect.spread_hex ?? 0;
+  return disk(s.hex, spread).filter(h => inside(h, state.map.cols, state.map.rows)).map(h => ({ team: s.team, hex: key(h) }));
+});

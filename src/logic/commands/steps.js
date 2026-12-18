@@ -11,6 +11,7 @@ import * as terrain from '../terrain/index.js';
 import * as transport from '../transport/index.js';
 import * as movement from '../movement/index.js';
 import { permits } from '../fsm/index.js';
+import * as skills from '../skills/index.js';
 import { spawnUnit } from '../state/index.js';
 import { ev } from '../events/index.js';
 
@@ -61,22 +62,40 @@ export function fire(state, d, rng, attackerId, targetId, use = null) {
   const before = Object.fromEntries(Object.values(state.units).map(u => [u.id, hpOf(u)]));
   const r = combat.resolveAttack(state, d, attackerId, targetId, rng, use);
   const hit = Object.keys(before).filter(id => hpOf(r.state.units[id]) < before[id]);
-  const enemyLoss = hit.filter(id => state.units[id].team && state.units[id].team !== state.units[attackerId].team)   // no XP for ownerless guns
+  const team = (use?.shooter ?? state.units[attackerId]).team, landing = !!use?.landing;
+  const enemyLoss = hit.filter(id => state.units[id].team && state.units[id].team !== team)   // no XP for ownerless guns
     .reduce((xp, id) => xp + status.xpFor(state.units[id], before[id] - hpOf(r.state.units[id]), d), 0);
   const out = chain(r.state, [
     ...Object.entries(r.suppression).map(([id, pts]) => x => status.applySuppression(x, id, pts, d)),
     x => lifecycle.applyCriticals(x, r.criticals),
     ...featureSteps(r.featureHits, d),
-    x => status.gainXp(x, attackerId, enemyLoss, d),
+    ifUnit(attackerId, x => status.gainXp(x, attackerId, enemyLoss, d)),
     ifUnit(attackerId, x => combat.raiseRankHp(x, attackerId, state.units[attackerId].rank, d)),
     ...hit.map(id => ifUnit(id, x => lifecycle.checkDeaths(x, id, d))),
     x => strandedSteps(x, state, d),
-    ifUnit(attackerId, x => vision.revealOnFire(x, attackerId, d)),
-    ifUnit(attackerId, x => (vision.firedIndirect(d, r.events) ? vision.soundRange(x, d, attackerId) : NONE(x))),   // counter-battery mark
-    x => status.setEngaged(x, attackerId),
+    ...(landing ? [] : firedSteps(attackerId, d, vision.firedIndirect(d, r.events))),   // a delayed barrage was revealed and marked when it fired
     x => (use && !use.own ? NONE(x) : turn.startReload(x, attackerId, d)),   // an ability has its own cooldown
   ]);
   return { state: out.state, events: [...r.events, ...out.events] };
+}
+
+/** The shooter has fired: revealed, its hex sound-ranged after indirect fire (counter-battery), engaged. */
+const firedSteps = (id, d, indirect) => [
+  ifUnit(id, x => vision.revealOnFire(x, id, d)),
+  ifUnit(id, x => (indirect ? vision.soundRange(x, d, id) : NONE(x))),   // counter-battery mark
+  x => status.setEngaged(x, id),
+];
+
+/** A delayed barrage fired (UseSkill): its shells are on their way; the unit is revealed and marked as if it had fired. */
+export function orderStrike(state, d, cmd) {
+  const o = skills.orderStrike(state, cmd, d), out = chain(o.state, firedSteps(cmd.unit, d, true));   // a barrage is indirect fire
+  return { state: out.state, events: [...o.events, ...out.events] };
+}
+
+/** Side turn start: the side's delayed barrages land (SPEC §10), each as its shooter fired it, then are cleared. */
+export function landStrikes(state, d, rng) {
+  const side = state.match.side;
+  return chain(state, [...skills.strikesOf(state, side).map(st => x => fire(x, d, rng, st.unit, null, skills.strikeUse(st, d))), x => skills.clearStrikes(x, side)]);
 }
 
 /**
