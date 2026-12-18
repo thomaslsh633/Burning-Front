@@ -194,7 +194,8 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
 
 1. `tools/maps/import-legacy.js`: converts the two v214 maps (Skirmish 22 × 14, Faymonville 48 × 48) into the new format.
    The display text goes to i18n, and the forest density becomes the cover legend.
-2. Hand-edit `map.json` for small maps.
+2. Hand-edit `map.json` for small maps; check it with `node tools/maps/preview.js <map or mission id>` (an SVG picture
+   and a report in `reports/maps/`, 2026-12-18), which is also the map report below.
 3. Stage G (greybox): an art-free map view with an editor mode (paint ground / cover, draw lines, place structures),
    saving `map.json`. That is the practical way to draw natural wall lines.
 4. Theatre presets: North Africa (desert, dunes, wadis as elevation, minefields, stone sangars as lines) and Italy
