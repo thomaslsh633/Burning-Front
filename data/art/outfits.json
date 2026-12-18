@@ -2322,6 +2322,58 @@
         "part": "straps",
         "bone": "spine_03"
       }
+    ],
+    "musette": [
+      {
+        "part": "straps",
+        "bone": "spine_03"
+      },
+      {
+        "part": "musette",
+        "bone": "spine_03",
+        "at": [
+          -0.215,
+          0,
+          0.0
+        ]
+      }
+    ],
+    "jump_knife": [
+      {
+        "part": "jump_knife",
+        "bone": "calf_r",
+        "at": [
+          0.0,
+          -0.068,
+          -0.15
+        ]
+      },
+      {
+        "part": "leg_tie",
+        "bone": "calf_r",
+        "at": [
+          0,
+          0,
+          -0.27
+        ]
+      }
+    ],
+    "panel_roll": [
+      {
+        "part": "panel_roll",
+        "bone": "spine_03",
+        "at": [
+          -0.215,
+          0,
+          0.165
+        ]
+      }
+    ],
+    "mg_belts": [
+      {
+        "part": "mg_belt",
+        "bone": "spine_03"
+      }
     ]
   },
   "parts": {
@@ -4176,6 +4228,292 @@
           ],
           "paint": "canvas",
           "shade": 1.15
+        }
+      ]
+    },
+    "musette": {
+      "source": "M1936 field bag (musette), about 11 × 10 × 4 in, worn high on the back from the suspenders; thin axis x",
+      "shapes": [
+        {
+          "box": [
+            0.1,
+            0.27,
+            0.25
+          ],
+          "round": 0.02,
+          "paint": "canvas"
+        },
+        {
+          "box": [
+            0.104,
+            0.274,
+            0.12
+          ],
+          "round": 0.018,
+          "at": [
+            -0.003,
+            0,
+            0.065
+          ],
+          "paint": "canvas",
+          "shade": 1.12
+        },
+        {
+          "box": [
+            0.012,
+            0.025,
+            0.14
+          ],
+          "round": 0.004,
+          "at": [
+            -0.052,
+            0.07,
+            0.03
+          ],
+          "mirror": true,
+          "paint": "web"
+        }
+      ]
+    },
+    "jump_knife": {
+      "source": "M3 trench knife, 11.75 in overall (6.75 in blade), in the M8 scabbard strapped to the outside of the lower leg (hilt up, origin at the throat)",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0
+            ],
+            [
+              0.017,
+              -0.004
+            ],
+            [
+              0.017,
+              -0.15
+            ],
+            [
+              0.01,
+              -0.18
+            ],
+            [
+              0,
+              -0.185
+            ]
+          ],
+          "squash": [
+            1,
+            0.45
+          ],
+          "paint": "web",
+          "shade": 0.85
+        },
+        {
+          "box": [
+            0.06,
+            0.014,
+            0.01
+          ],
+          "round": 0.003,
+          "at": [
+            0,
+            0,
+            0.012
+          ],
+          "paint": "metal"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.13
+            ],
+            [
+              0.014,
+              0.128
+            ],
+            [
+              0.014,
+              0.018
+            ],
+            [
+              0,
+              0.016
+            ]
+          ],
+          "paint": "leather"
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.148
+            ],
+            [
+              0.016,
+              0.146
+            ],
+            [
+              0.016,
+              0.13
+            ],
+            [
+              0,
+              0.128
+            ]
+          ],
+          "paint": "metal"
+        }
+      ]
+    },
+    "leg_tie": {
+      "source": "the leg tie of a knife or holster: a thin strap around the calf, centred on the bone",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.01
+            ],
+            [
+              0.064,
+              0.01
+            ],
+            [
+              0.064,
+              -0.01
+            ],
+            [
+              0,
+              -0.01
+            ]
+          ],
+          "squash": [
+            1.05,
+            1
+          ],
+          "paint": "web"
+        }
+      ]
+    },
+    "panel_roll": {
+      "source": "pathfinder signal panel set rolled in its canvas cover, about 450 mm long and 90 mm across, strapped across the top of the field bag; axis along y",
+      "shapes": [
+        {
+          "lathe": [
+            [
+              0,
+              0.225
+            ],
+            [
+              0.04,
+              0.225
+            ],
+            [
+              0.045,
+              0.215
+            ],
+            [
+              0.045,
+              -0.215
+            ],
+            [
+              0.04,
+              -0.225
+            ],
+            [
+              0,
+              -0.225
+            ]
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ],
+          "paint": "canvas",
+          "shade": 1.2
+        },
+        {
+          "lathe": [
+            [
+              0,
+              0.012
+            ],
+            [
+              0.048,
+              0.012
+            ],
+            [
+              0.048,
+              -0.012
+            ],
+            [
+              0,
+              -0.012
+            ]
+          ],
+          "rot": [
+            90,
+            0,
+            0
+          ],
+          "at": [
+            0,
+            0.12,
+            0
+          ],
+          "mirror": true,
+          "paint": "web"
+        }
+      ]
+    },
+    "mg_belt": {
+      "source": "a 7.92 mm machine-gun belt (rounds about 80 mm long) hung over the left shoulder and across the chest to the right hip (bind-space path from the spine_03 head; mirror gives the other)",
+      "shapes": [
+        {
+          "strap": [
+            [
+              0.09,
+              -0.15,
+              -0.27
+            ],
+            [
+              0.14,
+              -0.06,
+              -0.1
+            ],
+            [
+              0.13,
+              0.05,
+              0.08
+            ],
+            [
+              0.05,
+              0.11,
+              0.22
+            ],
+            [
+              -0.06,
+              0.12,
+              0.2
+            ],
+            [
+              -0.15,
+              0.04,
+              0.02
+            ],
+            [
+              -0.13,
+              -0.12,
+              -0.25
+            ]
+          ],
+          "width": 0.07,
+          "thick": 0.012,
+          "mirror": true,
+          "colour": "#9C7E3A",
+          "spec": 0.35
         }
       ]
     }

@@ -53,6 +53,12 @@
       ]
     },
     {
+      "match": "^crew_hmg_(ger|ak)$",
+      "kit": [
+        "mg_belts"
+      ]
+    },
+    {
       "match": "^crew_|sniper|marksman",
       "kit": []
     },
@@ -60,6 +66,12 @@
       "match": "partisan",
       "kit": [],
       "cap": "cap"
+    },
+    {
+      "match": "^(paratrooper|pathfinder)_us$",
+      "kit": [
+        "musette"
+      ]
     },
     {
       "match": "",
@@ -330,13 +342,18 @@
     },
     "pathfinder_us": {
       "gear": [
-        "goggles_m1"
+        "goggles_m1",
+        "jump_knife",
+        "panel_roll"
       ],
-      "from": "pathfinders: goggles, apart from the paratroopers"
+      "from": "pathfinders: goggles, apart from the paratroopers; airborne: M3 knife tied to the leg; signal panel roll on the back"
     },
     "paratrooper_us": {
       "net": true,
-      "from": "airborne: netted helmet"
+      "from": "airborne: netted helmet; airborne: M3 knife tied to the leg",
+      "gear": [
+        "jump_knife"
+      ]
     },
     "assault_panzergrenadier_ak": {
       "gear": [

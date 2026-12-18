@@ -47,7 +47,7 @@ test('most-squads gear (docs/infantry-art-plan.md §8): every belt carries a can
   }
 });
 
-test('class gear (docs/infantry-art-plan.md §8): engineers carry tools on the back and no pack; stormtroopers stick grenades; assault engineers and Rangers the assault vest', () => {
+test('class gear (docs/infantry-art-plan.md §8): engineers carry tools on the back and no pack; stormtroopers stick grenades; assault engineers and Rangers the assault vest; US airborne the musette bag and leg knife, pathfinders the panel roll; German MG crews belts', () => {
   const parts = g => wardrobe.gear[g].map(p => p.part);
   for (const e of ['engineer_us', 'pioneer_ger', 'sapper_uk', 'panzerpioneer_ak']) {
     const kit = soldierFor(table, 'american', e).kit;
@@ -56,6 +56,11 @@ test('class gear (docs/infantry-art-plan.md §8): engineers carry tools on the b
   }
   for (const [sq, g] of [['stormtrooper_ger', 'stick_grenades'], ['assault_engineer_us', 'assault_vest'], ['ranger_us', 'assault_vest']])
     assert.ok(table.squads[sq].gear.includes(g) && wardrobe.gear[g], `${sq}: ${g}`);
+  for (const [sq, g] of [['paratrooper_us', 'jump_knife'], ['pathfinder_us', 'jump_knife'], ['pathfinder_us', 'panel_roll']])
+    assert.ok(table.squads[sq].gear.includes(g) && wardrobe.gear[g], `${sq}: ${g}`);
+  assert.deepEqual(soldierFor(table, 'american', 'paratrooper_us').kit, ['musette'], 'paratroopers: the musette bag, no pack');
+  for (const e of ['crew_hmg_ger', 'crew_hmg_ak']) assert.ok(soldierFor(table, 'german', e).kit.includes('mg_belts'), `${e}: MG belts`);
+  assert.ok(!soldierFor(table, 'american', 'crew_hmg_us').kit.includes('mg_belts'), 'US crews: no draped belts');
 });
 
 // Mark colours are WWII camouflage dyes (docs/squad-colour-plan.md §1; user 2026-12-05: no neon, no rainbow; 2026-12-06: no

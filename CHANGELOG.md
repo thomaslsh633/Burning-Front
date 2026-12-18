@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art phase C: airborne and MG crew gear (2026-12-17)
+- US paratroopers and pathfinders carry the M1936 field bag high on the back instead of the pack, and an M3 knife tied
+  to the right leg; pathfinders a signal panel roll on top of the bag.
+- German and Afrikakorps MG crews wear two machine-gun belts crossed over the chest.
+
 ## rewrite — Infantry art phase C: class gear, first batch (2026-12-17)
 - Engineers, pioneers and sappers carry a pick-mattock and a T-handle shovel crossed on the back instead of the pack.
 - Stormtroopers carry four Model 24 stick grenades behind the belt; assault engineers and Rangers wear the US assault
