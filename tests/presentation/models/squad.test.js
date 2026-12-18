@@ -185,6 +185,12 @@ test('squads: every entry names a squad, outfit and gear that exist; its men wea
   assert.ok(men('stormtrooper_ger').every(f => f.outfit === 'wh_splinter' && !f.net));
   assert.ok(men('sniper_ger').every(f => f.outfit === 'wh_splinter' && f.net));
   assert.ok(men('sturmpioneer_ger').every(f => f.kit.includes('goggles_m40')) && men('pioneer_ger').every(f => !f.kit.some(g => g.startsWith('goggles')) && f.outfit !== 'wh_splinter'));
+  for (const [id, s] of Object.entries(infantry.squads)) if (s.cap) assert.ok(outfits.headgear[s.cap], `${id}: ${s.cap}`);
+  const uk = sbps => squadFigures(createUnit({ id: 's1', team: 'red', sbps, pos: { q: 0, r: 0 } }, data), data.units, data.art, 'british');
+  assert.ok(uk('ssb_africa_uk').every(f => f.cap === 'beret' && f.capColour === '#3F5A3A' && !f.net), 'SSB: green beret, no net');
+  assert.ok(uk('polish_lancer_africa_uk').every(f => f.cap === 'beret' && f.capColour === '#2C2C2E'), 'Polish lancers: black beret');
+  assert.ok(uk('commando_africa_uk').every(f => f.cap === 'knit'), 'commandos: cap comforter');
+  assert.ok(men('grenadier_ger').every(f => !f.cap && !f.capColour), 'line squads keep the helmet');
 });
 
 test('squadFigures: with the local figures each man wears a body of his outfit\'s base and a face of its pool, mates differing, the same every draw', () => {

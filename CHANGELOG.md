@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Infantry art phase C: knit caps and berets (2026-12-18)
+- Scouts and the SSF wear wool knit caps, commandos the cap comforter; the commando LMG team and the Special Service
+  Brigade green berets, Polish lancers black berets. The SSF and SSB lose their helmet nets: the soft cap tells them apart.
+- A squad type can wear a cap of its own in its own colour (`data/art/infantry.json` `squads`: `cap`, `cap_colour`).
+
 ## rewrite — Infantry art phase C: airborne and MG crew gear (2026-12-17)
 - US paratroopers and pathfinders carry the M1936 field bag high on the back instead of the pack, and an M3 knife tied
   to the right leg; pathfinders a signal panel roll on top of the bag.

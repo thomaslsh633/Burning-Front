@@ -136,7 +136,7 @@
     },
     "squads": {
       "type": "object",
-      "description": "squad type (sbps id) → its own look: outfit (camouflage), gear added to every man, a helmet net",
+      "description": "squad type (sbps id) → its own look: outfit (camouflage), gear added to every man, a helmet net, a soft cap of its own and its colour",
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -151,6 +151,15 @@
           },
           "net": {
             "type": "boolean"
+          },
+          "cap": {
+            "type": "string",
+            "description": "a soft cap of outfits.json headgear worn instead of the helmet (knit cap, beret, shemagh)"
+          },
+          "cap_colour": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "description": "the cap's colour (berets: one shape, coloured per squad); default the outfit's paint.cap"
           },
           "from": {
             "type": "string"

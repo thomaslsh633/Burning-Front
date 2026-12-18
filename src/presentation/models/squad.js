@@ -9,11 +9,11 @@ const alive = m => m.hp > 0;
 
 /**
  * Member i's dress with his squad type's own look (data/art/infantry.json squads): its outfit, its gear added, a helmet
- * net; and, where this copy has the local figures (art.bases, art.faces: services/data LOCAL_FIGURES), his own body of
+ * net, its own soft cap (`cap`, in `cap_colour` when given: berets, knit caps); and, where this copy has the local figures (art.bases, art.faces: services/data LOCAL_FIGURES), his own body of
  * the outfit's base and face of its pool: squad mates step through them from an offset of the unit id, so they differ.
  */
 const dressOf = (art, unit, dress, i) => {
-  const s = art.infantry.squads?.[unit.sbps], d = s ? { ...dress, ...(s.outfit && { outfit: s.outfit }), kit: [...dress.kit, ...(s.gear ?? [])], ...(s.net && { net: true }) } : dress;
+  const s = art.infantry.squads?.[unit.sbps], d = s ? { ...dress, ...(s.outfit && { outfit: s.outfit }), kit: [...dress.kit, ...(s.gear ?? [])], ...(s.net && { net: true }), ...(s.cap && { cap: s.cap }), ...(s.cap_colour && { capColour: s.cap_colour }) } : dress;
   const o = art.wardrobe.outfits[d.outfit], bodies = art.bases?.[o?.base] ?? [], faces = art.faces?.[o?.faces] ?? [];
   const at = (list, salt) => list[(i + Math.floor(hash(unit.id, salt) * list.length)) % list.length];
   return bodies.length ? { ...d, body: at(bodies, 307), ...(faces.length && { face: at(faces, 409) }) } : d;

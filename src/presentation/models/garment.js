@@ -37,7 +37,7 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
  * { <garment>: [zone colour hex, …] }, drop?: { <garment>: [bone prefix, …] }, headgear?: { shape, colour } }, headgear:
  * { <shape>: headgearShell's shape + { bone, at, pitch, spec, noise } }, outfit.kit: gear every wearer carries (webbing)); look = data/art/body.json; man = manFor(…) or omitted; pose as in poseBones.
  * kit: gear ids of wardrobe.gear to carry (gear.js); cap: a headgear shape worn instead of the outfit's helmet, in the outfit's
- * paint.cap (soldierFor in infantry.js gives both); mark: the squad type's mark { light, deep, on: 'helmet' | 'band' }
+ * paint.cap (soldierFor in infantry.js gives both) or in capColour (a squad's own beret or knit cap); mark: the squad type's mark { light, deep, on: 'helmet' | 'band' }
  * (data/art/infantry.json marks and mark_palette): the whole helmet or cap, or the shape's `band` segments of it, and
  * every armband zone of the garments, each in the tone that contrasts more with what it covers (toneOn). A zone colour
  * '@id' prints pattern `id` of wardrobe.patterns (data/art/patterns.json) on that zone, fixed to the cloth in bind space;
@@ -46,7 +46,7 @@ const rot = (R, v) => [0, 1, 2].map(r => R[r * 3] * v[0] + R[r * 3 + 1] * v[1] +
  * ('#7A7350/twill', '@denison/smock'); fold scales how far the vertex shade S strays from 1. A figure with `webbing`
  * (a base body that models its own belt and pouches, tools/cod/) skips the outfit's kit and keeps the class kit. → Mesh
  */
-export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap, mark, net } = {}) {
+export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap, capColour, mark, net } = {}) {
   const outfit = wardrobe.outfits[id];
   if (!outfit) throw new Error(`no outfit ${id}`);
   const pattern = pid => { const p = wardrobe.patterns?.[pid]; if (!p) throw new Error(`outfit ${id}: no pattern ${pid}`); return p; };
@@ -84,7 +84,7 @@ export function dressedMesh(fig, look, wardrobe, id, { pose, man, kit = [], cap,
       else M.tri(v(a), v(b), v(c), nv(a), nv(b), nv(c), garment ? matOf(zone(a), false) : mat, col(a), col(b), col(c));
     }
   }
-  const hat = cap ? { shape: cap, colour: outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear;
+  const hat = cap ? { shape: cap, colour: capColour ?? outfit.paint?.cap ?? outfit.headgear?.colour } : outfit.headgear;
   if (hat) addHeadgear(M, fig, wardrobe, hat, G, k, mark, net && texOf(pattern('net')));
   for (const g of [...(fig.webbing ? [] : outfit.kit ?? []), ...kit]) addGear(M, fig, wardrobe, outfit, g, G, k);   // the outfit's own webbing, then the class kit
   return M;

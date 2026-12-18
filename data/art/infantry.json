@@ -27,7 +27,14 @@
       ]
     },
     {
-      "match": "observer|scout",
+      "match": "scout",
+      "kit": [
+        "binoculars"
+      ],
+      "cap": "knit"
+    },
+    {
+      "match": "observer",
       "kit": [
         "binoculars"
       ]
@@ -368,12 +375,12 @@
       "from": "DAK pioneers: dust goggles"
     },
     "ssf_commandos_us": {
-      "net": true,
-      "from": "SSF: netted helmet, apart from the Rangers"
+      "from": "SSF: netted helmet, apart from the Rangers; SSF: wool watch cap",
+      "cap": "knit"
     },
     "stealth_ssf_commandos_torch": {
-      "net": true,
-      "from": "SSF: netted helmet, apart from the Rangers"
+      "from": "SSF: netted helmet, apart from the Rangers; SSF: wool watch cap",
+      "cap": "knit"
     },
     "sniper_us": {
       "net": true,
@@ -388,8 +395,9 @@
       "from": "recon: netted helmet"
     },
     "ssb_africa_uk": {
-      "net": true,
-      "from": "Special Service Brigade: netted helmet, apart from the commandos"
+      "from": "Special Service Brigade: netted helmet, apart from the commandos; Special Service Brigade: green beret",
+      "cap": "beret",
+      "cap_colour": "#3F5A3A"
     },
     "fallschirmjagers_ger": {
       "outfit": "wh_fj_splinter",
@@ -419,17 +427,26 @@
     },
     "commando_africa_uk": {
       "outfit": "uk_denison",
-      "from": "commandos: Denison smock"
+      "from": "commandos: Denison smock; commandos: cap comforter",
+      "cap": "knit",
+      "cap_colour": "#6A5E46"
     },
     "commando_lmg_africa_uk": {
       "outfit": "uk_denison",
-      "from": "commandos: Denison smock"
+      "from": "commandos: Denison smock; commando LMG team: green beret",
+      "cap": "beret",
+      "cap_colour": "#3F5A3A"
     },
     "ranger_us": {
       "from": "Rangers: assault vest",
       "gear": [
         "assault_vest"
       ]
+    },
+    "polish_lancer_africa_uk": {
+      "from": "Polish lancers: black beret",
+      "cap": "beret",
+      "cap_colour": "#2C2C2E"
     }
   },
   "colour_codes": {

@@ -113,7 +113,9 @@ In the game (D7-2k, `data/art/infantry.json` `squads`):
 - **Goggles on the helmet** (`goggles_m1`, `goggles_m40`: rubber cups, metal bezels, domed glass, a nose bridge, strap
   tabs and a strap round the helmet): Sturmpioneers, US assault engineers, pathfinders, DAK assault panzergrenadiers
   and panzerpioneers.
-- **Helmet netting:** paratroopers, SSF ×2, snipers ×4, SSB.
+- **Helmet netting:** paratroopers, snipers ×4.
+- **Soft caps of their own** (`squads` `cap`, `cap_colour`; 2026-12-18): SSF ×2 wool watch caps, scouts knit caps,
+  commandos cap comforters, the commando LMG team and SSB green berets, Polish lancers black berets (character-design §4).
 - **Camouflage smocks printed from pattern images** (`data/art/patterns.json`):
 
   | Pattern | Source | Squads |

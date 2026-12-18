@@ -121,7 +121,8 @@ test('mark_palette: every two tones stand 15 ΔE apart; each mark stands ≥ 30 
     for (const { entity } of sq.members ?? []) {
       const s = soldierFor(table, f, entity);
       if (!s) continue;
-      const o = wardrobe.outfits[table.squads?.[id]?.outfit ?? s.outfit], under = s.cap ? o.paint?.cap ?? o.headgear?.colour : o.headgear?.colour;
+      const q = table.squads?.[id], o = wardrobe.outfits[q?.outfit ?? s.outfit], cap = q?.cap ?? s.cap;
+      const under = cap ? q?.cap_colour ?? o.paint?.cap ?? o.headgear?.colour : o.headgear?.colour;   // a squad's own beret or knit cap
       if (!under) continue;
       worn++;
       assert.ok(dE(toneOn(table.mark_palette[m.tone], under), under) >= 30, `${id}: ${m.tone} on ${under}`);
