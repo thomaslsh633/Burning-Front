@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Ground patches, craters and tyre tracks (2026-12-18)
+- The painted ground gets soft patches of the neighbouring ground (sand, hardpan, scrub in North Africa; grass and
+  fields in Italy) that hide the hex grid, round craters with a light rim on crater hexes, and faint vehicle tracks
+  over open land. Same map, same marks; they change nothing in play.
+
 ## rewrite — Roads and trenches on the painted ground (2026-12-18)
 - Roads, town streets and trenches run as smooth curves through the hexes, meeting their neighbours at the middle of
   each shared edge: straight, bending, joining at junctions, ending at the hex centre, running off the map edge and over

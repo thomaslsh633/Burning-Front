@@ -309,6 +309,8 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   perturbed and blended borders, macro tint, terraces with dark cliff faces, the grid a 10 % overlay. Still to come:
   material variants inside a ground, perturbed cliff lips, light per turn, props (T4–T6). Roads, streets and trenches (T2) follow
   §11.2 (edge midpoints, widths, one curve per hex); shallow water is a ground region with a perturbed bank, not a 30 % stream.
+  Decals (T3): soft patches of a neighbouring ground (the theatre's `decals` in `data/art/terrain.json`), craters with a
+  light rim, faint tyre tracks; none has a light side, so they read the same at every turn. Scorch comes with T7.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

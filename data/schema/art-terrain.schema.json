@@ -16,6 +16,17 @@
         "properties": {
           "key_light": { "$ref": "#/$defs/Colour" },
           "shadow_tint": { "$ref": "#/$defs/Colour" },
+          "decals": {
+            "type": "object",
+            "required": ["patch_density", "patch_alpha", "patch_looks", "tracks_per_100_hexes"],
+            "additionalProperties": false,
+            "properties": {
+              "patch_density": { "type": "number", "minimum": 0, "maximum": 0.5 },
+              "patch_alpha": { "type": "number", "minimum": 0, "maximum": 0.5 },
+              "patch_looks": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "tracks_per_100_hexes": { "type": "number", "minimum": 0, "maximum": 10 }
+            }
+          },
           "looks": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Look" } }
         }
       }

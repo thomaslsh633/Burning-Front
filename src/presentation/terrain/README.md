@@ -23,6 +23,11 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
   link of every triangle (a branch keeps its straightest link); `drawFeatures(g, networks, image, rgb)` draws them into
   the ground image (berms, surface, ruts; a trench's spoil, cut and bottom), each layer one stroke; `midpoint(h, d)`
+- `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb })` → { patches, craters, tracks } (decals.js, T3): patches of a
+  neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex, tyre tracks over open
+  land through the edge midpoints, all seeded by the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches
+  and craters per pixel (no light side); `drawTracks(g, tracks, image)`; `trackLine(path)`; `hash01(c, r, salt, seed)`
+- `valueNoise(seed)` → (x, y) → [-1, 1] (noise.js), shared by the ground and the decals
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

@@ -6,6 +6,8 @@
 import { neighbour } from '../../logic/hex/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
+import { decalsOf, decalPainter, drawTracks } from './decals.js';
+import { valueNoise } from './noise.js';
 
 const ROOT3 = Math.sqrt(3), APOTHEM = ROOT3 / 2;
 const WARP = 0.2, BAND = 0.15, MACRO = 0.06, DETAIL = 0.025;
@@ -19,17 +21,6 @@ export const rgbCss = ([r, g, b], a = 1) => `rgba(${Math.round(r)},${Math.round(
 export function lookOf(art, theatre, id) {
   const look = art.theatres[theatre ?? art.default_theatre]?.looks[id];
   return look && look.class !== 'none' ? look : null;
-}
-
-/** Seeded smooth value noise in [-1, 1]. */
-export function valueNoise(seed) {
-  const hash = (i, j) => { let h = (i * 374761393 + j * 668265263 + seed * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 2147483647.5 - 1; };
-  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
-  return (x, y) => {
-    const i = Math.floor(x), j = Math.floor(y), fx = fade(x - i), fy = fade(y - j);
-    const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
-    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
-  };
 }
 
 /** World point in hex radii (hex (c, r) centred at √3(c + (r & 1)/2), 1.5r) → the odd-r hex that contains it. */
@@ -71,7 +62,7 @@ export function groundField({ cols, rows, colourAt, seed = 1 }) {
  * art: data/art/terrain.json; makeCanvas(w, h) → canvas. → {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
  *   lookAt(state, data, id) → look | null, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
- *   the commonest ground around it), faceOf(state, data, h) }. The image carries the linear features (features.js, T2).
+ *   the commonest ground around it), faceOf(state, data, h) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
   let cache = null;
@@ -99,16 +90,20 @@ export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
       if (cache?.m === m) return cache.image;
       const rules = data.rules.terrain, rgb = {};
       const colourAt = (c, r) => (rgb[`${c},${r}`] ??= rgbOf(m, groundIdOf(m, rules, { c, r })));
-      const field = groundField({ cols: m.cols, rows: m.rows, colourAt, seed: [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff });
+      const seed = [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff, field = groundField({ cols: m.cols, rows: m.rows, colourAt, seed });
+      const lookIn = id => lookOf(art, theatreOf(m), id), groundOf = key => m.hexes[key]?.ground ?? rules.default_ground;
+      const landAt = key => { const [c, r] = key.split(',').map(Number); return c >= 0 && r >= 0 && c < m.cols && r < m.rows && rules.ground[groundOf(key)]?.cover !== 'water'; };
+      const decals = decalsOf(m, { groundOf, lookAt: lookIn, landAt, decals: art.theatres[theatreOf(m)].decals, seed, rgb: hexRgb }), paint = decalPainter(decals, seed);
       const u0 = -2, v0 = -2, k = pxPerRadius;
       const W = Math.ceil((ROOT3 * (m.cols + 0.5) + 4) * k), H = Math.ceil((1.5 * (m.rows - 1) + 6) * k);
       const canvas = makeCanvas(W, H), g = canvas.getContext('2d'), img = g.createImageData(W, H), px = img.data;
       for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-        const [r, gg, b] = field(u0 + (i + 0.5) / k, v0 + (j + 0.5) / k), o = 4 * (j * W + i);
+        const u = u0 + (i + 0.5) / k, v = v0 + (j + 0.5) / k, [r, gg, b] = paint(u, v, field(u, v)), o = 4 * (j * W + i);
         px[o] = r; px[o + 1] = gg; px[o + 2] = b; px[o + 3] = 255;
       }
       g.putImageData(img, 0, 0);
-      drawFeatures(g, featureNetworks(m, rules, id => lookOf(art, theatreOf(m), id)), { k, u0, v0 }, hexRgb);
+      drawTracks(g, decals.tracks, { k, u0, v0 });
+      drawFeatures(g, featureNetworks(m, rules, lookIn), { k, u0, v0 }, hexRgb);
       cache = { m, image: { canvas, k, u0, v0 } };
       return cache.image;
     },

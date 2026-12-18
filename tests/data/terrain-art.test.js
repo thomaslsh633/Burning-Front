@@ -35,6 +35,11 @@ test('every theatre covers every rules terrain id with a class that fits its gro
   }
 });
 
+test('decal patches take colours of looks their theatre has', () => {
+  for (const [theatre, { decals, looks }] of Object.entries(art.theatres))
+    for (const id of decals?.patch_looks ?? []) assert.ok(looks[id]?.colour && looks[id].class !== 'none', `${theatre} patch look ${id}`);
+});
+
 test('2D ground and features stay in the T1 band (L* 30-65, chroma <= 25)', () => {
   for (const [theatre, { looks }] of Object.entries(art.theatres))
     for (const [id, look] of Object.entries(looks)) {

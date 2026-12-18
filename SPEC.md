@@ -388,7 +388,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   one finger (or a mouse) dragging pans the board, and a drag is no tap; in the turn stage a drag aims instead (2026-11-28; 2026-12-11 mouse too).
 - Terrain (2026-12-18): the ground is painted as continuous land in each map theatre's looks (`data/art/terrain.json`;
   North Africa when a map names no theatre), not as tiles; roads, streets and trenches run as smooth lines through the hex
-  edges; the hex grid is a faint overlay (docs/terrain-asset-plan.md).
+  edges; soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
+  overlay (docs/terrain-asset-plan.md).
 - Squad soldiers are drawn 1.5× life size (`data/art/infantry.json` figure_scale) in their formation spots so they read on
   a phone; team-weapon crews and vehicles stay true to scale (2026-12-11, user).
 
