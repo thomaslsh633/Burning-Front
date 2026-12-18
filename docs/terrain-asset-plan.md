@@ -1,6 +1,6 @@
 # Terrain and map-object assets: rules and plan (2026-12-18)
 
-Status: **proposed** — needs the user's approval before any asset work. Scope: the ground, linear features, map objects,
+Status: **approved** 2026-12-18 (decisions in §6, legacy reuse in §7); T0 done. Scope: the ground, linear features, map objects,
 lines, structures and their destroyed states for Campaign 1 (North Africa) first, Italy second (release scope, SPEC §10).
 It refines `docs/art-direction.md` §2.3, §5 and §11; where they differ, §11's geometry rules stand (see §1).
 
@@ -75,8 +75,8 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | ground `field` | G + D | irrigated plot (oasis edge) with row stripes | wheat / vine rows #9B7E5E |
 | ground `road` | F | graded track #C2AE86, two ruts; Via Balbia asphalt strip on coast maps | white road #B3A68D |
 | ground `cobblestone` | F | town street (Tobruk, Bardia) | village street |
-| ground `shallow_water` | F | wadi pool / salt pan edge | stream, ford |
-| ground `deep_water` | G + F | sea (harbour, coast) with perturbed bank | river |
+| ground `shallow_water` | G | wadi pool / salt pan edge | stream, ford |
+| ground `deep_water` | G | sea (harbour, coast) with perturbed bank | river |
 | ground `snow`, `ice` | — | out of release scope | — |
 | object `crater` | D (+ low P rim) | shell crater, 3 sizes | same |
 | object `trench` | F + L | dug-in trench with sandbag lip | same |
@@ -114,7 +114,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 
 | Step | Work | Output | Gate |
 | --- | --- | --- | --- |
-| **T0 Rules and data form** | this document; `data/art/terrain.json` with its schema (theatre → id → class, material, model, variants, instances); the new `src/presentation/terrain/` folder README | data file passes `npm run check` | approval of this plan |
+| **T0 Rules and data form** (done 2026-12-18) | this document; `data/art/terrain.json` with its schema (theatre → id → class, colour, width, models, variants, instances, source); the new `src/presentation/terrain/` folder README; `tests/data/terrain-art.test.js` (every id covered per theatre, class fits the rules group, T1 band, maps use only ids their theatre has) | data file passes `npm run check` | approval of this plan |
 | **T1 Ground painter** | replace the grey per-hex fill: merged world-space regions per ground, procedural North Africa materials (sand, hardpan, track, scrub), macro noise tint, perturbed biome borders, terraces with earth cliff faces, grid as an overlay (≤ 15 %) | `test32` and a desert test map at 6 yaws × 3 zooms | seam test (art-direction §11.5): no seam line, no gap, honeycomb invisible with the grid off |
 | **T2 Linear features** | roads / tracks (edge midpoints, widths), wadi water and sea banks, trench cuts | a road / water test map | junctions, bends, dead ends all read; no direction cue |
 | **T3 Decals** | sand / hardpan / scrub patches spanning 1–3 hexes, craters (3 sizes), tyre tracks, scorch | preview sheet | ground still T1; patches hide the grid |
@@ -126,12 +126,60 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 
 Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rocks, scrub, dunes, sangars, wire).
 
-## 6. Open questions for the user
+## 6. Decisions (2026-12-18, user approved the plan)
 
-1. **Per-hex tiles or world-space painting?** This plan keeps art-direction §11 (world-space painting, no per-hex
-   sprites) because the map turns in 60° steps. Burning Bridges-style per-hex tiles would need a fixed camera (no map
-   rotation), which changes SPEC §9.
-2. **Procedural textures only, or CC0 textures too?** Procedural keeps everything in code and in the repository;
-   CC0 textures look richer but live in `assets/` (on the user's computer) with licences.
-3. **New terrain ids for North Africa** (escarpment edge, wadi, minefield marker, palm grove as its own forest kind):
-   rules changes in `data/rules/terrain.json` and SPEC, or art-only variants of the existing ids?
+1. **World-space painting** (art-direction §11) is kept; no per-hex tile sprites, the map keeps turning.
+2. **Procedural textures only** for now (everything in code and in the repository); CC0 textures only if a step's art
+   check shows procedural cannot reach the look, asked then.
+3. **No new terrain ids**: escarpment, wadi, palm grove and the like are art variants of the existing ids
+   (`data/art/terrain.json` `look`); a rules change comes only with a mission that needs one.
+
+## 7. Legacy (v214) 3D map models to reuse (user 2026-12-18)
+
+v214 already built ~45 map objects as code meshes on its software baker (`TankBaker.Mesh`: box, lathe, materials), at
+true scale (1 hex = 7 m), mostly for the Faymonville map (an Italian-front-style village). `src/presentation/models/bake.js`
+is that baker ported (vertices equal v214's), so these builders port **unchanged**, as the vehicles and team weapons did
+(docs/vehicle-model-plan.md reuse plan): same vertices, no v214 wrappers or map placement code, palette taken from the
+theatre (`data/art/terrain.json`) where the builder hard-codes colours. Their placement code (Faymonville reference
+coordinates) is not reused; placement is §2 rule 5.
+
+**Port unchanged** (geometry kept; theatre palette):
+
+| v214 builder (file) | Becomes (rules id → asset) | Theatre | Step |
+| --- | --- | --- | --- |
+| `cottage`, `shed` (`0710` v146) | `house_small` | Italy | T8 |
+| `farm`, `farm2`, `barn`, `mill`, `boathouse` (`0710`) | `house` | Italy | T8 |
+| `town`, `villa` (`0710`) | `house_large` | Italy | T8 |
+| `damaged()` / `ruin()` stages for any house built on its `DIMS` (`0710`) | the damaged and ruined states of every house (§4), also the new desert houses | both | T6 |
+| `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at gaps) | Italy | T8 |
+| stone arch `bridge` (`0640` v138) | structure `bridge` (Italy); the one-arch cut of it for the wadi bridge | both | T6 |
+| `jetty` (`0640`) | harbour / river decor beside `deep_water` | both | T6 |
+| `cypress`, `cypress2`, `tree`, `orchard`, `vineyard` (`0710`), `oak`, `tuft` (`0780` v153), `pines` (`0770` v152) | `forest_light` / `forest` / `forest_dense` clusters, `field` vine rows, grass tufts | Italy | T8 |
+| `lamp`, `cart`, `pile`, `pots` (`0710`), `hay`, `log` (`0770`) | `debris` and decor | Italy | T8 |
+| Wehrmacht `hq`, `barracks`, `support_center`, `motor_pool`, `air_coy`, `tank_depot`, `outpost`, `doc_inf`, `doc_mech`, `doc_air` (`0590` v133) | Wehrmacht `hq`, `production`, `production_heavy` | Italy | T6 |
+| US `hq`, `barracks`, `support_center` (Quonset), `motor_pool`, `tank_depot`, `outpost`, `doc_*` (`0590`) | US Forces `hq`, `production`, `production_heavy` | Italy | T6 |
+| victory-point mast `vp`, resource-point pole `res` (`0800` v155) | capture point markers (both kinds) | both | T6 |
+
+**Port and adapt** (geometry kept, a desert variant on it):
+
+| v214 builder | Desert asset | Step |
+| --- | --- | --- |
+| `boulder` (`0770`) | `rock` limestone outcrop (repainted; bigger, flatter blocks for escarpment rock) | T4 |
+| `tuft`, `reeds` (`0770`, `0780`) | dry grass tufts on `plains`; reeds at oasis `shallow_water` | T4 |
+| hedgehogs from the `vp` mast (`0800`) | `tank_trap` steel hedgehogs on their own | T4 |
+| `bags`, `crate`, `drum`, `tyre` helpers (`0590`) | `sandbag_row` segment; `debris` fuel drums, crates, tyres | T4, T5 |
+| `net`, `tent`, `tower` helpers (`0590`) | camouflage nets, Afrikakorps / British tent HQ and depots, watchtower | T6 |
+| `low_wall` (`0710`) | **sangar** (`stone_wall` in North Africa): uncoursed dry stone, no coping, desert stone | T5 |
+
+**Not reused**: `lilac`, `lavender`, `flowerbed`, `planter` (garden decor no map needs); v214's 2D canvas drawings of
+trees, rocks, craters and houses (`0440` v99: replaced by the 3D props and the decals); hedges and fences (v214 drew
+them as 2D strokes: new meshes in T5 / T8). v214's 2D ground painter (`0440` v99: domain-warped borders, relief
+shading) and continuous roads (`0750` v151: Chaikin-smoothed polylines) are the **logic reference** for T1 and T2,
+re-written in `src/presentation/terrain/`, not copied.
+
+**New** (no v214 model): palms, acacia, camel thorn / saltbush, dunes, flat-roofed desert houses and a mosque, a church
+(Italy), concertina wire, palm-frond fence, hedge, Afrikakorps and British faction buildings, the Bailey bridge.
+
+Code home: `src/presentation/models/` next to the vehicles: `structures.js` (houses, bridge, jetty, masts, faction
+buildings), `props.js` (trees, rocks, tufts, debris), `lines.js` (wall, sandbag, wire, fence segments); each builder
+keyed by the model id `data/art/terrain.json` names.

@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Terrain art rules and data form (2026-12-18)
+- Plan for map art (`docs/terrain-asset-plan.md`): ground painted as continuous regions (the map keeps turning), roads
+  and water drawn from the hex edges, flat decals, 3D code-mesh props, lines and structures with damaged and ruined
+  states; ~45 v214 map models (Italian village houses, trees, walls, stone bridge, masts, Wehrmacht and US buildings)
+  chosen to port unchanged or adapt for the desert. Burning Bridges' map art studied for structure only.
+- Every terrain id has a look per theatre in `data/art/terrain.json` (North Africa, Italy), checked for coverage, the
+  ground value band and the maps' use. Map preview tool: `node tools/maps/preview.js <map>`.
+
 ## rewrite — Delayed barrages (2026-12-18)
 - Mortar, light gun, self-propelled and heavy howitzer barrages land at the start of the firing side's next turn, on an
   area both sides see (red hatched hexes); the shells land even if the gun is destroyed or moves meanwhile. Rocket

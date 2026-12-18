@@ -58,7 +58,8 @@ Rules:
 
 ### 2.3 Theatre palettes
 
-Each theatre has one light setup (key colour, shadow tint) and a ground family. Hex values are starting swatches.
+Each theatre has one light setup (key colour, shadow tint) and a ground family. Hex values are starting swatches. The values in use are in `data/art/terrain.json` (2026-12-18): North Africa sand and track, Italy grass and road
+were moved into the T1 band (sand #B39A72, track #AD9B77, grass #888B60, road #A69B84; checked by `tests/data/terrain-art.test.js`).
 
 | Theatre | Mood | Key light | Shadow tint | Ground (T1) | Cover / props (T2) |
 | --- | --- | --- | --- | --- | --- |

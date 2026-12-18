@@ -1,0 +1,44 @@
+{
+  "about": "data/art/terrain.json: how each terrain id looks per theatre (docs/terrain-asset-plan.md). Coverage of every rules id, class per rules group and the T1 value band are checked by tests/data/terrain-art.test.js.",
+  "type": "object",
+  "required": ["about", "default_theatre", "theatres"],
+  "additionalProperties": false,
+  "properties": {
+    "about": { "type": "string" },
+    "default_theatre": { "type": "string", "vocab": "theatre" },
+    "theatres": {
+      "type": "object",
+      "propertyVocab": "theatre",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["key_light", "shadow_tint", "looks"],
+        "additionalProperties": false,
+        "properties": {
+          "key_light": { "$ref": "#/$defs/Colour" },
+          "shadow_tint": { "$ref": "#/$defs/Colour" },
+          "looks": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Look" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Colour": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+    "ModelIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" } },
+    "Look": {
+      "type": "object",
+      "required": ["class", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "class": { "enum": ["ground", "feature", "decal", "prop", "line", "structure", "none"] },
+        "colour": { "$ref": "#/$defs/Colour" },
+        "width": { "type": "number", "minimum": 0.05, "maximum": 0.6, "description": "feature width as a fraction of the hex across (art-direction §11.2)" },
+        "variants": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "models": { "$ref": "#/$defs/ModelIds" },
+        "by_faction": { "type": "object", "propertyVocab": "faction", "additionalProperties": { "$ref": "#/$defs/ModelIds" } },
+        "per_hex": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 8 } },
+        "note": { "type": "string" },
+        "source": { "type": "string", "pattern": "^(new|v214 .+)$" }
+      }
+    }
+  }
+}

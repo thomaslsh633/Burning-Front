@@ -36,6 +36,7 @@
     "data/art/infantry.json": "infantry.schema.json",
     "data/art/poses.json": "poses.schema.json",
     "data/art/small-arms.json": "small-arms.schema.json",
-    "data/art/patterns.json": "patterns.schema.json"
+    "data/art/patterns.json": "patterns.schema.json",
+    "data/art/terrain.json": "art-terrain.schema.json"
   }
 }

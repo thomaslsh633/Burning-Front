@@ -47,7 +47,7 @@ every rule runs in a Node test with plain objects.
 | Game rules | `logic/hex` … `logic/victory`, one folder per rule area; `logic/commands` routes each command to its owner | 2 |
 | Unit states | six FSM axes on every unit, generic helper `logic/fsm`; each axis owned by one system (`docs/unit-state.md` §7) | 2 |
 | State management | `logic/state` (GameState shape, selectors), `logic/store` (current state, dispatch, undo, subscribe); UI-only state is `UiState` in `presentation/controller` | 2 / 1 |
-| UI | `presentation/ui` (HUD, menus, screens), `presentation/render` (canvas) | 1 |
+| UI | `presentation/ui` (HUD, menus, screens), `presentation/render` (canvas), `presentation/terrain` (ground painter, props placement) | 1 |
 | Animation | `presentation/animation` (event player, ViewModel) | 1 |
 | Sound | `presentation/audio` (event → cue), files loaded by `services/assets` | 1 / 3 |
 | Save / load | `services/save` (schema, version, migrate), `services/storage` (localStorage) | 3 |
@@ -148,7 +148,7 @@ in `logic/turn` alone, so an AP model can replace it later without touching othe
 ```text
 src/
   app/
-  presentation/  input  controller  render  models  animation  ui  audio  greybox (art-free debug view, stage G)
+  presentation/  input  controller  render  terrain  models  animation  ui  audio  greybox (art-free debug view, stage G)
   logic/         state  store  commands  events  fsm  hex  terrain  movement  vision  combat  crew
                  status  lifecycle  capture  economy  build  skills  transport  turn  victory  mission  ai
   services/      data  assets  save  storage  rng  clock  i18n
