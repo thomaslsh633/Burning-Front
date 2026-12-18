@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Painted ground (2026-12-18)
+- The map ground is painted as continuous land in the theatre's colours (sand, hardpan, sea, wadi water, fields) with
+  soft, irregular borders and a slow tint over the whole map, instead of grey hexes; it stays seamless at every turn and
+  zoom. Raised ground shows as terraces with dark cliff faces; the hex grid is a faint overlay.
+- Forests, rocks, scrub and the like are soft round marks and buildings flat footprints until their models come.
+
 ## rewrite — Terrain art rules and data form (2026-12-18)
 - Plan for map art (`docs/terrain-asset-plan.md`): ground painted as continuous regions (the map keeps turning), roads
   and water drawn from the hex edges, flat decals, 3D code-mesh props, lines and structures with damaged and ruined

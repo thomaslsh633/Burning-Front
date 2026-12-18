@@ -305,8 +305,9 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
 - Units are discs today: squads become one figure per member and vehicles true-scale models with the first art (D7).
   D7-1 (2026-12-03): the bake rig and the first models (M4A1 Sherman, Panzer IV H) are in; models live in one file,
   `data/art/models.json` (sizes, source, squads; paints per faction), not one file per model.
-- The terrain cache fills each hex flat and strokes a dark outline per hex: it moves to world-space painting with the grid
-  as an overlay (§11) before the first terrain art.
+- Terrain (2026-12-18, docs/terrain-asset-plan.md T1): the ground is painted in world space (`presentation/terrain`),
+  perturbed and blended borders, macro tint, terraces with dark cliff faces, the grid a 10 % overlay. Still to come:
+  material variants inside a ground, perturbed cliff lips, light per turn, roads and water features (T2), props (T4–T6).
 
 ## 11. Seamless hex terrain (2026-11-28)
 

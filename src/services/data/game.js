@@ -7,7 +7,7 @@ export const BALANCE_FILES = ['scale', 'indirect', 'ammo', 'movement', 'vision',
 export const RULE_FILES = ['vocab', 'roster', 'weapon-flags', 'status-flags', 'terrain', 'production', 'conversions', 'research', 'doctrines'];
 
 /** Art files: vehicle models, the figure and its body, clothes, poses, small arms and who wears what (presentation/models). */
-const ART_FILES = ['models', 'figure/male', 'body', 'outfits', 'patterns', 'poses', 'small-arms', 'infantry'].map(n => `data/art/${n}.json`);
+const ART_FILES = ['models', 'figure/male', 'body', 'outfits', 'patterns', 'poses', 'small-arms', 'infantry', 'terrain'].map(n => `data/art/${n}.json`);
 
 /** Paths (relative to the repo root) of every file the game reads, besides the compiled maps. */
 export const gameFiles = () => ['data/generated/units.json', 'data/generated/power.json', ...ART_FILES, ...BALANCE_FILES.map(n => `data/balance/${n}.json`), ...RULE_FILES.map(n => `data/rules/${n}.json`)];
@@ -26,5 +26,5 @@ export const LOCAL_FIGURES = 'data/art/local';
  */
 export function assembleGameData(files, maps, missions = {}, local = {}) {
   const pick = (dir, names) => Object.fromEntries(names.map(n => [n.replace('-', '_'), files[`data/${dir}/${n}.json`]]));
-  return { units: indexUnits(files['data/generated/units.json']).units, power: files['data/generated/power.json'].squads, art: { ...files['data/art/models.json'], figure: files['data/art/figure/male.json'], figures: local.figures ?? {}, bases: local.bases ?? {}, faces: local.faces ?? {}, look: files['data/art/body.json'], wardrobe: { ...files['data/art/outfits.json'], patterns: files['data/art/patterns.json'].patterns, fit_girth: files['data/art/figure/male.json'].girth }, poses: files['data/art/poses.json'], arms: files['data/art/small-arms.json'], infantry: files['data/art/infantry.json'] }, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
+  return { units: indexUnits(files['data/generated/units.json']).units, power: files['data/generated/power.json'].squads, art: { ...files['data/art/models.json'], figure: files['data/art/figure/male.json'], figures: local.figures ?? {}, bases: local.bases ?? {}, faces: local.faces ?? {}, look: files['data/art/body.json'], wardrobe: { ...files['data/art/outfits.json'], patterns: files['data/art/patterns.json'].patterns, fit_girth: files['data/art/figure/male.json'].girth }, poses: files['data/art/poses.json'], arms: files['data/art/small-arms.json'], infantry: files['data/art/infantry.json'], terrain: files['data/art/terrain.json'] }, balance: pick('balance', BALANCE_FILES), rules: pick('rules', RULE_FILES), maps, missions };
 }

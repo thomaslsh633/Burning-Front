@@ -26,9 +26,10 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * terrain is drawn every frame. bannerPx: the banners' size in px, the same at every zoom. cull() → { x, y, w, h } | null:
  * the part of the canvas on screen; terrain outside it is skipped (the board passes it while the camera glides).
  * models: presentation/models createModels(); a unit whose squad has a model is drawn as it (D7-1; infantry squads as their soldiers, D7-2h), others as a disc.
+ * ground: presentation/terrain createGround(); with it the ground is the painted world image (T1), else grey steps by cover.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null };
@@ -54,11 +55,56 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     for (const k of keys) { const h = fromKey(k); corners(h, size, elevAt(h)).forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y)); ctx.closePath(); }
     ctx.fill();
   }
-  /** Terrain pass: every hex back to front, raised faces first. fog: a Set of fogged keys tinted into the top colour (the
-   *  same blend as the fog layer) when there is no fog layer. */
-  function drawTerrain(ctx, state, data, hexes, depth, fog = null) {
+  /** The painted ground (presentation/terrain) through the view: the world image drawn at elevation 0, then each raised
+   *  hex back to front: its cliff faces and its top clipped from the same image lifted (1 px bleed, art-direction §11.1).
+   *  Objects and structures are flat stand-in marks in their look's colour until their props exist (T4–T6). */
+  function drawGround(ctx, state, data, hexes, depth) {
+    const img = ground.imageFor(state, data), s = size / img.k, m = mapOf(state, data);
+    const paint = elev => {
+      const o = project(img.u0 * size, img.v0 * size, elev);
+      ctx.save(); ctx.transform(cy * s, sy * squash * s, -sy * s, cy * squash * s, o.x, o.y); ctx.imageSmoothingEnabled = true; ctx.drawImage(img.canvas, 0, 0); ctx.restore();
+    };
+    const mark = (h, t) => {   // shortcut: flat marks stand in for props and buildings, until T4–T6 draw their models
+      const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
+      const colour = t.featureKind === 'wreck' ? '#4E4A44' : id && ground.lookAt(state, data, id)?.colour;
+      if (!colour) return;
+      if (t.featureKind === 'structure') hexPath(ctx, h, size * 0.86, t.elev);   // a building: its footprint; anything else a soft round clump
+      else {   // jittered and sized by the hex key, so a forest is no dot lattice
+        const j = k => (((h.c * 92821 + h.r * 68917 + k * 7919) % 1009) + 1009) % 1009 / 1009, w = world(h), p = project(w.x + (j(1) - 0.5) * 0.4 * size, w.y + (j(2) - 0.5) * 0.4 * size, t.elev), rad = size * (0.45 + 0.2 * j(3));
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, rad, rad * squash, 0, 0, 2 * Math.PI);
+      }
+      ctx.fillStyle = colour; ctx.globalAlpha = t.featureKind === 'structure' ? 0.85 : 0.5; ctx.fill(); ctx.globalAlpha = 1;
+      if (t.featureKind === 'object' && t.feature.group === 'defensive') {   // tank traps: a dark cross
+        const p = corners(h, size * 0.45, t.elev);
+        ctx.strokeStyle = '#3A3631'; ctx.lineWidth = Math.max(2, size * 0.12);
+        ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); ctx.lineTo(p[3].x, p[3].y); ctx.moveTo(p[1].x, p[1].y); ctx.lineTo(p[4].x, p[4].y); ctx.stroke();
+      }
+    };
+    const GRID = `rgba(20,22,26,${(0.1 * Math.min(1, size / 22)).toFixed(3)})`;   // the grid overlay, faint while planning (art-direction §11.1: ≤ 15 %), fainter zoomed out
+    paint(0);
+    const flat = [], raised = [];
+    for (const h of hexes) { const t = hexAt(state, data, h); (t.elev > 0 ? raised : flat).push([h, t]); }
+    ctx.beginPath();
+    for (const [h] of flat) corners(h).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1; ctx.stroke();
+    for (const [h, t] of flat) mark(h, t);
+    for (const [h, t] of raised.sort((a, b) => depth(a[0]) - depth(b[0]))) {
+      const top = corners(h, size, t.elev), base = corners(h, size, 0), [fr, fg, fb] = ground.faceOf(state, data, h);
+      ctx.fillStyle = `rgb(${fr},${fg},${fb})`;
+      for (let i = 0; i < 6; i++) {
+        const j = (i + 1) % 6;
+        ctx.beginPath(); ctx.moveTo(top[i].x, top[i].y); ctx.lineTo(top[j].x, top[j].y); ctx.lineTo(base[j].x, base[j].y); ctx.lineTo(base[i].x, base[i].y); ctx.closePath(); ctx.fill();
+      }
+      ctx.save(); hexPath(ctx, h, size + 1, t.elev); ctx.clip(); paint(t.elev); ctx.restore();
+      hexPath(ctx, h, size, t.elev); ctx.strokeStyle = GRID; ctx.stroke();
+      mark(h, t);
+    }
+  }
+  /** Terrain pass: every hex back to front, raised faces first (the painted ground when there is one, else grey steps). */
+  function drawTerrain(ctx, state, data, hexes, depth) {
     const box = cull?.(), m = 2 * size, seen = h => { const p = centre(h); return p.x > box.x - m && p.x < box.x + box.w + m && p.y > box.y - m && p.y < box.y + box.h + m; };
-    for (const { c, r } of [...(box ? hexes.filter(seen) : hexes)].sort((a, b) => depth(a) - depth(b))) {
+    if (ground) drawGround(ctx, state, data, box ? hexes.filter(seen) : hexes, depth);
+    else for (const { c, r } of [...(box ? hexes.filter(seen) : hexes)].sort((a, b) => depth(a) - depth(b))) {
       const t = hexAt(state, data, { c, r });
       const cost = t.feature?.cost?.infantry ?? t.ground.cost.infantry, cover = t.feature?.cover;
       const g = t.oob ? 30 : cost == null ? 55 : t.featureKind === 'structure' ? 75 : cover === 'heavy' ? 105 : cover === 'light' ? 125 : 145;
@@ -70,8 +116,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           ctx.beginPath(); ctx.moveTo(top[i].x, top[i].y); ctx.lineTo(top[j].x, top[j].y); ctx.lineTo(base[j].x, base[j].y); ctx.lineTo(base[i].x, base[i].y); ctx.closePath(); ctx.fill();
         }
       }
-      const tint = (v, f) => (fog?.has(`${c},${r}`) ? Math.round(v * (1 - FOG[3]) + f * FOG[3]) : v);
-      hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${tint(g, FOG[0])},${tint(g, FOG[1])},${tint(g + 4, FOG[2])})`; ctx.fill();
+      hexPath(ctx, { c, r }); ctx.fillStyle = `rgb(${g},${g},${g + 4})`; ctx.fill();
       ctx.strokeStyle = '#2b2e31'; ctx.lineWidth = 1; ctx.stroke();
       if (t.featureKind === 'object' && t.feature.group === 'defensive') {   // tank traps: a dark cross
         const p = corners({ c, r }, size * 0.45, t.elev);
@@ -124,7 +169,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (let r = 0; r < state.map.rows; r++) for (let c = 0; c < state.map.cols; c++) hexes.push({ c, r });
       const depth = h => centre(h).y;
       const changes = state.map.changes, stamp = [changes.hexes, changes.segments, changes.structures, state.map.id];
-      if (!makeCanvas) drawTerrain(ctx, state, data, hexes, depth, new Set(hl.fog));
+      if (!makeCanvas) drawTerrain(ctx, state, data, hexes, depth);
       else {
         if (!cache || cache.stamp.some((x, i) => x !== stamp[i]) || cache.canvas.width !== ctx.canvas.width || cache.canvas.height !== ctx.canvas.height) {
           const canvas = cache?.canvas.width === ctx.canvas.width && cache.canvas.height === ctx.canvas.height ? cache.canvas : makeCanvas(ctx.canvas.width, ctx.canvas.height);
@@ -166,7 +211,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
             fogCache = { canvas, ref: hl.fog };
           }
           ctx.drawImage(fogCache.canvas, 0, 0);
-        }
+        } else { ctx.fillStyle = `rgba(${FOG.join(',')})`; fogFill(ctx, hl.fog); }
       }
       const m = mapOf(state, data);
       if (m.sectors.length) {   // sector borders (legacy v132 / v135): straight lines between sectors; a side's territory outlined inside it in its colour
