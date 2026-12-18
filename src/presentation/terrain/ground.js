@@ -1,18 +1,26 @@
 // Ground painter (docs/terrain-asset-plan.md T1, art-direction §11): the map's ground as one world-space image, drawn by
-// the renderer through its view transform, so it stays seamless at every turn and zoom. Each hex takes its ground look's
-// colour (data/art/terrain.json, the map's theatre); borders between grounds are perturbed by 2D noise (≤ 0.2 hex radius)
-// and blended with a smoothstep over 15 % of the radius; a macro tint (±5 L*, ~10-hex scale) and a faint material noise
-// run over everything. No light, no direction, no grid: those belong to the view.
+// the renderer through its view transform, so it stays seamless at every turn and zoom. The per-pixel painter is v214's
+// (legacy/js/chains/v99Paint.js), fixed for this game: painted in world space instead of for one camera, colours from the
+// theatre's looks (data/art/terrain.json) instead of two built-in palettes, the surface named per look instead of per
+// terrain id in code. Borders are domain-warped (≤ 0.5 radius) and softened by three jittered samples; each look's
+// surface adds its grain and pattern (meadow dry patches, field furrows, sand ripples, water, ruts, vine rows, forest
+// floor); water and forest banks shade by relief; a slow macro tone and per-pixel grain run over everything.
 import { neighbour } from '../../logic/hex/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
-import { decalsOf, decalPainter, drawTracks } from './decals.js';
+import { decalsOf, decalPainter, drawTracks, hash01 } from './decals.js';
 import { valueNoise } from './noise.js';
 
-const ROOT3 = Math.sqrt(3), APOTHEM = ROOT3 / 2;
-const WARP = 0.2, BAND = 0.15, MACRO = 0.06, DETAIL = 0.025;
-// edge normals of a pointy-top hex (edge d between corners d and d + 1, as in logic/hex: 0 E, 1 SE, 2 SW, 3 W, 4 NW, 5 NE)
-const NORMALS = [0, 1, 2, 3, 4, 5].map(d => [Math.cos((d * Math.PI) / 3), Math.sin((d * Math.PI) / 3)]);
+const ROOT3 = Math.sqrt(3), TAU = 2 * Math.PI;
+const UNIT = 20;   // v214 world units per hex radius: the ported constants below are in those units
+const MAX_PX = 3e6;   // the image's pixel budget (v214: 6.8e6 for its screen-space canvas); small maps get more px per radius
+/** v214's surfaces (V99TEX, V99TXA, V99REL): grain amplitude, and relief (a bank shades by the difference toward the light). */
+export const SURFACES = {
+  plain: { grain: 0.1 }, meadow: { grain: 0.16 }, furrows: { grain: 0.1 }, sand: { grain: 0.08 }, ruts: { grain: 0.12 },
+  vine_rows: { grain: 0.1 }, forest: { grain: 0.16, relief: 0.18 },
+  shallow_water: { grain: 0.07, relief: -1.05 }, deep_water: { grain: 0.05, relief: -1.7 },
+};
+const LIGHT = [-0.92 * 2.6, -0.38 * 2.6];   // toward the light, world-fixed (v214's was fixed to its one camera)
 
 export const hexRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 export const rgbCss = ([r, g, b], a = 1) => `rgba(${Math.round(r)},${Math.round(g)},${Math.round(b)},${a})`;
@@ -32,28 +40,70 @@ export function hexOfPoint(u, v) {
   return { c: rq + (rr - (rr & 1)) / 2 || 0, r: rr || 0 };   // || 0: no -0 from Math.round
 }
 
-const centreOf = ({ c, r }) => [ROOT3 * (c + (r & 1) / 2), 1.5 * r];
-const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mixTo = (p, q, t) => { p[0] += (q[0] - p[0]) * t; p[1] += (q[1] - p[1]) * t; p[2] += (q[2] - p[2]) * t; };
 
 /**
- * The ground colour field: (u, v) in hex radii → [r, g, b]. colourAt(c, r) → [r, g, b] for a hex inside the map (hexes
- * outside take the nearest map hex's colour, so the ground runs on under the map's rim).
+ * The ground colour field: (u, v) in hex radii → [r, g, b]. hexAt(c, r) → { rgb, surface } for a hex inside the map (hexes
+ * outside take the nearest map hex's, so the ground runs on under the map's rim). tones: the theatre's dry, soil and leaf
+ * colours ([r, g, b]) that meadow patches and vine rows mix toward.
  */
-export function groundField({ cols, rows, colourAt, seed = 1 }) {
-  const n1 = valueNoise(seed), n2 = valueNoise(seed + 1), n3 = valueNoise(seed + 2), n4 = valueNoise(seed + 3);
-  const at = ({ c, r }) => colourAt(Math.min(cols - 1, Math.max(0, c)), Math.min(rows - 1, Math.max(0, r)));
+export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
+  const n = valueNoise(seed), N = (x, y) => 0.5 + 0.5 * n(x, y), hexes = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) hexes.push(hexAt(c, r));
+  const clampHex = h => hexes[Math.min(rows - 1, Math.max(0, h.r)) * cols + Math.min(cols - 1, Math.max(0, h.c))];
+  // a hex whose neighbours all paint the same: every sample within a radius of its points paints the same, so skip them
+  const alike = hexes.map((h, i) => [0, 1, 2, 3, 4, 5].every(d => { const o = clampHex(neighbour({ c: i % cols, r: Math.floor(i / cols) }, d)); return o.rgb.every((x, k) => x === h.rgb[k]) && o.surface === h.surface; }));
+  let atIndex = 0;
+  const at = (x, y) => {   // hexOfPoint inlined, clamped to the map: this runs up to five times a pixel
+    const u = x / UNIT, v = y / UNIT, q = (ROOT3 / 3) * u - v / 3, rf = (2 / 3) * v, s = -q - rf;
+    let rq = Math.round(q), rr = Math.round(rf); const rs = Math.round(s), dq = Math.abs(rq - q), dr = Math.abs(rr - rf), ds = Math.abs(rs - s);
+    if (dq > dr && dq > ds) rq = -rr - rs; else if (dr > ds) rr = -rq - rs;
+    const r = Math.min(rows - 1, Math.max(0, rr)), c = Math.min(cols - 1, Math.max(0, rq + (rr - (rr & 1)) / 2));
+    return hexes[(atIndex = r * cols + c)];
+  };
+  // the slow fields on a 4-unit lattice over the map and its rim, read bilinearly (v214 kept them on a 4 px grid)
+  const SLOW = [(x, y) => N(x * 0.045, y * 0.045), (x, y) => N(x * 0.045 + 37.1, y * 0.045 + 11.7), (x, y) => N(x * 0.013 + 71, y * 0.013 + 3),
+    (x, y) => N(x * 0.021 + 9, y * 0.021 + 4), (x, y) => N(x * 0.0025 + 7, y * 0.0025)];
+  const STEP = 4, X0 = -4 * UNIT, Y0 = -4 * UNIT, GW = Math.ceil((ROOT3 * (cols + 0.5) + 8) * UNIT / STEP) + 2, GH = Math.ceil((1.5 * rows + 8) * UNIT / STEP) + 2;
+  const grid = new Float32Array(GW * GH * SLOW.length);
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) SLOW.forEach((f, k) => { grid[(j * GW + i) * SLOW.length + k] = f(X0 + i * STEP, Y0 + j * STEP); });
+  const slow = new Float64Array(SLOW.length);
+  const readSlow = (x, y) => {
+    const gx = (x - X0) / STEP, gy = (y - Y0) / STEP, i = Math.floor(gx), j = Math.floor(gy);
+    if (i < 0 || j < 0 || i >= GW - 1 || j >= GH - 1) { SLOW.forEach((f, k) => { slow[k] = f(x, y); }); return; }
+    const fx = gx - i, fy = gy - j, a = (j * GW + i) * SLOW.length, b = a + SLOW.length, c = a + GW * SLOW.length, d = c + SLOW.length;
+    for (let k = 0; k < SLOW.length; k++) slow[k] = grid[a + k] * (1 - fx) * (1 - fy) + grid[b + k] * fx * (1 - fy) + grid[c + k] * (1 - fx) * fy + grid[d + k] * fx * fy;
+  };
+  const C120 = Math.cos(TAU / 3), S120 = Math.sin(TAU / 3);
   return (u, v) => {
-    const wu = u + WARP * (0.7 * n1(u * 0.8, v * 0.8) + 0.3 * n1(u * 1.9 + 17, v * 1.9)), wv = v + WARP * (0.7 * n2(u * 0.8, v * 0.8) + 0.3 * n2(u * 1.9, v * 1.9 + 17));
-    const h = hexOfPoint(wu, wv), [cx, cy] = centreOf(h), own = at(h);
-    let r = own[0], g = own[1], b = own[2], w = 1;
-    for (let d = 0; d < 6; d++) {   // the neighbours whose edge is within half the band: smoothstep share, 1/2 on the edge
-      const dist = APOTHEM - ((wu - cx) * NORMALS[d][0] + (wv - cy) * NORMALS[d][1]);
-      if (dist >= BAND / 2) continue;
-      const s = smooth(-BAND / 2, BAND / 2, dist), k = (1 - s) / s, o = at(neighbour(h, d));
-      r += o[0] * k; g += o[1] * k; b += o[2] * k; w += k;
+    const x = u * UNIT, y = v * UNIT;
+    readSlow(x, y);
+    const n1 = slow[0], n2 = slow[1], big = slow[2], m1 = N(x * 0.17 + 5.3, y * 0.17), m2 = N(x * 0.17, y * 0.17 + 9.1);
+    const wx = x + (n1 - 0.5) * 15 + (m1 - 0.5) * 5, wy = y + (n2 - 0.5) * 15 + (m2 - 0.5) * 5;
+    const own = at(wx, wy), inside = alike[atIndex], sf = SURFACES[own.surface] ?? SURFACES.plain, det = N(x * 0.42, y * 0.42 + 51);
+    const c = [own.rgb[0], own.rgb[1], own.rgb[2]];
+    if (!inside) {   // soft edges: own 0.4 and three jittered samples 120° apart, 0.2 each
+      c[0] *= 0.4; c[1] *= 0.4; c[2] *= 0.4;
+      let ca = Math.cos(det * TAU) * 7, sa = Math.sin(det * TAU) * 7;
+      for (let t = 0; t < 3; t++) {
+        const o = at(wx + ca, wy + sa).rgb, cb = ca; c[0] += o[0] * 0.2; c[1] += o[1] * 0.2; c[2] += o[2] * 0.2;
+        ca = ca * C120 - sa * S120; sa = cb * S120 + sa * C120;
+      }
     }
-    const tone = 1 + MACRO * n3(u / 10, v / 10) + DETAIL * (0.6 * n4(u * 1.3, v * 1.3) + 0.4 * n4(u * 3.1 + 40, v * 3.1));
-    return [(r / w) * tone, (g / w) * tone, (b / w) * tone];
+    let k = 1 + (big - 0.5) * 0.2 + (det - 0.5) * sf.grain;
+    switch (own.surface) {
+      case 'meadow': { const p = slow[3]; if (p > 0.55) mixTo(c, tones.dry, Math.min(1, (p - 0.55) * 3) * 0.45); break; }   // dry, trampled patches
+      case 'furrows': { const th = 0.78 + (slow[4] - 0.5) * 0.5; k *= 1 + Math.sin((x * Math.cos(th) + y * Math.sin(th)) * 1.35 + (m2 - 0.5) * 0.35) * 0.06; break; }
+      case 'deep_water': k += Math.sin(x * 0.32 + n1 * 9) * 0.025 + (N(x * 0.07, y * 0.45) > 0.8 ? 0.07 : 0); break;
+      case 'shallow_water': k += (det - 0.5) * 0.05 + (N(x * 0.09, y * 0.5) > 0.82 ? 0.06 : 0); break;
+      case 'forest': k *= 0.9 + det * 0.14; break;
+      case 'sand': k += Math.sin(x * 0.5 + y * 0.2 + n1 * 6) * 0.04; break;   // ripples
+      case 'ruts': k *= 1 + Math.sin((x * 0.72 + y * 0.69) * 1.1 + (m1 - 0.5) * 5) * 0.035; if (N(x * 0.08 + 4, y * 0.08) > 0.74) k *= 0.86; break;   // + puddles
+      case 'vine_rows': { const sn = Math.sin((x * 0.62 + y * 0.79) * 0.52 + (m2 - 0.5) * 0.6); if (sn > 0.25) { mixTo(c, tones.leaf, Math.min(1, (sn - 0.25) * 2.2) * 0.6); k *= 0.94 + det * 0.1; } else mixTo(c, tones.soil, 0.38); break; }
+    }
+    if (!inside) k -= ((SURFACES[at(wx + LIGHT[0], wy + LIGHT[1]).surface]?.relief ?? 0) - (sf.relief ?? 0)) * 0.07;   // relief: banks shade toward the light
+    k += (hash01(Math.floor(x * 4), Math.floor(y * 4), 3, seed) - 0.5) * 0.035;   // grain
+    return [c[0] * k, c[1] * k, c[2] * k];
   };
 }
 
@@ -64,7 +114,7 @@ export function groundField({ cols, rows, colourAt, seed = 1 }) {
  *   lookAt(state, data, id) → look | null, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
  *   the commonest ground around it), faceOf(state, data, h) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
-export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
+export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
   let cache = null;
   const theatreOf = m => m.theatre ?? art.default_theatre;
   const isGround = (m, id) => lookOf(art, theatreOf(m), id)?.class === 'ground';
@@ -77,6 +127,13 @@ export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
     return Object.entries(count).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? rules.default_ground;
   };
   const rgbOf = (m, id) => hexRgb(lookOf(art, theatreOf(m), id)?.colour ?? '#808080');
+  /** What the painter puts on a hex: its ground look's colour and surface, or an object's that has a surface (a forest floor, vine rows). */
+  const paintOf = (m, rules, h) => {
+    const obj = m.hexes[`${h.c},${h.r}`]?.object, objLook = obj && lookOf(art, theatreOf(m), obj);
+    if (objLook?.surface) return { rgb: hexRgb(objLook.colour), surface: objLook.surface };
+    const id = groundIdOf(m, rules, h);
+    return { rgb: rgbOf(m, id), surface: lookOf(art, theatreOf(m), id)?.surface ?? 'plain' };
+  };
   return {
     lookAt: (state, data, id) => lookOf(art, theatreOf(mapOf(state, data)), id),
     colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
@@ -89,13 +146,15 @@ export function createGround(art, makeCanvas, { pxPerRadius = 12 } = {}) {
       const m = mapOf(state, data);
       if (cache?.m === m) return cache.image;
       const rules = data.rules.terrain, rgb = {};
-      const colourAt = (c, r) => (rgb[`${c},${r}`] ??= rgbOf(m, groundIdOf(m, rules, { c, r })));
-      const seed = [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff, field = groundField({ cols: m.cols, rows: m.rows, colourAt, seed });
+      const hexAt = (c, r) => (rgb[`${c},${r}`] ??= paintOf(m, rules, { c, r }));
+      const tones = Object.fromEntries(Object.entries(art.theatres[theatreOf(m)].tones).map(([k, v]) => [k, hexRgb(v)]));
+      const seed = [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff, field = groundField({ cols: m.cols, rows: m.rows, hexAt, tones, seed });
       const lookIn = id => lookOf(art, theatreOf(m), id), groundOf = key => m.hexes[key]?.ground ?? rules.default_ground;
       const landAt = key => { const [c, r] = key.split(',').map(Number); return c >= 0 && r >= 0 && c < m.cols && r < m.rows && rules.ground[groundOf(key)]?.cover !== 'water'; };
       const decals = decalsOf(m, { groundOf, lookAt: lookIn, landAt, decals: art.theatres[theatreOf(m)].decals, seed, rgb: hexRgb }), paint = decalPainter(decals, seed);
-      const u0 = -2, v0 = -2, k = pxPerRadius;
-      const W = Math.ceil((ROOT3 * (m.cols + 0.5) + 4) * k), H = Math.ceil((1.5 * (m.rows - 1) + 6) * k);
+      const u0 = -2, v0 = -2, wr = ROOT3 * (m.cols + 0.5) + 4, hr = 1.5 * (m.rows - 1) + 6;
+      const k = pxPerRadius ?? Math.max(12, Math.min(32, Math.floor(Math.sqrt(MAX_PX / (wr * hr)))));   // v214: 30–60 px per radius
+      const W = Math.ceil(wr * k), H = Math.ceil(hr * k);
       const canvas = makeCanvas(W, H), g = canvas.getContext('2d'), img = g.createImageData(W, H), px = img.data;
       for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
         const u = u0 + (i + 0.5) / k, v = v0 + (j + 0.5) / k, [r, gg, b] = paint(u, v, field(u, v)), o = 4 * (j * W + i);

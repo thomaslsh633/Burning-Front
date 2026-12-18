@@ -5,7 +5,8 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 
 ## Owns
 - the ground painter: one merged region per ground look, painted in world space through the view (no per-hex sprites),
-  procedural materials, macro noise tint, noise-perturbed biome borders, terraces (plan step T1)
+  terraces (plan step T1); per pixel it is v214's painter (legacy `v99Paint`): warped borders softened by jittered
+  samples, a surface per look (`SURFACES`), bank relief, macro tone and grain
 - linear features by the edge-midpoint rule: roads, tracks, streets, trenches, water banks (T2)
 - flat decals: patches, craters, tracks, scorch (T3)
 - seeded placement of props and line segments: where each instance of a `data/art/terrain.json` model goes in a hex
@@ -16,9 +17,16 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), colourOf(state, data, h), faceOf(state, data, h) }`
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
-- `groundField({ cols, rows, colourAt, seed })` → (u, v) → [r, g, b]: noise-warped hex lookup (≤ 0.2 radius), smoothstep
-  border blend over 15 % of the radius, macro tint and material noise; `hexOfPoint(u, v)`, `lookOf(art, theatre, id)`,
-  `valueNoise(seed)`, `hexRgb`, `rgbCss`
+- `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
+  (12–32; Faymonville 21, ~1.4 s on a desktop)
+- `groundField({ cols, rows, hexAt, tones, seed })` → (u, v) → [r, g, b] (2026-12-18, ported from v214 `v99Paint`):
+  hexAt(c, r) → { rgb, surface }; the hex lookup is domain-warped (≤ 0.5 radius) and its colour averaged with three
+  jittered samples 0.35 radius away (skipped inside a hex whose neighbours all match); the surface adds grain and its
+  pattern (`SURFACES`: plain, meadow dry patches toward `tones.dry`, furrows, sand ripples, ruts and puddles, vine rows of
+  `tones.leaf` over `tones.soil`, forest floor, shallow and deep water); a bank facing the light is lit or shaded by the
+  surfaces' relief; macro tone ±10 %, per-pixel grain. The slow noise fields sit on a 4-unit lattice. A ground look's
+  `surface` paints its hex; an object look's (forest, vineyard) paints over its ground. `hexOfPoint(u, v)`,
+  `lookOf(art, theatre, id)`, `valueNoise(seed)`, `hexRgb`, `rgbCss`
 - `featureNetworks(m, rules, lookAt)` → [{ id, look, width, pieces }] (features.js, T2): roads, streets and trenches by the
   edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
   link of every triangle (a branch keeps its straightest link); `drawFeatures(g, networks, image, rgb)` draws them into

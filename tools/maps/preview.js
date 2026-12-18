@@ -14,9 +14,10 @@ const read = f => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 
 // preview palette only (the game draws its own): desert tones first, North Africa is the first campaign
 const GROUND = { plains: '#B9B07A', road: '#C9B48C', cobblestone: '#9E968A', field: '#A7A562', snow: '#EDEDEA', ice: '#CFE3EA',
-  desert: '#D9C08A', shallow_water: '#7FA8B8', deep_water: '#3F6E86' };
+  desert: '#D9C08A', hardpan: '#BBA98A', wadi: '#CFC2A4', mud: '#7C6A52', marsh: '#7E8F6E', shallow_water: '#7FA8B8', deep_water: '#3F6E86' };
 const OBJECT = { crater: ['○', '#5A4A38'], trench: ['≡', '#4A3B2A'], bush: ['❀', '#55642F'], dune: ['∩', '#9C7B45'], rubble: ['⁙', '#6A635A'],
-  forest_light: ['♣', '#4F6B35'], forest: ['♣', '#3B5528'], forest_dense: ['♣', '#253A18'], rock: ['▲', '#6E675E'], debris: ['⁘', '#6A5C4C'], tank_trap: ['✕', '#3A3631'] };
+  forest_light: ['♣', '#4F6B35'], forest: ['♣', '#3B5528'], forest_dense: ['♣', '#253A18'], rock: ['▲', '#6E675E'], debris: ['⁘', '#6A5C4C'], tank_trap: ['✕', '#3A3631'],
+  scree: ['∴', '#7A6E5E'], olive_grove: ['♠', '#5E6B3A'], vineyard: ['⦀', '#5F6A34'] };
 const LINE = { hedge: '#4E5A2E', fence: '#7A6040', stone_wall: '#8A857C', low_wall: '#7F7A70', balustrade: '#A8A39A', rubble_wall: '#6D675E', sandbag_row: '#B08F55', wire: '#3A3A38' };
 const TEAM = { blue: '#3E6FB0', red: '#B0443E' };
 const S = 20, W = Math.sqrt(3) * S;   // hex radius and width in SVG units (pointy-top, odd rows shifted half a hex right)

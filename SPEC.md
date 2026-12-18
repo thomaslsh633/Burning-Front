@@ -513,7 +513,9 @@ Confirmed 2026-11-25 (rewrite):
   The move is a pool of move points: Move and hull Turn spend from it, in as many steps as it lasts (D2).
 - Terrain (`data/rules/terrain.json`, v214 values): a hex has a ground (cost per move class: infantry / vehicle) and at most
   one object (crater, trench, bush, dune, rubble, debris, three forest densities, rock, tank trap) whose cost replaces the
-  ground's; a line on a hex edge (hedge, fence, stone wall, low wall, balustrade, sandbag row, wire) adds a crossing cost;
+  ground's. New grounds and objects (2026-12-18, user; design values, infantry / vehicle): hardpan 1 / 1 (gravel plain),
+  wadi 1 / 2 with light cover (dry streambed), mud 2 / 3, marsh 3 / impassable with water's negative cover; scree 2 /
+  impassable, light cover; olive grove 1 / 2, light cover, partial sight; vineyard 1 / 3, light cover; a line on a hex edge (hedge, fence, stone wall, low wall, balustrade, sandbag row, wire) adds a crossing cost;
   null = impassable. Buildings are structures with a footprint: nobody walks in (garrisoning is a command). Wrecks: infantry
   cross them, vehicles cannot. Units pass through friendly units but never stop on them; enemies block (D2).
   Shots that miss fly on into the line on the target's covering edge; shells damage what stands on the hex they land on.

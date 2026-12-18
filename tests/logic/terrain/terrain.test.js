@@ -202,3 +202,14 @@ test("compile: a twin point (the middle of an even-sized map) takes both centres
 test('compile: the map keeps its kind (balanced / historical) for the loader and the menus', () => {
   assert.equal(terrain.compileMap({ meta: { id: 'm', kind: 'historical', cols: 4, rows: 4 } }, rules).map.kind, 'historical');
 });
+
+test('new grounds and objects (2026-12-18): cover and move cost come from the rules, impassable where null', () => {
+  const t = { '5,5': { ground: 'hardpan' }, '6,5': { ground: 'wadi' }, '7,5': { ground: 'mud' }, '8,5': { ground: 'marsh' },
+    '5,6': { object: 'scree' }, '6,6': { object: 'olive_grove' }, '7,6': { object: 'vineyard' } };
+  const { state, data } = testMatch([], { terrain: t });
+  const cover = k => terrain.hexCover(state, data, H(...k.split(',').map(Number)));
+  assert.deepEqual(Object.keys(t).map(cover), ['none', 'light', 'none', 'negative', 'light', 'light', 'light']);
+  const cost = (k, cls) => { const b = H(...k.split(',').map(Number)); return mv.stepCost(state, data, neighbours(b)[3], b, cls); };
+  assert.deepEqual(Object.keys(t).map(k => [cost(k, 'infantry'), cost(k, 'vehicle')]), [[1, 1], [1, 2], [2, 3], [3, null], [2, null], [1, 2], [1, 3]]);
+  assert.equal(terrain.hexAt(state, data, H(6, 6)).feature.sight, 'partial');
+});

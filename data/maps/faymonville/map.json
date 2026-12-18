@@ -3,6 +3,7 @@
  "meta": {
   "id": "faymonville",
   "kind": "historical",
+  "theatre": "italy",
   "cols": 48,
   "rows": 48,
   "name": "map.faymonville.name",

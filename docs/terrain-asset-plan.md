@@ -129,10 +129,12 @@ Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rock
 ## 6. Decisions (2026-12-18, user approved the plan)
 
 1. **World-space painting** (art-direction §11) is kept; no per-hex tile sprites, the map keeps turning.
-2. **Procedural textures only** for now (everything in code and in the repository); CC0 textures only if a step's art
-   check shows procedural cannot reach the look, asked then.
-3. **No new terrain ids**: escarpment, wadi, palm grove and the like are art variants of the existing ids
-   (`data/art/terrain.json` `look`); a rules change comes only with a mission that needs one.
+2. **Ground detail from v214's painter** (user 2026-12-18): tiled detail textures were tried and discarded; the ground
+   painter is v214's per-pixel `v99Paint` ported to world space (a `surface` per look, theatre `tones`; see
+   `presentation/terrain/README.md`). **No CC0 or other downloaded textures** unless the user approves that asset first.
+3. **New terrain ids** (user 2026-12-18, replaces "no new ids"): grounds `hardpan`, `wadi`, `mud`, `marsh` and objects
+   `scree`, `olive_grove`, `vineyard`, with design values in `data/rules/terrain.json` (SPEC §terrain). Salt flat was
+   offered and not taken.
 
 ## 7. Legacy (v214) 3D map models to reuse (user 2026-12-18)
 
@@ -183,3 +185,38 @@ re-written in `src/presentation/terrain/`, not copied.
 Code home: `src/presentation/models/` next to the vehicles: `structures.js` (houses, bridge, jetty, masts, faction
 buildings), `props.js` (trees, rocks, tufts, debris), `lines.js` (wall, sandbag, wire, fence segments); each builder
 keyed by the model id `data/art/terrain.json` names.
+
+## 8. Legacy Faymonville (v214) analysis (user 2026-12-18)
+
+v214's only full map, rendered from `npm run legacy:build` and read from its code (`legacy/js/chains/loadFaymonville.js`,
+`0610` layout, `0710` set dressing, `0630` relief, `0740` and `0770` finishing). Ours is `data/maps/faymonville`, converted
+by `tools/maps/import-legacy.js`.
+
+**Layout.** 48 × 48 hexes, of which 890 (39 %) are playable; the rest is scenery: 1220 forest, 193 river and lake, a rocky
+bank either side of the stone bridge. Historical, not mirrored: Allied HQ north-west, Axis HQ south-east, the river and
+the bridge along the north edge, a lake south of the villa; 3 VPs, 8 munition, 4 fuel and 4 manpower points in 18
+sectors. Playable ground: 81 % plains, 15 % road (137 hexes, two long cross-map roads and village lanes), 34 field
+hexes, 1 cobblestone; objects are sparse (27 bush, 25 forest, 9 rubble, 6 rock); relief 759 / 117 / 14 hexes at
+levels 0 / 1 / 2 (two hills with level-2 crowns, a ridge, the villa terrace).
+
+**How v214 drew it.** One continuous painted ground, no visible grid: dark green grass with large irregular dirt patches,
+grey gravel roads with soft dark edges, the HQ sectors packed sand, pale flagstone in front of each door, slopes with a
+hillshade instead of cliff steps, the forest a dense dark pine canopy, the river dark with rocky banks. On top: eight
+house models (mill, farm, town house, shed, cottage, barn, boathouse, villa; terracotta roofs, true scale, 1 hex = 7 m),
+yard walls with gate pillars on three sides of every house, 11 low-wall and balustrade runs as light-cover edges,
+hedges and fences, about 30 placed props (carts, crate piles, pots, lamp posts, cypresses, vine rows, an orchard) and
+seeded natural scatter (oaks, pine clumps, grass tufts, reeds, hay bales, boulders, logs).
+
+**What our copy lacks, and what to do.**
+
+| Gap | Effect | Action |
+| --- | --- | --- |
+| no `theatre` in the map | painted with North Africa sand; it is an Italian village | `meta.theatre: "italy"` (done with this step) |
+| no lines at all: the importer dropped every wall, balustrade, hedge and fence | 0 cover edges where v214 had light cover around the village and the villa | port the runs (`V146_LINES`, the v135 hedges and fences, the v152 yard walls) as map `lines` (T5) |
+| 1220 scenery forest hexes drawn as stand-in marks | busy dots around the play area | forest floor painted in the forest colour as v214 did (this step); trees as props (T4) |
+| field hexes are plain brown | v214 showed vine rows and wheat | vine-row hexes become `vineyard`, the orchard `olive_grove` (T8, with the models) |
+| reeds on the lake shore, rocky bridge banks | art only in v214 | candidates for `marsh` and `scree` when the map is reworked (T8) |
+| slopes with hillshade | ours keeps terraces with cliff faces (T1 decision) | keep; revisit only if the user asks |
+| flagstone at doors, packed-sand HQ grounds | v214 art only | decals around structures (T6) |
+
+Faymonville becomes the Italy test map for T8.

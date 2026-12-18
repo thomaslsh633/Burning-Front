@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — New terrain types and the v214 ground painter (2026-12-18)
+- New terrain: hardpan, wadi (dry streambed), mud and marsh grounds; scree, olive grove and vineyard objects, with their
+  own cover and move costs (SPEC terrain line; design values).
+- The ground is painted the way v214 painted it, now for a map that turns: organic borders with soft edges, dry patches
+  in grass, field furrows, sand ripples, mud with puddles, vine rows, a dark forest floor, rippled water with lit and
+  shaded banks, and finer grain (up to 32 px per hex radius).
+- Faymonville is an Italy map; `docs/terrain-asset-plan.md` §8 compares it with v214's Faymonville.
+
 ## rewrite — Ground patches, craters and tyre tracks (2026-12-18)
 - The painted ground gets soft patches of the neighbouring ground (sand, hardpan, scrub in North Africa; grass and
   fields in Italy) that hide the hex grid, round craters with a light rim on crater hexes, and faint vehicle tracks

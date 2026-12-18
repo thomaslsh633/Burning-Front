@@ -311,6 +311,9 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   §11.2 (edge midpoints, widths, one curve per hex); shallow water is a ground region with a perturbed bank, not a 30 % stream.
   Decals (T3): soft patches of a neighbouring ground (the theatre's `decals` in `data/art/terrain.json`), craters with a
   light rim, faint tyre tracks; none has a light side, so they read the same at every turn. Scorch comes with T7.
+  Ground painter (2026-12-18): the per-pixel painter is now v214's (`v99Paint`), ported to world space: borders warped up
+  to half a hex and softened by jittered samples, a surface per look (meadow dry patches, furrows, sand ripples, mud ruts,
+  vine rows, forest floor, water), bank relief toward a world-fixed light, grain. The image gets up to 32 px per radius.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

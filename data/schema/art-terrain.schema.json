@@ -11,11 +11,18 @@
       "propertyVocab": "theatre",
       "additionalProperties": {
         "type": "object",
-        "required": ["key_light", "shadow_tint", "looks"],
+        "required": ["key_light", "shadow_tint", "tones", "looks"],
         "additionalProperties": false,
         "properties": {
           "key_light": { "$ref": "#/$defs/Colour" },
           "shadow_tint": { "$ref": "#/$defs/Colour" },
+          "tones": {
+            "type": "object",
+            "description": "colours the ground surfaces mix toward: dry (meadow patches), soil and leaf (vine rows)",
+            "required": ["dry", "soil", "leaf"],
+            "additionalProperties": false,
+            "properties": { "dry": { "$ref": "#/$defs/Colour" }, "soil": { "$ref": "#/$defs/Colour" }, "leaf": { "$ref": "#/$defs/Colour" } }
+          },
           "decals": {
             "type": "object",
             "required": ["patch_density", "patch_alpha", "patch_looks", "tracks_per_100_hexes"],
@@ -42,6 +49,7 @@
       "properties": {
         "class": { "enum": ["ground", "feature", "decal", "prop", "line", "structure", "none"] },
         "colour": { "$ref": "#/$defs/Colour" },
+        "surface": { "enum": ["plain", "meadow", "furrows", "sand", "ruts", "vine_rows", "forest", "shallow_water", "deep_water"], "description": "the ground painter's per-pixel surface (v214 v99Paint); a ground look's, or an object's painted over its hex" },
         "width": { "type": "number", "minimum": 0.05, "maximum": 0.6, "description": "feature width as a fraction of the hex across (art-direction §11.2)" },
         "variants": { "type": "integer", "minimum": 1, "maximum": 8 },
         "models": { "$ref": "#/$defs/ModelIds" },

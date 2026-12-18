@@ -27,27 +27,46 @@ test('a world point resolves to the odd-r hex around it, and across edge d to ne
   }
 });
 
-test('a hex reads as its own ground at its centre, and the border between two grounds has no seam', () => {
-  const A = [200, 150, 100], B = [100, 120, 140], field = groundField({ cols: 8, rows: 6, colourAt: c => (c < 4 ? A : B), seed: 3 });
-  const near = (p, q, tol) => p.every((x, i) => Math.abs(x - q[i]) <= tol);
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) {   // warp ≤ 0.2 radius, band 0.15: the middle is never blended
-    const [x, y] = centreOf({ c, r });
-    assert.ok(near(field(x, y), c < 4 ? A : B, 0.12 * 255), `hex ${c},${r}`);
+const TONES = { dry: [200, 190, 140], soil: [100, 80, 60], leaf: [50, 80, 40] };
+
+test('a hex reads as its own ground at its centre, and the border between two grounds is blended, never one jump', () => {
+  const A = [200, 150, 100], B = [100, 120, 140], hexAt = c => ({ rgb: c < 4 ? A : B, surface: 'plain' });
+  const field = groundField({ cols: 8, rows: 6, hexAt, tones: TONES, seed: 3 });
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) {   // warp ≤ 0.5 radius and jitter 0.35 stay inside the 0.87 apothem
+    const [x, y] = centreOf({ c, r }), p = field(x, y), own = c < 4 ? A : B, k = p[0] / own[0];
+    assert.ok(k > 0.8 && k < 1.2 && p.every((v, i) => Math.abs(v / own[i] - k) < 1e-9), `hex ${c},${r}: tone ${k}`);
   }
-  for (const y of [0, 1.5, 3, 4.5, 6]) {   // walk across the border: a seam would jump the whole difference (100) at once
-    let last = null, worst = 0;
-    for (let x = 4; x < 10; x += 0.01) { const p = field(x, y); if (last) worst = Math.max(worst, ...p.map((v, i) => Math.abs(v - last[i]))); last = p; }
-    assert.ok(worst < 25, `row y ${y}: step ${worst.toFixed(1)}`);
+  for (const y of [0, 1.5, 3, 4.5, 6]) {   // walk across the border: a hard edge would jump the whole difference (100) at once
+    let last = null, worst = 0, mixed = 0;
+    for (let x = 4; x < 10; x += 0.01) {
+      const p = field(x, y), t = (p[2] - A[2]) / (B[2] - A[2]);
+      if (t > 0.15 && t < 0.85) mixed++;
+      if (last) worst = Math.max(worst, Math.abs(p[2] - last[2])); last = p;
+    }
+    assert.ok(worst < 70 && mixed > 5, `row y ${y}: step ${worst.toFixed(1)}, ${mixed} mixed points`);
   }
 });
 
-test('one ground everywhere stays within the macro tint and material noise of its colour', () => {
-  const C = [160, 133, 96], field = groundField({ cols: 10, rows: 10, colourAt: () => C, seed: 9 });
+test('one plain ground everywhere stays within the macro tone and grain of its colour', () => {
+  const C = [160, 133, 96], field = groundField({ cols: 10, rows: 10, hexAt: () => ({ rgb: C, surface: 'plain' }), tones: TONES, seed: 9 });
   for (let i = 0; i < 400; i++) {
     const p = field((i * 7.31) % 18, (i * 3.77) % 15), k = p[0] / C[0];
-    assert.ok(k > 0.9 && k < 1.1, `tone ${k}`);
-    assert.ok(Math.abs(p[1] / C[1] - k) < 1e-9 && Math.abs(p[2] / C[2] - k) < 1e-9, 'tint keeps the hue');
+    assert.ok(k > 0.8 && k < 1.2, `tone ${k}`);
+    assert.ok(Math.abs(p[1] / C[1] - k) < 1e-9 && Math.abs(p[2] / C[2] - k) < 1e-9, 'tone keeps the hue');
   }
+});
+
+test('surfaces (v214): meadow mixes in dry patches, vine rows leaf and soil, a bank facing the light over water is lit', () => {
+  const C = [130, 140, 90], sample = surface => { const f = groundField({ cols: 12, rows: 12, hexAt: () => ({ rgb: C, surface }), tones: TONES, seed: 5 }); return Array.from({ length: 900 }, (_, i) => f(2 + (i % 30) * 0.6, 2 + Math.floor(i / 30) * 0.5)); };
+  const toward = (p, q) => { const d = C.map((x, i) => q[i] - x), t = p.reduce((s, x, i) => s + (x - C[i]) * d[i], 0) / d.reduce((s, x) => s + x * x, 0); return t; };
+  assert.ok(sample('meadow').some(p => toward(p, TONES.dry) > 0.5) && sample('plain').every(p => toward(p, TONES.dry) < 0.4), 'dry patches only on meadow (tone alone moves ≤ 0.3)');
+  const vine = sample('vine_rows');
+  assert.ok(vine.some(p => toward(p, TONES.leaf) > 0.5) && vine.some(p => toward(p, TONES.soil) > 0.5), 'leaf rows over soil');
+  const W = [60, 90, 110], land = { rgb: C, surface: 'plain' }, opts = { cols: 10, rows: 6, tones: TONES, seed: 2 };
+  const dry = groundField({ ...opts, hexAt: () => land }), lake = groundField({ ...opts, hexAt: c => (c < 4 ? { rgb: W, surface: 'deep_water' } : land) });
+  const ratios = [];   // pure land points: the same pixel with and without the lake to the west (toward the light)
+  for (let y = 1.5; y < 7.5; y += 0.05) for (let x = 6; x < 12; x += 0.05) { const p = lake(x, y), q = dry(x, y); if (Math.abs(p[2] / p[0] - C[2] / C[0]) < 1e-9) ratios.push(p[0] / q[0]); }
+  assert.ok(Math.min(...ratios) > 1 - 1e-9 && Math.max(...ratios) > 1.08, `relief: the bank facing the light is lit, ${Math.max(...ratios).toFixed(3)}`);
 });
 
 test('looks come from the map theatre (default when it names none); a theatre without the id gives none', () => {
@@ -79,4 +98,14 @@ test('the ground image: one per map, shared by every camera, and lined up with t
     const p = { x: tf[0] * i + tf[2] * j + tf[4], y: tf[1] * i + tf[3] * j + tf[5] }, q = view.centre(h);
     assert.ok(Math.hypot(p.x - q.x, p.y - q.y) < 1e-6, `yaw ${yaw} zoom ${zoom}`);
   }
+});
+
+test('an object look with a surface paints its hex: a forest is forest floor in the forest colour, a bush stays the ground', () => {
+  const { state, data } = testMatch([], { cols: 8, rows: 6, terrain: { '3,2': { object: 'forest' }, '5,3': { object: 'bush' } } });
+  const ground = createGround(art, fakeCanvas, { pxPerRadius: 6 }), img = ground.imageFor(state, data), looks = art.theatres.north_africa.looks;
+  const rgbAt = h => { const [x, y] = centreOf(h), o = 4 * (Math.floor((y - img.v0) * img.k) * img.canvas.width + Math.floor((x - img.u0) * img.k)); return [...img.canvas.image.data.slice(o, o + 3)]; };
+  const near = (p, hex) => { const q = hexRgb(hex), k = p[0] / q[0]; return k > 0.75 && k < 1.25 && p.every((x, i) => Math.abs(x / q[i] - k) < 0.08); };
+  assert.equal(looks.forest.surface, 'forest');
+  assert.ok(near(rgbAt({ c: 3, r: 2 }), looks.forest.colour), 'forest floor');
+  assert.ok(near(rgbAt({ c: 5, r: 3 }), looks.plains.colour), 'a bush has no surface: its ground shows');
 });
