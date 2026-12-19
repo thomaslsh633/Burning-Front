@@ -9,12 +9,12 @@ import { Mesh, bakeSprite } from './bake.js';
 
 // ---------- v214 helpers (0770 sph / cyl / cone, 0710 blob, 0590 obox / cylZ, 0800 beam) ----------
 const cyl = (M, x, y, z, h, r, m, seg = 6) => M.lathe('z', [x, y, z], [[0, 0], [0, r], [h, r * .8], [h, 0]], seg, m);
-const cylZ = (M, x, y, z0, z1, r, m, seg = 14) => M.lathe('z', [x, y, z0], [[0, 0], [0, r], [z1 - z0, r], [z1 - z0, 0]], seg, m);
-function obox(M, cx, cy, z0, yaw, L, W, H, ins, m) {
+export const cylZ = (M, x, y, z0, z1, r, m, seg = 14) => M.lathe('z', [x, y, z0], [[0, 0], [0, r], [z1 - z0, r], [z1 - z0, 0]], seg, m);
+export function obox(M, cx, cy, z0, yaw, L, W, H, ins, m) {
   const c = Math.cos(yaw), s = Math.sin(yaw), q = (a, b, z) => [cx + a * c - b * s, cy + a * s + b * c, z];
   M.hex8([q(-L, -W, z0), q(L, -W, z0), q(L, W, z0), q(-L, W, z0), q(-L + ins, -W + ins, z0 + H), q(L - ins, -W + ins, z0 + H), q(L - ins, W - ins, z0 + H), q(-L + ins, W - ins, z0 + H)], m);
 }
-function beam(M, a, b, r, m) {   // square bar between two points (0800)
+export function beam(M, a, b, r, m) {   // square bar between two points (0800)
   const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d) || 1; d[0] /= L; d[1] /= L; d[2] /= L;
   let u = Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0]; let v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]]; const lv = Math.hypot(...v); v = v.map(q => q / lv);
   u = [v[1] * d[2] - v[2] * d[1], v[2] * d[0] - v[0] * d[2], v[0] * d[1] - v[1] * d[0]];
@@ -44,7 +44,7 @@ function mound(M, L, W, H, f, m, n = 40) {
   }
 }
 /** A frond or leaf blade: a strip through the points, `w` wide at each, both faces (fronds are seen from below too); rgb: its vertex colour (else the material's). */
-function blade(M, pts, w, m, rgb) {
+export function blade(M, pts, w, m, rgb) {
   for (let i = 0; i + 1 < pts.length; i++) {
     const [a, b] = [pts[i], pts[i + 1]], d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1, s = [-d[1] / l, d[0] / l];
     const q = (p, k) => [p[0] + s[0] * k, p[1] + s[1] * k, p[2]], A = q(a, -w[i]), B = q(b, -w[i + 1]), C = q(b, w[i + 1]), D = q(a, w[i]);
@@ -54,8 +54,8 @@ function blade(M, pts, w, m, rgb) {
   }
 }
 /** A species palette pulled 20 % toward the look's colour, so the theatre's palette tints every tree. */
-const tint = (P, pal) => pal.map(c => c.map((x, i) => x + (P.rgb[i] - x) * .2));
-const shade = (rgb, k) => rgb.map(x => Math.max(0, Math.min(255, Math.round(x * k))));
+export const tint = (P, pal) => pal.map(c => c.map((x, i) => x + (P.rgb[i] - x) * .2));
+export const shade = (rgb, k) => rgb.map(x => Math.max(0, Math.min(255, Math.round(x * k))));
 
 // ---------- vegetation (2026-12-19, user: "make tree and bush more natural"): branching limbs, crowns of leaf clumps ----------
 const ICO_T = (1 + Math.sqrt(5)) / 2, ICO_V0 = [[-1, ICO_T, 0], [1, ICO_T, 0], [-1, -ICO_T, 0], [1, -ICO_T, 0], [0, -1, ICO_T], [0, 1, ICO_T], [0, -1, -ICO_T], [0, 1, -ICO_T], [ICO_T, 0, -1], [ICO_T, 0, 1], [-ICO_T, 0, -1], [-ICO_T, 0, 1]];
@@ -67,25 +67,25 @@ const [ICO_V, ICO_F] = (() => {
   for (const [a, b, c] of ICO_F0) { const ab = at(a, b), bc = at(b, c), ca = at(c, a); F.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
   return [V, F];
 })();
-const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+export const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const mixRgb = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 const across = d => { const e1 = unit(cross3(d, Math.abs(d[2]) < .9 ? [0, 0, 1] : [1, 0, 0])); return [e1, cross3(d, e1)]; };   // two unit vectors square to d
-const ball = (s, flat = 1) => [[s, 0, 0], [0, s, 0], [0, 0, s * flat]];
-const around = (rnd, c, r, inner = .5) => {   // a point in the ellipsoid c ± r, crowded toward its skin
+export const ball = (s, flat = 1) => [[s, 0, 0], [0, s, 0], [0, 0, s * flat]];
+export const around = (rnd, c, r, inner = .5) => {   // a point in the ellipsoid c ± r, crowded toward its skin
   let d; do d = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; while (Math.hypot(...d) > 1 || Math.hypot(...d) < .05);
   const k = (inner + (1 - inner) * Math.sqrt(rnd())) / Math.hypot(...d); return c.map((x, e) => x + d[e] * k * r[e]);
 };
-const ellipsoidNormal = (c, r) => q => unit([(q[0] - c[0]) / r[0] ** 2, (q[1] - c[1]) / r[1] ** 2, (q[2] - c[2]) / r[2] ** 2]);
+export const ellipsoidNormal = (c, r) => q => unit([(q[0] - c[0]) / r[0] ** 2, (q[1] - c[1]) / r[1] ** 2, (q[2] - c[2]) / r[2] ** 2]);
 /** Light on a point of a crown, 0 (shaded underside) … 1 (sunlit top): between the palette's dark, mid and light. The sun turns with the camera, so only height and facing up count. */
-const sunlit = (pal, e) => { e = Math.max(0, Math.min(1, e)); return e < .5 ? mixRgb(pal[0], pal[1], e * 2) : mixRgb(pal[1], pal[2], (e - .5) * 2); };
+export const sunlit = (pal, e) => { e = Math.max(0, Math.min(1, e)); return e < .5 ? mixRgb(pal[0], pal[1], e * 2) : mixRgb(pal[1], pal[2], (e - .5) * 2); };
 
 /**
  * A leaf clump: an icosahedron on axes ax (three vectors whose lengths are its radii) at p, its corners pushed in and out
  * by rnd; its normals bent `bend` toward toCrown(q) (the crown's surface normal), so clumps shade as one leafy mass;
  * vertex colours rgb ±6 % per corner. Foliage materials are soft: no inner edge line between clumps.
  */
-function clump(M, p, ax, m, rgb, rnd, toCrown = null, bend = 0) {
+export function clump(M, p, ax, m, rgb, rnd, toCrown = null, bend = 0) {
   const l2 = ax.map(a => a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
   const pos = ICO_V.map(d => { const k = .8 + rnd() * .36; return [0, 1, 2].map(e => p[e] + (ax[0][e] * d[0] + ax[1][e] * d[1] + ax[2][e] * d[2]) * k); });
   const nor = ICO_V.map((d, i) => {
@@ -96,7 +96,7 @@ function clump(M, p, ax, m, rgb, rnd, toCrown = null, bend = 0) {
   for (const [a, b, c] of ICO_F) M.tri(pos[a], pos[b], pos[c], nor[a], nor[b], nor[c], m, col[a], col[b], col[c]);
 }
 /** A tapered round limb from a (radius r0) to b (r1), seg sides, radial normals. */
-function limb(M, a, b, r0, r1, m, seg = 6) {
+export function limb(M, a, b, r0, r1, m, seg = 6) {
   const d = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]), [e1, e2] = across(d);
   const ring = (q, r) => Array.from({ length: seg }, (_, i) => { const t = (2 * Math.PI * i) / seg, n = [0, 1, 2].map(k => e1[k] * Math.cos(t) + e2[k] * Math.sin(t)); return { q: [0, 1, 2].map(k => q[k] + n[k] * r), n }; });
   const A = ring(a, r0), B = ring(b, r1);
@@ -317,8 +317,16 @@ export function propMesh(id, colour, v = 0, snow = 0) {
   if (!PROPS[id]) return null;
   let seed = 11 + v * 7919 + id.length * 131;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const M = new Mesh(), m = (c, o) => M.mat(c, { noise: 1.2, ...o }), rgb = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16));
-  const P = {
+  const M = new Mesh(), P = palette(M, colour);
+  PROPS[id](M, P, rnd, v);
+  if (snow > 0) snowOn(M, snow);
+  return M;
+}
+
+/** A prop's or line's materials: P.main the look's colour ('#RRGGBB'), P.mainD / P.mainL a shade darker / lighter, P.rgb the colour; v214's others kept. */
+export function palette(M, colour) {
+  const m = (c, o) => M.mat(c, { noise: 1.2, ...o }), rgb = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16));
+  return {
     main: m(rgb), mainD: m(shade(rgb, .82)), mainL: m(shade(rgb, 1.15)), sand: m(rgb, { dirt: 0, noise: .6, shadow: false, recv: false }),   // a dune neither casts nor takes shadow: its own, on its far slope, read as a hollow
     bark: m([82, 64, 48]), barkL: m([112, 92, 68]), bark78: m([78, 62, 48], { noise: 1.4 }), pine: m([40, 62, 40]), dead: m([128, 104, 70]), flower: m([216, 190, 70]),
     oak1: m([58, 84, 40], { noise: 1.4 }), oak2: m([74, 100, 48], { noise: 1.4 }), oak3: m([92, 118, 56], { noise: 1.4 }), oak4: m([50, 72, 38], { noise: 1.4 }),
@@ -330,14 +338,11 @@ export function propMesh(id, colour, v = 0, snow = 0) {
     foliage: M.mat([80, 100, 56], { noise: 2.2, dirt: .12, soft: true }), barkG: m([104, 98, 90], { noise: 1.6 }), rgb,
     tyre: M.mat([33, 34, 36], { noise: .6, dirt: .3 }), drumG: M.mat([74, 84, 64], { spec: .15, noise: .8 }), drumR: M.mat([124, 46, 38], { spec: .15, noise: .8 }),
   };
-  PROPS[id](M, P, rnd, v);
-  if (snow > 0) snowOn(M, snow);
-  return M;
 }
 
 const SNOW = [236, 240, 245];
 /** Snow lying on a prop: each vertex mixed toward snow white by how far its normal faces up (none below 15° above level). */
-function snowOn(M, snow) {
+export function snowOn(M, snow) {
   const { N, C } = M;
   for (let t = 0; t < M.M.length; t++) {
     const i = t * 9, w = [0, 3, 6].map(o => { const z = N[i + o + 2] / Math.hypot(N[i + o], N[i + o + 1], N[i + o + 2]), s = Math.min(1, Math.max(0, (z - .25) / .6)); return snow * s * s * (3 - 2 * s); });
@@ -347,31 +352,36 @@ function snowOn(M, snow) {
   }
 }
 
-// px per metre (~zoom 3), degrees per frame, frame cache cap (oldest dropped first); a dune is ground: no cast shadow
-const PROP_BAKE = 16, STEP = 15, FRAMES = 1500, FLAT = new Set(['dune_long', 'dune_barchan', 'dune_low']);
+// px per metre a frame is baked at: the smallest of these at least 1.4× the shown scale (art-direction §5.2: props baked
+// at 1.5× display scale), so zoom 1 (5.4 px per metre) bakes a quarter of the pixels zoom 3 does
+export const BAKES = [8, 12, 16];
+export const bakeScale = scale => BAKES.find(b => b >= scale * 1.4) ?? BAKES[BAKES.length - 1];
+// degrees per frame, frame cache cap (oldest dropped first); a dune is ground: no cast shadow
+const STEP = 15, FRAMES = 1500, FLAT = new Set(['dune_long', 'dune_barchan', 'dune_low']);
 
 /**
- * Prop sprites: each prop (id, colour, variant) baked at the nearest 15° step and the view's pitch, once, then scaled to
- * the zoom. → { draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) → false when there is no builder }
+ * Prop sprites: each prop (id, colour, variant) baked at the nearest 15° step, the view's pitch and the zoom's bake scale
+ * (bakeScale), once, then scaled to the zoom. → { draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) → false when there is no builder }
  * (angle: degrees on screen, the prop's own turn plus the view's yaw; scale: px per metre; (x, y): the prop's foot; snow: the look's snow cover;
- * bake false: bake nothing, draw the nearest step already baked, or nothing — a gliding camera must not stall).
+ * bake false: bake nothing, draw the nearest step already baked at any bake scale, or nothing — a gliding camera must not
+ * stall).
  */
 export function createPropSprites(makeCanvas) {
   const meshes = new Map(), frames = new Map();
   return {
     draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) {
       if (!PROPS[id]) return false;
-      const mk = `${id}|${colour}|${v}|${snow}`, step = ((Math.round(angle / STEP) % 24) + 24) % 24, fk = `${mk}|${step}|${pitch}`;
-      let f = frames.get(fk);
-      for (let d = 1; !f && !bake && d <= 12; d++) f = frames.get(`${mk}|${(step + d) % 24}|${pitch}`) ?? frames.get(`${mk}|${(step + 24 - d) % 24}|${pitch}`);
+      const mk = `${id}|${colour}|${v}|${snow}`, step = ((Math.round(angle / STEP) % 24) + 24) % 24, want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
+      let f = frames.get(fk(want, step));
+      for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 12; d++) f = frames.get(fk(b, (step + d) % 24)) ?? frames.get(fk(b, (step + 24 - d) % 24));
       if (!f && !bake) return true;
       if (!f) {
         if (!meshes.has(mk)) meshes.set(mk, propMesh(id, colour, v, snow));
-        f = bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale: PROP_BAKE, makeCanvas, shadow: !FLAT.has(id) });
+        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale: want, makeCanvas, shadow: !FLAT.has(id) }), { scale: want });
         if (frames.size >= FRAMES) frames.delete(frames.keys().next().value);
-        frames.set(fk, f);
+        frames.set(fk(want, step), f);
       }
-      const k = scale / PROP_BAKE;
+      const k = scale / f.scale;
       ctx.drawImage(f.canvas, x - f.ox * k, y - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       return true;
     },

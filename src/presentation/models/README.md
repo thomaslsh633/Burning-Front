@@ -34,6 +34,13 @@
   `variants` (body and hold changes; `variantsOf(poses, name, cls)` lists those a class may take)
 - small arms (`weapons.js`, D7-2g): `weaponFor(table, weaponId)` maps a unit-data weapon id to a model of `data/art/small-arms.json` (ordered regex rules); `addWeapon(M, table, model, weapon, k)` builds it from gear.js shapes and shared parts (butt stock, scope, bipod, pistol grip, box magazine) in poseFor's weapon frame
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
+- line meshes (`lines.js`, T5, docs/terrain-asset-plan.md §2): `LINES` builders by model id, each a run of the given length
+  along x centred on 0, whole or broken (a gap with the fallen stones, sandbags, logs or wire beside it): v214's low wall
+  (dry stone courses offset half a stone, ivy on some), balustrade and gate pillars (`0710`, `0820`), and new ones: dry-stone
+  terrace wall, North African sangar (stacked trapezoid layers), mud-brick wall with pilasters, sandbags (two deep at the
+  foot), log wall between stakes, palm-frond and wooden fences, hedge and tamarisk windbreak (natural-growth clumps on
+  stems), concertina wire on pickets, and the low stone ridge a destroyed wall leaves. `lineMesh(id, colour, { length,
+  broken, v, snow })`, seeded by variant; uses props.js's primitives and `palette`
 - terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
   log, vineyard, cart, pile, crate, drum, tyre, the hedgehog set on three feet), new ones (palm, three dunes as height
   fields that neither cast nor take shadow, scree, stone and brick rubble) and natural vegetation (2026-12-19): broadleaf
@@ -62,8 +69,13 @@
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
 - `createPropSprites(makeCanvas)` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (false when
-  the model has no builder): each prop baked at 16 px per metre at the nearest 15° step, once (oldest dropped past 1500
-  frames); `bake: false` draws the nearest step already baked, or nothing (a gliding camera). `PROPS`, `propMesh`
+  the model has no builder): each prop baked at the zoom's bake scale at the nearest 15° step, once (oldest dropped past 1500
+  frames); `bake: false` draws the nearest step already baked at any bake scale, or nothing (a gliding camera). `PROPS`, `propMesh`;
+  `BAKES` [8, 12, 16] px per metre and `bakeScale(scale)` → the smallest at least 1.4× the zoom's px per metre (the art rule's
+  "baked at 1.5× display", 2026-12-19: zoom 1 bakes at 8, a third of the time of 16), shared with the line sprites
+- `createLineSprites(makeCanvas)` → `{ draw(ctx, id, colour, x, y, { angle, length, broken, v, snow, scale, pitch, bake = true }) }`
+  (false when the model has no builder): a line piece baked at its angle to 1° (a run turned 180° is the same frame), its
+  length to 0.1 m and the zoom's bake scale, once; `bake: false` as for props within 30°. `LINES`, `lineMesh`
 - `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)

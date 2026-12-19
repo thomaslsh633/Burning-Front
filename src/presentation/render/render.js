@@ -11,6 +11,7 @@ import { fromKey, neighbour } from '../../logic/hex/index.js';
 import { sectorOwners } from '../../logic/capture/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
+import { hexOfPoint } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
@@ -28,9 +29,11 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * models: presentation/models createModels(); a unit whose squad has a model is drawn as it (D7-1; infantry squads as their soldiers, D7-2h), others as a disc.
  * ground: presentation/terrain createGround(); with it the ground is the painted world image (T1), else grey steps by cover.
  * props: presentation/models createPropSprites(); with it (and ground) objects stand as their props (T4), else as flat marks.
+ * lines: presentation/models createLineSprites(); with it (and ground) walls, hedges, fences, sandbags and wire stand as their
+ * line meshes (T5), else as flat strokes on the hex edges.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
   let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null };
@@ -77,19 +80,35 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       ctx.fillStyle = colour; ctx.globalAlpha = t.featureKind === 'structure' ? 0.85 : 0.5; ctx.fill(); ctx.globalAlpha = 1;
     };
     const reach = 2 * size, tall = 15 * (W / 7);   // a prop's base this far off the canvas can still show (a 15 m tree below its bottom edge)
+    const off = q => q.x < -reach || q.x > ctx.canvas.width + reach || q.y < -reach || q.y > ctx.canvas.height + tall;
+    // line pieces by the hex that draws them: an edge piece goes with the higher of its two hexes (it stands on the cliff
+    // top), else with the one behind, so the hex in front (its props, its raised faces) draws over it
+    const inMap = h => h.c >= 0 && h.r >= 0 && h.c < m.cols && h.r < m.rows, linesBy = new Map(), elevOf = h => hexAt(state, data, h).elev ?? 0;
+    for (const p of lines ? ground.linesOf?.(state, data) ?? [] : []) {
+      const a = (p.angle * Math.PI) / 180, nu = -Math.sin(a) * 0.08, nv = Math.cos(a) * 0.08;
+      const h = p.length ? [hexOfPoint(p.u + nu, p.v + nv), hexOfPoint(p.u - nu, p.v - nv)].filter(inMap).sort((x, y) => elevOf(y) - elevOf(x) || depth(x) - depth(y))[0] : hexOfPoint(p.u, p.v);
+      if (h && inMap(h)) { const k = `${h.c},${h.r}`; if (!linesBy.has(k)) linesBy.set(k, []); linesBy.get(k).push(p); }
+    }
+    /** What stands on hex h, back to front: its props (else a stand-in mark) and the line pieces it draws. */
     const standOn = (h, t) => {
+      const items = (linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => {
+        if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
+          const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke
+          ctx.strokeStyle = p.look.colour; ctx.lineWidth = Math.max(2, size * 0.16); ctx.beginPath();
+          ctx.moveTo(q.x - Math.cos(a) * s, q.y - Math.sin(a) * s * squash); ctx.lineTo(q.x + Math.cos(a) * s, q.y + Math.sin(a) * s * squash); ctx.stroke();
+        }
+        return true;
+      } }));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
       const look = id && ground.lookAt(state, data, id);
-      if (t.featureKind !== 'wreck' && (!look?.colour || (['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id))) return;   // a map trench or crater: in the ground image (T2, T3)
-      if (props && t.featureKind === 'object' && look.class === 'prop') {
-        let drawn = true;
-        for (const p of ground.propsAt(state, data, h, id).map(p => ({ ...p, q: project(p.u * size, p.v * size, t.elev) })).sort((a, b) => a.q.y - b.q.y)) {
-          if (p.q.x < -reach || p.q.x > ctx.canvas.width + reach || p.q.y < -reach || p.q.y > ctx.canvas.height + tall) continue;
-          drawn = props.draw(ctx, p.model, look.colour, p.variant, p.q.x, p.q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) && drawn;
-        }
-        if (drawn) return;
+      let stand = t.featureKind === 'wreck' || (!!look?.colour && !(['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id));   // a map trench or crater: in the ground image (T2, T3)
+      if (stand && props && t.featureKind === 'object' && look.class === 'prop') {
+        for (const p of ground.propsAt(state, data, h, id)) items.push({ q: project(p.u * size, p.v * size, t.elev), draw: q => props.draw(ctx, p.model, look.colour, p.variant, q.x, q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) });
+        stand = false;
       }
-      mark(h, t, look);
+      let drawn = true;
+      for (const it of items.sort((a, b) => a.q.y - b.q.y)) if (!off(it.q)) drawn = it.draw(it.q) && drawn;
+      if (stand || !drawn) mark(h, t, look);
     };
     const GRID = `rgba(20,22,26,${(0.1 * Math.min(1, size / 22)).toFixed(3)})`;   // the grid overlay, faint while planning (art-direction §11.1: ≤ 15 %), fainter zoomed out
     paint(0);
@@ -135,8 +154,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); ctx.lineTo(p[3].x, p[3].y); ctx.moveTo(p[1].x, p[1].y); ctx.lineTo(p[4].x, p[4].y); ctx.stroke();
       }
     }
-    // hex-edge lines (hedges, walls, sandbags, wire; map and placed): edge d of a hex runs from its corner d to corner d + 1
-    const edgeKeys = [...Object.keys(mapOf(state, data).edges), ...Object.keys(state.map.changes.segments).filter(k => k.startsWith('placed:')).map(k => k.slice(7))];
+    // hex-edge lines (hedges, walls, sandbags, wire; map and placed) as flat strokes, without line meshes: edge d of a hex runs from its corner d to corner d + 1
+    const edgeKeys = ground && lines ? [] : [...Object.keys(mapOf(state, data).edges), ...Object.keys(state.map.changes.segments).filter(k => k.startsWith('placed:')).map(k => k.slice(7))];
     for (const ek of new Set(edgeKeys)) {
       const [c, r, d] = ek.split(',').map(Number), h = { c, r }, e = edgeAt(state, data, h, neighbour(h, d));
       if (!e || !LINE[e.kind]) continue;

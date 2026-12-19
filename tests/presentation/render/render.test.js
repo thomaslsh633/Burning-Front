@@ -54,3 +54,25 @@ test('props: an object with a prop look stands as its props in the terrain pass,
   assert.equal(run(false).marks.length, 1, 'no mesh for the model: the stand-in mark');
   assert.ok(run(true, { cull: () => null }).calls.every(c => c[6].bake === false), 'a gliding camera bakes nothing');
 });
+
+test('lines: line pieces stand in the terrain pass with the higher of their two hexes; without a mesh a stroke; no flat edge strokes', async () => {
+  const { linePieces } = await import('../../../src/presentation/terrain/index.js');
+  const { edgeKey } = await import('../../../src/logic/hex/index.js');
+  const looks = { hedge: { class: 'line', colour: '#4A5A36', models: ['hedge'] } };
+  const run = (elev, answer) => {
+    const { state, data } = testMatch([], { terrain: { '4,4': { elev } }, edges: { [edgeKey({ c: 4, r: 4 }, 4)]: 'hedge' } });
+    const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], linesOf: (s, d) => linePieces(s, d, k => looks[k] ?? null) };
+    const calls = [], strokes = [], view = createRenderer(22, { ground, lines: { draw: (...a) => { calls.push(a); return answer; } } }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => strokes.push(o.strokeStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+    view.draw(ctx, state, { selected: null }, data);
+    return { calls, strokes };
+  };
+  const flat = run(0, true), raised = run(1, true);
+  assert.equal(flat.calls.length, 1);
+  const [, id, colour, x, y, o] = flat.calls[0];
+  assert.equal(id, 'hedge'); assert.equal(colour, '#4A5A36'); assert.equal(o.bake, true);
+  assert.ok(Math.abs(((o.angle - 45 + 360) % 180) - 30) < 1e-6 || Math.abs(((o.angle - 45 + 360) % 180) - 150) < 1e-6, `an edge runs at 30° or 150° on the map, then the view's yaw: ${o.angle}`);
+  assert.ok(raised.calls[0][4] < y - 5 && Math.abs(raised.calls[0][3] - x) < 1e-6, 'on the raised hex\'s back edge it stands on the raised hex');
+  assert.ok([flat, raised].every(r => !r.strokes.includes('#4A5A36') && !r.strokes.includes('#5E6342')), 'a mesh: no stroke, and no flat edge stroke under it');
+  assert.ok(run(0, false).strokes.includes('#4A5A36'), 'no mesh for the model: a flat stroke in the look\'s colour');
+});

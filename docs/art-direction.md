@@ -323,6 +323,10 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   natural growth (2026-12-19): tapered limbs, clustered leaf clumps shaded dark to light, no inner edge lines on foliage.
   Winter (2026-12-19): snow and ice ground surfaces, snowy spruce and bare beech; a look's `snow` whitens a prop's
   upward faces.
+  Lines (2026-12-19, T5): walls, hedges, fences, sandbags and wire are code meshes (`presentation/models` lines.js) along
+  the map's polylines and hex edges, cut into edge-long pieces baked at their own angle, drawn in the terrain pass with
+  the props; broken below half HP (a gap, the fallen pieces beside it); a destroyed wall leaves a low rubble ridge.
+  Props and lines bake at 1.4–2× the zoom's scale (8, 12 or 16 px per metre), not always at the largest.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

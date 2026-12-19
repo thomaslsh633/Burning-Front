@@ -14,7 +14,7 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - reading `data/art/terrain.json`: the look of a terrain id in the map's theatre (`default_theatre` when the map has none)
 
 ## Public API (exported from `index.js`)
-- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), colourOf(state, data, h), faceOf(state, data, h) }`
+- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), faceOf(state, data, h) }`
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
 - `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
@@ -41,6 +41,10 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   `look.models` (one in the middle when alone or from five up, the others on a ring 0.3–0.55 radius out), turned by a
   multiple of 60° (six frames per model serve every camera 60° apart), variant 0–2, all seeded by the hex and the map;
   `createGround(…).propsAt` gives a hex's props with the map's seed
+- `linePieces(state, data, lookAt)` → [{ id, kind, look, model, u, v, angle, length, broken, variant }] (lines.js, T5): the
+  map's lines (polylines and single hex edges) and the lines sides placed, cut into pieces no longer than a hex edge, in
+  the kind the map changes left (a destroyed wall → its rubble; gone → nothing), broken below half the segment's full HP;
+  a look's second model (gate pillars) at both ends of a polyline; `createGround(…).linesOf` gives them in the map's theatre
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

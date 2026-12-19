@@ -83,6 +83,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   The converted v214 maps (`data/maps/skirmish`, `faymonville`) are reference only; new maps are made from scratch (2026-11-26).
   Skirmish was made symmetric (balanced, 2026-12-07); Faymonville is historical. Both use tier sites like every map (2026-12-08):
   Skirmish's v214 buildings became t1 / t2a / t2b / t3 (doctrine buildings dropped); Faymonville got the four near each HQ.
+  Faymonville has v214's walls and balustrades (24 runs) and its hedges and fences (80 hex edges) as map lines (2026-12-19).
 - Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350). No turn limit, no HQ-kill or resource win (v59).
   Settlement at every side's turn start (D2-9, `data/balance/victory.json`, v214 values): the side behind on VPs loses
   2 / 5 / 10 tickets for a lead of 1 / 2 / 3+, +1 per 6 consecutive settlements with the same leader (a shrinking lead halves

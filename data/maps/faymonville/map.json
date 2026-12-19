@@ -1,5 +1,5 @@
 {
- "about": "Converted from the v214 map \"faymonville\" by tools/maps/import-legacy.js; edit freely. Historical layout, not symmetric: not used for balance runs. Tier sites t1 / t2a / t2b / t3 near each HQ added (2026-12-08; v214 had none).",
+ "about": "Converted from the v214 map \"faymonville\" by tools/maps/import-legacy.js; edit freely. Historical layout, not symmetric: not used for balance runs. Tier sites t1 / t2a / t2b / t3 near each HQ added (2026-12-08; v214 had none). Walls and balustrades (v214's runs, as lines) and hedges and fences (v214's edges) added 2026-12-19 (docs/terrain-asset-plan.md §8, T5).",
  "meta": {
   "id": "faymonville",
   "kind": "historical",
@@ -619,5 +619,481 @@
    ],
    "rally": "37,27"
   }
+ },
+ "lines": [
+  {
+   "id": "low_wall_1",
+   "kind": "low_wall",
+   "points": [
+    [
+     27.321,
+     7.613
+    ],
+    [
+     27.321,
+     10.643
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_2",
+   "kind": "low_wall",
+   "points": [
+    [
+     19.464,
+     19.196
+    ],
+    [
+     19.221,
+     21.869
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_3",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.81,
+     17.503
+    ],
+    [
+     25.863,
+     21.335
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_4",
+   "kind": "low_wall",
+   "points": [
+    [
+     28.941,
+     25.789
+    ],
+    [
+     28.212,
+     28.819
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_5",
+   "kind": "low_wall",
+   "points": [
+    [
+     19.707,
+     35.902
+    ],
+    [
+     20.193,
+     37.462
+    ]
+   ]
+  },
+  {
+   "id": "balustrade_1",
+   "kind": "balustrade",
+   "points": [
+    [
+     18.006,
+     37.462
+    ],
+    [
+     18.209,
+     39.867
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_6",
+   "kind": "low_wall",
+   "points": [
+    [
+     23.152,
+     7.921
+    ],
+    [
+     24.374,
+     6.729
+    ],
+    [
+     25.848,
+     8.746
+    ],
+    [
+     24.626,
+     9.938
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_7",
+   "kind": "low_wall",
+   "points": [
+    [
+     23.152,
+     7.921
+    ],
+    [
+     23.557,
+     8.475
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_8",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.626,
+     9.938
+    ],
+    [
+     24.22,
+     9.383
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_9",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.196,
+     14.07
+    ],
+    [
+     24.204,
+     15.918
+    ],
+    [
+     21.804,
+     15.93
+    ],
+    [
+     21.796,
+     14.082
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_10",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.196,
+     14.07
+    ],
+    [
+     23.536,
+     14.073
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_11",
+   "kind": "low_wall",
+   "points": [
+    [
+     21.796,
+     14.082
+    ],
+    [
+     22.456,
+     14.079
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_12",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.66,
+     19.261
+    ],
+    [
+     24.683,
+     21.372
+    ],
+    [
+     22.34,
+     21.406
+    ],
+    [
+     22.317,
+     19.294
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_13",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.66,
+     19.261
+    ],
+    [
+     24.016,
+     19.27
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_14",
+   "kind": "low_wall",
+   "points": [
+    [
+     22.317,
+     19.294
+    ],
+    [
+     22.962,
+     19.285
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_15",
+   "kind": "low_wall",
+   "points": [
+    [
+     33.221,
+     16.752
+    ],
+    [
+     33.46,
+     14.858
+    ],
+    [
+     35.779,
+     15.248
+    ],
+    [
+     35.54,
+     17.142
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_16",
+   "kind": "low_wall",
+   "points": [
+    [
+     33.221,
+     16.752
+    ],
+    [
+     33.859,
+     16.859
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_17",
+   "kind": "low_wall",
+   "points": [
+    [
+     35.54,
+     17.142
+    ],
+    [
+     34.902,
+     17.035
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_18",
+   "kind": "low_wall",
+   "points": [
+    [
+     15.559,
+     33.131
+    ],
+    [
+     14.003,
+     33.563
+    ],
+    [
+     13.441,
+     30.869
+    ],
+    [
+     14.997,
+     30.437
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_19",
+   "kind": "low_wall",
+   "points": [
+    [
+     15.559,
+     33.131
+    ],
+    [
+     15.404,
+     32.39
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_20",
+   "kind": "low_wall",
+   "points": [
+    [
+     14.997,
+     30.437
+    ],
+    [
+     15.151,
+     31.178
+    ]
+   ]
+  },
+  {
+   "id": "low_wall_21",
+   "kind": "low_wall",
+   "points": [
+    [
+     24.88,
+     33.99
+    ],
+    [
+     23.474,
+     34.282
+    ],
+    [
+     23.12,
+     32.01
+    ],
+    [
+     24.526,
+     31.718
+    ]
+   ]
+  },
+  {
+   "id": "balustrade_2",
+   "kind": "balustrade",
+   "points": [
+    [
+     23.171,
+     41.77
+    ],
+    [
+     23.171,
+     38.685
+    ],
+    [
+     21.564,
+     38.685
+    ]
+   ]
+  },
+  {
+   "id": "balustrade_3",
+   "kind": "balustrade",
+   "points": [
+    [
+     19.329,
+     41.77
+    ],
+    [
+     19.329,
+     38.685
+    ],
+    [
+     20.936,
+     38.685
+    ]
+   ]
+  }
+ ],
+ "edges": {
+  "11,16,0": "fence",
+  "12,29,0": "hedge",
+  "12,29,1": "hedge",
+  "12,30,0": "hedge",
+  "12,31,0": "hedge",
+  "12,31,1": "fence",
+  "12,31,2": "fence",
+  "12,32,0": "hedge",
+  "13,20,1": "fence",
+  "13,28,1": "hedge",
+  "13,38,1": "fence",
+  "14,20,2": "fence",
+  "14,38,2": "fence",
+  "15,22,0": "fence",
+  "16,22,1": "fence",
+  "16,22,2": "fence",
+  "16,23,0": "fence",
+  "16,25,1": "fence",
+  "16,25,2": "fence",
+  "17,22,2": "fence",
+  "17,23,1": "fence",
+  "17,23,2": "fence",
+  "17,35,1": "hedge",
+  "18,13,0": "hedge",
+  "18,23,1": "fence",
+  "18,23,2": "fence",
+  "18,35,2": "hedge",
+  "19,11,0": "fence",
+  "19,11,1": "fence",
+  "19,13,2": "hedge",
+  "19,14,0": "hedge",
+  "20,14,1": "hedge",
+  "20,14,2": "hedge",
+  "20,15,0": "hedge",
+  "20,36,1": "hedge",
+  "21,14,2": "hedge",
+  "21,15,2": "hedge",
+  "21,16,0": "hedge",
+  "21,36,1": "hedge",
+  "21,36,2": "hedge",
+  "22,16,2": "hedge",
+  "22,36,1": "hedge",
+  "22,41,0": "fence",
+  "23,30,0": "fence",
+  "23,31,0": "fence",
+  "23,41,2": "fence",
+  "23,42,0": "fence",
+  "24,30,2": "fence",
+  "24,31,2": "fence",
+  "24,32,0": "fence",
+  "24,33,0": "fence",
+  "24,42,2": "fence",
+  "25,16,1": "hedge",
+  "25,16,2": "hedge",
+  "25,32,2": "fence",
+  "25,33,2": "fence",
+  "26,16,1": "hedge",
+  "26,16,2": "hedge",
+  "27,11,0": "fence",
+  "27,11,1": "fence",
+  "27,16,1": "hedge",
+  "27,16,2": "hedge",
+  "28,16,1": "hedge",
+  "28,16,2": "hedge",
+  "29,11,2": "fence",
+  "29,12,0": "fence",
+  "30,37,0": "fence",
+  "30,9,0": "fence",
+  "31,11,0": "fence",
+  "31,11,1": "fence",
+  "31,29,0": "hedge",
+  "31,36,2": "fence",
+  "31,8,2": "fence",
+  "32,29,2": "hedge",
+  "32,30,0": "hedge",
+  "32,31,0": "hedge",
+  "33,30,2": "hedge",
+  "33,31,2": "hedge",
+  "35,29,2": "fence",
+  "35,30,0": "fence"
  }
 }

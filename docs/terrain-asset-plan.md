@@ -119,7 +119,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | **T2 Linear features** (done 2026-12-18; water stays a ground region) | roads / tracks (edge midpoints, widths), wadi water and sea banks, trench cuts | a road / water test map | junctions, bends, dead ends all read; no direction cue |
 | **T3 Decals** (done 2026-12-18; scorch moves to T7: it comes from fire in play, not from the map) | sand / hardpan / scrub patches spanning 1–3 hexes, craters (3 sizes), tyre tracks, scorch | preview sheet | ground still T1; patches hide the grid |
 | **T4 Props, batch 1** (done 2026-12-19; Italy's v214 trees, tufts, carts and piles ported with it; reeds ported, placed when a ground look gets scatter) | rocks, scrub, camel thorn, dunes, palms, acacia, tank traps, drums and crates, rubble | sheet of every prop at 6 yaws beside a soldier and a Panzer III | scale, value band, no floating (every mesh touches the ground) |
-| **T5 Lines** | sangar, sandbags, concertina wire, mud-brick wall, palm fence, with broken states | a line test map | lines read as lines at zoom ×0.5; broken states clear |
+| **T5 Lines** (done 2026-12-19; v214's low wall, balustrade and gate pillars ported; Faymonville's walls, hedges and fences from v214; props and lines bake at 8 / 12 / 16 px per metre by zoom) | sangar, sandbags, concertina wire, mud-brick wall, palm fence, with broken states | a line test map | lines read as lines at zoom ×0.5; broken states clear |
 | **T6 Structures** | desert houses (3 sizes), mosque, tent HQ, depot, vehicle park, stone bridge, bunker; intact / damaged / ruins | sheet + a village test map | footprints match the hexes; ruins read as passable rubble |
 | **T7 Effects** | dust, sand burst on shell hits, water splash | in-game playback | budget of art-direction §5.5 |
 | **T8 Italy set** | grass, terraces, olive / cypress, stone and terracotta villages, hedges, river and Bailey bridges | as T1–T6 | as above |
@@ -160,7 +160,7 @@ coordinates) is not reused; placement is §2 rule 5.
 | `farm`, `farm2`, `barn`, `mill`, `boathouse` (`0710`) | `house` | Italy | T8 |
 | `town`, `villa` (`0710`) | `house_large` | Italy | T8 |
 | `damaged()` / `ruin()` stages for any house built on its `DIMS` (`0710`) | the damaged and ruined states of every house (§4), also the new desert houses | both | T6 |
-| `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at gaps) | Italy | T8 |
+| `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at the ends of a run), whole and broken | Italy | T5 (ported 2026-12-19) |
 | stone arch `bridge` (`0640` v138) | structure `bridge` (Italy); the one-arch cut of it for the wadi bridge | both | T6 |
 | `jetty` (`0640`) | harbour / river decor beside `deep_water` | both | T6 |
 | `cypress`, `cypress2`, `tree`, `orchard`, `vineyard` (`0710`), `oak`, `tuft` (`0780` v153), `pines` (`0770` v152) | `forest_light` / `forest` / `forest_dense` clusters, `vineyard` vine rows (cut to 3 rows), grass tufts | Italy | T4 (ported, then replaced by natural vegetation 2026-12-19: same ids); T8 (orchard size, placement in rows) |
@@ -178,7 +178,7 @@ coordinates) is not reused; placement is §2 rule 5.
 | hedgehogs from the `vp` mast (`0800`) | `tank_trap` steel hedgehogs on their own, set on three feet (v214's stood on one bar end) | T4 |
 | `bags`, `crate`, `drum`, `tyre` helpers (`0590`) | `sandbag_row` segment; `debris` fuel drums, crates, tyres | T4, T5 |
 | `net`, `tent`, `tower` helpers (`0590`) | camouflage nets, Afrikakorps / British tent HQ and depots, watchtower | T6 |
-| `low_wall` (`0710`) | **sangar** (`stone_wall` in North Africa): uncoursed dry stone, no coping, desert stone | T5 |
+| `low_wall` (`0710`) | **sangar** (`stone_wall` in North Africa): uncoursed dry stone, no coping, desert stone | T5 (done: stacked trapezoid layers) |
 
 **Not reused**: `lilac`, `lavender`, `flowerbed`, `planter` (garden decor no map needs); v214's 2D canvas drawings of
 trees, rocks, craters and houses (`0440` v99: replaced by the 3D props and the decals); hedges and fences (v214 drew
@@ -219,7 +219,7 @@ seeded natural scatter (oaks, pine clumps, grass tufts, reeds, hay bales, boulde
 | Gap | Effect | Action |
 | --- | --- | --- |
 | no `theatre` in the map | painted with North Africa sand; it is an Italian village | `meta.theatre: "italy"` (done with this step) |
-| no lines at all: the importer dropped every wall, balustrade, hedge and fence | 0 cover edges where v214 had light cover around the village and the villa | port the runs (`V146_LINES`, the v135 hedges and fences, the v152 yard walls) as map `lines` (T5) |
+| no lines at all: the importer dropped every wall, balustrade, hedge and fence | 0 cover edges where v214 had light cover around the village and the villa | port the runs (`V146_LINES`, the v135 hedges and fences, the v152 yard walls) as map `lines` (done T5: 24 wall and balustrade runs as polylines, 80 hedge and fence edges) |
 | 1220 scenery forest hexes drawn as stand-in marks | busy dots around the play area | forest floor painted in the forest colour as v214 did (this step); trees as props (done, T4) |
 | field hexes are plain brown | v214 showed vine rows and wheat | vine-row hexes become `vineyard`, the orchard `olive_grove` (T8, with the models) |
 | reeds on the lake shore, rocky bridge banks | art only in v214 | candidates for `marsh` and `scree` when the map is reworked (T8) |

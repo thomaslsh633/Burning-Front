@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Walls, hedges, sandbags and wire on the map (2026-12-19)
+- Walls, hedges, fences, sandbags and barbed wire stand on the map as 3D models along their lines instead of flat
+  strokes: dry-stone walls with gate pillars, balustrades, terrace walls, sangars, mud-brick walls, palm-frond and wooden
+  fences, hedges and tamarisk windbreaks, log walls in winter, concertina wire on pickets.
+- A wall below half its HP shows a gap with the fallen stones beside it; a destroyed one leaves a low rubble ridge.
+- Faymonville gets v214's village walls, balustrades, hedges and fences back (they are cover again).
+- The map draws faster the first time: trees, rocks and lines are baked at the size the zoom needs.
+
 ## rewrite — Natural trees and a winter theatre (2026-12-19)
 - Trees and bushes grow as branching limbs with leafy clumps instead of stacked balls: oaks, stone pines, olives,
   acacias, cypresses, fruit trees, spruce, broom, saltbush, camel thorn, bramble.
