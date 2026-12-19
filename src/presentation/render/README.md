@@ -6,13 +6,14 @@
 - the camera: quarter view, map turned 45°, seen from 35° above the ground (SPEC §9; same projection as the greybox)
 - camera / projection, hex → screen
 - passes: terrainPass (cached offscreen; with `ground` (presentation/terrain) the painted world image through the view, raised hexes
-  back to front with cliff faces and their clipped tops, a 10 % grid overlay and flat stand-in marks for objects and structures
-  until their props exist; without it grey steps by cover; hex-edge lines of the map and placed sandbags / wire, a cross on tank traps), the side's own mines (`hl.mines`), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
+  back to front with cliff faces and their clipped tops, a 10 % grid overlay, and on each hex in the same order its props
+  (T4, `props`: presentation/models createPropSprites, placed by presentation/terrain; units are drawn over them; a gliding
+  camera bakes no new frame) or a flat stand-in mark (structures and wrecks until T6, a model with no mesh); without it grey steps by cover; hex-edge lines of the map and placed sandbags / wire, a cross on tank traps), the side's own mines (`hl.mines`), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 
 ## Public API (exported from `index.js`)
-- `createRenderer(size, { yaw, pitch, makeCanvas })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done
+- `createRenderer(size, { yaw, pitch, makeCanvas, cull, models, ground, props })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done
   (D3-2, Canvas 2D; the terrain pass is cached offscreen and redrawn only when the map or camera changes). Sprites, banners,
   HP bars and effects come with art (D7); PixiJS only if a phone misses 60 fps (`node tools/greybox/fps.js`).
   D3-3d: overlay shapes, fog (own cached layer), banners (HP segments, marks, rank; decluttered by zoom), path pips, sight

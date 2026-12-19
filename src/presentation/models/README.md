@@ -34,6 +34,14 @@
   `variants` (body and hold changes; `variantsOf(poses, name, cls)` lists those a class may take)
 - small arms (`weapons.js`, D7-2g): `weaponFor(table, weaponId)` maps a unit-data weapon id to a model of `data/art/small-arms.json` (ordered regex rules); `addWeapon(M, table, model, weapon, k)` builds it from gear.js shapes and shared parts (butt stock, scope, bipod, pistol grip, box magazine) in poseFor's weapon frame
 - infantry (`infantry.js`, D7-2e): `soldierFor(table, faction, entity)` picks outfit, kit and cap for a unit member entity from `data/art/infantry.json` rules (regex on the entity id; guns skipped)
+- terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
+  log, vineyard, cart, pile, crate, drum, tyre, the hedgehog set on three feet), new ones (palm, three dunes as height
+  fields that neither cast nor take shadow, scree, stone and brick rubble) and natural vegetation (2026-12-19): broadleaf
+  trees (oak, tree, orchard, olive, acacia, stone pines) from `grow`n tapered limbs carrying leaf clumps (a subdivided
+  icosahedron pushed in and out, normals bent toward the crown, vertex colours dark → light by how sunlit), conifers (fir,
+  sapling) as tiers of drooping sprays, cypress spindles, a bare beech of five-deep twigs, bramble stems, shrubs and grass
+  blades; foliage is a `soft` material (no inner edge line). `propMesh(id, colour, v, snow = 0)` in the look's colour
+  (`'#RRGGBB'`), seeded per variant; `snow` (the look's, 0–1) whitens each vertex by how far its normal faces up
 - the sprite cache (`sprites.js`): a vehicle model's `riders` (the R75's driver and sidecar gunner: `riderFigures`, squad.js) baked into its hull mesh, so the vehicle hides what is inside it; each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
   per living soldier at its formation slot (its image `figure_scale` × life size, data/art/infantry.json; crews life size), each look baked on demand at the nearest of 8 directions (least recently used
@@ -53,6 +61,9 @@
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
+- `createPropSprites(makeCanvas)` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (false when
+  the model has no builder): each prop baked at 16 px per metre at the nearest 15° step, once (oldest dropped past 1500
+  frames); `bake: false` draws the nearest step already baked, or nothing (a gliding camera). `PROPS`, `propMesh`
 - `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)

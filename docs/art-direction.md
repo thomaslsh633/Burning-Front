@@ -69,7 +69,8 @@ were moved into the T1 band (sand #B39A72, track #AD9B77, grass #888B60, road #A
 | **Ardennes winter** | high-key snow, cold overcast | #F2F5F8 | #6C7896 | snow #D9DDE2, trodden snow #C3C7CC, road slush #A9AAA6 | pine #3E4A3F, log wall #5E5048, snow sandbag #B8B4AA |
 
 Snow is the one theatre where T1 sits above L* 65: there units rely on **dark values** (L* 20–45) and saturated team
-plates, and T2 goes darker than the ground.
+plates, and T2 goes darker than the ground. In `data/art/terrain.json` the `winter` theatre (2026-12-19) sets its band to
+L* 50–88 (`t1_lightness`): snow 85–88, slush roads and frozen ground 63–83, open water down to 50.
 
 ### 2.4 Sides and factions
 
@@ -209,7 +210,8 @@ Checked by the gate (§9).
 
 - No per-hex terrain tiles: the ground is painted as continuous world-space layers into the cached terrain canvas (D3-2).
 - No grid lines baked into the terrain; the grid is a separate, toggleable overlay.
-- Depth: everything (terrain faces, props, units, overhanging vehicles) drawn back to front by projected depth.
+- Depth: everything (terrain faces, props, units, overhanging vehicles) drawn back to front by projected depth; props sit in
+  the terrain cache, so units are drawn over them (§10, T4).
 
 ### 5.5 Animation and VFX
 
@@ -314,6 +316,13 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   Ground painter (2026-12-18): the per-pixel painter is now v214's (`v99Paint`), ported to world space: borders warped up
   to half a hex and softened by jittered samples, a surface per look (meadow dry patches, furrows, sand ripples, mud ruts,
   vine rows, forest floor, water), bank relief toward a world-fixed light, grain. The image gets up to 32 px per radius.
+  Props (2026-12-19, T4): objects stand as code meshes (`presentation/models` props.js) baked per 15° step, placed by the
+  hex key (1–6 per hex, turned by multiples of 60°) and drawn in the cached terrain pass back to front with the raised
+  hexes. Units are drawn over props, not depth-sorted with them (§5.4): a tree never hides a unit. Dunes neither cast nor
+  take shadow (lit from the camera's side, their own shadow on the far slope read as a hollow). Trees and bushes are
+  natural growth (2026-12-19): tapered limbs, clustered leaf clumps shaded dark to light, no inner edge lines on foliage.
+  Winter (2026-12-19): snow and ice ground surfaces, snowy spruce and bare beech; a look's `snow` whitens a prop's
+  upward faces.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

@@ -36,3 +36,21 @@ test('sector borders: a held sector is outlined in its side colour, a neutral on
   assert.ok(!draw([{ id: 'a', owner: null }, { id: 'b', owner: null }]).includes('#C8553D'));
   assert.ok(draw([{ id: 'a', owner: 'red' }, { id: 'b', owner: null }]).includes('#C8553D'), 'red holds a sector: its border and point in red');
 });
+
+test('props: an object with a prop look stands as its props in the terrain pass, else as a flat mark', async () => {
+  const { propsOf } = await import('../../../src/presentation/terrain/index.js');
+  const { state, data } = testMatch([], { terrain: { '4,3': { object: 'forest' } } });
+  const look = { class: 'prop', colour: '#5E6B45', models: ['oak'], per_hex: [4, 4] };
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'forest' ? look : null), propsAt: (s, d, h) => propsOf(h, look, 1), faceOf: () => [1, 2, 3] };
+  const run = (answer, opts = {}) => {
+    const calls = [], marks = [], view = createRenderer(22, { ground, props: { draw: (...a) => { calls.push(a); return answer; } }, ...opts }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+    view.draw(ctx, state, { selected: null }, data);
+    return { calls, marks };
+  };
+  const drawn = run(true);
+  assert.equal(drawn.calls.length, 4); assert.equal(drawn.marks.length, 0);
+  for (const [, id, colour, , , , o] of drawn.calls) { assert.equal(id, 'oak'); assert.equal(colour, '#5E6B45'); assert.equal((o.angle - 45) % 60, 0); assert.equal(o.bake, true); assert.equal(o.snow, undefined); }
+  assert.equal(run(false).marks.length, 1, 'no mesh for the model: the stand-in mark');
+  assert.ok(run(true, { cull: () => null }).calls.every(c => c[6].bake === false), 'a gliding camera bakes nothing');
+});

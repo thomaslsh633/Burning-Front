@@ -17,7 +17,7 @@ export class Mesh {
   constructor() { this.P = []; this.N = []; this.C = []; this.M = []; this.G = []; this.grp = 0; this.mats = []; this.UV = []; }   // G: per-triangle part (1 = turret, set by grp while building)
   /**
    * A material: { c: [r, g, b] albedo, spec, dirt (ground dirt 0–1), noise (surface variation), shadow (casts), recv (takes
-   * cast shadows and AO), tex? }. tex = { w, h, sx, sy (metres per tile), idx (colour index per pixel), pal ([r, g, b] per
+   * cast shadows and AO), soft (no inner edge line: foliage), tex? }. tex = { w, h, sx, sy (metres per tile), idx (colour index per pixel), pal ([r, g, b] per
    * index) }: a pattern repeated mirrored over the triangles' uv (metres), the pixel's colour × pal / 200.
    */
   mat(rgb, o) { this.mats.push({ c: rgb, spec: 0, dirt: 1, shadow: true, noise: 1, ...o }); return this.mats.length - 1; }
@@ -219,14 +219,15 @@ export function renderMesh(mesh, o) {
   const R = Math.max(2, Math.round(0.2 * SB)), dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]], ed = Math.max(1, Math.round(1.5 * ss));
   for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
     const k = y * BW + x;
-    if (!cov[k] || mesh.mats[mesh.M[idb[k]]].recv === false) continue;
-    const z = zb[k];
+    const mat = cov[k] && mesh.mats[mesh.M[idb[k]]];
+    if (!mat || mat.recv === false) continue;
+    const z = zb[k], lines = !mat.soft;   // a soft material (foliage) takes the occlusion but no inner edge line: leaf clumps are no hard edges
     let occ = 0, edge = 0;
     for (const [dx, dy] of dirs) {
       const xx = Math.round(x + dx * R), yy = Math.round(y + dy * R);
       if (xx >= 0 && yy >= 0 && xx < BW && yy < BH) { const dz = zb[yy * BW + xx] - z; if (dz > 0.03 && dz < 0.9) occ += Math.min(1, dz / 0.35); }
       const xe = Math.round(x + dx * ed), ye = Math.round(y + dy * ed);
-      if (xe >= 0 && ye >= 0 && xe < BW && ye < BH && cov[ye * BW + xe] && z - zb[ye * BW + xe] > 0.16) edge = 1;
+      if (lines && xe >= 0 && ye >= 0 && xe < BW && ye < BH && cov[ye * BW + xe] && z - zb[ye * BW + xe] > 0.16) edge = 1;
     }
     const fct = Math.max(0.35, 1 - occ / 8) * (edge ? 0.6 : 1), k4 = k * 4;
     img[k4] *= fct; img[k4 + 1] *= fct; img[k4 + 2] *= fct;

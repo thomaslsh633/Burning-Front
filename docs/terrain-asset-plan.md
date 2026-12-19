@@ -21,7 +21,7 @@ destroyed states pair up — informs this plan.
 | **Road pieces** per hex (straight, bends, junctions) | 35 | **Edge-midpoint rule** (§11.2): roads, tracks, streams and trenches drawn procedurally from each hex and its neighbours; fixed widths at the edge midpoints. |
 | **Map objects**, free-placed sprites that ignore the grid: large patches (GrassPatch up to 195 × 162 px ≈ 3 hexes, SandPatch, MudPatch, AirfieldPatch), hills, cliff pieces, tree clusters, villages, fields | ~90 families, 2–12 variants each | Same idea, two kinds (§2): **flat decals** (patches, fields, craters, tracks, scorch) painted in world space; **raised props** (trees, rocks, walls, buildings) as 3D meshes baked per view angle. Placement seeded by the hex key, 1–5 instances, jittered, allowed to overhang neighbours. |
 | **Intact / destroyed pairs**: City ↔ CityRuins, Village ↔ VillageRuins, forest ↔ ForestBurn, fields ↔ FieldsBurn; bridges in 6 broken states (`Destroyed`) | every destructible | **Rule**: every destructible asset ships with its states (§4). |
-| **Theatre variants**: `tilesetWinter` / `mapobjectsWinter` keep the same names with snow art | 2 sets | Theatre is data: same ids, a theatre picks materials, palette and prop models (§3). Winter is out of release scope; North Africa then Italy. |
+| **Theatre variants**: `tilesetWinter` / `mapobjectsWinter` keep the same names with snow art | 2 sets | Theatre is data: same ids, a theatre picks materials, palette and prop models (§3). North Africa, Italy, and the Ardennes winter (in scope since user 2026-12-19). |
 | **Effects**: WaterSplash, small splash, underwater explosion, water impact (sprite animations) | — | D7 effects (art-direction §5.5); listed in §5 P7 only. |
 | **Atlases** packed by TexturePacker with polygon trimming | 1024–2048 px sheets | Sprites are baked at run time from code and cached (no files to pack); one terrain atlas ≤ 2048 × 2048 per theatre (art-direction §5.2). |
 
@@ -38,7 +38,7 @@ One test decides: **does it stand up from the ground?**
 | **G — ground material** (2D) | flat, covers whole hexes | procedural texture written in code (seeded noise layers, art-direction §2.1 T1 limits: low contrast, low frequency, period ≥ 6 hexes); CC0 textures only if procedural cannot reach the look (licence in `assets/LICENSES.md`) | world-space merged region per ground into the terrain cache, rebuilt per yaw |
 | **F — linear feature** (2D) | flat, follows hexes and neighbours: road, track, street, stream, river bank, trench cut | procedural from the edge-midpoint rule | into the terrain cache over G |
 | **D — decal** (2D) | flat, irregular, free-placed: sand / hardpan / scrub patches, crater, scorch, tyre and track marks, field rows, wadi bed | procedural shapes (noise-edged blobs, radial crater, stripe fields) | into the terrain cache over G and F |
-| **P — prop** (3D) | rises above ~0.3 m: rock, boulder, bush, scrub clump, palm, acacia, olive, cypress, pine, dune crest, rubble, debris, tank trap, wreck | mesh written in code (like the vehicles: `presentation/models` primitives), no imported meshes | baked to a sprite per yaw (6 yaws: a static prop needs only 6), depth-sorted with units |
+| **P — prop** (3D) | rises above ~0.3 m: rock, boulder, bush, scrub clump, palm, acacia, olive, cypress, pine, dune crest, rubble, debris, tank trap, wreck | mesh written in code (like the vehicles: `presentation/models` primitives), no imported meshes | baked to a sprite per 15° step at the view's pitch, each instance turned by a multiple of 60° (a camera turned 60° reuses every frame); drawn in the cached terrain pass, back to front with the raised hexes; units are drawn over props (T4 decision: props never hide a unit) |
 | **L — line** (3D) | an obstacle on a hex edge or polyline: stone wall / sangar, low wall, rubble wall, sandbag row, wire, fence, hedge, balustrade | a short segment mesh per kind, repeated along the line | per segment, depth-sorted; HP changes swap to the damaged mesh |
 | **S — structure** (3D) | buildings, HQ, production buildings, bunkers, bridges, emplacements' pits | mesh written in code, footprint = the structure's hexes | baked per yaw, depth-sorted; states per §4 |
 | **E — effect** (2D sprite frames) | splash, dust, smoke, fire, explosion | particles and baked frames (art-direction §5.5) | effect layer |
@@ -61,7 +61,7 @@ Rules shared by all classes:
 7. **Budget**: ≤ 2048 × 2048 terrain atlas per theatre after baking; props baked at 1.5× display scale, ground at 1×
    (art-direction §5.2).
 
-## 3. Inventory: every terrain id and its asset (North Africa → Italy)
+## 3. Inventory: every terrain id and its asset (North Africa → Italy; winter in `data/art/terrain.json`)
 
 Data home (proposed): `data/art/terrain.json` — per theatre: light, palette, and for each `terrain.json` id its class,
 material / model ids, variant count and instances per hex. Code home (proposed new folder, CLAUDE.md "propose before
@@ -77,7 +77,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | ground `cobblestone` | F | town street (Tobruk, Bardia) | village street |
 | ground `shallow_water` | G | wadi pool / salt pan edge | stream, ford |
 | ground `deep_water` | G | sea (harbour, coast) with perturbed bank | river |
-| ground `snow`, `ice` | — | out of release scope | — |
+| ground `snow`, `ice` | G | — (`none`) | — (`none`); winter: snow #D9DDE2 with wind drifts and trodden patches, ice #B9C6CF with cracks and dusting (2026-12-19) |
 | object `crater` | D (+ low P rim) | shell crater, 3 sizes | same |
 | object `trench` | F + L | dug-in trench with sandbag lip | same |
 | object `bush` | P | camel thorn / saltbush clumps | broom, maquis |
@@ -118,7 +118,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | **T1 Ground painter** (done 2026-12-18) | replace the grey per-hex fill: merged world-space regions per ground, procedural North Africa materials (sand, hardpan, track, scrub), macro noise tint, perturbed biome borders, terraces with earth cliff faces, grid as an overlay (≤ 15 %) | `test32` and a desert test map at 6 yaws × 3 zooms | seam test (art-direction §11.5): no seam line, no gap, honeycomb invisible with the grid off |
 | **T2 Linear features** (done 2026-12-18; water stays a ground region) | roads / tracks (edge midpoints, widths), wadi water and sea banks, trench cuts | a road / water test map | junctions, bends, dead ends all read; no direction cue |
 | **T3 Decals** (done 2026-12-18; scorch moves to T7: it comes from fire in play, not from the map) | sand / hardpan / scrub patches spanning 1–3 hexes, craters (3 sizes), tyre tracks, scorch | preview sheet | ground still T1; patches hide the grid |
-| **T4 Props, batch 1** | rocks, scrub, camel thorn, dunes, palms, acacia, tank traps, drums and crates, rubble | sheet of every prop at 6 yaws beside a soldier and a Panzer III | scale, value band, no floating (every mesh touches the ground) |
+| **T4 Props, batch 1** (done 2026-12-19; Italy's v214 trees, tufts, carts and piles ported with it; reeds ported, placed when a ground look gets scatter) | rocks, scrub, camel thorn, dunes, palms, acacia, tank traps, drums and crates, rubble | sheet of every prop at 6 yaws beside a soldier and a Panzer III | scale, value band, no floating (every mesh touches the ground) |
 | **T5 Lines** | sangar, sandbags, concertina wire, mud-brick wall, palm fence, with broken states | a line test map | lines read as lines at zoom ×0.5; broken states clear |
 | **T6 Structures** | desert houses (3 sizes), mosque, tent HQ, depot, vehicle park, stone bridge, bunker; intact / damaged / ruins | sheet + a village test map | footprints match the hexes; ruins read as passable rubble |
 | **T7 Effects** | dust, sand burst on shell hits, water splash | in-game playback | budget of art-direction §5.5 |
@@ -135,6 +135,13 @@ Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rock
 3. **New terrain ids** (user 2026-12-18, replaces "no new ids"): grounds `hardpan`, `wadi`, `mud`, `marsh` and objects
    `scree`, `olive_grove`, `vineyard`, with design values in `data/rules/terrain.json` (SPEC §terrain). Salt flat was
    offered and not taken.
+4. **Winter theatre** (user 2026-12-19, replaces "winter out of release scope"): `winter` (the Ardennes, art-direction
+   §2.3) has a look for every id: snow and ice surfaces, slush roads, snowy spruce and bare beech, snowdrifts on the dune
+   meshes; props take a `snow` cover (upward faces whitened). Its ground band is L* 50–88 (`t1_lightness`). Lines and
+   structures are named as Italy's and wait for T5/T6.
+5. **Natural vegetation** (user 2026-12-19, replaces the v214 tree ports): trees and bushes grow from tapered branching
+   limbs with clustered, vertex-shaded leaf clumps (no inner edge lines); the model ids stay, the v214 builders for them
+   are gone.
 
 ## 7. Legacy (v214) 3D map models to reuse (user 2026-12-18)
 
@@ -156,8 +163,8 @@ coordinates) is not reused; placement is §2 rule 5.
 | `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at gaps) | Italy | T8 |
 | stone arch `bridge` (`0640` v138) | structure `bridge` (Italy); the one-arch cut of it for the wadi bridge | both | T6 |
 | `jetty` (`0640`) | harbour / river decor beside `deep_water` | both | T6 |
-| `cypress`, `cypress2`, `tree`, `orchard`, `vineyard` (`0710`), `oak`, `tuft` (`0780` v153), `pines` (`0770` v152) | `forest_light` / `forest` / `forest_dense` clusters, `field` vine rows, grass tufts | Italy | T8 |
-| `lamp`, `cart`, `pile`, `pots` (`0710`), `hay`, `log` (`0770`) | `debris` and decor | Italy | T8 |
+| `cypress`, `cypress2`, `tree`, `orchard`, `vineyard` (`0710`), `oak`, `tuft` (`0780` v153), `pines` (`0770` v152) | `forest_light` / `forest` / `forest_dense` clusters, `vineyard` vine rows (cut to 3 rows), grass tufts | Italy | T4 (ported, then replaced by natural vegetation 2026-12-19: same ids); T8 (orchard size, placement in rows) |
+| `lamp`, `cart`, `pile`, `pots` (`0710`), `hay`, `log` (`0770`) | `debris` and decor | Italy | T4 (cart, pile, hay, log); T8 (lamp, pots) |
 | Wehrmacht `hq`, `barracks`, `support_center`, `motor_pool`, `air_coy`, `tank_depot`, `outpost`, `doc_inf`, `doc_mech`, `doc_air` (`0590` v133) | Wehrmacht `hq`, `production`, `production_heavy` | Italy | T6 |
 | US `hq`, `barracks`, `support_center` (Quonset), `motor_pool`, `tank_depot`, `outpost`, `doc_*` (`0590`) | US Forces `hq`, `production`, `production_heavy` | Italy | T6 |
 | victory-point mast `vp`, resource-point pole `res` (`0800` v155) | capture point markers (both kinds) | both | T6 |
@@ -168,7 +175,7 @@ coordinates) is not reused; placement is §2 rule 5.
 | --- | --- | --- |
 | `boulder` (`0770`) | `rock` limestone outcrop (repainted; bigger, flatter blocks for escarpment rock) | T4 |
 | `tuft`, `reeds` (`0770`, `0780`) | dry grass tufts on `plains`; reeds at oasis `shallow_water` | T4 |
-| hedgehogs from the `vp` mast (`0800`) | `tank_trap` steel hedgehogs on their own | T4 |
+| hedgehogs from the `vp` mast (`0800`) | `tank_trap` steel hedgehogs on their own, set on three feet (v214's stood on one bar end) | T4 |
 | `bags`, `crate`, `drum`, `tyre` helpers (`0590`) | `sandbag_row` segment; `debris` fuel drums, crates, tyres | T4, T5 |
 | `net`, `tent`, `tower` helpers (`0590`) | camouflage nets, Afrikakorps / British tent HQ and depots, watchtower | T6 |
 | `low_wall` (`0710`) | **sangar** (`stone_wall` in North Africa): uncoursed dry stone, no coping, desert stone | T5 |
@@ -213,7 +220,7 @@ seeded natural scatter (oaks, pine clumps, grass tufts, reeds, hay bales, boulde
 | --- | --- | --- |
 | no `theatre` in the map | painted with North Africa sand; it is an Italian village | `meta.theatre: "italy"` (done with this step) |
 | no lines at all: the importer dropped every wall, balustrade, hedge and fence | 0 cover edges where v214 had light cover around the village and the villa | port the runs (`V146_LINES`, the v135 hedges and fences, the v152 yard walls) as map `lines` (T5) |
-| 1220 scenery forest hexes drawn as stand-in marks | busy dots around the play area | forest floor painted in the forest colour as v214 did (this step); trees as props (T4) |
+| 1220 scenery forest hexes drawn as stand-in marks | busy dots around the play area | forest floor painted in the forest colour as v214 did (this step); trees as props (done, T4) |
 | field hexes are plain brown | v214 showed vine rows and wheat | vine-row hexes become `vineyard`, the orchard `olive_grove` (T8, with the models) |
 | reeds on the lake shore, rocky bridge banks | art only in v214 | candidates for `marsh` and `scree` when the map is reworked (T8) |
 | slopes with hillshade | ours keeps terraces with cliff faces (T1 decision) | keep; revisit only if the user asks |

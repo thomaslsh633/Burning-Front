@@ -40,12 +40,12 @@ test('decal patches take colours of looks their theatre has', () => {
     for (const id of decals?.patch_looks ?? []) assert.ok(looks[id]?.colour && looks[id].class !== 'none', `${theatre} patch look ${id}`);
 });
 
-test('2D ground and features stay in the T1 band (L* 30-65, chroma <= 25)', () => {
-  for (const [theatre, { looks }] of Object.entries(art.theatres))
+test('2D ground and features stay in their theatre\'s T1 band (L* 30-65 unless set, chroma <= 25)', () => {
+  for (const [theatre, { looks, t1_lightness: [lo, hi] = [30, 65] }] of Object.entries(art.theatres))
     for (const [id, look] of Object.entries(looks)) {
       if (!['ground', 'feature'].includes(look.class)) continue;
       const [L, C] = lch(look.colour);
-      assert.ok(L >= 30 && L <= 65 && C <= 25, `${theatre}.${id} ${look.colour}: L* ${L.toFixed(1)}, chroma ${C.toFixed(1)}`);
+      assert.ok(L >= lo && L <= hi && C <= 25, `${theatre}.${id} ${look.colour}: L* ${L.toFixed(1)}, chroma ${C.toFixed(1)}`);
     }
 });
 

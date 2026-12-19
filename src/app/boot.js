@@ -11,7 +11,7 @@ import { createMatch } from '../logic/state/index.js';
 import { startMission } from '../logic/mission/index.js';
 import { createRenderer } from '../presentation/render/index.js';
 import { createGround } from '../presentation/terrain/index.js';
-import { createModels } from '../presentation/models/index.js';
+import { createModels, createPropSprites } from '../presentation/models/index.js';
 import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
@@ -53,7 +53,7 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
 export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
-  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units), ground = createGround(data.art.terrain, makeCanvas);   // one sprite cache and one ground image for every camera
+  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units), ground = createGround(data.art.terrain, makeCanvas), props = createPropSprites(makeCanvas);   // one sprite cache, one ground image and one prop cache for every camera
   const pan = ({ dx, dy }) => { if (getController().ui().mode?.kind !== 'turn') canvas.parentElement.scrollBy(-dx, -dy); };   // the turn stage: a drag aims, the map stays
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => (intent.type === 'pan' ? pan(intent) : getController().onIntent(intent)));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
@@ -62,7 +62,7 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     const box = canvas.parentElement, k = scale();
     const mid = view?.toGround((box.scrollLeft + box.clientWidth / 2) / k, (box.scrollTop + box.clientHeight / 2) / k);
     const cull = () => { const s = scale(); return { x: box.scrollLeft / s, y: box.scrollTop / s, w: box.clientWidth / s, h: box.clientHeight / s }; };
-    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull, models, ground } : { yaw: cam.yaw, makeCanvas, models, ground });
+    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull, models, ground, props } : { yaw: cam.yaw, makeCanvas, models, ground, props });
     const { w, h } = view.fit(state.map.cols, state.map.rows);
     // a resized canvas makes its next frame slow: while gliding it only grows; it takes its exact size once settled
     if (!gliding || w > canvas.width || h > canvas.height) Object.assign(canvas, gliding ? { width: Math.max(w, canvas.width), height: Math.max(h, canvas.height) } : { width: w, height: h });

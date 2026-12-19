@@ -5,6 +5,7 @@ export { VEHICLES } from './vehicles.js';
 export { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { createModels } from './sprites.js';
+export { PROPS, propMesh, createPropSprites } from './props.js';
 export { formation, memberWeapons, poseOf, squadFigures, crewFigures, crewSlots, riderFigures, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 export { poseBones, skinMesh, figureMesh, manFor, solveLimb, rotation, tintOf, partColour } from './skin.js';
 export { dressedMesh, toneOn, headFit, wornFigure } from './garment.js';

@@ -14,7 +14,7 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - reading `data/art/terrain.json`: the look of a terrain id in the map's theatre (`default_theatre` when the map has none)
 
 ## Public API (exported from `index.js`)
-- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), colourOf(state, data, h), faceOf(state, data, h) }`
+- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), colourOf(state, data, h), faceOf(state, data, h) }`
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
 - `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
@@ -23,7 +23,8 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   hexAt(c, r) → { rgb, surface }; the hex lookup is domain-warped (≤ 0.5 radius) and its colour averaged with three
   jittered samples 0.35 radius away (skipped inside a hex whose neighbours all match); the surface adds grain and its
   pattern (`SURFACES`: plain, meadow dry patches toward `tones.dry`, furrows, sand ripples, ruts and puddles, vine rows of
-  `tones.leaf` over `tones.soil`, forest floor, shallow and deep water); a bank facing the light is lit or shaded by the
+  `tones.leaf` over `tones.soil`, forest floor, shallow and deep water, snow drifts with trodden patches toward
+  `tones.dry`, ice with cracks and snow dusting); a bank facing the light is lit or shaded by the
   surfaces' relief; macro tone ±10 %, per-pixel grain. The slow noise fields sit on a 4-unit lattice. A ground look's
   `surface` paints its hex; an object look's (forest, vineyard) paints over its ground. `hexOfPoint(u, v)`,
   `lookOf(art, theatre, id)`, `valueNoise(seed)`, `hexRgb`, `rgbCss`
@@ -36,6 +37,10 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   land through the edge midpoints, all seeded by the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches
   and craters per pixel (no light side); `drawTracks(g, tracks, image)`; `trackLine(path)`; `hash01(c, r, salt, seed)`
 - `valueNoise(seed)` → (x, y) → [-1, 1] (noise.js), shared by the ground and the decals
+- `propsOf(h, look, seed)` → [{ model, u, v, turn, variant }] (props.js, T4): `look.per_hex` [min, max] instances of
+  `look.models` (one in the middle when alone or from five up, the others on a ring 0.3–0.55 radius out), turned by a
+  multiple of 60° (six frames per model serve every camera 60° apart), variant 0–2, all seeded by the hex and the map;
+  `createGround(…).propsAt` gives a hex's props with the map's seed
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

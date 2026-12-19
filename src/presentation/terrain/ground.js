@@ -4,12 +4,13 @@
 // theatre's looks (data/art/terrain.json) instead of two built-in palettes, the surface named per look instead of per
 // terrain id in code. Borders are domain-warped (≤ 0.5 radius) and softened by three jittered samples; each look's
 // surface adds its grain and pattern (meadow dry patches, field furrows, sand ripples, water, ruts, vine rows, forest
-// floor); water and forest banks shade by relief; a slow macro tone and per-pixel grain run over everything.
+// floor, snow drifts, cracked ice); water and forest banks shade by relief; a slow macro tone and per-pixel grain run over everything.
 import { neighbour } from '../../logic/hex/index.js';
 import { mapOf } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
 import { decalsOf, decalPainter, drawTracks, hash01 } from './decals.js';
 import { valueNoise } from './noise.js';
+import { propsOf } from './props.js';
 
 const ROOT3 = Math.sqrt(3), TAU = 2 * Math.PI;
 const UNIT = 20;   // v214 world units per hex radius: the ported constants below are in those units
@@ -19,6 +20,7 @@ export const SURFACES = {
   plain: { grain: 0.1 }, meadow: { grain: 0.16 }, furrows: { grain: 0.1 }, sand: { grain: 0.08 }, ruts: { grain: 0.12 },
   vine_rows: { grain: 0.1 }, forest: { grain: 0.16, relief: 0.18 },
   shallow_water: { grain: 0.07, relief: -1.05 }, deep_water: { grain: 0.05, relief: -1.7 },
+  snow: { grain: 0.06 }, ice: { grain: 0.04, relief: -0.5 },
 };
 const LIGHT = [-0.92 * 2.6, -0.38 * 2.6];   // toward the light, world-fixed (v214's was fixed to its one camera)
 
@@ -99,7 +101,9 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
       case 'forest': k *= 0.9 + det * 0.14; break;
       case 'sand': k += Math.sin(x * 0.5 + y * 0.2 + n1 * 6) * 0.04; break;   // ripples
       case 'ruts': k *= 1 + Math.sin((x * 0.72 + y * 0.69) * 1.1 + (m1 - 0.5) * 5) * 0.035; if (N(x * 0.08 + 4, y * 0.08) > 0.74) k *= 0.86; break;   // + puddles
-      case 'vine_rows': { const sn = Math.sin((x * 0.62 + y * 0.79) * 0.52 + (m2 - 0.5) * 0.6); if (sn > 0.25) { mixTo(c, tones.leaf, Math.min(1, (sn - 0.25) * 2.2) * 0.6); k *= 0.94 + det * 0.1; } else mixTo(c, tones.soil, 0.38); break; }
+      case 'snow': { const p = slow[3]; k += Math.sin(x * 0.21 + y * 0.08 + (m1 - 0.5) * 4) * 0.022; if (p > 0.6) mixTo(c, tones.dry, Math.min(1, (p - 0.6) * 3) * 0.4); break; }   // wind drifts, trodden patches
+      case 'ice': { if (Math.abs(Math.sin(x * 0.13 + (m1 - 0.5) * 7) + Math.sin(y * 0.11 + (m2 - 0.5) * 7)) < 0.04) k *= 0.93; if (N(x * 0.05, y * 0.35 + 7) > 0.68) k += 0.05; break; }   // cracks, snow dusting streaks
+      case 'vine_rows': { const sn = Math.sin((x * 0.5 + y * 0.866) * 0.52 + (m2 - 0.5) * 0.6); if (sn > 0.25) { mixTo(c, tones.leaf, Math.min(1, (sn - 0.25) * 2.2) * 0.6); k *= 0.94 + det * 0.1; } else mixTo(c, tones.soil, 0.38); break; }   // rows at 330° (v214: 322°), the vineyard look's prop turn
     }
     if (!inside) k -= ((SURFACES[at(wx + LIGHT[0], wy + LIGHT[1]).surface]?.relief ?? 0) - (sf.relief ?? 0)) * 0.07;   // relief: banks shade toward the light
     k += (hash01(Math.floor(x * 4), Math.floor(y * 4), 3, seed) - 0.5) * 0.035;   // grain
@@ -111,12 +115,12 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  * The ground of the shown map as one world image, made once per map and shared by every camera.
  * art: data/art/terrain.json; makeCanvas(w, h) → canvas. → {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
- *   lookAt(state, data, id) → look | null, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
+ *   lookAt(state, data, id) → look | null, propsAt(state, data, h, id) → props.js propsOf, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
  *   the commonest ground around it), faceOf(state, data, h) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
   let cache = null;
-  const theatreOf = m => m.theatre ?? art.default_theatre;
+  const theatreOf = m => m.theatre ?? art.default_theatre, seedOf = m => [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff;
   const isGround = (m, id) => lookOf(art, theatreOf(m), id)?.class === 'ground';
   /** The ground id a hex is painted with: its own, or under a feature (road, street) the commonest ground around it. */
   const groundIdOf = (m, rules, h) => {
@@ -136,6 +140,8 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
   };
   return {
     lookAt: (state, data, id) => lookOf(art, theatreOf(mapOf(state, data)), id),
+    /** The props standing on hex h for object id (props.js propsOf, seeded by the map). */
+    propsAt(state, data, h, id) { const m = mapOf(state, data); return propsOf(h, lookOf(art, theatreOf(m), id), seedOf(m)); },
     colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
     /** A terrace's cliff face under hex h: its ground darkened ~30–35 L* and cooled toward the theatre's shadow tint (§11.4). */
     faceOf(state, data, h) {
@@ -148,7 +154,7 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
       const rules = data.rules.terrain, rgb = {};
       const hexAt = (c, r) => (rgb[`${c},${r}`] ??= paintOf(m, rules, { c, r }));
       const tones = Object.fromEntries(Object.entries(art.theatres[theatreOf(m)].tones).map(([k, v]) => [k, hexRgb(v)]));
-      const seed = [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff, field = groundField({ cols: m.cols, rows: m.rows, hexAt, tones, seed });
+      const seed = seedOf(m), field = groundField({ cols: m.cols, rows: m.rows, hexAt, tones, seed });
       const lookIn = id => lookOf(art, theatreOf(m), id), groundOf = key => m.hexes[key]?.ground ?? rules.default_ground;
       const landAt = key => { const [c, r] = key.split(',').map(Number); return c >= 0 && r >= 0 && c < m.cols && r < m.rows && rules.ground[groundOf(key)]?.cover !== 'water'; };
       const decals = decalsOf(m, { groundOf, lookAt: lookIn, landAt, decals: art.theatres[theatreOf(m)].decals, seed, rgb: hexRgb }), paint = decalPainter(decals, seed);

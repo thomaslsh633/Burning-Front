@@ -3,6 +3,18 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Natural trees and a winter theatre (2026-12-19)
+- Trees and bushes grow as branching limbs with leafy clumps instead of stacked balls: oaks, stone pines, olives,
+  acacias, cypresses, fruit trees, spruce, broom, saltbush, camel thorn, bramble.
+- New theatre: Ardennes winter. Snow fields with wind drifts and trodden patches, frozen ponds and marsh, slush roads,
+  snow-laden spruce and bare beech, snowdrifts; snow lies on the tops of rocks, crates and hedgehogs.
+
+## rewrite — Trees, rocks and scrub on the map (2026-12-19)
+- Forests, rocks, scrub, dunes, scree, olive groves, vineyards, rubble, debris and tank traps stand on the map as 3D
+  models instead of round marks: date palms and acacias in North Africa; oak, pine, cypress and fruit trees, broom and
+  grass tufts in Italy; camel thorn, saltbush, sand dunes, fuel drums, crates, tyres, carts, hay and
+  steel hedgehogs. Each hex gets its own seeded mix, the same every game. Units are always drawn on top of them.
+
 ## rewrite — New terrain types and the v214 ground painter (2026-12-18)
 - New terrain: hardpan, wadi (dry streambed), mud and marsh grounds; scree, olive grove and vineyard objects, with their
   own cover and move costs (SPEC terrain line; design values).
