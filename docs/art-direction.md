@@ -327,6 +327,11 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   the map's polylines and hex edges, cut into edge-long pieces baked at their own angle, drawn in the terrain pass with
   the props; broken below half HP (a gap, the fallen pieces beside it); a destroyed wall leaves a low rubble ridge.
   Props and lines bake at 1.4–2× the zoom's scale (8, 12 or 16 px per metre), not always at the largest.
+  Structures (2026-12-19, T6): each building is one code mesh (`presentation/models` structures.js) built to fit its
+  footprint, laid along a hex axis, drawn from its front hex in the terrain pass; it stays inside its hexes (a palm crown
+  may overhang; a bridge's abutments reach the banks). Damaged at half HP (a roof hole, breach, charred beams, scorch);
+  a ruin is low (under 3.3 m) stumps and rubble that read as passable. The owner's colour is a plot tint under the
+  mesh, never a fill over it.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

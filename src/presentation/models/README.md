@@ -41,6 +41,18 @@
   foot), log wall between stakes, palm-frond and wooden fences, hedge and tamarisk windbreak (natural-growth clumps on
   stems), concertina wire on pickets, and the low stone ridge a destroyed wall leaves. `lineMesh(id, colour, { length,
   broken, v, snow })`, seeded by variant; uses props.js's primitives and `palette`
+- structure meshes (`structures.js`, T6, docs/terrain-asset-plan.md §2): `STRUCTURES` builders by model id, each built
+  to fit its footprint (`cells`: the hex centres in the model frame, metres; x runs along a hex axis): North African
+  houses (mud-brick cube, whitewashed courtyard house with an oven and a palm, two-storey arcade house), the mosque (hall,
+  dome, minaret, a yard on extra hexes), the tent HQ behind sandbags (aerial mast, map table under a fly), the supply depot
+  in dry-stone sangars (gateway left open at the front), the vehicle park under camouflage nets (hoist, tyres, watchtower)
+  and v214's stone arch bridge (`0640`; `bridge_wadi`, `bridge`) whose abutments reach the banks. Every model has v214's
+  stages (`0710`): `damaged` (a roof hole into a dark room, breach, charred beams, rubble; tents and nets torn and
+  slumped; a bridge's parapet run blown off; scorched ground) and `ruin` (wall stumps, floor, rubble heaps and beams below
+  3.3 m; tents burnt to frames; a toppled tower; a bridge's spans in the water). `structureMesh(id, colour, { cells, state,
+  v, snow })` (null for a model with no builder yet: Italy and winter houses T8, faction buildings T6 batch 2);
+  `createStructureSprites(makeCanvas)` → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
+  pitch, bake }) }`, a frame per degree, footprint, stage and zoom bucket; `inFootprint(cells, x, y, margin)` for the tests
 - terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
   log, vineyard, cart, pile, crate, drum, tyre, the hedgehog set on three feet), new ones (palm, three dunes as height
   fields that neither cast nor take shadow, scree, stone and brick rubble) and natural vegetation (2026-12-19): broadleaf

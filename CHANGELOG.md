@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Buildings on the desert maps (2026-12-19)
+- Desert maps show their buildings as 3D models instead of flat marks: mud-brick houses, whitewashed courtyard houses,
+  two-storey arcade houses, a mosque, a tent HQ behind sandbags, a supply depot in stone sangars, a vehicle park under
+  camouflage nets, and the stone arch bridge (one arch for a wadi, more for a river).
+- A building at half HP or less shows a hole in the roof and scorched ground; a destroyed one is a low heap of wall
+  stumps and rubble (a bridge drops into the water).
+- A side's buildings stand on a plot tinted in its colour, so the colour no longer covers the model.
+- Italy and winter maps keep their flat building marks until their own buildings come (later steps).
+
 ## rewrite — Walls, hedges, sandbags and wire on the map (2026-12-19)
 - Walls, hedges, fences, sandbags and barbed wire stand on the map as 3D models along their lines instead of flat
   strokes: dry-stone walls with gate pillars, balustrades, terrace walls, sangars, mud-brick walls, palm-frond and wooden

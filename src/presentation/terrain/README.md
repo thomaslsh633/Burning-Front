@@ -45,6 +45,11 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   map's lines (polylines and single hex edges) and the lines sides placed, cut into pieces no longer than a hex edge, in
   the kind the map changes left (a destroyed wall → its rubble; gone → nothing), broken below half the segment's full HP;
   a look's second model (gate pillars) at both ends of a polyline; `createGround(…).linesOf` gives them in the map's theatre
+- `structurePieces(state, data, lookAt)` → [{ id, kind, look, model, u, v, angle, cells, hexes, state, variant }]
+  (structures.js, T6): one per map building, its model (`look.models`, else the owner faction's `by_faction` list, else
+  the first list; picked by the id) laid along the hex axis its footprint is longest on (a bridge: the axis with land at
+  both ends), its hex centres in the model frame, `intact` / `damaged` (half HP or less) / `ruin` (collapsed); an unbuilt
+  tier site gives nothing; `createGround(…).structuresOf` gives them in the map's theatre
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

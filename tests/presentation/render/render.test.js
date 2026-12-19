@@ -76,3 +76,26 @@ test('lines: line pieces stand in the terrain pass with the higher of their two 
   assert.ok([flat, raised].every(r => !r.strokes.includes('#4A5A36') && !r.strokes.includes('#5E6342')), 'a mesh: no stroke, and no flat edge stroke under it');
   assert.ok(run(0, false).strokes.includes('#4A5A36'), 'no mesh for the model: a flat stroke in the look\'s colour');
 });
+
+test('structures: a building stands as its mesh from its front hex, on its owner\'s plot; a ruin drops its rubble marks; without a mesh the marks stay', async () => {
+  const { structurePieces } = await import('../../../src/presentation/terrain/index.js');
+  const looks = { hq: { class: 'structure', colour: '#B0A080', models: ['tent_hq'] }, house: { class: 'structure', colour: '#C8B898', models: ['desert_house'] }, rubble: { class: 'prop', colour: '#8A8070', models: ['rubble'] } };
+  const { state: s0, data } = testMatch([], { structures: [{ id: 'hq', kind: 'hq', hexes: ['4,4', '5,4'], team: 'red' }, { id: 'h', kind: 'house', hexes: ['7,6'] }] });
+  const state = { ...s0, map: { ...s0.map, changes: { ...s0.map.changes, structures: { ...s0.map.changes.structures, h: { hp: 0, collapsed: true } }, hexes: { ...s0.map.changes.hexes, '7,6': { object: 'rubble' } } } } };
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => looks[id] ?? null, propsAt: () => [], faceOf: () => [1, 2, 3], structuresOf: (s, d) => structurePieces(s, d, k => looks[k] ?? null) };
+  const run = has => {
+    const calls = [], marks = [], fills = [], view = createRenderer(22, { ground, structures: { has: () => has, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : k === 'fill' ? () => fills.push([o.fillStyle, o.globalAlpha]) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+    view.draw(ctx, state, { selected: null }, data);
+    return { calls, marks, fills };
+  };
+  const red = teamColour(state, 'red'), meshed = run(true), stand = run(false);
+  assert.deepEqual(meshed.calls.map(c => [c[1], c[5].state]).sort(), [['desert_house', 'ruin'], ['tent_hq', 'intact']]);
+  const hq = meshed.calls.find(c => c[1] === 'tent_hq');
+  assert.equal(hq[2], '#B0A080'); assert.equal(hq[5].cells.length, 2); assert.equal((hq[5].angle - 45 + 360) % 180, 0, 'along its row, then the view\'s yaw');
+  assert.ok(meshed.marks.length < stand.marks.length, 'a building and its ruin\'s rubble: no stand-in marks');
+  assert.equal(meshed.fills.filter(([c, a]) => c === red && a === 0.28).length, 2, 'the owner\'s plot under each of its hexes');
+  assert.equal(meshed.fills.filter(([c, a]) => c === red && a === 0.35).length, 0, 'no team fill over the mesh');
+  assert.equal(stand.calls.length, 0);
+  assert.equal(stand.fills.filter(([c, a]) => c === red && a === 0.35).length, 2, 'no mesh: the team fill over the marks');
+});

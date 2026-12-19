@@ -6,3 +6,4 @@ export { decalsOf, decalPainter, drawTracks, trackLine, hash01 } from './decals.
 export { featureNetworks, drawFeatures, midpoint, linksOf } from './features.js';
 export { propsOf } from './props.js';
 export { linePieces } from './lines.js';
+export { structurePieces } from './structures.js';

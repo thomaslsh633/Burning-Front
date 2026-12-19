@@ -1,0 +1,64 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { STRUCTURES, structureMesh, createStructureSprites } from '../../../src/presentation/models/index.js';
+import { inFootprint } from '../../../src/presentation/models/structures.js';
+
+const art = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../../data/art/terrain.json'), 'utf8'));
+// footprints in the model frame (x along the hex axis): one hex, two and three in a row, three in a triangle
+const FP = { one: [[0, 0]], two: [[-3.5, 0], [3.5, 0]], row3: [[-7, 0], [0, 0], [7, 0]], tri: [[0, -4.041], [3.5, 2.021], [-3.5, 2.021]] };
+const BRIDGES = new Set(['bridge', 'bridge_wadi']);
+// models still drawn as stand-in marks: the Italy and winter houses (T8) and the v214 faction buildings (T6 batch 2)
+const PENDING = /^(cottage|shed|farm2?|barn|mill|boathouse|town|villa|church|(de|us|uk)_\w+)$/;
+const verts = M => Array.from({ length: M.P.length / 3 }, (_, i) => [M.P[i * 3], M.P[i * 3 + 1], M.P[i * 3 + 2]]);
+
+test('structures: every model a structure look names has a builder, or is a listed stand-in (all of North Africa is built)', () => {
+  for (const [theatre, th] of Object.entries(art.theatres)) for (const [kind, look] of Object.entries(th.looks)) {
+    if (look.class !== 'structure') continue;
+    for (const m of look.models ?? Object.values(look.by_faction).flat()) {
+      if (theatre === 'north_africa') assert.ok(STRUCTURES[m], `${kind}: no builder for ${m}`);
+      else assert.ok(STRUCTURES[m] || PENDING.test(m), `${theatre} ${kind}: ${m} has no builder and is not a listed stand-in`);
+    }
+  }
+  assert.equal(structureMesh('no_such_building', '#C8B898'), null);
+});
+
+test('structure meshes stand on the ground and fill their footprint; a ruin is low rubble; a bridge reaches its banks', () => {
+  for (const id of Object.keys(STRUCTURES)) for (const [fn, cells] of Object.entries(FP)) for (const state of ['intact', 'damaged', 'ruin']) for (const v of [0, 1, 2]) {
+    if (BRIDGES.has(id) && fn === 'tri') continue;   // a bridge's footprint is a line
+    const P = verts(structureMesh(id, '#C8B898', { cells, state, v })), z = P.map(p => p[2]), lo = Math.min(...z), hi = Math.max(...z), tag = `${id} ${fn} ${state} v${v}`;
+    assert.ok(lo <= 0.05 && lo >= (BRIDGES.has(id) ? -0.45 : -0.1), `${tag}: lowest point ${lo.toFixed(2)} m`);
+    assert.ok(hi <= (state === 'ruin' ? 3.3 : 12), `${tag}: ${hi.toFixed(2)} m tall`);
+    if (BRIDGES.has(id)) { assert.ok(P.every(([x, y]) => inFootprint(cells, x, y, -1) || Math.abs(y) <= 3.5 && Math.abs(x) <= Math.max(...cells.map(c => Math.abs(c[0]))) + 4.6), `${tag}: no further than the banks`); continue; }
+    // a straight wall over the zigzag where two hexes meet, a beam end: 0.45 m; a palm's crown overhangs
+    for (const [x, y, zz] of P) assert.ok(inFootprint(cells, x, y, zz < 4 ? -0.45 : -1.8), `${tag}: (${x.toFixed(2)}, ${y.toFixed(2)}, ${zz.toFixed(2)}) outside its hexes`);
+  }
+});
+
+test('structure meshes: the same every time, a variant and each stage look different', () => {
+  const o = { cells: FP.two, v: 1 }, P = s => structureMesh('desert_house', '#C8B898', { ...o, state: s }).P;
+  assert.deepEqual(P('intact'), P('intact'));
+  assert.notDeepEqual(P('intact'), P('damaged'));
+  assert.notDeepEqual(P('damaged'), P('ruin'));
+  assert.notDeepEqual(structureMesh('desert_house_small', '#C8B898', { v: 0 }).P, structureMesh('desert_house_small', '#C8B898', { v: 2 }).P);
+  for (const id of Object.keys(STRUCTURES)) { const M = structureMesh(id, '#C8B898', { cells: FP.two, state: 'ruin', v: 2 }); assert.ok(M.M.every(i => M.mats[i]), `${id}: a triangle without its material`); }
+});
+
+test('structure sprites: baked once per angle, footprint and stage; gliding bakes nothing new', () => {
+  let made = 0;
+  globalThis.ImageData ??= class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
+  const makeCanvas = (w, h) => { made++; return { width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) }; };
+  const S = createStructureSprites(makeCanvas), drawn = [], ctx = { drawImage: (...a) => drawn.push(a) }, o = { cells: FP.one, scale: 5.4, pitch: 35 };
+  assert.equal(S.has('tent_hq'), true); assert.equal(S.has('no_such_building'), false);
+  assert.equal(S.draw(ctx, 'no_such_building', '#C8B898', 0, 0, { ...o, angle: 0 }), false);
+  assert.ok(S.draw(ctx, 'desert_house_small', '#C8B898', 10, 10, { ...o, angle: 30 }));
+  const once = made;
+  assert.ok(once > 0);
+  S.draw(ctx, 'desert_house_small', '#C8B898', 10, 10, { ...o, angle: 30.3 });
+  S.draw(ctx, 'desert_house_small', '#C8B898', 10, 10, { ...o, angle: 40, bake: false });   // gliding: the 30° frame within reach
+  assert.equal(made, once, 'no new bake');
+  assert.equal(drawn.length, 3);
+  S.draw(ctx, 'desert_house_small', '#C8B898', 10, 10, { ...o, angle: 30, state: 'ruin' });
+  assert.ok(made > once, 'a ruin is its own frame');
+});

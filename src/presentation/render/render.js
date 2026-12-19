@@ -31,12 +31,14 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * props: presentation/models createPropSprites(); with it (and ground) objects stand as their props (T4), else as flat marks.
  * lines: presentation/models createLineSprites(); with it (and ground) walls, hedges, fences, sandbags and wire stand as their
  * line meshes (T5), else as flat strokes on the hex edges.
+ * structures: presentation/models createStructureSprites(); with it (and ground) buildings stand as their meshes, intact,
+ * damaged or in ruins (T6), else as flat footprint marks.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null, structures = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
-  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null };
+  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null }, meshed = new Set();
   const world = h => ({ x: W * (h.c + (h.r & 1) / 2), y: 1.5 * size * h.r });
   const project = (x, y, elev = 0) => ({ x: x * cy - y * sy + off.x, y: (x * sy + y * cy) * squash - elev * lift + off.y });
   const centre = (h, elev = 0) => { const w = world(h); return project(w.x, w.y, elev); };
@@ -89,19 +91,35 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const h = p.length ? [hexOfPoint(p.u + nu, p.v + nv), hexOfPoint(p.u - nu, p.v - nv)].filter(inMap).sort((x, y) => elevOf(y) - elevOf(x) || depth(x) - depth(y))[0] : hexOfPoint(p.u, p.v);
       if (h && inMap(h)) { const k = `${h.c},${h.r}`; if (!linesBy.has(k)) linesBy.set(k, []); linesBy.get(k).push(p); }
     }
-    /** What stands on hex h, back to front: its props (else a stand-in mark) and the line pieces it draws. */
+    // buildings by the front hex of their footprint (it draws last of them); the hexes a mesh covers get no stand-in mark,
+    // and a ruin's hexes not the rubble props its collapse left (the ruin mesh is that rubble)
+    const structsBy = new Map(), built = new Set(), ruinOf = new Map(), rulesS = data.rules.terrain.structures;
+    meshed = built;
+    for (const p of structures ? ground.structuresOf?.(state, data) ?? [] : []) {
+      if (!structures.has(p.model)) continue;
+      const front = p.hexes.filter(inMap).sort((a, b) => depth(b) - depth(a))[0];
+      if (!front) continue;
+      const k = `${front.c},${front.r}`; if (!structsBy.has(k)) structsBy.set(k, []); structsBy.get(k).push(p);
+      if (p.state === 'ruin') for (const x of p.hexes) ruinOf.set(`${x.c},${x.r}`, rulesS[p.kind].leaves ?? null); else built.add(p.id);
+    }
+    /** What stands on hex h, back to front: its props (else a stand-in mark), the line pieces and the buildings it draws. */
     const standOn = (h, t) => {
-      const items = (linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => {
+      const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q =>
+        structures.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, cells: p.cells, state: p.state, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull }) }));
+      items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => {
         if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
           const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke
           ctx.strokeStyle = p.look.colour; ctx.lineWidth = Math.max(2, size * 0.16); ctx.beginPath();
           ctx.moveTo(q.x - Math.cos(a) * s, q.y - Math.sin(a) * s * squash); ctx.lineTo(q.x + Math.cos(a) * s, q.y + Math.sin(a) * s * squash); ctx.stroke();
         }
         return true;
-      } }));
+      } })));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
       const look = id && ground.lookAt(state, data, id);
       let stand = t.featureKind === 'wreck' || (!!look?.colour && !(['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id));   // a map trench or crater: in the ground image (T2, T3)
+      if ((t.featureKind === 'structure' && built.has(t.featureId)) || (t.featureKind === 'object' && ruinOf.get(`${h.c},${h.r}`) === t.featureId)) stand = false;   // drawn as the building or its ruin
+      const owner = t.featureKind === 'structure' && built.has(t.featureId) && m.structures[t.featureId].team;
+      if (owner) { hexPath(ctx, h, size * 0.95, t.elev); ctx.fillStyle = teamColour(state, owner); ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1; }   // the owner's plot, under the building
       if (stand && props && t.featureKind === 'object' && look.class === 'prop') {
         for (const p of ground.propsAt(state, data, h, id)) items.push({ q: project(p.u * size, p.v * size, t.elev), draw: q => props.draw(ctx, p.model, look.colour, p.variant, q.x, q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) });
         stand = false;
@@ -299,7 +317,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.7); ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.strokeStyle = teamColour(state, st.team); ctx.stroke(); ctx.setLineDash([]); }
           continue;
         }
-        if (!st.team || isCollapsed(state, id)) continue;
+        if (!st.team || isCollapsed(state, id) || meshed.has(id)) continue;   // a building mesh stands on its owner's plot (terrain pass)
         for (const k of st.hexes) { hexPath(ctx, fromKey(k), size * 0.55); ctx.fillStyle = teamColour(state, st.team); ctx.globalAlpha = 0.35; ctx.fill(); ctx.globalAlpha = 1; }
       }
       const defs = Object.fromEntries(m.points.map(p => [p.id, p]));
