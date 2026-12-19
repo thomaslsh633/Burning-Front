@@ -51,6 +51,10 @@
         "hq": { "class": "structure", "colour": "#A89470", "by_faction": { "afrika_korps": ["tent_hq"], "british": ["tent_hq"] }, "note": "command tents behind sandbags", "source": "v214 0590:tent,bags" },
         "production": { "class": "structure", "colour": "#A89470", "by_faction": { "afrika_korps": ["depot_sangar"], "british": ["depot_sangar"] }, "note": "sangar-walled depot with tents and nets", "source": "v214 0590:tent,net,bags" },
         "production_heavy": { "class": "structure", "colour": "#A89470", "by_faction": { "afrika_korps": ["vehicle_park"], "british": ["vehicle_park"] }, "note": "vehicle park under camouflage nets", "source": "v214 0590:net,tower" }
+      },
+      "points": {
+        "vp": { "class": "point", "colour": "#9C9488", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
+        "resource": { "class": "point", "colour": "#8A7A60", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
       }
     },
     "italy": {
@@ -102,6 +106,10 @@
         "hq": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_hq"], "american": ["us_hq"], "british": ["uk_hq"] }, "note": "Wehrmacht blockhouse, US tents; British new", "source": "v214 0590:DE.hq,US.hq" },
         "production": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_barracks", "de_support_center", "de_motor_pool", "de_air_coy"], "american": ["us_barracks", "us_support_center", "us_motor_pool"], "british": ["uk_depot"] }, "note": "company buildings", "source": "v214 0590:DE,US" },
         "production_heavy": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_tank_depot"], "american": ["us_tank_depot"], "british": ["uk_vehicle_park"] }, "note": "armour hall, tank shed", "source": "v214 0590:DE.tank_depot,US.tank_depot" }
+      },
+      "points": {
+        "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
+        "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
       }
     },
     "winter": {
@@ -151,9 +159,13 @@
         "house": { "class": "structure", "colour": "#6E6A68", "models": ["farm", "farm2", "barn"], "note": "Ardennes farmhouses and barns", "source": "v214 0710:farm,farm2,barn" },
         "house_large": { "class": "structure", "colour": "#6E6A68", "models": ["town"], "note": "town house", "source": "v214 0710:town" },
         "church": { "class": "structure", "colour": "#8E8A84", "models": ["church"], "note": "village church", "source": "new" },
-        "hq": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_hq"], "american": ["us_hq"], "british": ["uk_hq"] }, "note": "Wehrmacht blockhouse, US tents; British new", "source": "v214 0590:DE.hq,US.hq" },
-        "production": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_barracks", "de_support_center", "de_motor_pool", "de_air_coy"], "american": ["us_barracks", "us_support_center", "us_motor_pool"], "british": ["uk_depot"] }, "note": "company buildings", "source": "v214 0590:DE,US" },
-        "production_heavy": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_tank_depot"], "american": ["us_tank_depot"], "british": ["uk_vehicle_park"] }, "note": "armour hall, tank shed", "source": "v214 0590:DE.tank_depot,US.tank_depot" }
+        "hq": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_hq"], "american": ["us_hq"], "british": ["uk_hq"] }, "snow": 0.6, "note": "Wehrmacht blockhouse, US tents; British new", "source": "v214 0590:DE.hq,US.hq" },
+        "production": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_barracks", "de_support_center", "de_motor_pool", "de_air_coy"], "american": ["us_barracks", "us_support_center", "us_motor_pool"], "british": ["uk_depot"] }, "snow": 0.6, "note": "company buildings", "source": "v214 0590:DE,US" },
+        "production_heavy": { "class": "structure", "colour": "#8F8370", "by_faction": { "german": ["de_tank_depot"], "american": ["us_tank_depot"], "british": ["uk_vehicle_park"] }, "snow": 0.6, "note": "armour hall, tank shed", "source": "v214 0590:DE.tank_depot,US.tank_depot" }
+      },
+      "points": {
+        "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "snow": 0.6, "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
+        "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "snow": 0.6, "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
       }
     }
   }

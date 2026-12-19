@@ -35,7 +35,14 @@
               "tracks_per_100_hexes": { "type": "number", "minimum": 0, "maximum": 10 }
             }
           },
-          "looks": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Look" } }
+          "looks": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Look" } },
+          "points": {
+            "type": "object",
+            "description": "capture point markers on a point's hex (T6, v214 0800 masts): vp for victory points, resource for munition, fuel and manpower points",
+            "required": ["vp", "resource"],
+            "additionalProperties": false,
+            "properties": { "vp": { "$ref": "#/$defs/Look" }, "resource": { "$ref": "#/$defs/Look" } }
+          }
         }
       }
     }
@@ -48,7 +55,7 @@
       "required": ["class", "note"],
       "additionalProperties": false,
       "properties": {
-        "class": { "enum": ["ground", "feature", "decal", "prop", "line", "structure", "none"] },
+        "class": { "enum": ["ground", "feature", "decal", "prop", "line", "structure", "point", "none"] },
         "colour": { "$ref": "#/$defs/Colour" },
         "surface": { "enum": ["plain", "meadow", "furrows", "sand", "ruts", "vine_rows", "forest", "shallow_water", "deep_water", "snow", "ice"], "description": "the ground painter's per-pixel surface (v214 v99Paint); a ground look's, or an object's painted over its hex" },
         "width": { "type": "number", "minimum": 0.05, "maximum": 0.6, "description": "feature width as a fraction of the hex across (art-direction §11.2)" },
@@ -57,7 +64,7 @@
         "by_faction": { "type": "object", "propertyVocab": "faction", "additionalProperties": { "$ref": "#/$defs/ModelIds" } },
         "per_hex": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 8 } },
         "turn": { "type": "integer", "minimum": 0, "maximum": 345, "multipleOf": 15, "description": "every prop instance turned this many degrees (a field's rows, parallel across hexes and with its painted rows); without it each takes a seeded multiple of 60°" },
-        "snow": { "type": "number", "minimum": 0, "maximum": 1, "description": "how white a prop's upward faces turn (0 none, 1 full snow cover)" },
+        "snow": { "type": "number", "minimum": 0, "maximum": 1, "description": "how white a prop's, line's, building's or mast's upward faces turn (0 none, 1 full snow cover)" },
         "note": { "type": "string" },
         "source": { "type": "string", "pattern": "^(new|v214 .+)$" }
       }

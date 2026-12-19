@@ -120,7 +120,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | **T3 Decals** (done 2026-12-18; scorch moves to T7: it comes from fire in play, not from the map) | sand / hardpan / scrub patches spanning 1–3 hexes, craters (3 sizes), tyre tracks, scorch | preview sheet | ground still T1; patches hide the grid |
 | **T4 Props, batch 1** (done 2026-12-19; Italy's v214 trees, tufts, carts and piles ported with it; reeds ported, placed when a ground look gets scatter) | rocks, scrub, camel thorn, dunes, palms, acacia, tank traps, drums and crates, rubble | sheet of every prop at 6 yaws beside a soldier and a Panzer III | scale, value band, no floating (every mesh touches the ground) |
 | **T5 Lines** (done 2026-12-19; v214's low wall, balustrade and gate pillars ported; Faymonville's walls, hedges and fences from v214; props and lines bake at 8 / 12 / 16 px per metre by zoom) | sangar, sandbags, concertina wire, mud-brick wall, palm fence, with broken states | a line test map | lines read as lines at zoom ×0.5; broken states clear |
-| **T6 Structures** (batch 1 done 2026-12-19: the North African set, v214's stone bridge and its damaged / ruined stages, built to fit any footprint; batch 2: v214's faction buildings, capture masts, jetty; the bunker is an emplacement engineers build, a unit, not a map structure) | desert houses (3 sizes), mosque, tent HQ, depot, vehicle park, stone bridge, bunker; intact / damaged / ruins | sheet + a village test map | footprints match the hexes; ruins read as passable rubble |
+| **T6 Structures** (batch 1 done 2026-12-19: the North African set, v214's stone bridge and its damaged / ruined stages, built to fit any footprint; batch 2 done 2026-12-19: v214's Wehrmacht and US bases scaled to fit their footprint, new British HQ / depot / vehicle park, capture masts on every point; the jetty moves to T8 (v214 placed it by hand; our maps have no decor layer yet); the bunker is an emplacement engineers build, a unit, not a map structure) | desert houses (3 sizes), mosque, tent HQ, depot, vehicle park, stone bridge, bunker; intact / damaged / ruins | sheet + a village test map | footprints match the hexes; ruins read as passable rubble |
 | **T7 Effects** | dust, sand burst on shell hits, water splash | in-game playback | budget of art-direction §5.5 |
 | **T8 Italy set** | grass, terraces, olive / cypress, stone and terracotta villages, hedges, river and Bailey bridges | as T1–T6 | as above |
 
@@ -162,12 +162,12 @@ coordinates) is not reused; placement is §2 rule 5.
 | `damaged()` / `ruin()` stages for any house built on its `DIMS` (`0710`) | the damaged and ruined states of every house (§4), also the new desert houses | both | T6 (done: a roof hole, breach, charred beams and rubble; stumps and rubble heaps for a ruin; every structure) |
 | `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at the ends of a run), whole and broken | Italy | T5 (ported 2026-12-19) |
 | stone arch `bridge` (`0640` v138) | structure `bridge` (Italy); the one-arch cut of it for the wadi bridge | both | T6 (done: arches by span, abutments on the banks) |
-| `jetty` (`0640`) | harbour / river decor beside `deep_water` | both | T6 batch 2 |
+| `jetty` (`0640`) | harbour / river decor beside `deep_water` | both | T8 (needs a decor layer on the map) |
 | `cypress`, `cypress2`, `tree`, `orchard`, `vineyard` (`0710`), `oak`, `tuft` (`0780` v153), `pines` (`0770` v152) | `forest_light` / `forest` / `forest_dense` clusters, `vineyard` vine rows (cut to 3 rows), grass tufts | Italy | T4 (ported, then replaced by natural vegetation 2026-12-19: same ids); T8 (orchard size, placement in rows) |
 | `lamp`, `cart`, `pile`, `pots` (`0710`), `hay`, `log` (`0770`) | `debris` and decor | Italy | T4 (cart, pile, hay, log); T8 (lamp, pots) |
-| Wehrmacht `hq`, `barracks`, `support_center`, `motor_pool`, `air_coy`, `tank_depot`, `outpost`, `doc_inf`, `doc_mech`, `doc_air` (`0590` v133) | Wehrmacht `hq`, `production`, `production_heavy` | Italy |T6 batch 2 |
-| US `hq`, `barracks`, `support_center` (Quonset), `motor_pool`, `tank_depot`, `outpost`, `doc_*` (`0590`) | US Forces `hq`, `production`, `production_heavy` | Italy |T6 batch 2 |
-| victory-point mast `vp`, resource-point pole `res` (`0800` v155) | capture point markers (both kinds) | both |T6 batch 2 |
+| Wehrmacht `hq`, `barracks`, `support_center`, `motor_pool`, `air_coy`, `tank_depot`, `outpost`, `doc_inf`, `doc_mech`, `doc_air` (`0590` v133) | Wehrmacht `hq`, `production`, `production_heavy` | Italy | T6 batch 2 (done: hq, barracks (also the support centre), motor pool, air company, tank depot; outposts and doctrine buildings have no map structure) |
+| US `hq`, `barracks`, `support_center` (Quonset), `motor_pool`, `tank_depot`, `outpost`, `doc_*` (`0590`) | US Forces `hq`, `production`, `production_heavy` | Italy | T6 batch 2 (done: hq, barracks, Quonset support centre, motor pool, tank depot) |
+| victory-point mast `vp`, resource-point pole `res` (`0800` v155) | capture point markers (both kinds) | both | T6 batch 2 (done: `mast_vp`, `mast_res` on every point hex, every theatre) |
 
 **Port and adapt** (geometry kept, a desert variant on it):
 
@@ -189,8 +189,8 @@ re-written in `src/presentation/terrain/`, not copied.
 **New** (no v214 model): palms, acacia, camel thorn / saltbush, dunes, flat-roofed desert houses and a mosque, a church
 (Italy), concertina wire, palm-frond fence, hedge, Afrikakorps and British faction buildings, the Bailey bridge.
 
-Code home: `src/presentation/models/` next to the vehicles: `structures.js` (houses, bridge, jetty, masts, faction
-buildings), `props.js` (trees, rocks, tufts, debris), `lines.js` (wall, sandbag, wire, fence segments); each builder
+Code home: `src/presentation/models/` next to the vehicles: `structures.js` (houses, bridge, jetty, stages),
+`bases.js` (faction buildings), `masts.js` (capture masts), `structure-parts.js` (shared parts), `props.js` (trees, rocks, tufts, debris), `lines.js` (wall, sandbag, wire, fence segments); each builder
 keyed by the model id `data/art/terrain.json` names.
 
 ## 8. Legacy Faymonville (v214) analysis (user 2026-12-18)

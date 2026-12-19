@@ -32,7 +32,7 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
  * lines: presentation/models createLineSprites(); with it (and ground) walls, hedges, fences, sandbags and wire stand as their
  * line meshes (T5), else as flat strokes on the hex edges.
  * structures: presentation/models createStructureSprites(); with it (and ground) buildings stand as their meshes, intact,
- * damaged or in ruins (T6), else as flat footprint marks.
+ * damaged or in ruins, and capture points carry their masts (T6), else as flat footprint marks.
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
 export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null, structures = null } = {}) {
@@ -95,7 +95,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     // and a ruin's hexes not the rubble props its collapse left (the ruin mesh is that rubble)
     const structsBy = new Map(), built = new Set(), ruinOf = new Map(), rulesS = data.rules.terrain.structures;
     meshed = built;
-    for (const p of structures ? ground.structuresOf?.(state, data) ?? [] : []) {
+    for (const p of structures ? [...(ground.structuresOf?.(state, data) ?? []), ...(ground.pointsOf?.(state, data) ?? [])] : []) {   // buildings and point masts
       if (!structures.has(p.model)) continue;
       const front = p.hexes.filter(inMap).sort((a, b) => depth(b) - depth(a))[0];
       if (!front) continue;

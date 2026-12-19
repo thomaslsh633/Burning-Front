@@ -13,6 +13,7 @@ import { valueNoise } from './noise.js';
 import { propsOf } from './props.js';
 import { linePieces } from './lines.js';
 import { structurePieces } from './structures.js';
+import { pointPieces } from './points.js';
 
 const ROOT3 = Math.sqrt(3), TAU = 2 * Math.PI;
 const UNIT = 20;   // v214 world units per hex radius: the ported constants below are in those units
@@ -118,7 +119,7 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  * art: data/art/terrain.json; makeCanvas(w, h) → canvas. → {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
  *   lookAt(state, data, id) → look | null, propsAt(state, data, h, id) → props.js propsOf, linesOf(state, data) → lines.js
- *   linePieces, structuresOf(state, data) → structures.js structurePieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
+ *   linePieces, structuresOf(state, data) → structures.js structurePieces, pointsOf(state, data) → points.js pointPieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
  *   the commonest ground around it), faceOf(state, data, h) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
@@ -149,6 +150,8 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     linesOf(state, data) { const m = mapOf(state, data); return linePieces(state, data, id => lookOf(art, theatreOf(m), id)); },
     /** The map's buildings in its theatre's looks (structures.js structurePieces). */
     structuresOf(state, data) { const m = mapOf(state, data); return structurePieces(state, data, id => lookOf(art, theatreOf(m), id)); },
+    /** The map's capture point masts in its theatre's `points` looks (points.js pointPieces). */
+    pointsOf(state, data) { const m = mapOf(state, data); return pointPieces(state, data, kind => art.theatres[theatreOf(m)].points?.[kind] ?? null); },
     colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
     /** A terrace's cliff face under hex h: its ground darkened ~30–35 L* and cooled toward the theatre's shadow tint (§11.4). */
     faceOf(state, data, h) {

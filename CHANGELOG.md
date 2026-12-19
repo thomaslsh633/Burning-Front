@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Faction bases and capture masts (2026-12-19)
+- Wehrmacht and US headquarters and production buildings stand on the map as v214's 3D models (concrete blockhouses
+  with Balkenkreuze and camouflage nets; US tents with stars, a Quonset hut, a motor pool with an engine hoist, an
+  arched tank depot); British ones are new: a Nissen hut HQ with a bell tent and aerial, a depot, a vehicle park.
+- Each building is shrunk as a whole to fit its hexes, so it never spills onto a neighbour.
+- Every capture point has a mast: a lattice tower in a sandbag ring for a victory point, a pole in a stone cairn for a
+  resource point. In winter, snow lies on their tops and on the faction roofs.
+- A burnt tent's poles now lean inward instead of out of its plot.
+
 ## rewrite — Buildings on the desert maps (2026-12-19)
 - Desert maps show their buildings as 3D models instead of flat marks: mud-brick houses, whitewashed courtyard houses,
   two-storey arcade houses, a mosque, a tent HQ behind sandbags, a supply depot in stone sangars, a vehicle park under

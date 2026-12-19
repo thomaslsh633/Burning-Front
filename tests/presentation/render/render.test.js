@@ -99,3 +99,13 @@ test('structures: a building stands as its mesh from its front hex, on its owner
   assert.equal(stand.calls.length, 0);
   assert.equal(stand.fills.filter(([c, a]) => c === red && a === 0.35).length, 2, 'no mesh: the team fill over the marks');
 });
+
+test('structures: a capture point\'s mast is drawn through the structure sprites on its hex', async () => {
+  const { pointPieces } = await import('../../../src/presentation/terrain/index.js');
+  const looks = { vp: { class: 'point', colour: '#9C9488', models: ['mast_vp'] } };
+  const { state, data } = testMatch([], { points: [{ id: 'vp1', kind: 'vp', hex: '5,4' }] });
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], structuresOf: () => [], pointsOf: (s, d) => pointPieces(s, d, k => looks[k] ?? null) };
+  const calls = [], view = createRenderer(22, { ground, structures: { has: () => true, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
+  view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data);
+  assert.deepEqual(calls.map(c => [c[1], c[2], c[5].cells]), [['mast_vp', '#9C9488', [[0, 0]]]]);
+});

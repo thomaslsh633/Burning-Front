@@ -332,6 +332,10 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   may overhang; a bridge's abutments reach the banks). Damaged at half HP (a roof hole, breach, charred beams, scorch);
   a ruin is low (under 3.3 m) stumps and rubble that read as passable. The owner's colour is a plot tint under the
   mesh, never a fill over it.
+  Faction buildings (2026-12-19, T6 batch 2): v214's Wehrmacht and US bases keep their v214 shapes and are scaled down
+  as a whole to fit their footprint (a one-hex building to about 0.5–0.66, a three-hex HQ to about 0.73): the one
+  exception to §4.2's true scale, because v214 drew them for bigger hexes. Capture points carry a mast on their hex
+  (a lattice tower for a VP, a pole in a cairn for a resource) so a point reads without its ring.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

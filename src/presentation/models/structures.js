@@ -1,107 +1,18 @@
 // Structure meshes (docs/terrain-asset-plan.md T6, §4, §7): buildings in metres (x along the footprint, y across, z up,
 // origin on the ground at the footprint's middle), one builder per model id of data/art/terrain.json. A builder gets its
 // footprint's hex centres (`cells`, model frame) and builds to fit them: rows of hexes along x take one block, a lone hex
-// a block inside its flats. v214's helpers are ported (0590 battered block, decal, sandbag rows, camouflage net, ridge
-// tent, lattice tower; 0640 the stone arch bridge; 0710 the damaged and ruined stages: a hole in the roof, a breach in
-// the front wall and rubble, then wall stumps, rubble heaps and charred beams). New: the North African set — flat-roofed
-// mud-brick and whitewashed houses, a colonial town house, a small mosque, a command post of tents behind sandbags, a
-// sangar-walled depot, a vehicle park under nets — and the one-arch wadi bridge.
+// a block inside its flats. Here: the North African set — flat-roofed mud-brick and whitewashed houses, a colonial town
+// house, a small mosque, a command post of tents behind sandbags, a sangar-walled depot, a vehicle park under nets — v214's
+// stone arch bridge (0640) and its one-arch wadi cut, and v214's damage stages for every model (0710: a hole in the roof,
+// a breach in the front wall and rubble, then wall stumps, rubble heaps and charred beams). The faction base buildings
+// are in bases.js, the capture point masts in masts.js, the shared helpers and palette in structure-parts.js.
 import { Mesh, bakeSprite } from './bake.js';
-import { obox, beam, cylZ, shade, snowOn, propMesh, palette, BAKES, bakeScale } from './props.js';
+import { obox, beam, cylZ, snowOn, propMesh, palette, BAKES, bakeScale } from './props.js';
 import { LINES } from './lines.js';
 
-// ---------- footprint ----------
-const AP = 3.5, R30 = Math.cos(Math.PI / 6), NORMALS = [0, 1, 2, 3, 4, 5].map(k => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3)]);
-/** Is (x, y) inside cell c's hex shrunk by m? (In the model frame a hex's flats face 0°, 60°, 120°: the footprint's axis is a hex axis.) */
-const inHex = (x, y, c, m = 0) => NORMALS.slice(0, 3).every(([a, b]) => Math.abs((x - c[0]) * a + (y - c[1]) * b) <= AP - m);
-export const inFootprint = (cells, x, y, m = 0) => cells.some(c => inHex(x, y, c, m));
-/** The footprint's rows of hexes along x: [{ y, x0, x1 (end centres), n }], front (−y) first. */
-function rowsOf(cells) {
-  const rows = new Map();
-  for (const [x, y] of cells) { const k = Math.round(y * 10); const r = rows.get(k) ?? { y, x0: x, x1: x, n: 0 }; r.x0 = Math.min(r.x0, x); r.x1 = Math.max(r.x1, x); r.n++; rows.set(k, r); }
-  return [...rows.values()].sort((a, b) => a.y - b.y);
-}
-/** The footprint's outer hex edges inset by m, each [a, b] (a shared edge between two cells is no edge). */
-function outerEdges(cells, m) {
-  const out = [], rc = (AP - m) / R30;
-  for (const c of cells) for (let k = 0; k < 6; k++) {
-    const [nx, ny] = NORMALS[k];
-    if (cells.some(o => Math.hypot(o[0] - c[0] - 2 * AP * nx, o[1] - c[1] - 2 * AP * ny) < .5)) continue;
-    const a0 = (k * Math.PI) / 3 - Math.PI / 6, a1 = a0 + Math.PI / 3;
-    out.push([[c[0] + rc * Math.cos(a0), c[1] + rc * Math.sin(a0)], [c[0] + rc * Math.cos(a1), c[1] + rc * Math.sin(a1)]]);
-  }
-  return out;
-}
-
-// ---------- v214 helpers (0590) ----------
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nrm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
-const RECT = [[1, 1], [-1, 1], [-1, -1], [1, -1]], DISC = Array.from({ length: 16 }, (_, k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)]);
-const ARCH = [[1, -1], [1, .35], [.7, .75], [0, 1], [-.7, .75], [-1, .35], [-1, -1]];
-const BREACH = Array.from({ length: 11 }, (_, k) => { const a = (k / 11) * 6.283, r = .65 + ((k * 37) % 7) / 14; return [Math.cos(a) * r, Math.sin(a) * r]; });
-/** Battered block: bottom rectangle, top inset per side k = [x0, x1, y0, y1]. */
-function chBox(M, x0, x1, y0, y1, z0, z1, k, m) {
-  M.hex8([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0 + k[0], y0 + k[2], z1], [x1 - k[1], y0 + k[2], z1], [x1 - k[1], y1 - k[3], z1], [x0 + k[0], y1 - k[3], z1]], m);
-}
-/** Flat decal (star-shaped about its centre, fan-triangulated): centre c, outward normal, up hint, half sizes. */
-function decal(M, c, out, up, sh, Rr, Ru, m, lift = .035) {
-  const n = nrm(out), d = dot(up, n); let u = [up[0] - n[0] * d, up[1] - n[1] * d, up[2] - n[2] * d]; if (Math.hypot(...u) < 1e-3) u = [1, 0, 0]; u = nrm(u);
-  const r = cr(u, n), P = ([a, b]) => [0, 1, 2].map(e => c[e] + r[e] * a * Rr + u[e] * b * Ru + n[e] * lift), o = P([0, 0]);
-  for (let k = 0; k < sh.length; k++) M.tri(o, P(sh[k]), P(sh[(k + 1) % sh.length]), n, n, n, m);
-}
-/** Sandbag rows along a polyline. */
-function bags(M, rnd, pts, rows, m, z0 = 0) {
-  for (let r = 0; r < rows; r++) for (let i = 0; i + 1 < pts.length; i++) {
-    const a = pts[i], b = pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), n = Math.max(1, Math.round(len / .62));
-    for (let k = 0; k < n; k++) { const t = (k + .5 + (r % 2 ? .5 : 0)) / n; if (t > 1) continue; obox(M, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z0 + r * .21, ang + (rnd() - .5) * .12, .31, .18, .24, .07, m); }
-  }
-}
-/** Camouflage net sagging between four poles at height z. */
-function net(M, rnd, x0, x1, y0, y1, z, sag, K) {
-  const nx = 7, ny = 6, Z = Array.from({ length: nx + 1 }, (_, i) => Array.from({ length: ny + 1 }, (_, j) => z - sag * Math.sin((Math.PI * i) / nx) * Math.sin((Math.PI * j) / ny) + (rnd() - .5) * .18));
-  const X = i => x0 + ((x1 - x0) * i) / nx, Y = j => y0 + ((y1 - y0) * j) / ny, ms = [K.net1, K.net2, K.net3];
-  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-    const a = [X(i), Y(j), Z[i][j]], b = [X(i + 1), Y(j), Z[i + 1][j]], c = [X(i + 1), Y(j + 1), Z[i + 1][j + 1]], d = [X(i), Y(j + 1), Z[i][j + 1]], m = ms[(rnd() * 3) | 0];
-    let nn = nrm(cr(sub(b, a), sub(d, a))); if (nn[2] < 0) nn = nn.map(x => -x);
-    M.tri(a, b, c, nn, nn, nn, m); M.tri(a, c, d, nn, nn, nn, m);
-  }
-  for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) cylZ(M, x, y, 0, z + .05, .07, K.woodD, 6);
-}
-/** Ridge tent along x (gable or hip ends). */
-function tent(M, cx, cy, L, W, wh, rh, K, hip = 0) {
-  const ov = .18;
-  chBox(M, cx - L / 2, cx + L / 2, cy - W / 2, cy + W / 2, 0, wh, [.03, .03, .1, .1], K.canvasD);
-  chBox(M, cx - L / 2 - ov, cx + L / 2 + ov, cy - W / 2 - ov, cy + W / 2 + ov, wh, wh + rh, [hip, hip, W / 2 + ov - .03, W / 2 + ov - .03], K.canvas);
-  decal(M, [cx + L / 2 + .02, cy, wh * .55 + .05], [1, 0, 0], [0, 0, 1], RECT, Math.min(.7, W * .2), wh * .55, K.dark, .02);
-}
-/** Lattice watchtower (legs splay out), cabin with a pyramid roof. */
-function tower(M, x, y, H, K) {
-  const b = 1.05, t = .72;
-  for (const [s, u] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) beam(M, [x + s * b, y + u * b, -.05], [x + s * t, y + u * t, H], .08, K.woodD);
-  for (let lv = 1; lv <= 3; lv++) { const z = (H * lv) / 4, e = b + ((t - b) * lv) / 4; for (const [s0, u0, s1, u1] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) beam(M, [x + s0 * e, y + u0 * e, z], [x + s1 * e, y + u1 * e, z], .05, K.woodD); }
-  M.box(x - 1, x + 1, y - 1, y + 1, H, H + .16, K.wood);
-  for (const [s, u] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) beam(M, [x + s * .92, y + u * .92, H + .16], [x + s * .92, y + u * .92, H + 1.9], .05, K.woodD);
-  chBox(M, x - 1, x + 1, y - 1, y + 1, H + .16, H + .95, [.02, .02, .02, .02], K.canvasD);
-  chBox(M, x - 1.25, x + 1.25, y - 1.25, y + 1.25, H + 1.9, H + 2.6, [1.2, 1.2, 1.2, 1.2], K.canvas);
-}
-const crate = (M, x, y, z, yaw, L, W, H, K) => { obox(M, x, y, z, yaw, L, W, H, .02, K.wood); obox(M, x, y, z + H * .45, yaw, L + .02, W + .02, H * .1, 0, K.woodD); };
-const drum = (M, x, y, K, red, z = 0) => { cylZ(M, x, y, z, z + .88, .29, red ? K.drumR : K.drumG, 10); cylZ(M, x, y, z + .3, z + .34, .3, K.steel, 10); };
-const tyre = (M, x, y, z, K) => M.lathe('z', [x, y, z], [[0, .2], [0, .44], [.05, .47], [.22, .47], [.27, .44], [.27, .2], [0, .2]], 12, K.tyre);
-
-// ---------- materials ----------
-function spal(M, colour) {
-  const rgb = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16)), m = (c, o) => M.mat(c, { noise: 1.4, ...o });
-  return {
-    rgb, wall: m(rgb, { noise: 1.8, dirt: .7 }), wallD: m(shade(rgb, .84), { noise: 1.8 }), wallL: m(shade(rgb, 1.1), { noise: 1.5 }), white: m([224, 218, 204], { noise: 1.5, dirt: .6 }),
-    stone: m([160, 146, 120], { noise: 2.6, dirt: .5 }), stoneD: m([124, 114, 98], { noise: 2.4 }), stoneL: m([184, 174, 152], { noise: 1.8 }),
-    wood: m([118, 90, 62], { noise: 1.5 }), woodD: m([84, 64, 46], { noise: 1.5 }), shutter: m([78, 108, 120], { noise: 1 }), green: m([82, 106, 84], { noise: 1 }),
-    dark: M.mat([30, 28, 26], { noise: .3, dirt: 0 }), steel: M.mat([66, 68, 70], { spec: .25, noise: .6 }), char: M.mat([40, 36, 32], { noise: 1.2 }),
-    canvas: m([176, 158, 116], { noise: 1.3 }), canvasD: m([150, 134, 98], { noise: 1.3 }), floor: m(shade(rgb, .72), { noise: 2.4 }),
-    net1: m([158, 138, 100], { noise: 2.2 }), net2: m([128, 112, 82], { noise: 2.2 }), net3: m([178, 160, 120], { noise: 2.2 }), bag: m([178, 160, 120], { noise: 2 }),
-    drumG: M.mat([86, 92, 70], { spec: .15, noise: .8 }), drumR: M.mat([124, 46, 38], { spec: .15, noise: .8 }), tyre: M.mat([33, 34, 36], { noise: .6, dirt: .3 }),
-    dome: m([230, 226, 214], { noise: 1 }), cob: m([126, 120, 110], { noise: 2.6 }),
-  };
-}
+import { AP, inFootprint, rowsOf, outerEdges, RECT, ARCH, BREACH, decal, bags, net, tent, tower, crate, drum, tyre, spal, euro } from './structure-parts.js';
+import { BASES } from './bases.js';
+import { MASTS } from './masts.js';
 
 // ---------- house parts ----------
 /** A flat roof of ~1.4 m slabs (damage opens a hole in it) and a parapet of short pieces, on walls x0…x1 × y0…y1 up to z. */
@@ -150,7 +61,7 @@ function yardWall(M, K, B, a, b, h, g = 0) {
 const palmAt = (M, v, x, y) => M.add(propMesh('palm', '#6A6A45', v), [1, 0, 0, 0, 1, 0, 0, 0, 1], [x, y, 0]);
 
 // ---------- builders (M, K, B, rnd, cells, v): B collects the parts the damage stages work on ----------
-export const STRUCTURES = {
+const DESERT = {
   desert_house_small(M, K, B, rnd, cells, v) {   // a cube of mud brick, 3 m, door and a shuttered window, a palm-frond shade
     rowsOf(cells).forEach((r, i) => {
       const x0 = r.x0 - 2.6, x1 = r.x1 + 2.6, y0 = r.y - 2.05, y1 = r.y + 1.9, h = 2.9 + rnd() * .5;
@@ -254,6 +165,10 @@ export const STRUCTURES = {
   bridge_wadi(M, K, B, rnd, cells) { stoneBridge(M, K, B, cells, 1); },
   bridge(M, K, B, rnd, cells) { stoneBridge(M, K, B, cells, 0); },
 };
+export const STRUCTURES = {
+  ...DESERT, ...BASES, ...MASTS,
+  uk_vehicle_park(M, K, B, rnd, cells) { DESERT.vehicle_park(M, euro(K), B, rnd, cells); },   // the desert park under olive canvas and green nets
+};
 
 /** v214's stone arch bridge (0640) along x over the footprint and half a metre into the banks; arches: n, 0 = by length. */
 function stoneBridge(M, K, B, cells, arches) {
@@ -281,21 +196,21 @@ const area = b => (b.x1 - b.x0) * (b.y1 - b.y0);
 /** Stage 1: a hole in the roof of the biggest block, a breach in its front wall, charred rafters, rubble at its foot; tents torn; a bridge loses a parapet run. */
 function damaged(M, K, B, rnd, cells) {
   const house = B.filter(b => b.kind === 'house' && !b.tower).sort((a, b) => area(b) - area(a))[0], soft = B.find(b => b.kind === 'tent' || b.kind === 'net'), br = B.find(b => b.kind === 'bridge');
-  const hole = (C, R, zMin) => {   // drop the triangles around C above zMin
+  const hole = (C, R, zMin, zMax = Infinity) => {   // drop the triangles around C between zMin and zMax
     const P = [], N = [], CC = [], MM = [], G = [];
     for (let t = 0; t < M.M.length; t++) {
       const i = t * 9, cx = (M.P[i] + M.P[i + 3] + M.P[i + 6]) / 3, cy = (M.P[i + 1] + M.P[i + 4] + M.P[i + 7]) / 3, cz = (M.P[i + 2] + M.P[i + 5] + M.P[i + 8]) / 3;
-      if (cz > zMin && Math.hypot(cx - C[0], cy - C[1]) < R) continue;
+      if (cz > zMin && cz < zMax && Math.hypot(cx - C[0], cy - C[1]) < R) continue;
       P.push(...M.P.slice(i, i + 9)); N.push(...M.N.slice(i, i + 9)); CC.push(...M.C.slice(i, i + 9)); MM.push(M.M[t]); G.push(M.G[t]);
     }
     Object.assign(M, { P, N, C: CC, M: MM, G });
   };
   if (house) {
     const b = house, C = [b.x0 + (b.x1 - b.x0) * (.3 + rnd() * .4), b.y0 + (b.y1 - b.y0) * (.35 + rnd() * .3)], R = Math.min(2.4, .45 * Math.max(b.x1 - b.x0, b.y1 - b.y0));
-    hole(C, R, b.z - .45);
+    hole(C, R, b.z - .45, b.zMax);   // a blockhouse: only its roof slabs, not the storey on them
     M.box(b.x0 + .15, b.x1 - .15, b.y0 + .15, b.y1 - .15, .32, b.z - .5, K.dark);   // the dark inside, seen through the hole
     decal(M, [C[0], b.y0, Math.min(1.6, b.z * .38)], [0, -1, 0], [0, 0, 1], BREACH, .95, Math.min(1.1, b.z * .3), K.dark, .07);
-    for (let k = 0; k < 3; k++) beam(M, [C[0] - 1.2 + k * 1.1, C[1] - R * .6, b.z - .3], [C[0] - .8 + k * 1.2 + rnd() * .5, C[1] + R * .3, b.z - 1.4 - rnd()], .08, K.char);
+    for (let k = 0; k < 3; k++) beam(M, [C[0] - 1.2 + k * 1.1, C[1] - R * .6, b.z - .3], [C[0] - .8 + k * 1.2 + rnd() * .5, C[1] + R * .3, Math.max(.2, b.z - 1.4 - rnd())], .08, K.char);
     for (let k = 0; k < 12; k++) { const x = C[0] + (rnd() - .5) * 2.6, y = b.y0 - .3 - rnd() * 1.1; if (inFootprint(cells, x, y, .2)) obox(M, x, y, -.02, rnd() * 3, .14 + rnd() * .22, .12 + rnd() * .18, .1 + rnd() * .28, .04, rnd() < .6 ? b.wall : K.wallD); }
   } else if (soft) {
     const b = soft, C = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
@@ -332,11 +247,13 @@ function ruin(M, K, B, rnd, cells) {
       const len = Math.hypot(b.b[0] - b.a[0], b.b[1] - b.a[1]), n = Math.max(1, Math.round(len / .7)), ang = Math.atan2(b.b[1] - b.a[1], b.b[0] - b.a[0]);
       for (let i = 0; i < n; i++) { const u = (i + .5) / n, h = b.h * (.15 + .5 * rnd()); obox(M, b.a[0] + (b.b[0] - b.a[0]) * u, b.a[1] + (b.b[1] - b.a[1]) * u, -.02, ang + (rnd() - .5) * .3, len / n / 2, .2 + rnd() * .15, h, .04, rnd() < .6 ? K.wall : K.stoneD); }
     } else if (b.kind === 'tent' || b.kind === 'net') {   // burnt down to a few poles and scorched cloth on the ground
-      for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y1], [b.x1, b.y0]]) if (rnd() < .7) beam(M, [x, y, -.05], [x + (rnd() - .5) * .8, y + (rnd() - .5) * .8, .8 + rnd() * 1.4], .05, K.char);
+      const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;   // the poles lean inward, never out of the plot
+      for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y1], [b.x1, b.y0]]) if (rnd() < .7) { const u = .1 + rnd() * .25; beam(M, [x, y, -.05], [x + (cx - x) * u, y + (cy - y) * u, .8 + rnd() * 1.4], .05, K.char); }
       M.hex8([[b.x0, b.y0, 0], [b.x1, b.y0, 0], [b.x1, b.y1, 0], [b.x0, b.y1, 0], [b.x0 + .2, b.y0 + .2, .06], [b.x1 - .3, b.y0 + .1, .1], [b.x1 - .2, b.y1 - .3, .14], [b.x0 + .1, b.y1 - .2, .08]], K.char);
       for (let k = 0; k < 4; k++) crate(M, b.x0 + rnd() * (b.x1 - b.x0), b.y0 + rnd() * (b.y1 - b.y0), 0, rnd() * 3, .35, .28, .3 + rnd() * .2, K);
     } else if (b.kind === 'tower') {
-      for (let k = 0; k < 3; k++) beam(M, [b.x - 1 + k, b.y - .5, .1], [b.x - 2.4 + k * .8, b.y + 2.2, .15], .08, K.char);
+      const h = Math.hypot(b.x, b.y), [dx, dy] = h > .5 ? [-b.x / h, -b.y / h] : [0, 1];   // it falls toward the footprint's middle
+      for (let k = -1; k <= 1; k++) beam(M, [b.x - dy * k * .9, b.y + dx * k * .9, .1], [b.x + dx * 2.6 - dy * k * .6, b.y + dy * 2.6 + dx * k * .6, .15], .08, K.char);
     } else if (b.kind === 'bridge') {   // the abutments stand; the spans lie broken in the riverbed
       for (const e of [-1, 1]) { const x0 = e * b.total / 2; M.box(Math.min(x0, e * b.L2), Math.max(x0, e * b.L2), -b.W, b.W, -.05, .5, K.stone); M.box(x0 - .6 * e - .3, x0 - .6 * e + .3, -b.W, b.W, -.05, b.top * .8, K.stoneD); }
       for (let k = 0; k < 9; k++) obox(M, (rnd() - .5) * b.total * .9, (rnd() - .5) * b.W * 1.6, -.3, rnd() * 3, .5 + rnd() * .7, .4 + rnd() * .5, .3 + rnd() * .5, .06, rnd() < .5 ? K.stone : K.stoneD);

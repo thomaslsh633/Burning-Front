@@ -35,6 +35,14 @@ test('every theatre covers every rules terrain id with a class that fits its gro
   }
 });
 
+test('every theatre has a capture-point mast look for VPs and for resource points', () => {
+  for (const [theatre, { points }] of Object.entries(art.theatres))
+    for (const kind of ['vp', 'resource']) {
+      const look = points?.[kind];
+      assert.ok(look?.class === 'point' && look.models?.length && look.colour && look.source, `${theatre}.points.${kind}`);
+    }
+});
+
 test('decal patches take colours of looks their theatre has', () => {
   for (const [theatre, { decals, looks }] of Object.entries(art.theatres))
     for (const id of decals?.patch_looks ?? []) assert.ok(looks[id]?.colour && looks[id].class !== 'none', `${theatre} patch look ${id}`);
