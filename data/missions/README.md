@@ -23,5 +23,9 @@ Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missio
 - `c1_1_1` — Campaign 1, 1-1-1 *Fortress Perimeter Recon* (tutorial, map `tobruk_perimeter`): Afrikakorps scouts reach
   three observation points (the knoll, the wadi head, the dunes); secondary: stay unseen. Brück's messages teach moving,
   cover, sight.
+- `c1_1_3` — Campaign 1, 1-1-3 *The Siege Line* (tutorial, map `tobruk_salient`): Afrikakorps holds the trenches before
+  Hill 209 until turn 8 against Australian infantry and two waves with Matildas (turns 2, 4); secondary: keep both
+  anti-tank guns. Brück's messages teach setting up guns in their arc, MG overwatch (Hold), the mortar barrage into fog,
+  and the Matilda's front armour.
 - `test_escort` — US: bring the engineers to the bridge; a secondary supply depot; a hidden anti-tank gun revealed when
   the column reaches the crossing.

@@ -6,6 +6,12 @@
   "player": "blue"
  },
  {
+  "id": "c1_1_3",
+  "name": "mission.c1_1_3.name",
+  "map": "tobruk_salient",
+  "player": "blue"
+ },
+ {
   "id": "test_escort",
   "name": "mission.test_escort.name",
   "map": "test32",

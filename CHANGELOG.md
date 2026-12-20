@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Campaign 1, mission 1-1-3 "The Siege Line" (2026-12-20)
+- Tobruk, May 1941: Afrikakorps holds the trench line before Hill 209 for 8 turns while Australian infantry probes and two
+  waves with Matilda tanks come down the track. Keep both 50 mm anti-tank guns for the second star.
+- Feldwebel Brück explains setting a gun up facing the track (it fires only inside its arc), the MG that keeps watch,
+  a mortar barrage on hexes you cannot see, and why a Matilda has to be let close or hit from the side.
+- The mortar starts set up in its pit; the guns and the MG are set up by the player.
+- Fixed: a machine-gun or mortar team carrying its packed weapon no longer stops the battlefield from drawing.
+- Mission 1-1-2 is built but held back for later.
+
 ## rewrite — Campaign 1, mission 1-1-1 "Fortress Perimeter Recon" (2026-12-20)
 - The first campaign mission: Tobruk, April 1941. Afrikakorps scouts reach three observation points in front of the
   Red Line (the knoll, the wadi head, the dune crest) while Vickers posts and an Australian section hold behind the wire.

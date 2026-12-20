@@ -144,3 +144,18 @@ test('unseen (1-1-1): failed once the enemy sees a player unit, not lost for it;
   assert.ok(compileMission({ ...recon, objectives: [{ id: 'u', type: 'unseen', primary: true, text: 'x' }] }, data.maps.tobruk_perimeter, squads).errors
     .includes('at least one primary objective that can be done'));
 });
+
+test('hold and protect (1-1-3): the line held to turn 8 wins, a lost anti-tank gun costs a star, a trench taken loses', () => {
+  const siege = data.missions.c1_1_3, s0 = startMission(siege, data, 1);
+  const reds = s => Object.values(s.units).filter(u => u.team === 'red').length;
+  assert.equal(reds(missionTick(atTurn(s0, 2), data).state), 5, 'the first wave joins the probe on turn 2');
+  const held = missionTick(atTurn(s0, 8), data).state;
+  assert.deepEqual(held.match.over, { winner: 'blue', reason: 'objectives' });
+  assert.equal(missionStars(held, siege), 3);
+  const gunLost = missionTick(atTurn(without(s0, 'at_gun_south'), 8), data).state;
+  assert.deepEqual([gunLost.match.over?.winner, gunLost.mission.objectives.guns_intact, missionStars(gunLost, siege)], ['blue', 'failed', 2]);
+  const left = ['mg_team', 'grenadiers_north', 'grenadiers_south'].reduce((s, id, i) => place(s, id, { c: 2 + i, r: 1 }), atTurn(s0, 3));
+  assert.equal(missionTick(left, data).state.match.over, null, 'an empty line is not lost yet');
+  const red = Object.values(s0.units).find(u => u.team === 'red').id;
+  assert.deepEqual(missionTick(place(left, red, { c: 9, r: 3 }), data).state.match.over, { winner: 'red', reason: 'objective_failed' }, 'an Australian in the trench, none of ours');
+});

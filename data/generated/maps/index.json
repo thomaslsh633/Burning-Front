@@ -40,5 +40,12 @@
   "name": "map.tobruk_perimeter.name",
   "cols": 16,
   "rows": 12
+ },
+ {
+  "id": "tobruk_salient",
+  "kind": "mission",
+  "name": "map.tobruk_salient.name",
+  "cols": 22,
+  "rows": 14
  }
 ]

@@ -189,7 +189,7 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
   (`mapSymmetry` in `tools/build-data.js`: a build error); point fairness is checked for balanced maps only. A historical
   map (faymonville) keeps its real layout; `tools/greybox/selfplay.js` refuses it, and skirmish setup shows it under its
   own heading after the balanced maps. The legacy converter marks a converted map historical. A mission map (2026-12-20,
-  tobruk_perimeter) is a campaign mission's own map: no symmetry check, not shown in skirmish setup, played through its mission.
+  tobruk_perimeter, tobruk_salient) is a campaign mission's own map: no symmetry check, not shown in skirmish setup, played through its mission.
 - **Reports:** a map report (hex counts per terrain, derived edge count per line, sector graph) in `reports/maps/`.
 
 ### Tools and workflow

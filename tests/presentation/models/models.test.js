@@ -53,6 +53,17 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
   assert.equal(baked > 0 && baked === bakedAfterFirst, true, 'nothing re-baked after the first draw');
 });
 
+test('figures: a packed machine-gun team draws its carrier with the gun on his shoulder (no tool model for his load frame)', () => {
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'afrika_korps' }, red: { faction: 'german' } },
+    units: [{ team: 'blue', sbps: 'hmg_mg34_ak', pos: { c: 5, r: 5 } }] }, data);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const ctx = new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+  const models = createModels(art, canvas, data.units, { budget: Infinity });
+  assert.equal(s.units.u1.fsm.stance, 'MOBILE');
+  assert.doesNotThrow(() => models.draw(ctx, s.units.u1, 'afrika_korps', 0, 0, { angle: 0, scale: 5, pitch: 35 }));
+});
+
 test('vehicles (ported from v214): every builder builds in its side\'s paint, of a vehicle\'s size, the turret on its pivot inside the hull', () => {
   const vehicles = Object.entries(art.models).filter(([, m]) => m.class === 'vehicle');
   assert.deepEqual(Object.keys({ ...VEHICLES, ...BLUEPRINT_VEHICLES }).sort(), [...new Set(vehicles.map(([, m]) => m.builder))].sort(), 'every builder has a model');
