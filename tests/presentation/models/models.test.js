@@ -116,3 +116,14 @@ test('one human scale: a vehicle, a gun and its crew are drawn figure_scale time
     one.forEach((b, i) => { assert.ok(Math.abs(big[i].w - 1.5 * b.w) < 1e-9, `${unit.sbps} image ${i}: 1.5 times as wide`); assert.ok(Math.abs(big[i].x - 1.5 * b.x) < 1e-6, `${unit.sbps} image ${i}: 1.5 times as far out`); });
   }
 });
+
+test('Mesh.taller: stretched upward in place, normals tilted to the new faces and kept unit long', () => {
+  const m = new Mesh(), red = m.mat([200, 0, 0]);
+  m.box(-1, 1, -1, 1, 0, 2, red);
+  assert.equal(m.taller(1.5), m);
+  assert.equal(Math.max(...m.P.filter((_, i) => i % 3 === 2)), 3);
+  for (let i = 0; i < m.N.length; i += 3) assert.ok(Math.abs(Math.hypot(m.N[i], m.N[i + 1], m.N[i + 2]) - 1) < 1e-9);
+  const s = new Mesh(); s.tri([0, 0, 0], [1, 0, 1], [0, 1, 1], ...Array(3).fill([-Math.SQRT1_2, 0, Math.SQRT1_2]), red);
+  s.taller(2);
+  assert.ok(Math.abs(s.N[0] / s.N[2] + 2) < 1e-9, 'a 45° slope made steeper leans its normal toward the side');
+});

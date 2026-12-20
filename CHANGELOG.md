@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Cover and buildings at the men's scale (2026-12-20)
+- Walls, sandbags, fences, hedges and wire are 1.5× bigger along the same hex edges, so cover reaches a man's chest
+  again; crates, drums, carts, tyres and hedgehogs grow too.
+- Houses, the mosque, bases and capture masts stand 1.5× taller on the same hexes: storeys, doors and roofs fit the men.
+  Bridges and the jetty, trees and rocks are unchanged.
+
 ## rewrite — Crews in open-topped vehicles, batch 2 (2026-12-20)
 - 11 more show their crew: Sd.Kfz. 250, 250/3 and 250/7, the Sd.Kfz. 7/1 (its Flakvierling gunner turns with the guns),
   Sd.Kfz. 9, Archer, Nashorn, Crusader AA, both LRDG trucks and the CMP AA truck.

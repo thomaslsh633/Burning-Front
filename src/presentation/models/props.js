@@ -380,11 +380,12 @@ const STEP = 15, FRAMES = 1500, FLAT = new Set(['dune_long', 'dune_barchan', 'du
  * bake false: bake nothing, draw the nearest step already baked at any bake scale, or nothing — a gliding camera must not
  * stall).
  */
-export function createPropSprites(makeCanvas) {
-  const meshes = new Map(), frames = new Map();
+export function createPropSprites(makeCanvas, { grow = 1, grown = [] } = {}) {   // grow: the human scale, for the man-made props in grown (terrain.json human_scale)
+  const meshes = new Map(), frames = new Map(), big = new Set(grown);
   return {
     draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) {
       if (!PROPS[id]) return false;
+      if (big.has(id)) scale *= grow;
       const mk = `${id}|${colour}|${v}|${snow}`, step = ((Math.round(angle / STEP) % 24) + 24) % 24, want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
       let f = frames.get(fk(want, step));
       for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 12; d++) f = frames.get(fk(b, (step + d) % 24)) ?? frames.get(fk(b, (step + 24 - d) % 24));

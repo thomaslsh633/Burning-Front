@@ -53,7 +53,8 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
 export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
-  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units), ground = createGround(data.art.terrain, makeCanvas), props = createPropSprites(makeCanvas), lines = createLineSprites(makeCanvas), structures = createStructureSprites(makeCanvas);   // one sprite cache, one ground image, one prop, line and structure cache for every camera
+  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units), ground = createGround(data.art.terrain, makeCanvas), grow = data.art.infantry?.figure_scale ?? 1,
+    props = createPropSprites(makeCanvas, { grow, grown: data.art.terrain.human_scale }), lines = createLineSprites(makeCanvas, { grow }), structures = createStructureSprites(makeCanvas, { grow });   // one sprite cache, one ground image, one prop, line and structure cache for every camera
   const pan = ({ dx, dy }) => { if (getController().ui().mode?.kind !== 'turn') canvas.parentElement.scrollBy(-dx, -dy); };   // the turn stage: a drag aims, the map stays
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => (intent.type === 'pan' ? pan(intent) : getController().onIntent(intent)));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px

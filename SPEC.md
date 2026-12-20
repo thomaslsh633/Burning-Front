@@ -395,7 +395,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   (`data/art/infantry.json` figure_scale) so he reads on a phone. Squad soldiers keep their formation spots; team weapons and
   vehicles are drawn 1.5× as a whole with their crews, riders and crew spots, so a tank or a heavy gun may reach past its
   hex (docs/scale-terrain-plan.md S1). Open-topped vehicles show their crew in their seats (a turret's crew turns with
-  it); closed tanks show none (S2).
+  it); closed tanks show none (S2). The cover men use grows with them: walls, sandbags, fences, hedges and wire 1.5× along
+  their edges, man-made props (crates, drums, carts, hedgehogs) 1.5×, buildings 1.5× taller on their own hexes (storeys,
+  doors, roofs); bridges and the jetty keep their decks, trees and rocks their size (S3).
 
 ## 10. Decided, not in the code yet
 Confirmed 2026-11-25 (rewrite):

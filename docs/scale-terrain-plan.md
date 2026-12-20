@@ -47,6 +47,12 @@ model).
 hedges, fences, `trench_lip` and gun-pit parapets × 1.5 high (and as thick as the edge allows); buildings keep their hex
 footprint but doors, windows, floor heights and roofs grow to the human scale (one storey ≈ 4.5 m on the map), so a
 storey still fits a man. Trees stay as they are (already larger than life).
+- Done (2026-12-20): line pieces are built 1/1.5 as long and drawn 1.5×, so a run keeps its length on the edge and its
+  stones, bags, posts and wire grow (`createLineSprites(…, { grow })`); man-made props listed in `terrain.json`
+  `human_scale` (hay, log, cart, lamp, pots, pile, crate, drum, tyre, hedgehog) drawn 1.5×; buildings, bases and masts
+  stretched 1.5× upward on their footprint (`Mesh.taller`): a storey ≈ 4.5 m, doors and windows taller (not wider).
+  Bridges, the Bailey bridge and the jetty keep their heights so their decks still meet the banks. `trench_lip` has no
+  mesh yet (S7) and gun pits are not drawn, so neither changes here.
 
 **S4 — Slopes instead of cliffs.** Port v137: a height field on a half-hex lattice, blurred so a one-level step becomes a
 slope about one hex wide; the ground image painted on that surface with hillshade from the slope; units, props, lines,

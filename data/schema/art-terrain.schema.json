@@ -6,6 +6,7 @@
   "properties": {
     "about": { "type": "string" },
     "default_theatre": { "type": "string", "vocab": "theatre" },
+    "human_scale": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "description": "man-made props drawn at the human scale (infantry.json figure_scale), as lines and buildings are; plants, rocks and dunes keep their size (docs/scale-terrain-plan.md S3)" },
     "theatres": {
       "type": "object",
       "propertyVocab": "theatre",

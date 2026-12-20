@@ -4,7 +4,7 @@
 §4, §5; docs/character-plan.md).
 
 ## Owns
-- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe; `above(z)` a copy cut at a height), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
+- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe; `above(z)` a copy cut at a height, `taller(k)` stretched upward in place), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion, shaded in floats and clamped once so a bright face keeps its hue; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - model templates (`mesh.js`): `vehicle` (below); `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
@@ -69,7 +69,7 @@
   slumped; a bridge's parapet run blown off; scorched ground) and `ruin` (wall stumps, floor, rubble heaps and beams below
   3.3 m; tents burnt to frames; a toppled tower; a bridge's spans in the water). `structureMesh(id, colour, { cells, state,
   v, snow })` (null for a model with no builder);
-  `createStructureSprites(makeCanvas)` → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
+  `createStructureSprites(makeCanvas, { grow })` (every building but the bridges and the jetty stretched `grow` times upward on its footprint, `Mesh.taller`) → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
   pitch, bake }) }`, a frame per degree, footprint, stage and zoom bucket; `inFootprint(cells, x, y, margin)`
   (structure-parts.js) for the tests
 - terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
@@ -99,12 +99,13 @@
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `createPropSprites(makeCanvas)` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (false when
+- `createPropSprites(makeCanvas, { grow, grown })` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (the props in `grown`, terrain.json `human_scale`, drawn `grow` times: the human scale; false when
   the model has no builder): each prop baked at the zoom's bake scale at the nearest 15° step, once (oldest dropped past 1500
   frames); `bake: false` draws the nearest step already baked at any bake scale, or nothing (a gliding camera). `PROPS`, `propMesh`;
   `BAKES` [8, 12, 16] px per metre and `bakeScale(scale)` → the smallest at least 1.4× the zoom's px per metre (the art rule's
   "baked at 1.5× display", 2026-12-19: zoom 1 bakes at 8, a third of the time of 16), shared with the line sprites
-- `createLineSprites(makeCanvas)` → `{ draw(ctx, id, colour, x, y, { angle, length, broken, v, snow, scale, pitch, bake = true }) }`
+- `createLineSprites(makeCanvas, { grow })` → `{ draw(ctx, id, colour, x, y, { angle, length, broken, v, snow, scale, pitch, bake = true }) }`
+  (a piece built length / grow long and drawn grow times: it keeps its length, its stones, bags and posts grow with the men)
   (false when the model has no builder): a line piece baked at its angle to 1° (a run turned 180° is the same frame), its
   length to 0.1 m and the zoom's bake scale, once; `bake: false` as for props within 30°. `LINES`, `lineMesh`
 - `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`

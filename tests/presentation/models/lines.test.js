@@ -51,3 +51,15 @@ test('line sprites: baked once per angle and zoom bucket, a run turned 180° reu
   S.draw(ctx, 'sandbags', '#8A7A58', 10, 10, { ...o, angle: 30, scale: 8 });
   assert.ok(made > once, 'baking at the new zoom makes its own frame');
 });
+
+test('line sprites at the human scale: a run keeps its length on the map, its bags grow with the men', () => {
+  globalThis.ImageData ??= class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
+  const makeCanvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  const drawn = [], ctx = { drawImage: (...a) => drawn.push(a) };
+  const o = { length: 6, scale: 8, pitch: 35, angle: 0 };
+  createLineSprites(makeCanvas).draw(ctx, 'sandbags', '#8A7A58', 0, 0, o);
+  createLineSprites(makeCanvas, { grow: 1.5 }).draw(ctx, 'sandbags', '#8A7A58', 0, 0, o);
+  const [[, , , w1, h1], [, , , w2, h2]] = drawn;
+  assert.ok(Math.abs(w2 / w1 - 1) < 0.15, `about as long: ${w1} → ${w2}`);
+  assert.ok(h2 / h1 > 1.35, `taller and thicker: ${h1} → ${h2}`);
+});

@@ -48,6 +48,15 @@ export class Mesh {
     const col = i => (m.C[i] === undefined || m.C[i] < 0 ? undefined : m.C.slice(i, i + 3));   // vertex colours (a figure) and pattern uv kept
     for (let j = 0; j < m.M.length; j++) { const i = j * 9; this.tri(at(i), at(i + 3), at(i + 6), r(m.N, i), r(m.N, i + 3), r(m.N, i + 6), m.M[j] + k, col(i), col(i + 3), col(i + 6), m.UV[j]); }
   }
+  /** Stretched k times upward in place (a building grown to the human scale on its own footprint); normals follow. */
+  taller(k) {
+    for (let i = 0; i < this.P.length; i += 3) {
+      this.P[i + 2] *= k;
+      const n = nrm([this.N[i], this.N[i + 1], this.N[i + 2] / k]);
+      this.N[i] = n[0]; this.N[i + 1] = n[1]; this.N[i + 2] = n[2];
+    }
+    return this;
+  }
   /** A copy cut at height z, only what is above it (a turret crewman: his legs stand in the hull, which the turret sprite would not hide). */
   above(z) {
     const o = new Mesh(), mix = (a, b, t) => a && a.map((x, e) => x + (b[e] - x) * t), A = (X, i) => [X[i], X[i + 1], X[i + 2]];

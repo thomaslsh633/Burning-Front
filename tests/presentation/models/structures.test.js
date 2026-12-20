@@ -97,3 +97,18 @@ test('structure sprites: baked once per angle, footprint and stage; gliding bake
   S.draw(ctx, 'desert_house_small', '#C8B898', 10, 10, { ...o, angle: 30, state: 'ruin' });
   assert.ok(made > once, 'a ruin is its own frame');
 });
+
+test('structure sprites at the human scale: a building keeps its footprint and grows upward; bridges keep their decks level with the banks', () => {
+  globalThis.ImageData ??= class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
+  const makeCanvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  const drawn = [], ctx = { drawImage: (...a) => drawn.push(a) };
+  const o = { cells: FP.one, scale: 8, pitch: 35, angle: 0 };
+  for (const id of ['desert_house_small', 'bridge']) {
+    createStructureSprites(makeCanvas).draw(ctx, id, '#C8B898', 0, 0, o);
+    createStructureSprites(makeCanvas, { grow: 1.5 }).draw(ctx, id, '#C8B898', 0, 0, o);
+  }
+  const [[, , , w1, h1], [, , , w2, h2], [, , , bw1, bh1], [, , , bw2, bh2]] = drawn;
+  assert.ok(w2 / w1 < 1.2, `the house about as wide (its longer shadow aside): ${w1} → ${w2}`);
+  assert.ok(h2 / h1 > 1.2, `and taller: ${h1} → ${h2}`);
+  assert.deepEqual([bw2, bh2], [bw1, bh1], 'the bridge unchanged');
+});

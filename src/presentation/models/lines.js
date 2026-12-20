@@ -189,12 +189,13 @@ const FRAMES = 1500;
  * direction plus the view's yaw; (x, y): the piece's middle on the ground; bake false: the nearest angle already baked
  * within 30° at any bake scale, or nothing).
  */
-export function createLineSprites(makeCanvas) {
+export function createLineSprites(makeCanvas, { grow = 1 } = {}) {   // grow: the human scale (infantry.json figure_scale)
   const meshes = new Map(), frames = new Map();
   return {
     draw(ctx, id, colour, x, y, { angle, length = 0, broken = false, v = 0, snow = 0, scale, pitch, bake = true }) {
       if (!LINES[id]) return false;
-      const len = Math.round(length * 10) / 10, mk = `${id}|${colour}|${len}|${broken ? 1 : 0}|${v}|${snow}`, a = ((Math.round(angle) % 180) + 180) % 180;
+      scale *= grow;   // built 1/grow as long and drawn grow times: the run keeps its length, its stones, bags and posts grow with the men
+      const len = Math.round((length / grow) * 10) / 10, mk = `${id}|${colour}|${len}|${broken ? 1 : 0}|${v}|${snow}`, a = ((Math.round(angle) % 180) + 180) % 180;
       const want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
       let f = frames.get(fk(want, a));
       for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 30; d++) f = frames.get(fk(b, (a + d) % 180)) ?? frames.get(fk(b, (a + 180 - d) % 180));
