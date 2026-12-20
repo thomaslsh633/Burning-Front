@@ -95,7 +95,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1
     mission 1-1-1 built 2026-12-20 (`data/missions/c1_1_1`, map `tobruk_perimeter`, kind `mission`); 1-1-3 built
     2026-12-20 (`data/missions/c1_1_3`, map `tobruk_salient`). 1-1-2 (Ras el Medauar, map `ras_el_medauar`) is built but
-    passed by the user for later: kept outside the branch, not committed; 1-2-1 next.
+    passed by the user for later: kept outside the branch, not committed. Mission making paused after 1-1-3
+    (user, 2026-12-20) until the resources are ready; then 1-1-2 (check its line points), then 1-2-1.
 - **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** the importer drops them (not in vocab; see
   `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),
