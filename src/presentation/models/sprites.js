@@ -35,7 +35,9 @@ const cached = (map, cap, k, make) => {
  * another frame is needed to finish them.
  */
 export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now() } = {}) {
-  const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1;   // squad soldiers drawn larger than life (data/art/infantry.json), slots unchanged
+  // one human scale (data/art/infantry.json figure_scale): squad soldiers' images grow in their formation spots; team weapons
+  // and vehicles grow whole, with their crews, riders and crew spots, so a man is the same size wherever he is
+  const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1;
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
   const meshes = new Map(), frames = new Map();
   const mesh = (id, faction, size = 1) => {   // size: a team weapon's gunScale
@@ -98,6 +100,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act }) {
       if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW });
+      scale *= GROW;
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
@@ -126,7 +129,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
       const gun = art.models[bySquad[unit.sbps]]?.crew && art.models[bySquad[unit.sbps]];
       const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, gun && crewSlots(gun, unit));
-      if (gun) [x, y] = centred(mesh(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps)).centre, x, y, angle, scale, pitch);
+      if (gun) { scale *= GROW; [x, y] = centred(mesh(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps)).centre, x, y, angle, scale, pitch); }
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha, grow: gun ? 1 : GROW });
     },
   };

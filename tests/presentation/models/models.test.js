@@ -88,3 +88,20 @@ test('vehicles (ported from v214): every builder builds in its side\'s paint, of
     assert.ok(v.turret.M.length > 500 && tz[0] > -1.1 && [0, 1].every(k => { const [a, b] = ax(v.turret, k); return a < 0 && b > 0; }), `${id}: the turret around its pivot`);
   }
 });
+
+test('one human scale: a vehicle, a gun and its crew are drawn figure_scale times as large as at life size, as squad soldiers are', () => {
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'afrika_korps' }, red: { faction: 'british' } },
+    units: [{ team: 'blue', sbps: 'at_gun_50mm_pak_38_ak', pos: { c: 5, r: 5 } }, { team: 'red', sbps: 'matilda_africa_uk', pos: { c: 8, r: 5 } }] }, data);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const blits = (grow, unit, faction) => {
+    const out = [], ctx = new Proxy({ drawImage: (img, x, y, w) => out.push({ x, w }) }, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+    createModels({ ...art, infantry: { ...art.infantry, figure_scale: grow } }, canvas, data.units, { budget: Infinity }).draw(ctx, unit, faction, 0, 0, { angle: 30, scale: 5, pitch: 35 });
+    return out;
+  };
+  for (const [unit, faction] of [[s.units.u1, 'afrika_korps'], [s.units.u2, 'british']]) {
+    const one = blits(1, unit, faction), big = blits(1.5, unit, faction);
+    assert.ok(one.length > 0 && one.length === big.length, unit.sbps);
+    one.forEach((b, i) => { assert.ok(Math.abs(big[i].w - 1.5 * b.w) < 1e-9, `${unit.sbps} image ${i}: 1.5 times as wide`); assert.ok(Math.abs(big[i].x - 1.5 * b.x) < 1e-6, `${unit.sbps} image ${i}: 1.5 times as far out`); });
+  }
+});

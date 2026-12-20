@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — One human scale (2026-12-20)
+- Every man on the map is the same size: guns and vehicles are now drawn 1.5× life size with their crews and riders, as
+  squad soldiers already were. A tank or heavy gun may reach past its hex; the rules are unchanged.
+
 ## rewrite — No loose parts on the Italian tanks, Sturmtiger and Sd.Kfz. 254 (2026-12-20)
 - Track links on the L6/40, M13/40, Semovente 75/18, P26/40, Sturmtiger and Sd.Kfz. 254 are pinned to each other, the
   Sturmtiger's wheels sit on axles from the hull, and the P26/40's spare-track frames and head lamps sit on the hull:
