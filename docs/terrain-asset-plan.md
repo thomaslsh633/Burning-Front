@@ -124,7 +124,8 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | **T7 Effects** (done 2026-12-19: bursts by weapon and ground, vehicle dust, scorch; presentation/render effects.js) | dust, sand burst on shell hits, water splash, scorch | in-game playback | budget of art-direction §5.5 |
 | **T8 Italy set** (batch 1 done 2026-12-20: v214's Italy houses (0710) fitted to their footprint with its heights, damaged and ruined, a new village church, snow on Ardennes roofs; presentation/models houses.js. batch 2 done 2026-12-20: a map `decor` layer (visual only) with v214's jetty, lamps, pots, carts, piles, cypresses; the Bailey bridge beside the stone one; olive groves in rows across hexes; Faymonville dressed as the Italy test map) | grass, terraces, olive / cypress, stone and terracotta villages, hedges, river and Bailey bridges | as T1–T6 | as above |
 
-Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rocks, scrub, dunes, sangars, wire).
+Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rocks, scrub, dunes, sangars, wire). 1-1-1 built
+2026-12-20: `data/missions/c1_1_1` on the map `tobruk_perimeter`.
 
 ## 6. Decisions (2026-12-18, user approved the plan)
 

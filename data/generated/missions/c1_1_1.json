@@ -1,0 +1,190 @@
+{
+ "about": "Campaign 1, mission 1-1-1 (tutorial, docs/game-plan.ko.md §4.2): Tobruk, April 1941. Reiss's recon scouts the Red Line: reach three observation points (the knoll, the wadi head, the dunes) and, for the second star, stay unseen. Teaches moving, cover colours, the two-tap order and sight; Feldwebel Brück explains each in turn.",
+ "id": "c1_1_1",
+ "map": "tobruk_perimeter",
+ "name": "mission.c1_1_1.name",
+ "briefing": "mission.c1_1_1.briefing",
+ "player": "blue",
+ "turn_limit": 10,
+ "par_turns": 7,
+ "sides": {
+  "blue": {
+   "faction": "afrika_korps",
+   "units": [
+    {
+     "id": "recon_north",
+     "sbps": "panzergrenadier_ak",
+     "hex": "1,3",
+     "facing": 0
+    },
+    {
+     "id": "recon_south",
+     "sbps": "panzergrenadier_ak",
+     "hex": "1,8",
+     "facing": 0
+    },
+    {
+     "id": "despatch",
+     "sbps": "kradschutzen_motorcycle_ak",
+     "hex": "0,6",
+     "facing": 0
+    }
+   ]
+  },
+  "red": {
+   "faction": "british",
+   "units": [
+    {
+     "id": "post_north_mg",
+     "sbps": "hmg_vickers_africa_uk",
+     "hex": "13,2",
+     "facing": 3,
+     "stance": "EMPLACED",
+     "group": "posts"
+    },
+    {
+     "id": "gate_section",
+     "sbps": "australian_light_infantry_africa_uk",
+     "hex": "13,6",
+     "facing": 3,
+     "group": "posts"
+    },
+    {
+     "id": "post_south_mg",
+     "sbps": "hmg_vickers_africa_uk",
+     "hex": "13,9",
+     "facing": 3,
+     "stance": "EMPLACED",
+     "group": "posts"
+    }
+   ]
+  }
+ },
+ "areas": {
+  "knoll": [
+   "8,2"
+  ],
+  "wadi_head": [
+   "9,8"
+  ],
+  "dunes": [
+   "8,10"
+  ]
+ },
+ "objectives": [
+  {
+   "id": "reach_knoll",
+   "type": "reach",
+   "area": "knoll",
+   "units": [
+    "recon_north",
+    "recon_south",
+    "despatch"
+   ],
+   "primary": true,
+   "text": "mission.c1_1_1.obj.reach_knoll"
+  },
+  {
+   "id": "reach_wadi",
+   "type": "reach",
+   "area": "wadi_head",
+   "units": [
+    "recon_north",
+    "recon_south",
+    "despatch"
+   ],
+   "primary": true,
+   "text": "mission.c1_1_1.obj.reach_wadi"
+  },
+  {
+   "id": "reach_dunes",
+   "type": "reach",
+   "area": "dunes",
+   "units": [
+    "recon_north",
+    "recon_south",
+    "despatch"
+   ],
+   "primary": true,
+   "text": "mission.c1_1_1.obj.reach_dunes"
+  },
+  {
+   "id": "stay_unseen",
+   "type": "unseen",
+   "text": "mission.c1_1_1.obj.stay_unseen"
+  }
+ ],
+ "fail": [
+  {
+   "type": "turn_limit"
+  },
+  {
+   "type": "all_lost"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "brueck_move",
+   "when": {
+    "turn": 1
+   },
+   "do": [
+    {
+     "message": "mission.c1_1_1.msg.move"
+    },
+    {
+     "message": "mission.c1_1_1.msg.cover"
+    }
+   ]
+  },
+  {
+   "id": "brueck_sight",
+   "when": {
+    "turn": 2
+   },
+   "do": [
+    {
+     "message": "mission.c1_1_1.msg.sight"
+    }
+   ]
+  },
+  {
+   "id": "at_knoll",
+   "when": {
+    "objective_done": "reach_knoll"
+   },
+   "do": [
+    {
+     "message": "mission.c1_1_1.msg.knoll"
+    }
+   ]
+  },
+  {
+   "id": "at_wadi",
+   "when": {
+    "objective_done": "reach_wadi"
+   },
+   "do": [
+    {
+     "message": "mission.c1_1_1.msg.wadi"
+    }
+   ]
+  },
+  {
+   "id": "at_dunes",
+   "when": {
+    "objective_done": "reach_dunes"
+   },
+   "do": [
+    {
+     "message": "mission.c1_1_1.msg.dunes"
+    }
+   ]
+  }
+ ],
+ "groups": {
+  "posts": {
+   "order": "hold"
+  }
+ }
+}

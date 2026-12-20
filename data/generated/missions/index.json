@@ -1,5 +1,11 @@
 [
  {
+  "id": "c1_1_1",
+  "name": "mission.c1_1_1.name",
+  "map": "tobruk_perimeter",
+  "player": "blue"
+ },
+ {
   "id": "test_escort",
   "name": "mission.test_escort.name",
   "map": "test32",

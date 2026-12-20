@@ -4,7 +4,7 @@
 // during the match; text from i18n.
 import { nameOf } from './card.js';
 import { objectiveLines } from './mission.js';
-import { missionStars } from '../../logic/mission/index.js';
+import { missionStars, keptObjectives } from '../../logic/mission/index.js';
 
 /** mission: the mission's data after a mission, else null. → { title, reason, turns, sides: [{ side, label, produced, lost, destroyed, points, mvp }], stars?, objectives?, back } */
 export function resultModel(state, log, t, mission = null) {
@@ -18,11 +18,6 @@ export function resultModel(state, log, t, mission = null) {
   });
   return { winner: over.winner ?? null, title: over.winner ? t('ui.result.won', { side: t(`ui.side.${over.winner}`) }) : t('ui.result.draw'),
     reason: nameOf(t, `ui.result.reason.${over.reason}`, over.reason ?? ''), turns: t('ui.result.turns', { n: state.match.turn }), sides, back: t('ui.menu.back_to_menu'),
-    ...(mission ? { stars: missionStars(state, mission), objectives: objectiveLines(mission, kept(state, mission), t) } : {}) };
+    ...(mission ? { stars: missionStars(state, mission), objectives: objectiveLines(mission, keptObjectives(state, mission), t) } : {}) };
 }
 
-/** A won mission's protect objectives still standing count as done (they can only fail while it runs). */
-function kept(state, mission) {
-  const won = state.match.over?.winner === mission.player, s = state.mission.objectives;
-  return Object.fromEntries(Object.entries(s).map(([id, v]) => [id, won && v === 'active' && mission.objectives.find(o => o.id === id).type === 'protect' ? 'done' : v]));
-}

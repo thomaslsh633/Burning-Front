@@ -1,0 +1,152 @@
+{
+ "about": "Mission 1-1-1 (Fortress Perimeter Recon, docs/game-plan.ko.md §4.2): the Tobruk perimeter in April 1941. Afrikakorps recon comes in from the west; the Red Line (wire belt, sangar posts with Vickers guns, an Australian section at the gate) is on the east. Three observation points: the knoll, the wadi head, the dunes; scrub hides the ways there.",
+ "meta": {
+  "id": "tobruk_perimeter",
+  "kind": "mission",
+  "theatre": "north_africa",
+  "cols": 16,
+  "rows": 12,
+  "name": "map.tobruk_perimeter.name"
+ },
+ "legend": {
+  "ground": {
+   ".": "hardpan",
+   "d": "desert",
+   "=": "road",
+   "w": "wadi"
+  },
+  "objects": {
+   ".": null,
+   "b": "bush",
+   "R": "rock",
+   "s": "scree",
+   "D": "dune"
+  }
+ },
+ "ground": [
+  ".....ddd.....dd.",
+  "...d..d........d",
+  "..d.............",
+  "................",
+  "................",
+  "...........d....",
+  "=============...",
+  "..............d.",
+  ".....wwww......d",
+  "..www...........",
+  "ww...ddd.dd.....",
+  "...ddddddddd...."
+ ],
+ "objects": [
+  "............b...",
+  ".b.......R......",
+  ".....bb.bsR.....",
+  "...bb.ss.R....b.",
+  "..b.......b.....",
+  "................",
+  "................",
+  "........b.......",
+  "b..bb....b......",
+  ".....bbbb..R....",
+  "....D..bb.D....b",
+  "...D.DbD.D......"
+ ],
+ "elevation": [
+  "0000000000000000",
+  "0000000110000000",
+  "0000000111000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000",
+  "0000000000000000"
+ ],
+ "lines": [
+  {
+   "id": "wire_north",
+   "kind": "wire",
+   "points": [
+    [
+     11.75,
+     -0.4
+    ],
+    [
+     11.75,
+     5.4
+    ]
+   ]
+  },
+  {
+   "id": "wire_south",
+   "kind": "wire",
+   "points": [
+    [
+     11.75,
+     6.6
+    ],
+    [
+     11.75,
+     11.4
+    ]
+   ]
+  },
+  {
+   "id": "post_north",
+   "kind": "stone_wall",
+   "points": [
+    [
+     12.7,
+     1.2
+    ],
+    [
+     12.5,
+     2
+    ],
+    [
+     12.7,
+     2.8
+    ]
+   ]
+  },
+  {
+   "id": "post_gate",
+   "kind": "stone_wall",
+   "points": [
+    [
+     12.7,
+     5.2
+    ],
+    [
+     12.5,
+     6
+    ],
+    [
+     12.7,
+     6.8
+    ]
+   ]
+  },
+  {
+   "id": "post_south",
+   "kind": "stone_wall",
+   "points": [
+    [
+     13.2,
+     8.2
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     13.2,
+     9.8
+    ]
+   ]
+  }
+ ]
+}

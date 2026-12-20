@@ -12,7 +12,7 @@ into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` 
 | `turn_limit`, `par_turns` | turns | lost after `turn_limit`; the third star for a win within `par_turns` |
 | `sides.<team>` | `{ faction, budget?, allowed?, deploy?, units? }` | `units`: `[{ id?, sbps, hex, facing?, stance? }]`; an `id` names a unit for objectives and triggers; with `allowed` and `deploy` (an area) the mission starts in deployment: the player buys allowed units with `budget` and places them in the area |
 | `areas.<id>` | `{ hexes }` or `{ hex, radius }` | used by objectives, triggers and deployment |
-| `objectives` | `[{ id, type, text, primary?, hidden?, … }]` | `destroy { targets }` · `capture { point \| area }` · `escort { unit, area }` · `reach { area, units? }` · `hold { area, until }` · `survive { until, units? }` · `eliminate` · `protect { targets }` |
+| `objectives` | `[{ id, type, text, primary?, hidden?, … }]` | `destroy { targets }` · `capture { point \| area }` · `escort { unit, area }` · `reach { area, units? }` · `hold { area, until }` · `survive { until, units? }` · `eliminate` · `protect { targets }` · `unseen { units? }` (failed once the enemy sees one; protect and unseen only fail, and count as done at a win) |
 | `fail` | `[{ type: turn_limit \| all_lost }]` | a failed primary objective always loses |
 | `groups.<id>` | `{ order: hold \| defend \| attack, area? }` | the computer side's orders (D5-2): hold where it stands, defend an area (go there and hold it), attack toward an area and seen enemies; a unit joins with `group` (placed or spawned); a unit with no group holds |
 | `triggers` | `[{ id, when, do }]` | when (all must hold): `turn`, `objective_done`, `destroyed`, `area` + `team`, `point` + `team`; do: `{ team, spawn: [unit] }`, `{ message }`, `{ objective, set }`, `{ team, resources }`, `{ group, order, area? }`; each fires once |
@@ -20,5 +20,8 @@ into `data/generated/missions/<id>.json` (areas as hex lists) plus `index.json` 
 Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missions.md`; the enemy is the computer player with group orders):
 - `test_reach` — US: reach the ridge; a secondary machine gun; a protected patrol; a reserve at turn 4.
 - `test_hold` — British: keep Afrikakorps out of the village until turn 8; two waves (turns 3, 6); a secondary machine gun.
+- `c1_1_1` — Campaign 1, 1-1-1 *Fortress Perimeter Recon* (tutorial, map `tobruk_perimeter`): Afrikakorps scouts reach
+  three observation points (the knoll, the wadi head, the dunes); secondary: stay unseen. Brück's messages teach moving,
+  cover, sight.
 - `test_escort` — US: bring the engineers to the bridge; a secondary supply depot; a hidden anti-tank gun revealed when
   the column reaches the crossing.

@@ -92,8 +92,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - Forest burning.
   - Production buildings are compiled as structures (kind `production` / `production_heavy`).
   - Mod maps (`mods/<id>/maps/` not merged yet).
-  - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0 rules and `data/art/terrain.json` done,
-    T1 ground painter next, then T2–T5 before mission 1-1-1).
+  - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1
+    mission 1-1-1 built 2026-12-20 (`data/missions/c1_1_1`, map `tobruk_perimeter`, kind `mission`); 1-1-2 next.
 - **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** the importer drops them (not in vocab; see
   `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),

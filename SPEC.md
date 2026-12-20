@@ -44,19 +44,19 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   app that plays offline (PWA).
 - Missions (2026-11-30, D4; `logic/mission`, data `data/missions/<id>/mission.json`): a map, both sides' factions, budgets
   and placed units (named ones keep their ids), named areas, objectives (destroy, capture, escort, reach, hold, survive,
-  eliminate, protect; primary, secondary or hidden until a trigger), failure conditions (turn limit, no units left) and
+  eliminate, protect, unseen — failed once the enemy side sees a player unit, 2026-12-20; primary, secondary or hidden until a trigger), failure conditions (turn limit, no units left) and
   triggers (when: turn N, an objective done, a unit destroyed, a team in an area, a point's owner; do: spawn units, a
   message, set an objective, give resources; units spawned for the side to move act at once, 2026-12-11). All judged at each turn start (objectives, then triggers, then the outcome):
-  the player wins when every primary objective is done (protect objectives only fail), loses when one fails. A hold is
+  the player wins when every primary objective is done (protect and unseen objectives only fail), loses when one fails. A hold is
   lost only when enemy units stand in the area and none of the player's do (contested, user 2026-12-10). Stars: 1 the
-  win, 2 every secondary objective done, 3 also within the par turns. Deployment (D4-3): a mission whose player side has
+  win, 2 every secondary objective done (a protect or unseen one kept to the win counts as done), 3 also within the par turns. Deployment (D4-3): a mission whose player side has
   `allowed` units and a `deploy` area starts in deployment — the tray lists the allowed units at their prices, a pick
   shows the free zone hexes in blue, a tap buys and places one (undo takes it back), End starts the battle; deployed
   units act in the first turn. Mission money is the budget, captured supply points and triggers: no HQ base income and
   no upkeep. Screens (D4-4): main menu → Missions → briefing (map, text, objectives with secondary ones marked optional,
   budget, turn limit and par) → Start mission; in battle an objectives panel at the top left (turn n / limit, ☐ ✓ ✗ per
   visible objective; a tap folds it); trigger messages and objective changes as the toast; the result adds the stars
-  and the objectives (a protect objective kept to the end counts as done). The enemy side of a mission is the computer
+  and the objectives (a protect or unseen objective kept to the end counts as done). The enemy side of a mission is the computer
   player; a mission has no turn curtain.
 - Computer player (2026-12-01, D5; `logic/ai`, weights `data/balance/ai.json`): it sees only what its side sees; each
   unit retreats when badly hurt and under pressure, attacks the target with the best expected HP loss for its value (with

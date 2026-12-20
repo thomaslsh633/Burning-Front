@@ -183,12 +183,13 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
   matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). On an even-width odd-r map a single centre
   point cannot be mirror-symmetric: give it a `twin` centre (the mirror hex of `hex`, adjacent), so its zone is both
   disks and exactly symmetric (2026-12-02).
-- **Map kinds and symmetry (2026-12-07):** `meta.kind` is required: `balanced` or `historical`. A balanced map (greybox,
+- **Map kinds and symmetry (2026-12-07):** `meta.kind` is required: `balanced`, `historical` or `mission`. A balanced map (greybox,
   test32, skirmish) is the same turned 180° about the map centre, (c, r) → (cols − 1 − c, rows − 1 − r) with blue and red
   swapped: terrain, HQs and other structures, tier sites, point zones, deployment zones and rally points
   (`mapSymmetry` in `tools/build-data.js`: a build error); point fairness is checked for balanced maps only. A historical
   map (faymonville) keeps its real layout; `tools/greybox/selfplay.js` refuses it, and skirmish setup shows it under its
-  own heading after the balanced maps. The legacy converter marks a converted map historical.
+  own heading after the balanced maps. The legacy converter marks a converted map historical. A mission map (2026-12-20,
+  tobruk_perimeter) is a campaign mission's own map: no symmetry check, not shown in skirmish setup, played through its mission.
 - **Reports:** a map report (hex counts per terrain, derived edge count per line, sector graph) in `reports/maps/`.
 
 ### Tools and workflow

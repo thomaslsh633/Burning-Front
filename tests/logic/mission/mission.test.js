@@ -129,3 +129,18 @@ test('hold: an enemy in the area fails it only when none of the player\'s units 
   assert.deepEqual(missionTick(left, data).state.match.over, { winner: 'red', reason: 'objective_failed' });
   assert.equal(missionTick(atTurn(s0, 8), data).state.mission.objectives.hold_village, 'done');
 });
+
+test('unseen (1-1-1): failed once the enemy sees a player unit, not lost for it; kept to a win it counts for the stars', () => {
+  const recon = data.missions.c1_1_1, s0 = atTurn(startMission(recon, data, 1), 2);
+  assert.equal(missionTick(s0, data).state.mission.objectives.stay_unseen, 'active', 'the start positions are out of sight');
+  const spotted = missionTick(place(s0, 'recon_north', { c: 11, r: 6 }), data).state;   // on the open track before the gate
+  assert.deepEqual([spotted.mission.objectives.stay_unseen, spotted.match.over], ['failed', null]);
+  const ops = place(place(place(s0, 'recon_north', { c: 8, r: 2 }), 'recon_south', { c: 9, r: 8 }), 'despatch', { c: 8, r: 10 });
+  const won = missionTick(ops, data).state;   // scouts in the scrub of the three observation points: unseen
+  assert.deepEqual(won.match.over, { winner: 'blue', reason: 'objectives' });
+  assert.equal(won.mission.objectives.stay_unseen, 'active');
+  assert.equal(missionStars(won, recon), 3, 'the win, the kept secondary, within par turns');
+  assert.equal(missionStars(missionTick(place(ops, 'despatch', { c: 11, r: 6 }), data).state, recon), 0, 'not won: the dunes are left');
+  assert.ok(compileMission({ ...recon, objectives: [{ id: 'u', type: 'unseen', primary: true, text: 'x' }] }, data.maps.tobruk_perimeter, squads).errors
+    .includes('at least one primary objective that can be done'));
+});

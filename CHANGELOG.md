@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Campaign 1, mission 1-1-1 "Fortress Perimeter Recon" (2026-12-20)
+- The first campaign mission: Tobruk, April 1941. Afrikakorps scouts reach three observation points in front of the
+  Red Line (the knoll, the wadi head, the dune crest) while Vickers posts and an Australian section hold behind the wire.
+- New secondary objective "stay unseen": it fails the moment the enemy sees one of your units; kept to the win it counts
+  for the second star, as a kept protect objective does.
+- Feldwebel Brück explains moving with two taps, the cover shield, scrub and the tinted hexes you cannot see, and comments
+  on each point reached (Korean and English).
+- Campaign maps have their own kind and are not offered in skirmish.
+
 ## rewrite — Bailey bridges, jetties, olive groves and Faymonville dressed (2026-12-20)
 - Italian and Ardennes rivers can carry an engineers' Bailey bridge as well as the stone one: olive steel truss panels over a
   plank roadway; a hit blows a panel out, a collapse drops the span into the river.

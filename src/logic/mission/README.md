@@ -5,7 +5,7 @@
 ## Owns
 - `GameState.mission` `{ id, objectives: { id: hidden | active | done | failed }, fired: [trigger id] }`
 - checking and compiling mission data (areas → hex lists, references) — `tools/build-data.js` uses it
-- the mission phase of each turn start: objectives (destroy, capture, escort, reach, hold — contested: lost only when the enemy is in the area and the player is not —, survive, eliminate, protect),
+- the mission phase of each turn start: objectives (destroy, capture, escort, reach, hold — contested: lost only when the enemy is in the area and the player is not —, survive, eliminate, protect, unseen — failed when the enemy side sees a player unit (`vision.canSee`); protect and unseen only fail, and kept to a win count as done: `keptObjectives`),
   triggers (when: turn, objective done, unit destroyed, team in area, point owner; do: spawn, message, objective, resources),
   the outcome (through `victory.endMatch`)
 

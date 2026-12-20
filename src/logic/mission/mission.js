@@ -4,8 +4,9 @@
 // groups: { id: { order: hold | defend | attack, area? } }, members: { unit id: group id } } — the computer side's orders
 // (D5-2; logic/ai reads them through orderOf). Everything is
 // judged at each turn start (the 'mission' phase): objectives first, then triggers, then the outcome — the player side
-// wins when every primary objective is done (protect objectives only fail), and loses when one fails, at the turn limit
-// or with no units left. Stars: 1 the win, 2 every secondary objective done too, 3 also won within par turns.
+// wins when every primary objective is done (protect and unseen objectives only fail), and loses when one fails, at the
+// turn limit or with no units left. Stars: 1 the win, 2 every secondary objective done too (a protect or unseen one kept
+// to the end counts as done), 3 also won within par turns.
 import { ev } from '../events/index.js';
 import { createMatch, spawnUnit, unitAt, enemyOf } from '../state/index.js';
 import { key, fromKey, inside, disk } from '../hex/index.js';
@@ -13,8 +14,10 @@ import { pay, canAfford, priceOf } from '../economy/index.js';
 import { endMatch } from '../victory/index.js';
 import { frontFacing } from '../movement/index.js';
 import { refreshUnit } from '../turn/index.js';
+import { canSee, visibleHexes } from '../vision/index.js';
 
-const NEEDS = { destroy: ['targets'], capture: [], escort: ['unit', 'area'], reach: ['area'], hold: ['area', 'until'], survive: ['until'], eliminate: [], protect: ['targets'] };
+const NEEDS = { destroy: ['targets'], capture: [], escort: ['unit', 'area'], reach: ['area'], hold: ['area', 'until'], survive: ['until'], eliminate: [], protect: ['targets'], unseen: [] };
+const KEPT = new Set(['protect', 'unseen']);   // objectives that can only fail: kept to the end, they count as done
 const NONE = state => ({ state, events: [] });
 
 /**
@@ -56,7 +59,7 @@ export function compileMission(def, map, squads) {
     for (const u of [...(o.targets ?? []), ...(o.units ?? [])]) ref('unit', u, `objective ${o.id}`);
   }
   if (objectives.size !== def.objectives.length) errors.push('objective ids must be unique');
-  if (!def.objectives.some(o => o.primary && o.type !== 'protect')) errors.push('at least one primary objective that can be done');
+  if (!def.objectives.some(o => o.primary && !KEPT.has(o.type))) errors.push('at least one primary objective that can be done');
   for (const t of def.triggers ?? []) {
     const w = t.when, at = `trigger ${t.id}`;
     if (!Object.keys(w).length) errors.push(`${at}: when is empty`);
@@ -116,7 +119,7 @@ const active = (s, team) => Object.values(s.units).filter(u => u.team === team &
 const inArea = (m, u, area) => !!u && m.areas[area].includes(key(u.pos));
 
 /** An active objective's status now: active, done or failed. */
-function judge(s, m, o) {
+function judge(s, m, o, data) {
   const player = m.player, enemy = enemyOf(s, player), here = team => active(s, team).filter(u => inArea(m, u, o.area));
   switch (o.type) {
     case 'destroy': return o.targets.every(id => !alive(s, id)) ? 'done' : 'active';
@@ -131,6 +134,11 @@ function judge(s, m, o) {
     case 'survive': return (o.units ? !o.units.every(id => alive(s, id)) : !active(s, player).length) ? 'failed' : s.match.turn >= o.until ? 'done' : 'active';
     case 'eliminate': return active(s, enemy).length ? 'active' : 'done';
     case 'protect': return o.targets.every(id => alive(s, id)) ? 'active' : 'failed';
+    // stay unseen (mission 1-1-1): lost once the enemy side sees one of the player's units (or the listed ones) at a turn start
+    case 'unseen': {
+      const seen = visibleHexes(s, data, enemy), who = o.units ? o.units.filter(id => alive(s, id)).map(id => s.units[id]) : active(s, player);
+      return who.some(u => canSee(s, data, enemy, u, seen)) ? 'failed' : 'active';
+    }
     default: return 'active';
   }
 }
@@ -173,7 +181,7 @@ export function missionTick(state, data) {
   let s = state;
   for (const o of m.objectives) {
     if (s.mission.objectives[o.id] !== 'active') continue;
-    const next = judge(s, m, o);
+    const next = judge(s, m, o, data);
     if (next !== 'active') { const r = setObjective(s, o.id, next); s = r.state; events.push(...r.events); }
   }
   for (const t of m.triggers ?? []) if (!s.mission.fired.includes(t.id) && holds(s, m, t.when)) { const r = fire(s, m, t, data); s = r.state; events.push(...r.events); }
@@ -181,7 +189,7 @@ export function missionTick(state, data) {
   const fail = primary.some(o => status(o) === 'failed') ? 'objective_failed'
     : (m.fail ?? []).some(f => f.type === 'all_lost') && !active(s, player).length ? 'all_lost'
     : (m.fail ?? []).some(f => f.type === 'turn_limit') && m.turn_limit && s.match.turn > m.turn_limit ? 'turn_limit' : null;
-  const won = !fail && primary.every(o => status(o) === 'done' || (o.type === 'protect' && status(o) === 'active'));
+  const won = !fail && primary.every(o => status(o) === 'done' || (KEPT.has(o.type) && status(o) === 'active'));
   if (!fail && !won) return { state: s, events };
   const end = endMatch(s, won ? player : enemyOf(s, player), won ? 'objectives' : fail);
   return { state: end.state, events: [...events, ...end.events] };
@@ -193,9 +201,15 @@ export function orderOf(state, data, unitId) {
   return g ? { order: g.order, area: g.area ? data.missions[state.mission.id].areas[g.area] : null } : null;
 }
 
-/** Stars for a won mission (0 otherwise): the win, every secondary objective done, won within par turns. */
+/** The objectives' statuses as the result shows them: a won mission's protect and unseen objectives still active count as done. */
+export function keptObjectives(state, mission) {
+  const won = state.match.over?.winner === mission.player, s = state.mission.objectives;
+  return Object.fromEntries(Object.entries(s).map(([id, v]) => [id, won && v === 'active' && KEPT.has(mission.objectives.find(o => o.id === id).type) ? 'done' : v]));
+}
+
+/** Stars for a won mission (0 otherwise): the win, every secondary objective done (or kept), won within par turns. */
 export function missionStars(state, mission) {
   if (state.match.over?.winner !== mission.player) return 0;
-  const secondary = mission.objectives.filter(o => !o.primary);
-  return 1 + (secondary.every(o => state.mission.objectives[o.id] === 'done') ? 1 : 0) + (!mission.par_turns || state.match.turn <= mission.par_turns ? 1 : 0);
+  const end = keptObjectives(state, mission), secondary = mission.objectives.filter(o => !o.primary);
+  return 1 + (secondary.every(o => end[o.id] === 'done') ? 1 : 0) + (!mission.par_turns || state.match.turn <= mission.par_turns ? 1 : 0);
 }

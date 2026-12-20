@@ -33,5 +33,12 @@
   "name": "map.test32.name",
   "cols": 32,
   "rows": 24
+ },
+ {
+  "id": "tobruk_perimeter",
+  "kind": "mission",
+  "name": "map.tobruk_perimeter.name",
+  "cols": 16,
+  "rows": 12
  }
 ]

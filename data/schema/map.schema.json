@@ -13,7 +13,7 @@
       "type": "object",
       "properties": {
         "id": { "$ref": "types.schema.json#/$defs/Id" },
-        "kind": { "enum": ["balanced", "historical"], "description": "balanced: a 180° turn of itself (checked by the build), offered first in skirmish setup and the only kind balance runs (selfplay) use; historical: a real or scenario layout, not symmetric" },
+        "kind": { "enum": ["balanced", "historical", "mission"], "description": "balanced: a 180° turn of itself (checked by the build), offered first in skirmish setup and the only kind balance runs (selfplay) use; historical: a real or scenario layout, not symmetric; mission: a campaign mission's own map, played only through its mission (not offered in skirmish)" },
         "cols": { "type": "integer", "minimum": 4, "maximum": 96 },
         "rows": { "type": "integer", "minimum": 4, "maximum": 96 },
         "theatre": { "type": "string", "vocab": "theatre" },
