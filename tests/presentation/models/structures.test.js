@@ -4,24 +4,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { STRUCTURES, structureMesh, createStructureSprites } from '../../../src/presentation/models/index.js';
 import { inFootprint } from '../../../src/presentation/models/structure-parts.js';
+import { blocksOf } from '../../../src/presentation/models/houses.js';
 
 const art = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../../data/art/terrain.json'), 'utf8'));
 // footprints in the model frame (x along the hex axis): one hex, two and three in a row, three in a triangle
 const FP = { one: [[0, 0]], two: [[-3.5, 0], [3.5, 0]], row3: [[-7, 0], [0, 0], [7, 0]], tri: [[0, -4.041], [3.5, 2.021], [-3.5, 2.021]] };
 const BRIDGES = new Set(['bridge', 'bridge_wadi']);
-// models still drawn as stand-in marks: the Italy and winter houses (T8)
-const PENDING = /^(cottage|shed|farm2?|barn|mill|boathouse|town|villa|church)$/;
 // capture-point masts: one per point hex, never a multi-hex footprint or a ruin
 const MASTS = new Set(Object.values(art.theatres).flatMap(th => Object.values(th.points ?? {}).flatMap(l => l.models)));
 const verts = M => Array.from({ length: M.P.length / 3 }, (_, i) => [M.P[i * 3], M.P[i * 3 + 1], M.P[i * 3 + 2]]);
 
-test('structures: every model a structure look names has a builder, or is a listed stand-in (all of North Africa is built)', () => {
+test('structures: every model a structure look names has a builder, in every theatre', () => {
   for (const [theatre, th] of Object.entries(art.theatres)) for (const [kind, look] of Object.entries(th.looks)) {
     if (look.class !== 'structure') continue;
-    for (const m of look.models ?? Object.values(look.by_faction).flat()) {
-      if (theatre === 'north_africa') assert.ok(STRUCTURES[m], `${kind}: no builder for ${m}`);
-      else assert.ok(STRUCTURES[m] || PENDING.test(m), `${theatre} ${kind}: ${m} has no builder and is not a listed stand-in`);
-    }
+    for (const m of look.models ?? Object.values(look.by_faction).flat()) assert.ok(STRUCTURES[m], `${theatre} ${kind}: no builder for ${m}`);
   }
   assert.equal(structureMesh('no_such_building', '#C8B898'), null);
 });
@@ -47,6 +43,17 @@ test('structure meshes stand on the ground and fill their footprint; a ruin is l
     // a straight wall over the zigzag where two hexes meet, a beam end: 0.45 m; a palm's crown overhangs
     for (const [x, y, zz] of P) assert.ok(inFootprint(cells, x, y, zz < 4 ? -0.45 : -1.8), `${tag}: (${x.toFixed(2)}, ${y.toFixed(2)}, ${zz.toFixed(2)}) outside its hexes`);
   }
+});
+
+test('houses: a footprint splits into the band two offset rows share and the row ends it leaves, all on the hexes', () => {
+  const one = blocksOf(FP.one), tri = blocksOf(FP.tri), two = blocksOf(FP.two);
+  assert.deepEqual(one, { bands: [], strips: [{ x0: -2.6, x1: 2.6, y0: -1.95, y1: 1.95 }] });
+  assert.equal(two.bands.length, 0); assert.equal(two.strips.length, 1); assert.ok(Math.abs(two.strips[0].x1 - two.strips[0].x0 - 12.2) < 1e-9);
+  assert.equal(tri.bands.length, 1); assert.equal(tri.strips.length, 2);
+  const [b] = tri.bands; assert.ok(b.x1 - b.x0 > 6.8 && b.y1 - b.y0 > 9.9, 'a 7 × 10 m block over the triangle');
+  for (const r of [...tri.bands, ...tri.strips]) for (const x of [r.x0, r.x1]) for (const y of [r.y0, r.y1]) assert.ok(inFootprint(FP.tri, x, y, -0.01), `corner (${x}, ${y}) on the hexes`);
+  const barn = structureMesh('barn', '#A8664A', { cells: FP.two, state: 'ruin' }), z = barn.P.filter((_, i) => i % 3 === 2);
+  assert.ok(Math.max(...z) < 3.3, 'an open barn falls to pillar stumps');
 });
 
 test('structure meshes: the same every time, a variant and each stage look different', () => {

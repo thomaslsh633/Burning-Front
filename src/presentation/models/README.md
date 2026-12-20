@@ -52,13 +52,19 @@
   the barracks) built in v214's frame and scaled uniformly (never above 1) to fit the footprint, plus new British ones
   (`uk_hq` Nissen hut and bell tent, `uk_depot`, `uk_vehicle_park` = the vehicle park in olive canvas); a tent or net
   annex goes on a hex the building hardly covers. Capture-point masts (`masts.js`, v214 `0800`): `mast_vp` (lattice
-  tower in a sandbag ring with hedgehogs), `mast_res` (pole in a cairn on guys); one hex, intact only. Shared parts and
+  tower in a sandbag ring with hedgehogs), `mast_res` (pole in a cairn on guys); one hex, intact only. Italy and Ardennes
+  houses (`houses.js`, T8, v214 `0710` Faymonville set): `cottage`, `shed`, `farm`, `farm2` (outside stair), `barn` (open,
+  on stone pillars), `mill` (lean-to), `boathouse`, `town` (hip roof, quoins), `villa` (terrace with balustrades) and a new
+  `church` (nave, apse, bell tower); each fits its hexes with v214's heights (`blocksOf`: a 3.9 m deep block along each row,
+  the up to 10 m deep band two offset rows share; the main house on the biggest, wings on the rest), doors on a hex's
+  middle, roofs as tiled height fields (gable or hipped) so a hit opens a hole; the look's colour is the roof (terracotta,
+  slate). Shared parts and
   the palette (`structure-parts.js`): footprint maths, v214's bags / net / tent / tower / crate / drum / tyre, markings
   (Balkenkreuz, US star, banner), extrusions. Every model has v214's
   stages (`0710`): `damaged` (a roof hole into a dark room, breach, charred beams, rubble; tents and nets torn and
   slumped; a bridge's parapet run blown off; scorched ground) and `ruin` (wall stumps, floor, rubble heaps and beams below
   3.3 m; tents burnt to frames; a toppled tower; a bridge's spans in the water). `structureMesh(id, colour, { cells, state,
-  v, snow })` (null for a model with no builder yet: Italy and winter houses T8);
+  v, snow })` (null for a model with no builder);
   `createStructureSprites(makeCanvas)` → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
   pitch, bake }) }`, a frame per degree, footprint, stage and zoom bucket; `inFootprint(cells, x, y, margin)`
   (structure-parts.js) for the tests

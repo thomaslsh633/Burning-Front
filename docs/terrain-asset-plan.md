@@ -122,7 +122,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | **T5 Lines** (done 2026-12-19; v214's low wall, balustrade and gate pillars ported; Faymonville's walls, hedges and fences from v214; props and lines bake at 8 / 12 / 16 px per metre by zoom) | sangar, sandbags, concertina wire, mud-brick wall, palm fence, with broken states | a line test map | lines read as lines at zoom ×0.5; broken states clear |
 | **T6 Structures** (batch 1 done 2026-12-19: the North African set, v214's stone bridge and its damaged / ruined stages, built to fit any footprint; batch 2 done 2026-12-19: v214's Wehrmacht and US bases scaled to fit their footprint, new British HQ / depot / vehicle park, capture masts on every point; the jetty moves to T8 (v214 placed it by hand; our maps have no decor layer yet); the bunker is an emplacement engineers build, a unit, not a map structure) | desert houses (3 sizes), mosque, tent HQ, depot, vehicle park, stone bridge, bunker; intact / damaged / ruins | sheet + a village test map | footprints match the hexes; ruins read as passable rubble |
 | **T7 Effects** (done 2026-12-19: bursts by weapon and ground, vehicle dust, scorch; presentation/render effects.js) | dust, sand burst on shell hits, water splash, scorch | in-game playback | budget of art-direction §5.5 |
-| **T8 Italy set** | grass, terraces, olive / cypress, stone and terracotta villages, hedges, river and Bailey bridges | as T1–T6 | as above |
+| **T8 Italy set** (batch 1 done 2026-12-20: v214's Italy houses (0710) fitted to their footprint with its heights, damaged and ruined, a new village church, snow on Ardennes roofs; presentation/models houses.js. Batch 2: the jetty with a map decor layer, the Bailey bridge, orchard rows, lamps and pots, Faymonville as the Italy test map) | grass, terraces, olive / cypress, stone and terracotta villages, hedges, river and Bailey bridges | as T1–T6 | as above |
 
 Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rocks, scrub, dunes, sangars, wire).
 
@@ -156,9 +156,9 @@ coordinates) is not reused; placement is §2 rule 5.
 
 | v214 builder (file) | Becomes (rules id → asset) | Theatre | Step |
 | --- | --- | --- | --- |
-| `cottage`, `shed` (`0710` v146) | `house_small` | Italy | T8 |
-| `farm`, `farm2`, `barn`, `mill`, `boathouse` (`0710`) | `house` | Italy | T8 |
-| `town`, `villa` (`0710`) | `house_large` | Italy | T8 |
+| `cottage`, `shed` (`0710` v146) | `house_small` | Italy, Ardennes | T8 batch 1 (done: fitted to the footprint) |
+| `farm`, `farm2`, `barn`, `mill`, `boathouse` (`0710`) | `house` | Italy, Ardennes | T8 batch 1 (done; farm2 with an outside stair, the barn falls to pillar stumps) |
+| `town`, `villa` (`0710`) | `house_large` | Italy, Ardennes | T8 batch 1 (done; the town house two storeys, the villa's terrace on a deep footprint) |
 | `damaged()` / `ruin()` stages for any house built on its `DIMS` (`0710`) | the damaged and ruined states of every house (§4), also the new desert houses | both | T6 (done: a roof hole, breach, charred beams and rubble; stumps and rubble heaps for a ruin; every structure) |
 | `low_wall`, `balustrade` with states 0–2 (`0710`), `gatepost` (`0820` v157) | lines `low_wall`, `balustrade` (+ gate pillars at the ends of a run), whole and broken | Italy | T5 (ported 2026-12-19) |
 | stone arch `bridge` (`0640` v138) | structure `bridge` (Italy); the one-arch cut of it for the wadi bridge | both | T6 (done: arches by span, abutments on the banks) |
@@ -189,7 +189,7 @@ re-written in `src/presentation/terrain/`, not copied.
 **New** (no v214 model): palms, acacia, camel thorn / saltbush, dunes, flat-roofed desert houses and a mosque, a church
 (Italy), concertina wire, palm-frond fence, hedge, Afrikakorps and British faction buildings, the Bailey bridge.
 
-Code home: `src/presentation/models/` next to the vehicles: `structures.js` (houses, bridge, jetty, stages),
+Code home: `src/presentation/models/` next to the vehicles: `structures.js` (desert houses, bridge, jetty, stages), `houses.js` (Italy and Ardennes houses, church),
 `bases.js` (faction buildings), `masts.js` (capture masts), `structure-parts.js` (shared parts), `props.js` (trees, rocks, tufts, debris), `lines.js` (wall, sandbag, wire, fence segments); each builder
 keyed by the model id `data/art/terrain.json` names.
 

@@ -148,5 +148,13 @@ export function spal(M, colour) {
     rust: M.mat([112, 70, 46], { spec: .12, noise: 1.6 }), pipe: M.mat([150, 44, 34], { spec: .2, noise: .5 }), olive: M.mat([88, 92, 64], { spec: .12, noise: .9 }),
     ocanvas: M.mat([106, 110, 76], { spec: .03, noise: 1.3 }), ocanvasD: M.mat([86, 90, 62], { spec: .03, noise: 1.3 }), ocanvasL: M.mat([138, 134, 98], { spec: .03, noise: 1.2 }),
     gnet1: M.mat([84, 92, 60], { noise: 2.2 }), gnet2: M.mat([108, 96, 66], { noise: 2.2 }), gnet3: M.mat([70, 74, 52], { noise: 2.2 }), tin: M.mat([104, 108, 100], { spec: .2, noise: 1.2 }),
+    // v214 0710 (Italy and Ardennes houses; the look's colour is their roof): plaster, stone, joinery, garden
+    plaster: m([150, 164, 176], { noise: 1.8, dirt: .7 }), cream: m([206, 192, 160], { noise: 1.8, dirt: .7 }), dstone: m([92, 92, 96], { noise: 2.8, dirt: .4 }),
+    stoneW: m([140, 132, 118], { noise: 2.6, dirt: .5 }), field: m([128, 122, 110], { noise: 3.2, dirt: .3 }), fieldD: m([104, 100, 92], { noise: 3.2, dirt: .3 }),
+    pave: m([152, 152, 148], { noise: 3.4, dirt: .3 }), frame: m([206, 202, 192], { noise: .6 }), glass: M.mat([44, 52, 58], { spec: .7, noise: 0, dirt: 0 }),
+    door: m([84, 60, 40], { noise: 1.2 }), plank: m([112, 86, 60], { noise: 2.2 }), plankD: m([78, 62, 46], { noise: 2.2 }),
+    leaf: m([58, 84, 52], { noise: 3, dirt: .2 }), leafD: m([40, 62, 42], { noise: 3, dirt: .2 }), leafL: m([92, 118, 64], { noise: 3, dirt: .2 }),
+    pot: m([170, 98, 64], { noise: 1.2 }), bloomR: m([196, 52, 56], { noise: 1.4 }), bloomV: m([150, 112, 190], { noise: 1.4 }), hay: m([196, 170, 104], { noise: 2.6 }),
+    iron: M.mat([40, 42, 44], { spec: .3, noise: .4 }), lampG: M.mat([236, 214, 150], { spec: .6, noise: 0, dirt: 0 }),
   };
 }

@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Italian village houses (2026-12-20)
+- Italian maps get real villages: plastered cottages and farmhouses under terracotta, a two-storey farmhouse with its outside
+  stair, plank sheds and a boathouse, an open barn full of hay, a stone mill, a town house and a villa on a balustraded
+  terrace with cypresses, and a village church with its bell tower. Ardennes villages use the same houses under snowy slate.
+- Every house fills its own hexes, is holed when damaged (an open barn just loses roof tiles) and falls to rubble.
+
 ## rewrite — Shell bursts, splashes, dust and scorch (2026-12-19)
 - A shot that lands throws up its ground: sand and earth in the desert and in Italy, snow over dark earth in winter, mud,
   and a white column with rings on water. Mortars and artillery burst big with a cloud and dark smoke, tank and AT guns

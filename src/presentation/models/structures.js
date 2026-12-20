@@ -5,7 +5,8 @@
 // house, a small mosque, a command post of tents behind sandbags, a sangar-walled depot, a vehicle park under nets — v214's
 // stone arch bridge (0640) and its one-arch wadi cut, and v214's damage stages for every model (0710: a hole in the roof,
 // a breach in the front wall and rubble, then wall stumps, rubble heaps and charred beams). The faction base buildings
-// are in bases.js, the capture point masts in masts.js, the shared helpers and palette in structure-parts.js.
+// are in bases.js, the capture point masts in masts.js, the Italy and Ardennes houses and the church in houses.js, the
+// shared helpers and palette in structure-parts.js.
 import { Mesh, bakeSprite } from './bake.js';
 import { obox, beam, cylZ, snowOn, propMesh, palette, BAKES, bakeScale } from './props.js';
 import { LINES } from './lines.js';
@@ -13,6 +14,7 @@ import { LINES } from './lines.js';
 import { AP, inFootprint, rowsOf, outerEdges, RECT, ARCH, BREACH, decal, bags, net, tent, tower, crate, drum, tyre, spal, euro } from './structure-parts.js';
 import { BASES } from './bases.js';
 import { MASTS } from './masts.js';
+import { HOUSES } from './houses.js';
 
 // ---------- house parts ----------
 /** A flat roof of ~1.4 m slabs (damage opens a hole in it) and a parapet of short pieces, on walls x0…x1 × y0…y1 up to z. */
@@ -166,7 +168,7 @@ const DESERT = {
   bridge(M, K, B, rnd, cells) { stoneBridge(M, K, B, cells, 0); },
 };
 export const STRUCTURES = {
-  ...DESERT, ...BASES, ...MASTS,
+  ...DESERT, ...BASES, ...MASTS, ...HOUSES,
   uk_vehicle_park(M, K, B, rnd, cells) { DESERT.vehicle_park(M, euro(K), B, rnd, cells); },   // the desert park under olive canvas and green nets
 };
 
@@ -208,8 +210,10 @@ function damaged(M, K, B, rnd, cells) {
   if (house) {
     const b = house, C = [b.x0 + (b.x1 - b.x0) * (.3 + rnd() * .4), b.y0 + (b.y1 - b.y0) * (.35 + rnd() * .3)], R = Math.min(2.4, .45 * Math.max(b.x1 - b.x0, b.y1 - b.y0));
     hole(C, R, b.z - .45, b.zMax);   // a blockhouse: only its roof slabs, not the storey on them
-    M.box(b.x0 + .15, b.x1 - .15, b.y0 + .15, b.y1 - .15, .32, b.z - .5, K.dark);   // the dark inside, seen through the hole
-    decal(M, [C[0], b.y0, Math.min(1.6, b.z * .38)], [0, -1, 0], [0, 0, 1], BREACH, .95, Math.min(1.1, b.z * .3), K.dark, .07);
+    if (!b.open) {   // an open barn has no inside to show and no wall to breach
+      M.box(b.x0 + .15, b.x1 - .15, b.y0 + .15, b.y1 - .15, .32, b.z - .5, K.dark);   // the dark inside, seen through the hole
+      decal(M, [C[0], b.y0, Math.min(1.6, b.z * .38)], [0, -1, 0], [0, 0, 1], BREACH, .95, Math.min(1.1, b.z * .3), K.dark, .07);
+    }
     for (let k = 0; k < 3; k++) beam(M, [C[0] - 1.2 + k * 1.1, C[1] - R * .6, b.z - .3], [C[0] - .8 + k * 1.2 + rnd() * .5, C[1] + R * .3, Math.max(.2, b.z - 1.4 - rnd())], .08, K.char);
     for (let k = 0; k < 12; k++) { const x = C[0] + (rnd() - .5) * 2.6, y = b.y0 - .3 - rnd() * 1.1; if (inFootprint(cells, x, y, .2)) obox(M, x, y, -.02, rnd() * 3, .14 + rnd() * .22, .12 + rnd() * .18, .1 + rnd() * .28, .04, rnd() < .6 ? b.wall : K.wallD); }
   } else if (soft) {
@@ -226,9 +230,16 @@ function damaged(M, K, B, rnd, cells) {
 /** Stage 2: no roof — jagged wall stumps, rubble heaps, charred beams; tents burnt to frames; a bridge's spans in the water. */
 function ruin(M, K, B, rnd, cells) {
   for (const b of B) {
-    if (b.kind === 'house') {
+    if (b.kind === 'house' && b.open) {   // an open barn: pillar stumps in its floor, rubble
+      M.box(b.x0, b.x1, b.y0, b.y1, 0, .12, K.fieldD);
+      for (const [x, y] of b.pillars) M.box(x - .3, x + .3, y - .3, y + .3, 0, .4 + rnd() * 2.2, b.wall);
+      for (let k = 0, nk = Math.round(area(b) / 4); k < nk; k++) obox(M, b.x0 + rnd() * (b.x1 - b.x0), b.y0 + rnd() * (b.y1 - b.y0), -.02, rnd() * 3, .2 + rnd() * .3, .15 + rnd() * .25, .12 + rnd() * .3, .05, rnd() < .5 ? K.wallD : b.wall);
+    } else if (b.kind === 'terrace') {   // the villa's paving stays, its balustrade in pieces on it
+      M.box(b.x0, b.x1, b.y0, b.y1, 0, .3, K.pave);
+      for (let k = 0, nk = Math.round((b.x1 - b.x0) * 1.2); k < nk; k++) obox(M, b.x0 + rnd() * (b.x1 - b.x0), b.y0 + .2 + rnd() * 1.4, .28, rnd() * 3, .1 + rnd() * .2, .08 + rnd() * .1, .08 + rnd() * .12, .03, K.stoneL);
+    } else if (b.kind === 'house') {
       const top = Math.min(b.z * .55, 2.6), t = .4, gap = (rnd() * 4) | 0;
-      M.box(b.x0 - .05, b.x1 + .05, b.y0 - .05, b.y1 + .05, 0, .25, K.floor);
+      M.box(b.x0 - .05, b.x1 + .05, b.y0 - .05, b.y1 + .05, 0, .25, b.floor ?? K.floor);
       [[b.x0, b.y0, b.x1, b.y0], [b.x1, b.y0, b.x1, b.y1], [b.x1, b.y1, b.x0, b.y1], [b.x0, b.y1, b.x0, b.y0]].forEach(([x0, y0, x1, y1], k) => {
         const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(2, Math.round(len / .8)), hor = Math.abs(y1 - y0) < 1e-6;
         for (let i = 0; i < n; i++) {
@@ -240,7 +251,7 @@ function ruin(M, K, B, rnd, cells) {
       });
       for (let k = 0, nk = Math.round(area(b) / 2.5); k < nk; k++) {
         const x = b.x0 + rnd() * (b.x1 - b.x0), y = b.y0 + rnd() * (b.y1 - b.y0), hp = (1 - Math.abs((x - (b.x0 + b.x1) / 2) / (b.x1 - b.x0)) * 1.6) * .5;
-        obox(M, x, y, -.02, rnd() * 3, .18 + rnd() * .32, .15 + rnd() * .28, .15 + Math.max(0, hp) * rnd() + rnd() * .3, .05, rnd() < .55 ? b.wall : rnd() < .6 ? K.wallD : K.floor);
+        obox(M, x, y, -.02, rnd() * 3, .18 + rnd() * .32, .15 + rnd() * .28, .15 + Math.max(0, hp) * rnd() + rnd() * .3, .05, rnd() < .55 ? b.wall : rnd() < .6 ? K.wallD : b.floor ?? K.floor);
       }
       for (let k = 0; k < 3; k++) beam(M, [b.x0 + rnd() * (b.x1 - b.x0), b.y0 + rnd() * (b.y1 - b.y0), .2], [b.x0 + rnd() * (b.x1 - b.x0), b.y0 + rnd() * (b.y1 - b.y0), .5 + rnd() * 1.2], .09, K.char);
     } else if (b.kind === 'wall') {
