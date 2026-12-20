@@ -3,6 +3,10 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Crews in open-topped vehicles, batch 2 (2026-12-20)
+- 11 more show their crew: Sd.Kfz. 250, 250/3 and 250/7, the Sd.Kfz. 7/1 (its Flakvierling gunner turns with the guns),
+  Sd.Kfz. 9, Archer, Nashorn, Crusader AA, both LRDG trucks and the CMP AA truck.
+
 ## rewrite — Crews in open-topped vehicles, batch 1 (2026-12-20)
 - 19 open-topped vehicles now show their crew: drivers at the wheel, gunners at their guns, commanders with binoculars
   (Sd.Kfz. 251, Stuka zu Fuß and Stummel, M3 half-track family, M16, M18, M8 Scott, Wirbelwind, M7 Priest, Kangaroo,

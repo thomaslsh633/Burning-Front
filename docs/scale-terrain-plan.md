@@ -37,7 +37,11 @@ model).
   with the turret and are cut where the turret ends, `Mesh.above`); M7 Priest, Kangaroo, Marder III M / H, Wespe, Hummel;
   Kettenkrad, jeep, M29. The Wanze, M8 Greyhound and 251/16 Flamm keep none (user 2026-12-20). Hull crews stand on a step below the floor so the sides hide them to the chest. The
   Sd.Kfz. 251 and M3 ambulances keep none (roofed). Crew dress: entity `crew_vehicle_*` (field cap, no kit).
-- Batch 2: Sd.Kfz. 250 family, 7, 7/1, 9, 254, Dingo II, Archer, Crusader AA, Nashorn, Bishop, CMP / LRDG trucks.
+- Batch 2 (2026-12-20): 11 models seated — Sd.Kfz. 250, 250/3, 250/7; Sd.Kfz. 7/1 (cab crew, the Flakvierling's
+  gunner in its mount, two loaders on the platform), Sd.Kfz. 9 (cab crew); Archer, Nashorn; Crusader AA (turret crew);
+  LRDG truck and LRDG 2-pdr (cab crew, gunners on the bed), CMP AA (gunner on the bed). None for the closed or roofed:
+  Sd.Kfz. 250/9 (wire screen over the turret, as the 221), 254, Sd.Kfz. 7 (canvas tilt), Dingo II, Bishop, CMP 15cwt
+  and its ambulance.
 
 **S3 — Cover and building scale.** The objects men use follow the human scale, as v148 did: sandbags, walls, wire,
 hedges, fences, `trench_lip` and gun-pit parapets × 1.5 high (and as thick as the edge allows); buildings keep their hex

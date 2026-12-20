@@ -785,6 +785,11 @@
       "source": "The v214 Hummel (src/presentation/models/vehicles.js, the same Geschuetzwagen III/IV chassis) with the Nashorn's lower front walls (2.57 m), the shield column and the 8.8 cm PaK 43/1 (axis 2.26 m, the thick tube, clamp ring and double-baffle muzzle brake), measured on the user's Nashorn reference render (1:1: its 0.47 m road wheels are the Pz IV's 470 mm; placed by the wheels' midpoint, the v214 running gear being 6 % longer). Published 8.44 m long with the gun, 2.95 m wide, 2.65 m high (en.wikipedia, Nashorn); the muzzle placed for 8.44 m. No size check: the render, like the v214 Hummel, is 3.17 m over the fenders and exhaust pipes (+7.5 % on the hull's 2.95 m), and its shield column stands to 2.75 m (+3.8 % on 2.65 m; other sources give 2.94 m)",
       "builder": "nashorn",
       "x0": 0.8,
+      "riders": [
+        { "at": [-0.6, 0.45, 0.95], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.4, -0.5, 0.95], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [-2.2, 0.4, 0.95], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["nashorn_ger"]
     },
     "bergepanther": {
@@ -995,6 +1000,10 @@
       "source": "Jentz and Doyle, Panzer Tracts 15-3 (Sd.Kfz. 250/1 Ausf. A): 4.56 × 1.945 × 1.66 m to the hull rim, 1.96 m to the top of the MG shield (measured on the blueprint at that length); proportions measured on the getoutlines Sd.Kfz. 250 blueprint (CC BY 4.0) and the user's reference renders (3d_blender_ref sdkfz_250_Mortar_HalfTrack), drawn in src/presentation/models/blueprint-vehicles.js",
       "size": [4.56, 1.945, 1.96],
       "builder": "sdkfz250",
+      "riders": [
+        { "at": [-0.4, 0, 0.45], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.3, 0.35, 0.45], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["halftrack_250_ak"]
     },
     "sdkfz_250_3": {
@@ -1002,6 +1011,10 @@
       "name": "Sd.Kfz. 250/3 Funkpanzerwagen (alte)",
       "source": "as sdkfz_250, with the frame aerial over the compartment (Panzer Tracts 15-3)",
       "builder": "sdkfz250_3",
+      "riders": [
+        { "at": [-0.6, 0.3, 0.45], "pose": "binoculars", "entity": "crew_vehicle_commander" },
+        { "at": [-1.4, -0.3, 0.45], "pose": "gun-loader-stand", "entity": "crew_vehicle_radio" }
+      ],
       "squads": ["halftrack_250_vampire_ak"]
     },
     "sdkfz_250_7": {
@@ -1010,6 +1023,10 @@
       "source": "as sdkfz_250, the 8 cm mortar in the compartment (reference renders sdkfz_250_Mortar_HalfTrack)",
       "size": [4.56, 1.945, 1.66],
       "builder": "sdkfz250_7",
+      "riders": [
+        { "at": [-0.2, -0.35, 0.45], "pose": "binoculars", "entity": "crew_vehicle_commander" },
+        { "at": [-1.5, 0.35, 0.45], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": 160 }
+      ],
       "squads": ["halftrack_250_mortar_ak"]
     },
     "sdkfz_250_9": {
@@ -1034,6 +1051,13 @@
       "source": "as sdkfz_7, after the user's reference render of the 7/1: open cab with the windscreen, the gun platform with its mesh sides up (Panzer Tracts 22-4); Flakvierling 38 measured on the user's blueprint and renders",
       "builder": "sdkfz7_1",
       "pivot": [-1.2, 0, 1.25],
+      "riders": [
+        { "at": [1, 0.45, 1.2], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[1.34, 0.35, 1.55], [1.34, 0.55, 1.55]] },
+        { "at": [1, -0.45, 1.2], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-1.6, 0, 1.5], "pose": "mg-gunner-sit50", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [-0.5, 0.75, 1.3], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": 90 },
+        { "at": [-0.5, -0.75, 1.3], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -90 }
+      ],
       "squads": ["halftrack_7_flak_ak"]
     },
     "sdkfz_9": {
@@ -1042,6 +1066,10 @@
       "source": "Sd.Kfz. 9: 8.32 × 2.60 × 2.85 m, wheelbase 4.06 m (Wikipedia; de.wikipedia); the 9/1 measured on the user's drawings (Trumpeter 09576 painting guide, a published 9/1 and 9 side drawing) scaled to 8.32 m over the couplings and 2.60 m over the body; the crane boom overhangs the rear, so the origin is moved 0.75 m back to centre it; drawn in src/presentation/models/blueprint-vehicles.js",
       "x0": -0.75,
       "builder": "sdkfz9",
+      "riders": [
+        { "at": [1.45, 0.5, 1.7], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[1.79, 0.4, 2.05], [1.79, 0.6, 2.05]] },
+        { "at": [1.45, -0.5, 1.7], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["halftrack_recovery_ak"]
     },
     "sdkfz_254": {
@@ -1147,6 +1175,11 @@
       "source": "Published data 6.68 × 2.76 × 2.25 m over the gun (en.wikipedia, Archer (tank destroyer)); the Valentine chassis as the Bishop's, turned round so the model faces the gun's way; the fighting compartment, 17-pdr, stowage, track guards and covers and the engine deck measured on the user's reference render (3d_blender_ref GB44_Archer_Custom_guns: six views and part metrics, its hull 5.72 m) and laid out on the user's 4-view drawing, whose gun reaches 0.96 m past the tail at the render's hull length (6.68 m over all); drawn in src/presentation/models/blueprint-vehicles.js",
       "builder": "archer",
       "size": [6.68, 2.76, 2.25],
+      "riders": [
+        { "at": [-0.3, 0.4, 0.8], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1, -0.45, 0.8], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [-1.5, 0.45, 0.8], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["archer_africa_uk"]
     },
     "churchill": {
@@ -1242,6 +1275,10 @@
       "source": "The Crusader II's hull and running gear with the open-topped 40 mm Bofors turret and the round cover over the old Besa turret position, measured on the user's Crusader_AA_Mk_I reference render (1:1: its 0.81 m wheels are the published 32 in); drawn in src/presentation/models/blueprint-vehicles.js. Published 5.99 x 2.64 x 2.53 m (en.valka.cz) or, for the gun tank, 6.31 x 2.77 x 2.24 m (en.wikipedia, Crusader tank). No size check: the render's Bofors reaches 0.19 m past the nose (6.59 m with the rear tank, +4.4 % on 6.31 m) and the hull is the Crusader II's (2.74 m wide, -1.2 % on 2.77 m, +3.6 % on 2.64 m); the height, 2.56 m, is +1.2 % on 2.53 m",
       "builder": "crusader_aa",
       "pivot": [0.3, 0, 1.47],
+      "riders": [
+        { "at": [0.35, 0.3, 1], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [0, -0.35, 1], "pose": "binoculars", "entity": "crew_vehicle_commander", "part": "turret" }
+      ],
       "squads": ["crusader_aa_africa_uk"]
     },
     "centaur": {
@@ -1266,6 +1303,11 @@
       "name": "Chevrolet WB 30-cwt LRDG truck",
       "source": "Chevrolet WB 30-cwt 4x2 as the LRDG stripped it (buildLRDG): doors, windscreen and roof removed, condenser can, single sand tyres, the steel body with sand channels, fuel tins and bedrolls. Published 5.3 × 2.1 × 1.8 m to the body (IWM, Chevrolet WB 30 cwt truck 4x2 (LRDG)) and the 134 in wheelbase (truck-encyclopedia); no reference model. No size checked: the guns stand above the 1.8 m body. Armament (CoH3 vickers_twin_cwt_lrdg_uk, vickers_rear_cwt_lrdg_uk): twin Vickers K forward of the passenger, a Vickers on a pedestal over the tail",
       "builder": "lrdg",
+      "riders": [
+        { "at": [0.65, -0.45, 1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.99, -0.55, 1.35], [0.99, -0.35, 1.35]] },
+        { "at": [0.65, 0.45, 1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-2.3, 0, 1.1], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner" }
+      ],
       "squads": ["cwt_lrdg_truck_africa_uk_uk"]
     },
     "lrdg_truck_2pdr": {
@@ -1273,6 +1315,12 @@
       "name": "Chevrolet WB 30-cwt LRDG truck with a 2-pounder",
       "source": "Chevrolet WB 30-cwt 4x2 as the LRDG stripped it (buildLRDG): doors, windscreen and roof removed, condenser can, single sand tyres, the steel body with sand channels, fuel tins and bedrolls. Published 5.3 × 2.1 × 1.8 m to the body (IWM, Chevrolet WB 30 cwt truck 4x2 (LRDG)) and the 134 in wheelbase (truck-encyclopedia); no reference model. No size checked: the guns stand above the 1.8 m body. Armament (CoH3 2pdr_cwt_lrdg_uk, vickers_twin_cwt_lrdg_uk): the twin Vickers K and a 2-pounder on its platform in the body, firing over the tail",
       "builder": "lrdg_2pdr",
+      "riders": [
+        { "at": [0.65, -0.45, 1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.99, -0.55, 1.35], [0.99, -0.35, 1.35]] },
+        { "at": [0.65, 0.45, 1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-1.9, 0.35, 1.1], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-2.2, -0.4, 1.1], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 }
+      ],
       "squads": ["cwt_lrdg_truck_2pdr_africa_uk"]
     },
     "cmp_15cwt_medical": {
@@ -1287,6 +1335,9 @@
       "name": "CMP 15cwt with a quad anti-aircraft mount",
       "source": "as cmp_15cwt, open bed with a quad .303 mount on a pedestal, the tilt hoops stripped",
       "builder": "cmp15_aa",
+      "riders": [
+        { "at": [-1.5, 0, 1], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner" }
+      ],
       "squads": ["cwt_15_quad_mount_africa_uk"]
     }
   }
