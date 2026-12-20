@@ -29,6 +29,8 @@ function linkTrack(M, run, yc, w, thick, pitch, m, path) {
     const g0 = [mid[0] - (t[0] / tl) * 0.018, mid[1] - (t[1] / tl) * 0.018], g1 = [mid[0] + (t[0] / tl) * 0.018, mid[1] + (t[1] / tl) * 0.018], ya = yc - w * 0.35, yb = yc + w * 0.35;
     const h0 = [mid[0] - (t[0] / tl) * 0.004, mid[1] - (t[1] / tl) * 0.004], h1 = [mid[0] + (t[0] / tl) * 0.004, mid[1] + (t[1] / tl) * 0.004];
     M.hex8([P(g0, thick, ya), P(g1, thick, ya), P(h1, thick + 0.028, ya), P(h0, thick + 0.028, ya), P(g0, thick, yb), P(g1, thick, yb), P(h1, thick + 0.028, yb), P(h0, thick + 0.028, yb)], m);
+    const e = at(((k + 1) * L) / n), pa = y0 + w * 0.1, pb = y1 - w * 0.1;                                       // the pin across the gap to the next link
+    M.hex8([P(b, thick * 0.3, pa), P(e, thick * 0.3, pa), P(e, thick * 0.7, pa), P(b, thick * 0.7, pa), P(b, thick * 0.3, pb), P(e, thick * 0.3, pb), P(e, thick * 0.7, pb), P(b, thick * 0.7, pb)], m);
   }
 }
 /** A hull through rings of points [x, y, z] (each ring listed the same way round), closed flat at both ends; `smooth`:
@@ -1663,6 +1665,7 @@ function buildSturmtiger(P) {
     for (let k = 0; k < 18; k++) { const t = (k * 2 * Math.PI) / 18, Q = (r, w, yy) => [sprocket.x + Math.cos(t) * r - Math.sin(t) * w, yy, sprocket.z + Math.sin(t) * r + Math.cos(t) * w];
       for (const yy of [y - 0.17, y + 0.13]) M.hex8([Q(0.31, -0.035, yy), Q(0.39, -0.015, yy), Q(0.39, 0.015, yy), Q(0.31, 0.035, yy), Q(0.31, -0.035, yy + 0.04), Q(0.39, -0.015, yy + 0.04), Q(0.39, 0.015, yy + 0.04), Q(0.31, 0.035, yy + 0.04)], hull); }
     disc(M, K, idler.x, y, idler.z, 0.32, 0.3, f, 0, 0.04);
+    for (const [x, z] of [[sprocket.x, sprocket.z], [idler.x, idler.z], ...st.map(x => [x, rz])]) v5Rod(M, [x, f * 0.95, z], [x, y, z], 0.06, dark, 10);   // axles from the hull side
     for (let k = 0; k < 8; k++) { const t = (k * Math.PI) / 4, cx = idler.x + Math.cos(t) * 0.2, cz = idler.z + Math.sin(t) * 0.2;   // its spokes' openings
       M.box(cx - 0.035, cx + 0.035, f > 0 ? y + 0.15 : y - 0.155, f > 0 ? y + 0.155 : y - 0.15, cz - 0.035, cz + 0.035, dark); }
   }
@@ -2427,11 +2430,11 @@ function buildP26(P) {
   // spare-track frames on the superstructure sides: four a side, each with its cross bars
   const sy = z => 1.0 - ((z - 1.3) * 0.08) / 0.42;
   for (const f of [1, -1]) for (const [a, b] of [[0.9, 1.23], [0.24, 0.57], [-0.11, 0.18], [-0.48, -0.22]]) {
-    const P3 = (x, z) => [x, f * (sy(z) + 0.03), z];
+    const P3 = (x, z) => [x, f * (sy(z) + 0.01), z];   // the rods lie against the plate
     for (const [p, q] of [[[a, 1.36], [b, 1.36]], [[a, 1.66], [b, 1.66]], [[a, 1.36], [a, 1.66]], [[b, 1.36], [b, 1.66]], [[a, 1.38], [b, 1.64]], [[b, 1.38], [a, 1.64]]]) v5Rod(M, P3(...p), P3(...q), 0.012, dark, 5);
   }
   // front: tow hooks, the transmission hatch, head lamps on the guards
-  for (const f of [1, -1]) { lathe(M, 'x', [2.66, f * 0.67, 0.9], [[0, 0], [0, 0.05], [0.12, 0.05], [0.12, 0]], 8, dark); lamp(M, K, 2.2, f * 1.25, gt(2.2) + 0.1, 0.08); }
+  for (const f of [1, -1]) { lathe(M, 'x', [2.66, f * 0.67, 0.9], [[0, 0], [0, 0.05], [0.12, 0.05], [0.12, 0]], 8, dark); lamp(M, K, 2.2, f * 1.25, gt(2.2) + 0.1, 0.08); v5Rod(M, [2.2, f * 1.25, gt(2.2) - 0.01], [2.2, f * 1.25, gt(2.2) + 0.05], 0.02, dark, 8); }   // lamp on its stalk
   M.box(1.92, 2.3, 0.22, 0.6, 1.3, 1.315, hull); M.box(2.0, 2.06, 0.36, 0.46, 1.315, 1.33, dark);
   // engine deck: the radiator grille between the angled plates, the rear grille, filler cap; silencers on the rear guards
   const dz = x => 1.72 - ((-0.57 - x) * 0.27) / 2.03, onDeck = (x0, x1, y0, y1, h, m) => M.hex8([[x0, y0, dz(x0)], [x1, y0, dz(x1)], [x1, y1, dz(x1)], [x0, y1, dz(x0)], [x0, y0, dz(x0) + h], [x1, y0, dz(x1) + h], [x1, y1, dz(x1) + h], [x0, y1, dz(x0) + h]], m);

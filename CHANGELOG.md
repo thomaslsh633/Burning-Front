@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — No loose parts on the Italian tanks, Sturmtiger and Sd.Kfz. 254 (2026-12-20)
+- Track links on the L6/40, M13/40, Semovente 75/18, P26/40, Sturmtiger and Sd.Kfz. 254 are pinned to each other, the
+  Sturmtiger's wheels sit on axles from the hull, and the P26/40's spare-track frames and head lamps sit on the hull:
+  every model is one connected piece.
+
 ## rewrite — Campaign 1, mission 1-1-3 "The Siege Line" (2026-12-20)
 - Tobruk, May 1941: Afrikakorps holds the trench line before Hill 209 for 8 turns while Australian infantry probes and two
   waves with Matilda tanks come down the track. Keep both 50 mm anti-tank guns for the second star.
