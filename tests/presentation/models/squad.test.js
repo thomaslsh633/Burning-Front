@@ -215,3 +215,17 @@ test('riderFigures: a vehicle\'s riders in their slots, dressed for the faction,
   assert.ok(hull.C.some(c => c >= 0), 'with their vertex colours');
   assert.equal(createModels({ ...art, figure: undefined }, () => ({})).mesh('r75_sidecar', 'afrika_korps').hull.M.length, bare.M.length, 'without the figure art, the bare vehicle');
 });
+
+test('riders in a turret: baked into the turret part (they turn with it), cut where the turret ends; open-topped crews wear the vehicle crew dress', () => {
+  const { art } = data, m = art.models.m18_hellcat, bare = build(m, art.paints.american), parts = createModels(art, () => ({}), data.units).mesh('m18_hellcat', 'american');
+  assert.ok(m.riders.length && m.riders.every(r => r.part === 'turret'), 'the M18\'s crew stands in its turret');
+  assert.equal(parts.hull.M.length, bare.hull.M.length, 'nothing added to the hull');
+  assert.ok(parts.turret.M.length > bare.turret.M.length + 1000, 'the crew is in the turret mesh');
+  const low = P => P.reduce((lo, v, i) => (i % 3 === 2 && v < lo ? v : lo), Infinity);
+  assert.ok(low(parts.turret.P) >= low(bare.turret.P) - 1e-9, 'no leg below the turret: the hull would not hide it under the turret sprite');
+  const [f] = riderFigures(m, art, 'american', 'm18_hellcat');
+  assert.equal(f.part, 'turret');
+  assert.equal(riderFigures(art.models.r75_sidecar, art, 'afrika_korps', 'r75_sidecar')[0].part, 'hull', 'hull by default');
+  const crew = art.infantry.classes.find(c => new RegExp(c.match).test('crew_vehicle_gunner'));
+  assert.deepEqual([crew.kit, crew.cap], [[], 'cap'], 'no kit, a field cap');
+});

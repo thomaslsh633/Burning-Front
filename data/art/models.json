@@ -520,6 +520,10 @@
       "source": "v214 jeep builder: blueprint (3.35 × 1.57 m, wheelbase 2.03 m, track 1.245 m) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "jeep",
       "x0": -0.15,
+      "riders": [
+        { "at": [-0.3, 0.32, 0.7], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.12, 0.22, 1.05], [0.12, 0.42, 1.05]] },
+        { "at": [-0.3, -0.32, 0.7], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["truck_4x4_us"]
     },
     "m29_weasel": {
@@ -527,6 +531,10 @@
       "name": "M29 Weasel",
       "source": "v214 m29 builder: side view (3.20 × 1.68 m, body top 1.31 m) + 4-view line drawing (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "m29",
+      "riders": [
+        { "at": [0.4, 0.45, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.85, 0.35, 1.4], [0.85, 0.55, 1.4]] },
+        { "at": [-0.55, -0.4, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["m29_weasal_us"]
     },
     "m3_halftrack": {
@@ -535,6 +543,11 @@
       "source": "v214 m3ht builder: side / top / front / rear drawings (wheelbase 3.44 m, body 1.96 m wide) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "m3ht",
       "x0": 0.1,
+      "riders": [
+        { "at": [0.38, 0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.72, 0.28, 1.45], [0.72, 0.48, 1.45]] },
+        { "at": [0.38, -0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-1.1, 0, 1], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner", "grip": [[-0.8, -0.06, 2.2], [-0.8, 0.06, 2.2]] }
+      ],
       "squads": ["halftrack_us"]
     },
     "m3_assault_carrier": {
@@ -543,6 +556,11 @@
       "source": "The M3 halftrack model (buildM3HT, assault) with sandbags laid on the armoured hood, a field addition standing for the CoH3 assault carrier's extra protection (CoH3: more health than the M3, damage reduced at high health, the same .50 cal). The rest of the mesh is the M3's",
       "builder": "m3ht_assault",
       "x0": 0.1,
+      "riders": [
+        { "at": [0.38, 0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.72, 0.28, 1.45], [0.72, 0.48, 1.45]] },
+        { "at": [0.38, -0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-1.1, 0, 1], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner", "grip": [[-0.8, -0.06, 2.2], [-0.8, 0.06, 2.2]] }
+      ],
       "squads": ["halftrack_assault_us"]
     },
     "m3_gmc": {
@@ -551,6 +569,11 @@
       "source": "v214 m3gmc builder: the M3 half-track drawings with the 75 mm M1897A4 on its shielded mount (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "m3gmc",
       "x0": 0.25,
+      "riders": [
+        { "at": [0.4, 0.45, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.74, 0.35, 1.45], [0.74, 0.55, 1.45]] },
+        { "at": [-1.15, 0.55, 0.8], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.25, -0.55, 0.8], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 }
+      ],
       "squads": ["halftrack_75mm_us"]
     },
     "m16_mgmc": {
@@ -560,6 +583,11 @@
       "builder": "m16",
       "x0": -0.1,
       "pivot": [-1.68, 0, 1.98],
+      "riders": [
+        { "at": [0.28, 0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_driver", "grip": [[0.62, 0.28, 1.45], [0.62, 0.48, 1.45]] },
+        { "at": [0.28, -0.38, 1.1], "pose": "mg-gunner-sit", "entity": "crew_vehicle_commander" },
+        { "at": [-1.9, 0, 1.95], "pose": "mg-gunner-sit50", "entity": "crew_vehicle_gunner", "part": "turret" }
+      ],
       "squads": ["halftrack_quad_us"]
     },
     "m3_ambulance": {
@@ -577,6 +605,11 @@
       "source": "v214 m18 builder: drawings: sloped sponsons, open wedge turret, 76 mm M1A1, 5 torsion-bar road wheels (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "m18",
       "pivot": [-0.35, 0, 1.53],
+      "riders": [
+        { "at": [0.3, 0.42, 0.95], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [0, -0.45, 0.95], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "part": "turret", "turn": -20 },
+        { "at": [-0.9, 0.4, 0.95], "pose": "binoculars", "entity": "crew_vehicle_commander", "part": "turret" }
+      ],
       "squads": ["hellcat_us"]
     },
     "m8_scott": {
@@ -586,6 +619,10 @@
       "builder": "m8_scott",
       "pivot": [0.1, 0, 1.62],
       "size": [4.98, 2.32, 2.72],
+      "riders": [
+        { "at": [0.5, 0.45, 1], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [0.25, -0.5, 1], "pose": "binoculars", "entity": "crew_vehicle_commander", "part": "turret" }
+      ],
       "squads": ["scott_us"]
     },
     "m8_greyhound": {
@@ -601,6 +638,11 @@
       "name": "M7 Priest 105 mm howitzer motor carriage",
       "source": "v214 m7 builder: 4-view blueprint (144 px/m) + cutaway render: M3 chassis, 105 mm offset left, .50 in the pulpit (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js. Also draws the British M7B1 (priest_africa_uk): outwardly the M7, on the M4A3 chassis",
       "builder": "m7",
+      "riders": [
+        { "at": [0.45, 0.4, 0.7], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-0.35, -0.45, 0.7], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [0.4, -0.75, 1], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["priest_us", "priest_africa_uk"]
     },
     "priest_kangaroo": {
@@ -608,6 +650,10 @@
       "name": "Priest Kangaroo carrier",
       "source": "The M7 Priest model (buildM7, kangaroo) with the 105 mm howitzer removed and its opening plated over on the front plate; the pulpit and .50 cal kept (CoH3: 50cal_halftrack_us; en.wikipedia, Kangaroo (armoured personnel carrier))",
       "builder": "m7_kangaroo",
+      "riders": [
+        { "at": [0.75, -0.75, 1.1], "pose": "binoculars", "entity": "crew_vehicle_commander" },
+        { "at": [-0.3, 0.5, 0.75], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner", "turn": 20 }
+      ],
       "squads": ["priest_kangaroo_us"]
     },
     "tiger_i": {
@@ -661,6 +707,11 @@
       "builder": "wirbelwind",
       "pivot": [-0.3, 0, 1.65],
       "size": [5.92, 2.9, 2.76],
+      "riders": [
+        { "at": [-0.85, 0, 1.8], "pose": "mg-gunner-sit50", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [-0.3, 0.75, 1.1], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "part": "turret", "turn": 30 },
+        { "at": [-0.3, -0.75, 1.1], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "part": "turret", "turn": -30 }
+      ],
       "squads": ["wirbelwind_ger"]
     },
     "stug_iii_g": {
@@ -684,6 +735,11 @@
       "source": "v214 marder3m builder: painting guide (side / top, 94.3 px/m) and line drawing (front / rear, 77 px/m) (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "marder3m",
       "x0": -0.4,
+      "riders": [
+        { "at": [-1.35, 0.35, 0.95], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.6, -0.35, 0.95], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [-2, 0.25, 0.95], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["marder_iii_ger"]
     },
     "marder_iii_h": {
@@ -691,6 +747,10 @@
       "name": "Marder III Ausf. H (Sd.Kfz. 138)",
       "source": "New marder3h builder (src/presentation/models/vehicles.js) from the user's Marder III H render (1:1: its road wheels are the 38(t)'s 775 mm) and published figures. The whole Panzer 38(t) hull with the driver's plate (bow MG34 ball, two visors), an open casemate on the old turret position (three-plate front leaning back with a roof over the gun, sides leaning in and overhanging the tracks, 1.47 to 2.34 m), the 7.5 cm PaK 40/3 (axis 2.0 m, muzzle brake at 2.92 m), a wire basket with a tarpaulin on the rear engine deck; the 38(t) running gear shared with the Ausf. M (pz38tRunningGear). CoH3 arms marder_iii_ak with the 75 mm PaK 40, so the Ausf. H (Sd.Kfz. 138), not the Sd.Kfz. 139. Published 5.77 × 2.16 × 2.51 m (historyofwar.org). Mesh 5.84 × 2.16 m (+1.2 %, +0 %), 2.53 m to the canvas hoop (+0.9 %); no size check: the aerial takes the mesh to 3.28 m",
       "builder": "marder3h",
+      "riders": [
+        { "at": [-0.9, 0.4, 1.1], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.05, -0.4, 1.1], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 }
+      ],
       "squads": ["marder_iii_ak"]
     },
     "wespe": {
@@ -699,6 +759,11 @@
       "source": "v214 wespe builder: 1:50 drawing (4.81 m, 85 px/m: side / top / front / rear) and a second 4-view (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "wespe",
       "x0": -0.1,
+      "riders": [
+        { "at": [-0.95, 0.45, 0.6], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.35, -0.4, 0.6], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [-2, 0.2, 0.6], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["wespe_ger"]
     },
     "hummel": {
@@ -707,6 +772,11 @@
       "source": "v214 hummel builder: side 4-view (46.9 px/m), top / front / rear, colour profile (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "hummel",
       "x0": 0.1,
+      "riders": [
+        { "at": [-1.05, 0.62, 1], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.8, -0.4, 1], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -20 },
+        { "at": [-2.5, 0.45, 1], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["hummel_ger"]
     },
     "nashorn": {
@@ -730,6 +800,10 @@
       "name": "Sd.Kfz. 251/1 Ausf. D",
       "source": "v214 sdkfz251 builder: side / top / front / rear drawing and colour render (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "sdkfz251",
+      "riders": [
+        { "at": [0, 0, 1], "pose": "gun-loader-stand", "entity": "crew_vehicle_gunner", "grip": [[0.3, -0.06, 1.98], [0.3, 0.06, 1.98]] },
+        { "at": [-0.7, 0.33, 1], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["halftrack_ger"]
     },
     "sdkfz_251_stuka": {
@@ -737,6 +811,9 @@
       "name": "Sd.Kfz. 251/1 Wurfrahmen 40 (Walking Stuka)",
       "source": "The v214 Sd.Kfz. 251 (src/presentation/models/vehicles.js) with the rocket frames from the user's SKDFZ_251 Halftrack Walking Stuka reference render, placed at 1/1.167 by its front wheels (its hull is 6.77 m against the published 5.80 m, en.wikipedia Sd.Kfz. 251): three Wurfrahmen 40 cages a side (1.13 × 0.455 × 0.45 m, centred 1.36 m out, at x 0.30, -1.00 and -2.30 m), each with one 28 cm rocket, warhead forward and pitched 10° up; lower arms from the hull side, diagonal braces to a rail on the rim, and a cross bar over the front. No size check: the frames make it 3.21 m wide against the published 2.10 m",
       "builder": "stuka251",
+      "riders": [
+        { "at": [-0.4, 0.3, 1], "pose": "binoculars", "entity": "crew_vehicle_commander" }
+      ],
       "squads": ["halftrack_251_stuka_ak"]
     },
     "sdkfz_251_flamm": {
@@ -751,6 +828,10 @@
       "name": "Sd.Kfz. 251/9 Stummel",
       "source": "v214 stummel builder: 251/9 4-view (56.4 px/m), 7.5 cm L/24 (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "stummel",
+      "riders": [
+        { "at": [-0.72, -0.06, 0.7], "pose": "gun-layer-stand", "entity": "crew_vehicle_gunner" },
+        { "at": [-1.4, 0.4, 0.7], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -30 }
+      ],
       "squads": ["halftrack_stummel_ger"]
     },
     "sdkfz_251_ambulance": {
@@ -798,6 +879,9 @@
       "source": "v214 sdkfz2 builder: 5-view (154 px/m from the 3.0 m length, 1.0 m wide) and photos (legacy/js/03x0–04x0_17e_models-*), ported to src/presentation/models/vehicles.js",
       "builder": "sdkfz2",
       "x0": 0.3,
+      "riders": [
+        { "at": [0.55, 0, 0.6], "pose": "ride-moto", "entity": "crew_vehicle_driver", "grip": [[1, -0.3, 1.2], [1, 0.3, 1.2]] }
+      ],
       "squads": ["kettenkrad_ger"]
     },
     "panzer_iii_l": {

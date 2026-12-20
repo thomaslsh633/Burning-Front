@@ -4,7 +4,7 @@
 §4, §5; docs/character-plan.md).
 
 ## Owns
-- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
+- the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe; `above(z)` a copy cut at a height), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion, shaded in floats and clamped once so a bright face keeps its hue; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
   ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
 - model templates (`mesh.js`): `vehicle` (below); `teamWeapon` → { hull (set up), packed (trails closed), centre (footprint middle on the gun's axis: drawn on the unit's spot) }
@@ -80,7 +80,7 @@
   sapling) as tiers of drooping sprays, cypress spindles, a bare beech of five-deep twigs, bramble stems, shrubs and grass
   blades; foliage is a `soft` material (no inner edge line). `propMesh(id, colour, v, snow = 0)` in the look's colour
   (`'#RRGGBB'`), seeded per variant; `snow` (the look's, 0–1) whitens each vertex by how far its normal faces up
-- the sprite cache (`sprites.js`): a vehicle model's `riders` (the R75's driver and sidecar gunner: `riderFigures`, squad.js) baked into its hull mesh, so the vehicle hides what is inside it; each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
+- the sprite cache (`sprites.js`): a vehicle model's `riders` (the R75's driver and sidecar gunner, the crews of open-topped vehicles: `riderFigures`, squad.js) baked into its hull mesh, so the vehicle hides what is inside it, or with `part: "turret"` into its turret, turning with it and cut where the turret ends (`Mesh.above`, bake.js: below that the hull would not hide his legs under the turret sprite); each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
   per living soldier at its formation slot (its image `figure_scale` × life size, data/art/infantry.json; team weapons and vehicles drawn whole at the same scale with their crews and crew spots: one human scale, 2026-12-20), each look baked on demand at the nearest of 8 directions (least recently used
   dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE: with `tow` the set-up gun with its trails open, pitched about its axle, else trails closed; not drawn when a man carries it, the gun mesh then added to his figure on the `load` frame) with its crew sorted in depth around it

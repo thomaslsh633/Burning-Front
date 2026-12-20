@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Crews in open-topped vehicles, batch 1 (2026-12-20)
+- 19 open-topped vehicles now show their crew: drivers at the wheel, gunners at their guns, commanders with binoculars
+  (Sd.Kfz. 251, Stuka zu Fuß and Stummel, M3 half-track family, M16, M18, M8 Scott, Wirbelwind, M7 Priest, Kangaroo,
+  Marder III, Wespe, Hummel, Kettenkrad, jeep, M29). A turret's crew turns with the turret. Closed tanks and the
+  roofed ambulances show none.
+
 ## rewrite — One human scale (2026-12-20)
 - Every man on the map is the same size: guns and vehicles are now drawn 1.5× life size with their crews and riders, as
   squad soldiers already were. A tank or heavy gun may reach past its hex; the rules are unchanged.

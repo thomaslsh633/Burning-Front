@@ -31,6 +31,17 @@ test('bake engine: true scale (side view as long as the hull, end-on as wide), t
   assert.ok(left[2] + left[0] >= right[2] + right[0], 'the face toward the upper-left light is not darker');
 });
 
+test('Mesh.above: a copy cut at a height keeps only what is above it, edges cut on the plane', () => {
+  const m = new Mesh(), red = m.mat([200, 0, 0]);
+  m.box(-1, 1, -1, 1, 0, 2, red);
+  const zs = c => c.P.filter((_, i) => i % 3 === 2), cut = m.above(0.5);
+  assert.equal(Math.min(...zs(cut)), 0.5, 'the side walls end on the cut');
+  assert.equal(Math.max(...zs(cut)), 2);
+  assert.equal(cut.M.length, 2 + 4 * 3, 'the top, and each side wall\'s two triangles cut into a triangle and a quad');
+  assert.equal(m.above(3).M.length, 0, 'nothing above the top');
+  assert.equal(m.above(-1).M.length, m.M.length, 'all of it above the bottom');
+});
+
 test('renderer: a unit with a model is drawn as it, facing and turret on screen; the cache bakes each frame once', () => {
   const s0 = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ team: 'blue', sbps: 'sherman_us', pos: { c: 5, r: 5 }, facing: 1 }] }, data);

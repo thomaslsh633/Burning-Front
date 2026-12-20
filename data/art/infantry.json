@@ -60,6 +60,11 @@
       ]
     },
     {
+      "match": "^crew_vehicle",
+      "kit": [],
+      "cap": "cap"
+    },
+    {
       "match": "^crew_hmg_(ger|ak)$",
       "kit": [
         "mg_belts"

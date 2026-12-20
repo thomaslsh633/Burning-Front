@@ -56,7 +56,8 @@
         "turn": { "type": "number", "minimum": -180, "maximum": 180 },
         "pose": { "type": "string" },
         "entity": { "type": "string", "description": "the soldier entity the dress is picked by (data/art/infantry.json rules)" },
-        "grip": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "minItems": 2, "maxItems": 2, "description": "m, builder frame: [right hand, left hand]" }
+        "grip": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }, "minItems": 2, "maxItems": 2, "description": "m, builder frame: [right hand, left hand]" },
+        "part": { "enum": ["hull", "turret"], "description": "the part the figure is baked into (default hull): a turret's crew turns with the turret" }
       },
       "additionalProperties": false,
       "required": ["at", "pose", "entity"]

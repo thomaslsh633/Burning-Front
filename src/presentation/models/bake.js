@@ -48,6 +48,25 @@ export class Mesh {
     const col = i => (m.C[i] === undefined || m.C[i] < 0 ? undefined : m.C.slice(i, i + 3));   // vertex colours (a figure) and pattern uv kept
     for (let j = 0; j < m.M.length; j++) { const i = j * 9; this.tri(at(i), at(i + 3), at(i + 6), r(m.N, i), r(m.N, i + 3), r(m.N, i + 6), m.M[j] + k, col(i), col(i + 3), col(i + 6), m.UV[j]); }
   }
+  /** A copy cut at height z, only what is above it (a turret crewman: his legs stand in the hull, which the turret sprite would not hide). */
+  above(z) {
+    const o = new Mesh(), mix = (a, b, t) => a && a.map((x, e) => x + (b[e] - x) * t), A = (X, i) => [X[i], X[i + 1], X[i + 2]];
+    o.mats = this.mats;
+    for (let j = 0; j < this.M.length; j++) {
+      const i = j * 9, uv = this.UV[j], keep = [];
+      const v = [0, 1, 2].map(k => ({ p: A(this.P, i + k * 3), n: A(this.N, i + k * 3), c: this.C[i + k * 3] < 0 ? undefined : A(this.C, i + k * 3), uv: uv && uv.slice(k * 2, k * 2 + 2) }));
+      v.forEach((a, k) => {   // walk the edges: keep the corners above, add a corner where an edge crosses z
+        const b = v[(k + 1) % 3], t = (z - a.p[2]) / (b.p[2] - a.p[2]);
+        if (a.p[2] >= z) keep.push(a);
+        if ((a.p[2] >= z) !== (b.p[2] >= z)) keep.push({ p: mix(a.p, b.p, t), n: nrm(mix(a.n, b.n, t)), c: mix(a.c, b.c, t), uv: mix(a.uv, b.uv, t) });
+      });
+      for (let k = 1; k + 1 < keep.length; k++) {
+        const [a, b, c] = [keep[0], keep[k], keep[k + 1]];
+        o.tri(a.p, b.p, c.p, a.n, b.n, c.n, this.M[j], a.c, b.c, c.c, uv && [...a.uv, ...b.uv, ...c.uv]);
+      }
+    }
+    return o;
+  }
   /** A six-sided solid from 8 corners: the bottom 4 around, then the top 4 in the same order (beams, tapered blocks). */
   hex8(p, m) {
     const c = [0, 1, 2].map(k => p.reduce((s, q) => s + q[k], 0) / 8);

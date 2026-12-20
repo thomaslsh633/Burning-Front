@@ -1,6 +1,7 @@
 // Vehicles (D7-3, docs/vehicle-model-plan.md Phase 1): v214's vehicle meshes, ported unchanged from
 // legacy/js/0340…0410_17e_models-* (each drawn there over the line drawings and photos named above its builder; the
-// vertices equal v214's), without the riders v214 baked in (jeep, M29, M7, Wanze, Kettenkrad): crews are not drawn on vehicles.
+// vertices equal v214's), without the riders v214 baked in (jeep, M29, M7, Wanze, Kettenkrad): crews are models.json `riders`,
+// baked in by sprites.js.
 // Model space as in bake.js (x forward, y left, z up, metres, origin on the ground; mesh.js `vehicle` moves it under the
 // model's centre). A builder takes the side's palette (team-weapons.js paletteOf) and returns one Mesh; the triangles
 // built while `M.grp = 1` are the turret (split off by mesh.js around the model's pivot).

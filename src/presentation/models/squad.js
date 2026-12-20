@@ -164,7 +164,7 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
  * squad: sprites bakes them into its mesh. id: the model id (their looks vary by it).
  */
 export function riderFigures(model, art, faction, id) {
-  return (model.riders ?? []).map((s, k) => ({ member: k, slot: [s.at[0], s.at[1]], z: s.at[2], turn: s.turn ?? 0,
+  return (model.riders ?? []).map((s, k) => ({ member: k, slot: [s.at[0], s.at[1]], z: s.at[2], turn: s.turn ?? 0, part: s.part ?? 'hull',
     ...dressOf(art, { id, sbps: '' }, soldierFor(art.infantry, faction, s.entity), k), model: null, cls: 'U', pose: s.pose, variant: 0, frame: 0,
     ...(s.grip ? { reach: gripReach(s) } : {}) }));
 }

@@ -30,7 +30,14 @@ than one neighbouring hex except vehicles and heavy guns.
 
 **S2 — Crews in open-topped vehicles.** The 25 models above get crew seats (`riders` with seat positions and poses, as
 the R75 has): driver, commander, gunner or loader by the model's open positions, drawn at the human scale. Closed tanks
-get none (closed hatches). A crew member killed by a critical is removed from his seat.
+get none (closed hatches). A crew member killed by a critical is removed from his seat (not yet: seats are baked once per
+model).
+- Batch 1 (2026-12-20): 19 models seated — Sd.Kfz. 251, 251/1 Stuka zu Fuß, 251/9 Stummel; M3 half-track,
+  assault carrier, 75 mm GMC, M16; M18, M8 Scott, Wirbelwind (turret crews: `part: "turret"`, they turn
+  with the turret and are cut where the turret ends, `Mesh.above`); M7 Priest, Kangaroo, Marder III M / H, Wespe, Hummel;
+  Kettenkrad, jeep, M29. The Wanze, M8 Greyhound and 251/16 Flamm keep none (user 2026-12-20). Hull crews stand on a step below the floor so the sides hide them to the chest. The
+  Sd.Kfz. 251 and M3 ambulances keep none (roofed). Crew dress: entity `crew_vehicle_*` (field cap, no kit).
+- Batch 2: Sd.Kfz. 250 family, 7, 7/1, 9, 254, Dingo II, Archer, Crusader AA, Nashorn, Bishop, CMP / LRDG trucks.
 
 **S3 — Cover and building scale.** The objects men use follow the human scale, as v148 did: sandbags, walls, wire,
 hedges, fences, `trench_lip` and gun-pit parapets × 1.5 high (and as thick as the edge allows); buildings keep their hex

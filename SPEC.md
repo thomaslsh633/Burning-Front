@@ -394,7 +394,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - One human scale (2026-12-20, user; was 2026-12-11 for squads only): every man is drawn 1.5× life size
   (`data/art/infantry.json` figure_scale) so he reads on a phone. Squad soldiers keep their formation spots; team weapons and
   vehicles are drawn 1.5× as a whole with their crews, riders and crew spots, so a tank or a heavy gun may reach past its
-  hex (docs/scale-terrain-plan.md S1).
+  hex (docs/scale-terrain-plan.md S1). Open-topped vehicles show their crew in their seats (a turret's crew turns with
+  it); closed tanks show none (S2).
 
 ## 10. Decided, not in the code yet
 Confirmed 2026-11-25 (rewrite):
