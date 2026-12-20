@@ -11,7 +11,7 @@
       "propertyVocab": "theatre",
       "additionalProperties": {
         "type": "object",
-        "required": ["key_light", "shadow_tint", "tones", "looks"],
+        "required": ["key_light", "shadow_tint", "tones", "looks", "effects"],
         "additionalProperties": false,
         "properties": {
           "key_light": { "$ref": "#/$defs/Colour" },
@@ -42,6 +42,19 @@
             "required": ["vp", "resource"],
             "additionalProperties": false,
             "properties": { "vp": { "$ref": "#/$defs/Look" }, "resource": { "$ref": "#/$defs/Look" } }
+          },
+          "effects": {
+            "type": "object",
+            "description": "hit and movement effects by the ground they happen on (T7): the theatre's kind, kinds by ground id, and the colours of earth thrown up and of dust",
+            "required": ["ground", "earth", "dust"],
+            "additionalProperties": false,
+            "properties": {
+              "ground": { "$ref": "#/$defs/EffectKind" },
+              "by_ground": { "type": "object", "additionalProperties": { "$ref": "#/$defs/EffectKind" } },
+              "earth": { "$ref": "#/$defs/Colour" },
+              "dust": { "$ref": "#/$defs/Colour" },
+              "note": { "type": "string" }
+            }
           }
         }
       }
@@ -49,6 +62,7 @@
   },
   "$defs": {
     "Colour": { "type": "string", "pattern": "^#[0-9A-F]{6}$" },
+    "EffectKind": { "enum": ["dust", "snow", "mud", "water"] },
     "ModelIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" } },
     "Look": {
       "type": "object",

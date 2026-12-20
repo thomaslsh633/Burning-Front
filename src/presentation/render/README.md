@@ -14,6 +14,12 @@
   presentation/terrain; capture-point masts the same way from `ground.pointsOf`; one mesh over the whole footprint, intact, damaged or ruined; the owner's plot tinted under it, so
   the structure pass adds no team fill over a mesh; a ruin's hexes drop the rubble marks it leaves), or a flat stand-in
   mark (wrecks, a model with no mesh); without it grey steps by cover; hex-edge lines of the map and placed sandbags / wire, a cross on tank traps), the side's own mines (`hl.mines`), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
+- terrain effects (`effects.js`, T7): from the event player's `impacts` and `trails`, by the ground there (`ground.effectAt`):
+  a blast (explosive rounds: flash, a fountain of earth, a rolling cloud, dark smoke; sized by the weapon's area), a shell
+  (cannon rounds: a smaller fountain), small-arms spurts, a white column and rings on water, snow over a dark core in snow;
+  hits land near the hex middle, misses further out; scorch under explosions and flames (not on water) that stays; dust or
+  snow spray behind a driven vehicle (none on foot, in mud or in water); stateless (worked out from each effect's age and
+  seed), at most 60 particles a burst and 200 on screen; scorch and dust under the units, bursts over them
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

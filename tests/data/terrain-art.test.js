@@ -43,6 +43,13 @@ test('every theatre has a capture-point mast look for VPs and for resource point
     }
 });
 
+test('every theatre says what hits and vehicles throw up, by grounds the rules have', () => {
+  for (const [theatre, { effects }] of Object.entries(art.theatres)) {
+    assert.ok(effects?.ground && effects.earth && effects.dust, theatre);
+    for (const id of Object.keys(effects.by_ground ?? {})) assert.ok(rules.ground[id], `${theatre}.effects.by_ground.${id}`);
+  }
+});
+
 test('decal patches take colours of looks their theatre has', () => {
   for (const [theatre, { decals, looks }] of Object.entries(art.theatres))
     for (const id of decals?.patch_looks ?? []) assert.ok(looks[id]?.colour && looks[id].class !== 'none', `${theatre} patch look ${id}`);

@@ -55,7 +55,8 @@
       "points": {
         "vp": { "class": "point", "colour": "#9C9488", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#8A7A60", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
-      }
+      },
+      "effects": { "ground": "dust", "by_ground": { "shallow_water": "water", "deep_water": "water" }, "earth": "#8A6C48", "dust": "#E2D5BA", "note": "sand bursts and pale dust; water splashes on the river" }
     },
     "italy": {
       "key_light": "#FFE9C6",
@@ -110,7 +111,8 @@
       "points": {
         "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
-      }
+      },
+      "effects": { "ground": "dust", "by_ground": { "shallow_water": "water", "deep_water": "water", "marsh": "water", "mud": "mud" }, "earth": "#5E4C38", "dust": "#C9BEA6", "note": "dark earth thrown up, dry summer dust" }
     },
     "winter": {
       "key_light": "#F2F5F8",
@@ -166,7 +168,8 @@
       "points": {
         "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "snow": 0.6, "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "snow": 0.6, "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
-      }
+      },
+      "effects": { "ground": "snow", "by_ground": { "shallow_water": "water", "deep_water": "water", "mud": "mud", "road": "mud", "cobblestone": "dust" }, "earth": "#4A4036", "dust": "#C9C5BC", "note": "snow sprays over a dark earth core; slush on the roads" }
     }
   }
 }

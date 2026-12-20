@@ -109,3 +109,20 @@ test('structures: a capture point\'s mast is drawn through the structure sprites
   view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data);
   assert.deepEqual(calls.map(c => [c[1], c[2], c[5].cells]), [['mast_vp', '#9C9488', [[0, 0]]]]);
 });
+
+test('effects (T7): a landed shot bursts over its hex and scorches it; a driven step leaves dust, a walked one none', () => {
+  globalThis.Path2D ??= class {};   // the banners' icons
+  const { state, data } = testMatch([{ team: 'red', sbps: 'panzer_iv_ak', pos: { c: 3, r: 4 } }, { team: 'blue', sbps: 'riflemen_us', pos: { c: 6, r: 4 } }]);
+  const [tank, rifles] = Object.keys(state.units), ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], effectAt: () => ({ kind: 'dust', earth: '#8A6C48', dust: '#E2D5BA' }) };
+  const run = fx => {
+    const fills = [], view = createRenderer(22, { ground }), { w, h } = view.fit(12, 10);
+    view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : ['arc', 'ellipse'].includes(k) ? () => fills.push(o.fillStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data, undefined, { pos: {}, ghosts: [], fallen: [], ...fx });
+    return fills;
+  };
+  const step = (unit, from, to) => ({ unit, from, to, dur: 170, ms: 200 }), dusty = fills => fills.some(f => /^rgb\(/.test(f));   // a cloud's shaded tones
+  assert.ok(dusty(run({ trails: [step(tank, { c: 2, r: 4 }, { c: 3, r: 4 })] })), 'a tank raises dust');
+  assert.ok(!dusty(run({ trails: [step(rifles, { c: 5, r: 4 }, { c: 6, r: 4 })] })), 'riflemen do not');
+  const blast = ms => run({ impacts: [{ unit: tank, target: null, hex: { c: 8, r: 2 }, weapon: '81mm_mortar_ger', shots: 1, hits: 1, seed: 1, ms }] });
+  assert.ok(blast(40).includes('#FFF4D6'), 'the flash');
+  assert.ok(blast(1400).includes('#1E1A16') && !blast(1400).includes('#FFF4D6'), 'over: the scorch stays');
+});

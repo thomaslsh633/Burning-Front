@@ -75,6 +75,17 @@ test('looks come from the map theatre (default when it names none); a theatre wi
   assert.equal(lookOf(art, 'italy', 'plains').colour, art.theatres.italy.looks.plains.colour);
 });
 
+test('effects by ground (T7): the theatre kind, its water and mud, winter snow and slush roads, with the theatre colours', () => {
+  const { state, data } = testMatch([], { cols: 6, rows: 4, terrain: { '1,1': { ground: 'deep_water' }, '2,1': { ground: 'mud' }, '3,1': { ground: 'road' } } });
+  const ground = createGround(art, fakeCanvas), inTheatre = theatre => ({ ...data, maps: { ...data.maps, test: { ...data.maps.test, theatre } } });
+  const kinds = theatre => ['0,0', '1,1', '2,1', '3,1'].map(k => { const [c, r] = k.split(',').map(Number); return ground.effectAt(state, inTheatre(theatre), { c, r }).kind; });
+  assert.deepEqual(kinds('north_africa'), ['dust', 'water', 'dust', 'dust']);
+  assert.deepEqual(kinds('italy'), ['dust', 'water', 'mud', 'dust']);
+  assert.deepEqual(kinds('winter'), ['snow', 'water', 'mud', 'mud']);
+  const fx = ground.effectAt(state, inTheatre('winter'), { c: 0, r: 0 });
+  assert.deepEqual([fx.earth, fx.dust], [art.theatres.winter.effects.earth, art.theatres.winter.effects.dust]);
+});
+
 test('the ground image: one per map, shared by every camera, and lined up with the view at any turn and zoom', () => {
   const { state, data } = testMatch([], { cols: 6, rows: 4, terrain: { '2,1': { ground: 'desert' }, '3,2': { ground: 'road' }, '4,2': { elev: 1 } } });
   const ground = createGround(art, fakeCanvas, { pxPerRadius: 6 }), img = ground.imageFor(state, data);

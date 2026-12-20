@@ -13,7 +13,11 @@
   (hex by hex), Fired (shot from shooter to target, burst on a hit), UnitDestroyed (fades); time comes in through `step`;
   Fired's `weapon` rides on `frame().shot` (a grenade is thrown); ModelKilled (D7-2h): the man stands (`frame().standing`) until it plays, then falls (`k` 0–1 over 300 ms, alongside the next events; `busy()` until every fall ends) and lies where he fell (`frame().fallen`, last 60);
   build / repair / clearing events (ConstructionStarted, StructureRebuilding / Rebuilt, WreckClearing / Cleared) play 600 ms as `frame().work` `{ unit (their `by`), k }`
-- later: hit-stop, shake, sounds, per-weapon effects (art direction §5)
+- effects (T7) on their own clock beside the queue: `frame().impacts` (each shot that landed: shooter, target, `hex` where
+  it lands, weapon, shots, hits, seed, `ms` since; one per weapon of a volley; the last 40 kept so their scorch stays) and
+  `frame().trails` (each step from when it starts, `ms` since); `live()` is `busy()` or an effect younger than 1400 ms, so the
+  page keeps drawing while dust settles without holding up input; `skip()` ends them (the shots still land)
+- later: hit-stop, shake (art direction §5)
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

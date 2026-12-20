@@ -77,7 +77,7 @@ export async function bootGame(doc, root = '.') {
     return r;
   };
   const gate = { ui: () => controller.ui(), highlights: () => controller.highlights(), onIntent: route };
-  const board = mountBoard(doc, doc.getElementById('map'), store, data, () => gate, { fx: () => (animator.busy() ? animator.frame() : null) });
+  const board = mountBoard(doc, doc.getElementById('map'), store, data, () => gate, { fx: () => animator.frame() });
   const hud = mountHud(doc.getElementById('hud'), { onIntent: route, t, portrait: id => board.portrait(id) });
   const sideColours = s => { for (const team of Object.keys(s.teams)) doc.documentElement.style.setProperty(`--side-${team}`, teamColour(s, team)); };   // HUD follows the map
   const redraw = () => {
@@ -87,7 +87,7 @@ export async function bootGame(doc, root = '.') {
   const controller = createController({ store, data, onUiChange: redraw, zoom: touch ? TOUCH_ZOOM : 1 });
   const lookAtOwn = () => { const s = store.getState(), own = Object.values(s.units).find(u => u.team === s.match.side); if (own) board.centreOn(own.pos); };
   const play = () => {
-    if (stop || !animator.busy()) return;
+    if (stop || !animator.live()) return;   // effects keep the frames coming after the queue empties
     let last = clock.now();
     stop = clock.onFrame(now => {
       audio.onEvents(animator.step(now - last)); last = now;
@@ -95,7 +95,9 @@ export async function bootGame(doc, root = '.') {
       const hex = f && (f.hex ?? s.units[f.unit]?.pos ?? animator.frame().ghosts.find(g => g.unit.id === f.unit)?.unit.pos);
       if (hex) board.follow(hex);
       if (animator.busy()) return board.draw();
-      stop(); stop = null; board.restore(); redraw();
+      board.restore();   // the events are over: the camera goes back while the last dust settles
+      if (animator.live()) return board.draw();
+      stop(); stop = null; redraw();
     });
   };
   store.subscribe((state, events) => {

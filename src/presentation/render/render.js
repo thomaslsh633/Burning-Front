@@ -5,16 +5,20 @@
 // corner chevrons, area orange hatch), fog of war, sector borders (borders.js: straight lines through the midpoints between
 // tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side colours), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
-// and B / S icons, the destination's cover. No art yet (D7). Reads state; never changes it.
+// and B / S icons, the destination's cover; the player's effects (effects.js, T7): scorch and vehicle dust under the units,
+// the bursts of landed shots over them. Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked, edgeAt } from '../../logic/terrain/index.js';
 import { fromKey, neighbour } from '../../logic/hex/index.js';
 import { sectorOwners } from '../../logic/capture/index.js';
+import { moveClass } from '../../logic/movement/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
 import { hexOfPoint } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
+import { drawImpacts, drawScorches, drawTrails } from './effects.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
+const PLAIN_FX = { kind: 'dust', earth: '#5E4C38', dust: '#B8AA8C' };   // without a ground: dry earth
 /** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
 // hex-edge lines (map and placed): earth and stone tones, wire dashed (BS 381C-like, no neon)
 const LINE = { hedge: '#5E6342', fence: '#8A7350', stone_wall: '#9A958C', low_wall: '#8F8A80', balustrade: '#A8A39A', rubble_wall: '#7D776E', sandbag_row: '#C2A878', wire: '#5B5B58' };
@@ -354,6 +358,13 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const units = [...Object.values(state.units), ...ghostUnits].filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id))
         .map(u => ({ u, at: place(u) })).sort((a, b) => a.at.ground.y - b.at.ground.y);
       models?.startFrame();   // soldier looks are baked within a budget per frame (D7-2h)
+      const fxEnv = { at: h => centre(h, elevAt(h)), px: W / 7, up: (W / 7) * Math.cos((pitch * Math.PI) / 180), squash, budget: { left: 200 },
+        effectAt: h => ground?.effectAt?.(state, data, h) ?? PLAIN_FX, weaponOf: id => data.units.weapon[id] };
+      drawScorches(ctx, fx?.impacts ?? [], fxEnv);
+      drawTrails(ctx, fx?.trails ?? [], fxEnv, t => {   // vehicles raise dust; men on foot do not
+        const u = state.units[t.unit] ?? ghostUnits.find(g => g.id === t.unit);
+        return u && moveClass(u, data) === 'vehicle' ? { a: fxEnv.at(t.from), b: fxEnv.at(t.to), fx: fxEnv.effectAt(t.to) } : null;
+      });
       for (const f of fx?.fallen ?? []) {   // casualties lie where they fell, under the living (D7-2h)
         const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
         models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch, fall: f.k });
@@ -401,6 +412,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           if (fx.shot.hit && k > 0.8) { ctx.beginPath(); ctx.arc(B.x, B.y - lift, size * (0.2 + (k - 0.8) * 2.5), 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,170,60,0.85)'; ctx.fill(); }
         }
       }
+      drawImpacts(ctx, fx?.impacts ?? [], fxEnv);
       if (ui.preview?.cmd?.type === 'Move') { hexPath(ctx, ui.preview.cmd.to, size * 0.8); ctx.lineWidth = 3; ctx.strokeStyle = '#b8ffb8'; ctx.stroke(); }
       if (hl.cover && COVER[hl.cover.kind]) {   // cover the destination gives against the nearest seen enemy
         const c = centre(hl.cover.hex, elevAt(hl.cover.hex));

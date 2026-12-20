@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Shell bursts, splashes, dust and scorch (2026-12-19)
+- A shot that lands throws up its ground: sand and earth in the desert and in Italy, snow over dark earth in winter, mud,
+  and a white column with rings on water. Mortars and artillery burst big with a cloud and dark smoke, tank and AT guns
+  smaller, machine guns and rifles kick little spurts; hits land near the target, misses around it.
+- Explosions and flamethrowers leave scorch marks that stay on the map.
+- Tanks and other vehicles raise dust (snow spray in winter) as they drive; men on foot do not.
+- Men killed in a fight now stay lying where they fell after the playback ends.
+
 ## rewrite — Faction bases and capture masts (2026-12-19)
 - Wehrmacht and US headquarters and production buildings stand on the map as v214's 3D models (concrete blockhouses
   with Balkenkreuze and camouflage nets; US tents with stars, a Quonset hut, a motor pool with an engine hoist, an

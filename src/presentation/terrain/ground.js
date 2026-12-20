@@ -120,7 +120,8 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
  *   lookAt(state, data, id) → look | null, propsAt(state, data, h, id) → props.js propsOf, linesOf(state, data) → lines.js
  *   linePieces, structuresOf(state, data) → structures.js structurePieces, pointsOf(state, data) → points.js pointPieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
- *   the commonest ground around it), faceOf(state, data, h) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
+ *   the commonest ground around it), faceOf(state, data, h), effectAt(state, data, h) → { kind: dust | snow | mud | water,
+ *   earth, dust } (what a hit or a vehicle throws up there, T7) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
   let cache = null;
@@ -153,6 +154,11 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     /** The map's capture point masts in its theatre's `points` looks (points.js pointPieces). */
     pointsOf(state, data) { const m = mapOf(state, data); return pointPieces(state, data, kind => art.theatres[theatreOf(m)].points?.[kind] ?? null); },
     colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
+    /** What a hit or a vehicle throws up on hex h: the theatre's effect kind for its ground now, with its earth and dust colours. */
+    effectAt(state, data, h) {
+      const m = mapOf(state, data), fx = art.theatres[theatreOf(m)].effects, id = m.hexes[`${h.c},${h.r}`]?.ground ?? data.rules.terrain.default_ground;
+      return { kind: fx.by_ground?.[id] ?? fx.ground, earth: fx.earth, dust: fx.dust };
+    },
     /** A terrace's cliff face under hex h: its ground darkened ~30–35 L* and cooled toward the theatre's shadow tint (§11.4). */
     faceOf(state, data, h) {
       const top = this.colourOf(state, data, h), tint = hexRgb(art.theatres[theatreOf(mapOf(state, data))].shadow_tint);

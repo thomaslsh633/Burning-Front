@@ -87,3 +87,35 @@ test('started events (for sound): instant ones at push, queued ones as they begi
   assert.deepEqual(type(a.step(300)), ['UnitDestroyed']);
   assert.deepEqual(type(a.skip()), ['Moved'], 'the destroyed unit had started; the move had not');
 });
+
+test('effects: a shot lands where its target stood (each weapon of a volley its own impact), and the impact stays for its scorch', () => {
+  const a = createAnimator(), before = { units: { u2: { id: 'u2', pos: H(5, 5) } } };
+  a.push([{ type: 'Fired', unit: 'u1', target: 'u2', weapon: 'rifle', shots: 6, hits: 2 }, { type: 'Fired', unit: 'u1', target: 'u2', weapon: 'lmg', shots: 20, hits: 0 },
+    { type: 'Fired', unit: 'u3', target: null, at: H(1, 2), weapon: 'mortar', shots: 1, hits: 1 }], before);
+  assert.deepEqual(a.frame().impacts, [], 'nothing lands while the shot flies');
+  a.step(380);
+  assert.deepEqual(a.frame().impacts.map(i => [i.hex, i.weapon, i.shots, i.hits, i.ms]), [[H(5, 5), 'rifle', 6, 2, 0], [H(5, 5), 'lmg', 20, 0, 0]]);
+  a.step(380);
+  assert.deepEqual(a.frame().impacts.map(i => [i.hex, i.weapon]).at(-1), [H(1, 2), 'mortar'], 'attack ground: on its hex');
+  const b = createAnimator();
+  b.push([{ type: 'Fired', unit: 'u1', target: null, at: H(1, 2), weapon: 'mortar', shots: 1, hits: 0 }], null);
+  b.step(500);
+  assert.equal(b.frame().impacts[0].ms, 120, 'a long frame: it landed 120 ms before its end');
+  assert.equal(a.busy(), false);
+  assert.equal(a.live(), true, 'the dust is still settling');
+  a.step(5000);
+  assert.equal(a.live(), false);
+  assert.equal(a.frame().impacts.length, 3, 'kept for their scorch');
+  assert.ok(a.frame().impacts.every(i => i.ms === 1400));
+});
+
+test('effects: a step leaves a trail from when it starts; skip ends every burst and trail at once', () => {
+  const a = createAnimator();
+  a.push([{ type: 'Moved', unit: 'u1', from: H(1, 1), to: H(2, 1) }, { type: 'Moved', unit: 'u1', from: H(2, 1), to: H(3, 1) }, { type: 'Fired', unit: 'u2', target: null, at: H(6, 6), weapon: 'gun', shots: 1, hits: 0 }], null);
+  assert.deepEqual(a.frame().trails.map(t => [t.from, t.to, t.ms]), [[H(1, 1), H(2, 1), 0]]);
+  a.step(170);
+  assert.deepEqual(a.frame().trails.map(t => [t.to, t.ms]), [[H(2, 1), 170], [H(3, 1), 0]]);
+  a.skip();
+  assert.deepEqual([a.frame().trails, a.live()], [[], false]);
+  assert.deepEqual(a.frame().impacts.map(i => [i.hex, i.ms]), [[H(6, 6), 1400]], 'the shot still lands: its scorch stays');
+});

@@ -336,6 +336,11 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   as a whole to fit their footprint (a one-hex building to about 0.5–0.66, a three-hex HQ to about 0.73): the one
   exception to §4.2's true scale, because v214 drew them for bigger hexes. Capture points carry a mast on their hex
   (a lattice tower for a VP, a pole in a cairn for a resource) so a point reads without its ring.
+  Effects (2026-12-19, T7): a landed shot throws up what its ground is made of (theatre `effects`: dust and earth, snow
+  over a dark core, mud, a white column on water): explosive rounds a fountain and a rolling cloud with dark smoke sized by
+  the weapon's area, cannon rounds a smaller fountain, small arms short spurts; explosions and flames leave scorch that
+  stays (the last 40 shots); vehicles raise dust or snow spray as they drive. Clouds are shaded (dark underside, lit top)
+  so they read on ground of their own colour. Within §5.5: ≤ 60 particles a burst, ≤ 200 on screen, ≤ 1.3 s.
 
 ## 11. Seamless hex terrain (2026-11-28)
 

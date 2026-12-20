@@ -14,7 +14,7 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - reading `data/art/terrain.json`: the look of a terrain id in the map's theatre (`default_theatre` when the map has none)
 
 ## Public API (exported from `index.js`)
-- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), faceOf(state, data, h) }`
+- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), faceOf(state, data, h), effectAt(state, data, h) }`; effectAt → `{ kind: dust | snow | mud | water, earth, dust }` from the theatre's `effects` (T7)
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
 - `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
