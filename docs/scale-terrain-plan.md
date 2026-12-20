@@ -1,0 +1,73 @@
+# Unit scale and terrain fixing plan (2026-12-20)
+
+User request 2026-12-20: one enlarged human scale, big vehicles may overflow a hex, crews in open-topped vehicles; softer hex
+borders, slopes between elevations, cover objects scaled to the men, real roads, trenches with depth, dunes cleaned up.
+Each step ends with a before / after sheet and the user's approval, as before. Rules are untouched: every step is
+presentation and art data only (`src/presentation/`, `data/art/`).
+
+## 1. What we have now, and what v214 did
+
+| Topic | Now (src/) | v214 (legacy/) | Gap |
+| --- | --- | --- | --- |
+| Men | squad soldiers × 1.5 (`data/art/infantry.json` `figure_scale`, `sprites.js` `GROW`) | one human scale for every man: × 1.25–1.4 of the map by zoom (`0540_17q_v117-one-human-scale.js`, `v117Hs`) | gun crews, the R75 riders and the fallen crew are drawn × 1.0: two human sizes on one screen |
+| Vehicles, guns | × 1.0 (true size, `render.js` `scale: W / 7`) | × 1.0–1.15 (`v117Vs`); small open cars at the human scale | a × 1.5 man does not fit a × 1.0 gun or vehicle |
+| Open-topped crews | only the R75 has riders (`models.json` `riders`) | gun crews only | 25 open-topped models show no one: jeep, Kettenkrad, Dingo, Sd.Kfz. 250 / 251 family, M3 half-track family, M7 Priest, Wespe, Bishop, Marder III H / M, M18, M3 GMC |
+| Elevation | raised hexes with vertical cliff faces and clipped tops (`render.js` terrain pass) | v137: continuous ground height, slopes about one hex wide, hillshade, no cliff faces (`0630_17z_v137-continuous-ground-height.js`) | not ported |
+| Hex borders | v214's painter ported (warped borders, jittered samples; `terrain/ground.js`) and a 10 % grid overlay | same painter, grid on demand | to check side by side: the grid overlay, cliff edges and per-hex props are the likely hard edges |
+| Cover objects | sandbags, walls, wire, buildings at true size | v148 `SCALE_REF.model`: walls and balustrades × 1.6–1.65 high, trees × 2–2.4 (`0730_17x_v148-v149-scale-reference.js`) | sandbags and walls reach a × 1.5 man's knee |
+| Roads | `terrain.json` width 0.2 × hex radius ≈ 0.8 m, one stroke per piece (`terrain/features.js`) | ≈ 1.2 radius ≈ 4.8 m gravel road with a dirt shoulder, five strokes: shoulder, edge, surface, ruts, crown (`0440_17g_v99-realistic-map-pass.js` `v99Flats`, `V149.roadW`) | 6 × too narrow; pieces drawn one by one overlap at joins |
+| Trenches | a flat stroke (spoil, cut, bottom) plus the `trench_lip` model | also flat (zig-zag line and sandbags) | depth is new work, no v214 code to port |
+| Dunes | `dune` prop meshes (`dune_long`, `dune_barchan`, `dune_low`) 1–2 per hex | none | the meshes read as objects on the map, not ground |
+
+## 2. Steps
+
+**S1 — One human scale.** One factor `human_scale` in `data/art/` (proposal 1.5, the size soldiers have now) used by
+every human figure: squads, gun crews, riders, the fallen, crews of open vehicles. Team weapons and vehicles get
+`unit_scale`; a crew must fit its gun and seats, so both use the same factor. A 6 m tank becomes 9 m, about 1.3 hexes,
+which the request allows. Formation slots and crew slots scale with it; banners and selection rings move with the sprite
+size. Check: every unit's sprite size on test32 and Faymonville at the closest and farthest zoom; nothing crosses more
+than one neighbouring hex except vehicles and heavy guns.
+
+**S2 — Crews in open-topped vehicles.** The 25 models above get crew seats (`riders` with seat positions and poses, as
+the R75 has): driver, commander, gunner or loader by the model's open positions, drawn at the human scale. Closed tanks
+get none (closed hatches). A crew member killed by a critical is removed from his seat.
+
+**S3 — Cover and building scale.** The objects men use follow the human scale, as v148 did: sandbags, walls, wire,
+hedges, fences, `trench_lip` and gun-pit parapets × 1.5 high (and as thick as the edge allows); buildings keep their hex
+footprint but doors, windows, floor heights and roofs grow to the human scale (one storey ≈ 4.5 m on the map), so a
+storey still fits a man. Trees stay as they are (already larger than life).
+
+**S4 — Slopes instead of cliffs.** Port v137: a height field on a half-hex lattice, blurred so a one-level step becomes a
+slope about one hex wide; the ground image painted on that surface with hillshade from the slope; units, props, lines,
+roads and borders placed on the surface height. Cliff faces are removed. Rules keep the integer elevation. Hill 209
+(1-1-3) and the 1-1-1 knoll are the test maps.
+
+**S5 — Softer hex borders.** Side-by-side renders of the same map in v214 and now, then: the grid overlay (now always on at 10 %,
+`render.js` `GRID`) shown only while an order is being chosen, border warp and sample spread tuned to v214's look, per-hex props moved off
+the hex outline, patches and decals across borders. Done when a screenshot without the grid shows no hex outline.
+
+**S6 — Roads.** Width ≈ 1.1 × radius (≈ 4.5 m) for roads, ≈ 0.8 (≈ 3.2 m) for tracks, in `terrain.json`; drawn as v214
+did in layers — shoulder, edge, gravel surface, two wheel ruts, a pale crown — each layer one continuous path per network
+(round joins), so pieces no longer overlap or double their alpha where hexes meet; generated grain (no CC0 textures, per
+the user's rule). Paved white roads in Italy, sand-track look in the desert.
+
+**S7 — Trenches with depth.** A trench becomes a cut in the ground: in the ground image a dark floor, the wall facing the
+light lit and the other in shadow, a spoil berm on the enemy side; zig-zag traverses every few metres; the `trench_lip`
+sandbags on the parapet at the human scale. Men in a trench hex are drawn sunk to the waist (their lower body clipped
+by the cut). Gun pits the same way, round.
+
+**S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
+after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.
+
+## 3. Order and size
+
+S1 → S2 → S3 (one scale change, shown together on one sheet), then S4, S5, S6, S7, S8. S4 (slopes) is the biggest; S5 is
+partly a tuning pass after S4. Every step: `npm run check`, `npm test`, a before / after sheet, the user's approval, then
+commit.
+
+## 4. Decisions for the user
+
+1. The human scale: 1.5, the soldiers' current size (user 2026-12-20).
+2. Vehicles and guns at the same scale as men (crews fit; tanks ≈ 1.3 hexes long) — the plan's choice, used for S1
+   (user: "start S1", 2026-12-20) — or smaller (≈ 1.15, crews would not fit open seats).
+3. Dunes: remove the meshes completely, or keep a few outside the play area.
