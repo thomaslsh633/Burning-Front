@@ -6,7 +6,7 @@
 // middle so what stands before it stays on the footprint. Roofs are laid in ~1.3 m tiles so a hit opens a hole in them
 // (structures.js damage stages); every block is registered for those stages.
 import { Mesh } from './bake.js';
-import { obox, cylZ, beam, propMesh } from './props.js';
+import { obox, cylZ, beam, propMesh, blob, lampPost as lamp, flowerPot } from './props.js';
 import { inFootprint, rowsOf, RECT, ARCH, DISC, decal, chBox } from './structure-parts.js';
 
 const D = 1.95, ROW = 6.062;   // a block's half depth across its row (two hexes meet over a 4.04 m edge); rows of hexes 6.06 m apart
@@ -97,13 +97,10 @@ function quoins(M, b, z1, m) {
     M.box(sx > 0 ? b.x1 - lx : b.x0 - .06, sx > 0 ? b.x1 + .06 : b.x0 + lx, sy > 0 ? b.y1 - ly : b.y0 - .06, sy > 0 ? b.y1 + .06 : b.y0 + ly, z, Math.min(z + .5, z1), m);
   }
 }
-const blob = (M, x, y, z, r, m, seg = 8) => M.lathe('z', [x, y, z], [[0, 0], [0, r * .55], [r * .45, r], [r * 1.05, r * .85], [r * 1.45, r * .35], [r * 1.55, 0]], seg, m);
 /** Flower pots (terracotta, a shrub, red or violet blooms) and v214's iron-hooped barrels, each only where it stays on the footprint. */
 function pots(M, K, rnd, cells, list) {
   for (const [x, y, fl] of list) {
-    if (!inFootprint(cells, x, y, .1)) continue;
-    cylZ(M, x, y, 0, .42, .24, K.pot, 10); blob(M, x, y, .38, .3, K.leaf, 7);
-    if (fl) for (let k = 0; k < 3; k++) blob(M, x + (rnd() - .5) * .3, y + (rnd() - .5) * .3, .62, .1, fl === 1 ? K.bloomR : K.bloomV, 5);
+    if (inFootprint(cells, x, y, .1)) flowerPot(M, K, rnd, x, y, fl);
   }
 }
 function barrel(M, K, cells, x, y) {
@@ -111,7 +108,6 @@ function barrel(M, K, cells, x, y) {
   M.lathe('z', [x, y, 0], [[0, 0], [0, .27], [.45, .33], [.9, .27], [.9, 0]], 10, K.plank); cylZ(M, x, y, .2, .25, .3, K.iron, 10); cylZ(M, x, y, .66, .71, .3, K.iron, 10);
 }
 const shrubs = (M, K, rnd, cells, x0, x1, y, n) => { for (let k = 0; k < n; k++) { const x = x0 + rnd() * (x1 - x0), r = .5 + rnd() * .3; if (inFootprint(cells, x, y, .45)) blob(M, x, y, 0, r, rnd() < .5 ? K.leaf : K.leafL, 7); } };
-const lamp = (M, K, x, y, z = 0) => { cylZ(M, x, y, z, z + .45, .14, K.iron, 8); cylZ(M, x, y, z + .45, z + 3.2, .05, K.iron, 6); M.box(x - .17, x + .17, y - .17, y + .17, z + 3.2, z + 3.6, K.lampG); M.box(x - .22, x + .22, y - .22, y + .22, z + 3.6, z + 3.72, K.iron); };
 /** A balustrade from a to b on a terrace at z (v214's turned balusters every 0.36 m under a rail), a gap of half-width g around x = 0 of the run. */
 function balustrade(M, K, a, b, z, gap = 0, gx = 0) {
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(len / .36)), at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];

@@ -8,3 +8,4 @@ export { propsOf } from './props.js';
 export { linePieces } from './lines.js';
 export { structurePieces } from './structures.js';
 export { pointPieces } from './points.js';
+export { decorPieces } from './decor.js';

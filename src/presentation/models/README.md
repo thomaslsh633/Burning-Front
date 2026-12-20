@@ -46,7 +46,10 @@
   houses (mud-brick cube, whitewashed courtyard house with an oven and a palm, two-storey arcade house), the mosque (hall,
   dome, minaret, a yard on extra hexes), the tent HQ behind sandbags (aerial mast, map table under a fly), the supply depot
   in dry-stone sangars (gateway left open at the front), the vehicle park under camouflage nets (hoist, tyres, watchtower)
-  and v214's stone arch bridge (`0640`; `bridge_wadi`, `bridge`) whose abutments reach the banks. Faction buildings
+  and v214's stone arch bridge (`0640`; `bridge_wadi`, `bridge`) whose abutments reach the banks; a Bailey bridge
+  (`bailey`, T8: olive truss panels either side of a plank roadway on transoms, rakers, timber bankseats, ramps; its chords
+  by half panel so a blast takes a panel out); v214's jetty (`jetty`, map decor: a deck on posts from its hex out over the
+  next, a landing, two rowboats). Faction buildings
   (`bases.js`, T6 batch 2): v214's Wehrmacht and US bases (`0590`: `de_hq`, `de_barracks`, `de_motor_pool`, `de_air_coy`,
   `de_tank_depot`, `us_hq`, `us_barracks`, `us_support_center`, `us_motor_pool`, `us_tank_depot`; support centres share
   the barracks) built in v214's frame and scaled uniformly (never above 1) to fit the footprint, plus new British ones
@@ -58,7 +61,8 @@
   `church` (nave, apse, bell tower); each fits its hexes with v214's heights (`blocksOf`: a 3.9 m deep block along each row,
   the up to 10 m deep band two offset rows share; the main house on the biggest, wings on the rest), doors on a hex's
   middle, roofs as tiled height fields (gable or hipped) so a hit opens a hole; the look's colour is the roof (terracotta,
-  slate). Shared parts and
+  slate). v214's lamp post and flower pot (`lampPost`, `flowerPot` in props.js) serve the houses and the `lamp` / `pots`
+  props alike. Shared parts and
   the palette (`structure-parts.js`): footprint maths, v214's bags / net / tent / tower / crate / drum / tyre, markings
   (Balkenkreuz, US star, banner), extrusions. Every model has v214's
   stages (`0710`): `damaged` (a roof hole into a dark room, breach, charred beams, rubble; tents and nets torn and

@@ -3,7 +3,7 @@
 // footprint's hex centres (`cells`, model frame) and builds to fit them: rows of hexes along x take one block, a lone hex
 // a block inside its flats. Here: the North African set — flat-roofed mud-brick and whitewashed houses, a colonial town
 // house, a small mosque, a command post of tents behind sandbags, a sangar-walled depot, a vehicle park under nets — v214's
-// stone arch bridge (0640) and its one-arch wadi cut, and v214's damage stages for every model (0710: a hole in the roof,
+// stone arch bridge (0640) and its one-arch wadi cut, a Bailey bridge, v214's jetty (0640, map decor), and v214's damage stages for every model (0710: a hole in the roof,
 // a breach in the front wall and rubble, then wall stumps, rubble heaps and charred beams). The faction base buildings
 // are in bases.js, the capture point masts in masts.js, the Italy and Ardennes houses and the church in houses.js, the
 // shared helpers and palette in structure-parts.js.
@@ -170,7 +170,58 @@ const DESERT = {
 export const STRUCTURES = {
   ...DESERT, ...BASES, ...MASTS, ...HOUSES,
   uk_vehicle_park(M, K, B, rnd, cells) { DESERT.vehicle_park(M, euro(K), B, rnd, cells); },   // the desert park under olive canvas and green nets
+  bailey(M, K, B, rnd, cells) { baileyBridge(M, K, B, cells); },
+  jetty(M, K) { jetty(M, K); },
 };
+
+/** v214's jetty (0640), map decor: a plank deck on posts from its hex out over the water hex beside it (+x, cells [[0, 0], [7, 0]]), a landing to one side, two rowboats moored along it. */
+function jetty(M, K) {
+  const deck = .48;
+  for (let x = .6; x < 9.95; x += .5) M.box(x, x + .46, -1, 1, deck - .13, deck, K.plank);
+  M.box(8.1, 9.96, 1, 2.5, deck - .13, deck, K.plank);   // the landing
+  for (const x of [.9, 3.2, 5.5, 7.8, 9.75]) for (const y of [-.92, .92]) cylZ(M, x, y, -.35, deck + .22, .12, K.plankD, 7);   // posts, their tops mooring bollards
+  for (const x of [8.4, 9.75]) cylZ(M, x, 2.35, -.35, deck - .13, .1, K.plankD, 7);
+  const boat = (x, y, a, hull) => { const c = Math.cos(a), s = Math.sin(a), q = (u, v, z) => [x + u * c - v * s, y + u * s + v * c, z];
+    M.hex8([q(-1.6, -.45, -.1), q(1.6, -.25, -.1), q(1.6, .25, -.1), q(-1.6, .45, -.1), q(-2.0, -.75, .45), q(2.1, -.1, .5), q(2.1, .1, .5), q(-2.0, .75, .45)], hull);
+    M.hex8([q(-1.7, -.6, .2), q(1.7, -.12, .2), q(1.7, .12, .2), q(-1.7, .6, .2), q(-1.75, -.62, .46), q(1.8, -.12, .48), q(1.8, .12, .48), q(-1.75, .62, .46)], K.boatIn); };
+  boat(7.2, -1.95, .05, K.boatR); boat(5.9, 1.95, -.04, K.boatB);
+}
+
+/**
+ * An engineers' Bailey bridge (new, the Allied prefabricated span): olive steel truss panels (3 m, X-less: end posts, a
+ * middle post, a V of diagonals) either side of a plank roadway on steel transoms and stringers, rakers outboard, the
+ * truss ends on timber bankseats, plank ramps down to the banks. B as the stone bridge's, with its own colours for the
+ * damage stages.
+ */
+function baileyBridge(M, K, B, cells) {
+  const xs = cells.map(c => c[0]), L2 = (Math.max(...xs) - Math.min(...xs) + 2 * AP + 1) / 2, top = .9, W = 2.15, H = 1.5, ramp = 1.5, flat = L2 - ramp, T2 = flat + .2, zb = top - .55, zt = top + H;
+  const zTop = x => (Math.abs(x) <= flat ? top : .12 + ((top - .12) * (L2 - Math.abs(x))) / ramp), dx = .4;
+  for (let x = -L2; x < L2 - 1e-6; x += dx) {
+    const xm = x + dx / 2, z = zTop(xm);
+    M.box(x, x + dx - .04, -1.65, 1.65, z - .1, z, K.plank);   // chesses
+    if (Math.abs(xm) > T2 - .2) M.box(x, x + dx, -1.65, 1.65, -.05, z - .1, K.plankD);   // packing under the ramps, on the banks
+  }
+  for (const s of [-1, 1]) M.box(-flat, flat, s * 1.65 - .1, s * 1.65 + .1, top, top + .14, K.woodD);   // ribands
+  const n = Math.max(1, Math.round((2 * T2) / 3.05)), P = (2 * T2) / n;
+  for (let i = 0; i <= 2 * n; i++) {
+    const x = -T2 + (i * P) / 2;
+    M.box(x - .1, x + .1, -W - .55, W + .55, zb + .16, top - .1, K.steel);   // transoms on the bottom chords
+    for (const s of [-1, 1]) beam(M, [x, s * (W + .5), zb + .3], [x, s * (W + .07), top + .8], .045, K.olive);   // rakers
+  }
+  for (const y of [-1.2, -.4, .4, 1.2]) M.box(-T2, T2, y - .07, y + .07, top - .25, top - .1, K.steel);   // stringers
+  for (const s of [-1, 1]) {
+    const y = s * W, y0 = y - .07, y1 = y + .07;
+    for (let i = 0; i < 2 * n; i++) { const xa = -T2 + (i * P) / 2; M.box(xa, xa + P / 2, y0, y1, zb, zb + .16, K.olive); M.box(xa, xa + P / 2, y0, y1, zt - .16, zt, K.olive); }   // chords, by half panel: a blast takes a panel out
+    for (let i = 0; i <= n; i++) { const x = -T2 + i * P; M.box(x - .08, x + .08, y0, y1, zb, zt, K.olive); }   // end posts
+    for (let i = 0; i < n; i++) {
+      const xa = -T2 + i * P, xm = xa + P / 2;
+      M.box(xm - .05, xm + .05, y0, y1, zb, zt, K.olive);
+      for (const xe of [xa, xa + P]) beam(M, [xe, y, zt - .12], [xm, y, zb + .12], .05, K.olive);
+    }
+  }
+  for (const e of [-1, 1]) M.box(e * T2 - .5, e * T2 + .5, -W - .6, W + .6, -.05, zb, K.plankD);   // bankseats
+  B.push({ kind: 'bridge', L2, W, top, total: 2 * T2, centres: [-T2 / 2, T2 / 2], span: T2, pier: K.plankD, pierD: K.woodD, debris: K.olive, debrisD: K.steel });
+}
 
 /** v214's stone arch bridge (0640) along x over the footprint and half a metre into the banks; arches: n, 0 = by length. */
 function stoneBridge(M, K, B, cells, arches) {
@@ -222,7 +273,7 @@ function damaged(M, K, B, rnd, cells) {
     for (let k = 0; k < 3; k++) M.hex8([[b.x0 + .3 + k, b.y0 + .2, 0], [b.x0 + 1.4 + k, b.y0 + .3, 0], [b.x0 + 1.2 + k, b.y1 - .4, .02], [b.x0 + .2 + k, b.y1 - .3, .02], [b.x0 + .3 + k, b.y0 + .2, .1], [b.x0 + 1.4 + k, b.y0 + .3, .12], [b.x0 + 1.2 + k, b.y1 - .4, .3 + rnd() * .4], [b.x0 + .2 + k, b.y1 - .3, .25]], k % 2 ? K.canvasD : K.char);   // slumped, scorched canvas
   } else if (br) {
     hole([br.centres[0], -br.W], 1.6, br.top - .2);   // a parapet run blown off
-    for (let k = 0; k < 6; k++) obox(M, br.centres[0] + (rnd() - .5) * 2.4, -br.W + .7 + rnd() * .8, br.top - .14, rnd() * 3, .14 + rnd() * .16, .12, .12 + rnd() * .1, .03, K.stoneL);
+    for (let k = 0; k < 6; k++) obox(M, br.centres[0] + (rnd() - .5) * 2.4, -br.W + .7 + rnd() * .8, br.top - .14, rnd() * 3, .14 + rnd() * .16, .12, .12 + rnd() * .1, .03, br.debris ?? K.stoneL);
   }
   const [sx, sy] = cells[(rnd() * cells.length) | 0];
   decal(M, [sx + (rnd() - .5) * 1.6, sy - 1.5 + (rnd() - .5), .02], [0, 0, 1], [1, 0, 0], BREACH, 1.4, 1.2, K.char, .01);   // scorched ground, in one of its hexes
@@ -266,8 +317,8 @@ function ruin(M, K, B, rnd, cells) {
       const h = Math.hypot(b.x, b.y), [dx, dy] = h > .5 ? [-b.x / h, -b.y / h] : [0, 1];   // it falls toward the footprint's middle
       for (let k = -1; k <= 1; k++) beam(M, [b.x - dy * k * .9, b.y + dx * k * .9, .1], [b.x + dx * 2.6 - dy * k * .6, b.y + dy * 2.6 + dx * k * .6, .15], .08, K.char);
     } else if (b.kind === 'bridge') {   // the abutments stand; the spans lie broken in the riverbed
-      for (const e of [-1, 1]) { const x0 = e * b.total / 2; M.box(Math.min(x0, e * b.L2), Math.max(x0, e * b.L2), -b.W, b.W, -.05, .5, K.stone); M.box(x0 - .6 * e - .3, x0 - .6 * e + .3, -b.W, b.W, -.05, b.top * .8, K.stoneD); }
-      for (let k = 0; k < 9; k++) obox(M, (rnd() - .5) * b.total * .9, (rnd() - .5) * b.W * 1.6, -.3, rnd() * 3, .5 + rnd() * .7, .4 + rnd() * .5, .3 + rnd() * .5, .06, rnd() < .5 ? K.stone : K.stoneD);
+      for (const e of [-1, 1]) { const x0 = e * b.total / 2; M.box(Math.min(x0, e * b.L2), Math.max(x0, e * b.L2), -b.W, b.W, -.05, .5, b.pier ?? K.stone); M.box(x0 - .6 * e - .3, x0 - .6 * e + .3, -b.W, b.W, -.05, b.top * .8, b.pierD ?? K.stoneD); }
+      for (let k = 0; k < 9; k++) obox(M, (rnd() - .5) * b.total * .9, (rnd() - .5) * b.W * 1.6, -.3, rnd() * 3, .5 + rnd() * .7, .4 + rnd() * .5, .3 + rnd() * .5, .06, rnd() < .5 ? b.debris ?? K.stone : b.debrisD ?? K.stoneD);
     }
   }
   if (B.some(b => b.kind === 'bags')) for (const [a, c] of outerEdges(cells, .45)) for (let k = 0; k < 3; k++) { const u = rnd(); obox(M, a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, -.02, rnd() * 3, .31, .18, .24, .07, K.bag); }

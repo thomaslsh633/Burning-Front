@@ -26,7 +26,7 @@
         "bush": { "class": "prop", "colour": "#7D7A55", "models": ["camel_thorn", "saltbush"], "per_hex": [2, 5], "note": "low desert scrub", "source": "new" },
         "dune": { "class": "prop", "colour": "#B39A72", "models": ["dune_long", "dune_barchan", "dune_low"], "per_hex": [1, 2], "note": "dune crests", "source": "new" },
         "scree": { "class": "prop", "colour": "#8A7A64", "models": ["scree_stones"], "per_hex": [4, 8], "note": "loose limestone on escarpment slopes", "source": "v214 0770:boulder (small, repainted)" },
-        "olive_grove": { "class": "prop", "colour": "#6F6E4A", "models": ["olive"], "per_hex": [3, 5], "note": "Tunisian olive grove in rows", "source": "v214 0710:orchard (repainted as olive)" },
+        "olive_grove": { "class": "prop", "colour": "#6F6E4A", "models": ["olive"], "rows": [5.2, 6.0], "note": "Tunisian olive grove in rows, unbroken from hex to hex", "source": "v214 0710:orchard (repainted as olive)" },
         "vineyard": { "class": "none", "note": "no vineyards on the desert maps" },
         "rubble": { "class": "prop", "colour": "#8F8370", "models": ["rubble_stone"], "per_hex": [2, 4], "note": "stone rubble", "source": "new" },
         "forest_light": { "class": "prop", "colour": "#6A6A45", "surface": "forest", "models": ["palm", "acacia"], "per_hex": [2, 2], "note": "palm grove, sparse", "source": "new" },
@@ -56,6 +56,9 @@
         "vp": { "class": "point", "colour": "#9C9488", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#8A7A60", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
       },
+      "decor": {
+        "jetty": { "class": "structure", "colour": "#80684C", "models": ["jetty"], "note": "plank jetty on posts with rowboats, from a shore hex out over the water", "source": "v214 0640:jetty" }
+      },
       "effects": { "ground": "dust", "by_ground": { "shallow_water": "water", "deep_water": "water" }, "earth": "#8A6C48", "dust": "#E2D5BA", "note": "sand bursts and pale dust; water splashes on the river" }
     },
     "italy": {
@@ -82,7 +85,7 @@
         "bush": { "class": "prop", "colour": "#5E6B45", "models": ["broom", "tuft"], "per_hex": [2, 5], "note": "broom and maquis, grass tufts", "source": "v214 0780:tuft" },
         "dune": { "class": "none", "note": "no dunes in Italy" },
         "scree": { "class": "prop", "colour": "#807A70", "models": ["scree_stones"], "per_hex": [4, 8], "note": "grey limestone scree on mountain slopes", "source": "v214 0770:boulder (small, repainted)" },
-        "olive_grove": { "class": "prop", "colour": "#6A6E48", "models": ["olive"], "per_hex": [3, 5], "note": "olive trees in rows", "source": "v214 0710:orchard (repainted as olive)" },
+        "olive_grove": { "class": "prop", "colour": "#6A6E48", "models": ["olive"], "rows": [4.6, 5.4], "turn": 30, "note": "olive trees in rows, unbroken from hex to hex", "source": "v214 0710:orchard (repainted as olive)" },
         "vineyard": { "class": "prop", "colour": "#7C7A50", "surface": "vine_rows", "models": ["vineyard"], "per_hex": [1, 1], "turn": 330, "note": "vine rows on wires", "source": "v214 0710:vineyard" },
         "rubble": { "class": "prop", "colour": "#A49E93", "models": ["rubble_brick"], "per_hex": [2, 4], "note": "brick and roof-tile rubble", "source": "new" },
         "forest_light": { "class": "prop", "colour": "#5E6B45", "surface": "forest", "models": ["cypress", "tree", "orchard"], "per_hex": [2, 2], "note": "olive and cypress", "source": "v214 0710:cypress,tree,orchard" },
@@ -99,7 +102,7 @@
         "low_wall": { "class": "line", "colour": "#A49E93", "models": ["low_wall", "gatepost"], "note": "low dry-stone wall, gate pillars at gaps", "source": "v214 0710:low_wall; 0820:gatepost" },
         "balustrade": { "class": "line", "colour": "#B0A99C", "models": ["balustrade"], "note": "villa balustrade", "source": "v214 0710:balustrade" },
         "rubble_wall": { "class": "line", "colour": "#A49E93", "models": ["wall_rubble"], "note": "broken wall (the wall's ruined state)", "source": "new" },
-        "bridge": { "class": "structure", "colour": "#A49E93", "models": ["bridge"], "note": "three-arch stone bridge", "source": "v214 0640:bridge" },
+        "bridge": { "class": "structure", "colour": "#A49E93", "models": ["bridge", "bailey"], "note": "three-arch stone bridge or an engineers' Bailey bridge, by the bridge's id", "source": "v214 0640:bridge; Bailey new" },
         "house_small": { "class": "structure", "colour": "#A8664A", "models": ["cottage", "shed"], "note": "plastered cottage, plank shed (the colour is the roof)", "source": "v214 0710:cottage,shed" },
         "house": { "class": "structure", "colour": "#A8664A", "models": ["farm", "farm2", "barn", "mill", "boathouse"], "note": "farmhouses, open barn, stone mill, boathouse (the colour is the roof)", "source": "v214 0710:farm,farm2,barn,mill,boathouse" },
         "house_large": { "class": "structure", "colour": "#A8664A", "models": ["town", "villa"], "note": "two-storey town house, villa on its terrace (the colour is the roof)", "source": "v214 0710:town,villa" },
@@ -111,6 +114,15 @@
       "points": {
         "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
+      },
+      "decor": {
+        "jetty": { "class": "structure", "colour": "#80684C", "models": ["jetty"], "note": "plank jetty on posts with rowboats, from a shore hex out over the water", "source": "v214 0640:jetty" },
+        "lamp": { "class": "prop", "colour": "#3C3E40", "models": ["lamp"], "note": "iron lamp post", "source": "v214 0710:lamp" },
+        "pots": { "class": "prop", "colour": "#AA6240", "models": ["pots"], "note": "terracotta flower pots by a door", "source": "v214 0710:pots" },
+        "cart": { "class": "prop", "colour": "#6E6656", "models": ["cart"], "note": "farm cart", "source": "v214 0710:cart" },
+        "pile": { "class": "prop", "colour": "#6E6656", "models": ["pile"], "note": "crates, drums and a hay bale", "source": "v214 0710:pile" },
+        "cypress": { "class": "prop", "colour": "#5E6B45", "models": ["cypress", "cypress2"], "note": "a garden cypress, one or a pair", "source": "v214 0710:cypress,cypress2" },
+        "tree": { "class": "prop", "colour": "#5E6B45", "models": ["tree"], "note": "a yard tree", "source": "v214 0710:tree" }
       },
       "effects": { "ground": "dust", "by_ground": { "shallow_water": "water", "deep_water": "water", "marsh": "water", "mud": "mud" }, "earth": "#5E4C38", "dust": "#C9BEA6", "note": "dark earth thrown up, dry summer dust" }
     },
@@ -156,7 +168,7 @@
         "low_wall": { "class": "line", "colour": "#8E8A84", "models": ["low_wall", "gatepost"], "snow": 0.5, "note": "low dry-stone wall, gate pillars at gaps", "source": "v214 0710:low_wall; 0820:gatepost" },
         "balustrade": { "class": "line", "colour": "#9E9A94", "models": ["balustrade"], "snow": 0.5, "note": "manor balustrade", "source": "v214 0710:balustrade" },
         "rubble_wall": { "class": "line", "colour": "#8E8A84", "models": ["wall_rubble"], "snow": 0.5, "note": "broken wall (the wall's ruined state)", "source": "new" },
-        "bridge": { "class": "structure", "colour": "#8E8A84", "models": ["bridge"], "note": "stone bridge", "source": "v214 0640:bridge" },
+        "bridge": { "class": "structure", "colour": "#8E8A84", "models": ["bridge", "bailey"], "snow": 0.6, "note": "stone bridge or an engineers' Bailey bridge, by the bridge's id", "source": "v214 0640:bridge; Bailey new" },
         "house_small": { "class": "structure", "colour": "#6E6A68", "models": ["cottage", "shed"], "snow": 0.6, "note": "slate-roofed cottage, shed", "source": "v214 0710:cottage,shed" },
         "house": { "class": "structure", "colour": "#6E6A68", "models": ["farm", "farm2", "barn"], "snow": 0.6, "note": "Ardennes farmhouses and barns", "source": "v214 0710:farm,farm2,barn" },
         "house_large": { "class": "structure", "colour": "#6E6A68", "models": ["town"], "snow": 0.6, "note": "town house", "source": "v214 0710:town" },
@@ -168,6 +180,9 @@
       "points": {
         "vp": { "class": "point", "colour": "#8C8A84", "models": ["mast_vp"], "snow": 0.6, "note": "steel lattice radio mast in a sandbag ring, hedgehogs", "source": "v214 0800:vp" },
         "resource": { "class": "point", "colour": "#7A6A52", "models": ["mast_res"], "snow": 0.6, "note": "wooden pole leaning on a stone cairn, guy ropes", "source": "v214 0800:res" }
+      },
+      "decor": {
+        "jetty": { "class": "structure", "colour": "#80684C", "models": ["jetty"], "snow": 0.6, "note": "plank jetty on posts with rowboats, from a shore hex out over the water", "source": "v214 0640:jetty" }
       },
       "effects": { "ground": "snow", "by_ground": { "shallow_water": "water", "deep_water": "water", "mud": "mud", "road": "mud", "cobblestone": "dust" }, "earth": "#4A4036", "dust": "#C9C5BC", "note": "snow sprays over a dark earth core; slush on the roads" }
     }

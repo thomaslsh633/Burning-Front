@@ -3,7 +3,7 @@
 // tap still go to the hex centre. The meshes are presentation/models' (props.js).
 import { hash01 } from './decals.js';
 
-const ROOT3 = Math.sqrt(3);
+const ROOT3 = Math.sqrt(3), R_M = 7 / ROOT3;   // a hex radius in metres
 
 /**
  * The props of hex h, in hex radii (world): `look.per_hex` [min, max] instances of `look.models`, one in the middle
@@ -12,6 +12,7 @@ const ROOT3 = Math.sqrt(3);
  *   serve every camera 60° apart), variant (0–2) }]
  */
 export function propsOf(h, look, seed) {
+  if (look?.models && look.rows) return grove(h, look, seed);
   if (!look?.models || !look.per_hex) return [];
   const { c, r } = h, x0 = ROOT3 * (c + (r & 1) / 2), y0 = 1.5 * r, out = [], H = salt => hash01(c, r, salt, seed);
   const put = (u, v, salt) => out.push({ model: look.models[Math.floor(H(salt) * look.models.length)], u: x0 + u, v: y0 + v, turn: look.turn ?? 60 * Math.floor(H(salt + 1) * 6), variant: Math.floor(H(salt + 2) * 3) });
@@ -23,3 +24,23 @@ export function propsOf(h, look, seed) {
   }
   return out;
 }
+
+/**
+ * An orchard or grove (T8): its trees on one lattice across the whole map, `look.rows` [along, across] metres apart, the
+ * rows at `look.turn`° and every other row shifted half a step (quincunx planting), each tree nudged by its own seed and
+ * placed in the hex its spot falls in, so rows run on unbroken from hex to hex. Same output as propsOf; trees turn by a
+ * seeded multiple of 60°.
+ */
+function grove(h, look, seed) {
+  const { c, r } = h, x0 = ROOT3 * (c + (r & 1) / 2), y0 = 1.5 * r, [a, b] = look.rows.map(m => m / R_M), t = ((look.turn ?? 0) * Math.PI) / 180;
+  const ca = Math.cos(t), sa = Math.sin(t), pa = x0 * ca + y0 * sa, pb = -x0 * sa + y0 * ca, out = [];
+  // inside this hex (pointy-top, radius 1): within the three flat pairs, half-open so a spot on a shared edge goes to one hex
+  const inHex = (du, dv) => [[1, 0], [0.5, ROOT3 / 2], [-0.5, ROOT3 / 2]].every(([nx, ny]) => { const d = du * nx + dv * ny; return d >= -ROOT3 / 2 && d < ROOT3 / 2; });
+  for (let j = Math.floor((pb - 1) / b); j <= Math.ceil((pb + 1) / b); j++) for (let i = Math.floor((pa - 1) / a) - 1; i <= Math.ceil((pa + 1) / a); i++) {
+    const H = salt => hash01(i, j, salt, seed), A = (i + (j & 1) / 2 + (H(1) - 0.5) * 0.12) * a, B = (j + (H(2) - 0.5) * 0.08) * b;
+    const u = A * ca - B * sa, v = A * sa + B * ca;
+    if (inHex(u - x0, v - y0)) out.push({ model: look.models[Math.floor(H(3) * look.models.length)], u, v, turn: 60 * Math.floor(H(4) * 6), variant: Math.floor(H(5) * 3) });
+  }
+  return out;
+}
+

@@ -29,7 +29,7 @@ test('every theatre covers every rules terrain id with a class that fits its gro
         assert.ok(look.class === 'none' || classes.includes(look.class), `${theatre}.${id}: ${look.class} in ${group}`);
         if (look.class === 'feature') assert.ok(look.width, `${theatre}.${id}: a feature needs a width`);
         if (['prop', 'line', 'structure'].includes(look.class)) assert.ok(look.models || look.by_faction, `${theatre}.${id}: no model`);
-        if (look.class === 'prop') assert.ok(look.per_hex && look.per_hex[0] <= look.per_hex[1], `${theatre}.${id}: per_hex`);
+        if (look.class === 'prop') assert.ok(look.rows || look.per_hex && look.per_hex[0] <= look.per_hex[1], `${theatre}.${id}: per_hex or rows`);
         if (look.class !== 'none') assert.ok(look.colour && look.source, `${theatre}.${id}: colour and source`);
       }
   }

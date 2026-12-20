@@ -110,6 +110,17 @@
         "required": ["team", "sbps", "hex"]
       }
     },
+    "decor": {
+      "type": "array",
+      "description": "set dressing no rule reads (T8): the theatre's decor look by kind (data/art/terrain.json `decor`) on a hex, at an offset in metres east and south of its centre, turned toward a neighbour hex (to: a jetty runs out over it) or by angle (degrees clockwise from east)",
+      "items": {
+        "type": "object",
+        "properties": { "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "hex": { "$ref": "#/$defs/HexKey" }, "to": { "$ref": "#/$defs/HexKey" },
+          "at": { "type": "array", "items": { "type": "number", "minimum": -3.5, "maximum": 3.5 }, "minItems": 2, "maxItems": 2 }, "angle": { "type": "integer", "minimum": 0, "maximum": 359 } },
+        "additionalProperties": false,
+        "required": ["kind", "hex"]
+      }
+    },
     "mines": { "type": "array", "items": { "type": "object", "properties": { "team": { "$ref": "#/$defs/Team" }, "hex": { "$ref": "#/$defs/HexKey" } }, "additionalProperties": false, "required": ["team", "hex"] } }
   },
   "additionalProperties": false,

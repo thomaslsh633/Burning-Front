@@ -22,6 +22,7 @@ One folder per map: `data/maps/<id>/map.json` (schema `data/schema/map.schema.js
 | `deploy` | `{ team: { zone: [hexes] \| { rows: [a, b] }, rally } }` | deployment zone and retreat point |
 | `placements` | `[{ team, sbps, hex, facing?, stance? }]` | units at match start |
 | `mines` | `[{ team, hex }]` | |
+| `decor` | `[{ kind, hex, to?, at?: [east, south], angle? }]` | set dressing no rule reads: the theatre's `decor` look by kind (`data/art/terrain.json`: jetty, lamp, pots, cart, pile, cypress, tree); `to` a neighbour hex it runs out over (a jetty), `at` metres from the hex centre, `angle` degrees clockwise from east |
 
 Check a map or mission by eye with `node tools/maps/preview.js <map or mission id>` (after `npm run build:data`):
 it writes `reports/maps/<id>.svg` (terrain, lines on their edges, structures, tier sites, points, deployment, units;

@@ -156,5 +156,7 @@ export function spal(M, colour) {
     leaf: m([58, 84, 52], { noise: 3, dirt: .2 }), leafD: m([40, 62, 42], { noise: 3, dirt: .2 }), leafL: m([92, 118, 64], { noise: 3, dirt: .2 }),
     pot: m([170, 98, 64], { noise: 1.2 }), bloomR: m([196, 52, 56], { noise: 1.4 }), bloomV: m([150, 112, 190], { noise: 1.4 }), hay: m([196, 170, 104], { noise: 2.6 }),
     iron: M.mat([40, 42, 44], { spec: .3, noise: .4 }), lampG: M.mat([236, 214, 150], { spec: .6, noise: 0, dirt: 0 }),
+    // v214 0640 jetty rowboats
+    boatR: M.mat([150, 70, 50], { spec: .05 }), boatB: M.mat([70, 110, 140], { spec: .05 }), boatIn: m([150, 132, 100]),
   };
 }

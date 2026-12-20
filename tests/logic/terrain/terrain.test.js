@@ -199,6 +199,17 @@ test("compile: a twin point (the middle of an even-sized map) takes both centres
   assert.deepEqual(map.points[0].zone, ['1,1', '2,2']);
 });
 
+test('compile: decor passes through for the renderer; one off the map or turned toward a hex not beside it is an error', () => {
+  const decor = [{ kind: 'jetty', hex: '1,1', to: '1,2' }, { kind: 'lamp', hex: '2,1', at: [1.5, -2] }];
+  const { map, errors } = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, decor }, rules);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(map.decor, decor);
+  assert.equal(terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 } }, rules).map.decor, undefined, 'none: no field');
+  const bad = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, decor: [{ kind: 'jetty', hex: '9,9' }, { kind: 'jetty', hex: '1,1', to: '3,3' }] }, rules);
+  assert.deepEqual(bad.map.decor, undefined);
+  assert.deepEqual(bad.errors, ['decor jetty at 9,9: outside the map', 'decor jetty at 1,1: 3,3 is not beside it']);
+});
+
 test('compile: the map keeps its kind (balanced / historical) for the loader and the menus', () => {
   assert.equal(terrain.compileMap({ meta: { id: 'm', kind: 'historical', cols: 4, rows: 4 } }, rules).map.kind, 'historical');
 });

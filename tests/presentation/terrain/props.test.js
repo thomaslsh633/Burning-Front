@@ -9,7 +9,7 @@ const ROOT3 = Math.sqrt(3), hexes = Array.from({ length: 60 }, (_, i) => ({ c: i
 
 test('prop placement: per_hex instances of the look\'s models, near the hex, turned by 60° (or the look\'s turn), variant 0–2', () => {
   for (const [theatre, th] of Object.entries(art.theatres)) for (const [id, look] of Object.entries(th.looks)) {
-    if (look.class !== 'prop') continue;
+    if (look.class !== 'prop' || look.rows) continue;   // a grove: next test
     for (const h of hexes) {
       const ps = propsOf(h, look, 7), x0 = ROOT3 * (h.c + (h.r & 1) / 2), y0 = 1.5 * h.r;
       assert.ok(ps.length >= look.per_hex[0] && ps.length <= look.per_hex[1], `${theatre} ${id}: ${ps.length} props`);
@@ -20,6 +20,24 @@ test('prop placement: per_hex instances of the look\'s models, near the hex, tur
       }
     }
   }
+});
+
+test('a grove (look.rows): one lattice across the map, every tree in exactly the hex its spot falls in, rows unbroken', () => {
+  const look = art.theatres.italy.looks.olive_grove, R_M = 7 / ROOT3, all = hexes.flatMap(h => propsOf(h, look, 7).map(p => ({ ...p, h })));
+  const n = all.length / hexes.length, density = (2.598 * R_M * R_M) / (look.rows[0] * look.rows[1]);
+  assert.ok(Math.abs(n - density) < 0.25, `${n.toFixed(2)} trees a hex, the spacing gives ${density.toFixed(2)}`);
+  for (const p of all) {
+    const x0 = ROOT3 * (p.h.c + (p.h.r & 1) / 2), y0 = 1.5 * p.h.r;
+    assert.ok(Math.hypot(p.u - x0, p.v - y0) <= 1.0001, 'inside its hex');
+    assert.ok(look.models.includes(p.model) && p.turn % 60 === 0 && [0, 1, 2].includes(p.variant));
+  }
+  // no tree twice: neighbouring hexes never share a spot, and two trees stand at least most of a step apart
+  const near = (a, b) => Math.hypot(a.u - b.u, a.v - b.v) * R_M;
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) assert.ok(near(all[i], all[j]) > look.rows[0] * 0.6, 'spaced');
+  // along the rows (turn 30°) the trees line up: each one's offset across its row is near a multiple of the row gap
+  const t = (look.turn * Math.PI) / 180;
+  for (const p of all) { const across = (-p.u * Math.sin(t) + p.v * Math.cos(t)) * R_M / look.rows[1]; assert.ok(Math.abs(across - Math.round(across)) <= 0.05, 'on a row'); }
+  assert.deepEqual(propsOf(hexes[5], look, 7), propsOf(hexes[5], look, 7), 'seeded');
 });
 
 test('prop placement is seeded: the same hex and map give the same props, another map others', () => {

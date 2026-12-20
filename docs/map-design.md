@@ -124,6 +124,7 @@ rules match what is drawn: the line is always between the two hex centres it sep
 | `sectors` | supply areas (SPEC §3) | `[{ id, hexes or polygon }]`; adjacency is derived | no |
 | `deploy` | deployment zones and rally points per side | `{ blue: { zone, rally }, red: { … } }` | no |
 | `placements` | pre-placed units, abandoned vehicles, mines | `[{ team, sbps, hex, facing, stance, state? }]` | becomes units |
+| `decor` | set dressing no rule reads: a jetty, lamp posts, flower pots, carts (T8) | `[{ kind, hex, to?, at?, angle? }]`; kind = a theatre `decor` look | no |
 | `meta` | id, size, theatre (`north_africa` / `italy`), lighting, i18n keys for name and briefing | object | no |
 
 Ground and cover rows stay readable and diff-friendly in git; 48 × 48 is 48 short lines per layer.

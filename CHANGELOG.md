@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Bailey bridges, jetties, olive groves and Faymonville dressed (2026-12-20)
+- Italian and Ardennes rivers can carry an engineers' Bailey bridge as well as the stone one: olive steel truss panels over a
+  plank roadway; a hit blows a panel out, a collapse drops the span into the river.
+- Maps can place set dressing that no rule reads: plank jetties with rowboats, lamp posts, flower pots, carts, crate piles,
+  cypresses and yard trees.
+- Olive groves stand in straight rows that run on unbroken from hex to hex.
+- Faymonville: v214's vine rows and orchard are back as vineyard and olive grove, the lake has a reedy marsh rim, the river
+  banks by the old bridge are scree, and v214's carts, piles, lamps, pots, cypresses and the jetty are placed again.
+
 ## rewrite — Italian village houses (2026-12-20)
 - Italian maps get real villages: plastered cottages and farmhouses under terracotta, a two-storey farmhouse with its outside
   stair, plank sheds and a boathouse, an open barn full of hay, a stone mill, a town house and a villa on a balustraded

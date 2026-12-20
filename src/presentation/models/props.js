@@ -189,6 +189,16 @@ const grassBlade = (M, base, dx, dy, h, lean, w, m, rgb) =>
   blade(M, [0, .35, .7, 1].map(t => [base[0] + dx * lean * h * t * t * 1.4, base[1] + dy * lean * h * t * t * 1.4, h * t * (1 - .25 * t * t)]), [w, w * .8, w * .5, w * .08], m, rgb);
 
 /** Builders: (M, P, rnd) where P holds the materials (P.main: the look's colour, P.mainD / P.mainL a shade darker / lighter). */
+/** A blob of foliage or bloom: a squat lathe of radius r on z. */
+export const blob = (M, x, y, z, r, m, seg = 8) => M.lathe('z', [x, y, z], [[0, 0], [0, r * .55], [r * .45, r], [r * 1.05, r * .85], [r * 1.45, r * .35], [r * 1.55, 0]], seg, m);
+/** v214's iron lamp post (0710): a 3.7 m post with a glass lantern. P: any palette with iron and lampG. */
+export const lampPost = (M, P, x, y, z = 0) => { cylZ(M, x, y, z, z + .45, .14, P.iron, 8); cylZ(M, x, y, z + .45, z + 3.2, .05, P.iron, 6); M.box(x - .17, x + .17, y - .17, y + .17, z + 3.2, z + 3.6, P.lampG); M.box(x - .22, x + .22, y - .22, y + .22, z + 3.6, z + 3.72, P.iron); };
+/** v214's flower pot (0710): terracotta, a shrub, red (fl 1) or violet (fl 2) blooms or none (0). P: any palette with pot, leaf, bloomR, bloomV. */
+export function flowerPot(M, P, rnd, x, y, fl) {
+  cylZ(M, x, y, 0, .42, .24, P.pot, 10); blob(M, x, y, .38, .3, P.leaf, 7);
+  if (fl) for (let k = 0; k < 3; k++) blob(M, x + (rnd() - .5) * .3, y + (rnd() - .5) * .3, .62, .1, fl === 1 ? P.bloomR : P.bloomV, 5);
+}
+
 export const PROPS = {
   // ---------- v214, unchanged ----------
   boulder(M, P, rnd) { for (let i = 0; i < 3; i++) { const r = .45 + rnd() * .5; M.lathe('z', [(rnd() - .5) * 1.2, (rnd() - .5) * 1, -r * .3], [[0, 0], [0, r * .9], [r * .9, r], [r * 1.4, r * .6], [r * 1.55, 0]], 5, rnd() < .5 ? P.main : P.mainD); } },
@@ -207,6 +217,9 @@ export const PROPS = {
     [-1, 1].forEach(sd => { const a = q(1.1, sd * .4), b = q(2.6, sd * .3); beam(M, [a[0], a[1], .7], [b[0], b[1], .45], .04, P.plankD); });
     obox(M, ...q(-.3, 0), .82, yaw + .1, .5, .4, .45, .04, P.hay); crate(M, ...q(.5, .1), .82, yaw - .2, .3, .3, .4, P);
   },
+  lamp(M, P) { lampPost(M, P, 0, 0); },
+  /** v214's three flower pots by a door (0710). */
+  pots(M, P, rnd) { for (const [x, y, fl] of [[0, 0, 1], [.7, .2, 2], [-.6, .3, 1]]) flowerPot(M, P, rnd, x, y, fl); },
   pile(M, P) {
     crate(M, 0, 0, 0, .1, .45, .45, .7, P); crate(M, .95, .1, 0, -.15, .45, .4, .6, P); crate(M, .4, .1, .7, .3, .4, .35, .55, P);
     drum(M, -.9, .5, P, false); drum(M, -.85, -.25, P, true); obox(M, 1.6, .9, 0, .4, .6, .55, .8, .06, P.hay);
@@ -336,6 +349,7 @@ export function palette(M, colour) {
     leaf: M.mat([58, 84, 52], { noise: 3.0, dirt: .2 }), leafD: M.mat([40, 62, 42], { noise: 3.0, dirt: .2 }), leafL: M.mat([92, 118, 64], { noise: 3.0, dirt: .2 }),
     roofD: M.mat([128, 68, 50], { spec: .04, noise: 2.4, dirt: .4 }), steel: M.mat([66, 68, 70], { spec: .25, noise: .6 }), steelD: m([44, 47, 50], { noise: 1.1 }),
     foliage: M.mat([80, 100, 56], { noise: 2.2, dirt: .12, soft: true }), barkG: m([104, 98, 90], { noise: 1.6 }), rgb,
+    iron: M.mat([40, 42, 44], { spec: .3, noise: .4 }), lampG: M.mat([236, 214, 150], { spec: .6, noise: 0, dirt: 0 }), pot: m([170, 98, 64]), bloomR: m([196, 52, 56], { noise: 1.4 }), bloomV: m([150, 112, 190], { noise: 1.4 }),
     tyre: M.mat([33, 34, 36], { noise: .6, dirt: .3 }), drumG: M.mat([74, 84, 64], { spec: .15, noise: .8 }), drumR: M.mat([124, 46, 38], { spec: .15, noise: .8 }),
   };
 }

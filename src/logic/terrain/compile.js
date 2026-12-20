@@ -98,12 +98,18 @@ export function compileMap(def, rules) {
     deploy[team] = { zone: zone.filter(passable), rally: d.rally };
   }
   for (const p of def.placements || []) if (!passable(p.hex)) errors.push(`placement ${p.sbps} at ${p.hex}: not open ground`);
+  // decor: set dressing for the renderer only; kept when its hex is on the map and its `to` beside it
+  const decor = (def.decor || []).filter(d => {
+    const bad = !isIn(d.hex) ? 'outside the map' : d.to && !neighbours(fromKey(d.hex)).some(n => key(n) === d.to) ? `${d.to} is not beside it` : null;
+    if (bad) errors.push(`decor ${d.kind} at ${d.hex}: ${bad}`);
+    return !bad;
+  });
 
   const map = { id, ...(def.meta.kind ? { kind: def.meta.kind } : {}), cols, rows, ...(def.meta.theatre ? { theatre: def.meta.theatre } : {}),
     ...(def.meta.name ? { name: def.meta.name } : {}), ...(def.meta.briefing ? { briefing: def.meta.briefing } : {}),
     hexes, edges, lines, structures, structureAt, points, deploy, placements: def.placements || [],
     sectors: def.sectors ?? autoSectors({ cols, rows, structures: Object.entries(structures).map(([sid, st]) => ({ id: sid, ...st })), points, oob: k => !!hexes[k]?.oob }),   // [] = none
-    production: def.production || [], mines: def.mines || [] };
+    production: def.production || [], mines: def.mines || [], ...(decor.length ? { decor } : {}) };
   return { map, errors };
 }
 

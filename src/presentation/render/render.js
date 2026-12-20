@@ -99,8 +99,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     // and a ruin's hexes not the rubble props its collapse left (the ruin mesh is that rubble)
     const structsBy = new Map(), built = new Set(), ruinOf = new Map(), rulesS = data.rules.terrain.structures;
     meshed = built;
-    for (const p of structures ? [...(ground.structuresOf?.(state, data) ?? []), ...(ground.pointsOf?.(state, data) ?? [])] : []) {   // buildings and point masts
-      if (!structures.has(p.model)) continue;
+    for (const p of structures ? [...(ground.structuresOf?.(state, data) ?? []), ...(ground.pointsOf?.(state, data) ?? []), ...(ground.decorOf?.(state, data) ?? [])] : []) {   // buildings, point masts, decor
+      if (p.prop ? !props : !structures.has(p.model)) continue;
       const front = p.hexes.filter(inMap).sort((a, b) => depth(b) - depth(a))[0];
       if (!front) continue;
       const k = `${front.c},${front.r}`; if (!structsBy.has(k)) structsBy.set(k, []); structsBy.get(k).push(p);
@@ -108,8 +108,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     }
     /** What stands on hex h, back to front: its props (else a stand-in mark), the line pieces and the buildings it draws. */
     const standOn = (h, t) => {
-      const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q =>
-        structures.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, cells: p.cells, state: p.state, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull }) }));
+      const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => p.prop
+        ? props.draw(ctx, p.model, p.look.colour, p.variant, q.x, q.y, { angle: p.angle + yaw, scale: W / 7, pitch, snow: p.look.snow, bake: !cull })
+        : structures.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, cells: p.cells, state: p.state, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull }) }));
       items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => {
         if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
           const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke

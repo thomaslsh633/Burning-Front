@@ -2,14 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { STRUCTURES, structureMesh, createStructureSprites } from '../../../src/presentation/models/index.js';
+import { STRUCTURES, PROPS, structureMesh, createStructureSprites } from '../../../src/presentation/models/index.js';
 import { inFootprint } from '../../../src/presentation/models/structure-parts.js';
 import { blocksOf } from '../../../src/presentation/models/houses.js';
 
 const art = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../../data/art/terrain.json'), 'utf8'));
 // footprints in the model frame (x along the hex axis): one hex, two and three in a row, three in a triangle
 const FP = { one: [[0, 0]], two: [[-3.5, 0], [3.5, 0]], row3: [[-7, 0], [0, 0], [7, 0]], tri: [[0, -4.041], [3.5, 2.021], [-3.5, 2.021]] };
-const BRIDGES = new Set(['bridge', 'bridge_wadi']);
+const BRIDGES = new Set(['bridge', 'bridge_wadi', 'bailey']);
+// map decor drawn as a structure (a jetty): its hex and the one it runs out over, never damaged
+const DECOR = new Set(Object.values(art.theatres).flatMap(th => Object.values(th.decor ?? {}).filter(l => l.class === 'structure').flatMap(l => l.models)));
 // capture-point masts: one per point hex, never a multi-hex footprint or a ruin
 const MASTS = new Set(Object.values(art.theatres).flatMap(th => Object.values(th.points ?? {}).flatMap(l => l.models)));
 const verts = M => Array.from({ length: M.P.length / 3 }, (_, i) => [M.P[i * 3], M.P[i * 3 + 1], M.P[i * 3 + 2]]);
@@ -19,7 +21,20 @@ test('structures: every model a structure look names has a builder, in every the
     if (look.class !== 'structure') continue;
     for (const m of look.models ?? Object.values(look.by_faction).flat()) assert.ok(STRUCTURES[m], `${theatre} ${kind}: no builder for ${m}`);
   }
+  for (const [theatre, th] of Object.entries(art.theatres)) for (const [kind, look] of Object.entries(th.decor ?? {}))
+    for (const m of look.models) assert.ok((look.class === 'prop' ? PROPS : STRUCTURES)[m], `${theatre} decor ${kind}: no ${look.class} builder for ${m}`);
   assert.equal(structureMesh('no_such_building', '#C8B898'), null);
+});
+
+test('structures: a jetty runs from its hex out over the next (+x), at the water line, posts into the water', () => {
+  assert.ok(DECOR.has('jetty'));
+  const cells = [[0, 0], [7, 0]];
+  for (const id of DECOR) {
+    const P = verts(structureMesh(id, '#80684C', { cells })), z = P.map(p => p[2]);
+    assert.ok(Math.min(...z) >= -0.45 && Math.min(...z) <= 0.05 && Math.max(...z) <= 3, `${id}: z ${Math.min(...z).toFixed(2)}…${Math.max(...z).toFixed(2)}`);
+    for (const [x, y] of P) assert.ok(inFootprint(cells, x, y, -0.45), `${id}: (${x.toFixed(2)}, ${y.toFixed(2)}) outside its two hexes`);
+    assert.ok(Math.max(...P.map(p => p[0])) > 9, `${id}: reaches out over the water hex`);
+  }
 });
 
 test('structures: every capture-point mast has a builder, stands on the ground and stays within its hex', () => {
@@ -35,7 +50,7 @@ test('structures: every capture-point mast has a builder, stands on the ground a
 
 test('structure meshes stand on the ground and fill their footprint; a ruin is low rubble; a bridge reaches its banks', () => {
   for (const id of Object.keys(STRUCTURES)) for (const [fn, cells] of Object.entries(FP)) for (const state of ['intact', 'damaged', 'ruin']) for (const v of [0, 1, 2]) {
-    if (MASTS.has(id) || BRIDGES.has(id) && fn === 'tri') continue;   // a bridge's footprint is a line
+    if (MASTS.has(id) || DECOR.has(id) || BRIDGES.has(id) && fn === 'tri') continue;   // a bridge's footprint is a line
     const P = verts(structureMesh(id, '#C8B898', { cells, state, v })), z = P.map(p => p[2]), lo = Math.min(...z), hi = Math.max(...z), tag = `${id} ${fn} ${state} v${v}`;
     assert.ok(lo <= 0.05 && lo >= (BRIDGES.has(id) ? -0.45 : -0.1), `${tag}: lowest point ${lo.toFixed(2)} m`);
     assert.ok(hi <= (state === 'ruin' ? 3.3 : 12), `${tag}: ${hi.toFixed(2)} m tall`);

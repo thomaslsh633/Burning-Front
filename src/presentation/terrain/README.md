@@ -40,6 +40,8 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - `propsOf(h, look, seed)` → [{ model, u, v, turn, variant }] (props.js, T4): `look.per_hex` [min, max] instances of
   `look.models` (one in the middle when alone or from five up, the others on a ring 0.3–0.55 radius out), turned by a
   multiple of 60° (six frames per model serve every camera 60° apart), variant 0–2, all seeded by the hex and the map;
+  a look with `rows` [along, across] metres instead (an olive grove, T8): one lattice of trees across the map at the look's
+  `turn`, every other row shifted half a step, each tree in the hex its spot falls in, so rows run on unbroken;
   `createGround(…).propsAt` gives a hex's props with the map's seed
 - `linePieces(state, data, lookAt)` → [{ id, kind, look, model, u, v, angle, length, broken, variant }] (lines.js, T5): the
   map's lines (polylines and single hex edges) and the lines sides placed, cut into pieces no longer than a hex edge, in
@@ -53,6 +55,10 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - `pointPieces(state, data, lookAt)` → the same shape (points.js, T6 batch 2): a mast on each capture point's hex (both
   hexes of a twin), the theatre's `points.vp` look for a VP, else `points.resource`, turned by 60° steps seeded by the
   id; `createGround(…).pointsOf` gives them in the map's theatre
+- `decorPieces(state, data, lookAt)` → the same shape plus `prop` (decor.js, T8): the map's `decor` entries in the
+  theatre's `decor` looks, on their hex (plus `at` metres), turned toward `to` (cells `[[0, 0], [7, 0]]`: a jetty runs out
+  over that hex), else by `angle`, else a seeded 60° step; `prop` when the look is a prop look (drawn with the prop
+  meshes); `createGround(…).decorOf` gives them in the map's theatre
 
 ## May import
 - `presentation/models` (props, lines, structures), `logic/hex/index.js`, `logic/terrain/index.js`

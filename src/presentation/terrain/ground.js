@@ -14,6 +14,7 @@ import { propsOf } from './props.js';
 import { linePieces } from './lines.js';
 import { structurePieces } from './structures.js';
 import { pointPieces } from './points.js';
+import { decorPieces } from './decor.js';
 
 const ROOT3 = Math.sqrt(3), TAU = 2 * Math.PI;
 const UNIT = 20;   // v214 world units per hex radius: the ported constants below are in those units
@@ -153,6 +154,8 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     structuresOf(state, data) { const m = mapOf(state, data); return structurePieces(state, data, id => lookOf(art, theatreOf(m), id)); },
     /** The map's capture point masts in its theatre's `points` looks (points.js pointPieces). */
     pointsOf(state, data) { const m = mapOf(state, data); return pointPieces(state, data, kind => art.theatres[theatreOf(m)].points?.[kind] ?? null); },
+    /** The map's set dressing in its theatre's `decor` looks (decor.js decorPieces). */
+    decorOf(state, data) { const m = mapOf(state, data); return decorPieces(state, data, kind => art.theatres[theatreOf(m)].decor?.[kind] ?? null); },
     colourOf(state, data, h) { const m = mapOf(state, data); return rgbOf(m, groundIdOf(m, data.rules.terrain, h)); },
     /** What a hit or a vehicle throws up on hex h: the theatre's effect kind for its ground now, with its earth and dust colours. */
     effectAt(state, data, h) {
