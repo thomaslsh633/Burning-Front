@@ -383,7 +383,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   icons on NATO map-symbol shapes.
 - No flags or antennas drawn on vehicles (v181, v183).
 - Camera (2026-11-28): quarter view — the map turned 45° and seen from 35° above the ground (ground depth × sin 35°); raised
-  hexes drawn lifted by their elevation; units upright. The greybox uses it now (`presentation/greybox` createView yaw /
+  ground lifted by its elevation (the painted ground: one continuous surface, each level a slope about two hexes wide with
+  hillshade, no cliffs, 2026-12-20; the rules keep the whole-number elevation; the greybox keeps raised hexes); units upright. The greybox uses it now (`presentation/greybox` createView yaw /
   pitch); the real renderer (D3) follows it. The angle stays fixed; the map turns (buttons / Q E 60°, a two-finger twist by its own angle) and zooms (×0.5–3,
   buttons, mouse wheel, two-finger pinch), both gliding smoothly with the screen middle kept on the same ground point;
   one finger (or a mouse) dragging pans the board, and a drag is no tap; in the turn stage a drag aims instead (2026-11-28; 2026-12-11 mouse too).

@@ -41,7 +41,7 @@ test('props: an object with a prop look stands as its props in the terrain pass,
   const { propsOf } = await import('../../../src/presentation/terrain/index.js');
   const { state, data } = testMatch([], { terrain: { '4,3': { object: 'forest' } } });
   const look = { class: 'prop', colour: '#5E6B45', models: ['oak'], per_hex: [4, 4] };
-  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'forest' ? look : null), propsAt: (s, d, h) => propsOf(h, look, 1), faceOf: () => [1, 2, 3] };
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'forest' ? look : null), propsAt: (s, d, h) => propsOf(h, look, 1) };
   const run = (answer, opts = {}) => {
     const calls = [], marks = [], view = createRenderer(22, { ground, props: { draw: (...a) => { calls.push(a); return answer; } }, ...opts }), { w, h } = view.fit(12, 10);
     const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
@@ -55,26 +55,30 @@ test('props: an object with a prop look stands as its props in the terrain pass,
   assert.ok(run(true, { cull: () => null }).calls.every(c => c[6].bake === false), 'a gliding camera bakes nothing');
 });
 
-test('lines: line pieces stand in the terrain pass with the higher of their two hexes; without a mesh a stroke; no flat edge strokes', async () => {
+test('lines: line pieces stand on the ground surface in the terrain pass, sheared along a slope; without a mesh a stroke; no flat edge strokes', async () => {
   const { linePieces } = await import('../../../src/presentation/terrain/index.js');
   const { edgeKey } = await import('../../../src/logic/hex/index.js');
   const looks = { hedge: { class: 'line', colour: '#4A5A36', models: ['hedge'] } };
-  const run = (elev, answer) => {
-    const { state, data } = testMatch([], { terrain: { '4,4': { elev } }, edges: { [edgeKey({ c: 4, r: 4 }, 4)]: 'hedge' } });
-    const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], linesOf: (s, d) => linePieces(s, d, k => looks[k] ?? null) };
-    const calls = [], strokes = [], view = createRenderer(22, { ground, lines: { draw: (...a) => { calls.push(a); return answer; } } }), { w, h } = view.fit(12, 10);
-    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => strokes.push(o.strokeStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+  const run = (surface, answer) => {
+    const { state, data } = testMatch([], { edges: { [edgeKey({ c: 4, r: 4 }, 4)]: 'hedge' } });
+    const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], linesOf: (s, d) => linePieces(s, d, k => looks[k] ?? null), ...(surface && { surfaceOf: () => surface }) };
+    const calls = [], strokes = [], shears = [], view = createRenderer(22, { ground, lines: { draw: (...a) => { calls.push(a); return answer; } } }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => strokes.push(o.strokeStyle)
+      : k === 'transform' ? (...a) => { if (a[0] === 1 && a[2] === 0 && a[3] === 1) shears.push(a[1]); } : k === 'getImageData' ? (x, y, iw, ih) => ({ data: new Uint8ClampedArray(iw * ih * 4) }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
     view.draw(ctx, state, { selected: null }, data);
-    return { calls, strokes };
+    return { calls, strokes, shears };
   };
-  const flat = run(0, true), raised = run(1, true);
+  const lift = Math.cos((35 * Math.PI) / 180) * 22 * 0.6;
+  const flat = run(null, true), raised = run({ flat: false, max: 1, at: () => 1 }, true), slope = run({ flat: false, max: 2, at: u => u * 0.1 }, true);
   assert.equal(flat.calls.length, 1);
   const [, id, colour, x, y, o] = flat.calls[0];
   assert.equal(id, 'hedge'); assert.equal(colour, '#4A5A36'); assert.equal(o.bake, true);
   assert.ok(Math.abs(((o.angle - 45 + 360) % 180) - 30) < 1e-6 || Math.abs(((o.angle - 45 + 360) % 180) - 150) < 1e-6, `an edge runs at 30° or 150° on the map, then the view's yaw: ${o.angle}`);
-  assert.ok(raised.calls[0][4] < y - 5 && Math.abs(raised.calls[0][3] - x) < 1e-6, 'on the raised hex\'s back edge it stands on the raised hex');
+  assert.ok(Math.abs(raised.calls[0][4] - (y - lift)) < 1e-6 && Math.abs(raised.calls[0][3] - x) < 1e-6, 'on ground one level up it stands one lift higher');
+  assert.deepEqual([flat.shears, raised.shears], [[], []], 'level ground: no shear');
+  assert.equal(slope.shears.length, 1); assert.ok(slope.shears[0] < 0, 'ground rising east (right on screen at 45°): the right end goes up');
   assert.ok([flat, raised].every(r => !r.strokes.includes('#4A5A36') && !r.strokes.includes('#5E6342')), 'a mesh: no stroke, and no flat edge stroke under it');
-  assert.ok(run(0, false).strokes.includes('#4A5A36'), 'no mesh for the model: a flat stroke in the look\'s colour');
+  assert.ok(run(null, false).strokes.includes('#4A5A36'), 'no mesh for the model: a flat stroke in the look\'s colour');
 });
 
 test('structures: a building stands as its mesh from its front hex, on its owner\'s plot; a ruin drops its rubble marks; without a mesh the marks stay', async () => {
@@ -82,10 +86,11 @@ test('structures: a building stands as its mesh from its front hex, on its owner
   const looks = { hq: { class: 'structure', colour: '#B0A080', models: ['tent_hq'] }, house: { class: 'structure', colour: '#C8B898', models: ['desert_house'] }, rubble: { class: 'prop', colour: '#8A8070', models: ['rubble'] } };
   const { state: s0, data } = testMatch([], { structures: [{ id: 'hq', kind: 'hq', hexes: ['4,4', '5,4'], team: 'red' }, { id: 'h', kind: 'house', hexes: ['7,6'] }] });
   const state = { ...s0, map: { ...s0.map, changes: { ...s0.map.changes, structures: { ...s0.map.changes.structures, h: { hp: 0, collapsed: true } }, hexes: { ...s0.map.changes.hexes, '7,6': { object: 'rubble' } } } } };
-  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => looks[id] ?? null, propsAt: () => [], faceOf: () => [1, 2, 3], structuresOf: (s, d) => structurePieces(s, d, k => looks[k] ?? null) };
-  const run = has => {
-    const calls = [], marks = [], fills = [], view = createRenderer(22, { ground, structures: { has: () => has, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
-    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : k === 'fill' ? () => fills.push([o.fillStyle, o.globalAlpha]) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => looks[id] ?? null, propsAt: () => [], structuresOf: (s, d) => structurePieces(s, d, k => looks[k] ?? null) };
+  const run = (has, surface) => {
+    const calls = [], marks = [], fills = [], view = createRenderer(22, { ground: { ...ground, ...(surface && { surfaceOf: () => surface }) }, structures: { has: () => has, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : k === 'fill' ? () => fills.push([o.fillStyle, o.globalAlpha])
+      : k === 'getImageData' ? (x, y, iw, ih) => ({ data: new Uint8ClampedArray(iw * ih * 4) }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
     view.draw(ctx, state, { selected: null }, data);
     return { calls, marks, fills };
   };
@@ -98,13 +103,16 @@ test('structures: a building stands as its mesh from its front hex, on its owner
   assert.equal(meshed.fills.filter(([c, a]) => c === red && a === 0.35).length, 0, 'no team fill over the mesh');
   assert.equal(stand.calls.length, 0);
   assert.equal(stand.fills.filter(([c, a]) => c === red && a === 0.35).length, 2, 'no mesh: the team fill over the marks');
+  const lift = Math.cos((35 * Math.PI) / 180) * 22 * 0.6, low = Math.sqrt(3) * 4 - Math.sqrt(3) / 2;   // the HQ's west corners (hex 4,4)
+  const sloped = run(true, { flat: false, max: 2, at: u => u * 0.1 }).calls.find(c => c[1] === 'tent_hq');
+  assert.ok(Math.abs(hq[4] - sloped[4] - low * 0.1 * lift) < 1e-6, 'on a slope: at the lowest ground under its footprint, no side floats');
 });
 
 test('structures: a capture point\'s mast is drawn through the structure sprites on its hex', async () => {
   const { pointPieces } = await import('../../../src/presentation/terrain/index.js');
   const looks = { vp: { class: 'point', colour: '#9C9488', models: ['mast_vp'] } };
   const { state, data } = testMatch([], { points: [{ id: 'vp1', kind: 'vp', hex: '5,4' }] });
-  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], structuresOf: () => [], pointsOf: (s, d) => pointPieces(s, d, k => looks[k] ?? null) };
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], structuresOf: () => [], pointsOf: (s, d) => pointPieces(s, d, k => looks[k] ?? null) };
   const calls = [], view = createRenderer(22, { ground, structures: { has: () => true, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
   view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data);
   assert.deepEqual(calls.map(c => [c[1], c[2], c[5].cells]), [['mast_vp', '#9C9488', [[0, 0]]]]);
@@ -113,7 +121,7 @@ test('structures: a capture point\'s mast is drawn through the structure sprites
 test('effects (T7): a landed shot bursts over its hex and scorches it; a driven step leaves dust, a walked one none', () => {
   globalThis.Path2D ??= class {};   // the banners' icons
   const { state, data } = testMatch([{ team: 'red', sbps: 'panzer_iv_ak', pos: { c: 3, r: 4 } }, { team: 'blue', sbps: 'riflemen_us', pos: { c: 6, r: 4 } }]);
-  const [tank, rifles] = Object.keys(state.units), ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], faceOf: () => [1, 2, 3], effectAt: () => ({ kind: 'dust', earth: '#8A6C48', dust: '#E2D5BA' }) };
+  const [tank, rifles] = Object.keys(state.units), ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [], effectAt: () => ({ kind: 'dust', earth: '#8A6C48', dust: '#E2D5BA' }) };
   const run = fx => {
     const fills = [], view = createRenderer(22, { ground }), { w, h } = view.fit(12, 10);
     view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : ['arc', 'ellipse'].includes(k) ? () => fills.push(o.fillStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data, undefined, { pos: {}, ghosts: [], fallen: [], ...fx });

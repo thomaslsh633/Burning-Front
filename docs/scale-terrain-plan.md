@@ -58,6 +58,14 @@ storey still fits a man. Trees stay as they are (already larger than life).
 slope about one hex wide; the ground image painted on that surface with hillshade from the slope; units, props, lines,
 roads and borders placed on the surface height. Cliff faces are removed. Rules keep the integer elevation. Hill 209
 (1-1-3) and the 1-1-1 knoll are the test maps.
+- Done (2026-12-20): `terrain/height.js` heightField (v137 numbers: half-radius lattice, blur 3 nodes × 2 passes; a lone
+  level-1 hex peaks at 0.19, a long step ramps over 2.2 hex widths, Hill 209 at 0.86, the knoll at 0.56, Faymonville's level-2 hills keep 2), `ground.surfaceOf`;
+  `render/relief.js` liftGround redraws the flat ground image column by column onto it with v137's hillshade and v154's
+  clamp; hex corners, the grid, fog, overlays, sector borders, props, line pieces (sheared along the slope), buildings (at
+  the lowest ground under their footprint) and units (moving along the surface) all use it; cliff faces and `faceOf` are
+  gone (the greybox keeps its terraces). Cost: +16 ms for a full Tobruk redraw, +160 ms Faymonville (once per camera);
+  while gliding +30 ms a frame over Faymonville's hills (22 ms of it reading the canvas back), nothing where the screen
+  holds no raised ground. Water is not lowered (a bridge would sink).
 
 **S5 — Softer hex borders.** Side-by-side renders of the same map in v214 and now, then: the grid overlay (now always on at 10 %,
 `render.js` `GRID`) shown only while an order is being chosen, border warp and sample spread tuned to v214's look, per-hex props moved off

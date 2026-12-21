@@ -96,12 +96,14 @@ test('the ground image: one per map, shared by every camera, and lined up with t
   const close = (p, hex) => p.every((x, i) => Math.abs(x - hexRgb(hex)[i]) <= 0.12 * 255);
   assert.ok(close(rgbAt({ c: 2, r: 1 }), art.theatres.north_africa.looks.desert.colour), 'desert');
   assert.ok(close(rgbAt({ c: 3, r: 2 }), art.theatres.north_africa.looks.plains.colour), 'a road lies on the default ground until T2');
-  assert.ok(ground.faceOf(state, data, { c: 4, r: 2 }).every((x, i) => x < ground.colourOf(state, data, { c: 4, r: 2 })[i] * 0.6), 'cliff face darker');
+  const surface = ground.surfaceOf(state, data);
+  assert.equal(ground.surfaceOf(state, data), surface, 'surface cached per map');
+  assert.ok(surface.at(...centreOf({ c: 4, r: 2 })) > surface.at(...centreOf({ c: 1, r: 1 })) && surface.max === 1, 'the raised hex: a rise in the surface');
   for (const [yaw, zoom] of [[45, 1], [105, 0.5], [285, 3]]) {   // the image's pixel under a hex centre lands on the view's centre of it
     const view = createRenderer(22 * zoom, { yaw, ground }); view.fit(6, 4);
     let tf = null;
     const ctx = new Proxy({ canvas: { width: 900, height: 600 } }, {
-      get: (o, k) => (k in o ? o[k] : k === 'transform' ? (...a) => { tf ??= a; } : () => ({})),
+      get: (o, k) => (k in o ? o[k] : k === 'transform' ? (...a) => { tf ??= a; } : k === 'getImageData' ? (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({})),
       set: (o, k, v) => { o[k] = v; return true; },
     });
     view.draw(ctx, state, { selected: null }, data);

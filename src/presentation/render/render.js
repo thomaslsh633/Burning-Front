@@ -16,6 +16,7 @@ import { sectorBorders } from './borders.js';
 import { hexOfPoint } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
 import { drawImpacts, drawScorches, drawTrails } from './effects.js';
+import { liftGround } from './relief.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
 const PLAIN_FX = { kind: 'dust', earth: '#5E4C38', dust: '#B8AA8C' };   // without a ground: dry earth
@@ -26,7 +27,8 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
 
 /**
  * Quarter view (2026-11-28): the map turned `yaw` degrees and seen from `pitch` degrees above the ground, so ground depth
- * shrinks to sin(pitch); hexes rise by their elevation. size: hex radius in px.
+ * shrinks to sin(pitch); hexes rise by their elevation (with a ground: onto its continuous surface, S4, else as terraces).
+ * size: hex radius in px.
  * makeCanvas(w, h): an offscreen canvas for the terrain cache (document.createElement in a browser); without it the
  * terrain is drawn every frame. bannerPx: the banners' size in px, the same at every zoom. cull() → { x, y, w, h } | null:
  * the part of the canvas on screen; terrain outside it is skipped (the board passes it while the camera glides).
@@ -42,35 +44,41 @@ const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: 
 export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null, structures = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
-  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, cache = null, fogCache = null, borders = { m: null }, meshed = new Set();
+  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, surface = null, cache = null, fogCache = null, borders = { m: null }, meshed = new Set();
   const world = h => ({ x: W * (h.c + (h.r & 1) / 2), y: 1.5 * size * h.r });
   const project = (x, y, elev = 0) => ({ x: x * cy - y * sy + off.x, y: (x * sy + y * cy) * squash - elev * lift + off.y });
   const centre = (h, elev = 0) => { const w = world(h); return project(w.x, w.y, elev); };
-  const corners = (h, s = size, elev = 0) => {
+  /** A hex's corners at radius s: at elev, else each on the ground surface (a terrace hex: all at its elevation). */
+  const corners = (h, s = size, elev) => {
     const w = world(h);
-    return [0, 1, 2, 3, 4, 5].map(i => { const a = (Math.PI / 3) * i - Math.PI / 6; return project(w.x + s * Math.cos(a), w.y + s * Math.sin(a), elev); });
+    return [0, 1, 2, 3, 4, 5].map(i => {
+      const a = (Math.PI / 3) * i - Math.PI / 6, x = w.x + s * Math.cos(a), y = w.y + s * Math.sin(a);
+      return project(x, y, elev ?? (surface ? surface.at(x / size, y / size) : elevAt(h)));
+    });
   };
-  const hexPath = (ctx, h, s = size, elev = elevAt(h)) => {
+  const hexPath = (ctx, h, s = size, elev) => {
     ctx.beginPath();
     corners(h, s, elev).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     ctx.closePath();
   };
+  /** Canvas point → ground point in hex radii (elevation 0), the same at every turn and zoom. */
+  const toGround = (x, y) => { const X = x - off.x, Y = (y - off.y) / squash; return { u: (X * cy + Y * sy) / size, v: (Y * cy - X * sy) / size }; };
   /** The map's sector border lines (borders.js), worked out once per map. */
   const bordersOf = m => (borders.m === m ? borders : (borders = { m, ...sectorBorders(m) }));
   /** Border points (hex radius units) into the current path. */
-  const trace = (ctx, pts) => pts.forEach((p, i) => { const q = project(p.x * size, p.y * size, p.e); ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y); });
+  const trace = (ctx, pts) => pts.forEach((p, i) => { const q = project(p.x * size, p.y * size, surface ? surface.at(p.x, p.y) : p.e); ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y); });
   /** The fogged hexes as one path and one fill. */
   function fogFill(ctx, keys) {
     ctx.beginPath();
-    for (const k of keys) { const h = fromKey(k); corners(h, size, elevAt(h)).forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y)); ctx.closePath(); }
+    for (const k of keys) { corners(fromKey(k)).forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y)); ctx.closePath(); }
     ctx.fill();
   }
-  /** The painted ground (presentation/terrain) through the view: the world image drawn at elevation 0, then every hex
-   *  back to front: a raised one's cliff faces and its top clipped from the same image lifted (1 px bleed, art-direction
-   *  §11.1), then what stands on it: its props (T4, seeded by the hex), else a flat stand-in mark in its look's colour
-   *  (buildings and wrecks until T6, a look whose model has no mesh yet). Props are part of the cached terrain: units
-   *  are drawn over them. While the camera glides (cull given) props use the frames already baked. */
-  function drawGround(ctx, state, data, hexes, depth) {
+  /** The painted ground (presentation/terrain) through the view: the world image drawn flat and lifted onto the map's
+   *  continuous height surface (relief.js, S4: slopes and hillshade, no cliff faces), the grid on it, then every hex back
+   *  to front: what stands on it, on the surface: its props (T4, seeded by the hex), else a flat stand-in mark in its
+   *  look's colour (a look whose model has no mesh yet). Props are part of the cached terrain: units are drawn over them.
+   *  While the camera glides (cull given) props use the frames already baked and only the box on screen is lifted. */
+  function drawGround(ctx, state, data, hexes, depth, box) {
     const img = ground.imageFor(state, data), s = size / img.k, m = mapOf(state, data);
     const paint = elev => {
       const o = project(img.u0 * size, img.v0 * size, elev);
@@ -78,21 +86,36 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     };
     const mark = (h, t, look) => {   // shortcut: flat marks stand in for buildings and wrecks, until T6 draws their models
       const colour = t.featureKind === 'wreck' ? '#4E4A44' : look?.colour;
-      if (t.featureKind === 'structure') hexPath(ctx, h, size * 0.86, t.elev);   // a building: its footprint; anything else a soft round clump
+      if (t.featureKind === 'structure') hexPath(ctx, h, size * 0.86);   // a building: its footprint; anything else a soft round clump
       else {   // jittered and sized by the hex key, so a forest is no dot lattice
-        const j = k => (((h.c * 92821 + h.r * 68917 + k * 7919) % 1009) + 1009) % 1009 / 1009, w = world(h), p = project(w.x + (j(1) - 0.5) * 0.4 * size, w.y + (j(2) - 0.5) * 0.4 * size, t.elev), rad = size * (0.45 + 0.2 * j(3));
+        const j = k => (((h.c * 92821 + h.r * 68917 + k * 7919) % 1009) + 1009) % 1009 / 1009, w = world(h), x = w.x + (j(1) - 0.5) * 0.4 * size, y = w.y + (j(2) - 0.5) * 0.4 * size;
+        const p = project(x, y, lev(x / size, y / size)), rad = size * (0.45 + 0.2 * j(3));
         ctx.beginPath(); ctx.ellipse(p.x, p.y, rad, rad * squash, 0, 0, 2 * Math.PI);
       }
       ctx.fillStyle = colour; ctx.globalAlpha = t.featureKind === 'structure' ? 0.85 : 0.5; ctx.fill(); ctx.globalAlpha = 1;
     };
+    const lev = (u, v) => (surface ? surface.at(u, v) : 0);   // the ground's height at world point (u, v), hex radii
+    /** A building's base: the lowest ground under its footprint's corners, so no side floats over a slope. */
+    const footOf = hs => {
+      if (!surface) return 0;
+      let lo = Infinity;
+      for (const x of hs) { const w = world(x); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i - Math.PI / 6; lo = Math.min(lo, surface.at(w.x / size + Math.cos(a), w.y / size + Math.sin(a))); } }
+      return lo;
+    };
+    /** A line piece across a slope: the vertical shear (screen dy per dx) that puts both its ends on the ground. */
+    const tiltOf = p => {
+      if (!surface || !p.length) return 0;
+      const a = (p.angle * Math.PI) / 180, d = ((p.length / 2) * (W / 7)) / size, du = Math.cos(a) * d, dv = Math.sin(a) * d, dx = 2 * (du * cy - dv * sy) * size;
+      return Math.abs(dx) < 2 ? 0 : Math.max(-1, Math.min(1, (-(surface.at(p.u + du, p.v + dv) - surface.at(p.u - du, p.v - dv)) * lift) / dx));
+    };
     const reach = 2 * size, tall = 15 * (W / 7);   // a prop's base this far off the canvas can still show (a 15 m tree below its bottom edge)
     const off = q => q.x < -reach || q.x > ctx.canvas.width + reach || q.y < -reach || q.y > ctx.canvas.height + tall;
-    // line pieces by the hex that draws them: an edge piece goes with the higher of its two hexes (it stands on the cliff
-    // top), else with the one behind, so the hex in front (its props, its raised faces) draws over it
-    const inMap = h => h.c >= 0 && h.r >= 0 && h.c < m.cols && h.r < m.rows, linesBy = new Map(), elevOf = h => hexAt(state, data, h).elev ?? 0;
+    // line pieces by the hex that draws them: an edge piece goes with the one behind of its two hexes, so the hex in front
+    // (its props) draws over it
+    const inMap = h => h.c >= 0 && h.r >= 0 && h.c < m.cols && h.r < m.rows, linesBy = new Map();
     for (const p of lines ? ground.linesOf?.(state, data) ?? [] : []) {
       const a = (p.angle * Math.PI) / 180, nu = -Math.sin(a) * 0.08, nv = Math.cos(a) * 0.08;
-      const h = p.length ? [hexOfPoint(p.u + nu, p.v + nv), hexOfPoint(p.u - nu, p.v - nv)].filter(inMap).sort((x, y) => elevOf(y) - elevOf(x) || depth(x) - depth(y))[0] : hexOfPoint(p.u, p.v);
+      const h = p.length ? [hexOfPoint(p.u + nu, p.v + nv), hexOfPoint(p.u - nu, p.v - nv)].filter(inMap).sort((x, y) => depth(x) - depth(y))[0] : hexOfPoint(p.u, p.v);
       if (h && inMap(h)) { const k = `${h.c},${h.r}`; if (!linesBy.has(k)) linesBy.set(k, []); linesBy.get(k).push(p); }
     }
     // buildings by the front hex of their footprint (it draws last of them); the hexes a mesh covers get no stand-in mark,
@@ -108,15 +131,18 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     }
     /** What stands on hex h, back to front: its props (else a stand-in mark), the line pieces and the buildings it draws. */
     const standOn = (h, t) => {
-      const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => p.prop
+      const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, p.prop ? lev(p.u, p.v) : footOf(p.hexes)), draw: q => p.prop
         ? props.draw(ctx, p.model, p.look.colour, p.variant, q.x, q.y, { angle: p.angle + yaw, scale: W / 7, pitch, snow: p.look.snow, bake: !cull })
         : structures.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, cells: p.cells, state: p.state, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull }) }));
-      items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, t.elev), draw: q => {
+      items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => {
+        const tilt = tiltOf(p);
+        if (tilt) { ctx.save(); ctx.transform(1, tilt, 0, 1, 0, -tilt * q.x); }
         if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
           const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke
           ctx.strokeStyle = p.look.colour; ctx.lineWidth = Math.max(2, size * 0.16); ctx.beginPath();
           ctx.moveTo(q.x - Math.cos(a) * s, q.y - Math.sin(a) * s * squash); ctx.lineTo(q.x + Math.cos(a) * s, q.y + Math.sin(a) * s * squash); ctx.stroke();
         }
+        if (tilt) ctx.restore();
         return true;
       } })));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
@@ -124,9 +150,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       let stand = t.featureKind === 'wreck' || (!!look?.colour && !(['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id));   // a map trench or crater: in the ground image (T2, T3)
       if ((t.featureKind === 'structure' && built.has(t.featureId)) || (t.featureKind === 'object' && ruinOf.get(`${h.c},${h.r}`) === t.featureId)) stand = false;   // drawn as the building or its ruin
       const owner = t.featureKind === 'structure' && built.has(t.featureId) && m.structures[t.featureId].team;
-      if (owner) { hexPath(ctx, h, size * 0.95, t.elev); ctx.fillStyle = teamColour(state, owner); ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1; }   // the owner's plot, under the building
+      if (owner) { hexPath(ctx, h, size * 0.95); ctx.fillStyle = teamColour(state, owner); ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1; }   // the owner's plot, under the building
       if (stand && props && t.featureKind === 'object' && look.class === 'prop') {
-        for (const p of ground.propsAt(state, data, h, id)) items.push({ q: project(p.u * size, p.v * size, t.elev), draw: q => props.draw(ctx, p.model, look.colour, p.variant, q.x, q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) });
+        for (const p of ground.propsAt(state, data, h, id)) items.push({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => props.draw(ctx, p.model, look.colour, p.variant, q.x, q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) });
         stand = false;
       }
       let drawn = true;
@@ -135,28 +161,16 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     };
     const GRID = `rgba(20,22,26,${(0.1 * Math.min(1, size / 22)).toFixed(3)})`;   // the grid overlay, faint while planning (art-direction §11.1: ≤ 15 %), fainter zoomed out
     paint(0);
-    const all = hexes.map(h => [h, hexAt(state, data, h)]);
+    if (surface) liftGround(ctx, box ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height }, (x, y) => { const g = toGround(x, y); return surface.at(g.u, g.v); }, { lift, elevPx, squash, peak: surface.max });
     ctx.beginPath();
-    for (const [h, t] of all) if (!(t.elev > 0)) corners(h).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
+    for (const h of hexes) corners(h).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
     ctx.strokeStyle = GRID; ctx.lineWidth = 1; ctx.stroke();
-    for (const [h, t] of all.sort((a, b) => depth(a[0]) - depth(b[0]))) {
-      if (t.elev > 0) {
-        const top = corners(h, size, t.elev), base = corners(h, size, 0), [fr, fg, fb] = ground.faceOf(state, data, h);
-        ctx.fillStyle = `rgb(${fr},${fg},${fb})`;
-        for (let i = 0; i < 6; i++) {
-          const j = (i + 1) % 6;
-          ctx.beginPath(); ctx.moveTo(top[i].x, top[i].y); ctx.lineTo(top[j].x, top[j].y); ctx.lineTo(base[j].x, base[j].y); ctx.lineTo(base[i].x, base[i].y); ctx.closePath(); ctx.fill();
-        }
-        ctx.save(); hexPath(ctx, h, size + 1, t.elev); ctx.clip(); paint(t.elev); ctx.restore();
-        hexPath(ctx, h, size, t.elev); ctx.strokeStyle = GRID; ctx.stroke();
-      }
-      standOn(h, t);
-    }
+    for (const [h, t] of hexes.map(h => [h, hexAt(state, data, h)]).sort((a, b) => depth(a[0]) - depth(b[0]))) standOn(h, t);
   }
-  /** Terrain pass: every hex back to front, raised faces first (the painted ground when there is one, else grey steps). */
+  /** Terrain pass: the painted ground when there is one, else grey steps: every hex back to front, raised faces first. */
   function drawTerrain(ctx, state, data, hexes, depth) {
     const box = cull?.(), m = 2 * size, seen = h => { const p = centre(h); return p.x > box.x - m && p.x < box.x + box.w + m && p.y > box.y - m && p.y < box.y + box.h + m; };
-    if (ground) drawGround(ctx, state, data, box ? hexes.filter(seen) : hexes, depth);
+    if (ground) drawGround(ctx, state, data, box ? hexes.filter(seen) : hexes, depth, box);
     else for (const { c, r } of [...(box ? hexes.filter(seen) : hexes)].sort((a, b) => depth(a) - depth(b))) {
       const t = hexAt(state, data, { c, r });
       const cost = t.feature?.cost?.infantry ?? t.ground.cost.infantry, cover = t.feature?.cover;
@@ -190,15 +204,15 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
   }
   return {
     size, centre,
-    /** Canvas point → ground point in hex radii (elevation 0), the same at every turn and zoom; fromGround maps it back. */
-    toGround(x, y) { const X = x - off.x, Y = (y - off.y) / squash; return { u: (X * cy + Y * sy) / size, v: (Y * cy - X * sy) / size }; },
+    /** toGround(x, y): canvas point → ground point in hex radii (elevation 0); fromGround maps it back. */
+    toGround,
     fromGround(p) { return project(p.u * size, p.v * size); },
     fit(cols, rows, maxElev = 2) {
       dims = { cols, rows };
       off = { x: 0, y: 0 };
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c += r === 0 || r === rows - 1 ? 1 : cols - 1) {   // the rim holds the extremes
-        for (const p of [...corners({ c, r }), ...corners({ c, r }, size, maxElev)]) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
+        for (const p of [...corners({ c, r }, size, 0), ...corners({ c, r }, size, maxElev)]) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
       }
       const pad = size;
       minY -= size;
@@ -215,7 +229,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     },
     /** fx: the event player's frame (presentation/animation) — units shown mid-move, units fading out, a shot in flight. */
     draw(ctx, state, ui, data, hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [], strikes: [] }, fx = null) {
-      elevAt = h => hexAt(state, data, h).elev;
+      const surf = ground?.surfaceOf?.(state, data);
+      surface = surf && !surf.flat ? surf : null;   // with a ground: hexes stand on its surface (S4), else on their terrace
+      elevAt = surface ? h => { const w = world(h); return surface.at(w.x / size, w.y / size); } : h => hexAt(state, data, h).elev;
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
       const hexes = [];
@@ -298,7 +314,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (const k of tiles.blue) { hexPath(ctx, fromKey(k), size * 0.8); ctx.lineWidth = 2; ctx.strokeStyle = '#4aa8ff'; ctx.stroke(); }
       ctx.setLineDash([]);
       for (const k of tiles.target) {   // targets: outline + corner chevrons pointing inward
-        const h = fromKey(k), cs = corners(h, size * 0.85, elevAt(h)), c0 = centre(h, elevAt(h));
+        const h = fromKey(k), cs = corners(h, size * 0.85), c0 = centre(h, elevAt(h));
         hexPath(ctx, h, size * 0.85); ctx.lineWidth = 2; ctx.strokeStyle = '#ff6a4a'; ctx.stroke();
         ctx.beginPath();
         for (const p of cs) { ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + (c0.x - p.x) * 0.3, p.y + (c0.y - p.y) * 0.3); }
@@ -352,7 +368,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       /** Where a unit is shown: its hex, or part way along the step the player is showing. → { ground, wx, wy, elev, facing } */
       const place = u => {
         const p = fx?.pos[u.id] ?? { from: u.pos, to: u.pos, k: 0 }, a = world(p.from), b = world(p.to), e0 = elevAt(p.from), e1 = elevAt(p.to);
-        const wx = a.x + (b.x - a.x) * p.k, wy = a.y + (b.y - a.y) * p.k, elev = e0 + (e1 - e0) * p.k;
+        const wx = a.x + (b.x - a.x) * p.k, wy = a.y + (b.y - a.y) * p.k, elev = surface ? surface.at(wx / size, wy / size) : e0 + (e1 - e0) * p.k;
         return { ground: project(wx, wy, elev), wx, wy, elev, facing: p.facing ?? u.facing };
       };
       const ghostUnits = (fx?.ghosts ?? []).map(g => g.unit).filter(g => !state.units[g.id]);

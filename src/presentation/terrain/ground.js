@@ -15,6 +15,7 @@ import { linePieces } from './lines.js';
 import { structurePieces } from './structures.js';
 import { pointPieces } from './points.js';
 import { decorPieces } from './decor.js';
+import { heightField } from './height.js';
 
 const ROOT3 = Math.sqrt(3), TAU = 2 * Math.PI;
 const UNIT = 20;   // v214 world units per hex radius: the ported constants below are in those units
@@ -121,11 +122,11 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
  *   lookAt(state, data, id) → look | null, propsAt(state, data, h, id) → props.js propsOf, linesOf(state, data) → lines.js
  *   linePieces, structuresOf(state, data) → structures.js structurePieces, pointsOf(state, data) → points.js pointPieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
- *   the commonest ground around it), faceOf(state, data, h), effectAt(state, data, h) → { kind: dust | snow | mud | water,
+ *   the commonest ground around it), surfaceOf(state, data) → height.js heightField (S4), effectAt(state, data, h) → { kind: dust | snow | mud | water,
  *   earth, dust } (what a hit or a vehicle throws up there, T7) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
-  let cache = null;
+  let cache = null, surface = null;
   const theatreOf = m => m.theatre ?? art.default_theatre, seedOf = m => [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff;
   const isGround = (m, id) => lookOf(art, theatreOf(m), id)?.class === 'ground';
   /** The ground id a hex is painted with: its own, or under a feature (road, street) the commonest ground around it. */
@@ -162,10 +163,11 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
       const m = mapOf(state, data), fx = art.theatres[theatreOf(m)].effects, id = m.hexes[`${h.c},${h.r}`]?.ground ?? data.rules.terrain.default_ground;
       return { kind: fx.by_ground?.[id] ?? fx.ground, earth: fx.earth, dust: fx.dust };
     },
-    /** A terrace's cliff face under hex h: its ground darkened ~30–35 L* and cooled toward the theatre's shadow tint (§11.4). */
-    faceOf(state, data, h) {
-      const top = this.colourOf(state, data, h), tint = hexRgb(art.theatres[theatreOf(mapOf(state, data))].shadow_tint);
-      return top.map((x, i) => Math.round(0.45 * (0.75 * x + 0.25 * tint[i])));
+    /** The map's continuous ground height (height.js heightField from the hexes' elevation levels), made once per map. */
+    surfaceOf(state, data) {
+      const m = mapOf(state, data);
+      if (surface?.m !== m) surface = { m, field: heightField({ cols: m.cols, rows: m.rows, levelAt: (c, r) => m.hexes[`${c},${r}`]?.elev ?? 0 }) };
+      return surface.field;
     },
     imageFor(state, data) {
       const m = mapOf(state, data);

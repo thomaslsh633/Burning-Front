@@ -1,6 +1,7 @@
 // presentation/terrain public API: the ground painter (T1), linear features (T2), decals (T3), prop placement (T4), line
-// pieces (T5).
+// pieces (T5), the continuous ground height (S4).
 export { createGround, groundField, hexOfPoint, lookOf, hexRgb, rgbCss } from './ground.js';
+export { heightField } from './height.js';
 export { valueNoise } from './noise.js';
 export { decalsOf, decalPainter, drawTracks, trackLine, hash01 } from './decals.js';
 export { featureNetworks, drawFeatures, midpoint, linksOf } from './features.js';

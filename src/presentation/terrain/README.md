@@ -5,16 +5,18 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 
 ## Owns
 - the ground painter: one merged region per ground look, painted in world space through the view (no per-hex sprites),
-  terraces (plan step T1); per pixel it is v214's painter (legacy `v99Paint`): warped borders softened by jittered
+  flat (S4: `presentation/render` lifts it onto the height surface); per pixel it is v214's painter (legacy `v99Paint`): warped borders softened by jittered
   samples, a surface per look (`SURFACES`), bank relief, macro tone and grain
 - linear features by the edge-midpoint rule: roads, tracks, streets, trenches, water banks (T2)
 - flat decals: patches, craters, tracks, scorch (T3)
 - seeded placement of props and line segments: where each instance of a `data/art/terrain.json` model goes in a hex
   or along a line, from the hex key (T4, T5); the meshes themselves are `presentation/models`
+- the continuous ground height (`height.js`, S4, v214 v137): each hex's elevation level on a half-radius lattice, box-blurred
+  3 nodes × 2 passes, read bilinearly; hexes, props, lines, buildings, borders and units stand on it
 - reading `data/art/terrain.json`: the look of a terrain id in the map's theatre (`default_theatre` when the map has none)
 
 ## Public API (exported from `index.js`)
-- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), faceOf(state, data, h), effectAt(state, data, h) }`; effectAt → `{ kind: dust | snow | mud | water, earth, dust }` from the theatre's `effects` (T7)
+- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), surfaceOf(state, data), effectAt(state, data, h) }`; effectAt → `{ kind: dust | snow | mud | water, earth, dust }` from the theatre's `effects` (T7)
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
 - `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
@@ -28,6 +30,9 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   surfaces' relief; macro tone ±10 %, per-pixel grain. The slow noise fields sit on a 4-unit lattice. A ground look's
   `surface` paints its hex; an object look's (forest, vineyard) paints over its ground. `hexOfPoint(u, v)`,
   `lookOf(art, theatre, id)`, `valueNoise(seed)`, `hexRgb`, `rgbCss`
+- `heightField({ cols, rows, levelAt })` → `{ at(u, v), flat, max }` (2026-12-20, S4): the ground's height in levels at a
+  world point in hex radii; hexes off the map take the nearest map hex's level. `ground.surfaceOf(state, data)` makes it
+  once per map from the hexes' `elev`. Water is not lowered yet (a bridge deck would sink).
 - `featureNetworks(m, rules, lookAt)` → [{ id, look, width, pieces }] (features.js, T2): roads, streets and trenches by the
   edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
   link of every triangle (a branch keeps its straightest link); `drawFeatures(g, networks, image, rgb)` draws them into

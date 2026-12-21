@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Slopes instead of cliffs (2026-12-20)
+- Hills are now smooth slopes about two hexes wide, shaded by the light from the left, instead of raised hexes with
+  vertical cliff walls. Hill 209, the 1-1-1 knoll and Faymonville's ridges read as hills; men, guns, trees, walls,
+  buildings and borders sit on the slope (a building on its lowest corner, so no side floats). Sight and high-ground
+  rules still use the whole-number elevation.
+
 ## rewrite — Cover and buildings at the men's scale (2026-12-20)
 - Walls, sandbags, fences, hedges and wire are 1.5× bigger along the same hex edges, so cover reaches a man's chest
   again; crates, drums, carts, tyres and hedgehogs grow too.
