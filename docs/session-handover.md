@@ -1,4 +1,4 @@
-# Session handover — cloud session, no MCP (2026-12-13)
+# Session handover — cloud session, no MCP (2026-12-26)
 
 Start here when a new session picks up this work. It assumes no memory of earlier sessions.
 The project-wide handover is `docs/handover.md`; this file covers the current slice and how to continue it.
@@ -7,8 +7,9 @@ This handover is for a **cloud Claude Code session**: a fresh clone of the repos
 (no Blender, no browser pane, no connectors) and none of the files that live only on the user's computer. Section 3
 says what that rules out.
 
-Branches `claude/quirky-meitner-j1qzka` and `claude/serene-fermat-1ih1m8` (same head). Last code commit `dc55114`.
-At that commit `npm test` gave 608 pass, 0 fail, and `npm run check` was ok (4 factions, 266 squads, 18 link warnings).
+Branch `claude/epic-heisenberg-4ei6si` (earlier sessions: `claude/serene-fermat-1ih1m8`, `claude/quirky-meitner-j1qzka`).
+At this file's commit `npm test` gives 724 pass, 0 fail, and `npm run check` is ok (4 factions, 265 squads, 7 maps,
+5 missions, 18 link warnings).
 
 ---
 
@@ -19,24 +20,36 @@ At that commit `npm test` gave 608 pass, 0 fail, and `npm run check` was ok (4 f
   - 1 hex = 7 m.
 - **Code:** the rewrite lives in `src/`, in three layers that call downward only (presentation → logic / services;
   logic → logic; services → services; `src/app/` wires them). `legacy/` is the frozen v214 game, a reference only.
-- **Stage:** D6 (balance) is paused. D7 (art) is in progress:
-  - **D7-2 infantry:** soldiers are a rigged figure (`data/art/figure/male.json`) dressed in code-built uniforms, helmets
-    and gear, posed by IK. On the user's computer the game can also load local-only base bodies (see §3); the public
-    build (Pages) and a cloud clone always use the committed figure.
-  - **D7-3 vehicles:** Phase 1 done (34 v214 builders ported, `src/presentation/models/vehicles.js`). Phase 2 (models
-    with no v214 builder) has started: the Crusader II is built but **not committed** (see §3).
+- **Stage:** D0–D5 done; D6 (balance) paused. D7 (art) is far along and D8 (Campaign 1) has started:
+  - **D7-2 infantry:** soldiers are a rigged figure (`data/art/figure/male.json`) in code-built uniforms, helmets and
+    gear, posed by IK (phases A–C, `docs/infantry-art-plan.md`). On the user's computer the game can also load
+    local-only base bodies (see §3); a cloud clone always uses the committed figure. More headgear and kit: stopped by
+    the user until they ask again.
+  - **D7-3 vehicles:** every fielded vehicle and team weapon has a model (`docs/vehicle-model-plan.md`; the 23 vehicle
+    squads without one are never fielded: the British `_uk` duplicates in `data/rules/production.json` `exclude`, and
+    squads no faction builds). Three draw a stand-in (`stands_in` in `data/art/models.json`: Dodge WC54 ambulance,
+    German fuel truck, M4A1(76)). "No part in the air" fixed on two batches of models; about 45 older ones still to
+    check (the user: later).
+  - **Terrain art** T0–T8 (`docs/terrain-asset-plan.md`) and the **scale and terrain plan** S1–S8 plus its gun-pit
+    batches (`docs/scale-terrain-plan.md`) are done: one human scale (1.5), crews in open-topped vehicles, cover at the
+    men's scale, slopes, one-hex victory points, no hex outlines, real-width roads, trenches with depth, sandbagged
+    trenches and gun pits, dunes as ground, emplacements in their pits, gun pits that fit their hex.
+  - **D8 Campaign 1:** missions 1-1-1 (map `tobruk_perimeter`) and 1-1-3 (`tobruk_salient`) are built; 1-1-2 was passed
+    by the user (§3). Mission making is paused until the user's resources are ready.
 
-## 2. Recent work (all committed and pushed)
+## 2. Recent work
 
-| Commit | What was done |
+| Commit(s) | What was done |
 | --- | --- |
-| `dc55114` | Infantry art: headgear keeps its rim height; shoulder and elbow weights blend; stricter local-figure checks; one US body; sleeves end at the wrist; face tint; port-arms hold (rifle further out, muzzle off the face, firing hand `slide` back onto the stock wrist, left palm under the fore-end; the kneeling variant keeps the old hold for thigh clearance). |
-| `0a03f32` | Infantry art: one base body per climate, three faces per faction. |
-| `317c66a` | Infantry art phase A: local base figures, cloth materials, gear fit by girth. |
-| `d9b7fad` | Vehicle references for Phase 2 with the user's version decisions (`docs/vehicle-references.md`). |
-| `e24eb40`, `c7b0668` | D7-3 Phase 1: British and Afrikakorps v214 vehicle builders ported. |
+| (this file's commit and the two before it) | Emplacements drawn as their gun in a pit, manned (17 of 42 structures); gun pits that fit their hex (horseshoe rings, the 88 set up on its cross, no pit in a trench); this handover. |
+| `a4f62d1`, `f4d3eed`, `e176a89` | S7 trenches with depth, sandbag lips and gun pits; S8 dunes as ground. |
+| `e06bcb1` … `c6f2cc2` | One-hex VPs and 2+ hex buildings; no hex outlines on the ground; roads at real width. |
+| `3c6677b` … `895668d` | The scale and terrain plan; S1 one human scale; S2 crews in open-topped vehicles; S3 cover at the men's scale; S4 slopes. |
+| `8a7f311`, `03a5a4d`, `2581412` | Campaign 1 missions 1-1-1 and 1-1-3 (with the packed gun-carrier crash fix); mission making paused. |
+| `86685cc` … `e89d46b` | Terrain art T0–T8: painted ground, roads, patches, props, trees, winter, lines, buildings, effects, decor. |
+| `6fb13b3` … `5341ce5` | Vehicle rebuilds and phases 2–4 from the user's references; infantry phase C gear; joined loose parts. |
 
-Details: `CHANGELOG.md` (newest on top), `docs/infantry-art-plan.md`, `docs/vehicle-model-plan.md`.
+Details: `CHANGELOG.md` (newest on top) and the plan files named in §1.
 
 ## 3. What a cloud session cannot reach
 
@@ -44,43 +57,45 @@ Details: `CHANGELOG.md` (newest on top), `docs/infantry-art-plan.md`, `docs/vehi
 | --- | --- |
 | `data/art/local/` (git-ignored) | The local base bodies and faces, built from non-free models. Never committed, never fetched, never rebuilt from anything in the cloud. `tools/cod/*` (`build-local.js`, `check-local.js`, `fit.py`, `zones.js`) run only on the user's computer; their **unit tests** (`tests/tools/cod-*.test.js`) use fixtures and run anywhere. |
 | Blender and the MCP for Blender | No blockouts, no `fit.py` runs. Meshes stay code-built from blueprint numbers anyway. |
-| Browser pane, Claude in Chrome | Look at renders with the Node sheet script (§8), or with Playwright if the user agrees to installing it in a scratch folder. |
+| Browser pane, Claude in Chrome | Cloud containers have Chromium and Playwright pre-installed (`require('playwright')` from any folder; never install another copy): render the game in a scratch page and screenshot it, or use the Node sheet script (§8) for soldiers. |
 | The user's reference folders (`3d_blender_ref`, `../bf-scratch/`) | No blueprints or model-kit plans. A new vehicle needs references the user supplies or approves (§5). |
-| **Uncommitted work on the user's computer** | The **Crusader II** model (`data/art/models.json`, `models.schema.json`, `vehicles.js`, `models.test.js`, `docs/vehicle-references.md`), waiting for the user's approval; MPFB tooling (`tools/mpfb/`, `tools/tailor.js`, `assets/`). Don't recreate them here: the cloud branch would diverge from the user's copy. |
+| **Uncommitted work in an earlier container** | Mission **1-1-2** (Ras el Medauar: map `ras_el_medauar`, `data/missions/c1_1_2`, its text) was kept in a git stash of the 2026-12-26 container, outside the branch, as the user passed it; a stash is lost with its container, so unless it was saved since, 1-1-2 is rebuilt when mission making resumes |
+| **Uncommitted work on the user's computer** | MPFB tooling (`tools/mpfb/`, `tools/tailor.js`, `assets/`), if it is still there. Don't recreate it here: the cloud branch would diverge from the user's copy. |
 
 So **local-only (leave for a session on the user's computer):** anything that needs the local bodies (their sheets,
-`check-local`, the German winter greatcoat body, other German heads, face tuning), Blender work, and committing the
-Crusader II.
+`check-local`, the German winter greatcoat body, other German heads, face tuning) and Blender work.
 
-## 4. Open work a cloud session can do
+## 4. Open work
 
-Ask the user which to take before starting; none is in progress.
+Ask the user which to take before starting; none is in progress. The user stopped 3D model design (headgear, kit, new
+vehicles) and paused mission making and balance: start those only when they ask.
 
-**Small**
-1. **Test for the face-tint rule** in `tools/cod/zones.js` (the hue pull and brightness range after the median tint).
-   Today only "a normal skin texel is unchanged" is tested. Add a fixture face texel with a blue cast and one blown-out
-   texel to `tests/tools/cod-zones.test.js`; expect them pulled toward the skin base and inside 0.5–1.3× its brightness.
-2. **Sweep pose:** mine sweeping exists in the rules (controller `sweep`), but the `sweep` pose in
-   `data/art/poses.json` is not wired to it in `src/presentation/models/squad.js`.
+**Ready for a cloud session**
+1. **Models for the structures still drawn as discs** (25 of 42 unit structures: bunkers, base defences, the
+   Pantherturm and Tourelle, tunnels, the 25-pounder, BL 5.5-inch and Obice howitzer pits, the dead drop, the 20 mm point
+   fortification): an `emplacements` entry in `data/art/models.json` once a model exists; the howitzers need team weapon
+   models first. Code-built from published data, references reviewed by the user first.
+2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
+3. **The 88 in its pit:** at the human scale it is bigger than its hex (its rear arm and loaders reach past the ring),
+   and its centre sits between its set-up and packed footprints, so set up it stands a little back in its pit
+   (`docs/scale-terrain-plan.md`, batch 4 note).
 
-**Larger (plans exist; confirm with the user first)**
-3. **Infantry Phase C gear** (`docs/infantry-art-plan.md` §8, §9): class gear and headgear built in code
-   (`src/presentation/models/gear.js`, `headgear.js`, `data/art/infantry.json`), shown on the committed figure. The plan's
-   Phase B sheets (local bodies) are not approved yet, and its decisions 2–5 (§10) are open, so ask before building.
-4. **Vehicle Phase 2** (`docs/vehicle-model-plan.md`, `docs/vehicle-references.md`): only after the user approves
-   the Crusader II and says which vehicle is next.
-5. **Game work queued in `docs/handover.md`:** the US lead (84 %), a scatter-weapon accuracy model, the legacy maps'
-   symmetry, then per-squad overrides (`docs/ui-ux-plan.md` §13).
+**Paused by the user**
+4. **Campaign 1 missions:** 1-1-2 (§3), then 1-2-1 … 1-6-3 (`docs/game-plan.ko.md` §4 mission table); then
+   **Campaign 2** (Italy, D9).
+5. **Balance (D6):** the US lead (84 % in `docs/balance-log.md`), a scatter-weapon accuracy model, the legacy maps'
+   symmetry, per-squad overrides (`docs/ui-ux-plan.md` §13).
+6. **3D models:** more headgear and kit; the three stand-ins (§1).
 
 **Low**
-6. Licensed swatches for the three smock patterns from the user's sheet, before release.
-7. Phone alpha check; review of the D7-2i portraits.
+7. Licensed swatches for the three smock patterns from the user's sheet, before release.
+8. Phone alpha check (G-6: needs a real phone); review of the D7-2i portraits.
 
 ## 5. Action plan for the next session
 
 1. **Check out the branch** (the cloud session usually starts on it already):
    ```bash
-   git fetch origin claude/quirky-meitner-j1qzka && git checkout claude/quirky-meitner-j1qzka
+   git fetch origin claude/epic-heisenberg-4ei6si && git checkout claude/epic-heisenberg-4ei6si
    ```
 2. **Check the state.** Node 22 or newer (`npm test` passes a glob to `node --test`). No `npm install`: the project
    has no dependencies.
@@ -90,21 +105,24 @@ Ask the user which to take before starting; none is in progress.
    ```bash
    npm run check
    ```
-   Expect 608 pass and `check` ok. If not, stop and report before changing anything.
+   Expect 724 pass (or more, if later commits added tests) and `check` ok. If not, stop and report before changing
+   anything. A new session may be given a new branch name: work there, it continues this one.
 3. **Read first:** `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/unit-state.md`, `src/presentation/models/README.md`,
    and the plan for the chosen task (§4).
 4. **First reply:** confirm the state in two lines, say that local-only work (§3) waits for a session on the user's
    computer, and ask which §4 item to take.
-5. **Art changes:** render a sheet (§8), give it to the user, and commit only after they approve it.
+5. **Every step ends with a before/after sheet** (renders of the change; §8 or a Playwright page), sent to the user,
+   and commit only after they approve it; the user often asks for several steps in a row, so keep each step a separate
+   commit (or snapshot each finished step with `git add -A && git write-tree` and commit the trees in order later).
    **New vehicle references:** list the sources (published sizes, drawings) for the user's review before building a
    model from them.
 6. **Close every change:**
    - `CHANGELOG.md` (newest on top, player-facing words);
    - the plan file the task belongs to, and `src/presentation/models/README.md` for model code;
    - `npm test` and `npm run check`;
-   - commit only with the user's approval, then push to both branches:
+   - commit only with the user's approval, then push to the session's branch:
    ```bash
-   for b in claude/quirky-meitner-j1qzka claude/serene-fermat-1ih1m8; do git push -q origin HEAD:$b; done
+   git push -u origin claude/epic-heisenberg-4ei6si
    ```
 
 ## 6. Precautions, constraints and pitfalls
@@ -124,14 +142,18 @@ Ask the user which to take before starting; none is in progress.
 - Plans first for big work; the user approves art on rendered sheets and reviews every reference before it is used.
 
 **Git**
-- Work on `claude/quirky-meitner-j1qzka`, push to it and `claude/serene-fermat-1ih1m8`. Never open a pull request unless asked.
+- Work on the session's branch (`claude/epic-heisenberg-4ei6si` at this writing) and push only there. Never open a pull
+  request unless asked.
 - Commit only with the user's approval. Use the attribution trailer the session gives. Never put model ids in commits,
   code or docs.
 
 **Privacy, licences and safety**
 - The repository is public. **Nothing derived from the non-free base models** (meshes, textures, colours sampled from
-  them, renders of them) goes into it or into the Pages build. Never commit files from the user's reference folders.
-  Never copy CoH3 meshes or textures.
+  them, renders of them) goes into it or into the Pages build. Never commit files, images, meshes or textures from the
+  user's reference folders (`3d_blender_ref` and others): build geometry in code, never import or convert external
+  meshes or textures. Never copy CoH3 meshes or textures, or Burning Bridges images, maps or levels.
+- **Textures:** generate them in code; a free (CC0) texture only after the user approves that one first.
+- **No part in the air:** every mesh part touches what carries it (wheels on axles, jacks on pads, crew on seats).
 - Never send the user's email or personal details to an outside service (headers, URLs, payloads).
 - Downloads are untrusted: each in its own new folder, scripts in another, Python with `-I`.
 - GitHub scope: only `thomaslsh633/burning-front`.
@@ -246,8 +268,9 @@ vehicles at 8 directions in faction paint; it needs Playwright and Chromium, so 
 
 ## 9. Quick-start instruction for the next session
 
-> You are continuing Burning Front in a cloud session with no MCP servers, on branch `claude/quirky-meitner-j1qzka`.
-> Read `docs/session-handover.md`, then run `npm test` (expect 608 pass) and `npm run check`, and read the docs in §5
+> You are continuing Burning Front in a cloud session with no MCP servers, on the session's branch (it continues
+> `claude/epic-heisenberg-4ei6si`). Read `docs/session-handover.md`, then run `npm test` (expect 724 pass) and
+> `npm run check`, and read the docs in §5
 > step 3. Confirm the state in two lines, in English, note that local-only work (§3) waits for a session on the user's
 > computer, and ask which §4 item to take. Start nothing before they answer.
 > Follow `CLAUDE.md` and §6. Use ponytail mode: smallest change, and end each reply with one or two lines on what was

@@ -1,4 +1,4 @@
-# Handover: Burning Front rewrite (2026-11-26, D2 done)
+# Handover: Burning Front rewrite (2026-12-26)
 
 Read this first in a new session, then `CLAUDE.md`, `docs/ARCHITECTURE.md` and `docs/unit-state.md` (CLAUDE.md "Start of every task").
 
@@ -7,14 +7,14 @@ Read this first in a new session, then `CLAUDE.md`, `docs/ARCHITECTURE.md` and `
 | Item | State |
 | --- | --- |
 | Repository | `thomaslsh633/Burning-Front` |
-| Working branch | `claude/serene-fermat-1ih1m8` (continues `claude/focused-davinci-afa1h6`), pushed; D2-9 is the branch head |
+| Working branch | `claude/epic-heisenberg-4ei6si` (continues `claude/serene-fermat-1ih1m8` and earlier); each approved step is committed and pushed there |
 | Pull request | none (create one only when the user asks) |
-| Checks | `npm run check` passes; `npm test` passes (303 tests) |
-| Phase | **Stage D3** (2026-11-28; breakdown in `docs/dev-plan.ko.md` §5): D3-1 services, D3-2 renderer (Canvas 2D, terrain cache; `test32` map; `tools/greybox/fps.js`: 32×24 at 12.5 ms p95 with CPU ×4) done; D3-3a HUD shell, D3-3b card / sheets and D3-3c tile tray (legacy style: orders, abilities, kits, builds, production, research) done (`game.html`, `node tools/greybox/serve.js` → /game.html); D3-3d map UI done (shield banners; faction colours in `presentation/render/colours.js`); D3-3e flow done (preview panel, undo, long press, back, twist, keys); D3-4 playback done (animator, curtain); D3-5 screens done (menus, saves, settings, result, PWA; game.html opens on the title, a battle via ?map= or ?resume=); D3-6 gate passed (web test by the developer, 2026-11-30); D4 mission system split into 5 (dev-plan §5): D4-1 data, D4-2 `logic/mission`, D4-3 deployment, D4-4 screens (menu → Missions → briefing), D4-5 three test missions done — D4 complete; D5 AI split into 5: D5-1 tactical AI (`logic/ai`), D5-2 mission group orders, D5-3 wiring (mission enemy, skirmish vs computer), D5-4 AI vs AI tool (`reports/greybox/selfplay.md`), D5-5 gate done — D5 complete; D6 balance in progress (maps, slots, Pioneers fixed; the AI buys by simulated combat power, uses grenades; `docs/balance-log.md`); the game is now the same on both halves of a mirrored map (first mover 46 %); tier buildings are built by engineers (2026-12-03); one British faction (2026-12-03); D6 paused (user, 2026-12-03; Wehrmacht 7 %, others 56–74 %); D7 art split into 6, D7-1 bake rig done; D7-2 plan `docs/character-plan.md`, D7-2a bake engine (v214 port) done (`presentation/models/bake.js`); D7-2b reset (user, 2026-12-03): the procedural figure is dropped, soldiers to come from an existing rigged model (candidate: Quaternius, CC0); infantry rework plan 2026-12-05 (`docs/character-plan.md` §6, §8–11; looks per faction and squad in `docs/character-design.md`; uniform colour codes §7); bone-scale retune proven in a trial; D7-2b body import done (CC0 man in `data/art/figure/`, `presentation/models/skin.js`); D7-2c build, IK, per-man variation done; D7-2d garments: a CC0 WWII uniform fitted onto the body (`import-figure.js --fit`, `garment.js`, `data/art/outfits.json`: US, German, British BD / KD; one German cut for now; CC-BY per-nation uniforms on Sketchfab wait for an API token); D7-2e helmets done (M1, M40, Brodie shells traced from museum photos and scaled to measured sizes, `headgear.js`; M1 placed from a worn profile; DAK outfit; light skin tones via `tintOf`); uniforms checked against worn and museum photos (short US / UK jackets via a skirt band, BD colours, US tan M41); sleeves centred on the arms and down to the wrist, hands skin-toned (`partColour`, skin `regions`); essential class kits by rule (`data/art/infantry.json`, `soldierFor`), built from reusable real-sized parts (`gear.js`: haversack, shovel, canteen, straps, satchel, rocket bag, SCR-300, soft cap; partisan outfit; §7 colours restored; chinstraps and straps skipped; D7-2e closed); D7-2f poses (`poses.js`, `data/art/poses.json`: 17 poses incl. walk / run / throw / work / fall cycles for rifle, tube, pistol, flamethrower and tools, hands by IK on reference anchors, elbows and knees as hinges; D7-2g small arms done: 33 models in `data/art/small-arms.json` (remade from side photos: `prism` outlines and lathes), every produced weapon id mapped, `weapons.js`; crew and carry poses wait for the team-weapon models); D7-2h mostly done (infantry squads drawn as their living soldiers in a seeded wedge, `squad.js`; posed from morale, aiming while firing, walking along steps, each man in his own pose variant (`variants` in poses.json); formations by squad size with seeded spread (`formation`); throw / run / flinch / binoculars / work / fall in use; test32 frame budget met (looks bake within 8 ms a frame, load 0.9 s, `tools/greybox/fps.js`); the killed lie where they fell via the animator's `standing` / `fallen`; team weapons drawn as v214's ported gun models with their crews at the slots (`team-weapons.js`, all 45 squads; some borrow a model, `stands_in`); crews in v214 / CoH3 crew poses at the guns, packed formations: towed guns pushed, MGs and mortars carried (`packed` slots, `reach` poses); heavy guns only towed by vehicles, too few crew cannot move or retreat, crewless guns captured as the capturer's variant, MG tripods folded when carried, the AI captures guns and tows heavy ones (2026-12-06); sweep (no mines in the rules) still open); D7-2i portraits first slice (the squad leader's bust on the open unit card, `createModels(…).portrait`; review and T3 details open); D7-2j squad-type marks in military tones (7 tones × light / deep, whole helmet or band, 45 squads, `docs/squad-colour-plan.md`; a test bans neon / rainbow); D7-2k gear tells and camouflage (`infantry.json` `squads`: goggles, helmet nets, five smock patterns in `data/art/patterns.json`; three from the user's sheet need licensed swatches before release); mark palette = WWII camouflage dyes and BS 381C codes, bands only (`docs/squad-colour-plan.md` §1); webbing per outfit (outfit `kit`), FJ bandolier; D7-3 vehicles (plan `docs/vehicle-model-plan.md`): Phase 1 done (US, Wehrmacht, Afrikakorps, British), 34 v214 builders ported unchanged (`presentation/models/vehicles.js`, template `vehicle`; 2026-12-12); next the US lead (84 %), scatter-weapon accuracy model, legacy maps' symmetry, then per-squad overrides (plan: `docs/ui-ux-plan.md` §13). Stage G (kept as is): G-1 (all factions), G-2 / G-3 (greybox view: `node tools/greybox/serve.js` → `greybox.html`), G-4 (TTK report) done; G-5 done (time-to-kill report: 0 flagged), greybox with production / conversion on the new `greybox` map, phone check in emulation done; next: real-phone check (G-6) and the data-review sign-off, then D3 |
-| Data imported | all four factions (G-1, 2026-11-28): 287 squads (US 72, Wehrmacht 66, DAK 52, British 97) with `node tools/import-coh3/import.js <faction> --all`; 9 squads left out (see `reports/import/`) |
-| Maps | `skirmish` (22 × 14) and `faymonville` (48 × 48), converted from v214 |
+| Checks | `npm run check` passes (4 factions, 265 squads, 7 maps, 5 missions, 18 link warnings); `npm test` passes (724 tests) |
+| Phase | D0–D5 done, D6 (balance) paused, D7 (art) far along, D8 (Campaign 1) started: missions 1-1-1 and 1-1-3 built, mission making paused until the user's resources are ready. The current slice, its open work and the cloud-session rules: `docs/session-handover.md` |
+| Data imported | all four factions (G-1, 2026-11-28; `node tools/import-coh3/import.js <faction> --all`); 265 squads in the merged data after duplicates were cut (2026-12-11); 9 squads left out of the import (see `reports/import/`) |
+| Maps | `skirmish` (22 × 14) and `faymonville` (48 × 48, dressed as Italy), converted from v214; `greybox`, `river`, `test32` (test maps); `tobruk_perimeter`, `tobruk_salient` (Campaign 1) |
 
-The user writes in Korean (lately asking for English replies to save tokens). Code, comments and identifiers are in English.
+The user writes in English or Korean; reply in English unless asked otherwise. Code, comments and identifiers are in English.
 Personal single-developer project. The user approves designs; ask before conflicting with SPEC (CLAUDE.md).
 
 ## 2. Project in one paragraph
@@ -56,6 +56,11 @@ Turn-based hex tactics game for mobile (landscape) as a web PWA (JavaScript, Pix
 | 2026-11-28 | decisions: pinned units no counter; retreat arrival keeps the action; recrew any squad size; capture = sum of squad capture rates; building classes (hq / tier / doctrine / neutral); tier buildings 1000 / 1375 HP, HQ 2000, armour 35 (Sherman 8 / 11 / 16 hits) |
 | 2026-11-28 | production by tier slot (`hq`, `t1`–`t3`, branches `t2a` …), no doctrine buildings, HQ only engineers and recon, CoH3 tier tags place non-production units, research-locked conversion targets locked in production; `reports/production.md` |
 | 2026-11-28 | `production.json` per faction (`slots`, `tier2`, `buildings`); each building's units split into base / doctrine / research; HQ only base engineers and recon (mid-game engineers to tier buildings); conversions carry `unlock` + CoH3 battlegroup |
+| 2026-11-28 … 12-11 | Stages G (greybox play), D3 (first screen), D4 (missions), D5 (AI) and D6 (balance, then paused): `CHANGELOG.md` entries of those dates, `docs/balance-log.md` |
+| 2026-12-06 … 12-20 | D7 art: team weapon and vehicle models (v214 builders ported, then phases 2–4 from the user's references), infantry phases A–C (`docs/vehicle-model-plan.md`, `docs/infantry-art-plan.md`) |
+| 2026-12-18 … 12-20 | Terrain art T0–T8 (`docs/terrain-asset-plan.md`): painted ground, roads, props, trees, winter theatre, lines, buildings, effects |
+| 2026-12-20 | D8 Campaign 1: missions 1-1-1 (`8a7f311`) and 1-1-3 (`03a5a4d`) |
+| 2026-12-20 … 12-26 | Scale and terrain plan S1–S8 with its gun-pit batches (`docs/scale-terrain-plan.md`): one human scale, crews in open-topped vehicles, slopes, one-hex VPs, roads, trenches, gun pits, dunes, emplacements |
 
 D2 readiness fixes 1–7:
 1. **Data layers:** `data/base` → `data/units` → mods, merged by id (`src/services/data/merge.js`).
@@ -67,11 +72,12 @@ D2 readiness fixes 1–7:
    `assertOwnsOnly` tests them.
 7. **Text:** `data/i18n/ko.json` and `en.json`.
 
-## 4. Next steps (in order)
+## 4. Next steps
 
-1. **`logic/build`** (left out of D2-8): engineer construction needs the build-menu entities imported (stage G) and
-   runtime-placed lines / structures in `logic/terrain`. Decide whether to do it before or after G.
-2. Stage **G (greybox)**: import all four factions, art-free view with a map editor, time-to-kill report. After that, D3.
+The open work, in order, is in `docs/session-handover.md` §4. In short: models for the 25 structures still drawn as
+discs, "no part in the air" on the older models, then (paused by the user) Campaign 1 missions from 1-1-2 on, Campaign 2,
+balance (D6) and more 3D model work; the phone alpha check needs a real phone. `logic/build` construction from the
+build menu (walls, wire, mines) is still not built (§5).
 
 ## 5. Open issues and follow-ups
 
@@ -94,9 +100,10 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - Mod maps (`mods/<id>/maps/` not merged yet).
   - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1
     mission 1-1-1 built 2026-12-20 (`data/missions/c1_1_1`, map `tobruk_perimeter`, kind `mission`); 1-1-3 built
-    2026-12-20 (`data/missions/c1_1_3`, map `tobruk_salient`). 1-1-2 (Ras el Medauar, map `ras_el_medauar`) is built but
-    passed by the user for later: kept outside the branch, not committed. Mission making paused after 1-1-3
-    (user, 2026-12-20) until the resources are ready; then 1-1-2 (check its line points), then 1-2-1.
+    2026-12-20 (`data/missions/c1_1_3`, map `tobruk_salient`). 1-1-2 (Ras el Medauar, map `ras_el_medauar`) was built
+    but passed by the user for later: kept in a git stash of the session container, outside the branch, so it is lost
+    with that container unless saved (`docs/session-handover.md` §3). Mission making paused after 1-1-3 (user,
+    2026-12-20) until the resources are ready; then 1-1-2 (check its line points), then 1-2-1.
 - **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** the importer drops them (not in vocab; see
   `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),
@@ -172,7 +179,7 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - coh3stats.com works with curl, and with Node fetch only with `NODE_USE_ENV_PROXY=1`.
   - wikidocs.net is blocked.
 - **Git:**
-  - Commit on the session's branch (this one: `claude/serene-fermat-1ih1m8`) and push with `git push -u origin <branch>`.
+  - Commit on the session's branch (at this writing `claude/epic-heisenberg-4ei6si`) and push with `git push -u origin <branch>`, only after the user approves the step.
   - No pull request unless asked.
   - Commit messages end with the Co-Authored-By / Claude-Session lines given by the session.
 
@@ -247,4 +254,4 @@ node tools/i18n/seed.js
 **External sources**
 - CoH3 data: https://github.com/cohstats/coh3-data (`data/chunked`), statistics: https://coh3stats.com/
 - Burning Bridges notes: https://github.com/thomaslsh633/burning-bridge-data
-- Branch: https://github.com/thomaslsh633/Burning-Front/tree/claude/serene-fermat-1ih1m8
+- Branch: https://github.com/thomaslsh633/Burning-Front/tree/claude/epic-heisenberg-4ei6si
