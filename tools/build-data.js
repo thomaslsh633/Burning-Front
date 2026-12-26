@@ -135,11 +135,16 @@ export function mapSymmetry(m) {
   const same = (a, b) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
   const sites = (list, f) => { const a = new Set(list.map(x => f(x, false))); return list.filter(x => !a.has(f(x, true))); };
   const where = (s, t) => s.hexes.map(h => (t ? mk(h) : h)).sort().join(' ');
+  const hq = t => Object.values(m.structures).filter(s => s.kind === 'hq' && s.team === t).flatMap(s => s.hexes).map(fromKey);
+  const near = (p, t) => Math.min(...p.zone.flatMap(z => hq(t).map(h => distance(h, fromKey(z)))));
+  // a lone VP beside the middle of an even-sized map (no hex is the middle, and a point has one hex): it needs no mirror
+  // when it is as near both HQs (2026-12-21)
+  const even = p => p.kind === 'vp' && near(p, 'blue') === near(p, 'red');
   return [
     ...Object.keys(m.hexes).filter(k => !same(m.hexes[k], m.hexes[mk(k)])).slice(0, 5).map(k => `hex ${k} differs from ${mk(k)}`),
     ...sites(Object.values(m.structures), (s, t) => `${s.kind}|${t ? sw(s.team) : s.team}|${where(s, t)}`).map(s => `structure ${s.kind} at ${s.hexes.join(' ')} has no mirror`),
     ...sites(m.production, (s, t) => `${s.type}|${t ? sw(s.team) : s.team}|${where(s, t)}`).map(s => `tier site ${s.id} has no mirror`),
-    ...sites(m.points, (p, t) => `${p.kind}|${p.zone.map(h => (t ? mk(h) : h)).sort().join(' ')}`).map(p => `point ${p.id} has no mirror`),
+    ...sites(m.points.filter(p => !even(p)), (p, t) => `${p.kind}|${p.zone.map(h => (t ? mk(h) : h)).sort().join(' ')}`).map(p => `point ${p.id} has no mirror`),
     ...(m.deploy.blue && m.deploy.red && same(m.deploy.blue.zone.map(mk).sort(), [...m.deploy.red.zone].sort()) && mk(m.deploy.blue.rally) === m.deploy.red.rally ? [] : ['deploy zones or rally points are not mirrored']),
   ];
 }
@@ -147,7 +152,7 @@ export function mapSymmetry(m) {
 export function pointFairness(id, def) {
   const hq = t => (def.structures ?? []).filter(s => s.kind === 'hq' && s.team === t).flatMap(s => s.hexes).map(fromKey);
   if (!hq('blue').length || !hq('red').length) return [];
-  const near = (p, t) => Math.min(...[p.hex, ...(p.twin ? [p.twin] : [])].flatMap(c => disk(fromKey(c), p.radius ?? 0)).flatMap(z => hq(t).map(h => distance(h, z))));
+  const near = (p, t) => Math.min(...disk(fromKey(p.hex), p.radius ?? 0).flatMap(z => hq(t).map(h => distance(h, z))));
   const kinds = [...new Set((def.points ?? []).map(p => p.kind))];
   return kinds.flatMap(k => {
     const ps = def.points.filter(p => p.kind === k), b = ps.map(p => near(p, 'blue')).sort((x, y) => x - y), r = ps.map(p => near(p, 'red')).sort((x, y) => x - y);

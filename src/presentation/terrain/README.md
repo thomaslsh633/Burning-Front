@@ -57,8 +57,8 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   the first list; picked by the id) laid along the hex axis its footprint is longest on (a bridge: the axis with land at
   both ends), its hex centres in the model frame, `intact` / `damaged` (half HP or less) / `ruin` (collapsed); an unbuilt
   tier site gives nothing; `createGround(…).structuresOf` gives them in the map's theatre
-- `pointPieces(state, data, lookAt)` → the same shape (points.js, T6 batch 2): a mast on each capture point's hex (both
-  hexes of a twin), the theatre's `points.vp` look for a VP, else `points.resource`, turned by 60° steps seeded by the
+- `pointPieces(state, data, lookAt)` → the same shape (points.js, T6 batch 2): a mast on each capture point's hex, the
+  theatre's `points.vp` look for a VP, else `points.resource`, turned by 60° steps seeded by the
   id; `createGround(…).pointsOf` gives them in the map's theatre
 - `decorPieces(state, data, lookAt)` → the same shape plus `prop` (decor.js, T8): the map's `decor` entries in the
   theatre's `decor` looks, on their hex (plus `at` metres), turned toward `to` (cells `[[0, 0], [7, 0]]`: a jetty runs out

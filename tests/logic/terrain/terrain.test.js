@@ -193,10 +193,10 @@ test('explosives hit buildings at full damage; other damage scales by penetratio
   assert.equal(ap.state.map.changes.structures.h.hp, 1000 - Math.round(100 * 20 / 35));
 });
 
-test("compile: a twin point (the middle of an even-sized map) takes both centres' disks as its zone", () => {
-  const { map, errors } = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, points: [{ id: 'v', kind: 'vp', hex: '1,1', twin: '2,2', radius: 0 }] }, rules);
+test('compile: a point is one hex; its zone is the disk of its radius around it, cut at the map edge', () => {
+  const { map, errors } = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, points: [{ id: 'v', kind: 'vp', hex: '0,1', radius: 1 }] }, rules);
   assert.deepEqual(errors, []);
-  assert.deepEqual(map.points[0].zone, ['1,1', '2,2']);
+  assert.deepEqual([...map.points[0].zone].sort(), ['0,0', '0,1', '0,2', '1,0', '1,1', '1,2']);
 });
 
 test('compile: decor passes through for the renderer; one off the map or turned toward a hex not beside it is an error', () => {

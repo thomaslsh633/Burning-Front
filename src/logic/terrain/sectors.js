@@ -7,13 +7,13 @@ import { hexCentre } from './geometry.js';
 const mid = keys => { const ps = keys.map(k => { const [c, r] = k.split(',').map(Number); return hexCentre({ c, r }); }); return { x: ps.reduce((a, p) => a + p.x, 0) / ps.length, y: ps.reduce((a, p) => a + p.y, 0) / ps.length }; };
 
 /**
- * cols, rows; structures: [{ id, kind, hexes }]; points: [{ id, kind, hex, twin? }]; oob(k) → true outside the play area.
+ * cols, rows; structures: [{ id, kind, hexes }]; points: [{ id, kind, hex }]; oob(k) → true outside the play area.
  * → [{ id (the HQ's or point's id), hexes }], or [] with fewer than two seeds.
  */
 export function autoSectors({ cols, rows, structures, points, oob = () => false }) {
   const hqWeight = cols >= 40 ? 3.5 : 1;   // legacy v131: HQ sectors reach this many hexes further
   const seeds = [...structures.filter(s => s.kind === 'hq').map(s => ({ id: s.id, at: mid(s.hexes), w: hqWeight })),
-    ...points.filter(p => p.kind !== 'vp').map(p => ({ id: p.id, at: mid([p.hex, ...(p.twin ? [p.twin] : [])]), w: 0 }))];
+    ...points.filter(p => p.kind !== 'vp').map(p => ({ id: p.id, at: mid([p.hex]), w: 0 }))];
   if (seeds.length < 2) return [];
   const nearest = h => {
     const q = hexCentre(h);

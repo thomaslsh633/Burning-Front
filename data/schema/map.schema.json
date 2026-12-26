@@ -59,7 +59,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "kind": { "type": "string" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" }, "minItems": 1 }, "team": { "$ref": "#/$defs/Team" }, "name": { "$ref": "types.schema.json#/$defs/I18nKey" } },
+        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "kind": { "type": "string" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" }, "minItems": 2, "description": "2026-12-21: every building covers 2 hexes or more" }, "team": { "$ref": "#/$defs/Team" }, "name": { "$ref": "types.schema.json#/$defs/I18nKey" } },
         "additionalProperties": false,
         "required": ["id", "kind", "hexes"]
       }
@@ -68,7 +68,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "type": { "enum": ["t1", "t2", "t2a", "t2b", "t3", "t3a", "t3b"], "description": "the tier slot; each faction's building for it is in data/rules/production.json slots" }, "team": { "$ref": "#/$defs/Team" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" } },
+        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "type": { "enum": ["t1", "t2", "t2a", "t2b", "t3", "t3a", "t3b"], "description": "the tier slot; each faction's building for it is in data/rules/production.json slots" }, "team": { "$ref": "#/$defs/Team" }, "hexes": { "type": "array", "items": { "$ref": "#/$defs/HexKey" }, "minItems": 2, "description": "2026-12-21: every building covers 2 hexes or more" },
           "kind": { "enum": ["production", "production_heavy"] } },
         "additionalProperties": false,
         "required": ["id", "type", "team", "hexes"]
@@ -78,8 +78,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "kind": { "enum": ["vp", "manpower", "munition", "fuel"] }, "hex": { "$ref": "#/$defs/HexKey" },
-          "twin": { "$ref": "#/$defs/HexKey", "description": "a second centre hex: the zone is both hexes' disks (a middle point on a map with even columns and rows, where no single hex is the middle)" },
+        "properties": { "id": { "$ref": "types.schema.json#/$defs/Id" }, "kind": { "enum": ["vp", "manpower", "munition", "fuel"] }, "hex": { "$ref": "#/$defs/HexKey", "description": "the point's one hex (2026-12-21: no twin centres)" },
           "radius": { "type": "integer", "minimum": 0 }, "sector": { "type": "string" }, "name": { "$ref": "types.schema.json#/$defs/I18nKey" },
           "yield": { "type": "object", "propertyNames": { "enum": ["manpower", "munition", "fuel"] }, "additionalProperties": { "type": "integer", "minimum": 0 } } },
         "additionalProperties": false,

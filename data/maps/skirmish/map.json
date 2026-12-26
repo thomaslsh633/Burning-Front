@@ -1,5 +1,5 @@
 {
- "about": "Converted from the v214 map \"skirmish\" by tools/maps/import-legacy.js; edit freely. Made 180° symmetric from its blue (west) half (2026-12-07): ground, HQ, buildings, deployment, a twin centre for the VP. v214 buildings turned into tier sites t1 / t2a / t2b / t3; doctrine buildings dropped (2026-12-08).",
+ "about": "Converted from the v214 map \"skirmish\" by tools/maps/import-legacy.js; edit freely. Made 180° symmetric from its blue (west) half (2026-12-07): ground, HQ, buildings, deployment; one VP hex beside the middle as far from both HQs (2026-12-21). v214 buildings turned into tier sites t1 / t2a / t2b / t3; doctrine buildings dropped (2026-12-08).",
  "meta": {
   "id": "skirmish",
   "kind": "balanced",
@@ -92,28 +92,32 @@
    "id": "building_1",
    "kind": "house_small",
    "hexes": [
-    "13,3"
+    "13,3",
+    "14,3"
    ]
   },
   {
    "id": "building_2",
    "kind": "house_small",
    "hexes": [
-    "10,4"
+    "10,4",
+    "11,4"
    ]
   },
   {
    "id": "building_3",
    "kind": "house_small",
    "hexes": [
-    "11,9"
+    "11,9",
+    "10,9"
    ]
   },
   {
    "id": "building_4",
    "kind": "house_small",
    "hexes": [
-    "8,10"
+    "8,10",
+    "7,10"
    ]
   }
  ],
@@ -201,8 +205,7 @@
    "kind": "vp",
    "hex": "10,7",
    "radius": 2,
-   "name": "map.skirmish.point.cp_0",
-   "twin": "11,6"
+   "name": "map.skirmish.point.cp_0"
   },
   {
    "id": "cp_1",

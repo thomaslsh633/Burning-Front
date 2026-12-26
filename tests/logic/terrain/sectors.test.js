@@ -5,7 +5,7 @@ import { gameData } from '../../helpers/game-data.js';
 import fs from 'node:fs';
 
 const def = { cols: 10, rows: 6, structures: [{ id: 'hq_b', kind: 'hq', hexes: ['0,2'] }, { id: 'hq_r', kind: 'hq', hexes: ['9,3'] }],
-  points: [{ id: 'f1', kind: 'fuel', hex: '3,1' }, { id: 'f2', kind: 'fuel', hex: '6,4' }, { id: 'vp', kind: 'vp', hex: '5,2', twin: '4,3' }] };
+  points: [{ id: 'f1', kind: 'fuel', hex: '3,1' }, { id: 'f2', kind: 'fuel', hex: '6,4' }, { id: 'vp', kind: 'vp', hex: '5,2' }] };
 
 test('auto sectors: one per HQ and resource point, every in-bounds hex in exactly one, nearest seed', () => {
   const s = autoSectors({ ...def, oob: k => k === '0,0' });

@@ -75,6 +75,17 @@ test('a match on the converted Skirmish map: placements become units, buildings 
   for (const k of reach.keys()) assert.equal(hexAt(s, data, { c: +k.split(',')[0], r: +k.split(',')[1] }).featureKind === 'structure', false);
 });
 
+test('a VP has one hex: beside the middle of an even-sized balanced map it needs no mirror when it is as near both HQs; a building covers 2+ hexes', () => {
+  const m = hex => ({ cols: 6, rows: 4, hexes: {}, production: [], structures: { b: { kind: 'hq', team: 'blue', hexes: ['0,1', '0,2'] }, r: { kind: 'hq', team: 'red', hexes: ['5,2', '5,1'] } },
+    points: [{ id: 'v', kind: 'vp', hex, zone: [hex] }], deploy: { blue: { zone: ['1,1'], rally: '1,1' }, red: { zone: ['4,2'], rally: '4,2' } } });
+  assert.deepEqual(mapSymmetry(m('3,0')), [], '3 hexes from each HQ');
+  assert.deepEqual(mapSymmetry(m('2,1')), ['point v has no mirror'], 'one hex nearer blue');
+  const root = tempRoot();
+  writeJson(root, 'data/maps/lop/map.json', { meta: { id: 'lop', kind: 'historical', cols: 6, rows: 4 }, structures: [{ id: 'h', kind: 'house', hexes: ['2,2'] }],
+    deploy: { blue: { zone: ['1,1'], rally: '1,1' }, red: { zone: ['4,2'], rally: '4,2' } } });
+  assert.ok(buildData(root).errors.some(e => /lop/.test(e) && /hexes/.test(e)), buildData(root).errors.join('\n'));
+});
+
 test('map kinds: balanced maps are the same turned 180° (a build error otherwise), historical ones need not be; the map list carries the kind', () => {
   const data = gameData();
   for (const id of ['greybox', 'test32', 'skirmish']) assert.deepEqual([data.maps[id].kind, mapSymmetry(data.maps[id])], ['balanced', []], id);

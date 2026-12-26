@@ -175,14 +175,15 @@ Movement keeps costs and paths, vision keeps sight lines and cover per shot; bot
 
 - **Schema:** layer sizes match `cols × rows`; every legend code is known.
 - **Words:** every terrain id is in `data/rules/terrain.json`; every unit is in the unit data.
-- **Placement:** structures do not overlap each other, water or map edges; points and placements are on passable hexes;
+- **Placement:** structures do not overlap each other, water or map edges; every building (structure or tier site) covers
+  2 hexes or more (2026-12-21, the schema's `minItems`); points and placements are on passable hexes;
   each side has a deployment zone and a rally point.
 - **Lines:** every line kind is an edge kind in terrain.json; at least two points; inside the map.
 - **Fairness (2026-12-01, D6-2; a warning in `reports/data-links.md`):** for each kind of capture point, the distances
   from each side's HQ to each point's nearest zone hex match as sets. One victory point a hex nearer one HQ decided AI
-  matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). On an even-width odd-r map a single centre
-  point cannot be mirror-symmetric: give it a `twin` centre (the mirror hex of `hex`, adjacent), so its zone is both
-  disks and exactly symmetric (2026-12-02).
+  matches (greybox: 86 % for that side; centred; the 45–47 % first-move figure did not reproduce, see `docs/balance-log.md`). A point is one hex (2026-12-21; the
+  `twin` centres of 2026-12-02 are gone). An even-sized map has no middle hex, so a lone VP sits on a hex beside the
+  middle that is as far from both HQs (skirmish 10,7; test32 16,10; greybox 9,7); `mapSymmetry` asks no mirror of such a VP.
 - **Map kinds and symmetry (2026-12-07):** `meta.kind` is required: `balanced`, `historical` or `mission`. A balanced map (greybox,
   test32, skirmish) is the same turned 180° about the map centre, (c, r) → (cols − 1 − c, rows − 1 − r) with blue and red
   swapped: terrain, HQs and other structures, tier sites, point zones, deployment zones and rally points

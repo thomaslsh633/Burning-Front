@@ -132,9 +132,10 @@ test('a squad uses its anti-tank grenade on a vehicle its rifles cannot hurt, wh
 });
 
 test('the AI plays a mirrored position the same way on both halves of a map turned 180° (no compass tie-breaks)', () => {
-  const data = gameData(), m = data.maps.test32, resources = { manpower: 600, munition: 30, fuel: 40 };
+  // river: its points are all mirror pairs (test32 and skirmish have one VP beside the middle, 2026-12-21)
+  const data = gameData(), m = data.maps.river, resources = { manpower: 600, munition: 30, fuel: 40 };
   const mir = h => H(m.cols - 1 - h.c, m.rows - 1 - h.r), mk = k => key(mir(fromKey(k))), sw = t => ({ blue: 'red', red: 'blue' })[t] ?? t;
-  const store = createStore(createMatch({ map: { id: 'test32' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
+  const store = createStore(createMatch({ map: { id: 'river' }, mode: 'capture', order: ['blue', 'red'], rng: 1, units: [],
     teams: { blue: { faction: 'american', resources, tickets: 120 }, red: { faction: 'american', resources, tickets: 120 } } }, data), data, { rngFrom: x => createRng({ state: x }) });
   store.dispatch({ type: 'StartMatch', side: null });
   while (store.getState().match.turn < 6) for (const cmd of aiTurn(store.getState, store.getState().match.side, data)) store.dispatch(cmd);

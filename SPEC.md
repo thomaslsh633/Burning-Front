@@ -93,6 +93,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   no HQ capture, no "cannot deploy" clause; optional round cap (v202). Checked at each side's turn start; both sides out at
   once: the side whose turn starts wins; after the round cap the higher surviving unit value wins, equal is a draw.
 - Buildings by class (2026-11-28): HQ, tier buildings (production), neutral buildings (houses, church); no doctrine buildings.
+  Every building covers 2 hexes or more (2026-12-21; the maps' one-hex houses and tier sites took a free hex beside them).
   Tiers stop at T3 (by faction); a tier may split into branches (T2A / T2B). Every building can be destroyed, in every mode
   (2026-11-26). Tier and HQ buildings: CoH3 armour 35 (below every tank gun's penetration) and HP in CoH3's ratio
   1500 : 2000 : 3000 scaled so a Sherman 75 mm needs at least 8 hits: T1–T2 1000 HP (8 hits), T3 1375 (11), HQ 2000 (16)
@@ -114,8 +115,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 
 ## 3. Points, economy, production
 - A point is captured by holding its zone (VP radius 2, resource points radius 1) through turn-start ticks, never by stepping on a hex (v59).
-  A point in the middle of a map with even columns and rows has two centre hexes (map `twin`, mirror images): its zone is
-  both disks, so it is exactly as near both sides (2026-12-02, D6; greybox and test32 VPs).
+  A point is one hex (2026-12-21; the two-hex "twin" middle points of 2026-12-02 are gone). An even-sized balanced map has
+  no middle hex, so its lone VP sits beside the middle on a hex as far from both HQs (skirmish, test32, greybox); the
+  zone is then not an exact mirror image.
 - Capture by squad (2026-11-28, `data/balance/economy.json`): at each of the side's own turn starts the capturing squads'
   CoH3 capture rates add up (riflemen / grenadiers 1.25; per squad, not per man); 2 points neutralise an enemy point or
   capture a neutral one; the steps enemy → neutral → own are separate (at most one step per tick, the rest is not carried

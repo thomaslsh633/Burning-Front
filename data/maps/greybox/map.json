@@ -74,14 +74,16 @@
    "id": "house_n",
    "kind": "house",
    "hexes": [
-    "11,3"
+    "11,3",
+    "12,3"
    ]
   },
   {
    "id": "house_s",
    "kind": "house",
    "hexes": [
-    "8,8"
+    "8,8",
+    "7,8"
    ]
   }
  ],
@@ -91,7 +93,8 @@
    "type": "t1",
    "team": "blue",
    "hexes": [
-    "3,2"
+    "3,2",
+    "4,2"
    ]
   },
   {
@@ -99,7 +102,8 @@
    "type": "t2",
    "team": "blue",
    "hexes": [
-    "0,2"
+    "0,2",
+    "1,2"
    ]
   },
   {
@@ -107,7 +111,8 @@
    "type": "t2a",
    "team": "blue",
    "hexes": [
-    "1,9"
+    "1,9",
+    "0,9"
    ]
   },
   {
@@ -115,7 +120,8 @@
    "type": "t2b",
    "team": "blue",
    "hexes": [
-    "3,9"
+    "3,9",
+    "4,9"
    ]
   },
   {
@@ -123,7 +129,8 @@
    "type": "t3",
    "team": "blue",
    "hexes": [
-    "0,11"
+    "0,11",
+    "0,10"
    ],
    "kind": "production_heavy"
   },
@@ -132,7 +139,8 @@
    "type": "t3a",
    "team": "blue",
    "hexes": [
-    "2,11"
+    "2,11",
+    "3,11"
    ],
    "kind": "production_heavy"
   },
@@ -141,7 +149,8 @@
    "type": "t3b",
    "team": "blue",
    "hexes": [
-    "4,0"
+    "4,0",
+    "5,0"
    ],
    "kind": "production_heavy"
   },
@@ -150,7 +159,8 @@
    "type": "t1",
    "team": "red",
    "hexes": [
-    "16,9"
+    "16,9",
+    "15,9"
    ]
   },
   {
@@ -158,7 +168,8 @@
    "type": "t2",
    "team": "red",
    "hexes": [
-    "19,9"
+    "19,9",
+    "18,9"
    ]
   },
   {
@@ -166,7 +177,8 @@
    "type": "t2a",
    "team": "red",
    "hexes": [
-    "18,2"
+    "18,2",
+    "19,2"
    ]
   },
   {
@@ -174,7 +186,8 @@
    "type": "t2b",
    "team": "red",
    "hexes": [
-    "16,2"
+    "16,2",
+    "15,2"
    ]
   },
   {
@@ -182,7 +195,8 @@
    "type": "t3",
    "team": "red",
    "hexes": [
-    "19,0"
+    "19,0",
+    "19,1"
    ],
    "kind": "production_heavy"
   },
@@ -191,7 +205,8 @@
    "type": "t3a",
    "team": "red",
    "hexes": [
-    "17,0"
+    "17,0",
+    "16,0"
    ],
    "kind": "production_heavy"
   },
@@ -200,7 +215,8 @@
    "type": "t3b",
    "team": "red",
    "hexes": [
-    "15,11"
+    "15,11",
+    "14,11"
    ],
    "kind": "production_heavy"
   }
@@ -209,8 +225,7 @@
   {
    "id": "vp",
    "kind": "vp",
-   "hex": "9,5",
-   "twin": "10,6",
+   "hex": "9,7",
    "radius": 1
   },
   {

@@ -57,21 +57,18 @@ const waitsForTow = (state, data, team, g) => g.kind === 'team_weapon' && g.fsm.
 export const maxRange = (unit, data) => Math.max(0, ...firingWeapons(unit, data).map(w => (w.weapon.attack?.range_hex ? weaponRange(unit, w, data) : 0)));
 const hpShare = (u, data) => { const max = fullHp(u, data); return max ? u.members.reduce((n, m) => n + m.hp, 0) / max : 0; };
 
-/** A capture point's centre hexes (two for a twin point: the middle of an even-sized map). */
-const centres = p => [p.hex, ...(p.twin ? [p.twin] : [])].map(fromKey);
-
 /** Where the team's units head (hexes), or null to hold where they stand. */
 export function goalsOf(state, data, team) {
   const seen = seenEnemies(state, data, team), enemies = seen.map(e => e.pos), m = state.mission && data.missions?.[state.mission.id];
   if (m) {
     if (m.player !== team) return null;   // a mission's defender holds (group orders give it more, D5-2)
     const want = m.objectives.filter(o => o.primary && state.mission.objectives[o.id] === 'active');
-    const hexes = want.flatMap(o => (o.area ? m.areas[o.area].map(fromKey) : o.point ? centres(mapOf(state, data).points.find(p => p.id === o.point))
+    const hexes = want.flatMap(o => (o.area ? m.areas[o.area].map(fromKey) : o.point ? [fromKey(mapOf(state, data).points.find(p => p.id === o.point).hex)]
       : seen.filter(e => (o.targets ?? []).includes(e.id)).map(e => e.pos)));
     return hexes.length ? hexes : enemies;
   }
   if (state.match.mode === 'capture') {
-    const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner !== team).flatMap(centres);
+    const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner !== team).map(p => fromKey(p.hex));
     if (points.length) return points;
   }
   return enemies.length ? enemies : [state.teams[enemyOf(state, team)]?.rally].filter(Boolean);
@@ -87,7 +84,7 @@ export function goalOf(state, data, team, u) {
   const o = orderOf(state, data, u.id);
   if (!o && !state.mission && state.match.mode === 'capture' && !canCapture(u.sbps, data)) {
     const enemy = enemyOf(state, team), seen = seenEnemies(state, data, team).map(e => e.pos);
-    const theirs = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).flatMap(centres);
+    const theirs = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).map(p => fromKey(p.hex));
     return seen.length ? seen : theirs.length ? theirs : [state.teams[enemy]?.rally].filter(Boolean);
   }
   if (!o) return goalsOf(state, data, team);
@@ -201,7 +198,7 @@ function fortifyFor(state, data, team, u) {
   const w = data.balance.ai.fortify, kinds = fortifyKinds(u, data), rally = state.teams[enemyOf(state, team)]?.rally;
   if (!kinds.length || !rally) return null;
   const ok = cmd => (validate(state, cmd, data) ? null : cmd), toRally = h => distance(h, rally);
-  const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === team && centres(p).some(c => distance(c, u.pos) <= w.point_range));
+  const points = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === team && distance(fromKey(p.hex), u.pos) <= w.point_range);
   const mine = data.balance.fortify.kinds.mine;
   const mines = kinds.includes('mine') && mineKeys(state, team).length < w.max_mines && (state.teams[team].resources.munition ?? 0) >= (mine.cost.munition ?? 0) + w.munition_reserve;
   for (const p of points) {
@@ -228,7 +225,7 @@ function fortifyFor(state, data, team, u) {
 function blindShot(state, data, team, u) {
   if (!blindWeapons(u, data).length) return null;
   const enemy = enemyOf(state, team), seen = seenBy(state, data, team).hexes;
-  const hexes = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).flatMap(centres).filter(h => !seen.has(key(h)));
+  const hexes = mapOf(state, data).points.filter(p => state.points.find(x => x.id === p.id)?.owner === enemy).map(p => fromKey(p.hex)).filter(h => !seen.has(key(h)));
   for (const h of [...soundHexes(state, data, team).map(fromKey), ...hexes.sort((a, b) => distance(a, u.pos) - distance(b, u.pos))]) {
     const cmd = { type: 'AttackHex', side: team, unit: u.id, hex: h };
     if (!validate(state, cmd, data)) return cmd;

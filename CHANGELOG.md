@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — One-hex victory points, buildings of two hexes or more (2026-12-21)
+- A victory point is one hex. On skirmish, test32 and greybox the centre VP no longer spans two hexes: it sits on one
+  hex beside the middle that is exactly as far from both HQs (skirmish 10,7; test32 16,10; greybox 9,7).
+- Every building covers at least two hexes: the one-hex houses, the church and every one-hex tier site on skirmish, river,
+  greybox, test32 and Faymonville took a free hex beside it (never a road, water, a point or a walled edge; mirrored on
+  balanced maps). None had to be removed. The map build refuses a one-hex building.
+
 ## rewrite — Slopes instead of cliffs (2026-12-20)
 - Hills are now smooth slopes about two hexes wide, shaded by the light from the left, instead of raised hexes with
   vertical cliff walls. Hill 209, the 1-1-1 knoll and Faymonville's ridges read as hills; men, guns, trees, walls,
