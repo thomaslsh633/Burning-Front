@@ -149,12 +149,12 @@ test('pitOf (S7 batch 4): a pit cut down to its hex opens where the gun\'s low p
   assert.ok(pak.r === cap && models.pitOf(s.units.u1, 'german').r > cap, 'the PaK 40 needs more than its hex: cut down');
   const near = (o, t) => o.some(([a, w]) => Math.abs(deg(a) - t) <= deg(w) + 8);
   assert.ok(near(pak.open, 150) && near(pak.open, 210), 'its split trails pass the ring behind, either side');
-  assert.ok(near(pak.open, 101 % 360) || near(pak.open, 259), 'and a cover man at its side');
+  assert.ok(near(pak.open, 90) && near(pak.open, 270), 'and its cover men, one either side');
   assert.ok(pak.open.every(([a]) => deg(a) > 60 && deg(a) < 300), 'its front stays closed');
   assert.ok(mortar.r < cap && mortar.open.length === 0, 'the mortar fits: a whole ring');
-  assert.ok(flak.r === cap && near(flak.open, 180), 'the 88\'s rear arm out behind');
-  const g = build(art.models.flak36, art.paints.german), shown = g.spots.slice(0, 4).filter(([, d]) => d * art.infantry.figure_scale > cap).length;
-  assert.ok(flak.open.filter(([, w]) => w !== Math.PI / g.rim.length).length === shown, 'only the four men the emplacement shows open it, not the empty cover slots');
+  assert.ok(flak.r === cap && near(flak.open, 0) && near(flak.open, 180), 'the 88\'s arms pass the ring, ahead and behind');
+  const g = build(art.models.flak36, art.paints.german), arm = a => deg(a) < 10 || deg(a) > 350 || Math.abs(deg(a) - 180) < 10;
+  assert.ok(flak.open.every(([a, w]) => w === Math.PI / g.rim.length && arm(a)), 'only its arms: its men stand inside the ring');
 });
 
 test('emplacements (S7 batch 3): each names a unit structure; a gun emplacement a team weapon model and a crew entity that dresses as a soldier', () => {

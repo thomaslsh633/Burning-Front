@@ -194,14 +194,25 @@ test('team weapons set up: a crew slot with a grip (the Vickers gunner on the sp
   assert.ok(n > 0);
 });
 
-test('team weapons: centre is the spot on the gun\'s axis nearest its whole footprint (both meshes, every crew spot), so a long trail does not push the men off the hex', () => {
+test('team weapons: each form sits on its hex by its own middle: set up, the spot on its axis nearest its pit\'s contents (low parts, crew spots); packed, nearest its whole footprint', () => {
+  const nearest = (pts, cx) => { const far = c => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - c, y) + r)); return far(cx) <= Math.min(far(0), far(cx - 0.05), far(cx + 0.05)) + 1e-6; };
   for (const [id, m] of models) {
-    const g = build(m, [90, 90, 90]), pts = [...m.crew, ...m.packed].map(s => [s.at[0], s.at[1], 0.25]);
-    for (const P of [g.hull.P, g.packed.P]) for (let i = 0; i < P.length; i += 3) pts.push([P[i], P[i + 1], 0]);
-    const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
-    assert.ok(far(g.centre) <= Math.min(far(0), far(g.centre - 0.05), far(g.centre + 0.05)) + 1e-6, `${id}: nearer than the axle or a step either way`);
+    const g = build(m, [90, 90, 90]), inPit = m.crew.map(s => [s.at[0], s.at[1], 0.35]), onMove = m.packed.map(s => [s.at[0], s.at[1], 0.25]);
+    for (let i = 0; i < g.hull.P.length; i += 3) if (g.hull.P[i + 2] < 0.5) inPit.push([g.hull.P[i], g.hull.P[i + 1], 0.15]);
+    for (let i = 0; i < g.packed.P.length; i += 3) onMove.push([g.packed.P[i], g.packed.P[i + 1], 0]);
+    assert.ok(nearest(inPit, g.centre), `${id}: set up, in the middle of its pit (nearer than the axle or a step either way)`);
+    assert.ok(nearest(onMove, g.packedCentre), `${id}: packed, in the middle of its footprint`);
   }
   assert.ok(build(data.art.models.g17pdr, [90, 90, 90]).centre < -1, '17-pdr: well behind the axle (a 3.9 m trail)');
+});
+
+test('the 88 in its pit: set up, it stands on its cross\'s centre with its men inside a ring cut down to its hex; only the arms\' ends pass it, ahead and behind', () => {
+  const g = build(data.art.models.flak36, [90, 90, 90]), grow = data.art.infantry.figure_scale, cap = 7 / Math.sqrt(3);
+  assert.ok(Math.abs(g.centre - (2.68 - 3.0) / 2) < 0.05, `between its front and rear pads: ${g.centre}`);
+  assert.ok(g.packedCentre > g.centre + 0.8, 'packed, on its bogies and drawbar, its middle further ahead');
+  assert.ok(g.spots.every(([, d]) => d * grow <= cap), 'every man inside the ring, with room to stand');
+  const out = g.rim.flatMap((d, i) => (d * grow > cap ? [(i + 0.5) * (360 / g.rim.length)] : []));
+  assert.ok(out.length && out.every(a => a < 10 || a > 350 || Math.abs(a - 180) < 10), `only the arms' ends, ahead and behind: ${out}`);
 });
 
 test('team weapons (S7 batch 2): a gun pit holds the set-up gun\'s low parts and every crew spot; reach is how far the muzzle is ahead of the centre', () => {

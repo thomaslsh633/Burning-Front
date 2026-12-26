@@ -8,13 +8,14 @@ import { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 
 /** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint, drawn k times its size (a
  *  squad's own gun by its barrel: squad.js gunScale). A gun with `tow` moves with its trails open, lifted by the crew: the
- *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. centre: the x (metres) on the gun's axis
- *  nearest to every point of both meshes and every crew spot (0.25 m a man), so the drawn unit can sit on its hex centre.
- *  pit: the radius (metres, from that x on the axis) of a round gun pit holding the set-up gun's low parts (under 0.5 m: its
- *  carriage, trails, legs) and its crew at their spots, with room to stand (S7 batch 2); reach: how far the set-up gun reaches
- *  ahead of that x (its muzzle). rim: how far those low parts reach (the same measure) in each of RIM sectors of the map's turn
- *  from the muzzle (model y is left: sector i covers i·360/RIM … (i+1)·360/RIM degrees); spots: each set-up crew slot's
- *  [turn, reach] alike (S7 batch 4: a ring cut down to its hex opens where they pass it). */
+ *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. Each form sits on its hex centre by its own
+ *  middle: centre, the x (metres) on the set-up gun's axis nearest to its pit's contents (its low parts, under 0.5 m: carriage,
+ *  trails, legs, 0.15 m to spare; its crew at their spots, 0.35 m to stand), so it stands in the middle of its pit; packedCentre,
+ *  the x nearest to every point of the packed mesh and every packed slot (0.25 m a man). pit: the radius (metres, from centre)
+ *  of the round gun pit holding those contents (S7 batch 2); reach: how far the set-up gun reaches ahead of centre (its muzzle).
+ *  rim: how far those low parts reach (the same measure) in each of RIM sectors of the map's turn from the muzzle (model y is
+ *  left: sector i covers i·360/RIM … (i+1)·360/RIM degrees); spots: each set-up crew slot's [turn, reach] alike (S7 batch 4: a
+ *  ring cut down to its hex opens where they pass it). */
 const RIM = 72;   // a team weapon's rim sectors (5° each)
 export function teamWeapon(m, paint, k = 1) {
   const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
@@ -25,12 +26,11 @@ export function teamWeapon(m, paint, k = 1) {
     packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
   }
   if (k !== 1) for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i++) g.P[i] *= k;   // uniform: normals unchanged
-  const pts = [...m.crew, ...m.packed].map(s => [s.at[0] * k, s.at[1] * k, 0.25]);
-  for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i += 3) pts.push([g.P[i], g.P[i + 1], 0]);
-  const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
-  let [lo, hi] = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
-  for (let i = 0; i < 40; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (far(a) > far(b)) lo = a; else hi = b; }   // far() is convex
-  const centre = (lo + hi) / 2, turn = (x, y) => (Math.atan2(-y, x - centre) + 2 * Math.PI) % (2 * Math.PI), rim = new Array(RIM).fill(0);
+  const inPit = m.crew.map(s => [s.at[0] * k, s.at[1] * k, 0.35]), onMove = m.packed.map(s => [s.at[0] * k, s.at[1] * k, 0.25]);
+  for (let i = 0; i < hull.P.length; i += 3) if (hull.P[i + 2] < 0.5 * k) inPit.push([hull.P[i], hull.P[i + 1], 0.15]);
+  for (let i = 0; i < packed.P.length; i += 3) onMove.push([packed.P[i], packed.P[i + 1], 0]);
+  const centre = middle(inPit), packedCentre = middle(onMove);
+  const turn = (x, y) => (Math.atan2(-y, x - centre) + 2 * Math.PI) % (2 * Math.PI), rim = new Array(RIM).fill(0);
   const spots = m.crew.map(s => [turn(s.at[0] * k, s.at[1] * k), Math.hypot(s.at[0] * k - centre, s.at[1] * k) + 0.35]);
   let reach = 0;
   for (let i = 0; i < hull.P.length; i += 3) {
@@ -38,7 +38,15 @@ export function teamWeapon(m, paint, k = 1) {
     reach = Math.max(reach, x - centre);
     if (hull.P[i + 2] < 0.5 * k) rim[b] = Math.max(rim[b], Math.hypot(x - centre, y) + 0.15);
   }
-  return { hull, packed, centre, pit: Math.max(...rim, ...spots.map(s => s[1])), reach, rim, spots };
+  return { hull, packed, centre, packedCentre, pit: Math.max(...rim, ...spots.map(s => s[1])), reach, rim, spots };
+}
+
+/** The x on the axis nearest to all of `pts` ([x, y, room]: the farthest reach, room added, is least there). */
+function middle(pts) {
+  const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
+  let [lo, hi] = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
+  for (let i = 0; i < 40; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (far(a) > far(b)) lo = a; else hi = b; }   // far() is convex
+  return (lo + hi) / 2;
 }
 
 /** A vehicle ported from v214 (vehicles.js) or drawn from blueprints (blueprint-vehicles.js): its builder's mesh in the side's paint, moved so the model's centre `x0`

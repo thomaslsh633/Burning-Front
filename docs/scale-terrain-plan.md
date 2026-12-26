@@ -125,6 +125,11 @@ by the cut). Gun pits the same way, round.
   team weapon set up on a trench hex gets no pit (the trench holds it); an emplacement keeps its pit there. Left: the 88
   stays bigger than its hex at the human scale (its rear arm and loaders reach out behind the ring); its centre still
   sits between its set-up and packed footprints (the drawbar), so set up it stands a little back in its pit.
+- The 88 in its pit done (2026-12-26): each form of a team weapon is drawn by its own middle: set up, the middle of what
+  its pit holds (mesh.js `centre`: nearest its low parts and crew spots), packed, its whole footprint's (`packedCentre`).
+  The 88 now stands on the centre of its cross, not 1.7 m back; 15 other guns move 0.1–1.3 m forward in rings up to
+  0.8 m smaller (the 2-pdr now fits its hex); machine guns and the German mortar do not move. Its three riflemen stand
+  inside the ring; only the ends of its front and rear arms pass the bags, through the ring's front and back openings.
 
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.

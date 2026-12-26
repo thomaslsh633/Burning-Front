@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The 88 in its pit (2026-12-26)
+- A set-up gun stands in the middle of its gun pit: each form is drawn by its own middle (set up: the middle of what its
+  pit holds, its low parts and crew; packed: its whole footprint). The 88 stands on the centre of its cross instead of
+  1.7 m back; 15 other guns move 0.1–1.3 m forward in rings up to 0.8 m smaller, and the 2-pounder now fits its hex.
+- The 88's three riflemen stand inside its ring; only the ends of its front and rear arms pass the bags, through the
+  ring's front and back openings. Look only: rules unchanged.
+
 ## rewrite — Campaign 1, mission 1-1-2 "Ras el Medauar Heights" (2026-12-26)
 - The second campaign mission: 1 May 1941, the south-west corner of the Tobruk perimeter. An assault group and an MG34
   go through two gaps the pioneers blew in the wire and take Posts R6 and R7 on Hill 209; the second star for losing no

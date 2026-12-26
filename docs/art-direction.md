@@ -380,7 +380,8 @@ their drawing from each hex and its neighbours:
    round scrape ringed with the same bags, no wider than its hex, open behind and in front of a long barrel; batch 3:
    gun emplacements the same, their guns manned by their own crew, fighting positions as the ringed scrape alone; batch 4:
    a gun too big for its hex gets a horseshoe open where its trails, legs or men pass, the 88 set up on its cross without
-   its bogies, no pit for a team weapon in a trench), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
+   its bogies, no pit for a team weapon in a trench; each set-up gun in the middle of its pit, the 88's men inside the
+   ring), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
    bank. Drawn in v214's layers by the look's `style`: a gravel road has a dirt shoulder, a dark edge, the gravel with a
    generated grain, two wheel ruts and a pale crown; a desert track a soft edge, a thin surface the sand shows through,
    two dark ruts and a lighter hump; a street a kerb and setts with grain.

@@ -417,9 +417,9 @@
         { "at": [-1.45, 0.1, 0.75], "pose": "gun-loader-stand", "turn": -6 },
         { "at": [-0.55, 1, 0.75], "pose": "gun-layer-stand", "turn": 90 },
         { "at": [-1.3, -1.25], "pose": "gun-loader", "turn": -23 },
-        { "at": [-0.8, 2.42], "pose": "ready", "turn": -130, "armed": true },
-        { "at": [-2.6, 2.2], "pose": "crouch", "turn": -126, "armed": true },
-        { "at": [-1.72, -2.42], "pose": "ready", "turn": 141, "armed": true }
+        { "at": [-0.85, 1.95], "pose": "ready", "turn": -130, "armed": true },
+        { "at": [-1.95, 1.25], "pose": "crouch", "turn": -126, "armed": true },
+        { "at": [-1.05, -2], "pose": "ready", "turn": 141, "armed": true }
       ],
       "packed": [
         { "at": [-3.41, 0.35], "pose": "push-trail", "turn": 25, "grip": [[-3.04, 0.16, 0.75], [-2.97, 0.16, 0.75]] },

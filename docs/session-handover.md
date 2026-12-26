@@ -42,7 +42,7 @@ At this file's last update `npm test` gave 725 pass, 0 fail, and `npm run check`
 
 | Commit(s) | What was done |
 | --- | --- |
-| `aa85426`, `afb6eb7`, `73552c2`, then this file's update | Emplacements drawn as their gun in a pit, manned (17 of 42 structures); gun pits that fit their hex (horseshoe rings, the 88 set up on its cross, no pit in a trench); this handover; mission 1-1-2 saved as built. |
+| `aa85426` … `a0e93c5`, then this file's update | Emplacements drawn as their gun in a pit, manned (17 of 42 structures); gun pits that fit their hex (horseshoe rings, the 88 set up on its cross, no pit in a trench); this handover; mission 1-1-2 saved as built; the 88 in its pit (each gun drawn by its own middle, set up or packed). |
 | `a4f62d1`, `f4d3eed`, `e176a89` | S7 trenches with depth, sandbag lips and gun pits; S8 dunes as ground. |
 | `e06bcb1` … `c6f2cc2` | One-hex VPs and 2+ hex buildings; no hex outlines on the ground; roads at real width. |
 | `3c6677b` … `895668d` | The scale and terrain plan; S1 one human scale; S2 crews in open-topped vehicles; S3 cover at the men's scale; S4 slopes. |
@@ -76,21 +76,18 @@ vehicles) and paused mission making and balance: start those only when they ask.
    fortification): an `emplacements` entry in `data/art/models.json` once a model exists; the howitzers need team weapon
    models first. Code-built from published data, references reviewed by the user first.
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
-3. **The 88 in its pit:** at the human scale it is bigger than its hex (its rear arm and loaders reach past the ring),
-   and its centre sits between its set-up and packed footprints, so set up it stands a little back in its pit
-   (`docs/scale-terrain-plan.md`, batch 4 note).
 
 **Paused by the user**
-4. **Campaign 1 missions:** the user's review of 1-1-2 (saved as built; check its line points), then 1-2-1 … 1-6-3
+3. **Campaign 1 missions:** the user's review of 1-1-2 (saved as built; check its line points), then 1-2-1 … 1-6-3
    (`docs/game-plan.ko.md` §4 mission table); then
    **Campaign 2** (Italy, D9).
-5. **Balance (D6):** the US lead (84 % in `docs/balance-log.md`), a scatter-weapon accuracy model, the legacy maps'
+4. **Balance (D6):** the US lead (84 % in `docs/balance-log.md`), a scatter-weapon accuracy model, the legacy maps'
    symmetry, per-squad overrides (`docs/ui-ux-plan.md` §13).
-6. **3D models:** more headgear and kit; the three stand-ins (§1).
+5. **3D models:** more headgear and kit; the three stand-ins (§1).
 
 **Low**
-7. Licensed swatches for the three smock patterns from the user's sheet, before release.
-8. Phone alpha check (G-6: needs a real phone); review of the D7-2i portraits.
+6. Licensed swatches for the three smock patterns from the user's sheet, before release.
+7. Phone alpha check (G-6: needs a real phone); review of the D7-2i portraits.
 
 ## 5. Action plan for the next session
 
