@@ -14,6 +14,13 @@
   "rows": 12
  },
  {
+  "id": "ras_el_medauar",
+  "kind": "mission",
+  "name": "map.ras_el_medauar.name",
+  "cols": 20,
+  "rows": 14
+ },
+ {
   "id": "river",
   "kind": "balanced",
   "name": "map.river.name",

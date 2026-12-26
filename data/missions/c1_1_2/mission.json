@@ -1,0 +1,46 @@
+{
+  "about": "Campaign 1, mission 1-1-2 (tutorial, docs/game-plan.ko.md §4.2): Ras el Medauar, 1 May 1941. Reiss's assault group goes through the gaps the pioneers blew in the wire and takes two posts on Hill 209; for the second star, without losing a squad. Teaches setting up a machine gun, suppressing and pinning, and closing in to assault; Feldwebel Brück explains each in turn.",
+  "id": "c1_1_2",
+  "map": "ras_el_medauar",
+  "name": "mission.c1_1_2.name",
+  "briefing": "mission.c1_1_2.briefing",
+  "player": "blue",
+  "turn_limit": 12,
+  "par_turns": 8,
+  "sides": {
+    "blue": {
+      "faction": "afrika_korps",
+      "units": [
+        { "id": "assault_north", "sbps": "panzergrenadier_ak", "hex": "1,4", "facing": 0 },
+        { "id": "assault_south", "sbps": "panzergrenadier_ak", "hex": "1,9", "facing": 0 },
+        { "id": "mg_team", "sbps": "hmg_mg34_ak", "hex": "2,7", "facing": 0 }
+      ]
+    },
+    "red": {
+      "faction": "british",
+      "units": [
+        { "id": "r7_section", "sbps": "australian_light_infantry_africa_uk", "hex": "13,4", "facing": 3, "group": "posts" },
+        { "id": "r6_section", "sbps": "australian_light_infantry_africa_uk", "hex": "13,10", "facing": 3, "group": "posts" }
+      ]
+    }
+  },
+  "areas": {
+    "post_r7": { "hexes": ["13,4", "14,4"] },
+    "post_r6": { "hexes": ["13,10", "14,10"] }
+  },
+  "objectives": [
+    { "id": "take_r6", "type": "capture", "area": "post_r6", "primary": true, "text": "mission.c1_1_2.obj.take_r6" },
+    { "id": "take_r7", "type": "capture", "area": "post_r7", "primary": true, "text": "mission.c1_1_2.obj.take_r7" },
+    { "id": "keep_squads", "type": "protect", "targets": ["assault_north", "assault_south", "mg_team"], "text": "mission.c1_1_2.obj.keep_squads" }
+  ],
+  "fail": [{ "type": "turn_limit" }, { "type": "all_lost" }],
+  "triggers": [
+    { "id": "brueck_setup", "when": { "turn": 1 }, "do": [{ "message": "mission.c1_1_2.msg.setup" }, { "message": "mission.c1_1_2.msg.suppress" }] },
+    { "id": "brueck_assault", "when": { "turn": 2 }, "do": [{ "message": "mission.c1_1_2.msg.assault" }] },
+    { "id": "r6_taken", "when": { "objective_done": "take_r6" }, "do": [{ "message": "mission.c1_1_2.msg.r6" }] },
+    { "id": "r7_taken", "when": { "objective_done": "take_r7" }, "do": [{ "message": "mission.c1_1_2.msg.r7" }] }
+  ],
+  "groups": {
+    "posts": { "order": "hold" }
+  }
+}

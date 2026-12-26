@@ -8,8 +8,8 @@ This handover is for a **cloud Claude Code session**: a fresh clone of the repos
 says what that rules out.
 
 Branch `claude/epic-heisenberg-4ei6si` (earlier sessions: `claude/serene-fermat-1ih1m8`, `claude/quirky-meitner-j1qzka`).
-At this file's commit `npm test` gives 724 pass, 0 fail, and `npm run check` is ok (4 factions, 265 squads, 7 maps,
-5 missions, 18 link warnings).
+At this file's last update `npm test` gave 725 pass, 0 fail, and `npm run check` was ok (4 factions, 265 squads,
+8 maps, 6 missions, 18 link warnings).
 
 ---
 
@@ -34,14 +34,15 @@ At this file's commit `npm test` gives 724 pass, 0 fail, and `npm run check` is 
     batches (`docs/scale-terrain-plan.md`) are done: one human scale (1.5), crews in open-topped vehicles, cover at the
     men's scale, slopes, one-hex victory points, no hex outlines, real-width roads, trenches with depth, sandbagged
     trenches and gun pits, dunes as ground, emplacements in their pits, gun pits that fit their hex.
-  - **D8 Campaign 1:** missions 1-1-1 (map `tobruk_perimeter`) and 1-1-3 (`tobruk_salient`) are built; 1-1-2 was passed
-    by the user (§3). Mission making is paused until the user's resources are ready.
+  - **D8 Campaign 1:** missions 1-1-1 (map `tobruk_perimeter`), 1-1-2 (`ras_el_medauar`) and 1-1-3 (`tobruk_salient`)
+    are built. 1-1-2 was passed by the user for a later review and saved as built (2026-12-26). Mission making is
+    paused until the user's resources are ready.
 
 ## 2. Recent work
 
 | Commit(s) | What was done |
 | --- | --- |
-| (this file's commit and the two before it) | Emplacements drawn as their gun in a pit, manned (17 of 42 structures); gun pits that fit their hex (horseshoe rings, the 88 set up on its cross, no pit in a trench); this handover. |
+| `aa85426`, `afb6eb7`, `73552c2`, then this file's update | Emplacements drawn as their gun in a pit, manned (17 of 42 structures); gun pits that fit their hex (horseshoe rings, the 88 set up on its cross, no pit in a trench); this handover; mission 1-1-2 saved as built. |
 | `a4f62d1`, `f4d3eed`, `e176a89` | S7 trenches with depth, sandbag lips and gun pits; S8 dunes as ground. |
 | `e06bcb1` … `c6f2cc2` | One-hex VPs and 2+ hex buildings; no hex outlines on the ground; roads at real width. |
 | `3c6677b` … `895668d` | The scale and terrain plan; S1 one human scale; S2 crews in open-topped vehicles; S3 cover at the men's scale; S4 slopes. |
@@ -59,7 +60,6 @@ Details: `CHANGELOG.md` (newest on top) and the plan files named in §1.
 | Blender and the MCP for Blender | No blockouts, no `fit.py` runs. Meshes stay code-built from blueprint numbers anyway. |
 | Browser pane, Claude in Chrome | Cloud containers have Chromium and Playwright pre-installed (`require('playwright')` from any folder; never install another copy): render the game in a scratch page and screenshot it, or use the Node sheet script (§8) for soldiers. |
 | The user's reference folders (`3d_blender_ref`, `../bf-scratch/`) | No blueprints or model-kit plans. A new vehicle needs references the user supplies or approves (§5). |
-| **Uncommitted work in an earlier container** | Mission **1-1-2** (Ras el Medauar: map `ras_el_medauar`, `data/missions/c1_1_2`, its text) was kept in a git stash of the 2026-12-26 container, outside the branch, as the user passed it; a stash is lost with its container, so unless it was saved since, 1-1-2 is rebuilt when mission making resumes |
 | **Uncommitted work on the user's computer** | MPFB tooling (`tools/mpfb/`, `tools/tailor.js`, `assets/`), if it is still there. Don't recreate it here: the cloud branch would diverge from the user's copy. |
 
 So **local-only (leave for a session on the user's computer):** anything that needs the local bodies (their sheets,
@@ -81,7 +81,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
    (`docs/scale-terrain-plan.md`, batch 4 note).
 
 **Paused by the user**
-4. **Campaign 1 missions:** 1-1-2 (§3), then 1-2-1 … 1-6-3 (`docs/game-plan.ko.md` §4 mission table); then
+4. **Campaign 1 missions:** the user's review of 1-1-2 (saved as built; check its line points), then 1-2-1 … 1-6-3
+   (`docs/game-plan.ko.md` §4 mission table); then
    **Campaign 2** (Italy, D9).
 5. **Balance (D6):** the US lead (84 % in `docs/balance-log.md`), a scatter-weapon accuracy model, the legacy maps'
    symmetry, per-squad overrides (`docs/ui-ux-plan.md` §13).
@@ -105,7 +106,7 @@ vehicles) and paused mission making and balance: start those only when they ask.
    ```bash
    npm run check
    ```
-   Expect 724 pass (or more, if later commits added tests) and `check` ok. If not, stop and report before changing
+   Expect 725 pass (or more, if later commits added tests) and `check` ok. If not, stop and report before changing
    anything. A new session may be given a new branch name: work there, it continues this one.
 3. **Read first:** `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/unit-state.md`, `src/presentation/models/README.md`,
    and the plan for the chosen task (§4).
@@ -269,7 +270,7 @@ vehicles at 8 directions in faction paint; it needs Playwright and Chromium, so 
 ## 9. Quick-start instruction for the next session
 
 > You are continuing Burning Front in a cloud session with no MCP servers, on the session's branch (it continues
-> `claude/epic-heisenberg-4ei6si`). Read `docs/session-handover.md`, then run `npm test` (expect 724 pass) and
+> `claude/epic-heisenberg-4ei6si`). Read `docs/session-handover.md`, then run `npm test` (expect 725 pass) and
 > `npm run check`, and read the docs in §5
 > step 3. Confirm the state in two lines, in English, note that local-only work (§3) waits for a session on the user's
 > computer, and ask which §4 item to take. Start nothing before they answer.

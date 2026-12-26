@@ -1,0 +1,154 @@
+{
+ "about": "Mission 1-1-2 (Ras el Medauar Heights, docs/game-plan.ko.md §4.2): the south-west salient of the Tobruk perimeter on 1 May 1941. Afrikakorps assault infantry and a machine gun come in from the west through two gaps the pioneers blew in the wire; an Australian section holds each post: R7 on the crown of Hill 209, R6 on the flat ground to the south. Shell craters and a rocky rise give the approach cover and the machine gun a firing position.",
+ "meta": {
+  "id": "ras_el_medauar",
+  "kind": "mission",
+  "theatre": "north_africa",
+  "cols": 20,
+  "rows": 14,
+  "name": "map.ras_el_medauar.name"
+ },
+ "legend": {
+  "ground": {
+   ".": "hardpan",
+   "d": "desert",
+   "=": "road"
+  },
+  "objects": {
+   ".": null,
+   "c": "crater",
+   "b": "bush",
+   "s": "scree",
+   "R": "rock",
+   "t": "trench"
+  }
+ },
+ "ground": [
+  "ddd..............dd.",
+  ".d.................d",
+  "....................",
+  "....................",
+  "....................",
+  "....................",
+  "...dd...............",
+  "....................",
+  "....................",
+  "....................",
+  "============........",
+  "...........=........",
+  "......d.....=.....d.",
+  ".....ddd....=......d"
+ ],
+ "objects": [
+  "....................",
+  "....................",
+  "..b........c........",
+  "b..b.c..............",
+  ".......c.c...tt...b.",
+  "....c...s...........",
+  ".b....c.sR..........",
+  ".....b...s..........",
+  "......c..c.c........",
+  ".....R..c........b..",
+  ".............tt.....",
+  ".......c........b...",
+  "..b.b....cc.........",
+  "...................."
+ ],
+ "elevation": [
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000001110000",
+  "00000000000011111000",
+  "00000000000011111000",
+  "00000000000011111000",
+  "00000000000001110000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000",
+  "00000000000000000000"
+ ],
+ "lines": [
+  {
+   "id": "wire_north",
+   "kind": "wire",
+   "points": [
+    [
+     10.75,
+     -0.4
+    ],
+    [
+     10.75,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "wire_middle",
+   "kind": "wire",
+   "points": [
+    [
+     10.75,
+     4.4
+    ],
+    [
+     10.75,
+     9.4
+    ]
+   ]
+  },
+  {
+   "id": "wire_south",
+   "kind": "wire",
+   "points": [
+    [
+     10.75,
+     10.6
+    ],
+    [
+     10.75,
+     13.4
+    ]
+   ]
+  },
+  {
+   "id": "r7_sandbags",
+   "kind": "sandbag_row",
+   "points": [
+    [
+     12.8,
+     3.2
+    ],
+    [
+     12.5,
+     4
+    ],
+    [
+     12.8,
+     4.8
+    ]
+   ]
+  },
+  {
+   "id": "r6_sandbags",
+   "kind": "sandbag_row",
+   "points": [
+    [
+     12.8,
+     9.2
+    ],
+    [
+     12.5,
+     10
+    ],
+    [
+     12.8,
+     10.8
+    ]
+   ]
+  }
+ ]
+}

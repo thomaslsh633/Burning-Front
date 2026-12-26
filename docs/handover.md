@@ -9,10 +9,10 @@ Read this first in a new session, then `CLAUDE.md`, `docs/ARCHITECTURE.md` and `
 | Repository | `thomaslsh633/Burning-Front` |
 | Working branch | `claude/epic-heisenberg-4ei6si` (continues `claude/serene-fermat-1ih1m8` and earlier); each approved step is committed and pushed there |
 | Pull request | none (create one only when the user asks) |
-| Checks | `npm run check` passes (4 factions, 265 squads, 7 maps, 5 missions, 18 link warnings); `npm test` passes (724 tests) |
-| Phase | D0–D5 done, D6 (balance) paused, D7 (art) far along, D8 (Campaign 1) started: missions 1-1-1 and 1-1-3 built, mission making paused until the user's resources are ready. The current slice, its open work and the cloud-session rules: `docs/session-handover.md` |
+| Checks | `npm run check` passes (4 factions, 265 squads, 8 maps, 6 missions, 18 link warnings); `npm test` passes (725 tests) |
+| Phase | D0–D5 done, D6 (balance) paused, D7 (art) far along, D8 (Campaign 1) started: missions 1-1-1, 1-1-2 (saved as built, the user's review still to come) and 1-1-3 built, mission making paused until the user's resources are ready. The current slice, its open work and the cloud-session rules: `docs/session-handover.md` |
 | Data imported | all four factions (G-1, 2026-11-28; `node tools/import-coh3/import.js <faction> --all`); 265 squads in the merged data after duplicates were cut (2026-12-11); 9 squads left out of the import (see `reports/import/`) |
-| Maps | `skirmish` (22 × 14) and `faymonville` (48 × 48, dressed as Italy), converted from v214; `greybox`, `river`, `test32` (test maps); `tobruk_perimeter`, `tobruk_salient` (Campaign 1) |
+| Maps | `skirmish` (22 × 14) and `faymonville` (48 × 48, dressed as Italy), converted from v214; `greybox`, `river`, `test32` (test maps); `tobruk_perimeter`, `ras_el_medauar`, `tobruk_salient` (Campaign 1) |
 
 The user writes in English or Korean; reply in English unless asked otherwise. Code, comments and identifiers are in English.
 Personal single-developer project. The user approves designs; ask before conflicting with SPEC (CLAUDE.md).
@@ -59,7 +59,7 @@ Turn-based hex tactics game for mobile (landscape) as a web PWA (JavaScript, Pix
 | 2026-11-28 … 12-11 | Stages G (greybox play), D3 (first screen), D4 (missions), D5 (AI) and D6 (balance, then paused): `CHANGELOG.md` entries of those dates, `docs/balance-log.md` |
 | 2026-12-06 … 12-20 | D7 art: team weapon and vehicle models (v214 builders ported, then phases 2–4 from the user's references), infantry phases A–C (`docs/vehicle-model-plan.md`, `docs/infantry-art-plan.md`) |
 | 2026-12-18 … 12-20 | Terrain art T0–T8 (`docs/terrain-asset-plan.md`): painted ground, roads, props, trees, winter theatre, lines, buildings, effects |
-| 2026-12-20 | D8 Campaign 1: missions 1-1-1 (`8a7f311`) and 1-1-3 (`03a5a4d`) |
+| 2026-12-20 | D8 Campaign 1: missions 1-1-1 (`8a7f311`) and 1-1-3 (`03a5a4d`); 1-1-2, built the same day, saved 2026-12-26 |
 | 2026-12-20 … 12-26 | Scale and terrain plan S1–S8 with its gun-pit batches (`docs/scale-terrain-plan.md`): one human scale, crews in open-topped vehicles, slopes, one-hex VPs, roads, trenches, gun pits, dunes, emplacements |
 
 D2 readiness fixes 1–7:
@@ -75,7 +75,7 @@ D2 readiness fixes 1–7:
 ## 4. Next steps
 
 The open work, in order, is in `docs/session-handover.md` §4. In short: models for the 25 structures still drawn as
-discs, "no part in the air" on the older models, then (paused by the user) Campaign 1 missions from 1-1-2 on, Campaign 2,
+discs, "no part in the air" on the older models, then (paused by the user) the review of 1-1-2 and Campaign 1 missions from 1-2-1 on, Campaign 2,
 balance (D6) and more 3D model work; the phone alpha check needs a real phone. `logic/build` construction from the
 build menu (walls, wire, mines) is still not built (§5).
 
@@ -100,10 +100,10 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - Mod maps (`mods/<id>/maps/` not merged yet).
   - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1
     mission 1-1-1 built 2026-12-20 (`data/missions/c1_1_1`, map `tobruk_perimeter`, kind `mission`); 1-1-3 built
-    2026-12-20 (`data/missions/c1_1_3`, map `tobruk_salient`). 1-1-2 (Ras el Medauar, map `ras_el_medauar`) was built
-    but passed by the user for later: kept in a git stash of the session container, outside the branch, so it is lost
-    with that container unless saved (`docs/session-handover.md` §3). Mission making paused after 1-1-3 (user,
-    2026-12-20) until the resources are ready; then 1-1-2 (check its line points), then 1-2-1.
+    2026-12-20 (`data/missions/c1_1_3`, map `tobruk_salient`). 1-1-2 (Ras el Medauar, `data/missions/c1_1_2`, map
+    `ras_el_medauar`) was built the same day, passed by the user for a later review, and saved as built 2026-12-26.
+    Mission making paused after 1-1-3 (user, 2026-12-20) until the resources are ready; then the review of 1-1-2
+    (check its line points), then 1-2-1.
 - **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** the importer drops them (not in vocab; see
   `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),

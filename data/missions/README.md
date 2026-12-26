@@ -23,6 +23,10 @@ Missions (D4 tests, `node tools/greybox/missions.js` → `reports/greybox/missio
 - `c1_1_1` — Campaign 1, 1-1-1 *Fortress Perimeter Recon* (tutorial, map `tobruk_perimeter`): Afrikakorps scouts reach
   three observation points (the knoll, the wadi head, the dunes); secondary: stay unseen. Brück's messages teach moving,
   cover, sight.
+- `c1_1_2` — Campaign 1, 1-1-2 *Ras el Medauar Heights* (tutorial, map `ras_el_medauar`): take Posts R6 and R7 on
+  Hill 209 (capture by area); secondary: lose no squad. Brück's messages teach setting up the machine gun, suppression
+  and pinning, closing in. Built 2026-12-20, saved as built 2026-12-26; the user's review is still to come (check its
+  line points then).
 - `c1_1_3` — Campaign 1, 1-1-3 *The Siege Line* (tutorial, map `tobruk_salient`): Afrikakorps holds the trenches before
   Hill 209 until turn 8 against Australian infantry and two waves with Matildas (turns 2, 4); secondary: keep both
   anti-tank guns. Brück's messages teach setting up guns in their arc, MG overwatch (Hold), the mortar barrage into fog,

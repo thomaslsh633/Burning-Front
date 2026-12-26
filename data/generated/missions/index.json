@@ -6,6 +6,12 @@
   "player": "blue"
  },
  {
+  "id": "c1_1_2",
+  "name": "mission.c1_1_2.name",
+  "map": "ras_el_medauar",
+  "player": "blue"
+ },
+ {
   "id": "c1_1_3",
   "name": "mission.c1_1_3.name",
   "map": "tobruk_salient",

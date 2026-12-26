@@ -159,3 +159,17 @@ test('hold and protect (1-1-3): the line held to turn 8 wins, a lost anti-tank g
   const red = Object.values(s0.units).find(u => u.team === 'red').id;
   assert.deepEqual(missionTick(place(left, red, { c: 9, r: 3 }), data).state.match.over, { winner: 'red', reason: 'objective_failed' }, 'an Australian in the trench, none of ours');
 });
+
+test('capture an area (1-1-2): done when a player unit stands in it and no enemy does; a lost squad fails the secondary, the mission goes on', () => {
+  const posts = data.missions.c1_1_2, s0 = atTurn(startMission(posts, data, 1), 3);
+  const contested = missionTick(place(s0, 'assault_south', { c: 14, r: 10 }), data).state;   // beside the section still in R6
+  assert.equal(contested.mission.objectives.take_r6, 'active');
+  const r6 = missionTick(place(without(s0, 'r6_section'), 'assault_south', { c: 14, r: 10 }), data).state;
+  assert.deepEqual([r6.mission.objectives.take_r6, r6.mission.objectives.take_r7, r6.match.over], ['done', 'active', null]);
+  const lost = missionTick(without(s0, 'mg_team'), data).state;
+  assert.deepEqual([lost.mission.objectives.keep_squads, lost.match.over], ['failed', null]);
+  const both = place(place(without(without(s0, 'r6_section'), 'r7_section'), 'assault_south', { c: 13, r: 10 }), 'assault_north', { c: 13, r: 4 });
+  const won = missionTick(both, data).state;
+  assert.deepEqual(won.match.over, { winner: 'blue', reason: 'objectives' });
+  assert.equal(missionStars(won, posts), 3, 'no squad lost, within par turns');
+});

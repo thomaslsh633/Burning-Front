@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Campaign 1, mission 1-1-2 "Ras el Medauar Heights" (2026-12-26)
+- The second campaign mission: 1 May 1941, the south-west corner of the Tobruk perimeter. An assault group and an MG34
+  go through two gaps the pioneers blew in the wire and take Posts R6 and R7 on Hill 209; the second star for losing no
+  squad.
+- Feldwebel Brück explains setting up and packing up the machine gun, suppressed and pinned troops, and closing in from
+  crater to crater (Korean and English).
+- Built on 20 December and kept back for a later review; added now as built, so it is not lost.
+
 ## rewrite — Gun pits that fit (2026-12-26)
 - Big guns (anti-tank guns, Bofors, 88) no longer have sandbags running across their trails or under their crew: the ring
   opens where they pass, a horseshoe open behind.
