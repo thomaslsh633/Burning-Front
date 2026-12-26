@@ -74,7 +74,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
 1. **Models for the structures still drawn as discs** (25 of 42 unit structures: bunkers, base defences, the
    Pantherturm and Tourelle, tunnels, the 25-pounder, BL 5.5-inch and Obice howitzer pits, the dead drop, the 20 mm point
    fortification): an `emplacements` entry in `data/art/models.json` once a model exists; the howitzers need team weapon
-   models first. Code-built from published data, references reviewed by the user first.
+   models first. Code-built from published data, references reviewed by the user first. Plan, groups and batches:
+   `docs/structure-model-plan.md` (draft 2026-12-26, for the user's review).
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**

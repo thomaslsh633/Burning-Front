@@ -75,7 +75,7 @@ D2 readiness fixes 1–7:
 ## 4. Next steps
 
 The open work, in order, is in `docs/session-handover.md` §4. In short: models for the 25 structures still drawn as
-discs, "no part in the air" on the older models, then (paused by the user) the review of 1-1-2 and Campaign 1 missions from 1-2-1 on, Campaign 2,
+discs (`docs/structure-model-plan.md`), "no part in the air" on the older models, then (paused by the user) the review of 1-1-2 and Campaign 1 missions from 1-2-1 on, Campaign 2,
 balance (D6) and more 3D model work; the phone alpha check needs a real phone. `logic/build` construction from the
 build menu (walls, wire, mines) is still not built (§5).
 
