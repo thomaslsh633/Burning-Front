@@ -5,9 +5,10 @@
 // terrain id in code. Borders are domain-warped (≤ 0.5 radius) and softened by three jittered samples; each look's
 // surface adds its grain and pattern (meadow dry patches, field furrows, sand ripples, water, ruts, vine rows, forest
 // floor, snow drifts, cracked ice); water and forest banks shade by relief; a slow macro tone and per-pixel grain run over everything.
-import { neighbour } from '../../logic/hex/index.js';
-import { mapOf } from '../../logic/terrain/index.js';
+import { neighbour, fromKey } from '../../logic/hex/index.js';
+import { mapOf, hexAt } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
+import { trenchLines } from './trenches.js';
 import { decalsOf, decalPainter, drawTracks, hash01 } from './decals.js';
 import { valueNoise } from './noise.js';
 import { propsOf } from './props.js';
@@ -126,7 +127,7 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  *   earth, dust } (what a hit or a vehicle throws up there, T7) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
 export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
-  let cache = null, surface = null;
+  let cache = null, surface = null, trenches = null;
   const theatreOf = m => m.theatre ?? art.default_theatre, seedOf = m => [...m.id].reduce((s, ch) => s * 31 + ch.charCodeAt(0), 7) & 0xffff;
   const isGround = (m, id) => lookOf(art, theatreOf(m), id)?.class === 'ground';
   /** The ground id a hex is painted with: its own, or under a feature (road, street) the commonest ground around it. */
@@ -162,6 +163,15 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     effectAt(state, data, h) {
       const m = mapOf(state, data), fx = art.theatres[theatreOf(m)].effects, id = m.hexes[`${h.c},${h.r}`]?.ground ?? data.rules.terrain.default_ground;
       return { kind: fx.by_ground?.[id] ?? fx.ground, earth: fx.earth, dust: fx.dust };
+    },
+    /** The trench lines now (trenches.js trenchLines): the map's trenches and the ones the sides dug, again when the hexes change. */
+    trenchesOf(state, data) {
+      const m = mapOf(state, data), ch = state.map.changes.hexes;
+      if (trenches?.m !== m || trenches.ch !== ch) {
+        const isTrench = k => { const t = hexAt(state, data, fromKey(k)); return t.featureKind === 'object' && t.featureId === 'trench'; };
+        trenches = { m, ch, lines: trenchLines(m, isTrench, seedOf(m)) };
+      }
+      return trenches.lines;
     },
     /** The map's continuous ground height (height.js heightField from the hexes' elevation levels), made once per map. */
     surfaceOf(state, data) {

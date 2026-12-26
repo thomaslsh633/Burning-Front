@@ -393,7 +393,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Terrain (2026-12-18): the ground is painted as continuous land in each map theatre's looks (`data/art/terrain.json`;
   North Africa when a map names no theatre), not as tiles; roads, streets and trenches run as smooth lines through the hex
   edges, roads at real width (2026-12-21, S6: an Italian or winter road ≈ 4.5 m of gravel with shoulder, ruts and crown,
-  a desert track ≈ 3.2 m with two ruts, a street ≈ 4.8 m with kerbs); soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
+  a desert track ≈ 3.2 m with two ruts, a street ≈ 4.8 m with kerbs); trenches are cuts with depth (2026-12-26, S7: ≈ 1.4 m
+  wide with spoil on both lips, the wall facing the light lit, fire bays and traverses; the map's and the ones engineers
+  dig alike), and men at rest in a trench hex stand along it sunk to the waist; soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
   overlay shown only while an order is being chosen (tiles on the board; 2026-12-21, S5), so the ground shows no hex
   outline otherwise: props spread over their hex, capture points ringed round, a building's owner tinted softly under it
   (docs/terrain-asset-plan.md, docs/scale-terrain-plan.md).

@@ -373,7 +373,9 @@ their drawing from each hex and its neighbours:
    neighbour of the same feature. Inside the hex it may meander (seeded by the hex key: same map, same drawing).
 2. **Fixed widths**, the full width edge to edge in hex radii (one radius 4.04 m; 2026-12-21, scale-terrain-plan S6, at
    v214's Faymonville road width): desert track 0.8 (≈ 3.2 m), road 1.1 (≈ 4.5 m), cobbled street 1.2 (≈ 4.8 m),
-   trench 0.15 (S7 gives it depth), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
+   trench 0.34 at the top (≈ 1.4 m; S7: a cut with spoil on both lips, the wall facing the view's light lit, a fire bay
+   stepping aside and back in each hex, drawn through the view rather than into the ground image so dug trenches show at
+   once), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
    bank. Drawn in v214's layers by the look's `style`: a gravel road has a dirt shoulder, a dark edge, the gravel with a
    generated grain, two wheel ruts and a pale crown; a desert track a soft edge, a thin surface the sand shows through,
    two dark ruts and a lighter hump; a street a kerb and setts with grain.

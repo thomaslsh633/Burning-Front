@@ -8,7 +8,9 @@
 - passes: terrainPass (cached offscreen; with `ground` (presentation/terrain) the painted world image through the view, raised hexes
   lifted onto the map's continuous height surface (`relief.js` liftGround, S4: each pixel column redrawn front to back, a
   crest hides what is behind it, v137 hillshade clamped 0.74–1.16; no cliff faces; a gliding camera lifts only the box on
-  screen, and none when the box holds no raised ground), and back to front on each hex its props
+  screen, and none when the box holds no raised ground), the trenches on that lifted ground (S7, `ground.trenchesOf`, drawn
+  by presentation/terrain drawTrenches: the map's and the ones dug, the wall facing the view's light lit; a trench hex gets
+  no stand-in mark), and back to front on each hex its props
   (T4, `props`: presentation/models createPropSprites, placed by presentation/terrain; units are drawn over them; a gliding
   camera bakes no new frame) and the line pieces it draws (T5, `lines`: presentation/models createLineSprites, cut by
   presentation/terrain; an edge piece goes with the one behind of its two hexes; across a slope it is sheared so both ends
@@ -22,6 +24,8 @@
   hits land near the hex middle, misses further out; scorch under explosions and flames (not on water) that stays; dust or
   snow spray behind a driven vehicle (none on foot, in mud or in water); stateless (worked out from each effect's age and
   seed), at most 60 particles a burst and 200 on screen; scorch and dust under the units, bursts over them
+- men in a trench (S7): a squad at rest on a trench hex stands along the hex's trench (terrain trenchSpots), sunk by the
+  look's `depth` and cut at the trench's near lip (models draw `spots`, `sink`, `lip`)
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

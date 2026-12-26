@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Trenches with depth (2026-12-26)
+- A trench is a cut in the ground about 1.4 m wide with earth thrown up on both sides; one inner wall catches the light
+  and the other is in shadow, and the trench steps aside and back in fire bays.
+- Trenches the engineers dig now look the same as the map's (they were a flat blob), and a lone trench hex shows its trench.
+- Men standing in a trench line up along it, visible from the waist up.
+
 ## rewrite — Roads at real width (2026-12-21)
 - Roads are as wide as real ones and drawn like v214's: in Italy and winter a 4.5 m gravel road with a dirt shoulder,
   edges, two wheel ruts and a pale crown; in the desert a 3.2 m track with two dark ruts and the sand showing through;

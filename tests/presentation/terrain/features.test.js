@@ -44,14 +44,13 @@ test('topologies: a bend is one curve, a junction meets at the centre, a dead en
   assert.ok(rp.length === 1 && !rp[0].fade && near(rp[0].to, midpoint({ c: 0, r: 2 }, 3)), 'out through the west edge');
 });
 
-test('networks: roads join streets, bridges carry the road, trenches join only trenches', () => {
+test('networks: roads join streets, bridges carry the road; trenches are not road networks (trenches.js draws them, S7)', () => {
   const m = mapOf(8, 3, { '1,1': { ground: 'road' }, '2,1': { ground: 'deep_water' }, '3,1': { ground: 'road' }, '4,1': { ground: 'cobblestone' }, '6,1': { object: 'trench' }, '6,2': { object: 'trench' } },
     { b: { kind: 'bridge', hexes: ['2,1'] } });
   const nets = featureNetworks(m, rules, lookAt);
-  assert.deepEqual(nets.map(n => n.id), ['road', 'cobblestone', 'trench']);
+  assert.deepEqual(nets.map(n => n.id), ['road', 'cobblestone']);
   assert.ok(piecesOf(nets, 'road').some(p => near(p.from, midpoint({ c: 2, r: 1 }, 3)) || near(p.to, midpoint({ c: 2, r: 1 }, 3))), 'the road crosses the bridge hex');
   assert.ok(piecesOf(nets, 'road').some(p => near(p.from, midpoint({ c: 3, r: 1 }, 0)) || near(p.to, midpoint({ c: 3, r: 1 }, 0))), 'and runs on into the street');
-  assert.equal(piecesOf(nets, 'trench').length, 2);
 });
 
 test('each layer of a network is one path stroked once (no seams where pieces meet), in its look style\'s widths', () => {
@@ -65,12 +64,12 @@ test('each layer of a network is one path stroked once (no seams where pieces me
   const track = art.theatres.north_africa.looks.road, gravel = art.theatres.italy.looks.road;
   assert.equal(track.style, 'track'); assert.equal(gravel.style, 'gravel');
   const desert = run('north_africa'), italy = run('italy', { makeCanvas: tile });
-  assert.equal(desert.length, 4 + 3, 'a desert track: edge, surface, ruts, hump; a trench: spoil, cut, bottom');
+  assert.equal(desert.length, 4, 'a desert track: edge, surface, ruts, hump (the trench beside it is not drawn here)');
   assert.ok(Math.abs(desert[0][0] - track.width * 1.3 * 10) < 1e-9 && Math.abs(desert[1][0] - track.width * 0.9 * 10) < 1e-9, 'a track 0.8 radius wide (≈ 3.2 m)');
-  assert.equal(italy.length, 7 + 3, 'a gravel road: shoulder, edge, surface, ruts, middle, grain, crown');
+  assert.equal(italy.length, 7, 'a gravel road: shoulder, edge, surface, ruts, middle, grain, crown');
   assert.ok(Math.abs(italy[1][0] - gravel.width * 10) < 1e-9 && gravel.width >= 1, 'the road edge to edge at its look width, about 4.5 m');
   assert.equal(italy.filter(([, st]) => st === 'grain').length, 1, 'generated grain over the gravel');
-  assert.equal(run('italy').length, 6 + 3, 'no canvas for the grain tile: no grain layer');
+  assert.equal(run('italy').length, 6, 'no canvas for the grain tile: no grain layer');
 });
 
 test('a road is painted on the commonest ground around it', () => {

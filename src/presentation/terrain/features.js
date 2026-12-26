@@ -1,20 +1,22 @@
-// Linear features (docs/terrain-asset-plan.md T2, art-direction §11.2): roads, streets and trenches drawn from each hex and
+// Linear features (docs/terrain-asset-plan.md T2, art-direction §11.2): roads and streets drawn from each hex and
 // its neighbours by the edge-midpoint rule. A feature enters and leaves a hex at the exact midpoint of each edge it shares
 // with a neighbour of the same network, leaving along the edge's normal (so the curve runs on smoothly into the next hex),
 // at its look's width (`data/art/terrain.json`: the full width in hex radii, S6: a road ≈ 4.5 m). Two connections make one
 // curve (straight, gentle or sharp), three or more meet at the centre, one runs to the centre and fades. A dead end on the
-// map's rim runs on out of the map. Bridges carry the road network across (their models come in T6).
+// map's rim runs on out of the map. Bridges carry the road network across (their models come in T6). Trenches are cuts
+// drawn through the view (trenches.js, S7) on the same links.
 import { neighbour } from '../../logic/hex/index.js';
 import { hash01 } from './decals.js';
 
-const ROOT3 = Math.sqrt(3), APOTHEM = ROOT3 / 2, PULL = 0.5;   // PULL: the curve's control points this far in along the normals
-const NORMALS = [0, 1, 2, 3, 4, 5].map(d => [Math.cos((d * Math.PI) / 3), Math.sin((d * Math.PI) / 3)]);
-const centreOf = ({ c, r }) => [ROOT3 * (c + (r & 1) / 2), 1.5 * r];
+const ROOT3 = Math.sqrt(3), APOTHEM = ROOT3 / 2;
+export const PULL = 0.5;   // the curve's control points this far in along the normals
+export const NORMALS = [0, 1, 2, 3, 4, 5].map(d => [Math.cos((d * Math.PI) / 3), Math.sin((d * Math.PI) / 3)]);
+export const centreOf = ({ c, r }) => [ROOT3 * (c + (r & 1) / 2), 1.5 * r];
 /** The midpoint of edge d of hex h, in hex radii. */
 export const midpoint = (h, d) => { const [x, y] = centreOf(h); return [x + APOTHEM * NORMALS[d][0], y + APOTHEM * NORMALS[d][1]]; };
 
 /**
- * The feature networks of a compiled map: [{ id, look, width, pieces }], in drawing order (roads, then streets, then trenches).
+ * The feature networks of a compiled map: [{ id, look, width, pieces }], in drawing order (roads, then streets).
  * A piece is { hex, from: [u, v], c1, c2, to } (a cubic in hex radii) or { hex, from, to, fade: true } (a dead end to the centre).
  * lookAt(id) → the theatre's look; only looks of class `feature` are drawn.
  */
@@ -22,7 +24,7 @@ export function featureNetworks(m, rules, lookAt) {
   const inside = ({ c, r }) => c >= 0 && r >= 0 && c < m.cols && r < m.rows, keyOf = h => `${h.c},${h.r}`;
   const bridges = new Set(Object.values(m.structures ?? {}).filter(s => s.kind === 'bridge').flatMap(s => s.hexes));
   const idOf = k => { const h = m.hexes[k] ?? {}; return lookAt(h.object)?.class === 'feature' ? h.object : h.ground ?? rules.default_ground; };
-  const FAMILIES = [{ joins: ['road', 'cobblestone'], bridges: true, nets: ['road', 'cobblestone'] }, { joins: ['trench'], bridges: false, nets: ['trench'] }];
+  const FAMILIES = [{ joins: ['road', 'cobblestone'], bridges: true, nets: ['road', 'cobblestone'] }];
   const out = [];
   for (const fam of FAMILIES) {
     const on = k => fam.joins.includes(idOf(k)) || (fam.bridges && bridges.has(k));
@@ -145,7 +147,6 @@ const LAYERS = {
   gravel: [[1.25, 'soil', 0.16, true], [1, 0.72, 0.24, true], [0.75, 0.96, 1, true], [0.55, 0.75, 0.28, false], [0.37, 1.02, 1, false], [0.75, 'grain', 1, true], [0.12, 1.12, 0.3, false]],   // dirt shoulder, edge, surface, two ruts (a dark band painted back in the middle), grain, pale crown
   track: [[1.3, 0.8, 0.14, true], [0.9, 1, 0.5, true], [0.62, 0.74, 0.34, false], [0.36, 1.1, 0.42, false]],   // soft edge, a thin surface the ground shows through, two dark ruts, a lighter hump between
   street: [[1.1, 0.62, 0.5, true], [0.88, 1, 0.95, true], [0.88, 'grain', 1, true]],   // kerb, setts, grain
-  trench: [[1.6, 1, 0.45, true], [1, 0.62, 0.95, true], [0.45, 0.434, 0.9, true]],   // spoil, cut, bottom
 };
 
 /** A speckle tile of light and dark grains, mostly see-through (generated, no texture file), for gravel and setts. */
@@ -161,7 +162,7 @@ function grainTile(makeCanvas) {
 
 /**
  * Draws the networks into the world image's 2D context (k px per hex radius, image top-left at world u0, v0) in their
- * look's `style` (LAYERS): a gravel road, a desert track, a town street, a trench. The look's `width` is the feature's full
+ * look's `style` (LAYERS): a gravel road, a desert track, a town street. The look's `width` is the feature's full
  * width (edge to edge) in hex radii. Each layer is one path stroked once, so pieces meet without seams or doubled alpha.
  * rgb(hex) → [r, g, b]; soil: the theatre's soil tone [r, g, b] (a gravel road's shoulder); makeCanvas(w, h): for the grain
  * tile (without it, no grain).

@@ -14,7 +14,7 @@ import { sectorOwners } from '../../logic/capture/index.js';
 import { moveClass } from '../../logic/movement/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
-import { hexOfPoint, hexRgb, rgbCss } from '../terrain/index.js';
+import { hexOfPoint, hexRgb, rgbCss, drawTrenches, trenchSpots } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
 import { drawImpacts, drawScorches, drawTrails } from './effects.js';
 import { liftGround } from './relief.js';
@@ -148,7 +148,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       } })));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
       const look = id && ground.lookAt(state, data, id);
-      let stand = t.featureKind === 'wreck' || (!!look?.colour && !(['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id));   // a map trench or crater: in the ground image (T2, T3)
+      let stand = t.featureKind === 'wreck' || (!!look?.colour && look.class !== 'feature' && !(look.class === 'decal' && m.hexes[`${h.c},${h.r}`]?.object === id));   // a trench: its cut (S7); a map crater: in the ground image (T3)
       if ((t.featureKind === 'structure' && built.has(t.featureId)) || (t.featureKind === 'object' && ruinOf.get(`${h.c},${h.r}`) === t.featureId)) stand = false;   // drawn as the building or its ruin
       const owner = t.featureKind === 'structure' && built.has(t.featureId) && m.structures[t.featureId].team;
       if (owner) {   // the owner's plot under the building: a soft round tint per hex, no hex outline (S5)
@@ -167,6 +167,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     };
     paint(0);
     if (surface) liftGround(ctx, box ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height }, (x, y) => { const g = toGround(x, y); return surface.at(g.u, g.v); }, { lift, elevPx, squash, peak: surface.max });
+    const trenchLook = ground.trenchesOf && ground.lookAt(state, data, 'trench');   // trenches: cuts on the lifted ground, lit by the view (S7)
+    if (trenchLook) drawTrenches(ctx, ground.trenchesOf(state, data), { at: (u, v) => project(u * size, v * size, lev(u, v)), px: size, squash, turn: [cy, sy] }, trenchLook, hexRgb);
     for (const [h, t] of hexes.map(h => [h, hexAt(state, data, h)]).sort((a, b) => depth(a[0]) - depth(b[0]))) standOn(h, t);
   }
   /** Terrain pass: the painted ground when there is one, else grey steps: every hex back to front, raised faces first. */
@@ -397,10 +399,13 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
         models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch, fall: f.k });
       }
+      const trenchLook = ground?.trenchesOf && ground.lookAt(state, data, 'trench'), trenchBy = new Map();   // men at rest in a trench stand along it, sunk to the waist (S7)
+      for (const l of trenchLook ? ground.trenchesOf(state, data) : []) { if (!trenchBy.has(l.hex)) trenchBy.set(l.hex, []); trenchBy.get(l.hex).push(l.pts); }
       for (const { u, at } of units) {
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
+        const dug = !(fx?.pos[u.id]?.k > 0) && data.units.sbps[u.sbps]?.kind === 'squad' && trenchBy.get(`${u.pos.c},${u.pos.r}`);   // men in a trench: no shadow blob, the trench shows them
         ctx.globalAlpha = alpha;
-        ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
+        if (!dug) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
           // flinches as a hit lands on it, walks along a step, kneels at work while it builds or clears and sweeps for a mine it clears
@@ -408,8 +413,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           const shown = standing ? { ...u, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;
           const act = shot?.unit === u.id ? (grenade ? { throw: shot.k } : { fire: true }) : shot?.target === u.id && shot.hit && shot.k > 0.75 ? { flinch: true }
             : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k, sweep: fx.work.sweep } : undefined;
+          const inTrench = dug ? { spots: n => trenchSpots(dug, n).map(([wu, wv]) => { const q = project(wu * size, wv * size, surface ? surface.at(wu, wv) : at.elev); return [q.x, q.y]; }), sink: trenchLook.depth ?? 1, lip: (trenchLook.width / 2) * size * squash } : {};
           models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
-            alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1) });
+            alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1), ...inTrench });
           ctx.globalAlpha = alpha;
           const ring = c => { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.8, size * 0.8 * squash, 0, 0, 2 * Math.PI); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); };
           if (u.id === ui.selected) ring('#fff');

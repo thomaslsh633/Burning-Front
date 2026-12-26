@@ -108,6 +108,24 @@ test('createModels: squad soldiers are drawn figure_scale times their size, in t
   assert.equal(data.art.infantry.figure_scale, 1.5, 'the shipped size');
 });
 
+test('createModels: in a trench each man stands on his spot, drawn depth lower and cut at the trench\'s near lip (S7)', () => {
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const draw = opts => {
+    const out = [], clips = [];
+    const ctx = { drawImage: (img, x, y, w, h) => out.push({ x, y, h, oy: img.oy }), set globalAlpha(v) {}, save() {}, restore() {}, beginPath() {}, rect: (x, y, w, h) => clips.push(y + h), clip() {} };
+    const models = createModels(data.art, canvas, data.units, { budget: Infinity });
+    models.draw(ctx, rifles(), 'american', 0, 0, { angle: 100, scale: 5, pitch: 35, ...opts });
+    return { out, clips };
+  };
+  const spots = n => Array.from({ length: n }, (_, i) => [10 * i, 50 + i]);
+  const free = draw({}), dug = draw({ spots, sink: 1, lip: 3 }), down = 1 * data.art.infantry.figure_scale * Math.cos((35 * Math.PI) / 180) * 5;
+  assert.equal(free.clips.length, 0, 'out of a trench: no cut');
+  assert.equal(dug.out.length, 6); assert.deepEqual(dug.clips.sort((a, b) => a - b), [50, 51, 52, 53, 54, 55].map(y => y + 3), 'each cut at his spot plus the lip');
+  const level = draw({ spots }).out;   // on the spots, not sunk
+  level.forEach((b, i) => assert.ok(Math.abs(dug.out[i].y - b.y - down) < 1e-9, `man ${i}: drawn a man's metre (× the human scale) lower`));
+});
+
 test('createModels: a squad draws one baked figure per living member, baked once per look and direction', () => {
   let baked = 0, blits = 0;
   const canvas = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });

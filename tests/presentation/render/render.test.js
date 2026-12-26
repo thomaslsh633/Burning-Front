@@ -162,3 +162,22 @@ test('effects (T7): a landed shot bursts over its hex and scorches it; a driven 
   assert.ok(blast(40).includes('#FFF4D6'), 'the flash');
   assert.ok(blast(1400).includes('#1E1A16') && !blast(1400).includes('#FFF4D6'), 'over: the scorch stays');
 });
+
+test('trenches (S7): the cut is drawn on the ground with no stand-in mark; men at rest in a trench stand along it, sunk to its depth', async () => {
+  const { trenchLines } = await import('../../../src/presentation/terrain/index.js');
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: { c: 4, r: 3 } }, { team: 'blue', sbps: 'riflemen_us', pos: { c: 7, r: 3 } }], { terrain: { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } } });
+  const look = { class: 'feature', colour: '#86715A', width: 0.34, depth: 1 }, lines = trenchLines(data.maps.test, k => k === '4,3' || k === '5,3', 1);
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'trench' ? look : null), trenchesOf: () => lines };
+  const calls = [], marks = [], styles = [];
+  const models = { has: () => true, startFrame() {}, draw: (...a) => calls.push(a), drawFallen() {} };
+  const view = createRenderer(22, { ground, models }), { w, h } = view.fit(12, 10);
+  const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : k === 'stroke' ? () => styles.push(o.strokeStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+  view.draw(ctx, state, { selected: null }, data);
+  assert.ok(styles.filter(s => String(s).startsWith('rgba(')).length >= 2 + 2 * 3, 'spoil, then cut, walls and floor of both trench hexes');
+  assert.equal(marks.length, 1, 'one shadow, the squad outside; the squad in the trench has none, and no stand-in mark for a trench');
+  const [inTrench, outside] = [4, 7].map(c => calls.find(a => a[1].pos.c === c)[5]);
+  assert.equal(inTrench.sink, 1); assert.ok(Math.abs(inTrench.lip - 0.17 * 22 * Math.sin((35 * Math.PI) / 180)) < 1e-9, 'cut at the near lip: half the cut, foreshortened');
+  const spots = inTrench.spots(3), [lo, hi] = [spots[0], spots[2]].map(([x, y]) => view.toGround(x, y));
+  assert.equal(spots.length, 3); assert.ok(Math.hypot(lo.u - hi.u, lo.v - hi.v) > 0.6, 'spread along the trench');
+  assert.equal(outside.spots, undefined); assert.equal(outside.sink, undefined);
+});

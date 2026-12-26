@@ -99,9 +99,11 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     /** A model's baked parts ({ hull, turret?, pivot? …}; a vehicle's riders in its hull) in a faction's paint. */
     mesh: (id, faction) => mesh(id, faction),
     has: sbps => sbps in bySquad || isSquad(sbps),
-    /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation. */
-    draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act }) {
-      if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW });
+    /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation,
+     *  or in a trench (S7): spots(n) → the canvas points its n men stand on, sink: how deep they stand (metres of a man), lip:
+     *  how far below his spot (canvas px) the trench's near lip hides him. */
+    draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act, spots, sink = 0, lip = 0 }) {
+      if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW, spots, sink, lip });
       scale *= GROW;
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
@@ -144,15 +146,22 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
    * Each figure at its slot (raised by its z) turned with the unit and by its own turn (model y is left: the map's y is its
    * negative), back to front, its image `grow` times its size; between() (a team weapon's gun) is drawn where the unit's centre falls in that order.
    */
-  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha, grow = 1 }, between) {
+  function drawFigures(ctx, id, figs, x, y, { angle, scale, pitch, alpha, grow = 1, spots, sink = 0, lip = 0 }, between) {
     const k = (scale / BAKE) * grow, r = (angle * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), sp = Math.sin((pitch * Math.PI) / 180), cp = Math.cos((pitch * Math.PI) / 180);
-    const placed = figs.map(f => { const [X, Y] = [f.slot[0], -f.slot[1]], d = (X * s + Y * c) * sp; return { f, d, sx: x + (X * c - Y * s) * scale, sy: y + (d - (f.z ?? 0) * cp) * scale }; });
+    const at = spots?.(figs.length), down = sink * grow * cp * scale;   // in a trench: each man on his spot, drawn this much lower
+    const placed = figs.map((f, i) => {
+      if (at) return { f, d: at[i][1] - y, sx: at[i][0], sy: at[i][1] };
+      const [X, Y] = [f.slot[0], -f.slot[1]], d = (X * s + Y * c) * sp; return { f, d, sx: x + (X * c - Y * s) * scale, sy: y + (d - (f.z ?? 0) * cp) * scale };
+    });
     let gun = between;
     for (const { f, d, sx, sy } of placed.sort((a, b) => a.d - b.d)) {
       if (gun && d >= 0) { gun(); gun = null; }
       ctx.globalAlpha = alpha;
       const fr = figure(f, ((Math.round((angle + (f.turn ?? 0)) / 45) % 8) + 8) % 8, pitch, `${id}|${f.member}`);
-      if (fr) ctx.drawImage(fr.canvas, sx - fr.ox * k, sy - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k);
+      if (!fr) continue;
+      if (down) { ctx.save(); ctx.beginPath(); ctx.rect(-1e5, -1e5, 2e5, 1e5 + sy + lip); ctx.clip(); }   // the trench's near lip hides his legs
+      ctx.drawImage(fr.canvas, sx - fr.ox * k, sy + down - fr.oy * k, fr.canvas.width * k, fr.canvas.height * k);
+      if (down) ctx.restore();
     }
     gun?.();
     ctx.globalAlpha = 1;

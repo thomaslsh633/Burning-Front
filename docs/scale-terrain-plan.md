@@ -95,6 +95,16 @@ light lit and the other in shadow, a spoil berm on the enemy side; zig-zag trave
 sandbags on the parapet at the human scale. Men in a trench hex are drawn sunk to the waist (their lower body clipped
 by the cut). Gun pits the same way, round.
 
+- Batch 1 done (2026-12-26): trenches left the world ground image for `presentation/terrain/trenches.js`, drawn through
+  the view in the terrain pass on the lifted ground, so the ones engineers dig show too (they were a stand-in mark, and a
+  lone map trench showed nothing) and the lit wall follows the view's light (relief.js) instead of a world-fixed one. The
+  cut is 0.34 radius (≈ 1.4 m) at the top with spoil on **both** lips: map trenches carry no facing and a dug one has no
+  front, so the enemy side is not known to the painter (a parapet / parados difference would need a facing in the map
+  data). Each hex steps one fire bay aside and back (a straight run: a bay each side every ≈ 7 m). Men at rest in a trench
+  hex stand along its line, drawn the look's `depth` (1 m of a man) lower and cut at the near lip.
+- Batch 2 (next): the `trench_lip` sandbag parapet mesh on the trench lip, and round gun pits for set-up guns and
+  emplacements.
+
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.
 
