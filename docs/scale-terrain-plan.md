@@ -113,6 +113,12 @@ by the cut). Gun pits the same way, round.
 
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.
+- Done (2026-12-26): the meshes are removed completely (decision 3: the renderer draws nothing outside the play area). The
+  `dune` look is class `ground` with surface `dune` (sharper ripples, wind-scoured streaks) and a `rise` (0.4 levels ≈ 1 m;
+  winter: a snowdrift, 0.35); `heightField`'s `riseAt` adds a mound after the blur: a soft ridge 2 × 2 hex radii along its
+  crest, 1.4 to windward, 1 to lee. A steeper lee (tried: 0.75, 0.5 levels high) read as a hard dark band under the S4
+  hillshade, whose clamp is reached by any slope over ≈ 6°; the crests run north-east so the lee faces the default
+  camera. Italy has none. The rules keep the dune object (cover, sight, cost).
 
 ## 3. Order and size
 
@@ -125,4 +131,5 @@ commit.
 1. The human scale: 1.5, the soldiers' current size (user 2026-12-20).
 2. Vehicles and guns at the same scale as men (crews fit; tanks ≈ 1.3 hexes long) — the plan's choice, used for S1
    (user: "start S1", 2026-12-20) — or smaller (≈ 1.15, crews would not fit open seats).
-3. Dunes: remove the meshes completely, or keep a few outside the play area.
+3. Dunes: remove the meshes completely, or keep a few outside the play area — removed completely (S8, 2026-12-26: there is
+   no drawn area outside play).

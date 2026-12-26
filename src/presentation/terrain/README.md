@@ -30,9 +30,13 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   surfaces' relief; macro tone ±10 %, per-pixel grain. The slow noise fields sit on a 4-unit lattice. A ground look's
   `surface` paints its hex; an object look's (forest, vineyard) paints over its ground. `hexOfPoint(u, v)`,
   `lookOf(art, theatre, id)`, `valueNoise(seed)`, `hexRgb`, `rgbCss`
-- `heightField({ cols, rows, levelAt })` → `{ at(u, v), flat, max }` (2026-12-20, S4): the ground's height in levels at a
+- `heightField({ cols, rows, levelAt, riseAt })` → `{ at(u, v), flat, max }` (2026-12-20, S4): the ground's height in levels at a
   world point in hex radii; hexes off the map take the nearest map hex's level. `ground.surfaceOf(state, data)` makes it
-  once per map from the hexes' `elev`. Water is not lowered yet (a bridge deck would sink).
+  once per map from the hexes' `elev`. Water is not lowered yet (a bridge deck would sink). S8: `riseAt(c, r)` adds the
+  hex's mound after the blur, `rise` levels high (the hex's object's look, class `ground`: a dune 0.4, a snowdrift 0.35);
+  `moundAt(du, dv)` → its shape, 0–1: a soft ridge about 16 m long, gentle to windward, steeper in its lee, every crest
+  north-east with the lee to the south-east. The dune hex is painted with the dune look (surface `dune`: sharper ripples,
+  wind-scoured streaks) like any ground; it has no props and no stand-in mark.
 - `featureNetworks(m, rules, lookAt)` → [{ id, look, width, pieces }] (features.js, T2): roads and streets by the
   edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
   link of every triangle (a branch keeps its straightest link), then one link of every loop that goes round road hexes

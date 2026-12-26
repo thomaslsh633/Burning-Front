@@ -38,7 +38,7 @@ One test decides: **does it stand up from the ground?**
 | **G — ground material** (2D) | flat, covers whole hexes | procedural texture written in code (seeded noise layers, art-direction §2.1 T1 limits: low contrast, low frequency, period ≥ 6 hexes); CC0 textures only if procedural cannot reach the look (licence in `assets/LICENSES.md`) | world-space merged region per ground into the terrain cache, rebuilt per yaw |
 | **F — linear feature** (2D) | flat, follows hexes and neighbours: road, track, street, stream, river bank, trench cut | procedural from the edge-midpoint rule | into the terrain cache over G |
 | **D — decal** (2D) | flat, irregular, free-placed: sand / hardpan / scrub patches, crater, scorch, tyre and track marks, field rows, wadi bed | procedural shapes (noise-edged blobs, radial crater, stripe fields) | into the terrain cache over G and F |
-| **P — prop** (3D) | rises above ~0.3 m: rock, boulder, bush, scrub clump, palm, acacia, olive, cypress, pine, dune crest, rubble, debris, tank trap, wreck | mesh written in code (like the vehicles: `presentation/models` primitives), no imported meshes | baked to a sprite per 15° step at the view's pitch, each instance turned by a multiple of 60° (a camera turned 60° reuses every frame); drawn in the cached terrain pass, back to front with the raised hexes; units are drawn over props (T4 decision: props never hide a unit) |
+| **P — prop** (3D) | rises above ~0.3 m: rock, boulder, bush, scrub clump, palm, acacia, olive, cypress, pine, rubble, debris, tank trap, wreck | mesh written in code (like the vehicles: `presentation/models` primitives), no imported meshes | baked to a sprite per 15° step at the view's pitch, each instance turned by a multiple of 60° (a camera turned 60° reuses every frame); drawn in the cached terrain pass, back to front with the raised hexes; units are drawn over props (T4 decision: props never hide a unit) |
 | **L — line** (3D) | an obstacle on a hex edge or polyline: stone wall / sangar, low wall, rubble wall, sandbag row, wire, fence, hedge, balustrade | a short segment mesh per kind, repeated along the line | per segment, depth-sorted; HP changes swap to the damaged mesh |
 | **S — structure** (3D) | buildings, HQ, production buildings, bunkers, bridges, emplacements' pits | mesh written in code, footprint = the structure's hexes | baked per yaw, depth-sorted; states per §4 |
 | **E — effect** (2D sprite frames) | splash, dust, smoke, fire, explosion | particles and baked frames (art-direction §5.5) | effect layer |
@@ -81,7 +81,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | object `crater` | D (+ low P rim) | shell crater, 3 sizes | same |
 | object `trench` | F + L | dug-in trench with sandbag lip | same |
 | object `bush` | P | camel thorn / saltbush clumps | broom, maquis |
-| object `dune` | P | dune crest, 3 shapes (long, barchan, low) | — |
+| object `dune` | G (S8) | rippled sand risen into a soft ridge on the ground surface (the T4 meshes were dropped) | — |
 | object `rubble` | P | stone rubble | brick and tile rubble |
 | object `forest_light` / `forest` / `forest_dense` | P cluster | palm grove / acacia, 2 / 4 / 6 trees | olive / cypress / pine |
 | object `rock` | P | limestone outcrop, escarpment blocks | grey rock |
@@ -137,8 +137,8 @@ Then the Campaign 1 missions (1-1-1 needs T1–T5: desert, hardpan, tracks, rock
    `scree`, `olive_grove`, `vineyard`, with design values in `data/rules/terrain.json` (SPEC §terrain). Salt flat was
    offered and not taken.
 4. **Winter theatre** (user 2026-12-19, replaces "winter out of release scope"): `winter` (the Ardennes, art-direction
-   §2.3) has a look for every id: snow and ice surfaces, slush roads, snowy spruce and bare beech, snowdrifts on the dune
-   meshes; props take a `snow` cover (upward faces whitened). Its ground band is L* 50–88 (`t1_lightness`). Lines and
+   §2.3) has a look for every id: snow and ice surfaces, slush roads, snowy spruce and bare beech, snowdrifts (the dune
+   ridge in snow, S8); props take a `snow` cover (upward faces whitened). Its ground band is L* 50–88 (`t1_lightness`). Lines and
    structures are named as Italy's and wait for T5/T6.
 5. **Natural vegetation** (user 2026-12-19, replaces the v214 tree ports): trees and bushes grow from tapered branching
    limbs with clustered, vertex-shaded leaf clumps (no inner edge lines); the model ids stay, the v214 builders for them

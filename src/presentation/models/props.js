@@ -3,7 +3,7 @@
 // equal v214's for the same seed): boulder, hay, log (legacy 0770), vine rows, cart, crate pile (0710), crate, drum, tyre
 // (0590); the Czech hedgehog (0800) stands on three feet. Trees and bushes (user 2026-12-19, replacing v214's oak, pines,
 // cypress, tree, orchard, tuft) grow from tapered branching limbs with clustered, vertex-shaded leaf clumps. New: palm,
-// dunes, scree stones, stone and brick rubble. A builder's main material takes the look's colour (the theatre palette;
+// scree stones, stone and brick rubble (the dunes became ground, S8). A builder's main material takes the look's colour (the theatre palette;
 // foliage is tinted 20 % toward it); a look's snow whitens the faces that look up (winter).
 import { Mesh, bakeSprite } from './bake.js';
 
@@ -29,20 +29,6 @@ const tyre = (M, x, y, z, K) => M.lathe('z', [x, y, z], [[0, .2], [0, .44], [.05
 const lobe = (M, x, y, z, r, m) => M.lathe('z', [x, y, z - r], [[0, 0], [r * .2, r * .62], [r * .55, r * .94], [r, r], [r * 1.45, r * .9], [r * 1.8, r * .5], [r * 2, 0]], 12, m);
 
 // ---------- new helpers ----------
-/** A ground mound as a height field over [-L, L] × [-W, W]: z = H · f(x / L, y / W) (f ≤ 0 is bare ground, left out). */
-function mound(M, L, W, H, f, m, n = 40) {
-  const z = (i, j) => H * Math.max(0, f(-1 + (2 * i) / n, -1 + (2 * j) / n)), pt = (i, j) => [L * (-1 + (2 * i) / n), W * (-1 + (2 * j) / n), z(i, j)];
-  const normal = (i, j) => {   // central differences on the height field
-    const i0 = Math.max(0, i - 1), i1 = Math.min(n, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(n, j + 1);
-    const dx = (z(i1, j) - z(i0, j)) / ((i1 - i0) * 2 * L / n), dy = (z(i, j1) - z(i, j0)) / ((j1 - j0) * 2 * W / n), l = Math.hypot(dx, dy, 1);
-    return [-dx / l, -dy / l, 1 / l];
-  };
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    if (z(i, j) + z(i + 1, j) + z(i + 1, j + 1) + z(i, j + 1) <= 0) continue;
-    const a = pt(i, j), b = pt(i + 1, j), c = pt(i + 1, j + 1), d = pt(i, j + 1);
-    M.tri(a, b, c, normal(i, j), normal(i + 1, j), normal(i + 1, j + 1), m); M.tri(a, c, d, normal(i, j), normal(i + 1, j + 1), normal(i, j + 1), m);
-  }
-}
 /** A frond or leaf blade: a strip through the points, `w` wide at each, both faces (fronds are seen from below too); rgb: its vertex colour (else the material's). */
 export function blade(M, pts, w, m, rgb) {
   for (let i = 0; i + 1 < pts.length; i++) {
@@ -308,12 +294,6 @@ export const PROPS = {
     }
     for (let i = 0; i < 6; i++) { const a = rnd() * 6.283, d = [Math.cos(a), Math.sin(a)]; blade(M, [0, .5, 1].map(t => [top[0] + d[0] * (.2 + t * .6), top[1] + d[1] * (.2 + t * .6), h - .2 - t * 1.6]), [.05, .18, .04], P.dead); }
   },
-  /** A seif dune: a long ridge with a sharp crest, ~1.5 m high. */
-  dune_long(M, P, rnd) { const sk = (rnd() - .5) * .4; mound(M, 3.3, 1.6, 1.1 + rnd() * .5, (x, y) => (1 - x * x) * (1 - Math.abs(y - sk * x) ** 1.4 * 1.15) - .02, P.sand); },
-  /** A barchan: a crescent with a steep scooped lee face and horns trailing downwind. */
-  dune_barchan(M, P, rnd) { const H = 1.2 + rnd() * .5; mound(M, 2.8, 2.8, H, (x, y) => { const r = 1 - x * x - y * y, lee = x > -.2 ? Math.max(0, .9 - Math.hypot(x - .55, y * 1.15) * 1.6) : 0; return r - lee * 1.3; }, P.sand); },
-  /** A low rounded sand hummock. */
-  dune_low(M, P, rnd) { mound(M, 2.4 + rnd() * .6, 1.8 + rnd() * .5, .6 + rnd() * .3, (x, y) => (1 - x * x - y * y) * (.8 + .2 * Math.cos(x * 3 + y * 2)), P.sand); },
   /** Scree: loose stones down a slope (v214's boulder, small and many). */
   scree_stones(M, P, rnd) { for (let i = 0; i < 9; i++) { const r = .12 + rnd() * .2; M.lathe('z', [(rnd() - .5) * 2.6, (rnd() - .5) * 2.2, -r * .3], [[0, 0], [0, r * .9], [r * .9, r], [r * 1.4, r * .6], [r * 1.55, 0]], 5, rnd() < .5 ? P.main : P.mainD); } },
   /** Stone rubble: a heap of broken blocks (as v214's ruin rubble). */
@@ -340,7 +320,7 @@ export function propMesh(id, colour, v = 0, snow = 0) {
 export function palette(M, colour) {
   const m = (c, o) => M.mat(c, { noise: 1.2, ...o }), rgb = [1, 3, 5].map(i => parseInt(colour.slice(i, i + 2), 16));
   return {
-    main: m(rgb), mainD: m(shade(rgb, .82)), mainL: m(shade(rgb, 1.15)), sand: m(rgb, { dirt: 0, noise: .6, shadow: false, recv: false }),   // a dune neither casts nor takes shadow: its own, on its far slope, read as a hollow
+    main: m(rgb), mainD: m(shade(rgb, .82)), mainL: m(shade(rgb, 1.15)),
     bark: m([82, 64, 48]), barkL: m([112, 92, 68]), bark78: m([78, 62, 48], { noise: 1.4 }), pine: m([40, 62, 40]), dead: m([128, 104, 70]), flower: m([216, 190, 70]),
     oak1: m([58, 84, 40], { noise: 1.4 }), oak2: m([74, 100, 48], { noise: 1.4 }), oak3: m([92, 118, 56], { noise: 1.4 }), oak4: m([50, 72, 38], { noise: 1.4 }),
     tuft1: m([140, 164, 84], { noise: 1.4 }), tuft2: m([168, 174, 100], { noise: 1.4 }), tuft3: m([196, 184, 124], { noise: 1.4 }),
@@ -370,8 +350,8 @@ export function snowOn(M, snow) {
 // at 1.5× display scale), so zoom 1 (5.4 px per metre) bakes a quarter of the pixels zoom 3 does
 export const BAKES = [8, 12, 16];
 export const bakeScale = scale => BAKES.find(b => b >= scale * 1.4) ?? BAKES[BAKES.length - 1];
-// degrees per frame, frame cache cap (oldest dropped first); a dune is ground: no cast shadow
-const STEP = 15, FRAMES = 1500, FLAT = new Set(['dune_long', 'dune_barchan', 'dune_low']);
+// degrees per frame, frame cache cap (oldest dropped first)
+const STEP = 15, FRAMES = 1500;
 
 /**
  * Prop sprites: each prop (id, colour, variant) baked at the nearest 15° step, the view's pitch and the zoom's bake scale
@@ -392,7 +372,7 @@ export function createPropSprites(makeCanvas, { grow = 1, grown = [] } = {}) {  
       if (!f && !bake) return true;
       if (!f) {
         if (!meshes.has(mk)) meshes.set(mk, propMesh(id, colour, v, snow));
-        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale: want, makeCanvas, shadow: !FLAT.has(id) }), { scale: want });
+        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale: want, makeCanvas }), { scale: want });
         if (frames.size >= FRAMES) frames.delete(frames.keys().next().value);
         frames.set(fk(want, step), f);
       }

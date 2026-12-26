@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const read = f => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../..', f), 'utf8'));
 const art = read('data/art/terrain.json'), rules = read('data/rules/terrain.json'), vocab = read('data/rules/vocab.json');
-const GROUP_CLASSES = { ground: ['ground', 'feature'], objects: ['prop', 'decal', 'feature'], lines: ['line'], structures: ['structure'] };
+const GROUP_CLASSES = { ground: ['ground', 'feature'], objects: ['prop', 'decal', 'feature', 'ground'], lines: ['line'], structures: ['structure'] };
 
 // sRGB hex → [L*, chroma] (CIELAB, D65)
 function lch(hex) {

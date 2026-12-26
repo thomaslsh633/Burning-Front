@@ -318,8 +318,9 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   vine rows, forest floor, water), bank relief toward a world-fixed light, grain. The image gets up to 32 px per radius.
   Props (2026-12-19, T4): objects stand as code meshes (`presentation/models` props.js) baked per 15° step, placed by the
   hex key (1–6 per hex, turned by multiples of 60°) and drawn in the cached terrain pass back to front with the raised
-  hexes. Units are drawn over props, not depth-sorted with them (§5.4): a tree never hides a unit. Dunes neither cast nor
-  take shadow (lit from the camera's side, their own shadow on the far slope read as a hollow). Trees and bushes are
+  hexes. Units are drawn over props, not depth-sorted with them (§5.4): a tree never hides a unit. Dunes are not props
+  (S8): a dune hex is painted as rippled sand and risen into a soft ridge on the ground surface, shaded by the relief like
+  any slope; a winter drift the same in snow. Trees and bushes are
   natural growth (2026-12-19): tapered limbs, clustered leaf clumps shaded dark to light, no inner edge lines on foliage.
   Winter (2026-12-19): snow and ice ground surfaces, snowy spruce and bare beech; a look's `snow` whitens a prop's
   upward faces.

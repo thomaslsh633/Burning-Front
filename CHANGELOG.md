@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Dunes are ground (2026-12-26)
+- Dunes are no longer pale objects sitting on the sand: a dune hex is now rippled sand that rises into a soft ridge about
+  a metre high, shaded like any slope. Men on it stand on the ridge. In winter the same hexes are snowdrifts.
+- A dune still gives the same cover, sight and movement cost.
+
 ## rewrite — Sandbagged trenches and gun pits (2026-12-26)
 - Each fire bay of a trench has a short run of sandbags on its outer edge; the bags in front of men in the trench hide
   their lower bodies.

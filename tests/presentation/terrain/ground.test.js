@@ -27,6 +27,19 @@ test('a world point resolves to the odd-r hex around it, and across edge d to ne
   }
 });
 
+test('a dune (S8) is ground: the dune look painted on its hex, its mound in the surface, no props; none in Italy', () => {
+  const { state, data } = testMatch([], { cols: 8, rows: 6, terrain: { '3,2': { ground: 'desert', object: 'dune' }, '6,4': { ground: 'desert' } } });
+  const ground = createGround(art, fakeCanvas, { pxPerRadius: 6 }), img = ground.imageFor(state, data), look = lookOf(art, 'north_africa', 'dune');
+  assert.equal(look.class, 'ground'); assert.equal(look.models, undefined, 'no dune meshes');
+  const [x, y] = centreOf({ c: 3, r: 2 }), i = Math.floor((x - img.u0) * img.k), j = Math.floor((y - img.v0) * img.k), o = 4 * (j * img.canvas.width + i);
+  assert.ok([...img.canvas.image.data.slice(o, o + 3)].every((p, k) => Math.abs(p - hexRgb(look.colour)[k]) <= 0.12 * 255), 'the dune look\'s sand');
+  const surface = ground.surfaceOf(state, data);
+  assert.ok(surface.at(x, y) > 0.8 * look.rise && surface.at(...centreOf({ c: 6, r: 4 })) === 0, 'the mound: about the look\'s rise, level ground elsewhere');
+  assert.deepEqual(ground.propsAt(state, data, { c: 3, r: 2 }, 'dune'), []);
+  const italy = { ...data, maps: { ...data.maps, test: { ...data.maps.test, theatre: 'italy' } } };
+  assert.equal(createGround(art, fakeCanvas, { pxPerRadius: 6 }).surfaceOf(state, italy).flat, true, 'Italy has no dunes: no mound');
+});
+
 const TONES = { dry: [200, 190, 140], soil: [100, 80, 60], leaf: [50, 80, 40] };
 
 test('a hex reads as its own ground at its centre, and the border between two grounds is blended, never one jump', () => {

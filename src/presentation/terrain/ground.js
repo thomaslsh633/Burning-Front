@@ -24,7 +24,7 @@ const MAX_PX = 3e6;   // the image's pixel budget (v214: 6.8e6 for its screen-sp
 /** v214's surfaces (V99TEX, V99TXA, V99REL): grain amplitude, and relief (a bank shades by the difference toward the light). */
 export const SURFACES = {
   plain: { grain: 0.1 }, meadow: { grain: 0.16 }, furrows: { grain: 0.1 }, sand: { grain: 0.08 }, ruts: { grain: 0.12 },
-  vine_rows: { grain: 0.1 }, forest: { grain: 0.16, relief: 0.18 },
+  vine_rows: { grain: 0.1 }, forest: { grain: 0.16, relief: 0.18 }, dune: { grain: 0.07 },
   shallow_water: { grain: 0.07, relief: -1.05 }, deep_water: { grain: 0.05, relief: -1.7 },
   snow: { grain: 0.06 }, ice: { grain: 0.04, relief: -0.5 },
 };
@@ -106,6 +106,7 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
       case 'shallow_water': k += (det - 0.5) * 0.05 + (N(x * 0.09, y * 0.5) > 0.82 ? 0.06 : 0); break;
       case 'forest': k *= 0.9 + det * 0.14; break;
       case 'sand': k += Math.sin(x * 0.5 + y * 0.2 + n1 * 6) * 0.04; break;   // ripples
+      case 'dune': k += Math.sin(x * 0.62 + y * 0.24 + n1 * 5) * 0.055 + (N(x * 0.06, y * 0.3 + 3) > 0.7 ? 0.035 : 0); break;   // sharper ripples, wind-scoured streaks
       case 'ruts': k *= 1 + Math.sin((x * 0.72 + y * 0.69) * 1.1 + (m1 - 0.5) * 5) * 0.035; if (N(x * 0.08 + 4, y * 0.08) > 0.74) k *= 0.86; break;   // + puddles
       case 'snow': { const p = slow[3]; k += Math.sin(x * 0.21 + y * 0.08 + (m1 - 0.5) * 4) * 0.022; if (p > 0.6) mixTo(c, tones.dry, Math.min(1, (p - 0.6) * 3) * 0.4); break; }   // wind drifts, trodden patches
       case 'ice': { if (Math.abs(Math.sin(x * 0.13 + (m1 - 0.5) * 7) + Math.sin(y * 0.11 + (m2 - 0.5) * 7)) < 0.04) k *= 0.93; if (N(x * 0.05, y * 0.35 + 7) > 0.68) k += 0.05; break; }   // cracks, snow dusting streaks
@@ -186,7 +187,8 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     /** The map's continuous ground height (height.js heightField from the hexes' elevation levels), made once per map. */
     surfaceOf(state, data) {
       const m = mapOf(state, data);
-      if (surface?.m !== m) surface = { m, field: heightField({ cols: m.cols, rows: m.rows, levelAt: (c, r) => m.hexes[`${c},${r}`]?.elev ?? 0 }) };
+      const riseAt = (c, r) => { const id = m.hexes[`${c},${r}`]?.object, look = id && lookOf(art, theatreOf(m), id); return look?.class === 'ground' ? look.rise ?? 0 : 0; };   // a dune's mound (S8)
+      if (surface?.m !== m) surface = { m, field: heightField({ cols: m.cols, rows: m.rows, levelAt: (c, r) => m.hexes[`${c},${r}`]?.elev ?? 0, riseAt }) };
       return surface.field;
     },
     imageFor(state, data) {

@@ -73,8 +73,8 @@
   pitch, bake }) }`, a frame per degree, footprint, stage and zoom bucket; `inFootprint(cells, x, y, margin)`
   (structure-parts.js) for the tests
 - terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
-  log, vineyard, cart, pile, crate, drum, tyre, the hedgehog set on three feet), new ones (palm, three dunes as height
-  fields that neither cast nor take shadow, scree, stone and brick rubble) and natural vegetation (2026-12-19): broadleaf
+  log, vineyard, cart, pile, crate, drum, tyre, the hedgehog set on three feet), new ones (palm, scree, stone and
+  brick rubble; the three dune meshes were dropped in S8, dunes are ground) and natural vegetation (2026-12-19): broadleaf
   trees (oak, tree, orchard, olive, acacia, stone pines) from `grow`n tapered limbs carrying leaf clumps (a subdivided
   icosahedron pushed in and out, normals bent toward the crown, vertex colours dark → light by how sunlit), conifers (fir,
   sapling) as tiers of drooping sprays, cypress spindles, a bare beech of five-deep twigs, bramble stems, shrubs and grass
