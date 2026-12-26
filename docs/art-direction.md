@@ -377,7 +377,8 @@ their drawing from each hex and its neighbours:
    trench 0.34 at the top (≈ 1.4 m; S7: a cut with spoil on both lips, the wall facing the view's light lit, a fire bay
    stepping aside and back in each hex, drawn through the view rather than into the ground image so dug trenches show at
    once; batch 2: two courses of sandbags on each bay's outer lip, in the theatre's sandbag colour, and a set-up gun in a
-   round scrape ringed with the same bags, no wider than its hex, open behind and in front of a long barrel), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
+   round scrape ringed with the same bags, no wider than its hex, open behind and in front of a long barrel; batch 3:
+   gun emplacements the same, their guns manned by their own crew, fighting positions as the ringed scrape alone), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
    bank. Drawn in v214's layers by the look's `style`: a gravel road has a dirt shoulder, a dark edge, the gravel with a
    generated grain, two wheel ruts and a pale crown; a desert track a soft edge, a thin surface the sand shows through,
    two dark ruts and a lighter hump; a street a kerb and setts with grain.

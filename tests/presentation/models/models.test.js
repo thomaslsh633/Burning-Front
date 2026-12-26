@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES, BLUEPRINT_VEHICLES } from '../../../src/presentation/models/index.js';
+import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES, BLUEPRINT_VEHICLES, crewFigures, crewSlots, emplacementCrew, soldierFor } from '../../../src/presentation/models/index.js';
 import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
 import { gameData } from '../../helpers/game-data.js';
@@ -137,4 +137,33 @@ test('pitOf (S7 batch 2): a set-up team weapon\'s pit and muzzle reach at the hu
   assert.ok(Math.abs(p.r - g.pit * grow) < 1e-9 && Math.abs(p.reach - g.reach * grow) < 1e-9, 'the model\'s pit and reach, figure_scale times');
   assert.equal(models.pitOf(s.units.u2, 'afrika_korps'), null, 'packed: no pit');
   assert.equal(models.pitOf(s.units.u3, 'british'), null, 'a squad: no pit');
+});
+
+test('emplacements (S7 batch 3): each names a unit structure; a gun emplacement a team weapon model and a crew entity that dresses as a soldier', () => {
+  for (const [sq, e] of Object.entries(art.emplacements)) {
+    assert.equal(data.units.sbps[sq]?.kind, 'structure', sq);
+    if (e.pit) continue;
+    assert.equal(art.models[e.model]?.class, 'team_weapon', `${sq}: ${e.model}`);
+    assert.ok(data.units.ebps[e.crew], `${sq}: ${e.crew} is a unit data entity`);
+    assert.ok(soldierFor(art.infantry, 'german', e.crew)?.kit, `${sq}: ${e.crew} dresses as a soldier`);
+  }
+});
+
+test('emplacements: always set up in a pit, the gun\'s working slots manned; a fighting position a pit alone; a bunker stays a token', () => {
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
+    units: [{ team: 'blue', sbps: 'mortar_pit_81mm_us', pos: { c: 3, r: 3 } }, { team: 'blue', sbps: 'fighting_position_us', pos: { c: 5, r: 3 } },
+      { team: 'red', sbps: 'at_gun_88mm_no_sandbags_ger', pos: { c: 7, r: 3 } }, { team: 'red', sbps: 'bunker_ger', pos: { c: 9, r: 3 } }] }, data);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  const models = createModels(art, canvas, data.units), grow = art.infantry.figure_scale, m81 = build(art.models.m81, art.paints.american);
+  assert.equal(s.units.u1.fsm.stance, 'MOBILE', 'the rules keep a structure\'s stance at MOBILE');
+  const mortar = models.pitOf(s.units.u1, 'american');
+  assert.ok(Math.abs(mortar.r - m81.pit * grow) < 1e-9 && Math.abs(mortar.reach - m81.reach * grow) < 1e-9 && mortar.bags, 'the mortar pit: its gun\'s pit, ringed');
+  assert.deepEqual(models.pitOf(s.units.u2, 'american'), { r: art.emplacements.fighting_position_us.pit * grow, reach: 0, bags: true }, 'a fighting position: its pit');
+  assert.equal(models.pitOf(s.units.u3, 'german').bags, false, 'the 88 without sandbags: a scrape, no ring');
+  assert.equal(models.pitOf(s.units.u4, 'german'), null);
+  assert.ok(models.has('mortar_pit_81mm_us') && models.has('fighting_position_us') && !models.has('bunker_ger'), 'a bunker has no model: a token');
+  assert.deepEqual(crewSlots(art.models.m81, s.units.u1), art.models.m81.crew, 'set up: the gun\'s crew slots, not its packed ones');
+  const crew = crewFigures(emplacementCrew(s.units.u1, art.models.m81, 'crew_mortar_us'), data.units, art, 'american', art.models.m81);
+  assert.deepEqual(crew.map(f => f.pose), ['gun-layer', 'mortar-loader'], 'the layer and the loader man it, no guards');
+  assert.equal(emplacementCrew(s.units.u3, art.models.flak36, 'crew_at_gun_88mm_mobile_ak').members.length, 4, 'the 88: four at work');
 });

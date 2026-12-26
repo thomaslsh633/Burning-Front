@@ -115,12 +115,15 @@ export function squadFigures(unit, units, art, faction, act = {}) {
 /** How much bigger than its builder's gun a squad's gun is drawn (data/art/models.json): its barrel ÷ the builder's. */
 export const gunScale = (gun, sbps) => (gun.barrels?.[sbps] ?? gun.barrel) / gun.barrel || 1;
 
+/** A team weapon on the move (stance MOBILE): its gun drawn packed. An emplacement (a unit structure) is always set up. */
+export const packedNow = unit => unit.kind !== 'structure' && unit.fsm.stance === 'MOBILE';
+
 /**
- * A team weapon's crew slots now (data/art/models.json): `packed` while the unit is MOBILE, the set-up `crew` otherwise,
- * their spots and grips scaled with the unit's gun (gunScale).
+ * A team weapon's crew slots now (data/art/models.json): `packed` while it is on the move (packedNow), the set-up `crew`
+ * otherwise, their spots and grips scaled with the unit's gun (gunScale).
  */
 export function crewSlots(gun, unit) {
-  const slots = (unit.fsm.stance === 'MOBILE' && gun.packed) || gun.crew, k = gunScale(gun, unit.sbps), sc = p => p.map(v => v * k);
+  const slots = (packedNow(unit) && gun.packed) || gun.crew, k = gunScale(gun, unit.sbps), sc = p => p.map(v => v * k);
   return k === 1 ? slots : slots.map(s => ({ ...s, at: sc(s.at), ...(s.grip ? { grip: s.grip.map(sc) } : {}) }));
 }
 
@@ -155,6 +158,16 @@ export function crewFigures(unit, units, art, faction, gun, act = {}) {
       ...(s.carry ? { carry: { builder: gun.builder, de: !!gun.de, turn: gun.carry_turn ?? [0, 0, 0], faction, scale: gunScale(gun, unit.sbps) } } : {}),
       ...(s.grip ? { reach: gripReach(s) } : {}) };
   });
+}
+
+/**
+ * An emplacement drawn with a team weapon's model (data/art/models.json `emplacements`): the unit as crewFigures takes it,
+ * its members the men at the gun's set-up slots up to its first armed one, each dressed as `entity`. They belong to the
+ * emplacement, not to a squad (as a vehicle's riders): the unit data's member is the emplacement itself.
+ */
+export function emplacementCrew(unit, gun, entity) {
+  const armed = gun.crew.findIndex(s => s.armed);
+  return { ...unit, members: Array.from({ length: armed < 0 ? gun.crew.length : armed }, () => ({ ebps: entity, hp: 1 })) };
 }
 
 /**

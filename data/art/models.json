@@ -1,5 +1,5 @@
 {
-  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Vehicle (D7-3): `builder` (a v214 vehicle mesh in src/presentation/models/vehicles.js, ported unchanged), `x0` (m: the model centre on the builder's x axis, v214 X0), `pivot` [x, y, z] (m, builder frame: the turret ring centre; the turret part turns on its own), `stands_in` { squad: why the model is borrowed until that squad's vehicle has its own }. Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below).",
+  "about": "Unit models (D7, docs/art-direction.md §4.2): blueprint sizes in metres from published technical data (`source`), drawn at 1 hex = 7 m with the template of their class (src/presentation/models/mesh.js); `squads` use the model; `paints`: vehicle base colour per faction (art direction §2.4). Vehicle (D7-3): `builder` (a v214 vehicle mesh in src/presentation/models/vehicles.js, ported unchanged), `x0` (m: the model centre on the builder's x axis, v214 X0), `pivot` [x, y, z] (m, builder frame: the turret ring centre; the turret part turns on its own), `stands_in` { squad: why the model is borrowed until that squad's vehicle has its own }. Team weapon: `builder` (a mesh builder in src/presentation/models/team-weapons.js, ported from v214), `de` (German mortar tube), `stands_in` (why the model is borrowed until the weapon has its own), `crew`: one slot per crewman, filled by the living soldiers in order (CoH3: two men work the gun, four a howitzer, then the rest guard it armed and facing out) — `at` [x, y, z?] m in the gun's frame (x forward, y left), `turn` (degrees, clockwise on the map), `pose`, `armed` (holds his own weapon); `packed`: the slots while the gun is packed (MOBILE, user 2026-12-06: a light gun moved by two men, one on each trail end, a heavy gun (105 mm, 3-inch, 88) by four, two more at the wheels; the rest guarding its flanks and leading; `tow` { axle [x, z], pitch }: the gun moves with its trails open, lifted, pitched muzzle-down about the axle; machine guns and mortars carried on the shoulder by the `carry` slot, the gun then not on the ground), `carry_turn` (degrees: how the carried gun is turned on the shoulder); `barrel` (m, rounded to 0.1 m: the barrel of the weapon the builder draws) and `barrels` (the same for a squad whose weapon differs, user's CoH3 table 2026-12-06): that squad's gun, crew slots and grips are drawn at barrels ÷ barrel (gunScale); `grip` [[right hand], [left hand]] (m, the packed gun's frame): where a man moving the gun holds it — his palms are put there by IK (2026-12-06: points on the trail end, towbar or wheel; `push-trail` for grips from .7 m up, `lift-trail` (knees bent) below). `emplacements` (S7 batch 3): a unit structure drawn as a team weapon `model` always set up, in its gun pit, its men at the gun's slots up to its first armed one dressed as the `crew` entity (they belong to the emplacement, not to a squad, as a vehicle's riders), or as a fighting position's pit alone (`pit`: its radius, m); `bags` false: no sandbag ring (the 88 without sandbags); a structure not named here is drawn as a token.",
   "paints": {
     "american": [93, 91, 58],
     "german": [79, 84, 89],
@@ -1340,5 +1340,24 @@
       ],
       "squads": ["cwt_15_quad_mount_africa_uk"]
     }
+  },
+  "emplacements": {
+    "mortar_pit_81mm_us": { "model": "m81", "crew": "crew_mortar_us" },
+    "hmg_fighting_position_us": { "model": "m1919", "crew": "crew_hmg_us" },
+    "hmg_50cal_fighting_position_us": { "model": "m2hb", "crew": "crew_hmg_us" },
+    "base_defense_us": { "model": "m1919", "crew": "crew_hmg_us" },
+    "hmg_nest_africa_uk": { "model": "vickers", "crew": "crew_hmg_africa_uk" },
+    "at_gun_17pdr_pheasant_emplacement_uk": { "model": "g17pdr", "crew": "crew_pheasant_at_gun_africa_uk" },
+    "bofors_emplacement_uk": { "model": "bofors", "crew": "crew_at_gun_uk" },
+    "bofors_emplacement_afrika_uk": { "model": "bofors", "crew": "crew_at_gun_africa_uk" },
+    "aa_gun_20mm_emplacement_ger": { "model": "flak38", "crew": "crew_aa_gun_20mm_ger" },
+    "at_gun_88mm_emplacement_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak" },
+    "at_gun_88mm_no_sandbags_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak", "bags": false },
+    "fighting_position_us": { "pit": 2.2 },
+    "fighting_position_rifleman_us": { "pit": 2.2 },
+    "fighting_position_french_old_guard_us": { "pit": 2.2 },
+    "fighting_position_french_engineering_upgrade_us": { "pit": 2.2 },
+    "fighting_nest_ger": { "pit": 2.2 },
+    "goon_gun_pit_us": { "pit": 2.6 }
   }
 }

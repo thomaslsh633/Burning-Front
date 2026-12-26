@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Emplacements in their pits (2026-12-26)
+- Gun emplacements are no longer coloured discs: the mortar pit, machine-gun nests and fighting positions, the 17-pounder,
+  Bofors, 20 mm Flak and 88 emplacements show their gun in a sandbagged pit, worked by two men (four on the 88).
+- Infantry fighting positions and the German fighting nest show as a sandbagged pit.
+- Bunkers, turrets, tunnels and howitzer pits are still discs until they get models.
+
 ## rewrite — Dunes are ground (2026-12-26)
 - Dunes are no longer pale objects sitting on the sand: a dune hex is now rippled sand that rises into a soft ridge about
   a metre high, shaded like any slope. Men on it stand on the ridge. In winter the same hexes are snowdrifts.

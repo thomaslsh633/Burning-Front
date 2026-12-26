@@ -5,7 +5,7 @@ import { bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh, wornFigure } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
-import { squadFigures, crewFigures, crewSlots, riderFigures, gunScale, casualtyFigure, leaderFigure } from './squad.js';
+import { squadFigures, crewFigures, crewSlots, emplacementCrew, packedNow, riderFigures, gunScale, casualtyFigure, leaderFigure } from './squad.js';
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { euler } from './gear.js';
 import { poseBones } from './skin.js';
@@ -26,7 +26,8 @@ const cached = (map, cap, k, make) => {
 /**
  * art: data/art (models, paints, figure …); makeCanvas(w, h) → a canvas (offscreen); units: data.units, to draw squads as
  * one figure per living member (D7-2h; without it only vehicle models) and team weapons as the gun (set up, or packed while
- * the unit is MOBILE) with its living crew at the gun's slots. → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
+ * the unit is MOBILE) with its living crew at the gun's slots; an emplacement (art.emplacements, S7 batch 3) as its gun set
+ * up and manned (emplacementCrew), a fighting position as nothing but its pit (pitOf). → { has(sbps), draw(ctx, unit, faction, x, y, opts) }
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha, act (a squad's poseOf act) }
  * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y)
  * (opts.fall: 0–1 through his fall, 1 lying).
@@ -37,8 +38,9 @@ const cached = (map, cap, k, make) => {
 export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now() } = {}) {
   // one human scale (data/art/infantry.json figure_scale): squad soldiers' images grow in their formation spots; team weapons
   // and vehicles grow whole, with their crews, riders and crew spots, so a man is the same size wherever he is
-  const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1;
+  const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1, EMPLACED = art.emplacements ?? {};
   for (const [id, m] of Object.entries(art.models)) for (const sq of m.squads) bySquad[sq] = id;
+  for (const [sq, e] of Object.entries(EMPLACED)) if (e.model) bySquad[sq] = e.model;   // an emplacement: its gun's model
   const meshes = new Map(), frames = new Map();
   const mesh = (id, faction, size = 1) => {   // size: a team weapon's gunScale
     const k = `${id}|${faction}|${size}`;
@@ -98,20 +100,21 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     pending: () => deferred,
     /** A model's baked parts ({ hull, turret?, pivot? …}; a vehicle's riders in its hull) in a faction's paint. */
     mesh: (id, faction) => mesh(id, faction),
-    has: sbps => sbps in bySquad || isSquad(sbps),
+    has: sbps => sbps in bySquad || sbps in EMPLACED || isSquad(sbps),
     /** Hull at (x, y) on the ground, turret on its pivot, turned to its own direction; a squad as its living members in formation,
      *  or in a trench (S7): spots(n) → the canvas points its n men stand on, sink: how deep they stand (metres of a man), lip:
      *  how far below his spot (canvas px) the trench's near lip hides him. */
     draw(ctx, unit, faction, x, y, { angle, turret = angle, scale, pitch, alpha = 1, act, spots, sink = 0, lip = 0 }) {
+      if (EMPLACED[unit.sbps]?.pit) return;   // a fighting position: its pit is all there is (pitOf)
       if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW, spots, sink, lip });
       scale *= GROW;
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
-        const part = unit.fsm.stance === 'MOBILE' ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
-        const size = gunScale(gun, unit.sbps);
+        const part = packedNow(unit) ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
+        const size = gunScale(gun, unit.sbps), crew = EMPLACED[unit.sbps] ? emplacementCrew(unit, gun, EMPLACED[unit.sbps].crew) : unit;
         [x, y] = centred(mesh(id, faction, size).centre, x, y, angle, scale, pitch);
-        return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(unit, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
+        return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(crew, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
           carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch, size), x, y); });
       }
       ctx.globalAlpha = alpha;
@@ -122,12 +125,15 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       }
       ctx.globalAlpha = 1;
     },
-    /** A set-up team weapon's gun pit (S7 batch 2): { r, reach } in metres on the map, the human scale and its gun's size in
-     *  (mesh.js teamWeapon pit and reach: the pit's radius, how far the muzzle reaches from its centre), or null (on the move,
-     *  not a team weapon). */
+    /** A set-up team weapon's or an emplacement's gun pit (S7 batch 2, 3): { r, reach, bags } in metres on the map, the
+     *  human scale and its gun's size in (mesh.js teamWeapon pit and reach: the pit's radius, how far the muzzle reaches from
+     *  its centre; a fighting position's `pit`), bags false for an emplacement without its sandbag ring, or null (on the
+     *  move, not a team weapon or an emplacement). */
     pitOf(unit, faction) {
-      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.packed && unit.fsm.stance !== 'MOBILE' && mesh(id, faction, gunScale(gun, unit.sbps));
-      return m ? { r: m.pit * GROW, reach: m.reach * GROW } : null;
+      const e = EMPLACED[unit.sbps], bags = e?.bags !== false;
+      if (e?.pit) return { r: e.pit * GROW, reach: 0, bags };
+      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.packed && !packedNow(unit) && mesh(id, faction, gunScale(gun, unit.sbps));
+      return m ? { r: m.pit * GROW, reach: m.reach * GROW, bags } : null;
     },
     /** The unit card portrait (character-design §5): the squad leader's bust on a transparent 320 × 400 canvas, baked once per look; null for vehicles. */
     portrait(unit, faction) {

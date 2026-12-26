@@ -30,7 +30,9 @@
 - gun pits (S7 batch 2): a set-up team weapon at rest (models `pitOf`) stands in its scrape (terrain drawPit, the trench
   look's earth; no shadow blob), no wider than its hex, ringed with sandbags (terrain pitRing in the trench look's `lip`
   look): the runs facing away from the viewer drawn before it, those facing it after, so they hide the gun's and the crew's
-  lower parts; a muzzle reaching past three quarters of the pit opens the ring in front
+  lower parts; a muzzle reaching past three quarters of the pit opens the ring in front. S7 batch 3: an emplacement or a
+  fighting position (a unit structure with a look in art `emplacements`) the same, always (no stance), and no token disc;
+  `pitOf(…).bags` false: the scrape without its ring
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

@@ -110,6 +110,13 @@ by the cut). Gun pits the same way, round.
   behind the gun drawn before it, those in front after it. Guns are not sunk: a muzzle over the near bags would be cut by a
   clip, so the bags hide the lower parts instead (a shallow scrape and a built-up ring, as desert sangars were).
   Emplacements (unit structures) have no models yet and stay discs; their pits come with their models.
+- Batch 3 done (2026-12-26, user: "proceed emplacement pits"): `data/art/models.json` `emplacements` gives 17 of the 42
+  unit structures a look: 11 gun emplacements drawn as their team weapon's model, always set up (the rules keep a
+  structure's stance at MOBILE), in its pit, manned at the gun's working slots (two men, four on the 88) dressed as a crew
+  entity named per emplacement (they are not squad members: the unit data's member is the emplacement itself, which
+  the outfit rules would otherwise dress as one rifleman); six fighting positions as the ringed scrape alone (radius
+  2.2 m, the gun pit 2.6 m, × the human scale); the 88 without sandbags in a bare scrape. Bunkers, turrets, tunnels,
+  howitzer pits, the dead drop and the point fortification stay discs (no models).
 
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.

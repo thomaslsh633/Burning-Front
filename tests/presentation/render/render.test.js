@@ -189,7 +189,8 @@ test('gun pits and trench lips (S7 batch 2): a set-up gun stands in its scrape r
     const { state, data } = testMatch(units, { terrain }), calls = [], fills = [];
     const lips = trenchLips(lines, look.width).map(p => ({ ...p, model: 'trench_lip', look: lip, broken: false }));
     const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'trench' ? look : id === 'sandbag_row' ? lip : null), trenchesOf: () => lines, lipsOf: () => lips, linesOf: () => lips };
-    const models = { has: () => true, startFrame() {}, draw: (ctx, u) => calls.push(['unit', u.sbps]), drawFallen() {}, pitOf: u => (u.fsm.stance === 'EMPLACED' ? { r: 3, reach: 1 } : null) };
+    const models = { has: () => true, startFrame() {}, draw: (ctx, u) => calls.push(['unit', u.sbps]), drawFallen() {},
+      pitOf: u => (u.kind === 'structure' ? { r: 3, reach: 0, bags: u.sbps !== 'at_gun_88mm_no_sandbags_ger' } : u.fsm.stance === 'EMPLACED' ? { r: 3, reach: 1 } : null) };
     const line = { draw: (ctx, model, colour, x, y) => (calls.push(['line', model, x, y]), true) };
     const view = createRenderer(22, { ground, models, lines: line }), { w, h } = view.fit(12, 10);
     const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'fill' ? () => fills.push(o.fillStyle) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
@@ -205,6 +206,12 @@ test('gun pits and trench lips (S7 batch 2): a set-up gun stands in its scrape r
   assert.ok(gun.calls.every(c => c[0] === 'unit' || c[1] === 'trench_lip'));
   assert.ok(!gun.fills.includes('rgba(0,0,0,0.35)'), 'no shadow blob: it stands in its scrape');
   assert.ok(gun.fills.filter(f => typeof f === 'object').length === 1, 'the scrape\'s bowl');
+  // emplacements (S7 batch 3): a fighting position ringed like a gun pit, no token; the 88 without sandbags in a bare scrape
+  const fp = render([{ team: 'blue', sbps: 'fighting_position_us', pos: { c: 7, r: 3 } }], {}, []), fpAt = fp.calls.findIndex(c => c[0] === 'unit');
+  assert.ok(fpAt === ring.filter(p => !toViewer(p)).length && fp.calls.length - fpAt - 1 === ring.filter(toViewer).length, 'its ring round it, the front over it');
+  const bare = render([{ team: 'red', sbps: 'at_gun_88mm_no_sandbags_ger', pos: { c: 7, r: 3 } }], {}, []);
+  assert.deepEqual(bare.calls, [['unit', 'at_gun_88mm_no_sandbags_ger']], 'no bags');
+  assert.ok(bare.fills.filter(f => typeof f === 'object').length === 1 && !bare.fills.includes('rgba(0,0,0,0.35)'), 'its scrape, no shadow blob');
   // a squad in a trench: the terrain draws every lip, then the men, then again the lips of their hex in front of them
   const lines = trenchLines({ cols: 12, rows: 10 }, k => k === '4,3' || k === '5,3', 1);
   const sq = render([{ team: 'blue', sbps: 'riflemen_us', pos: { c: 4, r: 3 } }], { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } }, lines);

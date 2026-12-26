@@ -80,7 +80,17 @@
   "properties": {
     "about": { "type": "string" },
     "paints": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Rgb" }, "required": ["default"] },
-    "models": { "type": "object", "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/TeamWeapon" }, { "$ref": "#/$defs/Vehicle" }] } }
+    "models": { "type": "object", "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/TeamWeapon" }, { "$ref": "#/$defs/Vehicle" }] } },
+    "emplacements": {
+      "type": "object",
+      "description": "unit structure (squad id) → how it is drawn (S7 batch 3): a team weapon model set up in its gun pit, its working slots manned by men dressed as `crew`, or a fighting position's pit alone; `bags` false: no sandbag ring",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "object", "properties": { "model": { "type": "string" }, "crew": { "type": "string", "pattern": "^crew_" }, "bags": { "type": "boolean" } }, "required": ["model", "crew"], "additionalProperties": false },
+          { "type": "object", "properties": { "pit": { "$ref": "#/$defs/Metres" }, "bags": { "type": "boolean" } }, "required": ["pit"], "additionalProperties": false }
+        ]
+      }
+    }
   },
   "additionalProperties": false,
   "required": ["paints", "models"]
