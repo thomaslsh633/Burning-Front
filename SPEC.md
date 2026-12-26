@@ -393,7 +393,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Terrain (2026-12-18): the ground is painted as continuous land in each map theatre's looks (`data/art/terrain.json`;
   North Africa when a map names no theatre), not as tiles; roads, streets and trenches run as smooth lines through the hex
   edges; soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
-  overlay (docs/terrain-asset-plan.md).
+  overlay shown only while an order is being chosen (tiles on the board; 2026-12-21, S5), so the ground shows no hex
+  outline otherwise: props spread over their hex, capture points ringed round, a building's owner tinted softly under it
+  (docs/terrain-asset-plan.md, docs/scale-terrain-plan.md).
 - One human scale (2026-12-20, user; was 2026-12-11 for squads only): every man is drawn 1.5× life size
   (`data/art/infantry.json` figure_scale) so he reads on a phone. Squad soldiers keep their formation spots; team weapons and
   vehicles are drawn 1.5× as a whole with their crews, riders and crew spots, so a tank or a heavy gun may reach past its

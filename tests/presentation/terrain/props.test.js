@@ -7,15 +7,18 @@ import { propsOf } from '../../../src/presentation/terrain/index.js';
 const art = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../../../data/art/terrain.json'), 'utf8'));
 const ROOT3 = Math.sqrt(3), hexes = Array.from({ length: 60 }, (_, i) => ({ c: i % 10, r: Math.floor(i / 10) }));
 
-test('prop placement: per_hex instances of the look\'s models, near the hex, turned by 60° (or the look\'s turn), variant 0–2', () => {
+test('prop placement: per_hex instances of the look\'s models, spread over the hex, turned by 60° (or the look\'s turn), variant 0–2', () => {
   for (const [theatre, th] of Object.entries(art.theatres)) for (const [id, look] of Object.entries(th.looks)) {
     if (look.class !== 'prop' || look.rows) continue;   // a grove: next test
     for (const h of hexes) {
       const ps = propsOf(h, look, 7), x0 = ROOT3 * (h.c + (h.r & 1) / 2), y0 = 1.5 * h.r;
       assert.ok(ps.length >= look.per_hex[0] && ps.length <= look.per_hex[1], `${theatre} ${id}: ${ps.length} props`);
+      if (ps.length >= 4) assert.ok(Math.max(...ps.map(p => Math.hypot(p.u - x0, p.v - y0))) > 0.6, `${theatre} ${id}: out toward the edge, no clump in the middle`);
+      if (ps.length === 1) assert.ok(Math.hypot(ps[0].u - x0, ps[0].v - y0) > 0.4, `${theatre} ${id}: a lone prop stands off the middle`);
+      for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) assert.ok(Math.hypot(ps[i].u - ps[j].u, ps[i].v - ps[j].v) > 0.2, `${theatre} ${id}: spaced`);
       for (const p of ps) {
         assert.ok(look.models.includes(p.model), `${theatre} ${id}: ${p.model}`);
-        assert.ok(Math.hypot(p.u - x0, p.v - y0) <= 0.6, `${theatre} ${id}: within reach of the hex centre`);
+        assert.ok(Math.hypot(p.u - x0, p.v - y0) <= 0.83, `${theatre} ${id}: inside the hex (edge 0.87)`);
         assert.ok((look.turn != null ? p.turn === look.turn : p.turn % 60 === 0) && p.turn >= 0 && p.turn < 360 && [0, 1, 2].includes(p.variant));
       }
     }

@@ -308,7 +308,7 @@ Chromium and writes a contact sheet); check 4 is by hand on a phone and signed i
   D7-1 (2026-12-03): the bake rig and the first models (M4A1 Sherman, Panzer IV H) are in; models live in one file,
   `data/art/models.json` (sizes, source, squads; paints per faction), not one file per model.
 - Terrain (2026-12-18, docs/terrain-asset-plan.md T1): the ground is painted in world space (`presentation/terrain`),
-  perturbed and blended borders, macro tint, terraces with dark cliff faces, the grid a 10 % overlay. Still to come:
+  perturbed and blended borders, macro tint, slopes with hillshade (S4), the grid a 10 % overlay only while an order is chosen (S5). Still to come:
   material variants inside a ground, perturbed cliff lips, light per turn, props (T4–T6). Roads, streets and trenches (T2) follow
   §11.2 (edge midpoints, widths, one curve per hex); shallow water is a ground region with a perturbed bank, not a 30 % stream.
   Decals (T3): soft patches of a neighbouring ground (the theatre's `decals` in `data/art/terrain.json`), craters with a

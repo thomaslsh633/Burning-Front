@@ -70,6 +70,12 @@ roads and borders placed on the surface height. Cliff faces are removed. Rules k
 **S5 — Softer hex borders.** Side-by-side renders of the same map in v214 and now, then: the grid overlay (now always on at 10 %,
 `render.js` `GRID`) shown only while an order is being chosen, border warp and sample spread tuned to v214's look, per-hex props moved off
 the hex outline, patches and decals across borders. Done when a screenshot without the grid shows no hex outline.
+- Done (2026-12-21): the grid is drawn per frame over the cached terrain, only while the board shows tiles (move, deploy /
+  board / supply, targets, area), each edge once (+7 ms a frame on Faymonville; the first try, every hex closed on its
+  own, cost +47 ms). Props spread over their hex on a sunflower spiral (out to 0.75 radius, a lone prop off the middle)
+  instead of a clump in the middle; capture points are rings, a building's owner plot a soft round tint. The painter
+  already used v214's numbers (warp ≤ 0.5 radius, samples 0.35 out); a wider warp (0.7 + 0.45) was tried and dropped:
+  a hex centre then showed its neighbour's ground. Patches and decals already crossed borders (noise-edged, 1–3 hexes).
 
 **S6 — Roads.** Width ≈ 1.1 × radius (≈ 4.5 m) for roads, ≈ 0.8 (≈ 3.2 m) for tracks, in `terrain.json`; drawn as v214
 did in layers — shoulder, edge, gravel surface, two wheel ruts, a pale crown — each layer one continuous path per network

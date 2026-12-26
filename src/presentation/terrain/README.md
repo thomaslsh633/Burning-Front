@@ -43,7 +43,8 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   and craters per pixel (no light side); `drawTracks(g, tracks, image)`; `trackLine(path)`; `hash01(c, r, salt, seed)`
 - `valueNoise(seed)` → (x, y) → [-1, 1] (noise.js), shared by the ground and the decals
 - `propsOf(h, look, seed)` → [{ model, u, v, turn, variant }] (props.js, T4): `look.per_hex` [min, max] instances of
-  `look.models` (one in the middle when alone or from five up, the others on a ring 0.3–0.55 radius out), turned by a
+  `look.models` (spread over the hex on a sunflower spiral out to 0.75 radius, a lone one off the middle, so no hex lattice
+  shows, S5), turned by a
   multiple of 60° (six frames per model serve every camera 60° apart), variant 0–2, all seeded by the hex and the map;
   a look with `rows` [along, across] metres instead (an olive grove, T8): one lattice of trees across the map at the look's
   `turn`, every other row shifted half a step, each tree in the hex its spot falls in, so rows run on unbroken;

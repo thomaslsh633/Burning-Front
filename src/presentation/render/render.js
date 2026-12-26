@@ -1,9 +1,10 @@
 // The renderer (D3-2, from the G greybox view): Canvas 2D, quarter view (45° turn, camera 35° above the ground; SPEC §9).
 // Passes: terrain (grey steps by terrain, raised faces) drawn once into an offscreen canvas and redrawn only when the map
-// changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws smoke, the
+// changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws the hex grid while
+// an order is being chosen (S5: only then, so the ground shows no hex outline otherwise), smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
 // corner chevrons, area orange hatch), fog of war, sector borders (borders.js: straight lines through the midpoints between
-// tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side colours), the move path with pips, the sight line,
+// tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side-coloured rings), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
 // and B / S icons, the destination's cover; the player's effects (effects.js, T7): scorch and vehicle dust under the units,
 // the bursts of landed shots over them. Reads state; never changes it.
@@ -13,7 +14,7 @@ import { sectorOwners } from '../../logic/capture/index.js';
 import { moveClass } from '../../logic/movement/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
-import { hexOfPoint } from '../terrain/index.js';
+import { hexOfPoint, hexRgb, rgbCss } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
 import { drawImpacts, drawScorches, drawTrails } from './effects.js';
 import { liftGround } from './relief.js';
@@ -74,7 +75,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     ctx.fill();
   }
   /** The painted ground (presentation/terrain) through the view: the world image drawn flat and lifted onto the map's
-   *  continuous height surface (relief.js, S4: slopes and hillshade, no cliff faces), the grid on it, then every hex back
+   *  continuous height surface (relief.js, S4: slopes and hillshade, no cliff faces), then every hex back
    *  to front: what stands on it, on the surface: its props (T4, seeded by the hex), else a flat stand-in mark in its
    *  look's colour (a look whose model has no mesh yet). Props are part of the cached terrain: units are drawn over them.
    *  While the camera glides (cull given) props use the frames already baked and only the box on screen is lifted. */
@@ -150,7 +151,12 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       let stand = t.featureKind === 'wreck' || (!!look?.colour && !(['feature', 'decal'].includes(look.class) && m.hexes[`${h.c},${h.r}`]?.object === id));   // a map trench or crater: in the ground image (T2, T3)
       if ((t.featureKind === 'structure' && built.has(t.featureId)) || (t.featureKind === 'object' && ruinOf.get(`${h.c},${h.r}`) === t.featureId)) stand = false;   // drawn as the building or its ruin
       const owner = t.featureKind === 'structure' && built.has(t.featureId) && m.structures[t.featureId].team;
-      if (owner) { hexPath(ctx, h, size * 0.95); ctx.fillStyle = teamColour(state, owner); ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1; }   // the owner's plot, under the building
+      if (owner) {   // the owner's plot under the building: a soft round tint per hex, no hex outline (S5)
+        const w = world(h), q = project(w.x, w.y, lev(w.x / size, w.y / size)), rgb = hexRgb(teamColour(state, owner));
+        ctx.save(); ctx.translate(q.x, q.y); ctx.scale(1, squash);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.1); g.addColorStop(0, rgbCss(rgb, 0.3)); g.addColorStop(0.6, rgbCss(rgb, 0.22)); g.addColorStop(1, rgbCss(rgb, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, size * 1.1, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      }
       if (stand && props && t.featureKind === 'object' && look.class === 'prop') {
         for (const p of ground.propsAt(state, data, h, id)) items.push({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => props.draw(ctx, p.model, look.colour, p.variant, q.x, q.y, { angle: p.turn + yaw, scale: W / 7, pitch, snow: look.snow, bake: !cull }) });
         stand = false;
@@ -159,12 +165,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (const it of items.sort((a, b) => a.q.y - b.q.y)) if (!off(it.q)) drawn = it.draw(it.q) && drawn;
       if (stand || !drawn) mark(h, t, look);
     };
-    const GRID = `rgba(20,22,26,${(0.1 * Math.min(1, size / 22)).toFixed(3)})`;   // the grid overlay, faint while planning (art-direction §11.1: ≤ 15 %), fainter zoomed out
     paint(0);
     if (surface) liftGround(ctx, box ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height }, (x, y) => { const g = toGround(x, y); return surface.at(g.u, g.v); }, { lift, elevPx, squash, peak: surface.max });
-    ctx.beginPath();
-    for (const h of hexes) corners(h).forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p.x, p.y));
-    ctx.strokeStyle = GRID; ctx.lineWidth = 1; ctx.stroke();
     for (const [h, t] of hexes.map(h => [h, hexAt(state, data, h)]).sort((a, b) => depth(a[0]) - depth(b[0]))) standOn(h, t);
   }
   /** Terrain pass: the painted ground when there is one, else grey steps: every hex back to front, raised faces first. */
@@ -248,6 +250,15 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           cache = { canvas, stamp };
         }
         ctx.drawImage(cache.canvas, 0, 0);
+      }
+      if (ground && (tiles.move.size || tiles.blue.size || tiles.target.size || tiles.aoe.size)) {   // the grid only while an order is chosen (S5), faint (art-direction §11.1: ≤ 15 %), fainter zoomed out
+        ctx.beginPath();
+        for (const h of hexes) {   // each edge once: a hex draws its west and north edges (corners 3-4-5-0), the rim hexes the rest
+          const p = corners(h), odd = h.r & 1, out = (c, r) => c < 0 || r < 0 || c >= state.map.cols || r >= state.map.rows;
+          ctx.moveTo(p[3].x, p[3].y); ctx.lineTo(p[4].x, p[4].y); ctx.lineTo(p[5].x, p[5].y); ctx.lineTo(p[0].x, p[0].y);
+          [[h.c + 1, h.r], [h.c + odd, h.r + 1], [h.c - 1 + odd, h.r + 1]].forEach(([c, r], i) => { if (out(c, r)) { ctx.moveTo(p[i].x, p[i].y); ctx.lineTo(p[i + 1].x, p[i + 1].y); } });   // east, south-east, south-west
+        }
+        ctx.strokeStyle = `rgba(20,22,26,${(0.1 * Math.min(1, size / 22)).toFixed(3)})`; ctx.lineWidth = 1; ctx.stroke();
       }
       for (const [list, stroke] of [[hl.mines, '#C8553D'], [hl.found, '#D9A62E']]) for (const k of list ?? []) {   // own mines; enemy mines its detectors found (amber, crossed)
         const p = centre(fromKey(k), elevAt(fromKey(k))), r = size * 0.18;
@@ -344,7 +355,8 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const defs = Object.fromEntries(m.points.map(p => [p.id, p]));
       for (const p of state.points) {
         const h = fromKey(defs[p.id].hex), { x, y } = centre(h, elevAt(h));
-        hexPath(ctx, h, size * 0.75); ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? sideColour(state, p.owner) : '#E6D8A8'; ctx.stroke();   // neutral: bone
+        ctx.beginPath(); ctx.ellipse(x, y, size * 0.7, size * 0.7 * squash, 0, 0, 2 * Math.PI);   // a ring on the ground, no hex outline (S5)
+        ctx.lineWidth = 3; ctx.strokeStyle = p.owner ? sideColour(state, p.owner) : '#E6D8A8'; ctx.stroke();   // neutral: bone
         ctx.fillStyle = '#e8e8c0'; ctx.font = `${size * 0.5}px sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(defs[p.id].kind === 'vp' ? '★' : defs[p.id].kind[0].toUpperCase(), x, y - size * 0.3);
       }

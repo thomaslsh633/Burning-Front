@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — No hex outlines on the ground (2026-12-21)
+- The hex grid shows only while you choose an order (a unit selected, or deploying, attacking, using a skill); the rest of
+  the time the map is plain land, as in v214.
+- Trees, scrub, rocks and other props spread over their hex instead of clumping in its middle, so forests and scrubland
+  no longer show a hex pattern.
+- Capture points are marked by a ring instead of a hexagon; a building's owner shows as a soft tint under it instead of
+  a hexagon.
+
 ## rewrite — One-hex victory points, buildings of two hexes or more (2026-12-21)
 - A victory point is one hex. On skirmish, test32 and greybox the centre VP no longer spans two hexes: it sits on one
   hex beside the middle that is exactly as far from both HQs (skirmish 10,7; test32 16,10; greybox 9,7).

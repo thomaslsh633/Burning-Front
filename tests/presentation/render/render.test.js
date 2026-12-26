@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRenderer, sideColour, teamColour, FACTION_COLOURS } from '../../../src/presentation/render/index.js';
 import { testMatch } from '../../helpers/match.js';
+import { neighbour } from '../../../src/logic/hex/index.js';
 
 test('ground points survive any turn and zoom (the board keeps the screen middle on the same spot)', () => {
   const a = createRenderer(22, { yaw: 45 }); a.fit(12, 10);
@@ -35,6 +36,30 @@ test('sector borders: a held sector is outlined in its side colour, a neutral on
   const draw = points => { strokes.length = 0; view.draw(ctx, { ...state, points }, { selected: null }, data); return strokes; };
   assert.ok(!draw([{ id: 'a', owner: null }, { id: 'b', owner: null }]).includes('#C8553D'));
   assert.ok(draw([{ id: 'a', owner: 'red' }, { id: 'b', owner: null }]).includes('#C8553D'), 'red holds a sector: its border and point in red');
+});
+
+test('the hex grid shows only while an order is being chosen (tiles on the board), over the painted ground', () => {
+  const { state, data } = testMatch([]);
+  const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: () => null, propsAt: () => [] };
+  const view = createRenderer(22, { ground }), { w, h } = view.fit(state.map.cols, state.map.rows);
+  const hl = tiles => ({ move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [], strikes: [], ...tiles });
+  const grid = tiles => {
+    const strokes = [];
+    view.draw(new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => strokes.push(o.strokeStyle) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data, hl(tiles));
+    return strokes.filter(c => String(c).startsWith('rgba(20,22,26,')).length;
+  };
+  assert.equal(grid({}), 0, 'nothing to choose: no grid, so no hex outline on the ground');
+  for (const k of ['move', 'blue', 'target', 'aoe']) assert.equal(grid({ [k]: ['4,3'] }), 1, `${k} tiles shown: the grid`);
+  // every hex edge once: its segments are the grid's unique edges (6 a hex, less one per pair of neighbours), none twice
+  let seg = [], at = null, edges = null;
+  const rec = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'beginPath' ? () => { seg = []; } : k === 'moveTo' ? (x, y) => { at = [x, y]; }
+    : k === 'lineTo' ? (x, y) => { seg.push([at, [x, y]]); at = [x, y]; } : k === 'stroke' ? () => { if (String(o.strokeStyle).startsWith('rgba(20,22,26,')) edges = seg; } : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+  view.draw(rec, state, { selected: null }, data, hl({ move: ['4,3'] }));
+  const { cols, rows } = state.map, keys = new Set(edges.map(e => e.map(p => p.map(v => v.toFixed(2)).join(',')).sort().join('|')));
+  let pairs = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) for (let d = 0; d < 6; d++) { const n = neighbour({ c, r }, d); if (n.c >= 0 && n.r >= 0 && n.c < cols && n.r < rows) pairs++; }
+  assert.equal(keys.size, edges.length, 'no edge drawn twice');
+  assert.equal(edges.length, 6 * cols * rows - pairs / 2, 'no edge missing, the rim included');
 });
 
 test('props: an object with a prop look stands as its props in the terrain pass, else as a flat mark', async () => {
@@ -90,7 +115,7 @@ test('structures: a building stands as its mesh from its front hex, on its owner
   const run = (has, surface) => {
     const calls = [], marks = [], fills = [], view = createRenderer(22, { ground: { ...ground, ...(surface && { surfaceOf: () => surface }) }, structures: { has: () => has, draw: (...a) => { calls.push(a); return true; } } }), { w, h } = view.fit(12, 10);
     const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'ellipse' ? () => marks.push(1) : k === 'fill' ? () => fills.push([o.fillStyle, o.globalAlpha])
-      : k === 'getImageData' ? (x, y, iw, ih) => ({ data: new Uint8ClampedArray(iw * ih * 4) }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+      : k === 'createRadialGradient' ? () => ({ stops: [], addColorStop(at, c) { this.stops.push(c); } }) : k === 'getImageData' ? (x, y, iw, ih) => ({ data: new Uint8ClampedArray(iw * ih * 4) }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
     view.draw(ctx, state, { selected: null }, data);
     return { calls, marks, fills };
   };
@@ -99,7 +124,10 @@ test('structures: a building stands as its mesh from its front hex, on its owner
   const hq = meshed.calls.find(c => c[1] === 'tent_hq');
   assert.equal(hq[2], '#B0A080'); assert.equal(hq[5].cells.length, 2); assert.equal((hq[5].angle - 45 + 360) % 180, 0, 'along its row, then the view\'s yaw');
   assert.ok(meshed.marks.length < stand.marks.length, 'a building and its ruin\'s rubble: no stand-in marks');
-  assert.equal(meshed.fills.filter(([c, a]) => c === red && a === 0.28).length, 2, 'the owner\'s plot under each of its hexes');
+  const tint = `rgba(${[1, 3, 5].map(i => parseInt(red.slice(i, i + 2), 16)).join(',')},`;
+  const plots = meshed.fills.filter(([c]) => c?.stops?.[0] === `${tint}0.3)`);
+  assert.equal(plots.length, 2, 'the owner\'s plot under each of its hexes');
+  assert.ok(plots.every(([c]) => c.stops.at(-1) === `${tint}0)`), 'a soft tint fading out, no hex outline');
   assert.equal(meshed.fills.filter(([c, a]) => c === red && a === 0.35).length, 0, 'no team fill over the mesh');
   assert.equal(stand.calls.length, 0);
   assert.equal(stand.fills.filter(([c, a]) => c === red && a === 0.35).length, 2, 'no mesh: the team fill over the marks');

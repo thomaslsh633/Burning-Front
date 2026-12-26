@@ -8,14 +8,14 @@
 - passes: terrainPass (cached offscreen; with `ground` (presentation/terrain) the painted world image through the view, raised hexes
   lifted onto the map's continuous height surface (`relief.js` liftGround, S4: each pixel column redrawn front to back, a
   crest hides what is behind it, v137 hillshade clamped 0.74–1.16; no cliff faces; a gliding camera lifts only the box on
-  screen, and none when the box holds no raised ground), a 10 % grid overlay on the surface, and back to front on each hex its props
+  screen, and none when the box holds no raised ground), and back to front on each hex its props
   (T4, `props`: presentation/models createPropSprites, placed by presentation/terrain; units are drawn over them; a gliding
   camera bakes no new frame) and the line pieces it draws (T5, `lines`: presentation/models createLineSprites, cut by
   presentation/terrain; an edge piece goes with the one behind of its two hexes; across a slope it is sheared so both ends
   sit on the ground; without a mesh a flat stroke) and the buildings whose front hex it is (T6, `structures`: presentation/models createStructureSprites, laid by
-  presentation/terrain, standing at the lowest ground under its footprint; capture-point masts the same way from `ground.pointsOf`, and map decor from `ground.decorOf` (a prop look's piece with the prop meshes); one mesh over the whole footprint, intact, damaged or ruined; the owner's plot tinted under it, so
+  presentation/terrain, standing at the lowest ground under its footprint; capture-point masts the same way from `ground.pointsOf`, and map decor from `ground.decorOf` (a prop look's piece with the prop meshes); one mesh over the whole footprint, intact, damaged or ruined; the owner's plot tinted softly under it (a round tint per hex, no hex outline, S5), so
   the structure pass adds no team fill over a mesh; a ruin's hexes drop the rubble marks it leaves), or a flat stand-in
-  mark (wrecks, a model with no mesh); without it grey steps by cover; hex-edge lines of the map and placed sandbags / wire, a cross on tank traps), the side's own mines (`hl.mines`), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
+  mark (wrecks, a model with no mesh); without it grey steps by cover; hex-edge lines of the map and placed sandbags / wire, a cross on tank traps), the side's own mines (`hl.mines`), the hex grid (10 %, only while the board shows tiles: an order being chosen, S5; each edge once), sector borders (`borders.js`: straightened lines through the midpoints between tile centres; a side's territory outlined in its side colour), capture points as rings, overlayPass (move green / attack red / skill yellow / deploy blue), structurePass, unitPass (sprites, banners, HP bars, marks), fxPass
 - terrain effects (`effects.js`, T7): from the event player's `impacts` and `trails`, by the ground there (`ground.effectAt`):
   a blast (explosive rounds: flash, a fountain of earth, a rolling cloud, dark smoke; sized by the weapon's area), a shell
   (cannon rounds: a smaller fountain), small-arms spurts, a white column and rings on water, snow over a dark core in snow;
