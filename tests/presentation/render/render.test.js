@@ -181,3 +181,34 @@ test('trenches (S7): the cut is drawn on the ground with no stand-in mark; men a
   assert.equal(spots.length, 3); assert.ok(Math.hypot(lo.u - hi.u, lo.v - hi.v) > 0.6, 'spread along the trench');
   assert.equal(outside.spots, undefined); assert.equal(outside.sink, undefined);
 });
+
+test('gun pits and trench lips (S7 batch 2): a set-up gun stands in its scrape ringed with bags, those in front drawn over it; the lips in front of a trench over its men', async () => {
+  const { trenchLines, trenchLips, pitRing } = await import('../../../src/presentation/terrain/index.js');
+  const lip = { class: 'line', colour: '#A89470' }, look = { class: 'feature', colour: '#86715A', width: 0.34, depth: 1, lip: 'sandbag_row' };
+  const render = (units, terrain, lines) => {
+    const { state, data } = testMatch(units, { terrain }), calls = [], fills = [];
+    const lips = trenchLips(lines, look.width).map(p => ({ ...p, model: 'trench_lip', look: lip, broken: false }));
+    const ground = { imageFor: () => ({ canvas: {}, k: 10, u0: 0, v0: 0 }), lookAt: (s, d, id) => (id === 'trench' ? look : id === 'sandbag_row' ? lip : null), trenchesOf: () => lines, lipsOf: () => lips, linesOf: () => lips };
+    const models = { has: () => true, startFrame() {}, draw: (ctx, u) => calls.push(['unit', u.sbps]), drawFallen() {}, pitOf: u => (u.fsm.stance === 'EMPLACED' ? { r: 3, reach: 1 } : null) };
+    const line = { draw: (ctx, model, colour, x, y) => (calls.push(['line', model, x, y]), true) };
+    const view = createRenderer(22, { ground, models, lines: line }), { w, h } = view.fit(12, 10);
+    const ctx = new Proxy({ canvas: { width: w, height: h } }, { get: (o, k) => (k in o ? o[k] : k === 'fill' ? () => fills.push(o.fillStyle) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } });
+    view.draw(ctx, state, { selected: null }, data);
+    return { calls, fills, state, lips };
+  };
+  const [cy, sy] = [Math.cos(Math.PI / 4), Math.sin(Math.PI / 4)], toViewer = p => p.n[0] * sy + p.n[1] * cy > 0;
+  // a machine gun set up in the open: its pit's back runs, the gun, its front runs
+  const gun = render([{ team: 'blue', sbps: 'hmg_30cal_us', pos: { c: 7, r: 3 }, stance: 'EMPLACED' }], {}, []);
+  const ring = pitRing([Math.sqrt(3) * 7.5, 4.5], 3, 0), at = gun.calls.findIndex(c => c[0] === 'unit');
+  assert.equal(at, ring.filter(p => !toViewer(p)).length, 'the runs behind it first');
+  assert.equal(gun.calls.length - at - 1, ring.filter(toViewer).length, 'the runs in front of it over it');
+  assert.ok(gun.calls.every(c => c[0] === 'unit' || c[1] === 'trench_lip'));
+  assert.ok(!gun.fills.includes('rgba(0,0,0,0.35)'), 'no shadow blob: it stands in its scrape');
+  assert.ok(gun.fills.filter(f => typeof f === 'object').length === 1, 'the scrape\'s bowl');
+  // a squad in a trench: the terrain draws every lip, then the men, then again the lips of their hex in front of them
+  const lines = trenchLines({ cols: 12, rows: 10 }, k => k === '4,3' || k === '5,3', 1);
+  const sq = render([{ team: 'blue', sbps: 'riflemen_us', pos: { c: 4, r: 3 } }], { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } }, lines);
+  const men = sq.calls.findIndex(c => c[0] === 'unit'), front = sq.lips.filter(p => p.hex === '4,3' && toViewer(p));
+  assert.equal(men, sq.lips.length, 'every lip in the terrain pass');
+  assert.ok(front.length > 0 && sq.calls.length - men - 1 === front.length, 'the lips in front of the men drawn over them');
+});

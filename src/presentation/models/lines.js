@@ -2,7 +2,7 @@
 // model id of data/art/terrain.json's line looks, built in metres along x from -L/2 to L/2 (y across, z up, the ground at
 // z 0). A run is intact or broken (its segment below half HP: a gap, fallen stones, toppled bags, cut wire); a segment
 // that is gone is not drawn. Ported from v214: the low wall and the balustrade (legacy 0710, now any length), the gate
-// pillar (0820) and sandbag rows (0590). New: sangar, mud-brick wall, wall rubble, dry-stone terrace wall, log wall,
+// pillar (0820) and sandbag rows (0590). New: a trench or gun pit lip (S7), sangar, mud-brick wall, wall rubble, dry-stone terrace wall, log wall,
 // palm-frond fence, wooden fence, hedge, tamarisk windbreak, concertina wire.
 import { Mesh, bakeSprite } from './bake.js';
 import { palette, snowOn, obox, beam, cylZ, tint, sunlit, clump, limb, unit, ball, around, ellipsoidNormal, BAKES, bakeScale } from './props.js';
@@ -68,6 +68,10 @@ export const LINES = {
     }
   },
   // ---------- new ----------
+  trench_lip(M, P, rnd, L) {   // S7: a trench bay's or gun pit's lip, two courses of bags one deep, the top one half a bag along and set back
+    const n = Math.max(1, Math.round(L / .62));
+    for (let r = 0; r < 2; r++) for (let k = 0; k < n - r; k++) obox(M, -L / 2 + (L * (k + .5 + r * .5)) / n, (rnd() - .5) * .05 - r * .04, r * .21, (rnd() - .5) * .16, .31, .18, .24, .07, rnd() < .3 ? P.mainD : P.main);
+  },
   stone_wall(M, P, rnd, L, broken) { drystone(M, P, rnd, L, broken, { courses: 4, thick: .8, deep: false }); },   // a terrace wall, 1.6 m
   sangar(M, P, rnd, L, broken) {   // uncoursed dry stone piled 1 m high, 1.2 m wide at the foot
     const g = gapOf(rnd, L, broken);

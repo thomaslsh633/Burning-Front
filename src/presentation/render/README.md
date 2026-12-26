@@ -25,7 +25,12 @@
   snow spray behind a driven vehicle (none on foot, in mud or in water); stateless (worked out from each effect's age and
   seed), at most 60 particles a burst and 200 on screen; scorch and dust under the units, bursts over them
 - men in a trench (S7): a squad at rest on a trench hex stands along the hex's trench (terrain trenchSpots), sunk by the
-  look's `depth` and cut at the trench's near lip (models draw `spots`, `sink`, `lip`)
+  look's `depth` and cut at the trench's near lip (models draw `spots`, `sink`, `lip`); the trench lips facing the viewer
+  (`ground.lipsOf`) drawn again over them (S7 batch 2)
+- gun pits (S7 batch 2): a set-up team weapon at rest (models `pitOf`) stands in its scrape (terrain drawPit, the trench
+  look's earth; no shadow blob), no wider than its hex, ringed with sandbags (terrain pitRing in the trench look's `lip`
+  look): the runs facing away from the viewer drawn before it, those facing it after, so they hide the gun's and the crew's
+  lower parts; a muzzle reaching past three quarters of the pit opens the ring in front
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

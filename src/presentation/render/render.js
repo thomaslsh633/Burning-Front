@@ -14,7 +14,7 @@ import { sectorOwners } from '../../logic/capture/index.js';
 import { moveClass } from '../../logic/movement/index.js';
 import { bannerModel, drawBanner } from './banner.js';
 import { sectorBorders } from './borders.js';
-import { hexOfPoint, hexRgb, rgbCss, drawTrenches, trenchSpots } from '../terrain/index.js';
+import { hexOfPoint, hexRgb, rgbCss, drawTrenches, trenchSpots, pitRing, drawPit } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
 import { drawImpacts, drawScorches, drawTrails } from './effects.js';
 import { liftGround } from './relief.js';
@@ -74,6 +74,25 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
     for (const k of keys) { corners(fromKey(k)).forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q.x, q.y)); ctx.closePath(); }
     ctx.fill();
   }
+  /** A line piece across a slope: the vertical shear (screen dy per dx) that puts both its ends on the ground. */
+  const tiltOf = p => {
+    if (!surface || !p.length) return 0;
+    const a = (p.angle * Math.PI) / 180, d = ((p.length / 2) * (W / 7)) / size, du = Math.cos(a) * d, dv = Math.sin(a) * d, dx = 2 * (du * cy - dv * sy) * size;
+    return Math.abs(dx) < 2 ? 0 : Math.max(-1, Math.min(1, (-(surface.at(p.u + du, p.v + dv) - surface.at(p.u - du, p.v - dv)) * lift) / dx));
+  };
+  /** A line piece (terrain linesOf: its middle u, v in hex radii, angle in degrees on the map, length in m) standing at canvas
+   *  point q: its mesh, sheared to lie on a slope, else a flat stroke in its look's colour. */
+  function drawPiece(ctx, p, q) {
+    const tilt = tiltOf(p);
+    if (tilt) { ctx.save(); ctx.transform(1, tilt, 0, 1, 0, -tilt * q.x); }
+    if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
+      const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke
+      ctx.strokeStyle = p.look.colour; ctx.lineWidth = Math.max(2, size * 0.16); ctx.beginPath();
+      ctx.moveTo(q.x - Math.cos(a) * s, q.y - Math.sin(a) * s * squash); ctx.lineTo(q.x + Math.cos(a) * s, q.y + Math.sin(a) * s * squash); ctx.stroke();
+    }
+    if (tilt) ctx.restore();
+    return true;
+  }
   /** The painted ground (presentation/terrain) through the view: the world image drawn flat and lifted onto the map's
    *  continuous height surface (relief.js, S4: slopes and hillshade, no cliff faces), then every hex back
    *  to front: what stands on it, on the surface: its props (T4, seeded by the hex), else a flat stand-in mark in its
@@ -103,12 +122,6 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (const x of hs) { const w = world(x); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i - Math.PI / 6; lo = Math.min(lo, surface.at(w.x / size + Math.cos(a), w.y / size + Math.sin(a))); } }
       return lo;
     };
-    /** A line piece across a slope: the vertical shear (screen dy per dx) that puts both its ends on the ground. */
-    const tiltOf = p => {
-      if (!surface || !p.length) return 0;
-      const a = (p.angle * Math.PI) / 180, d = ((p.length / 2) * (W / 7)) / size, du = Math.cos(a) * d, dv = Math.sin(a) * d, dx = 2 * (du * cy - dv * sy) * size;
-      return Math.abs(dx) < 2 ? 0 : Math.max(-1, Math.min(1, (-(surface.at(p.u + du, p.v + dv) - surface.at(p.u - du, p.v - dv)) * lift) / dx));
-    };
     const reach = 2 * size, tall = 15 * (W / 7);   // a prop's base this far off the canvas can still show (a 15 m tree below its bottom edge)
     const off = q => q.x < -reach || q.x > ctx.canvas.width + reach || q.y < -reach || q.y > ctx.canvas.height + tall;
     // line pieces by the hex that draws them: an edge piece goes with the one behind of its two hexes, so the hex in front
@@ -135,17 +148,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const items = (structsBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, p.prop ? lev(p.u, p.v) : footOf(p.hexes)), draw: q => p.prop
         ? props.draw(ctx, p.model, p.look.colour, p.variant, q.x, q.y, { angle: p.angle + yaw, scale: W / 7, pitch, snow: p.look.snow, bake: !cull })
         : structures.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, cells: p.cells, state: p.state, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull }) }));
-      items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => {
-        const tilt = tiltOf(p);
-        if (tilt) { ctx.save(); ctx.transform(1, tilt, 0, 1, 0, -tilt * q.x); }
-        if (!lines.draw(ctx, p.model, p.look.colour, q.x, q.y, { angle: p.angle + yaw, length: p.length, broken: p.broken, v: p.variant, snow: p.look.snow, scale: W / 7, pitch, bake: !cull })) {
-          const s = (p.length / 2) * (W / 7), a = ((p.angle + yaw) * Math.PI) / 180;   // no mesh for the model: a flat stroke
-          ctx.strokeStyle = p.look.colour; ctx.lineWidth = Math.max(2, size * 0.16); ctx.beginPath();
-          ctx.moveTo(q.x - Math.cos(a) * s, q.y - Math.sin(a) * s * squash); ctx.lineTo(q.x + Math.cos(a) * s, q.y + Math.sin(a) * s * squash); ctx.stroke();
-        }
-        if (tilt) ctx.restore();
-        return true;
-      } })));
+      items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => drawPiece(ctx, p, q) })));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
       const look = id && ground.lookAt(state, data, id);
       let stand = t.featureKind === 'wreck' || (!!look?.colour && look.class !== 'feature' && !(look.class === 'decal' && m.hexes[`${h.c},${h.r}`]?.object === id));   // a trench: its cut (S7); a map crater: in the ground image (T3)
@@ -399,13 +402,20 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const w = world(f.hex), g = project(w.x, w.y, elevAt(f.hex));
         models?.drawFallen(ctx, f.unit, f.member, state.teams[f.unit.team]?.faction, g.x, g.y, { angle: f.facing * 60 + yaw, scale: W / 7, pitch, fall: f.k });
       }
-      const trenchLook = ground?.trenchesOf && ground.lookAt(state, data, 'trench'), trenchBy = new Map();   // men at rest in a trench stand along it, sunk to the waist (S7)
+      const trenchLook = ground?.trenchesOf && ground.lookAt(state, data, 'trench'), trenchBy = new Map(), lipsBy = new Map();   // men at rest in a trench stand along it, sunk to the waist (S7)
       for (const l of trenchLook ? ground.trenchesOf(state, data) : []) { if (!trenchBy.has(l.hex)) trenchBy.set(l.hex, []); trenchBy.get(l.hex).push(l.pts); }
+      const toViewer = p => p.n[0] * sy + p.n[1] * cy > 0;   // a run facing the viewer stands in front of what it rings
+      for (const p of trenchLook && lines ? ground.lipsOf(state, data) : []) if (toViewer(p)) { if (!lipsBy.has(p.hex)) lipsBy.set(p.hex, []); lipsBy.get(p.hex).push(p); }   // drawn again over the men behind them
+      const ringLook = lines && trenchLook?.lip && ground.lookAt(state, data, trenchLook.lip);   // a set-up gun's pit is ringed with the trench lip's bags (S7 batch 2)
+      const runs = (ps, elev) => ps.forEach(p => drawPiece(ctx, p, project(p.u * size, p.v * size, surface ? surface.at(p.u, p.v) : elev)));
       for (const { u, at } of units) {
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
-        const dug = !(fx?.pos[u.id]?.k > 0) && data.units.sbps[u.sbps]?.kind === 'squad' && trenchBy.get(`${u.pos.c},${u.pos.r}`);   // men in a trench: no shadow blob, the trench shows them
+        const still = !(fx?.pos[u.id]?.k > 0), dug = still && data.units.sbps[u.sbps]?.kind === 'squad' && trenchBy.get(`${u.pos.c},${u.pos.r}`);   // men in a trench: no shadow blob, the trench shows them
+        const dig = still && trenchLook && models?.pitOf?.(u, state.teams[u.team]?.faction), pit = dig ? Math.min(7 / ROOT3, dig.r) : 0;   // a set-up gun in its pit, no wider than its hex; a muzzle near the bags gets a way out
+        const bags = pit && ringLook ? pitRing([at.wx / size, at.wy / size], pit, (Math.PI / 3) * at.facing, dig.reach > 0.75 * pit).map(p => ({ ...p, model: 'trench_lip', look: ringLook, broken: false })) : [];
         ctx.globalAlpha = alpha;
-        if (!dug) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }
+        if (pit) { drawPit(ctx, { x: ground.x, y: ground.y, r: pit * (W / 7), squash }, trenchLook, hexRgb); runs(bags.filter(p => !toViewer(p)), at.elev); }
+        else if (!dug) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
           // flinches as a hit lands on it, walks along a step, kneels at work while it builds or clears and sweeps for a mine it clears
@@ -417,6 +427,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1), ...inTrench });
           ctx.globalAlpha = alpha;
+          runs([...(dug ? lipsBy.get(`${u.pos.c},${u.pos.r}`) ?? [] : []), ...bags.filter(toViewer)], at.elev);   // the bags in front hide the men's and the gun's lower parts
           const ring = c => { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.8, size * 0.8 * squash, 0, 0, 2 * Math.PI); ctx.lineWidth = 3; ctx.strokeStyle = c; ctx.stroke(); };
           if (u.id === ui.selected) ring('#fff');
           if (ui.preview?.cmd?.target === u.id) ring('#ffcc33');

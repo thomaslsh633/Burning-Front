@@ -102,8 +102,14 @@ by the cut). Gun pits the same way, round.
   front, so the enemy side is not known to the painter (a parapet / parados difference would need a facing in the map
   data). Each hex steps one fire bay aside and back (a straight run: a bay each side every ≈ 7 m). Men at rest in a trench
   hex stand along its line, drawn the look's `depth` (1 m of a man) lower and cut at the near lip.
-- Batch 2 (next): the `trench_lip` sandbag parapet mesh on the trench lip, and round gun pits for set-up guns and
-  emplacements.
+- Batch 2 done (2026-12-26): `trench_lip` (two courses of bags one deep, `presentation/models/lines.js`) on the outer lip of
+  each fire bay, in the theatre's `sandbag_row` colour (the trench look's `lip`), drawn with the line pieces; the runs
+  facing the viewer drawn again over the men in the trench. A set-up team weapon (stance not MOBILE) stands in a round
+  scrape ringed with the same bags: radius from its set-up gun's low parts and crew spots (mesh.js `pit`), at most one hex
+  radius; the run behind left open, and the two in front when the muzzle reaches past three quarters of the pit; the runs
+  behind the gun drawn before it, those in front after it. Guns are not sunk: a muzzle over the near bags would be cut by a
+  clip, so the bags hide the lower parts instead (a shallow scrape and a built-up ring, as desert sangars were).
+  Emplacements (unit structures) have no models yet and stay discs; their pits come with their models.
 
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.

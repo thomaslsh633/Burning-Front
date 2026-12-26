@@ -395,7 +395,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   edges, roads at real width (2026-12-21, S6: an Italian or winter road ≈ 4.5 m of gravel with shoulder, ruts and crown,
   a desert track ≈ 3.2 m with two ruts, a street ≈ 4.8 m with kerbs); trenches are cuts with depth (2026-12-26, S7: ≈ 1.4 m
   wide with spoil on both lips, the wall facing the light lit, fire bays and traverses; the map's and the ones engineers
-  dig alike), and men at rest in a trench hex stand along it sunk to the waist; soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
+  dig alike; a run of sandbags on each fire bay's outer lip), men at rest in a trench hex stand along it sunk to the waist,
+  and a set-up team weapon stands in a round gun pit ringed with sandbags, open behind and, for a long barrel, in front
+  (S7 batch 2; look only); soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
   overlay shown only while an order is being chosen (tiles on the board; 2026-12-21, S5), so the ground shows no hex
   outline otherwise: props spread over their hex, capture points ringed round, a building's owner tinted softly under it
   (docs/terrain-asset-plan.md, docs/scale-terrain-plan.md).

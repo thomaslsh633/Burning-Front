@@ -190,3 +190,17 @@ test('team weapons: centre is the spot on the gun\'s axis nearest its whole foot
   }
   assert.ok(build(data.art.models.g17pdr, [90, 90, 90]).centre < -1, '17-pdr: well behind the axle (a 3.9 m trail)');
 });
+
+test('team weapons (S7 batch 2): a gun pit holds the set-up gun\'s low parts and every crew spot; reach is how far the muzzle is ahead of the centre', () => {
+  for (const [id, m] of models) {
+    const g = build(m, [90, 90, 90]), P = g.hull.P;
+    let low = 0, ahead = -Infinity;
+    for (let i = 0; i < P.length; i += 3) { if (P[i + 2] < 0.5) low = Math.max(low, Math.hypot(P[i] - g.centre, P[i + 1])); ahead = Math.max(ahead, P[i] - g.centre); }
+    for (const s of m.crew) assert.ok(Math.hypot(s.at[0] - g.centre, s.at[1]) + 0.35 <= g.pit + 1e-9, `${id}: crew spot ${s.at} inside with room`);
+    assert.ok(g.pit >= low + 0.15 - 1e-9, `${id}: carriage and trails inside`);
+    assert.ok(Math.abs(g.reach - ahead) < 1e-9, `${id}: reach`);
+  }
+  const pit = id => build(data.art.models[id], [90, 90, 90]);
+  assert.ok(pit('grw34').pit < pit('pak40').pit, 'a mortar\'s pit is smaller than an AT gun\'s');
+  assert.ok(pit('g17pdr').reach > pit('g17pdr').pit, 'the 17-pdr\'s muzzle reaches past its pit');
+});

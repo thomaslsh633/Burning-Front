@@ -81,6 +81,7 @@
         "width": { "type": "number", "minimum": 0.05, "maximum": 1.5, "description": "a feature's full width, edge to edge, in hex radii (1 = 4.04 m; S6: a road 1.1, a desert track 0.8, a street 1.2; S7: a trench's cut at the top 0.34)" },
         "style": { "enum": ["gravel", "track", "street"], "description": "how a road or street is drawn (presentation/terrain/features.js LAYERS): gravel road, desert track, town street" },
         "depth": { "type": "number", "minimum": 0, "maximum": 2, "description": "a trench: how deep men stand in it, in metres of a man (S7: 1 = to the waist; presentation/terrain/trenches.js)" },
+        "lip": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "a trench: the line look whose colour and snow its lip sandbags (model trench_lip) and gun-pit rings take (S7 batch 2)" },
         "variants": { "type": "integer", "minimum": 1, "maximum": 8 },
         "models": { "$ref": "#/$defs/ModelIds" },
         "by_faction": { "type": "object", "propertyVocab": "faction", "additionalProperties": { "$ref": "#/$defs/ModelIds" } },

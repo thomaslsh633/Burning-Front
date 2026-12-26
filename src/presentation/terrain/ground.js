@@ -8,7 +8,7 @@
 import { neighbour, fromKey } from '../../logic/hex/index.js';
 import { mapOf, hexAt } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
-import { trenchLines } from './trenches.js';
+import { trenchLines, trenchLips } from './trenches.js';
 import { decalsOf, decalPainter, drawTracks, hash01 } from './decals.js';
 import { valueNoise } from './noise.js';
 import { propsOf } from './props.js';
@@ -122,7 +122,7 @@ export function groundField({ cols, rows, hexAt, tones, seed = 1 }) {
  * art: data/art/terrain.json; makeCanvas(w, h) → canvas. → {
  *   imageFor(state, data) → { canvas, k (px per hex radius), u0, v0 (world point of the image's top-left, hex radii) },
  *   lookAt(state, data, id) → look | null, propsAt(state, data, h, id) → props.js propsOf, linesOf(state, data) → lines.js
- *   linePieces, structuresOf(state, data) → structures.js structurePieces, pointsOf(state, data) → points.js pointPieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
+ *   linePieces and the trench lips (lipsOf), structuresOf(state, data) → structures.js structurePieces, pointsOf(state, data) → points.js pointPieces, colourOf(state, data, h) → [r, g, b] of the hex's ground (under a road or street:
  *   the commonest ground around it), surfaceOf(state, data) → height.js heightField (S4), effectAt(state, data, h) → { kind: dust | snow | mud | water,
  *   earth, dust } (what a hit or a vehicle throws up there, T7) }. The image carries the decals (decals.js, T3) and the linear features (features.js, T2).
  */
@@ -150,8 +150,8 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
     lookAt: (state, data, id) => lookOf(art, theatreOf(mapOf(state, data)), id),
     /** The props standing on hex h for object id (props.js propsOf, seeded by the map). */
     propsAt(state, data, h, id) { const m = mapOf(state, data); return propsOf(h, lookOf(art, theatreOf(m), id), seedOf(m)); },
-    /** The map's line pieces in its theatre's looks (lines.js linePieces). */
-    linesOf(state, data) { const m = mapOf(state, data); return linePieces(state, data, id => lookOf(art, theatreOf(m), id)); },
+    /** The map's line pieces in its theatre's looks (lines.js linePieces), and the sandbags on the trench lips (lipsOf). */
+    linesOf(state, data) { const m = mapOf(state, data); return [...linePieces(state, data, id => lookOf(art, theatreOf(m), id)), ...this.lipsOf(state, data)]; },
     /** The map's buildings in its theatre's looks (structures.js structurePieces). */
     structuresOf(state, data) { const m = mapOf(state, data); return structurePieces(state, data, id => lookOf(art, theatreOf(m), id)); },
     /** The map's capture point masts in its theatre's `points` looks (points.js pointPieces). */
@@ -172,6 +172,16 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
         trenches = { m, ch, lines: trenchLines(m, isTrench, seedOf(m)) };
       }
       return trenches.lines;
+    },
+    /** The sandbag runs on the trench lips now (trenches.js trenchLips) as line pieces: model `trench_lip` in the look the
+     *  trench look's `lip` names (S7 batch 2); none without one. */
+    lipsOf(state, data) {
+      const lines = this.trenchesOf(state, data);
+      if (trenches.lips?.lines !== lines) {
+        const m = mapOf(state, data), look = lookOf(art, theatreOf(m), 'trench'), lip = look?.lip && lookOf(art, theatreOf(m), look.lip);
+        trenches.lips = { lines, pieces: lip ? trenchLips(lines, look.width).map(p => ({ ...p, id: `lip:${p.hex}`, kind: 'trench_lip', look: lip, model: 'trench_lip', broken: false })) : [] };
+      }
+      return trenches.lips.pieces;
     },
     /** The map's continuous ground height (height.js heightField from the hexes' elevation levels), made once per map. */
     surfaceOf(state, data) {

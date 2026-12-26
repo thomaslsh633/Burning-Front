@@ -63,3 +63,12 @@ test('line sprites at the human scale: a run keeps its length on the map, its ba
   assert.ok(Math.abs(w2 / w1 - 1) < 0.15, `about as long: ${w1} → ${w2}`);
   assert.ok(h2 / h1 > 1.35, `taller and thicker: ${h1} → ${h2}`);
 });
+
+test('trench lip (S7): two courses of bags one deep along its length, about knee high', () => {
+  for (const length of [1.2, 1.6, 2.4]) {
+    const M = lineMesh('trench_lip', '#A89470', { length }), z = zs(M), x = xs(M), y = M.P.filter((_, i) => i % 3 === 1);
+    assert.ok(Math.abs(Math.max(...z) - 0.45) < 0.03, `${length} m: ${Math.max(...z).toFixed(2)} m high (two courses)`);
+    assert.ok(Math.max(...x) - Math.min(...x) <= length + 0.25 && Math.max(...x) - Math.min(...x) >= length - 0.4, `${length} m: its length`);
+    assert.ok(Math.max(...y) - Math.min(...y) < 0.5, 'one bag deep');
+  }
+});

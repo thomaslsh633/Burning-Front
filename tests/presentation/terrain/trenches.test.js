@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { trenchLines, drawTrenches, trenchSpots, midpoint, createGround, hexRgb } from '../../../src/presentation/terrain/index.js';
+import { trenchLines, drawTrenches, trenchSpots, trenchLips, pitRing, drawPit, midpoint, createGround, hexRgb } from '../../../src/presentation/terrain/index.js';
 import { neighbour } from '../../../src/logic/hex/index.js';
 import { testMatch } from '../../helpers/match.js';
 
@@ -81,4 +81,66 @@ test('drawn through the view: spoil on both lips in one path, then each line\'s 
   assert.equal(strokes.filter(s => s.path.length).length, 5);
   drawTrenches(ctx, [{ hex: '0,0', pts: [[-1, 0], [1, 0]] }], { at: (u, v) => ({ x: u * 20, y: v * 20 * 0.6 }), px: 20, squash: 0.6, turn: [1, 0] }, look, hexRgb);
   assert.ok(Math.abs(strokes[7].w - look.width * 20 * 0.6) < 1e-9, 'a cut across the view is foreshortened by the squash');
+});
+
+const R_M = 7 / Math.sqrt(3), BAG = 0.27;   // a hex radius in metres; a bag's half depth on the map
+
+test('trench lips (S7 batch 2): a run of bags on the outer lip of each fire bay, facing out of the trench, a little longer than the bay', () => {
+  const lines = linesOf([{ c: 2, r: 2 }, { c: 3, r: 2 }, { c: 4, r: 3 }]), lips = trenchLips(lines, 0.34);
+  assert.equal(lips.length, 2 * lines.length);
+  lines.forEach((l, j) => {
+    assert.deepEqual(l.bays.map(b => b.side), [1, -1], 'a bay to the left, then one to the right');
+    l.bays.forEach(({ a, b, side }, i) => {
+      const p = lips[2 * j + i], du = b[0] - a[0], dv = b[1] - a[1], len = Math.hypot(du, dv), out = [(-dv / len) * side, (du / len) * side], o = 0.17 + BAG / R_M;
+      assert.equal(p.hex, l.hex);
+      assert.ok(near(p.n, out), 'faces out on the bay\'s side');
+      assert.ok(near([p.u, p.v], [(a[0] + b[0]) / 2 + out[0] * o, (a[1] + b[1]) / 2 + out[1] * o]), 'half the cut and half a bag out from the bay\'s middle');
+      assert.ok(Math.abs(p.length - len * R_M * 1.3) <= 0.05 && p.length > 1, `${p.length} m: 1.3 times the bay`);
+      assert.ok(Math.min(...l.pts.map(q => Math.hypot(q[0] - p.u, q[1] - p.v))) >= 0.17, 'on the lip, outside the cut');
+    });
+  });
+});
+
+test('gun pit ring (S7 batch 2): runs of about 1.1 m round the pit, the one behind left open; a long barrel opens the front too', () => {
+  const at = [10, 5], r = 3, n = 16, full = Array.from({ length: n }, (_, i) => ((i + 0.5) * 2 * Math.PI) / n), phi = p => Math.atan2(p.v - at[1], p.u - at[0]);
+  const ring = pitRing(at, r, 0), d = (r + BAG) / R_M, gone = full.filter(f => !ring.some(p => Math.abs(Math.cos(phi(p) - f) - 1) < 1e-9));
+  assert.equal(ring.length, n - 1);
+  assert.equal(gone.length, 1); assert.ok(Math.abs(gone[0] - Math.PI) <= Math.PI / n + 1e-9, 'the run nearest straight behind is the way in');
+  for (const p of ring) {
+    assert.ok(Math.abs(Math.hypot(p.u - at[0], p.v - at[1]) - d) < 1e-9, 'half a bag outside the pit');
+    assert.ok(near(p.n, [Math.cos(phi(p)), Math.sin(phi(p))]), 'facing out');
+    assert.ok(Math.abs(Math.cos(((p.angle * Math.PI) / 180) - phi(p))) < 1e-9, 'running round the pit');
+    assert.equal(p.length, Math.round(2 * (r + BAG) * Math.sin(Math.PI / n) * 10) / 10);
+  }
+  const open = pitRing(at, r, Math.PI / 2, true);
+  assert.equal(open.length, n - 3);
+  assert.ok(open.every(p => Math.abs(phi(p) - Math.PI / 2) > (2 * Math.PI) / n - 1e-9), 'none either side of straight ahead (facing south)');
+  assert.equal(pitRing(at, 0.5, 0).length, 5, 'at least six runs round a small pit');
+});
+
+test('a gun pit\'s scrape: earth thrown up round it, then a bowl darker on the side under the light', () => {
+  const fills = [], grads = [], ctx = { save() {}, restore() {}, beginPath() {}, fill() { fills.push(this.e); },
+    ellipse(x, y, rx, ry) { this.e = { x, y, rx, ry, style: null }; },
+    createLinearGradient(x0, y0, x1, y1) { const g = { from: [x0, y0], to: [x1, y1], stops: [], addColorStop: (k, c) => g.stops.push(c) }; grads.push(g); return g; },
+    set fillStyle(v) { this.e.style = v; } };
+  drawPit(ctx, { x: 100, y: 50, r: 40, squash: 0.5 }, { colour: '#806040' }, hexRgb);
+  assert.deepEqual(fills.map(f => [f.x, f.y, f.rx, f.ry / f.rx].map(v => +v.toFixed(9))), [[100, 50, 52, 0.5], [100, 50, 45.6, 0.5], [100, 50, 38.4, 0.5]]);
+  assert.ok(fills[0].style.endsWith(',0.35)') && fills[1].style.endsWith(',0.9)'), 'the spoil\'s soft foot, then the spoil');
+  const [g] = grads, lum = c => c.match(/\d+/g).slice(0, 3).reduce((s, v) => s + +v, 0);
+  assert.equal(fills[2].style, g);
+  assert.ok(g.from[0] < 100 && g.to[0] > 100, 'from the light\'s side (the left) across');
+  assert.ok(lum(g.stops[0]) < lum(g.stops[2]), 'the slope under the light is in its own shadow, the far one lit');
+});
+
+test('trench lips as line pieces: model trench_lip in the look the trench look\'s lip names, again when the trenches change', () => {
+  const { state, data } = testMatch([], { terrain: { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } } });
+  const ground = createGround(art, () => ({})), lips = ground.lipsOf(state, data), look = art.theatres[art.default_theatre].looks;
+  assert.equal(lips.length, 4);
+  for (const p of lips) { assert.equal(p.model, 'trench_lip'); assert.equal(p.look, look[look.trench.lip]); assert.equal(p.broken, false); }
+  assert.equal(ground.lipsOf(state, data), lips, 'kept while the trenches stay');
+  assert.ok(lips.every(p => ground.linesOf(state, data).includes(p)), 'drawn with the line pieces');
+  const dug = { ...state, map: { ...state.map, changes: { ...state.map.changes, hexes: { ...state.map.changes.hexes, '6,3': { object: 'trench' } } } } };
+  assert.equal(ground.lipsOf(dug, data).length, 6);
+  const plain = createGround({ ...art, theatres: Object.fromEntries(Object.entries(art.theatres).map(([k, t]) => [k, { ...t, looks: { ...t.looks, trench: { ...t.looks.trench, lip: undefined } } }])) }, () => ({}));
+  assert.deepEqual(plain.lipsOf(state, data), [], 'no lip look, no bags');
 });

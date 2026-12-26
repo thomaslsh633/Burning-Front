@@ -122,6 +122,13 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       }
       ctx.globalAlpha = 1;
     },
+    /** A set-up team weapon's gun pit (S7 batch 2): { r, reach } in metres on the map, the human scale and its gun's size in
+     *  (mesh.js teamWeapon pit and reach: the pit's radius, how far the muzzle reaches from its centre), or null (on the move,
+     *  not a team weapon). */
+    pitOf(unit, faction) {
+      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.packed && unit.fsm.stance !== 'MOBILE' && mesh(id, faction, gunScale(gun, unit.sbps));
+      return m ? { r: m.pit * GROW, reach: m.reach * GROW } : null;
+    },
     /** The unit card portrait (character-design §5): the squad leader's bust on a transparent 320 × 400 canvas, baked once per look; null for vehicles. */
     portrait(unit, faction) {
       const f = isSquad(unit.sbps) && leaderFigure(unit, units, art, faction);

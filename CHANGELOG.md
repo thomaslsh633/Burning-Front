@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Sandbagged trenches and gun pits (2026-12-26)
+- Each fire bay of a trench has a short run of sandbags on its outer edge; the bags in front of men in the trench hide
+  their lower bodies.
+- A machine gun, mortar or field gun that is set up now stands in a round pit ringed with sandbags, open at the back
+  (and at the front for a long barrel). It goes away when the gun packs up.
+
 ## rewrite — Trenches with depth (2026-12-26)
 - A trench is a cut in the ground about 1.4 m wide with earth thrown up on both sides; one inner wall catches the light
   and the other is in shadow, and the trench steps aside and back in fire bays.

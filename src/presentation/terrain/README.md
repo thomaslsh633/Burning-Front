@@ -16,7 +16,7 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - reading `data/art/terrain.json`: the look of a terrain id in the map's theatre (`default_theatre` when the map has none)
 
 ## Public API (exported from `index.js`)
-- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), surfaceOf(state, data), effectAt(state, data, h), trenchesOf(state, data) }`; effectAt → `{ kind: dust | snow | mud | water, earth, dust }` from the theatre's `effects` (T7)
+- `createGround(art, makeCanvas, { pxPerRadius = 12 })` → `{ imageFor(state, data), lookAt(state, data, id), propsAt(state, data, h, id), linesOf(state, data), colourOf(state, data, h), surfaceOf(state, data), effectAt(state, data, h), trenchesOf(state, data), lipsOf(state, data) }` (linesOf: the map's line pieces and the trench lips); effectAt → `{ kind: dust | snow | mud | water, earth, dust }` from the theatre's `effects` (T7)
   — T1 (2026-12-18): the map's ground as one world image (`{ canvas, k, u0, v0 }`, k px per hex radius, made once per map,
   shared by every camera; ~0.5 s for 48 × 48), drawn by `presentation/render` through its view transform
 - `createGround(…, { pxPerRadius })`: without it the image gets as many px per hex radius as a 3 M pixel budget allows
@@ -42,7 +42,7 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   `style` (S6, v214's layers at the look's `width`, edge to edge in hex radii): gravel (dirt shoulder in the theatre's soil
   tone, edge, gravel, ruts, middle, grain, crown), track (soft edge, thin surface, ruts, hump), street (kerb, setts,
   grain); each layer one stroke, the grain a generated speckle tile; `midpoint(h, d)`
-- `trenchLines({ cols, rows }, isTrench, seed)` → [{ hex, pts }] (trenches.js, S7): each trench hex's line in hex radii, on
+- `trenchLines({ cols, rows }, isTrench, seed)` → [{ hex, pts, bays }] (trenches.js, S7): each trench hex's line in hex radii, on
   `linksOf` links through the shared edge midpoints (a dead end runs on 0.8 radius past the centre, or off the map at the
   rim; a lone trench is a fire trench 1.6 radius long across its hex, turned by its key; a junction one line per link),
   stepping a fire bay 0.16 radius aside and back once per hex (a clipped triangle wave, zero at both ends and odd about the
@@ -51,6 +51,13 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   `drawTrenches(ctx, lines, { at, px, squash, turn }, look, rgb)` draws them through the view: spoil on both lips (one
   path), then per line the cut (walls in shadow, foreshortened across the view), the wall facing the view's light (relief.js
   L) segment by segment and a dark floor; `trenchSpots(lines, n)` → where n men stand along a hex's trench
+- S7 batch 2: `trenchLips(lines, width)` → a run of sandbags on the outer lip of each fire bay (`bays`: where the line stands
+  fully aside, side +1 to its left), half the cut and half a bag out, 1.3 times the bay long, facing out (`n`);
+  `createGround(…).lipsOf(state, data)` gives them as line pieces (model `trench_lip`) in the look the trench look's `lip`
+  names (`sandbag_row`), kept while the trenches stay; `pitRing([u, v], r, facing, front)` → a gun pit's ring of runs about
+  1.1 m long round a circle of r m (6–16 runs), the one behind left open and, with `front`, the two either side of straight
+  ahead (a long barrel's way out); `drawPit(ctx, { x, y, r, squash }, look, rgb)` → its scrape: spoil round it, a bowl
+  darker on the slope under the light (relief.js L)
 - `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb })` → { patches, craters, tracks } (decals.js, T3): patches of a
   neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex, tyre tracks over open
   land through the edge midpoints, all seeded by the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches

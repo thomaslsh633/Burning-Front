@@ -9,7 +9,10 @@ import { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 /** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint, drawn k times its size (a
  *  squad's own gun by its barrel: squad.js gunScale). A gun with `tow` moves with its trails open, lifted by the crew: the
  *  set-up gun pitched `tow.pitch` degrees about its axle [x, z], muzzle down. centre: the x (metres) on the gun's axis
- *  nearest to every point of both meshes and every crew spot (0.25 m a man), so the drawn unit can sit on its hex centre. */
+ *  nearest to every point of both meshes and every crew spot (0.25 m a man), so the drawn unit can sit on its hex centre.
+ *  pit: the radius (metres, from that x on the axis) of a round gun pit holding the set-up gun's low parts (under 0.5 m: its
+ *  carriage, trails, legs) and its crew at their spots, with room to stand (S7 batch 2); reach: how far the set-up gun reaches
+ *  ahead of that x (its muzzle). */
 export function teamWeapon(m, paint, k = 1) {
   const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
   let packed = make(P, { de: m.de, spread: 0 });
@@ -24,7 +27,11 @@ export function teamWeapon(m, paint, k = 1) {
   const far = cx => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - cx, y) + r));
   let [lo, hi] = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
   for (let i = 0; i < 40; i++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (far(a) > far(b)) lo = a; else hi = b; }   // far() is convex
-  return { hull, packed, centre: (lo + hi) / 2 };
+  const centre = (lo + hi) / 2, low = [...m.crew.map(s => [s.at[0] * k, s.at[1] * k, 0.35])];
+  for (let i = 0; i < hull.P.length; i += 3) if (hull.P[i + 2] < 0.5 * k) low.push([hull.P[i], hull.P[i + 1], 0.15]);
+  let reach = 0;
+  for (let i = 0; i < hull.P.length; i += 3) reach = Math.max(reach, hull.P[i] - centre);
+  return { hull, packed, centre, pit: Math.max(...low.map(([x, y, r]) => Math.hypot(x - centre, y) + r)), reach };
 }
 
 /** A vehicle ported from v214 (vehicles.js) or drawn from blueprints (blueprint-vehicles.js): its builder's mesh in the side's paint, moved so the model's centre `x0`

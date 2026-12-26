@@ -5,7 +5,7 @@ export { heightField } from './height.js';
 export { valueNoise } from './noise.js';
 export { decalsOf, decalPainter, drawTracks, trackLine, hash01 } from './decals.js';
 export { featureNetworks, drawFeatures, midpoint, linksOf } from './features.js';
-export { trenchLines, drawTrenches, trenchSpots } from './trenches.js';
+export { trenchLines, drawTrenches, trenchSpots, trenchLips, pitRing, drawPit } from './trenches.js';
 export { propsOf } from './props.js';
 export { linePieces } from './lines.js';
 export { structurePieces } from './structures.js';

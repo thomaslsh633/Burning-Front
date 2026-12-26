@@ -127,3 +127,14 @@ test('Mesh.taller: stretched upward in place, normals tilted to the new faces an
   s.taller(2);
   assert.ok(Math.abs(s.N[0] / s.N[2] + 2) < 1e-9, 'a 45° slope made steeper leans its normal toward the side');
 });
+
+test('pitOf (S7 batch 2): a set-up team weapon\'s pit and muzzle reach at the human scale; none on the move or for a squad', () => {
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'afrika_korps' }, red: { faction: 'british' } },
+    units: [{ team: 'blue', sbps: 'at_gun_50mm_pak_38_ak', pos: { c: 5, r: 5 }, stance: 'EMPLACED' }, { team: 'blue', sbps: 'at_gun_50mm_pak_38_ak', pos: { c: 6, r: 5 } }, { team: 'red', sbps: 'guards_africa_uk', pos: { c: 8, r: 5 } }] }, data);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  const models = createModels(art, canvas, data.units), g = build(art.models.pak38, art.paints.afrika_korps ?? art.paints.default), grow = art.infantry.figure_scale;
+  const p = models.pitOf(s.units.u1, 'afrika_korps');
+  assert.ok(Math.abs(p.r - g.pit * grow) < 1e-9 && Math.abs(p.reach - g.reach * grow) < 1e-9, 'the model\'s pit and reach, figure_scale times');
+  assert.equal(models.pitOf(s.units.u2, 'afrika_korps'), null, 'packed: no pit');
+  assert.equal(models.pitOf(s.units.u3, 'british'), null, 'a squad: no pit');
+});
