@@ -189,7 +189,7 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
       }
       g.putImageData(img, 0, 0);
       drawTracks(g, decals.tracks, { k, u0, v0 });
-      drawFeatures(g, featureNetworks(m, rules, lookIn), { k, u0, v0 }, hexRgb);
+      drawFeatures(g, featureNetworks(m, rules, lookIn), { k, u0, v0, soil: tones.soil, makeCanvas }, hexRgb);
       cache = { m, image: { canvas, k, u0, v0 } };
       return cache.image;
     },

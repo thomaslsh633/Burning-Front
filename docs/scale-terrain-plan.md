@@ -82,6 +82,14 @@ did in layers — shoulder, edge, gravel surface, two wheel ruts, a pale crown �
 (round joins), so pieces no longer overlap or double their alpha where hexes meet; generated grain (no CC0 textures, per
 the user's rule). Paved white roads in Italy, sand-track look in the desert.
 
+- Done (2026-12-21): `terrain.json` feature looks carry `width` (edge to edge, hex radii) and `style`: Italy and winter
+  roads gravel 1.1, North Africa roads track 0.8, streets 1.2; `features.js` LAYERS draws each style as v214 did (V149
+  shares of the width), one path per layer, plus a generated speckle tile for gravel and setts. The pieces were already
+  one path per layer (no doubled alpha at joins). Wide roads showed a ladder where road hexes are doubled (Faymonville's
+  crossroads at 28,23): `linksOf` now also cuts every loop that goes round network hexes only, of any length, and keeps rings round
+  ground (3 links on Faymonville, none elsewhere; 6 ms there).
+  Italy's road is v214's gravel hue at the T1 band's top lightness (#A59D8B), not v214's lighter gravel.
+
 **S7 — Trenches with depth.** A trench becomes a cut in the ground: in the ground image a dark floor, the wall facing the
 light lit and the other in shadow, a spoil berm on the enemy side; zig-zag traverses every few metres; the `trench_lip`
 sandbags on the parapet at the human scale. Men in a trench hex are drawn sunk to the waist (their lower body clipped

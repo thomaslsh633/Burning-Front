@@ -392,7 +392,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   one finger (or a mouse) dragging pans the board, and a drag is no tap; in the turn stage a drag aims instead (2026-11-28; 2026-12-11 mouse too).
 - Terrain (2026-12-18): the ground is painted as continuous land in each map theatre's looks (`data/art/terrain.json`;
   North Africa when a map names no theatre), not as tiles; roads, streets and trenches run as smooth lines through the hex
-  edges; soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
+  edges, roads at real width (2026-12-21, S6: an Italian or winter road ≈ 4.5 m of gravel with shoulder, ruts and crown,
+  a desert track ≈ 3.2 m with two ruts, a street ≈ 4.8 m with kerbs); soft patches, craters and tyre tracks dress the ground (look only, seeded by the map); the hex grid is a faint
   overlay shown only while an order is being chosen (tiles on the board; 2026-12-21, S5), so the ground shows no hex
   outline otherwise: props spread over their hex, capture points ringed round, a building's owner tinted softly under it
   (docs/terrain-asset-plan.md, docs/scale-terrain-plan.md).

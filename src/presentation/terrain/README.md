@@ -35,8 +35,13 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   once per map from the hexes' `elev`. Water is not lowered yet (a bridge deck would sink).
 - `featureNetworks(m, rules, lookAt)` → [{ id, look, width, pieces }] (features.js, T2): roads, streets and trenches by the
   edge-midpoint rule (roads join streets, bridges carry the road, a rim dead end runs off the map); `linksOf` drops one
-  link of every triangle (a branch keeps its straightest link); `drawFeatures(g, networks, image, rgb)` draws them into
-  the ground image (berms, surface, ruts; a trench's spoil, cut and bottom), each layer one stroke; `midpoint(h, d)`
+  link of every triangle (a branch keeps its straightest link), then one link of every loop that goes round road hexes
+  only (doubled hexes, a road two hexes deep; first a link that leaves no new dead end, then the one that bends most; a
+  ring road round a block stays; S6);
+  `drawFeatures(g, networks, { k, u0, v0, soil, makeCanvas }, rgb)` draws them into the ground image in their look's
+  `style` (S6, v214's layers at the look's `width`, edge to edge in hex radii): gravel (dirt shoulder in the theatre's soil
+  tone, edge, gravel, ruts, middle, grain, crown), track (soft edge, thin surface, ruts, hump), street (kerb, setts,
+  grain), trench (spoil, cut, bottom); each layer one stroke, the grain a generated speckle tile; `midpoint(h, d)`
 - `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb })` → { patches, craters, tracks } (decals.js, T3): patches of a
   neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex, tyre tracks over open
   land through the edge midpoints, all seeded by the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches

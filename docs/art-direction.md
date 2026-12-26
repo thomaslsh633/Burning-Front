@@ -59,7 +59,7 @@ Rules:
 ### 2.3 Theatre palettes
 
 Each theatre has one light setup (key colour, shadow tint) and a ground family. Hex values are starting swatches. The values in use are in `data/art/terrain.json` (2026-12-18): North Africa sand and track, Italy grass and road
-were moved into the T1 band (sand #B39A72, track #AD9B77, grass #888B60, road #A69B84; checked by `tests/data/terrain-art.test.js`).
+were moved into the T1 band (sand #B39A72, track #AD9B77, grass #888B60, road #A69B84, 2026-12-21 the gravel hue #A59D8B; checked by `tests/data/terrain-art.test.js`).
 
 | Theatre | Mood | Key light | Shadow tint | Ground (T1) | Cover / props (T2) |
 | --- | --- | --- | --- | --- | --- |
@@ -371,9 +371,12 @@ their drawing from each hex and its neighbours:
 
 1. **Edge-midpoint rule**: a feature enters and leaves a hex at the exact midpoint of each edge it shares with a
    neighbour of the same feature. Inside the hex it may meander (seeded by the hex key: same map, same drawing).
-2. **Fixed border widths** at the midpoint, as a share of the edge length: track 10 %, road 20 %, cobbled street 25 %,
-   trench 15 %, stream (shallow water) 30 %; deep water fills its hexes with a perturbed bank. A feature may narrow or
-   widen inside the hex and returns to its width at the midpoint.
+2. **Fixed widths**, the full width edge to edge in hex radii (one radius 4.04 m; 2026-12-21, scale-terrain-plan S6, at
+   v214's Faymonville road width): desert track 0.8 (≈ 3.2 m), road 1.1 (≈ 4.5 m), cobbled street 1.2 (≈ 4.8 m),
+   trench 0.15 (S7 gives it depth), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
+   bank. Drawn in v214's layers by the look's `style`: a gravel road has a dirt shoulder, a dark edge, the gravel with a
+   generated grain, two wheel ruts and a pale crown; a desert track a soft edge, a thin surface the sand shows through,
+   two dark ruts and a lighter hump; a street a kerb and setts with grain.
 3. **Topologies**: straight (180°), gentle curve (120°), sharp curve (60°) come out of one curve through the midpoints;
    three or more connections meet at a junction near the centre; a dead end runs to the centre and fades. Bridges and
    fords (road over water) are authored models.

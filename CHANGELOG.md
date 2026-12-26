@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Roads at real width (2026-12-21)
+- Roads are as wide as real ones and drawn like v214's: in Italy and winter a 4.5 m gravel road with a dirt shoulder,
+  edges, two wheel ruts and a pale crown; in the desert a 3.2 m track with two dark ruts and the sand showing through;
+  streets 4.8 m with kerbs. Gravel and setts have a fine generated grain.
+- Where road hexes lie two deep (Faymonville's crossroads) the road no longer draws a ladder of small loops.
+
 ## rewrite — No hex outlines on the ground (2026-12-21)
 - The hex grid shows only while you choose an order (a unit selected, or deploying, attacking, using a skill); the rest of
   the time the map is plain land, as in v214.
