@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Gun pits that fit (2026-12-26)
+- Big guns (anti-tank guns, Bofors, 88) no longer have sandbags running across their trails or under their crew: the ring
+  opens where they pass, a horseshoe open behind.
+- The 88 set up stands on its cross platform, its wheel bogies taken away, its outriggers out on their jacks.
+- A gun or machine gun set up in a trench stands in the trench, without a pit of its own.
+
 ## rewrite — Emplacements in their pits (2026-12-26)
 - Gun emplacements are no longer coloured discs: the mortar pit, machine-gun nests and fighting positions, the 17-pounder,
   Bofors, 20 mm Flak and 88 emplacements show their gun in a sandbagged pit, worked by two men (four on the 88).

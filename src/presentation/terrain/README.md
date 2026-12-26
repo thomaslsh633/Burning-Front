@@ -58,9 +58,10 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
 - S7 batch 2: `trenchLips(lines, width)` → a run of sandbags on the outer lip of each fire bay (`bays`: where the line stands
   fully aside, side +1 to its left), half the cut and half a bag out, 1.3 times the bay long, facing out (`n`);
   `createGround(…).lipsOf(state, data)` gives them as line pieces (model `trench_lip`) in the look the trench look's `lip`
-  names (`sandbag_row`), kept while the trenches stay; `pitRing([u, v], r, facing, front)` → a gun pit's ring of runs about
-  1.1 m long round a circle of r m (6–16 runs), the one behind left open and, with `front`, the two either side of straight
-  ahead (a long barrel's way out); `drawPit(ctx, { x, y, r, squash }, look, rgb)` → its scrape: spoil round it, a bowl
+  names (`sandbag_row`), kept while the trenches stay; `pitRing([u, v], r, facing, { front, open })` → a gun pit's ring of runs
+  about 1.1 m long round a circle of r m (6–16 runs), the one behind left open and, with `front`, the two either side of
+  straight ahead (a long barrel's way out); `open` ([turn, half-width] radians from the facing, S7 batch 4): the runs over
+  them left out too, where the gun's parts or men pass the ring; `drawPit(ctx, { x, y, r, squash }, look, rgb)` → its scrape: spoil round it, a bowl
   darker on the slope under the light (relief.js L)
 - `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb })` → { patches, craters, tracks } (decals.js, T3): patches of a
   neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex, tyre tracks over open

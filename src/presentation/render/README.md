@@ -32,7 +32,10 @@
   look): the runs facing away from the viewer drawn before it, those facing it after, so they hide the gun's and the crew's
   lower parts; a muzzle reaching past three quarters of the pit opens the ring in front. S7 batch 3: an emplacement or a
   fighting position (a unit structure with a look in art `emplacements`) the same, always (no stance), and no token disc;
-  `pitOf(…).bags` false: the scrape without its ring
+  `pitOf(…).bags` false: the scrape without its ring. S7 batch 4: `pitOf(unit, faction, 7/√3)` cuts the pit down to its
+  hex and says where the gun's low parts or its men pass the ring (`open`), and pitRing leaves those runs out (a big gun
+  gets a horseshoe open behind); a team weapon on a trench hex (the trench lines) gets no pit, the trench holds it; an
+  emplacement keeps its pit there, a trench leading into it
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

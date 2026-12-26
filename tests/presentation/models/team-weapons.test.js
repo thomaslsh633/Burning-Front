@@ -7,6 +7,19 @@ import { Mesh, TEAM_WEAPONS, paletteOf, build, crewFigures, crewSlots, gunScale,
 const data = gameData(), models = Object.entries(data.art.models).filter(([, m]) => m.class === 'team_weapon');
 const soldiers = sq => data.units.sbps[sq].members.reduce((t, m) => t + (soldierFor(data.art.infantry, 'american', m.entity) ? m.count : 0), 0);
 
+test('the 88 (S7 batch 4): set up, its bogies and drawbar gone, its jacks on their pads on the ground, its outriggers out; packed, on its bogies', () => {
+  const P = paletteOf([79, 84, 89]), set = TEAM_WEAPONS.flak36(P), packed = TEAM_WEAPONS.flak36(P, { spread: 0 });
+  const pts = M => Array.from({ length: M.P.length / 3 }, (_, i) => [M.P[i * 3], M.P[i * 3 + 1], M.P[i * 3 + 2]]);
+  const ahead = M => Math.max(...pts(M).map(p => p[0])), wide = M => Math.max(...pts(M).filter(p => p[2] < 0.8).map(p => Math.abs(p[1])));
+  assert.ok(ahead(packed) > 5.4 && ahead(set) < 4, 'the drawbar only packed (the barrel set up reaches 3.9)');
+  assert.ok(pts(set).every(p => p[2] >= -1e-9), 'nothing under the ground');
+  const feet = pts(set).filter(p => p[2] < 0.01);
+  for (const [x, y] of [[-3.0, 0], [2.68, 0], [0.02, 1.60], [0.02, -1.60]]) assert.ok(feet.some(p => Math.hypot(p[0] - x, p[1] - y) < 0.2), `a pad on the ground at ${x}, ${y}`);
+  assert.ok(feet.every(p => [[-3.0, 0], [2.68, 0], [0.02, 1.60], [0.02, -1.60]].some(([x, y]) => Math.hypot(p[0] - x, p[1] - y) < 0.2)), 'no wheel left on the ground: only the pads');
+  assert.ok(pts(packed).filter(p => p[2] < 0.01).some(p => Math.abs(p[0] - 2.11) < 0.6), 'packed: the wheels on the ground');
+  assert.ok(wide(set) > 1.7 && wide(packed) < 1.25, 'the outriggers swung out low only set up');
+});
+
 test('team weapons: every builder (ported from v214) builds a set-up and a packed mesh of real size, in its side\'s paint', () => {
   for (const [id, make] of Object.entries(TEAM_WEAPONS)) for (const o of [{}, { spread: 0 }, { crew: 0 }]) {
     const M = make(paletteOf([79, 84, 89]), o), n = M.P.length / 9;

@@ -112,10 +112,22 @@ test('gun pit ring (S7 batch 2): runs of about 1.1 m round the pit, the one behi
     assert.ok(Math.abs(Math.cos(((p.angle * Math.PI) / 180) - phi(p))) < 1e-9, 'running round the pit');
     assert.equal(p.length, Math.round(2 * (r + BAG) * Math.sin(Math.PI / n) * 10) / 10);
   }
-  const open = pitRing(at, r, Math.PI / 2, true);
+  const open = pitRing(at, r, Math.PI / 2, { front: true });
   assert.equal(open.length, n - 3);
   assert.ok(open.every(p => Math.abs(phi(p) - Math.PI / 2) > (2 * Math.PI) / n - 1e-9), 'none either side of straight ahead (facing south)');
   assert.equal(pitRing(at, 0.5, 0).length, 5, 'at least six runs round a small pit');
+});
+
+test('gun pit ring (S7 batch 4): the runs over the parts or men passing the ring are left out, wherever the gun faces', () => {
+  const at = [10, 5], r = 3, n = 16, step = (2 * Math.PI) / n, phi = p => Math.atan2(p.v - at[1], p.u - at[0]);
+  const turnOf = (p, facing) => (((phi(p) - facing) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  for (const facing of [0, Math.PI / 3, -2]) {
+    const ring = pitRing(at, r, facing, { open: [[4.5 * step, 0.05], [13.5 * step, 0.3]] }), turns = ring.map(p => turnOf(p, facing));
+    assert.equal(ring.length, n - 1 - 1 - 3, 'one run over the first; the second, 0.6 wide, over three');
+    assert.ok(turns.every(t => Math.abs(t - 4.5 * step) > step / 2 + 0.05 - 1e-9 && Math.abs(t - 13.5 * step) > step / 2 + 0.3 - 1e-9), 'none over either');
+  }
+  assert.equal(pitRing(at, r, 0, { open: [[0.05, 0.1]] }).length, n - 1 - 2, 'across straight ahead: both runs there');
+  assert.equal(pitRing(at, r, 0, { open: [[2 * Math.PI - 0.05, 0.02]] }).length, n - 2, 'a turn just short of a full one: the last run');
 });
 
 test('a gun pit\'s scrape: earth thrown up round it, then a bowl darker on the side under the light', () => {

@@ -411,8 +411,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (const { u, at } of units) {
         const ground = at.ground, x = ground.x, y = ground.y - size * 0.45, alpha = fade[u.id] ?? 1;   // upright token standing on its hex
         const still = !(fx?.pos[u.id]?.k > 0), dug = still && data.units.sbps[u.sbps]?.kind === 'squad' && trenchBy.get(`${u.pos.c},${u.pos.r}`);   // men in a trench: no shadow blob, the trench shows them
-        const dig = still && trenchLook && models?.pitOf?.(u, state.teams[u.team]?.faction), pit = dig ? Math.min(7 / ROOT3, dig.r) : 0;   // a set-up gun in its pit, no wider than its hex; a muzzle near the bags gets a way out
-        const bags = pit && ringLook && dig.bags !== false ? pitRing([at.wx / size, at.wy / size], pit, (Math.PI / 3) * at.facing, dig.reach > 0.75 * pit).map(p => ({ ...p, model: 'trench_lip', look: ringLook, broken: false })) : [];   // an emplacement or fighting position too (S7 batch 3)
+        const held = data.units.sbps[u.sbps]?.kind === 'team_weapon' && trenchBy.has(`${u.pos.c},${u.pos.r}`);   // a team weapon in a trench: the trench holds it (S7 batch 4; an emplacement is its own pit, a trench may lead into it)
+        const dig = still && trenchLook && !held && models?.pitOf?.(u, state.teams[u.team]?.faction, 7 / ROOT3), pit = dig ? dig.r : 0;   // a set-up gun in its pit, no wider than its hex; a muzzle near the bags gets a way out, so do the parts and men past them
+        const bags = pit && ringLook && dig.bags !== false ? pitRing([at.wx / size, at.wy / size], pit, (Math.PI / 3) * at.facing, { front: dig.reach > 0.75 * pit, open: dig.open }).map(p => ({ ...p, model: 'trench_lip', look: ringLook, broken: false })) : [];   // an emplacement or fighting position too (S7 batch 3)
         ctx.globalAlpha = alpha;
         if (pit) { drawPit(ctx, { x: ground.x, y: ground.y, r: pit * (W / 7), squash }, trenchLook, hexRgb); runs(bags.filter(p => !toViewer(p)), at.elev); }
         else if (!dug) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }

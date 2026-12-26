@@ -655,27 +655,32 @@ function pak40(paint, o = {}) {
 // ---------- 8.8 cm Flak 36 with shield on the Sd.Anh. 202 — lower part traced on the Trumpeter side (44 px/m from the 4.938 m barrel, ground y 255):
 //   bogies X +2.11 / −2.39, wheels R .49; cruciform main beam LOW between the bogies (Z .52 … .75) with the rear arm to X −3.1; cone pedestal from the platform
 //   (R .50 at Z .75) to the top carriage (R .27 at Z 1.82); upper part from the Flak 18 drawing + model photo: stepped barrel (thin L/56 tube, cone step, thick
-//   jacket, ring, cradle), recuperator above, two cylinders under the barrel; V shield on the top carriage, its lower edge (Z 1.12) clear of the bogies ----------
+//   jacket, ring, cradle), recuperator above, two cylinders under the barrel; V shield on the top carriage, its lower edge (Z 1.12) clear of the bogies.
+//   Packed (spread 0): on its bogies, drawbar ahead, arm jacks raised, side outriggers folded up. Set up (S7 batch 4): the bogies and drawbar taken away,
+//   the side outriggers swung down level (their folded length, to ±1.66) and four jacks down on their pads, carrying the cross as high as the bogies did ----------
 function flak36(paint, o = {}) {
   const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
-  const th = o.elev == null ? .10 : o.elev, wood = M.mat([118, 76, 44], { spec: .15, noise: .8 }), B0 = .52, B1 = .75;
+  const set = o.spread !== 0, th = o.elev == null ? .10 : o.elev, wood = M.mat([118, 76, 44], { spec: .15, noise: .8 }), B0 = .52, B1 = .75, JZ = set ? 0 : .26;
   const drum = (x, y, z) => { const s = Math.sign(y); L('y', [x, y - s * .11, z], [[0, 0], [0, .25], [s * .22, .25], [s * .22, 0]], 22, K.dark); L('y', [x, y + s * .11, z], [[0, .20], [0, .24], [s * .03, .24], [s * .03, .20], [0, .20]], 20, wood);
     for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; rod(M, [x, y + s * .125, z], [x + .21 * Math.cos(a), y + s * .125, z + .21 * Math.sin(a)], .01, K.dark, 4); } };
-  // --- bogies: wheels, mudguards with side skirts, frame, two winch drums each, axle
-  for (const [bx, front] of [[2.11, 1], [-2.39, 0]]) {
+  // --- bogies: wheels, mudguards with side skirts, frame, two winch drums each, axle (packed only)
+  for (const [bx, front] of set ? [] : [[2.11, 1], [-2.39, 0]]) {
     for (const sy of [-1, 1]) { discWheel(M, K, bx, sy * .86, .49, .49, .24, sy, 5, .045); fender(M, bx, sy * .86, .49, .57, .30, -Math.PI * .02, Math.PI * 1.02, K.hull);
       M.box(bx - .58, bx + .58, sy > 0 ? 1.01 : -1.03, sy > 0 ? 1.03 : -1.01, .52, .74, K.hull); }
     L('y', [bx, -.76, .49], [[0, 0], [0, .06], [1.52, .06], [1.52, 0]], 10, K.dark);
     M.box(bx - .62, bx + .62, -.62, .62, .62, 1.02, K.hull);
     for (const sy of [-1, 1]) drum(bx, sy * .36, 1.35);                                                                  // winch drums above the wheels, both sides
   }
-  rod(M, [2.73, 0, .70], [5.45, 0, .70], .045, K.dark, 6); L('y', [5.53, -.03, .70], [[0, .05], [0, .09], [.06, .09], [.06, .05], [0, .05]], 14, K.dark);   // drawbar + eye
-  // --- cruciform: low main beam between the bogies, rear arm end, centre plate, arm jacks (raised), side outriggers folded up
+  if (!set) { rod(M, [2.73, 0, .70], [5.45, 0, .70], .045, K.dark, 6); L('y', [5.53, -.03, .70], [[0, .05], [0, .09], [.06, .09], [.06, .05], [0, .05]], 14, K.dark); }   // drawbar + eye
+  // --- cruciform: low main beam between the bogies, rear arm end, centre plate, arm jacks (raised packed, on the ground set up), side outriggers
   M.box(-3.10, 2.75, -.18, .18, B0, B1, K.hull);
-  for (const x of [-3.0, 2.68]) { M.box(x - .06, x + .06, -.05, .05, .30, B0, K.dark); L('z', [x, 0, .26], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 14, K.dark); }
+  for (const x of [-3.0, 2.68]) { M.box(x - .06, x + .06, -.05, .05, JZ + .04, B0, K.dark); L('z', [x, 0, JZ], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 14, K.dark); }
   L('z', [0, 0, B1], [[0, 0], [0, .58], [.06, .58], [.06, 0]], 30, K.hull);
-  for (const sy of [-1, 1]) { beam(M, [.02, sy * .48, B1 + .02], [.12, sy * .54, 1.95], .18, .13, .24, .18, K.hull);
-    L('z', [.12, sy * .54, 1.95], [[0, 0], [0, .15], [.04, .15], [.04, 0]], 16, K.dark); }
+  for (const sy of [-1, 1]) {
+    if (set) { beam(M, [.02, sy * .48, .635], [.02, sy * 1.66, .635], .18, .13, .24, .18, K.hull);   // swung down level from its hinge, its jack under the end
+      M.box(-.04, .08, sy * 1.60 - .05, sy * 1.60 + .05, .04, .58, K.dark); L('z', [.02, sy * 1.60, 0], [[0, 0], [0, .15], [.04, .15], [.04, 0]], 16, K.dark); }
+    else { beam(M, [.02, sy * .48, B1 + .02], [.12, sy * .54, 1.95], .18, .13, .24, .18, K.hull); L('z', [.12, sy * .54, 1.95], [[0, 0], [0, .15], [.04, .15], [.04, 0]], 16, K.dark); }
+  }
   // --- cone pedestal + traverse ring + top carriage with its cheeks, handwheels, fuze setter
   L('z', [0, 0, B1 + .06], [[0, 0], [0, .50], [.10, .48], [1.01, .27], [1.01, 0]], 28, K.hull);
   L('z', [0, 0, 1.82], [[0, 0], [0, .44], [.07, .44], [.07, 0]], 28, K.dark);

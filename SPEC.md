@@ -398,9 +398,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   dig alike; a run of sandbags on each fire bay's outer lip), men at rest in a trench hex stand along it sunk to the waist,
   and a set-up team weapon stands in a round gun pit ringed with sandbags, open behind and, for a long barrel, in front
   (S7 batch 2; look only); so do the gun emplacements, their guns manned by two men (four on the 88), and the fighting
-  positions as a pit alone (S7 batch 3; look only: an emplacement's crew is not a squad); bunkers, turrets, tunnels and
-  howitzer pits stay tokens until they have models; a dune is ground, not an object on it: rippled sand risen into a soft ridge about a metre high
-  (a snowdrift in winter; S8, look only: its cover, sight and cost stay the object's); soft patches, craters and tyre
+  positions as a pit alone (S7 batch 3; look only: an emplacement's crew is not a squad); a gun too big for a pit in its
+  hex gets a horseshoe of bags, open where its trails, legs or men pass the ring, and the 88 is set up on its cross with
+  the bogies taken away; a team weapon set up in a trench hex stands in the trench, with no pit (S7 batch 4, look only);
+  bunkers, turrets, tunnels and howitzer pits stay tokens until they have models; a dune is ground, not an object on it:
+  rippled sand risen into a soft ridge about a metre high (a snowdrift in winter; S8, look only: its cover, sight and cost
+  stay the object's); soft patches, craters and tyre
   tracks dress the ground (look only, seeded by the map); the hex grid is a faint
   overlay shown only while an order is being chosen (tiles on the board; 2026-12-21, S5), so the ground shows no hex
   outline otherwise: props spread over their hex, capture points ringed round, a building's owner tinted softly under it

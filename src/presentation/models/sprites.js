@@ -125,15 +125,20 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       }
       ctx.globalAlpha = 1;
     },
-    /** A set-up team weapon's or an emplacement's gun pit (S7 batch 2, 3): { r, reach, bags } in metres on the map, the
-     *  human scale and its gun's size in (mesh.js teamWeapon pit and reach: the pit's radius, how far the muzzle reaches from
-     *  its centre; a fighting position's `pit`), bags false for an emplacement without its sandbag ring, or null (on the
-     *  move, not a team weapon or an emplacement). */
-    pitOf(unit, faction) {
+    /** A set-up team weapon's or an emplacement's gun pit (S7 batch 2–4): { r, reach, bags, open } in metres on the map, the
+     *  human scale and its gun's size in (mesh.js teamWeapon pit and reach: the pit's radius, no more than `cap`; how far the
+     *  muzzle reaches from its centre; a fighting position's `pit`), bags false for an emplacement without its sandbag ring,
+     *  open: [turn, half-width] (radians, the map's turn from the muzzle) where the gun's low parts or its men (an
+     *  emplacement: those it shows) pass a pit cut down to `cap`; or null (on the move, not a team weapon or an emplacement). */
+    pitOf(unit, faction, cap = Infinity) {
       const e = EMPLACED[unit.sbps], bags = e?.bags !== false;
-      if (e?.pit) return { r: e.pit * GROW, reach: 0, bags };
+      if (e?.pit) return { r: Math.min(cap, e.pit * GROW), reach: 0, bags, open: [] };
       const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.packed && !packedNow(unit) && mesh(id, faction, gunScale(gun, unit.sbps));
-      return m ? { r: m.pit * GROW, reach: m.reach * GROW, bags } : null;
+      if (!m) return null;
+      const r = Math.min(cap, m.pit * GROW), sector = (2 * Math.PI) / m.rim.length, men = e ? emplacementCrew(unit, gun, e.crew).members.length : m.spots.length;
+      const open = [...m.rim.flatMap((d, i) => (d * GROW > r ? [[(i + 0.5) * sector, sector / 2]] : [])),
+        ...m.spots.slice(0, men).flatMap(([a, d]) => (d * GROW > r ? [[a, Math.asin(Math.min(1, 0.35 / (d - 0.35)))]] : []))];   // a man as wide as his room to stand
+      return { r, reach: m.reach * GROW, bags, open };
     },
     /** The unit card portrait (character-design §5): the squad leader's bust on a transparent 320 × 400 canvas, baked once per look; null for vehicles. */
     portrait(unit, faction) {

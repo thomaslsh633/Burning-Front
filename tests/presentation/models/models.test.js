@@ -139,6 +139,24 @@ test('pitOf (S7 batch 2): a set-up team weapon\'s pit and muzzle reach at the hu
   assert.equal(models.pitOf(s.units.u3, 'british'), null, 'a squad: no pit');
 });
 
+test('pitOf (S7 batch 4): a pit cut down to its hex opens where the gun\'s low parts or its men pass it; a gun that fits opens nowhere', () => {
+  const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'german' }, red: { faction: 'german' } },
+    units: [{ team: 'blue', sbps: 'at_gun_75mm_ger', pos: { c: 3, r: 5 }, stance: 'EMPLACED' }, { team: 'blue', sbps: 'mortar_81mm_ger', pos: { c: 5, r: 5 }, stance: 'EMPLACED' },
+      { team: 'red', sbps: 'at_gun_88mm_emplacement_ger', pos: { c: 7, r: 5 } }] }, data);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  const models = createModels(art, canvas, data.units), cap = 7 / Math.sqrt(3), deg = a => (a * 180) / Math.PI;
+  const pak = models.pitOf(s.units.u1, 'german', cap), mortar = models.pitOf(s.units.u2, 'german', cap), flak = models.pitOf(s.units.u3, 'german', cap);
+  assert.ok(pak.r === cap && models.pitOf(s.units.u1, 'german').r > cap, 'the PaK 40 needs more than its hex: cut down');
+  const near = (o, t) => o.some(([a, w]) => Math.abs(deg(a) - t) <= deg(w) + 8);
+  assert.ok(near(pak.open, 150) && near(pak.open, 210), 'its split trails pass the ring behind, either side');
+  assert.ok(near(pak.open, 101 % 360) || near(pak.open, 259), 'and a cover man at its side');
+  assert.ok(pak.open.every(([a]) => deg(a) > 60 && deg(a) < 300), 'its front stays closed');
+  assert.ok(mortar.r < cap && mortar.open.length === 0, 'the mortar fits: a whole ring');
+  assert.ok(flak.r === cap && near(flak.open, 180), 'the 88\'s rear arm out behind');
+  const g = build(art.models.flak36, art.paints.german), shown = g.spots.slice(0, 4).filter(([, d]) => d * art.infantry.figure_scale > cap).length;
+  assert.ok(flak.open.filter(([, w]) => w !== Math.PI / g.rim.length).length === shown, 'only the four men the emplacement shows open it, not the empty cover slots');
+});
+
 test('emplacements (S7 batch 3): each names a unit structure; a gun emplacement a team weapon model and a crew entity that dresses as a soldier', () => {
   for (const [sq, e] of Object.entries(art.emplacements)) {
     assert.equal(data.units.sbps[sq]?.kind, 'structure', sq);
@@ -158,7 +176,7 @@ test('emplacements: always set up in a pit, the gun\'s working slots manned; a f
   assert.equal(s.units.u1.fsm.stance, 'MOBILE', 'the rules keep a structure\'s stance at MOBILE');
   const mortar = models.pitOf(s.units.u1, 'american');
   assert.ok(Math.abs(mortar.r - m81.pit * grow) < 1e-9 && Math.abs(mortar.reach - m81.reach * grow) < 1e-9 && mortar.bags, 'the mortar pit: its gun\'s pit, ringed');
-  assert.deepEqual(models.pitOf(s.units.u2, 'american'), { r: art.emplacements.fighting_position_us.pit * grow, reach: 0, bags: true }, 'a fighting position: its pit');
+  assert.deepEqual(models.pitOf(s.units.u2, 'american'), { r: art.emplacements.fighting_position_us.pit * grow, reach: 0, bags: true, open: [] }, 'a fighting position: its pit');
   assert.equal(models.pitOf(s.units.u3, 'german').bags, false, 'the 88 without sandbags: a scrape, no ring');
   assert.equal(models.pitOf(s.units.u4, 'german'), null);
   assert.ok(models.has('mortar_pit_81mm_us') && models.has('fighting_position_us') && !models.has('bunker_ger'), 'a bunker has no model: a token');

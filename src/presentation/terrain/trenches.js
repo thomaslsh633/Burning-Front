@@ -104,14 +104,18 @@ export function trenchLips(lines, width) {
 /**
  * A gun pit's ring of sandbags (S7 batch 2): runs on a circle of radius r metres round the pit's centre [u, v] (hex radii),
  * their middles a bag's half depth further out, one run in about every 1.1 m, the one behind the gun left open (its way in)
- * and, for a muzzle reaching near the bags (front), the two either side of straight ahead (the barrel's way out). facing: the
- * gun's direction (radians, world). → runs as trenchLips gives them ({ u, v, angle, length, n, variant }).
+ * and, for a muzzle reaching near the bags (front), the two either side of straight ahead (the barrel's way out); open:
+ * [turn, half-width] (radians from the facing) where the gun's parts or its men pass the ring: the runs over them left out
+ * too (S7 batch 4: a big gun's pit, cut down to its hex, becomes a horseshoe open behind). facing: the gun's direction
+ * (radians, world). → runs as trenchLips gives them ({ u, v, angle, length, n, variant }).
  */
-export function pitRing([u, v], r, facing, front = false) {
+export function pitRing([u, v], r, facing, { front = false, open = [] } = {}) {
   const n = Math.max(6, Math.min(16, Math.round((2 * Math.PI * r) / 1.1))), length = Math.round(2 * (r + BAG) * Math.sin(Math.PI / n) * 10) / 10, d = (r + BAG) / R_M;
-  const back = Math.round(n / 2 - 0.5);   // the run whose middle is nearest straight behind
-  return Array.from({ length: n }, (_, i) => facing + ((i + 0.5) * 2 * Math.PI) / n).filter((_, i) => i !== back && !(front && (i === 0 || i === n - 1)))
-    .map((phi, i) => ({ u: u + Math.cos(phi) * d, v: v + Math.sin(phi) * d, angle: (phi * 180) / Math.PI + 90, length, n: [Math.cos(phi), Math.sin(phi)], variant: i % 3 }));
+  const step = (2 * Math.PI) / n, back = Math.round(n / 2 - 0.5);   // the run whose middle is nearest straight behind
+  const off = a => Math.abs((((a % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);   // |a| folded into 0 … π
+  const crossed = i => open.some(([a, w]) => off((i + 0.5) * step - a) < step / 2 + w);
+  return Array.from({ length: n }, (_, i) => i).filter(i => i !== back && !(front && (i === 0 || i === n - 1)) && !crossed(i))
+    .map((i, j) => { const phi = facing + (i + 0.5) * step; return { u: u + Math.cos(phi) * d, v: v + Math.sin(phi) * d, angle: (phi * 180) / Math.PI + 90, length, n: [Math.cos(phi), Math.sin(phi)], variant: j % 3 }; });
 }
 
 /**

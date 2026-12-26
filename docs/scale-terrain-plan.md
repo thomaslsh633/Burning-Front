@@ -117,6 +117,14 @@ by the cut). Gun pits the same way, round.
   the outfit rules would otherwise dress as one rifleman); six fighting positions as the ringed scrape alone (radius
   2.2 m, the gun pit 2.6 m, × the human scale); the 88 without sandbags in a bare scrape. Bunkers, turrets, tunnels,
   howitzer pits, the dead drop and the point fortification stay discs (no models).
+- Batch 4 done (2026-12-26, the pit limits listed after batch 3): a pit stays no wider than its hex, so nine big guns
+  (57 mm/6-pdr, 2-pdr, 3-inch, 17-pdr, 105 mm, PaK 38, PaK 40, Bofors, 88) overran its ring; the ring now leaves out the
+  runs where the set-up gun's low parts (mesh.js `rim`, per 5°) or its men (`spots`; an emplacement's shown men only) pass
+  it, so their trails leave by the open back and their cover men stand in the gaps, not on the bags: a horseshoe. The 88
+  is drawn set up on its cross (bogies and drawbar taken away, outriggers out, four jacks on pads; packed unchanged). A
+  team weapon set up on a trench hex gets no pit (the trench holds it); an emplacement keeps its pit there. Left: the 88
+  stays bigger than its hex at the human scale (its rear arm and loaders reach out behind the ring); its centre still
+  sits between its set-up and packed footprints (the drawbar), so set up it stands a little back in its pit.
 
 **S8 — Dunes.** The dune meshes are dropped from the map props. Dunes become ground: a sand look with ripple surface and,
 after S4, a low height bump (visual only) with a soft crest. Kept only as distant decor outside the play area, if at all.

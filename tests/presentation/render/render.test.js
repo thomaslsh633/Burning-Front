@@ -212,6 +212,13 @@ test('gun pits and trench lips (S7 batch 2): a set-up gun stands in its scrape r
   const bare = render([{ team: 'red', sbps: 'at_gun_88mm_no_sandbags_ger', pos: { c: 7, r: 3 } }], {}, []);
   assert.deepEqual(bare.calls, [['unit', 'at_gun_88mm_no_sandbags_ger']], 'no bags');
   assert.ok(bare.fills.filter(f => typeof f === 'object').length === 1 && !bare.fills.includes('rgba(0,0,0,0.35)'), 'its scrape, no shadow blob');
+  // S7 batch 4: set up in a trench hex, the trench holds it: no pit, no bags
+  const inTrench = render([{ team: 'blue', sbps: 'hmg_30cal_us', pos: { c: 4, r: 3 }, stance: 'EMPLACED' }], { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } }, trenchLines({ cols: 12, rows: 10 }, k => k === '4,3' || k === '5,3', 1));
+  assert.equal(inTrench.calls.filter(c => c[0] === 'unit').length, 1);
+  assert.ok(!inTrench.fills.some(f => typeof f === 'object'), 'no scrape');
+  assert.ok(inTrench.calls.slice(inTrench.calls.findIndex(c => c[0] === 'unit') + 1).length === 0, 'no pit bags over it');
+  const nest = render([{ team: 'blue', sbps: 'fighting_position_us', pos: { c: 4, r: 3 } }], { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } }, trenchLines({ cols: 12, rows: 10 }, k => k === '4,3' || k === '5,3', 1));
+  assert.ok(nest.fills.some(f => typeof f === 'object'), 'an emplacement keeps its pit: the trench leads into it');
   // a squad in a trench: the terrain draws every lip, then the men, then again the lips of their hex in front of them
   const lines = trenchLines({ cols: 12, rows: 10 }, k => k === '4,3' || k === '5,3', 1);
   const sq = render([{ team: 'blue', sbps: 'riflemen_us', pos: { c: 4, r: 3 } }], { '4,3': { object: 'trench' }, '5,3': { object: 'trench' } }, lines);
