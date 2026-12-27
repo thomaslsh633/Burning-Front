@@ -1,7 +1,8 @@
 // Menu screens (D3-5, docs/ui-ux-plan.md §3): Title (tap to start; Continue when an autosave exists) → Main menu
 // (Missions, Skirmish, Load, Settings; Campaign locked until D8) → Missions (list) → Briefing (D4-4: map, text,
-// objectives, budget, turns) / Skirmish setup (map, mode, each side's faction, seed) / Load (saved games with turn and
-// sides) / Settings (settings.js). The page starts or loads a battle from what this reports.
+// objectives, budget, turns) / Skirmish setup (map, mode, starting resources, tickets or round limit, fog of war, each
+// side's faction, who plays red, the second side's bonus, seed; SPEC §2) / Load (saved games with turn and sides) /
+// Settings (settings.js). The page starts or loads a battle from what this reports.
 // DOM with textContent only; holds no game state.
 import { mountSettings } from './settings.js';
 import { nameOf } from './card.js';
@@ -16,11 +17,31 @@ export function mapGroups(maps, t) {
 }
 
 /**
+ * The skirmish setup's rule rows from data/balance (economy start_resources, second_side_bonus and its limits; victory
+ * tickets, ticket_choices, round_cap_choices): { pick: the defaults, as strings the page address carries (logic/state
+ * skirmishChoices reads them back), funds, tickets, cap, fog: [[value, label]], bonus: [{ key, label, step, max }] }.
+ * Tickets count in victory-point mode only, the round limit in annihilation only.
+ */
+export function setupRows({ economy: e, victory: v }, t) {
+  const res = p => ['manpower', 'munition', 'fuel'].map(r => `${p[r]} ${t(`ui.res.${r}`)}`).join(' · ');
+  return {
+    pick: { funds: Object.keys(e.start_resources)[0], tickets: String(v.tickets), cap: '0', fog: 'on',
+      ...Object.fromEntries(Object.keys(e.second_side_bonus_limits).map(r => [`bonus_${r}`, String(e.second_side_bonus[r] ?? 0)])) },
+    funds: Object.entries(e.start_resources).map(([id, p]) => [id, `${t(`ui.menu.funds.${id}`)} — ${res(p)}`]),
+    tickets: v.ticket_choices.map(n => [String(n), n === v.tickets ? t('ui.menu.tickets_default', { n }) : String(n)]),
+    cap: v.round_cap_choices.map(n => [String(n), n ? t('ui.menu.rounds', { n }) : t('ui.menu.round_cap.none')]),
+    fog: ['on', 'off'].map(f => [f, t(`ui.menu.fog.${f}`)]),
+    bonus: Object.entries(e.second_side_bonus_limits).map(([r, { step, max }]) => ({ key: `bonus_${r}`, label: t(`ui.res.${r}`), step, max })),
+  };
+}
+
+/**
  * root: the screen layer. maps: [{ id, kind, name, cols, rows }] (kind: balanced | historical, shown as groups); missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;
- * saves: [{ slot, meta }]; storageOk: false shows that saving is off. onStart({ map, mode, blue, red, ai, seed } | { mission }),
+ * balance: { economy, victory } (data/balance: the setup's choices, setupRows); saves: [{ slot, meta }]; storageOk: false shows
+ * that saving is off. onStart({ map, mode, blue, red, ai, seed, funds, tickets, cap, fog, bonus_<resource> } | { mission }),
  * onLoad(slot), onSettings(settings). → { show(screen, arg?) }
  */
-export function mountMenu(root, { t, maps, missions = [], loadMission, saves, settings, storageOk, onStart, onLoad, onSettings }) {
+export function mountMenu(root, { t, maps, missions = [], loadMission, balance, saves, settings, storageOk, onStart, onLoad, onSettings }) {
   const doc = root.ownerDocument, el = (tag, cls, attrs = {}) => Object.assign(doc.createElement(tag), { className: cls }, attrs);
   const button = (text, onclick, extra = {}) => el('button', 'btn menu-btn', { textContent: text, onclick, ...extra });
   const savedLine = s => `${t(`ui.menu.slot.${s.slot}`)} · ${t('ui.turn', { n: s.meta.turn ?? 0 })} · ${[s.meta.blue, s.meta.red].map(f => t(`ui.faction.${f}`)).join(' vs ')}`;
@@ -37,21 +58,35 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, saves, se
       button(t('ui.menu.load'), () => show('load'), { disabled: !saves.length }),
       button(t('ui.settings'), () => show('settings'))],
     skirmish() {
-      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps.find(m => m.kind === 'balanced')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1 };
+      const rules = setupRows(balance, t);
+      const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps.find(m => m.kind === 'balanced')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1, ...rules.pick };
       const option = key => ([v, text]) => el('option', '', { value: v, textContent: text, selected: v === pick[key] });
-      const select = (key, options, groups) => {
-        const s = el('select', '', { onchange: () => { pick[key] = s.value; } });
+      const select = (key, options, groups, then) => {
+        const s = el('select', '', { onchange: () => { pick[key] = s.value; then?.(); } });
         s.append(...(groups ? groups.map(g => { const o = el('optgroup', '', { label: g.label }); o.append(...g.maps.map(option(key))); return o; }) : options.map(option(key))));
         return s;
       };
       const row = (label, control) => { const r = el('label', 'set-row'); r.append(el('span', '', { textContent: label }), control); return r; };
       const seed = el('input', '', { type: 'number', min: 1, value: pick.seed, onchange: () => { pick.seed = Math.max(1, Math.floor(Number(seed.value)) || 1); } });
+      const tickets = row(t('ui.menu.tickets'), select('tickets', rules.tickets)), cap = row(t('ui.menu.round_cap'), select('cap', rules.cap));
+      const byMode = () => { tickets.hidden = pick.mode !== 'capture'; cap.hidden = pick.mode !== 'annihilation'; };
+      const bonus = el('div', 'set-row'), steps = el('span', 'set-steps');   // a div: its inputs have labels of their own
+      steps.append(...rules.bonus.map(b => {
+        const l = el('label', ''), input = el('input', '', { type: 'number', min: 0, max: b.max, step: b.step, value: pick[b.key], onchange: () => { pick[b.key] = input.value; } });
+        l.append(el('span', '', { textContent: b.label }), input);
+        return l;
+      }));
+      bonus.append(el('span', '', { textContent: t('ui.menu.bonus') }), steps);
+      byMode();
       return [el('h2', 'menu-head', { textContent: t('ui.menu.skirmish') }),
         row(t('ui.menu.map'), select('map', null, mapGroups(maps, t))),
-        row(t('ui.menu.mode'), select('mode', MODES.map(m => [m, t(`ui.menu.mode.${m}`)]))),
+        row(t('ui.menu.mode'), select('mode', MODES.map(m => [m, t(`ui.menu.mode.${m}`)]), null, byMode)),
+        row(t('ui.menu.funds'), select('funds', rules.funds)), tickets, cap,
+        row(t('ui.menu.fog'), select('fog', rules.fog)),
         row(t('ui.side.blue'), select('blue', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
         row(t('ui.side.red'), select('red', FACTIONS.map(f => [f, t(`ui.faction.${f}`)]))),
         row(t('ui.menu.opponent'), select('ai', [['red', t('ui.menu.computer')], ['', t('ui.menu.human')]])),
+        bonus,
         row(t('ui.menu.seed'), seed),
         button(t('ui.menu.start'), () => onStart({ ...pick })), back()];
     },

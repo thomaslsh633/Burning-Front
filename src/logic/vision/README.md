@@ -11,6 +11,7 @@
 
 ## Public API (exported from `index.js`)
 - `sightLine`, `sightRange` (+ veterancy sight), `hasLineOfSight`, `visibleHexes`, `detectionRange`, `canSee`, `unitSees` (one viewer, for overwatch; a viewer's veterancy detection widens the concealment range) — done
+- Fog of war off (`match.fog: false`, skirmish setup): `visibleHexes` is every hex; concealment (`canSee`) and direct fire's own line of sight are unchanged — 2026-12-27
 - `coverAgainst(state, data, target, fromHex)`, `receivesCover` — done (a hex's own cover, `hexCover`, is a terrain lookup)
 - `VISIBILITY` machine, `revealOnFire`, `revealOnMove`, `visibilityTurnEnd` — done; smoke follows with skills
 

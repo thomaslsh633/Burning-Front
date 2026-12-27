@@ -131,6 +131,11 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   entity (`team_weapon.carried_entity`, 180 HP, armour 60, no wreck), for any side to recrew or destroy (done 2026-12-27,
   `docs/carried-weapons-plan.md`). Left out: abandoning one by order; its damage on the ground is forgotten once carried;
   a recrewed weapon (towed or carried) keeps only the men who took it and cannot reinforce back to full.
+- **Skirmish setup options:** starting resources, tickets, round limit, fog of war and the second side's bonus
+  (`economy.json` start_resources / second_side_bonus_limits, `victory.json` ticket_choices / round_cap_choices; the page
+  address carries them, `logic/state` skirmishChoices reads them back; done 2026-12-27, `docs/skirmish-setup-plan.md`).
+  Fog off is `match.fog: false` and `visibleHexes` returns every hex, so there is no blind fire then. Left out: the
+  point-hold command-point bonus (no command points), commander names, remembering the last setup.
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning

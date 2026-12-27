@@ -22,6 +22,9 @@
   (rotation tiles one tap). Glyph icons until the SVG set (D7).
 - `previewModel` (preview.js), `curtainModel` (curtain.js), `resultModel` (result.js), `mountMenu` (menu.js),
   `DEFAULT_SETTINGS` / `withDefaults` / `mountSettings` (settings.js) — D3-3e to D3-5
+- `setupRows` (menu.js): the skirmish setup's rule rows from `data/balance` (starting resources, tickets, round limit, fog,
+  the second side's bonus steppers); the screen shows tickets in victory-point mode only, the round limit in annihilation
+  only — 2026-12-27
 - `unitSummary`, `summaryLines` (summary.js): a unit as role, vs infantry, vs armour, best range (card and tray detail).
 
 ## May import

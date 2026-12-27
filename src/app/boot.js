@@ -1,13 +1,14 @@
 // Shared boot for the browser pages (greybox.html, game.html): fetch the game data, start a 1v1 from URL options and make
 // the store. Wiring only, no rules. URL options: ?map=…&blue=american&red=german&mode=capture&seed=1&unlock=all (testing:
-// every research / doctrine unlock held), ?resume=<slot> to continue a saved game (D3-5), or ?mission=<id> (D4); &ai=red
+// every research / doctrine unlock held), the skirmish setup's choices (&funds=…&tickets=…&cap=…&fog=off&bonus_manpower=…,
+// logic/state skirmishChoices), ?resume=<slot> to continue a saved game (D3-5), or ?mission=<id> (D4); &ai=red
 // (or blue, or both) lets the computer play those sides (D5; game.js).
 import { gameFiles, assembleGameData, LOCAL_FIGURES } from '../services/data/index.js';
 import { createRng } from '../services/rng/index.js';
 import { createStorage } from '../services/storage/index.js';
 import { createSaves } from '../services/save/index.js';
 import { createStore } from '../logic/store/index.js';
-import { createMatch } from '../logic/state/index.js';
+import { createMatch, skirmishChoices } from '../logic/state/index.js';
 import { startMission } from '../logic/mission/index.js';
 import { createRenderer } from '../presentation/render/index.js';
 import { createGround } from '../presentation/terrain/index.js';
@@ -37,9 +38,9 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
   const map = saved?.state.map.id ?? mission?.map ?? opt('map') ?? defaultMap;
   const files = Object.fromEntries(await Promise.all(gameFiles().map(async f => [f, await get(f)])));
   const data = assembleGameData(files, { [map]: await get(`data/generated/maps/${map}.json`) }, mission ? { [missionId]: mission } : {}, await localFigures(get));
-  const resources = { manpower: 600, munition: 10, fuel: 20 }, unlocks = opt('unlock') === 'all' ? ['all'] : [];
+  const c = skirmishChoices(Object.fromEntries(q), data), unlocks = opt('unlock') === 'all' ? ['all'] : [], side = { resources: c.resources, tickets: c.tickets, unlocks };
   const state = saved?.state ?? (mission ? startMission(mission, data, Number(opt('seed') ?? 1)) : null) ?? createMatch({ map: { id: map }, mode: opt('mode') ?? 'capture', order: ['blue', 'red'], rng: Number(opt('seed') ?? 1), skirmish: true,
-    teams: { blue: { faction: opt('blue') ?? 'american', resources, unlocks }, red: { faction: opt('red') ?? 'german', resources, unlocks } } }, data);
+    roundCap: c.roundCap, fog: c.fog, bonus: c.bonus, teams: { blue: { faction: opt('blue') ?? 'american', ...side }, red: { faction: opt('red') ?? 'german', ...side } } }, data);
   return { data, store: createStore(state, data, { rngFrom: s => createRng({ state: s }), freeze: true }), opt, meta: saved?.meta ?? null };
 }
 

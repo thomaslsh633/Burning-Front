@@ -43,6 +43,14 @@ test('sight range, visible hexes and pinned penalty', () => {
   assert.equal(seen.has('5,5') && !seen.has('0,0'), true);
 });
 
+test('fog of war off (skirmish setup): a side sees every hex; a concealed unit is still seen only from close by', () => {
+  const { state: on, data } = testMatch([blue('riflemen_us', H(1, 1)), red('grenadier_ger', H(10, 8)), red('grenadier_ger', H(6, 5))], { terrain: { '6,5': { object: 'bush' } } });
+  const off = { ...on, match: { ...on.match, fog: false } };
+  assert.equal(vision.visibleHexes(off, data, 'blue').size, off.map.cols * off.map.rows);
+  assert.deepEqual([vision.canSee(on, data, 'blue', on.units.u2), vision.canSee(off, data, 'blue', off.units.u2)], [false, true], 'across the map');
+  assert.equal(vision.canSee(off, data, 'blue', off.units.u3), false, 'in a bush: from 2 hexes only, fog or not');
+});
+
 test('concealment: a unit in bush is seen only from 2 hexes; firing reveals it until its next turn', () => {
   const { state, data } = testMatch([blue('riflemen_us', H(2, 5)), red('grenadier_ger', H(6, 5))], { terrain: { '6,5': { object: 'bush' } } });
   const g = state.units.u2;

@@ -85,6 +85,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .menu-note { color: var(--warn); text-align: center; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: var(--touch); }
 .set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); }
+.set-steps { display: flex; gap: 8px; } .set-steps label { display: flex; align-items: center; gap: 4px; } .set-steps input[type=number] { width: 4.2em; }
 .aar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .aar-side { padding: 4px 0; border-top: 1px solid var(--plate-shade); }
 .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--gunmetal); }
 .hud-rotate { display: none; }

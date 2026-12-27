@@ -61,9 +61,13 @@ export function hasLineOfSight(state, data, unit, h) {
 /** Units that give their side sight: active, not inside a transport. */
 const viewers = (state, team) => allUnits(state).filter(u => u.team === team && u.fsm.life === 'ACTIVE' && u.fsm.location !== 'LOADED');
 
-/** Set of hex keys a side sees. */
+/** Set of hex keys a side sees: every hex with fog of war off (match.fog false). */
 export function visibleHexes(state, data, team) {
   const out = new Set();
+  if (state.match.fog === false) {   // fog of war off (skirmish setup): every hex; concealment still needs a viewer close enough (canSee)
+    for (let r = 0; r < state.map.rows; r++) for (let c = 0; c < state.map.cols; c++) out.add(key({ c, r }));
+    return out;
+  }
   for (const u of viewers(state, team)) {
     for (const h of disk(u.pos, sightRange(u, state, data))) {
       if (inside(h, state.map.cols, state.map.rows) && !out.has(key(h)) && hasLineOfSight(state, data, u, h)) out.add(key(h));

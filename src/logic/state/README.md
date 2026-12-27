@@ -11,6 +11,7 @@
 
 ## Public API (exported from `index.js`)
 - `createMatch(setup, data)`, `createUnit(spec, data)` (`spec.members` carries HP over), `spawnUnit(state, spec, data)` (next free id), `checkUnit(unit)` (invariants) — done
+- `createMatch` setup `fog: false` (kept as `match.fog`) and `bonus` (the second side's, else `economy.json` second_side_bonus); `skirmishChoices(o, data)`: the skirmish setup's choices from the page address, defaults for any missing or not offered — 2026-12-27
 - selectors `unitById`, `allUnits`, `unitsOf`, `unitAt`, `enemyOf`, `isOnMap`, `isActive`, `putUnit` — done
 - `UNIT_FIELD_OWNERS`, `ownerOf(path)`, `changedPaths(a, b)`, `foreignWrites(system, before, after)` — done
 

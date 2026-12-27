@@ -185,6 +185,33 @@
         "type": "integer",
         "minimum": 0
       }
+    },
+    "start_resources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "manpower": { "type": "integer", "minimum": 0 },
+          "munition": { "type": "integer", "minimum": 0 },
+          "fuel": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false,
+        "required": ["manpower", "munition", "fuel"]
+      }
+    },
+    "second_side_bonus_limits": {
+      "type": "object",
+      "propertyNames": { "enum": ["manpower", "munition", "fuel"] },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "step": { "type": "integer", "minimum": 1 },
+          "max": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false,
+        "required": ["step", "max"]
+      }
     }
   },
   "additionalProperties": false,

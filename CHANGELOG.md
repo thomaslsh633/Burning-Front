@@ -3,6 +3,16 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Skirmish setup options (2026-12-27)
+- The skirmish setup asks for starting resources: Standard 600 MP / 10 munitions / 20 fuel, Reinforced 2000, Heavy 3500 or
+  Total war 6000 MP, the larger ones with 60 munitions and fuel 7 % of the manpower (v214's four).
+- Victory tickets 250 / 350 / 500 in victory-point mode; a round limit of none / 20 / 30 in annihilation mode (the rule
+  was there, the screen never offered it).
+- Fog of war on or off. Off: both sides see every hex; a concealed unit is still seen only up close, mines stay hidden,
+  and direct fire still needs its own line of sight.
+- The second side's one-time bonus has steppers for manpower, munitions and fuel (+40 / +10 / +0 by default).
+- The defaults are the game as it was. The choices live in `data/balance` (economy.json, victory.json).
+
 ## rewrite — Machine guns and mortars left on the ground (2026-12-27)
 - When the last man of an HMG or mortar team dies, its weapon stays on the hex, owned by nobody, as towed guns already
   did. It has CoH3's 180 HP and armour 60: rifles barely scratch it, an anti-tank gun destroys it. It leaves no wreck.

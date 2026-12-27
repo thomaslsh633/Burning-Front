@@ -1,5 +1,11 @@
 # Skirmish setup: plan (2026-12-27)
 
+**Done 2026-12-27:** as planned, with three changes found while building it. The page address carries the choices as
+text, so `logic/state` has `skirmishChoices` to read them back: anything missing or not offered falls back to the data's
+default, and the bonus is held to its steps and limits. "Fog off" reads "whole map in sight", not "everything shown",
+because concealed units and mines stay hidden. With fog off every hex counts as seen, so there is no blind fire (SPEC:
+a seen hex is attacked through its target).
+
 The skirmish setup screen asks for the map, the mode, each side's faction, who plays red and a seed. Every skirmish then
 starts the same way: 600 manpower, 10 munitions and 20 fuel, 350 victory tickets, fog of war on, and the side moving
 second gets +40 manpower and +10 munitions once. v214 let the players set these before the battle (`docs/feature-gap.md`

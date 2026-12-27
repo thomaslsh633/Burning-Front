@@ -4,6 +4,8 @@
   "properties": {
     "about": { "type": "string" },
     "tickets": { "type": "integer", "minimum": 1 },
+    "ticket_choices": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 1 },
+    "round_cap_choices": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 },
     "bleed_by_vp_lead": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2 },
     "momentum_every": { "type": "integer", "minimum": 1 },
     "parity": {

@@ -28,6 +28,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Sight: +1 for every unit (v200). A sight line that runs exactly between two hexes is traced on both sides and the clearer
   one counts; a shot entering a hex at a corner gets the better of the two edges' cover (2026-12-02, D6: one fixed side
   favoured one half of a map turned 180°).
+- Fog of war off (skirmish setup, 2026-12-27): both sides see every hex. A concealed unit is still seen only from its
+  detection range, mines stay hidden, and direct fire still needs the shooter's own line of sight (v214 showed everything;
+  concealment stays). Every hex counts as seen, so there is no blind fire: a hex is attacked through its target.
 - Range bands: near / mid / far = thirds of the range (6 → 1-2 / 3-4 / 5-6; 7 → 1-3 / 4-5 / 6-7) (v200).
   Exception: lobbed-HE vehicles (M4(105) Dozer, Brummbär, Stummel) use the near-band values over the whole range (v201).
 - Removed units: M22 Locust (v191).
@@ -41,7 +44,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   enemy); `tests/logic/ai` plays a mirrored position on both halves and expects the same turn.
 - Flow: lobby → setup → (briefing) → play → turn curtain (pass & play) or flash banner (skirmish) → AAR; autosave, also on leaving the app; move undo (v202).
 - Screens (2026-11-30, D3-5): title (Continue the autosave) → main menu (Campaign locked, Skirmish, Load, Settings) →
-  skirmish setup (map, mode, each side's faction, seed) → battle → result with the after-action report (per side: units
+  skirmish setup (map, mode, starting resources, victory tickets or round limit, fog of war, each side's faction, who
+  plays red, the second side's bonus, seed; 2026-12-27) → battle → result with the after-action report (per side: units
   produced, lost, enemy destroyed, points held, most experienced unit; turns) → main menu. The battle autosaves after
   every command and drops the autosave when the match ends; the pause menu (≡ or Esc) resumes, saves, changes settings
   and quits to the menu. Settings: language, animation speed, reduce motion, each faction's colour. Installable as an
@@ -88,13 +92,15 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Skirmish was made symmetric (balanced, 2026-12-07); Faymonville is historical. Both use tier sites like every map (2026-12-08):
   Skirmish's v214 buildings became t1 / t2a / t2b / t3 (doctrine buildings dropped); Faymonville got the four near each HQ.
   Faymonville has v214's walls and balustrades (24 runs) and its hedges and fences (80 hex edges) as map lines (2026-12-19).
-- Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350). No turn limit, no HQ-kill or resource win (v59).
+- Capture mode: the opponent's Victory-Meter tickets reach 0 (default 350; setup 250 / 350 / 500 for both sides,
+  `victory.json` ticket_choices, 2026-12-27). No turn limit, no HQ-kill or resource win (v59).
   Settlement at every side's turn start (D2-9, `data/balance/victory.json`, v214 values): the side behind on VPs loses
   2 / 5 / 10 tickets for a lead of 1 / 2 / 3+, +1 per 6 consecutive settlements with the same leader (a shrinking lead halves
   the streak); at VP parity a resource-control gap of 4 (fuel / munition / manpower points 2 each) costs the weaker side 1.
   Both at 0: more VPs wins.
 - Annihilation mode (2026-11-26): win by destroying the enemy HQ or by eliminating every enemy unit (passengers included);
-  no HQ capture, no "cannot deploy" clause; optional round cap (v202). Checked at each side's turn start; both sides out at
+  no HQ capture, no "cannot deploy" clause; optional round cap (v202; setup none / 20 / 30, `victory.json`
+  round_cap_choices, 2026-12-27). Checked at each side's turn start; both sides out at
   once: the side whose turn starts wins; after the round cap the higher surviving unit value wins, equal is a draw.
 - Buildings by class (2026-11-28): HQ, tier buildings (production), neutral buildings (houses, church); no doctrine buildings.
   Every building covers 2 hexes or more (2026-12-21; the maps' one-hex houses and tier sites took a free hex beside them).
@@ -114,7 +120,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   recommended: T1–T2 200 MP / 20 fuel over 2 turns, T3 300 MP / 60 fuel over 3 turns, back at 50 % HP).
 - Start resources, standard: 600 MP / 10 munitions / 20 fuel; the side moving second gets +40 MP / +10 munitions once (editable in setup) (v206;
   in the rewrite 2026-12-03, skirmish only, `economy.json` second_side_bonus; the user: only temporary bonuses, nothing lasting).
-  Larger test presets: fuel = 7 % of funds, munitions 60 (v206).
+  Larger presets (v206; setup 2026-12-27, `economy.json` start_resources): Reinforced 2000, Heavy 3500, Total war 6000 MP,
+  each with 60 munitions and fuel 7 % of the manpower (140 / 250 / 420). Setup sets the second side's bonus in steps of
+  10 MP / 5 munitions / 5 fuel, at most 200 / 100 / 100 (`second_side_bonus_limits`, v206).
 - Turn-start order: strikes → status → capture tick → mission (objectives, triggers; mission mode, 2026-11-30) → victory settlement → income (v59).
 
 ## 3. Points, economy, production
