@@ -128,7 +128,7 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   blueprint with only crew members; it fires its own small arms, cannot emplace and may recrew. A separate infantry
   blueprint was not introduced.
 - **Carried team weapons** (HMG, mortar): removed when the crew dies. The design says they should be left `DECREWED`, which
-  needs a gun HP for carried weapons.
+  needs a gun HP for carried weapons. Plan: `docs/carried-weapons-plan.md` (proposed 2026-12-27, waiting for approval).
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning
