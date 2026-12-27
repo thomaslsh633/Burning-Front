@@ -16,6 +16,9 @@
   `ui.mode` (attack / skill / place / exit) and `highlights()` (move / blue / target / aoe tiles, board and supply icons) follow
   SPEC §8 interaction phases; select, two-tap
   move and attack, buttons end / emplace / pack / hold / retreat, camera (`ui.camera`: yaw in 60° steps, zoom 0.5–3, angle fixed), production (tap an own HQ / tier building → `actions()` lists its base units → tap a free hex beside it) and conversions (`actions()` for the selected unit, locked ones with the reason)
+- Roster (2026-12-27, `docs/roster-panel-plan.md`): `ui.roster` (drawer open); tapButton `roster` toggles it, `select:<id>` an
+  own unit and `building:<id>` an own production building (both close it); a tap on the map, a long press or Back closes it
+  first and does nothing else; End and Next unit close it.
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

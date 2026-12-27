@@ -73,6 +73,32 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .result-stars { text-align: center; font-size: 34px; color: var(--res); letter-spacing: 6px; }
 .hud-toast { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   padding: 8px 12px; background: var(--toast); }
+/* roster drawer (docs/roster-panel-plan.md, v214's): a tab on the left edge with the unit count; the drawer over the map,
+   below the top bar; rows at least a touch target high; Done rows dimmed */
+.hud-roster-tab { position: absolute; left: env(safe-area-inset-left); top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; min-width: 0;
+  min-height: 64px; padding: 4px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; font: 600 12px var(--font); }
+.hud-roster-tab b { font: 700 18px var(--font-num); }
+.hud-roster-tab.open { left: calc(env(safe-area-inset-left) + min(300px, 46vw)); }
+.hud-roster { position: absolute; left: env(safe-area-inset-left); top: calc(env(safe-area-inset-top) + var(--bar) + var(--gap));
+  bottom: calc(env(safe-area-inset-bottom) + var(--gap)); width: min(300px, 46vw); box-sizing: border-box; z-index: 3;
+  display: flex; flex-direction: column; border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.hud-roster[hidden] { display: none; }
+.ro-head { display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 12px; min-height: 44px; font: 700 16px var(--font);
+  border-bottom: 1px solid var(--plate-edge); }
+.ro-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.ro-sec { color: var(--neutral); font: 600 12px var(--font); padding: 6px 2px 0; }
+.ro-empty { color: var(--ink-dim); padding: 6px 2px; }
+.ro-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: var(--touch); padding: 2px 8px 2px 2px;
+  color: var(--ink); text-align: left; background: rgba(255, 255, 255, .04); border: 0; border-radius: var(--radius); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); font: 600 14px var(--font); }
+.ro-row:active { filter: brightness(.8); }
+.ro-row.done { opacity: .55; }
+.ro-banner { width: 44px; height: 52px; }
+.ro-slot { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--navy); border-radius: var(--radius); font: 700 14px var(--font-num); }
+.ro-mid { display: flex; flex-direction: column; min-width: 0; }
+.ro-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-sub { color: var(--ink-dim); font: 600 13px var(--font-num); }
+.ro-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--ink-dim); font: 600 12px var(--font); white-space: nowrap; }
 .hud-curtain { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   padding: 24px; background: var(--gunmetal); text-align: center; }
 .curtain-title { font: 800 34px var(--font); } .curtain-turn { font: 700 18px var(--font-num); color: var(--ink-dim); margin-bottom: 12px; }

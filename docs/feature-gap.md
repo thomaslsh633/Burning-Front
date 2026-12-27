@@ -19,7 +19,7 @@ How this was checked:
 | L1 | Healing at turn start: HQ +20 HP within 3 hexes, medical vehicles / medic bunker +15 within 3, not while engaged (v140, v158) | done 2026-12-11 | `lifecycle` (members), slot in `commands/phases` | P1 | `lifecycle/heal.js` |
 | L2 | Build list: trench 60, sandbag row 60, mine field 90 (engineer tray); AT mine ability | partial | `build` + `terrain` (runtime lines / objects) | P1 | Sandbags, wire, tank traps and mines placed with Fortify (2026-12-11); no trenches, no AT mine ability |
 | L3 | Skirmish setup: starting resources (600 / 2000 / 3500 / 6000), victory tickets (250 / 350 / 500), fog of war off, second-player bonus, point-hold bonus | done | `presentation/ui` setup + `logic/state` + `logic/vision` | P2 | Done 2026-12-27 (`docs/skirmish-setup-plan.md`): resources, tickets, round limit, fog off, second side's bonus. The point-hold bonus is left out: the rewrite has no command points |
-| L4 | Roster panel: every own unit in a list, tap to select | missing | `presentation/ui` | P2 | The Next-unit button (idle cycle) exists |
+| L4 | Roster panel: every own unit in a list, tap to select | done | `presentation/ui` + `controller` | P2 | Done 2026-12-27 (`docs/roster-panel-plan.md`): drawer with every own unit and production building; Next unit brings its unit into view |
 | L5 | Blind barrage: indirect fire at a hex out of sight, shells scatter within 1 (v212) | done 2026-12-11 | `combat` | P2 | `AttackHex`, `combat` blind weapons |
 | L6 | Structure repair by engineers (+100 HP) | done 2026-12-11 | `build` / `terrain` durability | P2 | `RepairStructure`: HQ, tier buildings, bridges (+100 HP) |
 | L7 | AI uses Repair | done 2026-12-11 | `ai` | P2 | Repairs in reach, walks to vehicles within 6 hexes, mends structures |

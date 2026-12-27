@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Roster panel (2026-12-27)
+- A tab on the left edge shows how many units the side has; it opens a list of every own unit (its map banner, name, men
+  and state: ready, move left, moved, fired, done, overwatch, aboard, in building, suppressed / pinned / retreating) and
+  its HQ and tier buildings (researching). A tap on a row selects it and brings it into view.
+- Next unit now also brings the unit it picks into view.
+- The list shows only the side playing: not during the computer's turn, never enemies. PC: L opens and closes it.
+
 ## rewrite — Skirmish setup options (2026-12-27)
 - The skirmish setup asks for starting resources: Standard 600 MP / 10 munitions / 20 fuel, Reinforced 2000, Heavy 3500 or
   Total war 6000 MP, the larger ones with 60 munitions and fuel 7 % of the manpower (v214's four).

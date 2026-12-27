@@ -38,7 +38,8 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   // cardOpen: the unit card expanded (kept across selections); sheet: a top-bar sheet ('income' | 'vp') or null
   // pick: the tray tile picked by a first tap (its detail shows); trayCat: the secondary tray open (a category), or null
   // inspect: a long press's subject shown in the card without selecting it ({ unit } or { hex }); the next tap closes it
-  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, trayCat: null, inspect: null, camera: { yaw: 45, zoom: startZoom } };
+  // roster: the roster drawer open (docs/roster-panel-plan.md); a tap on the map or Back closes it first
+  let ui = { selected: null, building: null, mode: null, preview: null, message: null, cardOpen: false, sheet: null, pick: null, trayCat: null, inspect: null, roster: false, camera: { yaw: 45, zoom: startZoom } };
   const set = next => { ui = { ...ui, ...next }; onUiChange(ui); };
   const send = cmd => {
     const r = store.dispatch(cmd);
@@ -133,8 +134,9 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     return set({ inspect: seen ? { unit: here.id } : { hex: { c, r } } });
   }
 
-  /** Back (Esc / Android back): close a sheet or the inspect card, else leave the mode, else the category, else deselect. */
+  /** Back (Esc / Android back): close the roster, a sheet or the inspect card, else leave the mode, else the category, else deselect. */
   function back() {
+    if (ui.roster) return set({ roster: false });
     if (ui.inspect || ui.sheet) return set({ inspect: null, sheet: null });
     if (ui.mode || ui.preview) return set({ mode: null, preview: null, message: null, pick: null });
     if (ui.trayCat || ui.pick) return set({ trayCat: null, pick: null });
@@ -146,13 +148,22 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (id === 'undo') return store.undo() ? set({ mode: null, preview: null, pick: null, message: null }) : undefined;   // moves only (store)
     if (id === 'rotateLeft' || id === 'rotateRight') return set({ camera: { ...ui.camera, yaw: (ui.camera.yaw + (id === 'rotateLeft' ? -60 : 60) + 360) % 360 } });
     if (id === 'zoomIn' || id === 'zoomOut') return zoom(id === 'zoomIn' ? 1.25 : 0.8);
-    if (id === 'end') { set({ selected: null, building: null }); return send(s.match.side == null ? { type: 'StartMatch', side: null } : { type: 'EndTurn', side }); }
+    if (id === 'end') { set({ selected: null, building: null, roster: false }); return send(s.match.side == null ? { type: 'StartMatch', side: null } : { type: 'EndTurn', side }); }
     if (id === 'card') return set({ cardOpen: !ui.cardOpen });
     if (id.startsWith('sheet:')) return set({ sheet: ui.sheet === id.slice(6) ? null : id.slice(6) });
     if (id === 'next') {   // the next own unit (after the selected one) that can still act
       const ready = Object.values(s.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED');
       const next = ready[(ready.findIndex(u => u.id === ui.selected) + 1) % (ready.length || 1)];
-      return next ? set({ selected: next.id, building: null, mode: null, preview: null, message: null, pick: null, trayCat: null }) : undefined;
+      return next ? set({ selected: next.id, building: null, mode: null, preview: null, message: null, pick: null, trayCat: null, roster: false }) : undefined;
+    }
+    if (id === 'roster') return set({ roster: !ui.roster });
+    if (id.startsWith('select:')) {   // a roster row: one of the side's own units (inside a building or transport too)
+      const u = s.units[id.slice(7)];
+      return u && side && u.team === side ? set({ selected: u.id, building: null, mode: null, preview: null, message: null, pick: null, trayCat: null, roster: false }) : undefined;
+    }
+    if (id.startsWith('building:')) {   // a roster row: one of the side's standing production buildings, as a map tap on it
+      const b = side && producers(s, data).find(x => x.id === id.slice(9) && x.team === side);
+      return b ? set({ selected: null, building: b.id, mode: null, preview: null, message: null, pick: null, trayCat: null, roster: false }) : undefined;
     }
     if (BUTTONS[id] && ui.selected) return send({ type: BUTTONS[id], side, unit: ui.selected });
     if (id === 'attack' && ui.selected) return set({ mode: { kind: 'attack' }, preview: null, message: null });
@@ -296,6 +307,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         ui = { ...ui, inspect: null };
         if (intent.type === 'tapHex') return onUiChange(ui);
       }
+      if (ui.roster && ['tapHex', 'tapOutside', 'longPress'].includes(intent.type)) return set({ roster: false });   // a tap on the map closes the drawer, nothing more (panning keeps it)
       if (intent.type === 'tapHex') return tapHex(intent);
       if (intent.type === 'tapOutside') return ui.inspect ? onUiChange(ui = { ...ui, inspect: null }) : cancel();
       if (intent.type === 'longPress') return inspect(intent);

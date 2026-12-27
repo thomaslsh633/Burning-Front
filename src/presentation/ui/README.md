@@ -26,6 +26,9 @@
   the second side's bonus steppers); the screen shows tickets in victory-point mode only, the round limit in annihilation
   only — 2026-12-27
 - `unitSummary`, `summaryLines` (summary.js): a unit as role, vs infantry, vs armour, best range (card and tray detail).
+- `rosterModel` (roster.js): the roster drawer — the side's own units in the order made (map banner, name, men, state tags)
+  and its standing production buildings; `hudModel` gives none while the computer plays (`computer`) or events play;
+  `mountHud` draws the tab and drawer (rows rebuilt only when they change) — 2026-12-27
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

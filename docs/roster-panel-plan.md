@@ -1,5 +1,10 @@
 # Roster panel: plan (2026-12-27)
 
+**Done 2026-12-27:** as planned, with four changes found while building it. The PC key is L, not R: the UI plan keeps R
+for Retreat. Against the computer the side playing during its turn is the computer's, so `hudModel` takes a `computer`
+flag from the page and shows no roster then (nor while events play). A tap on the map with the drawer open only closes it;
+dragging the map still pans with it open. Building rows show a slot badge (HQ, T1 …) and no HP, like the building card.
+
 In battle the only way to find a unit is to look for it on the map, or to tap Next unit (▶ with a count), which steps
 through the own units that can still act. It selects the unit but leaves the camera where it is, so the unit may be off
 screen. v214 had a roster drawer: a tab on the left edge with the number of own units opened a list of every unit and
@@ -36,7 +41,7 @@ touched. Decrewed weapons belong to nobody and are not listed.
 - `app/game.js`: after Next unit or a roster row, the board brings the selected unit or building into view.
   `app/boot.js` mountBoard: `show(hex)` scrolls smoothly when the hex is outside the middle of the screen (the part of
   `follow` that playback uses, without remembering where the player was looking).
-- PC: the `R` key opens and closes the roster (`presentation/input` KEYS).
+- PC: the `L` key opens and closes the roster (`presentation/input` KEYS; R is kept for Retreat).
 - `data/i18n` en / ko: the tab label, section heads, tags ("Ready", "Move {n}", "Done", "Overwatch", "Aboard",
   "In building", "Researching"); morale reuses `ui.morale.*`.
 
@@ -45,7 +50,7 @@ No rules change: `src/logic` is untouched, SPEC gets one line for the panel (§8
 ## Steps
 
 1. `rosterModel` and its tests; the controller's `roster`, `select:` and `building:` taps and their tests.
-2. The drawer in `mountHud` and `hud.css`, the `R` key, the board's `show`, i18n en / ko.
+2. The drawer in `mountHud` and `hud.css`, the `L` key, the board's `show`, i18n en / ko.
 3. Sheet and docs.
 
 ## Check

@@ -24,7 +24,7 @@ I can build these in a cloud session, each after a plan you approve. They are in
 | --- | --- | --- |
 | 1 | ~~HMGs and mortars left on the ground when their crew dies~~ | Done 2026-12-27 (`docs/carried-weapons-plan.md`) |
 | 2 | ~~Skirmish setup screen~~ | Done 2026-12-27 (`docs/skirmish-setup-plan.md`) |
-| 3 | Roster panel | Every own unit in a list; tap one to select it (L4). Only the Next-unit button exists. Plan: `docs/roster-panel-plan.md` (proposed 2026-12-27, waiting for approval) |
+| 3 | ~~Roster panel~~ | Done 2026-12-27 (`docs/roster-panel-plan.md`) |
 | 4 | Messages for refused orders | Player text in `data/i18n` for each reason an order is refused |
 | 5 | Field manual, restart mission, copy battle log | L13 |
 | 6 | Map presentation | Cover tint near the selected unit, shield icons in move previews, three-tone line strokes, move animation by weight class (L12) |

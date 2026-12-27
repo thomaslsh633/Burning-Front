@@ -10,6 +10,8 @@ import { createAnimator } from '../presentation/animation/index.js';
 import { createAudio } from '../presentation/audio/index.js';
 import { createClock } from '../services/clock/index.js';
 import { aiTurn } from '../logic/ai/index.js';
+import { producers } from '../logic/economy/index.js';
+import { fromKey } from '../logic/hex/index.js';
 
 /** Hex radius so a hex is at least 48 dp wide on touch screens (art direction §6.4): √3 · 28 ≈ 48. Renderer base radius 22. */
 const TOUCH_ZOOM = 28 / 22;
@@ -72,8 +74,12 @@ export async function bootGame(doc, root = '.') {
     }
     if (pause && i.type === 'back') return pageIntent({ id: 'resume' });
     if (curtain || pause || result || (animator.busy() && !['zoom', 'rotate'].includes(i.type))) return undefined;
-    const before = controller.ui(), r = controller.onIntent(i);
-    if (i.type === 'back' && controller.ui() === before) return pageIntent({ id: 'pause' });   // nothing left to step back from
+    const before = controller.ui(), r = controller.onIntent(i), now = controller.ui();
+    if (i.type === 'back' && now === before) return pageIntent({ id: 'pause' });   // nothing left to step back from
+    if (i.type === 'tapButton' && /^(next|select:|building:)/.test(i.id)) {   // Next unit or a roster row: bring what it chose into view
+      const s = store.getState(), hex = s.units[now.selected]?.pos ?? producers(s, data).find(b => b.id === now.building)?.hexes[0];
+      if (hex && (now.selected !== before.selected || now.building !== before.building)) board.show(typeof hex === 'string' ? fromKey(hex) : hex);
+    }
     return r;
   };
   const gate = { ui: () => controller.ui(), highlights: () => controller.highlights(), onIntent: route };
@@ -82,7 +88,7 @@ export async function bootGame(doc, root = '.') {
   const sideColours = s => { for (const team of Object.keys(s.teams)) doc.documentElement.style.setProperty(`--side-${team}`, teamColour(s, team)); };   // HUD follows the map
   const redraw = () => {
     sideColours(store.getState()); board.draw();
-    hud.update(hudModel(store.getState(), controller.ui(), data, t, controller.actions(), { canUndo: controller.canUndo(), playback: { busy: animator.busy(), speed: animator.speed() }, curtain, pause, result, notice }));
+    hud.update(hudModel(store.getState(), controller.ui(), data, t, controller.actions(), { canUndo: controller.canUndo(), playback: { busy: animator.busy(), speed: animator.speed() }, curtain, pause, result, notice, computer: ai.has(store.getState().match.side) }));
   };
   const controller = createController({ store, data, onUiChange: redraw, zoom: touch ? TOUCH_ZOOM : 1 });
   const lookAtOwn = () => { const s = store.getState(), own = Object.values(s.units).find(u => u.team === s.match.side); if (own) board.centreOn(own.pos); };

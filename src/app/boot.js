@@ -82,8 +82,15 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     view.draw(ctx, store.getState(), c.ui(), data, c.highlights(), fx());
     if (models.pending() && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });   // soldier looks still to bake
   }
+  /** Bring a hex into view (smoothly) when it is outside the middle of the screen. → whether it scrolled. */
+  function show(h) {
+    const p = view.centre(h), box = canvas.parentElement, k = scale(), x = p.x * k - box.scrollLeft, y = p.y * k - box.scrollTop;
+    if (x > box.clientWidth * 0.15 && x < box.clientWidth * 0.85 && y > box.clientHeight * 0.15 && y < box.clientHeight * 0.85) return false;
+    box.scrollTo({ left: p.x * k - box.clientWidth / 2, top: p.y * k - box.clientHeight / 2, behavior: 'smooth' });
+    return true;
+  }
   return {
-    draw,
+    draw, show,
     /** The unit card portrait of unit `id` (a canvas), or null. */
     portrait(id) { const s = store.getState(), u = s.units[id]; return u ? models.portrait(u, s.teams[u.team]?.faction) : null; },
     /** Scroll the board so the hex is in the middle of the screen (canvas pixels → CSS pixels). */
@@ -93,10 +100,8 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     },
     /** Event playback: bring an off-screen hex into view (smoothly), remembering where the player was looking. */
     follow(h) {
-      const p = view.centre(h), box = canvas.parentElement, k = scale(), x = p.x * k - box.scrollLeft, y = p.y * k - box.scrollTop;
-      if (x > box.clientWidth * 0.15 && x < box.clientWidth * 0.85 && y > box.clientHeight * 0.15 && y < box.clientHeight * 0.85) return;
-      saved ??= { left: box.scrollLeft, top: box.scrollTop };
-      box.scrollTo({ left: p.x * k - box.clientWidth / 2, top: p.y * k - box.clientHeight / 2, behavior: 'smooth' });
+      const box = canvas.parentElement, at = { left: box.scrollLeft, top: box.scrollTop };
+      if (show(h)) saved ??= at;
     },
     /** After playback: back to where the player was looking, if the camera had to follow. */
     restore() { if (saved) canvas.parentElement.scrollTo({ ...saved, behavior: 'smooth' }); saved = null; },

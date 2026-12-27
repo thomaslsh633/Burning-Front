@@ -80,6 +80,8 @@ Battle ─▶ Pause menu: resume · save · load · settings · briefing · batt
 - **Action tray**, bottom-right inside the thumb arc: up to 4 buttons of 48 dp + "more" (⋯) opening a sheet of the rest.
 - **End turn**, bottom-right corner, 64 dp, icon only (SPEC §8); above it **Next unit** (▶ with the count of own units
   that can still act). End turn never asks "units can still act?" (SPEC §8 v205): the count is the warning.
+- **Roster tab**, left edge, middle: the number of own units; opens a drawer below the top bar listing every own unit
+  (banner, name, men, state) and production building; a row selects and brings it into view (2026-12-27, v214's drawer).
 - **Combat preview**, top-centre under the bar, only while previewing an attack or skill.
 - **Messages**: refusals as a short toast above the tray (icon + 2–4 words from i18n `reason.<code>`), 2 s, never on the map.
 - **Battle log**: collapsed into the pause menu (SPEC §8 v205), last 3 events as fading lines at the top-left during
@@ -162,7 +164,7 @@ any mode ──tap empty / back──▶ Selected or Idle
 ### 5.3 Keyboard and mouse (PC)
 
 Hover = preview; click = execute. Keys: `Space` end turn, `Tab` next unit, `A` attack, `1`–`4` abilities, `H` hold,
-`R` retreat, `Q` / `E` turn map, `+` / `−` zoom, `Z` undo, `Esc` back.
+`R` retreat, `L` roster, `Q` / `E` turn map, `+` / `−` zoom, `Z` undo, `Esc` back.
 
 ## 6. Feedback and motion
 

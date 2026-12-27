@@ -8,4 +8,5 @@ export { unitSummary, summaryLines } from './summary.js';
 export { resultModel } from './result.js';
 export { DEFAULT_SETTINGS, withDefaults, mountSettings } from './settings.js';
 export { mountMenu, mapGroups, setupRows } from './menu.js';
+export { rosterModel } from './roster.js';
 export { objectiveLines, briefingModel, objectivesModel } from './mission.js';

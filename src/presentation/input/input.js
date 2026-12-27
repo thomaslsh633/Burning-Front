@@ -65,7 +65,7 @@ export function attach(canvas, toHex, onIntent) {
 /** Keyboard (PC, docs/ui-ux-plan.md §5.3): key → intent. */
 export const KEYS = {
   ' ': { type: 'tapButton', id: 'end' }, Tab: { type: 'tapButton', id: 'next' }, a: { type: 'tapButton', id: 'attack' },
-  z: { type: 'tapButton', id: 'undo' }, Escape: { type: 'back' }, q: { type: 'rotate', step: -1 }, e: { type: 'rotate', step: 1 },
+  z: { type: 'tapButton', id: 'undo' }, l: { type: 'tapButton', id: 'roster' }, Escape: { type: 'back' }, q: { type: 'rotate', step: -1 }, e: { type: 'rotate', step: 1 },
   '+': { type: 'zoom', factor: 1.25 }, '=': { type: 'zoom', factor: 1.25 }, '-': { type: 'zoom', factor: 0.8 },
 };
 

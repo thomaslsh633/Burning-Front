@@ -362,7 +362,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   longest weapon tinted yellow, a circle or its firing arc, 2026-12-11) or a hex
   (terrain, cover, infantry / vehicle move cost, elevation, smoke left) in the card without selecting, and the next tap only
   closes it; back (Esc, Android back) steps out: card / sheet → mode → category → selection; two-finger twist turns the map
-  60°; PC keys Space end turn, Tab next, A attack, Z undo, Esc back, Q / E turn map, + / − zoom.
+  60°; PC keys Space end turn, Tab next, A attack, Z undo, L roster, Esc back, Q / E turn map, + / − zoom.
+- Roster (2026-12-27, v214's drawer): a tab on the left edge with the number of the side's own units opens a list of every
+  own unit (its map banner, name, men, state: ready, move left, moved, fired, done, overwatch, aboard, in building, morale)
+  in the order made, then its standing production buildings (research under way); a row selects that unit or building and
+  brings it into view; a tap on the map, Back or the tab closes it. Only the side playing, never while the computer plays
+  or events play; enemies are never listed. Next unit also brings the unit it picks into view.
 - Playback (2026-11-30, D3-4): a command applies at once, then its events play on the map — a unit walks hex by hex,
   a volley flies as one streak and bursts on a hit, a destroyed unit fades where it stood, a killed man falls and lies
   where he fell, a squad kneels at work while it builds, rebuilds or clears a wreck; meanwhile input waits except

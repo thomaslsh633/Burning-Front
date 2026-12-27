@@ -8,17 +8,20 @@ import { previewModel } from './preview.js';
 import { mountSettings } from './settings.js';
 import { objectivesModel } from './mission.js';
 import { trayModel } from './tray.js';
+import { rosterModel } from './roster.js';
+import { drawBanner } from '../render/index.js';
 
 const RES = ['manpower', 'munition', 'fuel'];
 
 /**
- * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, objectives, toast, next, undo, playback, curtain }
+ * → { top, card (unit / building / terrain card), sheet, tray ({ groups, detail }), preview, objectives, toast, next, undo, playback, curtain, roster }
  * for the current side's view. t: services/i18n t. actions: controller.actions(). canUndo: the store has a move to take back.
  * playback: { busy, speed } of the event player; curtain: curtain.js model or null; pause: { settings } while the pause
  * menu is open, else null; result: result.js model once the match is over; notice: a page message for the toast.
- * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card.
+ * A long press (ui.inspect) puts that unit (expanded, read-only for an enemy) or hex in the card. computer: the computer
+ * plays the side whose turn it is (no roster then: it would list that side's units); none during playback either.
  */
-export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null, pause = null, result = null, notice = null } = {}) {
+export function hudModel(state, ui, data, t, actions = [], { canUndo = false, playback = { busy: false, speed: 1 }, curtain = null, pause = null, result = null, notice = null, computer = false } = {}) {
   const side = state.match.side, own = side ?? (state.mission?.deploying ? data.missions[state.mission.id].player : null);   // deploying: the player's budget
   const team = own && state.teams[own], income = side ? netIncome(state, data, side) : {};
   return {
@@ -37,6 +40,7 @@ export function hudModel(state, ui, data, t, actions = [], { canUndo = false, pl
     toast: notice ?? (ui.message ? nameOf(t, `reason.${ui.message}`, ui.message) : null),   // ui.message: a refusal's reason code
     undo: canUndo && !playback.busy, playback, curtain, pause, result,
     next: side ? Object.values(state.units).filter(u => u.team === side && u.fsm.life === 'ACTIVE' && u.fsm.action !== 'EXHAUSTED').length : 0,
+    roster: computer || playback.busy ? null : rosterModel(state, ui, data, t),
   };
 }
 
@@ -62,7 +66,10 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
   const goals = el(doc, 'div', 'hud-objectives plate', { onclick: () => goals.classList.toggle('closed') });   // a tap folds it to its head
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
   corner.append(speed, skip, undo, next, end);
-  root.append(top, goals, preview, sheet, card, detail, tray, corner, toast, curtain, pause, result, rotate);
+  const rosterTab = el(doc, 'button', 'btn hud-roster-tab', { onclick: tap('roster'), ariaLabel: t('ui.roster.title') });
+  const roster = el(doc, 'div', 'hud-roster plate', { role: 'dialog', ariaLabel: t('ui.roster.title') });
+  let rosterSig = null;   // the rows are rebuilt only when what they show changes (the list keeps its scroll)
+  root.append(top, goals, preview, sheet, card, detail, tray, corner, rosterTab, roster, toast, curtain, pause, result, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -92,6 +99,31 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
   function terrainCard(m) {
     card.onclick = null;
     return [el(doc, 'div', 'card-name', { textContent: m.name }), ...m.rows.map(r => row(r.label, r.value, 'num'))];
+  }
+  /** The unit's map banner, small (44 × 52 CSS px, sharp on a dense screen). */
+  function badge(banner) {
+    const k = doc.defaultView?.devicePixelRatio || 1, c = el(doc, 'canvas', 'ro-banner', { width: 44 * k, height: 52 * k }), ctx = c.getContext?.('2d');
+    if (ctx) { ctx.scale(k, k); drawBanner(ctx, banner, 22, 42, 22); }
+    return c;
+  }
+  /** The drawer: a head with ✕, then a row per unit and per building; a tap on a row selects it. */
+  function rosterRows(r) {
+    const headRow = el(doc, 'div', 'ro-head');
+    headRow.append(el(doc, 'span', '', { textContent: t('ui.roster.title') }), el(doc, 'button', 'btn btn-icon', { onclick: tap('roster'), ariaLabel: t('ui.roster.close'), title: t('ui.roster.close'), textContent: '✕' }));
+    const rowOf = (id, cls, lead, name, sub, tags) => {
+      const b = el(doc, 'button', `ro-row${cls}`, { onclick: tap(id) }), mid = el(doc, 'span', 'ro-mid'), st = el(doc, 'span', 'ro-tags');
+      mid.append(el(doc, 'span', 'ro-name', { textContent: name }), ...(sub ? [el(doc, 'span', 'ro-sub', { textContent: sub })] : []));
+      st.append(...tags.map(x => el(doc, 'span', '', { textContent: x })));
+      b.append(lead, mid, st);
+      return b;
+    };
+    const list = el(doc, 'div', 'ro-list');
+    list.append(el(doc, 'div', 'ro-sec', { textContent: t('ui.roster.units', { n: r.count }) }),
+      ...(r.units.length ? r.units.map(u => rowOf(`select:${u.id}`, u.done ? ' done' : '', badge(u.banner), u.name, u.banner.men != null ? `${u.alive}/${u.total}` : '', u.tags))
+        : [el(doc, 'div', 'ro-empty', { textContent: t('ui.roster.none') })]));
+    if (r.buildings.length) list.append(el(doc, 'div', 'ro-sec', { textContent: t('ui.roster.buildings', { n: r.buildings.length }) }),
+      ...r.buildings.map(b => rowOf(`building:${b.id}`, '', el(doc, 'span', 'ro-slot', { textContent: b.slot.toUpperCase() }), b.name, '', b.tags)));
+    return [headRow, list];
   }
   /** One tray tile: icon, cost badge, small line; dimmed when refused, a lock when it needs an unlock; a tap picks it. */
   function tile(x) {
@@ -155,6 +187,13 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
       if (d) detail.replaceChildren(el(doc, 'div', 'card-name', { textContent: `${d.icon} ${d.name}` }), ...(d.cost ? [row(d.cost, '', 'num')] : []),
         ...d.lines.map(l => el(doc, 'div', 'line', { textContent: l })), ...(d.why ? [el(doc, 'div', 'why', { textContent: d.why })] : []));
       next.textContent = `▶ ${m.next}`;
+      const r = m.roster;
+      rosterTab.hidden = !r;
+      roster.hidden = !r?.open;
+      if (r) { rosterTab.replaceChildren(el(doc, 'span', '', { textContent: t('ui.roster.tab') }), el(doc, 'b', '', { textContent: String(r.count) })); rosterTab.classList.toggle('open', r.open); }
+      const sig = r?.open ? JSON.stringify(r) : null;
+      if (sig && sig !== rosterSig) roster.replaceChildren(...rosterRows(r));
+      rosterSig = sig;
       toast.hidden = !m.toast;
       toast.textContent = m.toast ?? '';
     },

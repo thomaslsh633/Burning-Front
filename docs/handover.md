@@ -136,6 +136,11 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   address carries them, `logic/state` skirmishChoices reads them back; done 2026-12-27, `docs/skirmish-setup-plan.md`).
   Fog off is `match.fog: false` and `visibleHexes` returns every hex, so there is no blind fire then. Left out: the
   point-hold command-point bonus (no command points), commander names, remembering the last setup.
+- **Roster panel:** `presentation/ui/roster.js` rosterModel, the drawer in `mountHud`, controller `ui.roster` with
+  `roster` / `select:<id>` / `building:<id>` taps; `app/game.js` brings what Next unit or a row picks into view
+  (`mountBoard` `show`); PC key L (done 2026-12-27, `docs/roster-panel-plan.md`). Left out: portraits, sorting and
+  filtering, enemy units, a left-handed layout. Some units still show their id as a name (e.g. `stuart us`): their
+  English text is missing in `data/i18n`.
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning
