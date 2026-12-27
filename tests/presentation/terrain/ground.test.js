@@ -15,6 +15,31 @@ const fakeCanvas = (width, height) => {
   return c;
 };
 
+/** A canvas whose 2D context keeps real pixels (getImageData / putImageData of a rect); strokes draw nothing. */
+const pixelCanvas = (width, height) => {
+  const buf = new Uint8ClampedArray(width * height * 4), row = (x, y) => 4 * (y * width + x);
+  const g = {
+    createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h }),
+    getImageData: (x, y, w, h) => { const data = new Uint8ClampedArray(w * h * 4); for (let j = 0; j < h; j++) data.set(buf.subarray(row(x, y + j), row(x + w, y + j)), 4 * j * w); return { data, width: w, height: h }; },
+    putImageData: (img, x, y) => { for (let j = 0; j < img.height; j++) buf.set(img.data.subarray(4 * j * img.width, 4 * (j + 1) * img.width), row(x, y + j)); },
+  };
+  return { width, height, buf, getContext: () => new Proxy(g, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } }) };
+};
+
+test('a crater a shell digs in play is shaded into the painted ground in place, as the map\'s own would look; another match on the map repaints without it', () => {
+  const { state, data } = testMatch([], { cols: 8, rows: 6 });
+  const ground = createGround(art, pixelCanvas, { pxPerRadius: 8 }), img = ground.imageFor(state, data), before = img.canvas.buf.slice();
+  const dug = { ...state, map: { ...state.map, changes: { ...state.map.changes, hexes: { '3,2': { object: 'crater' } } } } };
+  assert.equal(ground.imageFor(dug, data), img, 'the same image, shaded in place');
+  const W = img.canvas.width, [x, y] = centreOf({ c: 3, r: 2 }), changed = [];
+  for (let p = 0; p < W * img.canvas.height; p++) if ([0, 1, 2].some(i => before[4 * p + i] !== img.canvas.buf[4 * p + i])) changed.push(p);
+  assert.ok(changed.length > 20, 'the bowls darken the ground');
+  assert.ok(changed.every(p => Math.hypot(img.u0 + ((p % W) + 0.5) / img.k - x, img.v0 + (Math.floor(p / W) + 0.5) / img.k - y) < 1), 'only inside its hex');
+  const fresh = createGround(art, pixelCanvas, { pxPerRadius: 8 }).imageFor(dug, data);
+  assert.ok(img.canvas.buf.every((v, i) => Math.abs(v - fresh.canvas.buf[i]) <= 2), 'as a crater the map placed there would look');
+  assert.deepEqual([...ground.imageFor(state, data).canvas.buf], [...before], 'a match without it: painted clean');
+});
+
 test('a world point resolves to the odd-r hex around it, and across edge d to neighbour d', () => {
   for (const h of [{ c: 0, r: 0 }, { c: 3, r: 1 }, { c: 4, r: 2 }, { c: 7, r: 5 }]) {
     const [x, y] = centreOf(h);

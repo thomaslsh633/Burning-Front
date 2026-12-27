@@ -384,6 +384,7 @@
    "deflection": {
     "damage_ratio": 0
    },
+   "airburst": true,
    "moving": {
     "can_fire": false,
     "accuracy": 0.5

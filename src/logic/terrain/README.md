@@ -17,7 +17,7 @@
 - `hexCentre`, `segmentsCross`, `lineEdges` — geometry
 - `compileMap(def, rules) → { map, errors }`; `autoSectors` (the sectors a map leaves out: one per HQ and resource point, nearest seed, mirrored on balanced maps)
 - `mapOf`, `hexAt`, `edgeAt`, `elevation`, `structureAt`, `hexCover` (a hex's cover class, no direction), `asCover`
-- `canDamage`, `damageHex`, `damageEdge`, `damageStructure`, `crushEdge`, `placeWreck`, `clearWreck` (one turn of work; gone after the wreck's `clear_turns`), `rebuildStructure` (HQ rebuilding work)
+- `canDamage`, `damageHex` (a bare hex hit by a cratering shell takes a crater, `rules.terrain.craters`, 2026-12-27), `damageEdge`, `damageStructure`, `crushEdge`, `placeWreck`, `clearWreck` (one turn of work; gone after the wreck's `clear_turns`), `rebuildStructure` (HQ rebuilding work)
 - `isCollapsed`, `hqDestroyed`
 - `placeFortification` (sandbags / wire as placed edge lines `segments['placed:<edgeKey>']`, tank traps as hex objects with a team, mines in `changes.mines`), `mineAt`, `mineKeys` (a side's own mines), `removeMine` — done 2026-12-11
 

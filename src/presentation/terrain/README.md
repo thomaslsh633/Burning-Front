@@ -63,10 +63,12 @@ terrain pass draws (docs/terrain-asset-plan.md, docs/art-direction.md §11).
   straight ahead (a long barrel's way out); `open` ([turn, half-width] radians from the facing, S7 batch 4): the runs over
   them left out too, where the gun's parts or men pass the ring; `drawPit(ctx, { x, y, r, squash }, look, rgb)` → its scrape: spoil round it, a bowl
   darker on the slope under the light (relief.js L)
-- `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb })` → { patches, craters, tracks } (decals.js, T3): patches of a
-  neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex, tyre tracks over open
-  land through the edge midpoints, all seeded by the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches
-  and craters per pixel (no light side); `drawTracks(g, tracks, image)`; `trackLine(path)`; `hash01(c, r, salt, seed)`
+- `decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb, objectOf })` → { patches, craters, tracks } (decals.js, T3): patches of a
+  neighbouring ground's colour only where every hex they reach is land, 1–3 craters per crater hex (`craterBowls`; the
+  map's and, through `objectOf`, those shells dug), tyre tracks over open land through the edge midpoints, all seeded by
+  the map; `decalPainter(decals, seed)` → (u, v, rgb) → rgb paints patches and craters per pixel (no light side);
+  `shadeCraters(image, bowls)` shades a crater dug in play into the painted image in place (ground.js `imageFor`, 2026-12-27);
+  `drawTracks(g, tracks, image)`; `trackLine(path)`; `hash01(c, r, salt, seed)`
 - `valueNoise(seed)` → (x, y) → [-1, 1] (noise.js), shared by the ground and the decals
 - `propsOf(h, look, seed)` → [{ model, u, v, turn, variant }] (props.js, T4): `look.per_hex` [min, max] instances of
   `look.models` (spread over the hex on a sunflower spiral out to 0.75 radius, a lone one off the middle, so no hex lattice

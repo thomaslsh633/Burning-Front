@@ -1,7 +1,8 @@
 // Flat decals (docs/terrain-asset-plan.md T3): marks painted into the ground image that break the honeycomb and dress the
 // ground without changing what a hex is. Patches: noise-edged blobs of a neighbouring ground's colour, 1–3 hexes across,
 // only where every hex they could touch is land (the theatre's `decals`, data/art/terrain.json). Craters: round bowls with
-// a raised rim at the map's crater hexes (no light direction, so they read the same at every turn). Tyre tracks: a few
+// a raised rim at the crater hexes, the map's and those shells dig in play (no light direction, so they read the same at
+// every turn; shadeCraters adds a new one to a painted image in place). Tyre tracks: a few
 // faint vehicle trails wandering over open land, through the hex edge midpoints like the roads. All seeded by the map, so
 // the same map always looks the same.
 import { neighbour } from '../../logic/hex/index.js';
@@ -16,24 +17,27 @@ export const hash01 = (c, r, salt, seed) => { let h = Math.imul(c * 374761393 + 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const CRATER_SIZES = [0.18, 0.28, 0.4];   // bowl radius in hex radii (7 m hex: about 1.1, 1.7 and 2.4 m)
 
+/** A crater hex's 1–3 bowls, sized and placed by the hex (seeded): [{ u, v, rad, rgb }]. */
+export function craterBowls({ c, r }, rgb, seed) {
+  const [x, y] = centreOf({ c, r }), n = 1 + Math.floor(hash01(c, r, 7, seed) * 3);
+  return Array.from({ length: n }, (_, i) => {
+    const size = CRATER_SIZES[Math.floor(hash01(c, r, 11 + i, seed) * 3)], a = hash01(c, r, 13 + i, seed) * 2 * Math.PI, d = (i === 0 ? 0.1 : 0.45) * hash01(c, r, 17 + i, seed);
+    return { u: x + d * Math.cos(a), v: y + d * Math.sin(a), rad: size, rgb };
+  });
+}
+
 /**
  * The decals of a compiled map: { patches: [{ u, v, rad, rgb, alpha }], craters: [{ u, v, rad, rgb }], tracks: [[[u, v], …]] }.
  * groundOf(k) → the hex's ground id (default when none); lookAt(id) → the theatre's look; landAt(k) → false on water or off the map.
- * decals: the theatre's `decals` (or none); rgb(hex colour) → [r, g, b].
+ * decals: the theatre's `decals` (or none); rgb(hex colour) → [r, g, b]; objectOf(k) → the hex object now (default: the map's).
  */
-export function decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb }) {
+export function decalsOf(m, { groundOf, lookAt, landAt, decals, seed, rgb, objectOf = k => m.hexes[k]?.object }) {
   const out = { patches: [], craters: [], tracks: [] }, keyOf = h => `${h.c},${h.r}`;
   const ring = (h, n) => { const all = [h]; for (let i = 0; i < n; i++) for (const x of [...all]) for (let d = 0; d < 6; d++) { const y = neighbour(x, d); if (!all.some(z => z.c === y.c && z.r === y.r)) all.push(y); } return all; };
   for (let r = 0; r < m.rows; r++) for (let c = 0; c < m.cols; c++) {
     const h = { c, r }, k = keyOf(h), [x, y] = centreOf(h);
-    const obj = m.hexes[k]?.object;
-    if (obj && lookAt(obj)?.class === 'decal') {   // craters: 1–3, sized and placed by the hex
-      const n = 1 + Math.floor(hash01(c, r, 7, seed) * 3);
-      for (let i = 0; i < n; i++) {
-        const size = CRATER_SIZES[Math.floor(hash01(c, r, 11 + i, seed) * 3)], a = hash01(c, r, 13 + i, seed) * 2 * Math.PI, d = (i === 0 ? 0.1 : 0.45) * hash01(c, r, 17 + i, seed);
-        out.craters.push({ u: x + d * Math.cos(a), v: y + d * Math.sin(a), rad: size, rgb: rgb(lookAt(obj).colour) });
-      }
-    }
+    const obj = objectOf(k);
+    if (obj && lookAt(obj)?.class === 'decal') out.craters.push(...craterBowls(h, rgb(lookAt(obj).colour), seed));
     if (!decals || hash01(c, r, 1, seed) >= decals.patch_density || lookAt(groundOf(k))?.class !== 'ground' || !landAt(k)) continue;
     const rad = 0.7 + 1.1 * hash01(c, r, 2, seed), reach = Math.ceil(rad + 0.6);
     if (!ring(h, reach).every(z => landAt(keyOf(z)))) continue;   // a patch never reaches water or the map's rim
@@ -106,6 +110,24 @@ export function decalPainter({ patches, craters }, seed = 1) {
     }
     return [r, g, b];
   };
+}
+
+/** Shades crater bowls into a painted ground image in place ({ canvas, k, u0, v0 }, ground.js imageFor): only the pixels
+ *  under each bowl change, so the tracks and roads drawn over the image stay around it. */
+export function shadeCraters({ canvas, k, u0, v0 }, bowls) {
+  const g = canvas.getContext('2d');
+  for (const b of bowls) {
+    const shade = decalPainter({ patches: [], craters: [b] }), reach = b.rad * 1.25;   // one bowl a pass: overlaps darken once
+    const i0 = Math.max(0, Math.floor((b.u - reach - u0) * k)), j0 = Math.max(0, Math.floor((b.v - reach - v0) * k));
+    const w = Math.min(canvas.width, Math.ceil((b.u + reach - u0) * k)) - i0, h = Math.min(canvas.height, Math.ceil((b.v + reach - v0) * k)) - j0;
+    if (w <= 0 || h <= 0) continue;
+    const img = g.getImageData(i0, j0, w, h), px = img.data;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const o = 4 * (j * w + i), [r, gg, bb] = shade(u0 + (i0 + i + 0.5) / k, v0 + (j0 + j + 0.5) / k, [px[o], px[o + 1], px[o + 2]]);
+      px[o] = r; px[o + 1] = gg; px[o + 2] = bb;
+    }
+    g.putImageData(img, i0, j0);
+  }
 }
 
 /**

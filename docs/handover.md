@@ -94,7 +94,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   built 2026-11-28. Not built: walls / wire / mines from the build menu, multi-hex footprints, towing guns.
 - **Map follow-ups:**
   - Mines in map files: laid for their side at the start since 2026-12-27 (`logic/state` createMatch).
-  - Craters from heavy shells (smoke: built 2026-11-28).
+  - Craters from heavy shells: built 2026-12-27 (`docs/craters-plan.md`; `logic/terrain` damageHex digs them, the
+    ground image shades new ones in). Smoke: built 2026-11-28.
   - Forest burning.
   - Production buildings are compiled as structures (kind `production` / `production_heavy`).
   - Mod maps (`mods/<id>/maps/` not merged yet).

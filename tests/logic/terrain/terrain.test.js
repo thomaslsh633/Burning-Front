@@ -209,6 +209,33 @@ test('CoH3 multipliers by feature kind: grenades break sandbags × 3.75 and wire
   assert.equal(r.state.map.changes.structures.h.hp, 1000 - 300, 'the AVRE petard: 100 × 3 against map buildings');
 });
 
+test('craters (SPEC §10): shells of heavy guns, SPGs and rockets dig one on bare plains, field, hardpan or wadi; none on a road, water, sand or under an object; mortars, light guns and airbursts dig none', () => {
+  const { state, data } = testMatch([], { terrain: { '3,2': { ground: 'road' }, '4,2': { ground: 'shallow_water' }, '5,2': { ground: 'desert' }, '6,2': { ground: 'hardpan' }, '7,2': { ground: 'wadi' }, '8,2': { ground: 'field' }, '2,4': { object: 'rock' } } });
+  const shell = (id, h) => terrain.damageHex(state, data, h, { amount: 100, pen: 50, weapon: weapon(id) }).state;
+  const after = (id, h) => terrain.hexAt(shell(id, h), data, h).featureId;
+  for (const id of ['25pdr_base_howitzer_uk', '105mm_howitzer_priest_us', '150mm_nebelwerfer_ger'])
+    for (const h of [H(2, 2), H(6, 2), H(7, 2), H(8, 2)]) assert.equal(after(id, h), 'crater', `${id} at ${h.c},${h.r}`);
+  for (const h of [H(3, 2), H(4, 2), H(5, 2)]) assert.equal(after('25pdr_base_howitzer_uk', h), null, `none at ${h.c},${h.r}`);
+  assert.equal(after('25pdr_base_howitzer_uk', H(2, 4)), 'rock', 'an object stays as it is');
+  for (const id of ['81mm_mortar_us', '75mm_pack_howitzer_us', '75mm_sherman_us', 'bl_5_5_airburst_howitzer_uk']) assert.equal(after(id, H(2, 2)), null, id);
+  const dug = shell('25pdr_base_howitzer_uk', H(6, 2));
+  assert.equal(terrain.hexAt(dug, data, H(6, 2)).feature.cover, 'light');
+  assert.deepEqual([mv.stepCost(state, data, H(5, 2), H(6, 2), 'vehicle'), mv.stepCost(dug, data, H(5, 2), H(6, 2), 'vehicle')], [1, 2], 'hardpan: vehicles slow down in the crater');
+  const crater = rules.objects[rules.craters.object];
+  for (const g of rules.craters.ground) for (const cls of ['infantry', 'vehicle'])
+    assert.ok(crater.cost[cls] >= rules.ground[g].cost[cls], `a crater never makes ${g} cheaper for ${cls}`);
+});
+
+test('craters: a delayed Priest barrage digs them where its shells land, at the next own turn start', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'priest_africa_uk', pos: H(1, 5), facing: 0 }, { team: 'red', sbps: 'grenadier_ger', pos: H(9, 8) }]);
+  const step = (s, cmd) => apply(s, cmd, data, createRng(1)).state, craters = s => Object.keys(s.map.changes.hexes).filter(k => s.map.changes.hexes[k].object === 'crater');
+  const ordered = step(state, { type: 'UseSkill', side: 'blue', unit: 'u1', ability: 'barrage_priest_uk', hex: H(9, 5) });
+  assert.deepEqual(craters(ordered), [], 'nothing yet: the shells are on their way');
+  const landed = step(step(ordered, { type: 'EndTurn', side: 'blue' }), { type: 'EndTurn', side: 'red' }), dug = craters(landed);
+  const reach = data.units.ability.barrage_priest_uk.spread_hex + data.balance.indirect.blind.extra_spread_hex;
+  assert.ok(dug.length >= 1 && dug.every(k => { const [c, r] = k.split(',').map(Number); return distance(H(c, r), H(9, 5)) <= reach; }), `craters around the aimed hex: ${dug}`);
+});
+
 test('compile: a point is one hex; its zone is the disk of its radius around it, cut at the map edge', () => {
   const { map, errors } = terrain.compileMap({ meta: { id: 'm', cols: 4, rows: 4 }, points: [{ id: 'v', kind: 'vp', hex: '0,1', radius: 1 }] }, rules);
   assert.deepEqual(errors, []);

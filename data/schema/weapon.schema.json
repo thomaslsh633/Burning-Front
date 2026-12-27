@@ -250,6 +250,10 @@
             "damage_ratio"
           ]
         },
+        "airburst": {
+          "const": true,
+          "description": "CoH3 projectile midair_detonation_height above 0: the shell bursts in the air, so it digs no crater (SPEC §10)."
+        },
         "reload": {
           "type": "object",
           "properties": {

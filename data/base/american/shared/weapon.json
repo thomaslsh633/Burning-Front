@@ -2446,6 +2446,7 @@
     "fow_angle": 1.25,
     "fow_distance": 1.25
    },
+   "airburst": true,
    "use": {
     "by_ability": true
    }

@@ -51,6 +51,10 @@
             "type": "boolean",
             "description": "Barrage abilities of this class land at the start of the firing side's next own turn, on an area both sides see (SPEC §10, 2026-12-18)."
           },
+          "craters": {
+            "type": "boolean",
+            "description": "Every shell of this class digs a crater on the bare hex it lands on (rules terrain.json craters; SPEC §10, 2026-12-27)."
+          },
           "no_min_range": {
             "type": "boolean",
             "description": "No minimum range at all (short-barrelled SPGs, assault tanks), whatever CoH3 says."

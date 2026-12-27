@@ -588,6 +588,11 @@ Confirmed 2026-11-25 (rewrite):
 - Vehicle criticals: a penetrating hit can roll engine damaged (move −50 %), immobilised, main gun damaged or crew shocked
   (no action next turn); chances from data.
 - Destruction: tanks crush hedges and fences; HE damages buildings into ruins (cover changes); heavy shells leave craters (light cover).
+  Craters (2026-12-27, `docs/craters-plan.md`): every shell of a cratering indirect class (`data/balance/indirect.json`
+  `craters`: heavy guns, self-propelled guns, rockets; not mortars, light guns or assault guns), normal fire and barrages
+  alike, digs a crater on the bare hex it lands on when its ground takes one (`data/rules/terrain.json` `craters.ground`:
+  plains, field, hardpan, wadi; never roads or water, nor soft sand, snow or mud, where a crater's move cost would make the
+  hex cheaper to cross). An airburst (CoH3 mid-air detonation, weapon `airburst`) digs none. A crater stays for the match.
 - Map features (2026-11-26, `docs/map-design.md` §5): garrisonable buildings have HP by size (hundreds to thousands, HP bar on
   hover / select); when one collapses, every garrisoned infantry man dies and garrisoned team weapons are destroyed. Natural
   cover (fences, hedges, walls, debris) has HP and is destructible but shows no HP bar. Defensive structures (sandbags, wire,

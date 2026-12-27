@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Craters from heavy shells (2026-12-27)
+- Every shell of a heavy gun, a self-propelled gun or a rocket launcher digs a crater on the bare hex it lands on: light
+  cover, and vehicles pay 2 to enter. Never on roads, water, soft sand, snow or mud. Mortars, light guns, assault guns
+  and airbursts dig none.
+- The painted ground shades a new crater in where it falls, so it looks like the map's own; another match on the same
+  map repaints the ground clean.
+- The importer marks the weapons CoH3 bursts in mid-air (`airburst`); 14 base weapon records gained it.
+
 ## rewrite — Mines on the map (2026-12-27)
 - Mines that a map places are laid for their side when the match starts. They work like mines engineers lay: hidden
   from the enemy, they go off under the first enemy that steps on them, and engineers can sweep them. The skirmish map's

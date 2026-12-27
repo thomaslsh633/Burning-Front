@@ -151,7 +151,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       items.push(...(linesBy.get(`${h.c},${h.r}`) ?? []).map(p => ({ q: project(p.u * size, p.v * size, lev(p.u, p.v)), draw: q => drawPiece(ctx, p, q) })));
       const id = t.featureKind === 'structure' ? m.structures[t.featureId]?.kind : t.featureKind === 'object' ? t.featureId : null;
       const look = id && ground.lookAt(state, data, id);
-      let stand = t.featureKind === 'wreck' || (!!look?.colour && !['feature', 'ground'].includes(look.class) && !(look.class === 'decal' && m.hexes[`${h.c},${h.r}`]?.object === id));   // a trench: its cut (S7); a map crater or a dune (S8): in the ground image (T3)
+      let stand = t.featureKind === 'wreck' || (!!look?.colour && !['feature', 'ground', 'decal'].includes(look.class));   // a trench: its cut (S7); a crater (the map's or a shell's) or a dune (S8): in the ground image (T3)
       if ((t.featureKind === 'structure' && built.has(t.featureId)) || (t.featureKind === 'object' && ruinOf.get(`${h.c},${h.r}`) === t.featureId)) stand = false;   // drawn as the building or its ruin
       const owner = t.featureKind === 'structure' && built.has(t.featureId) && m.structures[t.featureId].team;
       if (owner) {   // the owner's plot under the building: a soft round tint per hex, no hex outline (S5)

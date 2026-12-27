@@ -118,6 +118,7 @@
    "deflection": {
     "damage_ratio": 0
    },
+   "airburst": true,
    "reload": {
     "turns": 1
    },

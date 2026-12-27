@@ -96,6 +96,7 @@ Status codes used in the label tables:
 | `suppression` | {amount, nearby_mult, nearby_radius_m} | `suppression.amount`, `nearby_suppression_*` | K | status (morale FSM) |
 | `aoe` | {damage Band3, distance_m Band3, suppression Band3, max_members, friendly_fire} | `area_effect.*`, `damage_max_members_per_squad` | K | combat |
 | `scatter` | {angle_deg, distance_ratio, distance_max_m} | `scatter.*` (indirect / explosive only) | K | combat |
+| `airburst` | true | `projectile.midair_detonation_height` > 0 (the shell bursts in the air; absent otherwise, 2026-12-27) | K | terrain (no crater) |
 | `arc_deg` | number | `tracking.normal.max_left/right` | C | crew, combat |
 | `emplace` | {required, setup_turns, teardown_turns} | `behaviour.non_moving_setup`; turns per decision D | K + O | crew (stance FSM) |
 | `moving` | {can_fire, accuracy} | `moving.can_fire_while_moving`, `moving.accuracy_multiplier` | K | turn, combat |

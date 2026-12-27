@@ -496,6 +496,16 @@
       "type": "array",
       "items": { "type": "string", "vocab": "damage_type" }
     },
+    "craters": {
+      "type": "object",
+      "description": "Shell craters (SPEC §10): the hex object a cratering shell leaves on a bare hex, and the grounds that take one.",
+      "properties": {
+        "object": { "type": "string" },
+        "ground": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false,
+      "required": ["object", "ground"]
+    },
     "wreck_clearing": {
       "type": "object",
       "properties": {

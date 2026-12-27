@@ -3367,6 +3367,7 @@
    "deflection": {
     "damage_ratio": 0
    },
+   "airburst": true,
    "emplace": {
     "required": true,
     "setup_turns": 1,
@@ -5759,6 +5760,7 @@
     "fow_angle": 1.25,
     "fow_distance": 1.25
    },
+   "airburst": true,
    "use": {
     "by_ability": true
    }

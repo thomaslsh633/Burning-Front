@@ -431,6 +431,7 @@
    "deflection": {
     "damage_ratio": 0
    },
+   "airburst": true,
    "emplace": {
     "required": true,
     "setup_turns": 1,
@@ -722,6 +723,7 @@
    "deflection": {
     "damage_ratio": 0
    },
+   "airburst": true,
    "emplace": {
     "required": true,
     "setup_turns": 1,

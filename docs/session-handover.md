@@ -78,6 +78,9 @@ vehicles) and paused mission making and balance: start those only when they ask.
    25-pdr pits fire.
    **Weapons against sandbags, wire and buildings**: done 2026-12-27 (`docs/feature-damage-plan.md`): CoH3's
    multipliers for each kind of feature scale map damage.
+   **Mines on the map**: done 2026-12-27: the mines a map places are laid for their side at the start.
+   **Craters from heavy shells**: done 2026-12-27 (`docs/craters-plan.md`): heavy guns, SPGs and rockets dig craters on
+   bare plains, field, hardpan and wadi; airbursts dig none.
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**

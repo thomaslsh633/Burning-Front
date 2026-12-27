@@ -9,7 +9,7 @@ import { neighbour, fromKey } from '../../logic/hex/index.js';
 import { mapOf, hexAt } from '../../logic/terrain/index.js';
 import { featureNetworks, drawFeatures } from './features.js';
 import { trenchLines, trenchLips } from './trenches.js';
-import { decalsOf, decalPainter, drawTracks, hash01 } from './decals.js';
+import { decalsOf, decalPainter, drawTracks, hash01, craterBowls, shadeCraters } from './decals.js';
 import { valueNoise } from './noise.js';
 import { propsOf } from './props.js';
 import { linePieces } from './lines.js';
@@ -192,15 +192,23 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
       return surface.field;
     },
     imageFor(state, data) {
-      const m = mapOf(state, data);
-      if (cache?.m === m) return cache.image;
+      const m = mapOf(state, data), changed = state.map.changes.hexes;
+      if (cache?.m === m && cache.changed === changed) return cache.image;
+      const lookIn = id => lookOf(art, theatreOf(m), id), seed = seedOf(m);
+      const objectOf = k => (changed[k] && 'object' in changed[k] ? changed[k].object : m.hexes[k]?.object);
+      const dug = Object.keys(changed).filter(k => objectOf(k) !== m.hexes[k]?.object && lookIn(objectOf(k))?.class === 'decal');   // shells' craters
+      if (cache?.m === m && cache.dug.every(k => dug.includes(k))) {   // new craters only: shade their bowls into the image
+        shadeCraters(cache.image, dug.filter(k => !cache.dug.includes(k)).flatMap(k => craterBowls(fromKey(k), hexRgb(lookIn(objectOf(k)).colour), seed)));
+        cache = { ...cache, changed, dug };
+        return cache.image;
+      }   // else a new map, or a crater gone (another match on this map): paint it all
       const rules = data.rules.terrain, rgb = {};
       const hexAt = (c, r) => (rgb[`${c},${r}`] ??= paintOf(m, rules, { c, r }));
       const tones = Object.fromEntries(Object.entries(art.theatres[theatreOf(m)].tones).map(([k, v]) => [k, hexRgb(v)]));
-      const seed = seedOf(m), field = groundField({ cols: m.cols, rows: m.rows, hexAt, tones, seed });
-      const lookIn = id => lookOf(art, theatreOf(m), id), groundOf = key => m.hexes[key]?.ground ?? rules.default_ground;
+      const field = groundField({ cols: m.cols, rows: m.rows, hexAt, tones, seed });
+      const groundOf = key => m.hexes[key]?.ground ?? rules.default_ground;
       const landAt = key => { const [c, r] = key.split(',').map(Number); return c >= 0 && r >= 0 && c < m.cols && r < m.rows && rules.ground[groundOf(key)]?.cover !== 'water'; };
-      const decals = decalsOf(m, { groundOf, lookAt: lookIn, landAt, decals: art.theatres[theatreOf(m)].decals, seed, rgb: hexRgb }), paint = decalPainter(decals, seed);
+      const decals = decalsOf(m, { groundOf, lookAt: lookIn, landAt, decals: art.theatres[theatreOf(m)].decals, seed, rgb: hexRgb, objectOf }), paint = decalPainter(decals, seed);
       const u0 = -2, v0 = -2, wr = ROOT3 * (m.cols + 0.5) + 4, hr = 1.5 * (m.rows - 1) + 6;
       const k = pxPerRadius ?? Math.max(12, Math.min(32, Math.floor(Math.sqrt(MAX_PX / (wr * hr)))));   // v214: 30–60 px per radius
       const W = Math.ceil(wr * k), H = Math.ceil(hr * k);
@@ -212,7 +220,7 @@ export function createGround(art, makeCanvas, { pxPerRadius } = {}) {
       g.putImageData(img, 0, 0);
       drawTracks(g, decals.tracks, { k, u0, v0 });
       drawFeatures(g, featureNetworks(m, rules, lookIn), { k, u0, v0, soil: tones.soil, makeCanvas }, hexRgb);
-      cache = { m, image: { canvas, k, u0, v0 } };
+      cache = { m, changed, dug, image: { canvas, k, u0, v0 } };
       return cache.image;
     },
   };

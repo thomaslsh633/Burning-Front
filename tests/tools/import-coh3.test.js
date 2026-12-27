@@ -31,6 +31,13 @@ test('roster.armed_slot: the Hardpoint comes armed with the quad 20 mm from the 
   assert.deepEqual(e.weapons.map(w => w.weapon), ['20mm_flakvierling_fortification_ak']);
 });
 
+test('airburst: a shell CoH3 detonates in mid-air is marked (it digs no crater); a ground burst is not', () => {
+  const { files } = importFaction('british', ['howitzer_bl_5_5_africa_uk']);
+  const w = Object.assign({}, ...Object.values(files.weapon));
+  assert.equal(w.bl_5_5_airburst_howitzer_uk.airburst, true);
+  assert.equal(w.bl_5_5_howitzer_uk.airburst, undefined);
+});
+
 test('indirect accuracy = chance to land on the hex from the scatter ellipse', () => {
   const m = find('weapon', '81mm_mortar_us').attack.accuracy;
   assert.ok(m.near > 0 && m.near <= 1 && m.far <= m.near);

@@ -7710,6 +7710,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }
@@ -7872,6 +7873,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }
@@ -21914,6 +21916,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -22503,6 +22506,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -22794,6 +22798,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -23239,6 +23244,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -23530,6 +23536,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -23811,6 +23818,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "moving": {
        "can_fire": false,
        "accuracy": 0.5
@@ -26881,6 +26889,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }
@@ -46115,6 +46124,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "reload": {
        "turns": 1
       },
@@ -47723,6 +47733,7 @@
       "deflection": {
        "damage_ratio": 0
       },
+      "airburst": true,
       "emplace": {
        "required": true,
        "setup_turns": 1,
@@ -49208,6 +49219,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }
@@ -73023,6 +73035,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }
@@ -73104,6 +73117,7 @@
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
+      "airburst": true,
       "use": {
        "by_ability": true
       }

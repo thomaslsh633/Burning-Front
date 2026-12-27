@@ -101,6 +101,7 @@ export function convertWeapon(bag, { id, category, ref, cfg, vocab, profiles, fl
   if ((bag.suppression?.amount ?? 0) > 0) rec.suppression = { amount: bag.suppression.amount, nearby_mult: bag.suppression.nearby_suppression_multiplier ?? 0,
     nearby_radius_m: bag.suppression.nearby_suppression_radius ?? 0, ...(fr.suppression_scale && fr.suppression_scale !== 1 ? { scale: fr.suppression_scale } : {}) };
   if (isTrue(bag.deflection?.has_deflection_damage)) rec.deflection = { damage_ratio: bag.deflection.deflection_damage_multiplier };
+  if ((bag.projectile?.midair_detonation_height ?? 0) > 0) rec.airburst = true;   // bursts in the air: digs no crater (SPEC §10)
   if (fr.reload_turns > 0) rec.reload = { turns: fr.reload_turns };
   if (isTrue(bag.behaviour?.non_moving_setup)) rec.emplace = { required: true, ...scale.emplace, faces_target: isTrue(bag.behaviour?.non_moving_setup_requires_facing) };
   if (bag.moving) rec.moving = { can_fire: isTrue(bag.moving.can_fire_while_moving), accuracy: bag.moving.accuracy_multiplier ?? 1 };

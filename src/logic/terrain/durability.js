@@ -1,5 +1,6 @@
 // Map features take damage and break (docs/map-design.md §5, SPEC §10): garrisonable buildings collapse, natural cover and
-// defensive structures are destroyed (some leave a weaker feature), vehicles crush crushable lines, wrecks are placed.
+// defensive structures are destroyed (some leave a weaker feature), vehicles crush crushable lines, wrecks are placed,
+// heavy shells dig craters on bare ground.
 // Writes only GameState.map.changes.
 import { key } from '../hex/index.js';
 import { ev } from '../events/index.js';
@@ -83,7 +84,16 @@ export function damageStructure(state, data, id, hit) {
   return { state: next, events: [ev('StructureCollapsed', { feature: id, kind: s.kind, garrison })], collapsed: true, garrison };
 }
 
-/** Damage whatever stands on a hex: a building, else a wreck, else a hex object with HP. */
+/** A shell of a cratering class (balance indirect classes' `craters`) leaves a crater on the bare hex it lands on, when the
+ *  hex's ground takes one (rules.terrain.craters.ground: never roads or water, nor ground a crater would make cheaper).
+ *  An airburst (CoH3 mid-air detonation) digs none. */
+function digCrater(state, data, k, hit) {
+  const rule = data.rules.terrain.craters, base = mapOf(state, data).hexes[k] || {};
+  if (!data.balance.indirect.classes[hit.weapon?.indirect?.class]?.craters || hit.weapon.airburst || base.oob || !rule.ground.includes(base.ground ?? data.rules.terrain.default_ground)) return { state, events: [] };
+  return { state: withChanges(state, c => ({ ...c, hexes: { ...c.hexes, [k]: { ...(c.hexes[k] || {}), object: rule.object } } })), events: [] };
+}
+
+/** Damage whatever stands on a hex: a building, else a wreck, else a hex object with HP; a bare hex may take a crater. */
 export function damageHex(state, data, h, hit) {
   const s = structureAt(state, data, h);
   if (s) return damageStructure(state, data, s.id, hit);
@@ -97,7 +107,8 @@ export function damageHex(state, data, h, hit) {
     return { state: next, events: [ev(hp > 0 ? 'FeatureDamaged' : 'FeatureDestroyed', { feature: `wreck:${k}`, kind: ch.wreck.kind, hp })] };
   }
   const objId = 'object' in ch ? ch.object : mapOf(state, data).hexes[k]?.object;
-  const def = objId ? rules.objects[objId] : null;
+  if (!objId) return digCrater(state, data, k, hit);
+  const def = rules.objects[objId];
   if (!def?.hp || !canDamage(data, def, hit.weapon)) return { state, events: [] };
   const full = featureHp(state, data, def, ch.team ?? null);   // a placed object takes its side's entity
   const hp = Math.max(0, Math.round((ch.hp ?? full.hp) - effective(data, hit, full.armor, def)));

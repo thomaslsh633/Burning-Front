@@ -1,5 +1,5 @@
 {
-  "about": "Terrain and map features: movement, cover, sight and durability (docs/map-design.md). A hex has one ground and at most one hex object; lines (walls, hedges, fences, sandbags, wire) are polylines compiled to hex edges; structures are buildings with a footprint, by class: hq, tier (production: T1\u2013T2, production_heavy: T3), neutral (houses, church), bridge (2026-12-11, user, after 1944 Burning Bridges: a deck over water that units cross like open ground; only explosives harm it; when it collapses its hexes are the water below and everyone on it is lost; an engineer of either side rebuilds it like a destroyed HQ, design values); no doctrine buildings. Every building can be destroyed. Tier and HQ armour is CoH3's 35; their HP keeps CoH3's ratio 1500 : 2000 : 3000 scaled so a Sherman 75 mm needs at least 8 hits for a tier 1\u20132 building (T1\u2013T2 1000 HP = 8, T3 1375 = 11, HQ 2000 = 16); neutral buildings use the same scale (small house 625 = 5 hits, house 1000 = 8, large house 1375 = 11, church 2000 = 16) and armour 35; damage types in armor_ignored_by (explosive) hit every feature at full damage, other damage scales by penetration \u00f7 armour; HQ rebuild cost is CoH3's HQ price; tier buildings rebuild for 200 MP / 20 fuel in 2 turns (T3: 300 / 60, 3 turns; recommended 2026-11-28); wrecks are placed when vehicles and emplacements die; units of a wreck_clearing role clear one by spending their action on clear_turns turns (design values). cost: move points to enter (per move class), cross: extra points to cross an edge; null = impassable. sight: none | partial | block. height 0\u20133. New grounds hardpan, wadi, mud, marsh and objects scree, olive_grove, vineyard (2026-12-18, user): design values. Movement and sight values from v214; durability values are Burning Front design values except defensive features, which take HP and armour from the faction's CoH3 entity (faction_ebps; neutral = placed by the map).",
+  "about": "Terrain and map features: movement, cover, sight and durability (docs/map-design.md). A hex has one ground and at most one hex object; lines (walls, hedges, fences, sandbags, wire) are polylines compiled to hex edges; structures are buildings with a footprint, by class: hq, tier (production: T1\u2013T2, production_heavy: T3), neutral (houses, church), bridge (2026-12-11, user, after 1944 Burning Bridges: a deck over water that units cross like open ground; only explosives harm it; when it collapses its hexes are the water below and everyone on it is lost; an engineer of either side rebuilds it like a destroyed HQ, design values); no doctrine buildings. Every building can be destroyed. Tier and HQ armour is CoH3's 35; their HP keeps CoH3's ratio 1500 : 2000 : 3000 scaled so a Sherman 75 mm needs at least 8 hits for a tier 1\u20132 building (T1\u2013T2 1000 HP = 8, T3 1375 = 11, HQ 2000 = 16); neutral buildings use the same scale (small house 625 = 5 hits, house 1000 = 8, large house 1375 = 11, church 2000 = 16) and armour 35; damage types in armor_ignored_by (explosive) hit every feature at full damage, other damage scales by penetration \u00f7 armour; HQ rebuild cost is CoH3's HQ price; tier buildings rebuild for 200 MP / 20 fuel in 2 turns (T3: 300 / 60, 3 turns; recommended 2026-11-28); wrecks are placed when vehicles and emplacements die; units of a wreck_clearing role clear one by spending their action on clear_turns turns (design values). cost: move points to enter (per move class), cross: extra points to cross an edge; null = impassable. sight: none | partial | block. height 0\u20133. New grounds hardpan, wadi, mud, marsh and objects scree, olive_grove, vineyard (2026-12-18, user): design values. Movement and sight values from v214; durability values are Burning Front design values except defensive features, which take HP and armour from the faction's CoH3 entity (faction_ebps; neutral = placed by the map). craters (2026-12-27, SPEC \u00a710): a shell of a cratering indirect class (balance indirect.json `craters`) leaves the `object` on the bare hex it lands on when the hex's ground is listed; never roads or water, nor soft sand, snow or mud, where a crater's move cost would make the hex cheaper to cross.",
   "pass_classes": {
     "infantry": "infantry",
     "vaulting_infantry": "infantry",
@@ -584,5 +584,14 @@
   },
   "armor_ignored_by": [
     "explosive"
-  ]
+  ],
+  "craters": {
+    "object": "crater",
+    "ground": [
+      "plains",
+      "field",
+      "hardpan",
+      "wadi"
+    ]
+  }
 }
