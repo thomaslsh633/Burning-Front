@@ -47,6 +47,10 @@ after sheet and the user's approval.
 5. **C, turrets (2):** the Pantherturm, and the Tourelle once its basis is known.
 6. **E, small works (5).**
 
+References for batches 3–6, for the user's review: `docs/structure-references.md` (2026-12-27). It recommends the
+Tobruk family for the German bunkers (the only dimensioned type that fits one hex), names the Tourelle (the French
+Tourelle de 75 mm R modèle 1905) and lists the published data of each gun, turret and small work.
+
 ## 4. Code
 
 - `data/art/models.json` `emplacements`: gun entries stay `{ model, crew }`; a new form `{ structure, variant }` names a
@@ -60,7 +64,8 @@ after sheet and the user's approval.
 
 1. Start with batches 1 and 2 (no references needed)?
 2. B1 sandbag nests now, or wait for B2 stone sangars?
-3. Which German field bunker type to draw (one shape, with variants, for all 8)?
-4. What the Tourelle is (which turret, on what base)?
+3. Which German field bunker type to draw (one shape, with variants, for all 8)? Candidates:
+   `docs/structure-references.md`.
+4. What the Tourelle is (which turret, on what base)? Found: `docs/structure-references.md`, batch 5.
 5. References for the QF 25-pdr and the BL 5.5-inch: user-supplied, or published scale drawings and data found for the
-   user's review?
+   user's review? Data found, no free scale drawing: `docs/structure-references.md`, batch 4.

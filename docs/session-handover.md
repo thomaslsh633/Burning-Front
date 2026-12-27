@@ -75,7 +75,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
    Pantherturm and Tourelle, tunnels, the 25-pounder and BL 5.5-inch howitzer pits, the dead drop, the 20 mm point
    fortification; batches 1–2 done): an `emplacements` entry in `data/art/models.json` once a model exists; the howitzers need team weapon
    models first. Code-built from published data, references reviewed by the user first. Plan, groups and batches:
-   `docs/structure-model-plan.md` (draft 2026-12-26, for the user's review).
+   `docs/structure-model-plan.md` (draft 2026-12-26, for the user's review). References for batches 3–6, for the user
+   to tick before any model is built: `docs/structure-references.md` (2026-12-27).
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**
@@ -202,6 +203,7 @@ between the feet (soldiers).
 | Architecture; unit state | `docs/ARCHITECTURE.md`; `docs/unit-state.md` |
 | Infantry art plan | `docs/infantry-art-plan.md` |
 | Vehicle plan; references | `docs/vehicle-model-plan.md`; `docs/vehicle-references.md` |
+| Structure plan; references | `docs/structure-model-plan.md`; `docs/structure-references.md` |
 | Art direction; character plan | `docs/art-direction.md`; `docs/character-plan.md` |
 | Project handover | `docs/handover.md` |
 | Dev log, changelog | `docs/dev-log.md`, `CHANGELOG.md` |
