@@ -76,8 +76,8 @@ D2 readiness fixes 1–7:
 
 The open work, in order, is in `docs/session-handover.md` §4. In short: every unit structure has its model (2026-12-27,
 `docs/structure-model-plan.md`); next "no part in the air" on the older models, then (paused by the user) the review of 1-1-2 and Campaign 1 missions from 1-2-1 on, Campaign 2, balance (D6)
-and more 3D model work; the phone alpha check needs a real phone. `logic/build` construction from the build menu (walls,
-wire, mines) is still not built (§5).
+and more 3D model work; the phone alpha check needs a real phone. Next gameplay item proposed: forest fire
+(`docs/forest-fire-plan.md`).
 
 ## 5. Open issues and follow-ups
 
@@ -91,12 +91,13 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Research** (2026-11-28): built (`data/rules/research.json`, regenerate with `node tools/coh3/research.js` after `npm run build:data`).
 - **Doctrines** (2026-11-28): built (`data/rules/doctrines.json`, regenerate with `node tools/coh3/doctrines.js` after `tools/coh3/production.js`). Production buildings are rebuilt by engineers (2026-11-28).
 - **Garrisons and transports** (`logic/transport`), fortified positions (`logic/build` Build), paradrop (production):
-  built 2026-11-28. Not built: walls / wire / mines from the build menu, multi-hex footprints, towing guns.
+  built 2026-11-28. Sandbags, wire, tank traps and mines from the engineers' build menu: built 2026-12-11 (Fortify,
+  `logic/build`). Not built: multi-hex footprints, towing guns.
 - **Map follow-ups:**
   - Mines in map files: laid for their side at the start since 2026-12-27 (`logic/state` createMatch).
   - Craters from heavy shells: built 2026-12-27 (`docs/craters-plan.md`; `logic/terrain` damageHex digs them, the
     ground image shades new ones in). Smoke: built 2026-11-28.
-  - Forest burning.
+  - Forest burning: proposed 2026-12-27 (`docs/forest-fire-plan.md`), waiting for approval.
   - Production buildings are compiled as structures (kind `production` / `production_heavy`).
   - Mod maps (`mods/<id>/maps/` not merged yet).
   - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1
@@ -121,7 +122,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Barrages / blind fire / counter-battery:** built (blind fire and counter-battery 2026-12-11, delayed barrages
   2026-12-18, SPEC §5; the AI discounts a delayed barrage at a target that can walk away, `ai.json` `attack.delayed_factor`).
   Forward-observer calls are not built.
-- **Veterancy `hp_add`:** in the data but not applied (there is no max-HP field on members yet).
+- **Veterancy `hp_add`:** applied: a member's max HP adds its rank's `hp_add` (`logic/status` maxHp) and a rank-up
+  raises current HP by the same (`logic/combat` raiseRankHp).
 - **Ownership:** `timers.smoke` and `marks` have no owner yet (`src/logic/state/ownership.js`).
 - **Crews without guns (D2-7):** a crew whose towed gun is destroyed or abandoned stays a `team_weapon` unit of the same
   blueprint with only crew members; it fires its own small arms, cannot emplace and may recrew. A separate infantry
@@ -151,8 +153,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Decided 2026-11-28 (my values):** defences show an HP bar on select; fire does not damage wrecks; neutral buildings
   625 / 1000 / 1375 / 2000 HP, armour 35; explosives ignore armour on map features; Crusader III 45 munitions; M29 Weasel
   in the US Tier 2 building.
-- **Presentation not built:** HP bars, cover tint near the selected unit, XCOM-style shield icons in move previews,
-  three-tone line strokes.
+- **Presentation not built:** cover tint near the selected unit, XCOM-style shield icons in move previews,
+  three-tone line strokes. (The unit banner has its HP bar, `render/banner.js`.)
 
 ## 6. Precautions (rules that bite)
 
