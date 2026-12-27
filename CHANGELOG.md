@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Base defences as MG nests (2026-12-26)
+- The British and Afrikakorps base defences and the Afrikakorps HMG nest are drawn as their machine gun in a sandbagged
+  nest with two gunners (a Vickers, an MG 34), like the US base defence, instead of discs: 21 of the 42 structures now
+  have a look (structure batch 1, `docs/structure-model-plan.md`). Look only: rules unchanged.
+
 ## rewrite — The 88 in its pit (2026-12-26)
 - A set-up gun stands in the middle of its gun pit: each form is drawn by its own middle (set up: the middle of what its
   pit holds, its low parts and crew; packed: its whole footprint). The 88 stands on the centre of its cross instead of

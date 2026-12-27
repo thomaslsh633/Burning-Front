@@ -71,7 +71,7 @@ Ask the user which to take before starting; none is in progress. The user stoppe
 vehicles) and paused mission making and balance: start those only when they ask.
 
 **Ready for a cloud session**
-1. **Models for the structures still drawn as discs** (25 of 42 unit structures: bunkers, base defences, the
+1. **Models for the structures still drawn as discs** (21 of 42 unit structures: bunkers and the German base defence, the
    Pantherturm and Tourelle, tunnels, the 25-pounder, BL 5.5-inch and Obice howitzer pits, the dead drop, the 20 mm point
    fortification): an `emplacements` entry in `data/art/models.json` once a model exists; the howitzers need team weapon
    models first. Code-built from published data, references reviewed by the user first. Plan, groups and batches:

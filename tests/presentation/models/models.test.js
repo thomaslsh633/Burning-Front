@@ -165,6 +165,11 @@ test('emplacements (S7 batch 3): each names a unit structure; a gun emplacement 
     assert.ok(data.units.ebps[e.crew], `${sq}: ${e.crew} is a unit data entity`);
     assert.ok(soldierFor(art.infantry, 'german', e.crew)?.kit, `${sq}: ${e.crew} dresses as a soldier`);
   }
+  const mg = sq => data.units.sbps[sq].members.flatMap(m => (data.units.ebps[m.entity].weapons ?? []).map(w => w.weapon ?? w.id ?? w)).join();
+  for (const [sq, model] of [['base_defense_uk', 'vickers'], ['base_defense_africa_uk', 'vickers'], ['base_defense_ak', 'mg34'], ['hmg_bunker_ak', 'mg34']]) {
+    assert.equal(art.emplacements[sq]?.model, model, `${sq}: an MG nest (structure batch 1)`);
+    assert.ok(new RegExp(model === 'vickers' ? 'vickers' : 'mg34').test(mg(sq)), `${sq}: the gun it fires (${mg(sq)})`);
+  }
 });
 
 test('emplacements: always set up in a pit, the gun\'s working slots manned; a fighting position a pit alone; a bunker stays a token', () => {
