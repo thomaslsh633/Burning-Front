@@ -117,7 +117,7 @@ rules match what is drawn: the line is always between the two hex centres it sep
 | --- | --- | --- | --- |
 | `ground` | what a hex is made of (move cost, water) | rows of one-letter codes with a legend | no |
 | `elevation` | height steps (ridges block sight) | rows of digits | no |
-| `cover` | area cover on a hex: bush, forest (3 densities), crater, rubble, trench, rock | rows of codes with a legend (`.` = none) | yes (craters appear; forest burns later) |
+| `cover` | area cover on a hex: bush, forest (3 densities), crater, rubble, trench, rock | rows of codes with a legend (`.` = none) | yes (craters appear; forests never burn: excluded 2026-12-27) |
 | `lines` | walls, hedges, fences, sandbags, wire as polylines (§2 B) | `[{ id, kind, points: [[x, y], …] }]` in hex-space coordinates | yes (segments destroyed) |
 | `structures` | placed things with identity: houses, church, HQ, bunker, bridge | `[{ id, kind, hexes: ["c,r", …], team?, garrison?, hp? }]` | yes (HP, ruins, owner) |
 | `points` | victory, fuel and munition points; their zones and sectors | `[{ id, kind, hex, radius, sector }]` | yes (owner, progress) |

@@ -76,8 +76,7 @@ D2 readiness fixes 1–7:
 
 The open work, in order, is in `docs/session-handover.md` §4. In short: every unit structure has its model (2026-12-27,
 `docs/structure-model-plan.md`); next "no part in the air" on the older models, then (paused by the user) the review of 1-1-2 and Campaign 1 missions from 1-2-1 on, Campaign 2, balance (D6)
-and more 3D model work; the phone alpha check needs a real phone. Next gameplay item proposed: forest fire
-(`docs/forest-fire-plan.md`).
+and more 3D model work; the phone alpha check needs a real phone. The whole remaining roadmap: `docs/roadmap.md`.
 
 ## 5. Open issues and follow-ups
 
@@ -97,7 +96,7 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   - Mines in map files: laid for their side at the start since 2026-12-27 (`logic/state` createMatch).
   - Craters from heavy shells: built 2026-12-27 (`docs/craters-plan.md`; `logic/terrain` damageHex digs them, the
     ground image shades new ones in). Smoke: built 2026-11-28.
-  - Forest burning: proposed 2026-12-27 (`docs/forest-fire-plan.md`), waiting for approval.
+  - Forest burning: excluded by the user (2026-12-27).
   - Production buildings are compiled as structures (kind `production` / `production_heavy`).
   - Mod maps (`mods/<id>/maps/` not merged yet).
   - Terrain art (2026-12-18): plan `docs/terrain-asset-plan.md` (approved; T0–T8 done by 2026-12-20). Campaign 1

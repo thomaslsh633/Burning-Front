@@ -105,7 +105,7 @@ code"): `src/presentation/terrain/` (ground painter, features, decals, placement
 | Building (S) | intact → damaged (holes, scorched, ≤ 50 % HP) → ruins (rubble footprint) | structure HP (`logic/terrain` durability) |
 | Bridge (S) | intact → damaged → collapsed (span in the water, abutments stand) | bridge HP; rebuilt bridges go back to intact |
 | Line (L) | intact → broken (gaps, toppled sandbags, cut wire) → gone | line segment HP |
-| Tree cluster (P) | standing → burnt (black trunks) → stumps | later: forest burning (handover open issue) |
+| Tree cluster (P) | standing → burnt (black trunks) → stumps | not planned: forest burning excluded (user, 2026-12-27) |
 | Field (D) | green / ripe → burnt stubble | later, with fire |
 | Vehicle / gun | the model's wreck pose (blackened, turret off) | lifecycle wreck |
 | Ground | craters added as D decals where heavy shells land (later: craters, handover open issue) | terrain changes overlay |

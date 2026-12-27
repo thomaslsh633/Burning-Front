@@ -67,7 +67,8 @@ So **local-only (leave for a session on the user's computer):** anything that ne
 
 ## 4. Open work
 
-Ask the user which to take before starting; none is in progress. The user stopped 3D model design (headgear, kit, new
+Ask the user which to take before starting; none is in progress. The whole remaining roadmap, by stage: `docs/roadmap.md`.
+Excluded by the user: forest fire (2026-12-27). The user stopped 3D model design (headgear, kit, new
 vehicles) and paused mission making and balance: start those only when they ask.
 
 **Ready for a cloud session**
@@ -87,8 +88,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
 3. **Campaign 1 missions:** the user's review of 1-1-2 (saved as built; check its line points), then 1-2-1 … 1-6-3
    (`docs/game-plan.ko.md` §4 mission table); then
    **Campaign 2** (Italy, D9).
-4. **Balance (D6):** the US lead (84 % in `docs/balance-log.md`), a scatter-weapon accuracy model, the legacy maps'
-   symmetry, per-squad overrides (`docs/ui-ux-plan.md` §13).
+4. **Balance (D6):** its checks were closed 2026-12-10 (`docs/balance-log.md`). Open: the Wehrmacht at 24 % in the last
+   AI-vs-AI run (2026-12-08), three-VP maps, per-squad tuning (`docs/roadmap.md` §3).
 5. **3D models:** more headgear and kit; the three stand-ins (§1).
 
 **Low**
