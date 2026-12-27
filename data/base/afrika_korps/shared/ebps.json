@@ -4,6 +4,7 @@
    "coh3_ref": "ebps/races/afrika_korps/buildings/defensive/sandbag_wall_ak",
    "tags": [
     "building",
+    "sandbag",
     "cover_object"
    ],
    "hp": 300,
@@ -35,6 +36,7 @@
   "barbed_wire_fence_ak": {
    "coh3_ref": "ebps/races/afrika_korps/buildings/defensive/barbed_wire_fence_ak",
    "tags": [
+    "barbed_wire",
     "building"
    ],
    "hp": 150,

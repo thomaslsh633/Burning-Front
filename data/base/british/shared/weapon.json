@@ -2814,8 +2814,17 @@
      "damage": 0.75,
      "penetration": 2
     },
+    "ambient_building": {
+     "damage": 0.6
+    },
     "vehicle": {
      "damage": 0.5
+    },
+    "barbed_wire": {
+     "penetration": 2.5
+    },
+    "sandbag": {
+     "penetration": 3
     },
     "team_weapon": {
      "penetration": 3
@@ -3095,8 +3104,17 @@
      "damage": 0.75,
      "penetration": 2
     },
+    "ambient_building": {
+     "damage": 0.6
+    },
     "vehicle": {
      "damage": 0.5
+    },
+    "barbed_wire": {
+     "penetration": 2.5
+    },
+    "sandbag": {
+     "penetration": 3
     },
     "team_weapon": {
      "penetration": 3
@@ -3234,8 +3252,17 @@
      "damage": 0.75,
      "penetration": 5
     },
+    "ambient_building": {
+     "damage": 0.6
+    },
     "vehicle": {
      "damage": 0.5
+    },
+    "barbed_wire": {
+     "penetration": 2.5
+    },
+    "sandbag": {
+     "penetration": 3
     },
     "team_weapon": {
      "penetration": 3
@@ -5267,6 +5294,10 @@
     "building": {
      "damage": 2,
      "penetration": 2
+    },
+    "ambient_building": {
+     "damage": 3,
+     "penetration": 3
     }
    },
    "traits": [
@@ -6026,6 +6057,12 @@
     "far": 25
    },
    "vs_target": {
+    "sandbag": {
+     "damage": 3.75
+    },
+    "barbed_wire": {
+     "damage": 2.5
+    },
     "vehicle": {
      "damage": 0.75
     }

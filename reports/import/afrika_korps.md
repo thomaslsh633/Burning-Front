@@ -107,7 +107,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | leig_75mm_ak | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | leig_75mm_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | crew_mortar_ak | entity · infantry | — |
 | mortar_team_ak | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
 | mortar_team_ak | veterancy | veterancy record not found: custom_property_container/veterancy/german/team_weapon/mortar_81mm_ger/mortar_81mm_veterancy_3_ger |
@@ -150,7 +150,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 81mm_mortar_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | vampire_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_halftrack_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| 81mm_mortar_halftrack_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | halftrack_250_mortar_ak | entity · vehicles | — |
 | halftrack_250_mortar_ak | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_mortar_ak | veterancy | — |
@@ -311,33 +311,33 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | truck_2_5_medical_ak | veterancy | — |
 | elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | grenade_smoke_panzergrenadier_ak | ability | — |
-| grenade_assault_assault_grenadier_ak | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_assault_assault_grenadier_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | assault_grenades_assault_grenadier_ak | ability | — |
-| grenade_oto_m35_bersaglieri_ak | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_oto_m35_bersaglieri_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_bersaglieri_ak | ability | requirement required_any_in_list not modelled (treated as met) |
 | passaglia_at_explosive_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | italian_airborne_passaglia_at_explosive_ak | ability | requirement required_player_upgrade not modelled (treated as met); requirement required_in_state not modelled (treated as met) |
-| grenade_red_devil_folgore_ak | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_red_devil_folgore_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_red_devil_folgore_ak | ability | — |
 | grenade_smoke_guastatori_ak | ability | — |
-| grenade_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_m24_stick_kriegsmarine_ak | ability | requirement required_any_in_list not modelled (treated as met) |
 | grenade_assault_kriegsmarine_ak | ability | requirement required_squad_resources not modelled (treated as met) |
-| rifle_grenade_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| rifle_grenade_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | rifle_grenade_kriegsmarine_ak | ability | requirement required_squad_resources not modelled (treated as met) |
 | grenade_white_phosphorus_stormtrooper_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_red_phosphorus_kriegsmarine_ak | ability | requirement required_squad_resources not modelled (treated as met) |
-| incendiary_grenade_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| incendiary_grenade_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_incendiary_kriegsmarine_ak | ability | requirement required_squad_resources not modelled (treated as met) |
 | anti_tank_grenade_panzergrenadier_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | anti_tank_grenade_panzergrenadier_ak | ability | requirement required_any_in_list not modelled (treated as met) |
-| grenade_panzergrenadier_ak | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_panzergrenadier_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_panzergrenadier_ak | ability | requirement required_any_in_list not modelled (treated as met); requirement required_squad_upgrade not modelled (treated as met) |
-| rifle_grenade_jaeger_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| rifle_grenade_jaeger_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_rifle_panzergrenadier_ak | ability | — |
 | anti_tank_grenade_panzerjager_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | assault_anti_tank_grenades_assault_panzerjager_ak | ability | requirement required_player_upgrade not modelled (treated as met) |
-| grenade_stun_panzerpioneer_ak | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_stun_panzerpioneer_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_stun_panzerpioneer_ak | ability | — |
 | grenade_smoke_panzerpioneer_elite_forces_ak | ability | — |
 | grenade_smoke_demo_panzerpioneer_ak | ability | — |
@@ -352,10 +352,10 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | off_map_mortar_smoke_barrage_254_ak | ability | requirement required_statemodelbool not modelled (treated as met) |
 | grb_39_grenade_launcher_he_hold_250_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
 | panzerjager_kommand_grb_requisition_250_ak | ability | requirement required_player_upgrade not modelled (treated as met) |
-| 81mm_mortar_halftrack_barrage_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| 81mm_mortar_halftrack_barrage_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_mortar_halftrack_250_ak | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | barrage_smoke_mortar_halftrack_250_ak | ability | — |
-| 81mm_incendiary_mortar_halftrack_ak | weapon · light_artillery | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| 81mm_incendiary_mortar_halftrack_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | incendiary_barrage_250_ak | ability | barrage (mortar): 6 CoH3 shells over 44 s → 2 every 1 turns |
 | 280mm_stukazufuss_rocket_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_150mm_stuka_ak | ability | barrage (rocket): 6 CoH3 shells over 94 s → 2 every 2 turns |

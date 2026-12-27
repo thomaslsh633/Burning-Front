@@ -276,6 +276,11 @@
           },
           "leaves": {
             "$ref": "types.schema.json#/$defs/Id"
+          },
+          "coh3_target": {
+            "description": "The CoH3 unit type a weapon's vs_target names for this feature (sandbag, barbed_wire): map damage is multiplied by it.",
+            "type": "string",
+            "vocab": "unit_tags"
           }
         },
         "additionalProperties": false,
@@ -317,6 +322,7 @@
             "enum": ["hq", "tier", "neutral", "bridge"]
           },
           "group": { "type": "string" },
+          "coh3_target": { "description": "The CoH3 unit type a weapon's vs_target names for this structure (ambient_building, building): map damage is multiplied by it.", "type": "string", "vocab": "unit_tags" },
           "deck": {
             "type": "object",
             "description": "A walkable structure (a bridge): the terrain of its hexes while it stands; collapsed, its hexes are the ground below and units on it are lost.",

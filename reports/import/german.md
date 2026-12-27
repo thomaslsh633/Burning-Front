@@ -179,7 +179,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | leig_75mm_ger | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | leig_75mm_ger | veterancy | veterancy record not found: custom_property_container/veterancy/afrika_korps/team_weapon/leig_75mm_ak/leig_75mm_veterancy_3 |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | crew_mortar_ger | entity · infantry | — |
 | mortar_81mm_ger | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
 | mortar_81mm_ger | veterancy | — |
@@ -371,15 +371,15 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | barrage_smoke_81mm_mortar_bunker_ger | ability | — |
 | panzerfaust_grenadier_ger | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
 | panzerfaust_grenadier_ger | ability | requirement required_any_in_list not modelled (treated as met) |
-| grenade_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_m24_stick_grenadier_ger | ability | requirement required_squad_upgrade not modelled (treated as met) |
-| grenade_assault_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_assault_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_assault_grenadier_ger | ability | — |
-| incendiary_grenade_grenadier_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| incendiary_grenade_grenadier_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_incendiary_grenadier_ger | ability | — |
 | grenade_anti_tank_coastal_ger | weapon · grenade | dropped module moving (not allowed for grenade) |
 | grenade_anti_tank_coastal_ger | ability | requirement required_any_in_list not modelled (treated as met) |
-| grenade_fallschirmjager_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_fallschirmjager_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_fallschirmjager_ger | ability | — |
 | panzerfaust_fallschirmjager_ger | ability | — |
 | grenade_smoke_guastatori_ger | ability | — |
@@ -387,25 +387,25 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grenade_guastatori_ger | ability | — |
 | smoke_rifle_jaeger_ger | ability | requirement required_squad_upgrade not modelled (treated as met) |
 | last_stand_panzerfaust_global_ger | ability | — |
-| rifle_grenade_jaeger_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| rifle_grenade_jaeger_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_rifle_jaeger_ger | ability | — |
-| grenade_bundle_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_bundle_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | bundle_grenade_panzergrenadier_ger | ability | — |
 | grenade_smoke_panzergrenadier_ger | ability | — |
 | satchel_charge_paratrooper_us | weapon · grenade | vs_target bridge dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | satchel_charge_pioneer_ger | ability | — |
 | grenade_white_phosphorus_stormtrooper_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_white_phosphorus_stormtrooper_ger | ability | — |
-| grenade_stormtrooper_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_stormtrooper_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_stormtrooper_ger | ability | — |
-| grenade_pioneer_m39_ger | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_pioneer_m39_ger | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | sturmpioneer_grenade_assault_ger | ability | requirement required_any_in_list not modelled (treated as met) |
 | 105mm_howitzer_cannone_barrage_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_howitzer_cannone_105_ger | ability | barrage (heavy): 6 CoH3 shells over 88 s → 2 every 2 turns |
 | smoke_howitzer_cannone_105_ger | ability | — |
 | barrage_howitzer_coordinated_obice_210_ger | ability | barrage (heavy): 4 CoH3 shells over 62 s → 2 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | barrage_smoke_75mm_leig_ger | ability | — |
-| 81mm_mortar_barrage_ger | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_barrage_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | barrage_81mm_mortar_ger | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | smoke_81mm_mortar_ger | ability | — |
 | 150mm_nebelwerfer_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
@@ -421,7 +421,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 150mm_hummel_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_hummel_ger | ability | barrage (spg): 6 CoH3 shells over 86 s → 1 every 1 turns |
 | barrage_smoke_hummel_ger | ability | — |
-| 380mm_rocket_launcher_sturmtiger_ger | weapon · tank_gun | vs_target bridge dropped (not in vocab); vs_target ambient_building dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| 380mm_rocket_launcher_sturmtiger_ger | weapon · tank_gun | vs_target bridge dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | siegebreakers_sturmtiger_shot_ger | ability | barrage (rocket): 1 CoH3 shells over 6 s → 1 every 2 turns; requirement required_squad_upgrade not modelled (treated as met) |
 | 105mm_wespe_ger | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_wespe_ger | ability | barrage (spg): 6 CoH3 shells over 68 s → 1 every 1 turns |

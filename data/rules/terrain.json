@@ -353,6 +353,7 @@
       "leaves": "rubble_wall"
     },
     "sandbag_row": {
+      "coh3_target": "sandbag",
       "cover": "heavy",
       "sight": "none",
       "height": 1,
@@ -372,6 +373,7 @@
       }
     },
     "wire": {
+      "coh3_target": "barbed_wire",
       "cover": "none",
       "sight": "none",
       "height": 1,
@@ -447,6 +449,7 @@
       "rebuild": { "roles": ["engineer"], "cost": { "manpower": 150, "munition": 30 }, "turns": 2, "hp_share": 0.5 }
     },
     "house_small": {
+      "coh3_target": "ambient_building",
       "hp": 625,
       "armor": 35,
       "garrison": 1,
@@ -455,6 +458,7 @@
       "class": "neutral"
     },
     "house": {
+      "coh3_target": "ambient_building",
       "hp": 1000,
       "armor": 35,
       "garrison": 1,
@@ -463,6 +467,7 @@
       "class": "neutral"
     },
     "house_large": {
+      "coh3_target": "ambient_building",
       "hp": 1375,
       "armor": 35,
       "garrison": 2,
@@ -471,6 +476,7 @@
       "class": "neutral"
     },
     "church": {
+      "coh3_target": "ambient_building",
       "hp": 2000,
       "armor": 35,
       "garrison": 3,
@@ -479,6 +485,7 @@
       "class": "neutral"
     },
     "hq": {
+      "coh3_target": "building",
       "hp": 2000,
       "armor": 35,
       "garrison": 0,
@@ -496,6 +503,7 @@
       "class": "hq"
     },
     "production": {
+      "coh3_target": "building",
       "hp": 1000,
       "armor": 35,
       "garrison": 0,
@@ -514,6 +522,7 @@
       }
     },
     "production_heavy": {
+      "coh3_target": "building",
       "hp": 1375,
       "armor": 35,
       "garrison": 0,

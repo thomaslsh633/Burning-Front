@@ -184,6 +184,12 @@
     "emplacement": {
      "damage": 0.75
     },
+    "sandbag": {
+     "damage": 3.75
+    },
+    "barbed_wire": {
+     "damage": 2.5
+    },
     "vehicle": {
      "damage": 0.75
     }
@@ -236,6 +242,12 @@
     },
     "emplacement": {
      "damage": 0.75
+    },
+    "sandbag": {
+     "damage": 2.5
+    },
+    "barbed_wire": {
+     "damage": 2.5
     },
     "vehicle": {
      "damage": 0.75
@@ -330,6 +342,12 @@
     },
     "emplacement": {
      "damage": 0.75
+    },
+    "sandbag": {
+     "damage": 3.75
+    },
+    "barbed_wire": {
+     "damage": 2.5
     },
     "vehicle": {
      "damage": 0.75

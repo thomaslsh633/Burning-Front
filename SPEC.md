@@ -592,7 +592,10 @@ Confirmed 2026-11-25 (rewrite):
   cover (fences, hedges, walls, debris) has HP and is destructible but shows no HP bar. Defensive structures (sandbags, wire,
   tank traps, bunkers) take HP and armour per faction from CoH3; they fall to explosives, fire, AT weapons and vehicle crush
   (tank traps cannot be crushed). Destroyed vehicles and emplacements leave wreck objects: heavy cover (green) for infantry.
-  Every building, the HQ included, can be destroyed (§2).
+  Every building, the HQ included, can be destroyed (§2). A weapon's CoH3 multiplier for the kind of feature it hits
+  scales the damage (2026-12-27, `terrain.json` `coh3_target`): sandbags (`sandbag`: hand grenades × 3.75, rifle grenades
+  × 2.5), wire (`barbed_wire`: grenades × 2.5), map buildings (`ambient_building`: mortars × 0.6, AVRE and Sturmtiger × 3)
+  and HQ and production buildings (`building`); its penetration multiplier counts against the armour. Other features × 1.
 - Walls, hedges, fences, sandbags and wire are drawn as free lines; a line occupies the hex edge between two hexes when it
   crosses the segment joining their centres (`docs/map-design.md` §2 B).
 - Smoke blocks sight for 1–2 turns. A unit that fires is visible to the enemy until its next turn.

@@ -101,7 +101,7 @@ test('buildings: HP by size, block movement and sight; collapse leaves rubble an
     { structures: [{ id: 'h1', kind: 'house_small', hexes: ['5,5', '6,5'] }] });
   const inside = tweak(state, 'u2', { container: 'h1', fsm: { ...state.units.u2.fsm, location: 'GARRISONED' } });
   assert.equal(terrain.structureAt(inside, data, H(6, 5)).hp, 625);
-  const r = terrain.damageStructure(inside, data, 'h1', { amount: 700, pen: 200, weapon: weapon('81mm_mortar_us') });
+  const r = terrain.damageStructure(inside, data, 'h1', { amount: 1100, pen: 200, weapon: weapon('81mm_mortar_us') });   // × CoH3 0.6 vs map buildings
   assert.equal(r.collapsed, true);
   assert.deepEqual(r.garrison, ['u2']);
   assert.equal(terrain.hexAt(r.state, data, H(6, 5)).featureId, 'rubble');
@@ -185,12 +185,28 @@ test('a Sherman 75 mm needs at least 8 hits for a tier building (11 for tier 3�
   for (const k of ['production', 'production_heavy', 'hq']) assert.ok(data.rules.terrain.structures[k].armor < w.penetration.far, k);
 });
 
-test('explosives hit buildings at full damage; other damage scales by penetration ÷ armour', () => {
+test('explosives ignore a building\'s armour; other damage scales by penetration ÷ armour', () => {
   const { state, data } = testMatch([], { structures: [{ id: 'h', kind: 'house', hexes: ['5,5'] }] });
   const he = terrain.damageStructure(state, data, 'h', { amount: 100, pen: 20, weapon: weapon('81mm_mortar_us') });
-  assert.equal(he.state.map.changes.structures.h.hp, 1000 - 100, 'an 81 mm shell: full 100');
+  assert.equal(he.state.map.changes.structures.h.hp, 1000 - 60, 'an 81 mm shell: 100 × its CoH3 0.6 against map buildings, armour ignored');
   const ap = terrain.damageStructure(state, data, 'h', { amount: 100, pen: 20, weapon: { damage_type: 'ballistic', category: 'tank_gun' } });
   assert.equal(ap.state.map.changes.structures.h.hp, 1000 - Math.round(100 * 20 / 35));
+});
+
+test('CoH3 multipliers by feature kind: grenades break sandbags × 3.75 and wire × 2.5, the AVRE a house × 3; walls take × 1', () => {
+  const g = weapon('grenade_panzergrenadier_ak'), avre = weapon('290mm_avre_uk');
+  assert.deepEqual([g.vs_target.sandbag.damage, g.vs_target.barbed_wire.damage, avre.vs_target.ambient_building.damage], [3.75, 2.5, 3], 'kept by the import');
+  const sb = edgeKey(H(4, 4), 0), wi = edgeKey(H(6, 4), 0), wa = edgeKey(H(8, 4), 0);
+  const { state, data } = testMatch([], { edges: { [sb]: 'sandbag_row', [wi]: 'wire', [wa]: 'stone_wall' }, structures: [{ id: 'h', kind: 'house', hexes: ['5,7'] }] });
+  const lost = (e, a, b, w, amount, pen) => {
+    const full = terrain.featureHp(state, data, terrain.edgeAt(state, data, a, b).def, null).hp;
+    return full - terrain.damageEdge(state, data, a, b, { amount, pen, weapon: w }).state.map.changes.segments[`edge:${e}:0`].hp;
+  };
+  assert.equal(lost(sb, H(4, 4), H(5, 4), g, 20, 5), 75, 'sandbags: 20 × 3.75 (explosive: armour ignored)');
+  assert.equal(lost(wi, H(6, 4), H(7, 4), g, 20, 5), 50, 'wire: 20 × 2.5');
+  assert.equal(lost(wa, H(8, 4), H(9, 4), g, 20, 5), 20, 'a stone wall has no CoH3 kind: × 1');
+  const r = terrain.damageStructure(state, data, 'h', { amount: 100, pen: 400, weapon: avre });
+  assert.equal(r.state.map.changes.structures.h.hp, 1000 - 300, 'the AVRE petard: 100 × 3 against map buildings');
 });
 
 test('compile: a point is one hex; its zone is the disk of its radius around it, cut at the map edge', () => {

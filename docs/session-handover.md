@@ -76,6 +76,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
    Plan and references: `docs/structure-model-plan.md`, `docs/structure-references.md`.
    **Silent structures**: done 2026-12-27 (`docs/silent-structures-plan.md`): the goon gun pit, the Hardpoint and both
    25-pdr pits fire.
+   **Weapons against sandbags, wire and buildings**: done 2026-12-27 (`docs/feature-damage-plan.md`): CoH3's
+   multipliers for each kind of feature scale map damage.
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**

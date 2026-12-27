@@ -4,6 +4,7 @@
    "coh3_ref": "ebps/races/british/buildings/defensive/sandbag_wall_uk",
    "tags": [
     "building",
+    "sandbag",
     "cover_object"
    ],
    "hp": 300,
@@ -35,6 +36,7 @@
   "barbed_wire_fence_uk": {
    "coh3_ref": "ebps/races/british/buildings/defensive/barbed_wire_fence_uk",
    "tags": [
+    "barbed_wire",
     "building"
    ],
    "hp": 150,

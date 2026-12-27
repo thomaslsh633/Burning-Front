@@ -15,6 +15,10 @@
     "building": {
      "damage": 2,
      "penetration": 2
+    },
+    "ambient_building": {
+     "damage": 3,
+     "penetration": 3
     }
    },
    "traits": [

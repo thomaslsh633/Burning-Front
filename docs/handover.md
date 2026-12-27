@@ -104,8 +104,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
     `ras_el_medauar`) was built the same day, passed by the user for a later review, and saved as built 2026-12-26.
     Mission making paused after 1-1-3 (user, 2026-12-20) until the resources are ready; then the review of 1-1-2
     (check its line points), then 1-2-1.
-- **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** the importer drops them (not in vocab; see
-  `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
+- **CoH3 weapon modifiers vs `sandbag`, `barbed_wire`, `ambient_building`:** done 2026-12-27
+  (`docs/feature-damage-plan.md`): in the vocab, and map damage multiplies by them (`terrain.json` `coh3_target`).
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),
   Nebelwerfer 42, Land Mattress, Anzio Annie, Obice 210 (no sandbags), torch Obice (campaign entity), the British medic
   (no weapon / sight). They fire through abilities in CoH3 (placeholder weapons). The goon gun pit weapon is imported

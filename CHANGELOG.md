@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Grenades clear sandbags and wire (2026-12-27)
+- Weapons use their CoH3 multipliers against the kind of object they hit. Hand grenades do × 3.75 to sandbags and
+  × 2.5 to wire, rifle grenades × 2.5 to sandbags. Mortars do × 0.6 to houses and churches, and the AVRE's petard and
+  the Sturmtiger's rocket do × 3. HQ and production buildings use CoH3's own building multipliers (grenades × 0.75).
+  Sandbags and wire that units build count the same as the map's.
+- Walls, hedges, fences, bridges and wrecks take damage as before.
+
 ## rewrite — The silent gun structures fire (2026-12-27)
 - The goon gun pit fires its 4.2-inch mortar and its barrage (2 shells a turn, range 2–10). It was not counted as a mortar,
   so none of its guns came in. Its veteran airburst and delayed-fuze barrages come with it.

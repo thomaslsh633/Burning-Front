@@ -146,7 +146,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | land_mattress_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class nebelwerfer |
 | land_mattress_africa_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_uk | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | crew_mortar_africa_uk | entity · infantry | — |
 | mortar_81mm_africa_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
 | mortar_81mm_africa_recrew_uk | veterancy | — |
@@ -397,7 +397,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | bishop_uk | entity · vehicles | — |
 | bishop_uk | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | bishop_uk | veterancy | — |
-| 290mm_avre_uk | weapon · tank_gun | vs_target bridge dropped (not in vocab); vs_target ambient_building dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
+| 290mm_avre_uk | weapon · tank_gun | vs_target bridge dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | churchill_avre_uk | entity · vehicles | — |
 | churchill_avre_uk | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | churchill_avre_uk | veterancy | — |
@@ -443,11 +443,11 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | barrage_howitzer_bl_5_5_precision_vet_uk | ability | barrage (heavy): 1 CoH3 shells over 67 s → 1 every 2 turns; requirement required_constructionstate not modelled (treated as met) |
 | hand_mortar_he_canadian_uk | weapon · grenade | dropped module moving (not allowed for grenade) |
 | hand_mortar_he_canadian_uk | ability | barrage (mortar): 6 CoH3 shells over 70 s → 1 every 1 turns |
-| gammon_bomb_guards_africa_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| gammon_bomb_guards_africa_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | gammon_bomb_guards_africa_uk | ability | — |
 | piat_target_weakpoint_uk | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
 | piat_critical_shot_uk | ability | — |
-| grenade_commando_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_commando_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_commando_uk | ability | — |
 | sticky_bomb_rifleman_us | weapon · grenade | dropped module moving (not allowed for grenade) |
 | sticky_bomb_guards_uk | ability | — |
@@ -455,9 +455,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | grenade_bangalore_africa_uk | weapon · grenade | vs_target bridge dropped (not in vocab); dropped module moving (not allowed for grenade); missing module aoe |
 | grenade_bangalore_africa_uk | ability | — |
 | gurkha_smoke_grenade_uk | ability | — |
-| gurkha_grenade_assault_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| gurkha_grenade_assault_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | gurkha_grenade_assault_uk | ability | — |
-| grenade_no69_africa_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_no69_africa_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_no69_africa_uk | ability | — |
 | satchel_charge_lewes_bomb_uk | weapon · grenade | vs_target bridge dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | lewes_bomb_special_services_uk | ability | requirement required_player_upgrade not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
@@ -465,29 +465,29 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | lewes_bomb_special_services_upgraded_uk | ability | requirement required_ability_state not modelled (treated as met) |
 | boys_at_rifle_scoped_target_gunner_africa_uk | weapon · infantry_anti_tank_weapon | — |
 | special_services_target_gunner_infantry_uk | ability | — |
-| rifle_grenade_tommy_africa_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| rifle_grenade_tommy_africa_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | rifle_grenade_tommy_africa_uk | ability | — |
 | flare_tommy_africa_uk | ability | requirement required_any_in_list not modelled (treated as met); requirement required_all_in_list not modelled (treated as met) |
 | forward_observer_tommy_africa_uk | ability | requirement required_any_in_list not modelled (treated as met); requirement required_all_in_list not modelled (treated as met) |
 | at_grenade_sapper_africa_uk | ability | — |
 | grenade_bangalore_africa_2_2_uk | ability | — |
-| gammon_bomb_guards_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| gammon_bomb_guards_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | gammon_bomb_guards_uk | ability | — |
-| grenade_no69_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| grenade_no69_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | grenade_no69_uk | ability | — |
 | satchel_charge_paratrooper_us | weapon · grenade | vs_target bridge dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | satchel_charge_sappers_uk | ability | — |
-| rifle_grenade_tommy_uk | weapon · grenade | vs_target sandbag dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
+| rifle_grenade_tommy_uk | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | rifle_grenade_tommy_uk | ability | — |
 | smoke_rifle_greande_tommy_uk | ability | — |
 | rocket_land_mattress_africa_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_land_mattress_rocket_africa_uk | ability | barrage (rocket): 20 CoH3 shells over 104 s → 4 every 2 turns |
 | rocket_land_mattress_africa_suppression_barrage_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_land_mattress_suppression_rocket_africa_uk | ability | barrage (rocket): 6 CoH3 shells over 42 s → 3 every 2 turns |
-| 81mm_mortar_barrage_uk | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 81mm_mortar_barrage_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | barrage_81mm_mortar_uk | ability | barrage (mortar): 6 CoH3 shells over 42 s → 2 every 1 turns |
 | barrage_81mm_mortar_smoke_uk | ability | — |
-| 4_2_inch_heavy_mortar_airburst_uk | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| 4_2_inch_heavy_mortar_airburst_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | barrage_4_2_heavy_mortar_airburst_uk | ability | barrage (mortar): 6 CoH3 shells over 44 s → 2 every 1 turns; requirement required_all_in_list not modelled (treated as met) |
 | barrage_4_2_heavy_mortar_smoke_uk | ability | requirement required_all_in_list not modelled (treated as met) |
 | 4_2_inch_heavy_mortar_barrage_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |

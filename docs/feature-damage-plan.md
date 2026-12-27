@@ -1,5 +1,8 @@
 # Weapons against sandbags, wire and buildings: plan (2026-12-27)
 
+**Done 2026-12-27:** as planned. The re-import only added `vs_target` entries (33 base files, nothing removed). Two old
+terrain tests now expect an 81 mm shell to do 0.6 of its damage to a house.
+
 CoH3 gives many weapons a damage multiplier for the kind of object they hit. The importer drops three of these kinds,
 because they are not in the vocab (`docs/handover.md` §5): `sandbag`, `barbed_wire` and `ambient_building`. Map
 damage (`src/logic/terrain/durability.js`) also ignores the kinds it does keep, such as `building`. As a result, a

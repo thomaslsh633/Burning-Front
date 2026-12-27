@@ -4,6 +4,7 @@
    "coh3_ref": "ebps/races/american/buildings/defensive/sandbag_wall_us",
    "tags": [
     "building",
+    "sandbag",
     "cover_object"
    ],
    "hp": 300,
@@ -35,6 +36,7 @@
   "barbed_wire_fence_us": {
    "coh3_ref": "ebps/races/american/buildings/defensive/barbed_wire_fence_us",
    "tags": [
+    "barbed_wire",
     "building"
    ],
    "hp": 150,
