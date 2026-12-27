@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Mines on the map (2026-12-27)
+- Mines that a map places are laid for their side when the match starts. They work like mines engineers lay: hidden
+  from the enemy, they go off under the first enemy that steps on them, and engineers can sweep them. The skirmish map's
+  two mines now count.
+
 ## rewrite — Grenades clear sandbags and wire (2026-12-27)
 - Weapons use their CoH3 multipliers against the kind of object they hit. Hand grenades do × 3.75 to sandbags and
   × 2.5 to wire, rifle grenades × 2.5 to sandbags. Mortars do × 0.6 to houses and churches, and the AVRE's petard and

@@ -25,7 +25,8 @@ export function createMatch(setup, data) {
   return {
     match: { mode: setup.mode ?? 'annihilation', turn: 0, side: null, order: [...setup.order], over: null, nextId: specs.length + 1, roundCap: setup.roundCap ?? null },
     map: { id: setup.map.id, cols: map.cols, rows: map.rows, changes: { hexes: {}, segments: {}, structures: setup.skirmish   // tier sites engineers build (D6)
-      ? Object.fromEntries((map.production || []).map(b => [b.id, { hp: 0, collapsed: true, unbuilt: true }])) : {} } },
+      ? Object.fromEntries((map.production || []).map(b => [b.id, { hp: 0, collapsed: true, unbuilt: true }])) : {},
+      ...(map.mines?.length ? { mines: Object.fromEntries(map.mines.map(m => [m.hex, { team: m.team }])) } : {}) } },   // the map's own mines, as if laid by their side
     units,
     teams: Object.fromEntries(Object.entries(setup.teams).map(([t, v]) => [t, { tickets: data.balance?.victory?.tickets ?? null, unlocks: [], research: [], doctrine: null, ...structuredClone(v),
       ...(setup.skirmish && t === setup.order[1] && v.resources ? { resources: plus(v.resources, data.balance.economy.second_side_bonus ?? {}) } : {}),

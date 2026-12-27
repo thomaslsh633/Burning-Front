@@ -187,7 +187,8 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   passes); a mine goes on an open hex and is never shown to the enemy. Their HP is the side's CoH3 entity; they are shot,
   blown and crushed like the map's own. An enemy that steps onto a mine (a move or a retreat walk) sets it off and stops
   there: the two weakest men of a squad take 200 each, a vehicle's hull takes 200 and its engine is damaged; that move cannot be
-  undone. Own mines never go off for their side.
+  undone. Own mines never go off for their side. Mines a map places (its `mines` layer: side and hex) are laid for that
+  side when the match starts and follow the same rules (2026-12-27).
   Sweeping (2026-12-11, user; CoH3 minesweepers, `Sweep { unit, hex }`, fortify.json `sweep`): engineers and pioneers carry a
   detector (their CoH3 detect-mines ability) that shows their side every enemy mine within 2 hexes (amber, crossed) while
   they are active on the map; a unit with a CoH3 defuse ability clears a shown mine next to it as its action, free. A shown
