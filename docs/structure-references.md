@@ -18,13 +18,26 @@ drawn at the human scale (× 1.5), so a structure's real parts must stay within 
 across)** to stay inside the hex (4.04 m circumradius on the map). Barrels and trails may reach out, as the Obice's do.
 Each candidate below says whether it fits.
 
+## Decisions (2026-12-27)
+
+The user: "commit the structure references and start making 3-6". Taken as the go-ahead for the recommendations
+below (questions 1–5); any of them can still be changed.
+
+1. The German bunker family: **A1, the Tobruk types**.
+2. The Pantherturm: **(b)**, the Italian emplacement with the `panther_a` turret, the smaller piece of work; (a), the
+   Pantherturm I with the Ostwallturm, can follow if wanted.
+3. The Tourelle: the **75 R modèle 1905**.
+4. The 25-pounder and BL 5.5-inch: built **from the published data** and the photos listed, the "?" sizes measured on
+   the photos.
+5. The small works: built **from the data**, the photos for the look only.
+
 ## Batch 3: German field bunker family (8)
 
 ### Candidates: one body for all eight
 
 | Candidate | Published size | Fits one hex | Drawing | Reviewed |
 | --- | --- | --- | --- | --- |
-| **A1. Tobruk (Ringstand) family**: German concrete weapon pits built verstärkt feldmäßig (Vf): the 58c MG Ringstand, mortar Ringstands (TM-E 30-451 names the 61a; the 69 takes the 8 cm GrW 34) and the Panzerstellung (a tank turret on a Tobruk) | 58c: 3.71 × 2.34 m in plan, 2.49 m deep, neck opening 0.81 m, walls and roof 0.38 m; only the neck and the roof slab show above ground (Fig. 2). 5 cm mortar Tobruk: opening 1.98 m, 2.54 m deep, a concrete mortar base 0.56 m wide in the middle (Fig. 3). Panzerstellung: turret well 2.90 m across, magazine 6.10 m long (Fig. 4). 69: no size found | yes: the 58c reaches 2.2 m from its centre | TM-E 30-451 (1945), chapter V, Figs. 2–4: plan and section with dimensions (US War Department, public domain) | ☐ |
+| **A1. Tobruk (Ringstand) family**: German concrete weapon pits built verstärkt feldmäßig (Vf): the 58c MG Ringstand, mortar Ringstands (TM-E 30-451 names the 61a; the 69 takes the 8 cm GrW 34) and the Panzerstellung (a tank turret on a Tobruk) | 58c: 3.71 × 2.34 m in plan, 2.49 m deep, neck opening 0.81 m, walls and roof 0.38 m; only the neck and the roof slab show above ground (Fig. 2). 5 cm mortar Tobruk: opening 1.98 m, 2.54 m deep, a concrete mortar base 0.56 m wide in the middle (Fig. 3). Panzerstellung: turret well 2.90 m across, magazine 6.10 m long (Fig. 4). 69: no size found | yes: the 58c reaches 2.2 m from its centre | TM-E 30-451 (1945), chapter V, Figs. 2–4: plan and section with dimensions (US War Department, public domain) | ✓ 2026-12-27 (go-ahead) |
 | A2. Permanent Regelbau: Type 621 shelter, 629 anti-tank gun shelter, 630 anti-tank pillbox, L 409 shelter with a flak pit on its roof | 621: 14.71 × 9.68 × 5.08 m; 629: 11.02 × 11.20 × 5.11 m; 630: 12.98 × 10.67 × 5.18 m; L 409: 10.97 × 10.87 × 6.78 m; walls and roofs 1.98 m | no: two or three hexes, so only once large emplacements exist | TM-E 30-451 Figs. 5, 12, 13, 14 | ☐ |
 | A3. Vf group shelter (Vf 2a, "Gruppenunterstand": one squad of ten, about 1 m of reinforced concrete) | no plan found; the related Vf 52a is about 8.5 × 7.4 m | probably not | photos of survivors only (TracesOfWar); it needs a plan, perhaps from the user | ☐ |
 | A4. Timber-and-earth field bunker (the plan's first idea: logs, earth and sandbags, roof about 1.2 m above the ground) | no German drawing found | yes (sized to fit) | German field manuals (the 1943 Merkblatt für den Stellungsbau, Hanstholm bunker museum) or US FM 5-15 (1944) as a stand-in: not checked | ☐ |
@@ -35,12 +48,12 @@ pattern. TM-E 30-451 says "The most common type of Tobruk is designated 58c", an
 
 | Structure (version to draw) | Squads | Template | Data to confirm | Drawings and photos | Reviewed |
 | --- | --- | --- | --- | --- | --- |
-| MG 42 bunker and German base defence: **Vf 58c Ringstand**, the MG 42 on its ring rail, the gunner's head and shoulders out | `hmg_mg42_bunker_ger`, `base_defense_ger` (weapon `mg42_bunker_ger`, "limited arc of fire") | structure mesh (plan §4, `emplacements.js`) + the MG 42 model and crew | 3.71 × 2.34 m, 2.49 m deep, neck 0.81 m, walls 0.38 m | TM-E 30-451 Fig. 2; surviving 58c (TracesOfWar) | ☐ |
-| Mortar bunker and Siege Camp: **Vf 69 mortar Ringstand** for the 8 cm GrW 34, shaped like the 5 cm Tobruk in Fig. 3 | `mortar_bunker_ger`, `mortar_bunker_autobuild_ger` (`81mm_mortar_bunker_ger`) | structure mesh + the GrW 34 model and crew | Fig. 3 (5 cm): opening 1.98 m, 2.54 m deep, mortar base 0.56 × 1.17 m. Vf 69 size ? | Fig. 3; the remains of a Vf 69 (TracesOfWar, WN 117) | ☐ |
-| Anti-tank bunker: the **PaK 40 behind a low concrete parapet** with a limited embrasure (Type 630's anti-tank embrasure, ±32°30′, brought down to field size), a 58c beside it | `anti_tank_bunker_ger` (`75mm_at_gun_bunker_ger`, "Limited firing arc") | structure mesh + the PaK 40 model and crew | arc 65° (Fig. 5); parapet height ? | Fig. 5 (the embrasure only); Fig. 13 (the gun's open emplacement at the top of a 1:6 ramp) | ☐ |
-| Bunker (no weapon, holds a squad): a **58c as an observation post** over its covered magazine and entrance | `bunker_ger` | structure mesh | as the 58c. A real 58c holds two men; a squad's shelter (A2, A3) does not fit one hex | Fig. 2 | ☐ |
-| Command bunker: the 58c with a **periscope** and a frame aerial | `bunker_command_ger` | structure mesh | the periscope as on Type 629 | Fig. 13 | ☐ |
-| Luftwaffe relay point: the 58c with a **telescopic crank mast** (Kurbelmast Km 9: 9 m; the Km 8: 8 m) on guy ropes | `luftwaffe_relay_point_ger` (no CoH3 text in our data) | structure mesh; the guy ropes as on the resource point mast (`masts.js`) | mast 9 m (forum source); tube sizes ? | a Km 9 in a forum post and on Flickr (not checked); the L 400 series (TM-E 30-451) put Luftwaffe signal gear on a shelter's roof | ☐ |
+| MG 42 bunker and German base defence: **Vf 58c Ringstand**, the MG 42 on its ring rail, the gunner's head and shoulders out | `hmg_mg42_bunker_ger`, `base_defense_ger` (weapon `mg42_bunker_ger`, "limited arc of fire") | structure mesh (plan §4, `emplacements.js`) + the MG 42 model and crew | 3.71 × 2.34 m, 2.49 m deep, neck 0.81 m, walls 0.38 m | TM-E 30-451 Fig. 2; surviving 58c (TracesOfWar) | ✓ 2026-12-27 (go-ahead) |
+| Mortar bunker and Siege Camp: **Vf 69 mortar Ringstand** for the 8 cm GrW 34, shaped like the 5 cm Tobruk in Fig. 3 | `mortar_bunker_ger`, `mortar_bunker_autobuild_ger` (`81mm_mortar_bunker_ger`) | structure mesh + the GrW 34 model and crew | Fig. 3 (5 cm): opening 1.98 m, 2.54 m deep, mortar base 0.56 × 1.17 m. Vf 69 size ? | Fig. 3; the remains of a Vf 69 (TracesOfWar, WN 117) | ✓ 2026-12-27 (go-ahead) |
+| Anti-tank bunker: the **PaK 40 behind a low concrete parapet** with a limited embrasure (Type 630's anti-tank embrasure, ±32°30′, brought down to field size), a 58c beside it | `anti_tank_bunker_ger` (`75mm_at_gun_bunker_ger`, "Limited firing arc") | structure mesh + the PaK 40 model and crew | arc 65° (Fig. 5); parapet height ? | Fig. 5 (the embrasure only); Fig. 13 (the gun's open emplacement at the top of a 1:6 ramp) | ✓ 2026-12-27 (go-ahead) |
+| Bunker (no weapon, holds a squad): a **58c as an observation post** over its covered magazine and entrance | `bunker_ger` | structure mesh | as the 58c. A real 58c holds two men; a squad's shelter (A2, A3) does not fit one hex | Fig. 2 | ✓ 2026-12-27 (go-ahead) |
+| Command bunker: the 58c with a **periscope** and a frame aerial | `bunker_command_ger` | structure mesh | the periscope as on Type 629 | Fig. 13 | ✓ 2026-12-27 (go-ahead) |
+| Luftwaffe relay point: the 58c with a **telescopic crank mast** (Kurbelmast Km 9: 9 m; the Km 8: 8 m) on guy ropes | `luftwaffe_relay_point_ger` (no CoH3 text in our data) | structure mesh; the guy ropes as on the resource point mast (`masts.js`) | mast 9 m (forum source); tube sizes ? | a Km 9 in a forum post and on Flickr (not checked); the L 400 series (TM-E 30-451) put Luftwaffe signal gear on a shelter's roof | ✓ 2026-12-27 (go-ahead) |
 
 ## Batch 4: QF 25-pounder and BL 5.5-inch, and their pits (5)
 
@@ -68,6 +81,8 @@ like `obice210`), set up in a pit with four crew (the crew rule for howitzers).
 | **Dead Drop Rendezvous**: a hidden supply cache, crates, jerrycans and 4-gallon flimsies under a camouflage net | `dead_drop_rendezvous_uk` (battlegroup ability `special_services_dead_drop_rendezvous_uk`) | structure mesh; the T4 crate and drum | flimsy: 4 imperial gallons (18 L), about 9 × 9 × 15 in (forum figure: to confirm); jerrycan 20 L | photos for the look only (IWM: to find) | ☐ |
 
 ## Questions for the user
+
+Answered 2026-12-27: see Decisions above.
 
 1. The German bunker family: A1, the Tobruk types (recommended), or another candidate?
 2. The Pantherturm: (a) the Pantherturm I with the Ostwallturm, or (b) the Italian emplacement with a Panther turret

@@ -49,6 +49,20 @@
       "additionalProperties": false,
       "required": ["class", "name", "source", "builder", "squads"]
     },
+    "Structure": {
+      "type": "object",
+      "description": "a unit structure built in code (src/presentation/models/emplacements.js, structure batch 3), drawn as a hull on its hex centre",
+      "properties": {
+        "class": { "const": "structure" },
+        "name": { "type": "string" },
+        "source": { "type": "string" },
+        "builder": { "enum": ["tobruk_58c", "tobruk_58c_mg42", "tobruk_58c_command", "tobruk_58c_relay", "tobruk_mortar", "pak40_parapet"] },
+        "riders": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/RiderSlot" }, "description": "its men, baked in (they belong to the structure, not to a squad); a man standing in a pit is cut at the model's lowest point, its floor" },
+        "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
+      },
+      "additionalProperties": false,
+      "required": ["class", "name", "source", "builder", "squads"]
+    },
     "RiderSlot": {
       "type": "object",
       "properties": {
@@ -80,7 +94,7 @@
   "properties": {
     "about": { "type": "string" },
     "paints": { "type": "object", "additionalProperties": { "$ref": "#/$defs/Rgb" }, "required": ["default"] },
-    "models": { "type": "object", "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/TeamWeapon" }, { "$ref": "#/$defs/Vehicle" }] } },
+    "models": { "type": "object", "additionalProperties": { "anyOf": [{ "$ref": "#/$defs/TeamWeapon" }, { "$ref": "#/$defs/Vehicle" }, { "$ref": "#/$defs/Structure" }] } },
     "emplacements": {
       "type": "object",
       "description": "unit structure (squad id) → how it is drawn (S7 batch 3): a team weapon model set up in its gun pit, its working slots manned by men dressed as `crew`, or a fighting position's pit alone; `bags` false: no sandbag ring",

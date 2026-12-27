@@ -46,11 +46,11 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     const k = `${id}|${faction}|${size}`;
     if (!meshes.has(k)) {
       const m = art.models[id], parts = build(m, art.paints[faction] ?? art.paints.default, size);
-      const floor = parts.turret && parts.turret.P.reduce((lo, v, i) => (i % 3 === 2 && v < lo ? v : lo), Infinity);   // the turret's lowest point, in its own frame
+      const low = P => P.reduce((lo, v, i) => (i % 3 === 2 && v < lo ? v : lo), Infinity), floor = parts.turret && low(parts.turret.P), bottom = low(parts.hull.P);   // the turret's lowest point, in its own frame; the hull's
       if (m.riders && art.figure) for (const f of riderFigures(m, art, faction, id)) {   // riders baked in: the vehicle hides what is inside it
         const t = (-f.turn * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), top = f.part === 'turret' && parts.turret, o = top ? m.pivot : [m.x0 ?? 0, 0, 0];   // a turret's crew turns with it
-        const fig = figureMesh(f).M;   // a turret's crew is cut where the turret ends: below it he stands in the hull
-        (top ? parts.turret : parts.hull).add(top ? fig.above(floor + o[2] - f.z) : fig, [c, -s, 0, s, c, 0, 0, 0, 1], [f.slot[0] - o[0], f.slot[1] - o[1], f.z - o[2]]);
+        const fig = figureMesh(f).M;   // a turret's crew is cut where the turret ends: below it he stands in the hull; a man in a pit where its floor is (structure batch 3)
+        (top ? parts.turret : parts.hull).add(fig.above((top ? floor + o[2] : bottom) - f.z), [c, -s, 0, s, c, 0, 0, 0, 1], [f.slot[0] - o[0], f.slot[1] - o[1], f.z - o[2]]);
       }
       meshes.set(k, parts);
     }

@@ -416,7 +416,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         const bags = pit && ringLook && dig.bags !== false ? pitRing([at.wx / size, at.wy / size], pit, (Math.PI / 3) * at.facing, { front: dig.reach > 0.75 * pit, open: dig.open }).map(p => ({ ...p, model: 'trench_lip', look: ringLook, broken: false })) : [];   // an emplacement or fighting position too (S7 batch 3)
         ctx.globalAlpha = alpha;
         if (pit) { drawPit(ctx, { x: ground.x, y: ground.y, r: pit * (W / 7), squash }, trenchLook, hexRgb); runs(bags.filter(p => !toViewer(p)), at.elev); }
-        else if (!dug) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }
+        else if (!dug && !(models?.has(u.sbps) && data.units.sbps[u.sbps]?.kind === 'structure')) { ctx.beginPath(); ctx.ellipse(ground.x, ground.y, size * 0.5, size * 0.5 * squash, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill(); }   // a unit structure's model lies on the ground: no shadow blob (its bake casts its own)
         if (models?.has(u.sbps)) {   // a baked model on its hex (D7-1); selection and target as a ring on the ground
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
           // flinches as a hit lands on it, walks along a step, kneels at work while it builds or clears and sweeps for a mine it clears

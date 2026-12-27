@@ -6,8 +6,8 @@
 ## Owns
 - the bake engine (`bake.js`, D7-2a, ported from v214's TankBaker): `Mesh` (box, hex8, prismXZ, lathe; `above(z)` a copy cut at a height, `taller(k)` stretched upward in place), the map camera (`viewFor`), Bake Rig A's light (`lightFor`), a z-buffer renderer (`renderMesh`: shadow
   map, sky light, material noise and ground dirt, ambient occlusion, shaded in floats and clamped once so a bright face keeps its hue; no outline; inner depth edges a 1.5 px line at any scale) and `bakeSprite` (fitted canvas, cast
-  ground shadow, warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
-- model templates (`mesh.js`): `vehicle` (below); `teamWeapon` → { hull (set up), packed (trails closed), centre (the set-up gun's middle on its axis, nearest its pit's contents: drawn on the unit's spot, so a set-up gun stands in the middle of its pit), packedCentre (the packed gun's footprint middle, drawn on the unit's spot on the move), pit (S7: the radius of a gun pit round centre holding the set-up gun's parts under 0.5 m and its crew spots with room), reach (how far its muzzle is ahead of centre), rim (S7 batch 4: how far those low parts reach in each 5° of the map's turn from the muzzle), spots (each set-up crew slot's [turn, reach]) }; the 88 (`flak36`) set up stands on its cross, the bogies and drawbar taken away, its outriggers swung out and four jacks on their pads (S7 batch 4), its men inside its ring (2026-12-26); packed, on its bogies
+  ground shadow (nothing under the ground casts one: a pit's inside), warm rim); model space x forward, y left, z up (v214's, so its vehicles port unchanged)
+- model templates (`mesh.js`): `vehicle` (below); `structure` (structure batch 3: a unit structure built in code, `emplacements.js`, split like a vehicle); `teamWeapon` → { hull (set up), packed (trails closed), centre (the set-up gun's middle on its axis, nearest its pit's contents: drawn on the unit's spot, so a set-up gun stands in the middle of its pit), packedCentre (the packed gun's footprint middle, drawn on the unit's spot on the move), pit (S7: the radius of a gun pit round centre holding the set-up gun's parts under 0.5 m and its crew spots with room), reach (how far its muzzle is ahead of centre), rim (S7 batch 4: how far those low parts reach in each 5° of the map's turn from the muzzle), spots (each set-up crew slot's [turn, reach]) }; the 88 (`flak36`) set up stands on its cross, the bogies and drawbar taken away, its outriggers swung out and four jacks on their pads (S7 batch 4), its men inside its ring (2026-12-26); packed, on its bogies
 - vehicles (`vehicles.js`, D7-3 Phase 1): v214's vehicle builders ported unchanged (vertices equal v214's) without the riders
   and markings v214 added: M24, M31, jeep, M29, M3 half-track (M3, 75 mm GMC, M16, ambulance, the assault carrier's hood sandbags), M18, M8 Greyhound,
   M7 (and the Kangaroo on it); Tiger I, Panther, Pz.Bef.Wg. IV, Brummbär, StuG III G (and the Ausf. D on it), Marder III M (and the Ausf. H on its 38(t) running gear), Wespe, Hummel (and the Nashorn on it), Bergepanther,
@@ -22,6 +22,15 @@
   Flak 38, 21 cm Obice da 210/22; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun
   shades from the side's paint. A gun with `squads` [] (the Obice) is drawn only as an emplacement's: always set up, so
   it has no `packed` slots (structure batch 2)
+- unit structures built in code (`emplacements.js`, structure batch 3, `docs/structure-references.md`): the German Tobruk
+  family from TM-E 30-451 (1945) — the Vf 58c Ringstand (`tobruk_58c`: roof flush with the ground, neck with its ring
+  rail, entrance steps; `tobruk_58c_mg42` with the MG 42 (`mg42Body`, team-weapons.js) on a rail mount,
+  `tobruk_58c_command` with a periscope and frame aerial, `tobruk_58c_relay` with a 9 m crank mast on guy ropes), the
+  mortar Tobruk (`tobruk_mortar`: octagonal pit, the GrW 34 on its floor) and `pak40_parapet` (the PaK 40 behind a
+  concrete wall with Type 630's ±32°30′ embrasure); `EMPLACEMENTS` by `builder` id, `WORKS` their frame's places (neck,
+  MG, mortar, PaK). A pit is its inner wall down to a dark floor only as deep as the map's 35° view sees past the roof's
+  nearest edge (deeper, the wall nearest the viewer would show beyond the roof), guns in it cut there; drawn as a hull
+  on the hex centre, its men as `riders`
 - soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
   it) turned into a `Mesh` by `skin.js`: linear-blend skinning on its 65-bone rig (`poseBones`, `skinMesh`; garments take the bones' length scale, not their girth), vertex
   colours sampled from its textures, each part (skin, eyes, brows, hair) shaded per `data/art/body.json` (`figureMesh`; vertex colour with tint and region scale, e.g. darker hands: `partColour`);
@@ -82,7 +91,7 @@
   sapling) as tiers of drooping sprays, cypress spindles, a bare beech of five-deep twigs, bramble stems, shrubs and grass
   blades; foliage is a `soft` material (no inner edge line). `propMesh(id, colour, v, snow = 0)` in the look's colour
   (`'#RRGGBB'`), seeded per variant; `snow` (the look's, 0–1) whitens each vertex by how far its normal faces up
-- the sprite cache (`sprites.js`): a vehicle model's `riders` (the R75's driver and sidecar gunner, the crews of open-topped vehicles: `riderFigures`, squad.js) baked into its hull mesh, so the vehicle hides what is inside it, or with `part: "turret"` into its turret, turning with it and cut where the turret ends (`Mesh.above`, bake.js: below that the hull would not hide his legs under the turret sprite); each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
+- the sprite cache (`sprites.js`): a vehicle model's `riders` (the R75's driver and sidecar gunner, the crews of open-topped vehicles: `riderFigures`, squad.js) baked into its hull mesh, so the vehicle hides what is inside it, or with `part: "turret"` into its turret, turning with it and cut where the turret ends (`Mesh.above`, bake.js: below that the hull would not hide his legs under the turret sprite); a hull rider is cut at the hull's lowest point (a man standing in a structure's pit ends at its floor); each vehicle part baked once per 15° direction (24 frames) at 32 px per metre and per
   faction paint; drawn scaled to the zoom, the turret on its pivot in its own direction; a squad (D7-2h) as one figure
   per living soldier at its formation slot (its image `figure_scale` × life size, data/art/infantry.json; team weapons and vehicles drawn whole at the same scale with their crews and crew spots: one human scale, 2026-12-20), each look baked on demand at the nearest of 8 directions (least recently used
   dropped past 600 frames / 48 meshes); a team weapon as its gun (packed while MOBILE: with `tow` the set-up gun with its trails open, pitched about its axle, else trails closed; not drawn when a man carries it, the gun mesh then added to his figure on the `load` frame) with its crew sorted in depth around it
@@ -102,8 +111,9 @@
   the mortar pit, MG fighting positions, the US, British and Afrikakorps base defences, the Vickers nest and the
   Afrikakorps HMG nest (structure batch 1, `docs/structure-model-plan.md`), the 17-pounder, Bofors, 20 mm Flak and 88
   emplacements, the Obice pit (structure batch 2), the four US fighting positions, the German fighting nest and the US
-  gun pit; bunkers (the German base defence among them), turrets, tunnels, the 25-pounder and BL 5.5-inch pits (no
-  model yet), the dead drop and the point fortification stay tokens
+  gun pit. Eight more are models of class `structure` naming their squads (structure batch 3: the German bunkers, the
+  German base defence among them); turrets, tunnels, the 25-pounder and BL 5.5-inch pits (no model yet), the dead drop
+  and the point fortification stay tokens
 - `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewSlots(gun, unit)`, `crewFigures(…)`, `packedNow(unit)` (a team weapon on the move; a unit structure never), `emplacementCrew(unit, gun, entity)` (S7 batch 3: the unit with the men an emplacement shows at its gun's working slots, up to the first armed one, dressed as `entity`), `riderFigures(…)`, `createModels(…).mesh(id, faction)` (a model's parts with its riders), `casualtyFigure(unit, member, art, faction, k, crew)`;
   `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k } / { work: k, sweep: true })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
@@ -118,7 +128,7 @@
   (a piece built length / grow long and drawn grow times: it keeps its length, its stones, bags and posts grow with the men)
   (false when the model has no builder): a line piece baked at its angle to 1° (a run turned 180° is the same frame), its
   length to 0.1 m and the zoom's bake scale, once; `bake: false` as for props within 30°. `LINES`, `lineMesh`
-- `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `paletteOf`
+- `Mesh` (`add(m, R, t)` keeps m's vertex colours and pattern uv), `viewFor`, `lightFor`, `renderMesh`, `bakeSprite`; `teamWeapon`, `vehicle`, `build`; `TEAM_WEAPONS`, `VEHICLES`, `BLUEPRINT_VEHICLES`, `EMPLACEMENTS`, `WORKS`, `paletteOf`
 - `poseBones(fig, pose, build, girth)`, `skinMesh(fig, mesh, bones)`, `figureMesh(fig, look, { pose, man })`, `manFor(look, seed)`,
   `solveLimb(fig, pose, [root, mid, end], target, pole, build, girth, flex = [1, 0, 0])`, `rotation(axis, rad)` (pose: bone name → 3×3 rotation about its head, relative to its parent)
 - `dressedMesh(fig, look, wardrobe, outfitId, { pose, man, kit, cap, capColour, mark, net })` (mark: the squad type's { light, deep, on: helmet | band } on the whole headgear or its band and on the armbands, each in the shade `toneOn(mark, under)` picks, the one further in CIE ΔE; figures carry it). A zone colour `'@id'` prints pattern `id` of `data/art/patterns.json` (wardrobe.patterns) on that zone; `net` puts the `net` pattern on the helmet's outside

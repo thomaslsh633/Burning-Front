@@ -402,9 +402,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   not a squad); a gun too big for a pit in its hex gets a horseshoe of bags, open where its trails, legs or men pass the
   ring, and the 88 is set up on its cross with the bogies taken away; a team weapon set up in a trench hex stands in the
   trench, with no pit (S7 batch 4, look only); a set-up gun stands in the middle of its pit, the 88 on the centre of its
-  cross with all its men inside the ring (2026-12-26, look only); the base defences are MG nests (structure batch 1);
-  bunkers, turrets, tunnels and the 25-pounder and BL 5.5-inch pits stay tokens until they have models; a dune is
-  ground, not an object on it:
+  cross with all its men inside the ring (2026-12-26, look only); the British and Afrikakorps base defences are MG nests
+  (structure batch 1); the German bunkers and base defence are Tobruks, concrete roofs flush with the ground round a
+  neck or an octagonal pit with the MG gunner or mortar crew standing in it, the command bunker with a periscope and
+  aerial, the relay point with a crank mast, and the anti-tank bunker a PaK 40 behind a concrete parapet (structure
+  batch 3, look only); turrets, tunnels and the 25-pounder and BL 5.5-inch pits stay tokens until they have models; a
+  dune is ground, not an object on it:
   rippled sand risen into a soft ridge about a metre high (a snowdrift in winter; S8, look only: its cover, sight and cost
   stay the object's); soft patches, craters and tyre
   tracks dress the ground (look only, seeded by the map); the hex grid is a faint

@@ -35,7 +35,8 @@
   `pitOf(…).bags` false: the scrape without its ring. S7 batch 4: `pitOf(unit, faction, 7/√3)` cuts the pit down to its
   hex and says where the gun's low parts or its men pass the ring (`open`), and pitRing leaves those runs out (a big gun
   gets a horseshoe open behind); a team weapon on a trench hex (the trench lines) gets no pit, the trench holds it; an
-  emplacement keeps its pit there, a trench leading into it
+  emplacement keeps its pit there, a trench leading into it. Structure batch 3: a unit structure drawn as its own model
+  (models class `structure`, a bunker) lies on its hex with no pit and no shadow blob
 - colours (`colours.js`): faction colours for banners and units (`teamColour`), fixed side colours for capture and territory (`sideColour`: blue first side, red second)
 - frame composition order
 

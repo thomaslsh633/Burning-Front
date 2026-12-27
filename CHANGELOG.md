@@ -3,6 +3,15 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The German bunkers as Tobruks (2026-12-27)
+- The eight German bunkers are drawn as Tobruks from the 1945 US handbook on German fortifications instead of discs: a
+  concrete roof flush with the ground round a neck, entrance steps behind it. The bunker is bare; the MG 42 bunker and
+  the German base defence carry an MG 42 on the neck's rail, its gunner's head and shoulders out; the command bunker a
+  periscope and a frame aerial; the Luftwaffe relay point a 9 m crank mast on guy ropes; the mortar bunker and Siege Camp
+  are an octagonal pit with a GrW 34 and two crew; the anti-tank bunker a PaK 40 and two crew behind a concrete parapet
+  with a 65° embrasure. 30 of the 42 structures now have a look (structure batch 3). Look only: rules unchanged.
+- Nothing under the ground casts a shadow any more (a pit's inside).
+
 ## rewrite — The Obice da 210/22 in its pit (2026-12-26)
 - v214's 21 cm Obice da 210/22 is ported unchanged as a team weapon model and draws the German Obice emplacement instead
   of a disc: the gun set up on its firing base, its spade blades dug in, four gunners in Wehrmacht dress at the breech

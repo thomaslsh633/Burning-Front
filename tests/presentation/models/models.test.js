@@ -172,7 +172,7 @@ test('emplacements (S7 batch 3): each names a unit structure; a gun emplacement 
   }
 });
 
-test('emplacements: always set up in a pit, the gun\'s working slots manned; a fighting position a pit alone; a bunker stays a token', () => {
+test('emplacements: always set up in a pit, the gun\'s working slots manned; a fighting position a pit alone; a bunker its own model, no pit', () => {
   const s = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
     units: [{ team: 'blue', sbps: 'mortar_pit_81mm_us', pos: { c: 3, r: 3 } }, { team: 'blue', sbps: 'fighting_position_us', pos: { c: 5, r: 3 } },
       { team: 'red', sbps: 'at_gun_88mm_no_sandbags_ger', pos: { c: 7, r: 3 } }, { team: 'red', sbps: 'bunker_ger', pos: { c: 9, r: 3 } }] }, data);
@@ -184,7 +184,7 @@ test('emplacements: always set up in a pit, the gun\'s working slots manned; a f
   assert.deepEqual(models.pitOf(s.units.u2, 'american'), { r: art.emplacements.fighting_position_us.pit * grow, reach: 0, bags: true, open: [] }, 'a fighting position: its pit');
   assert.equal(models.pitOf(s.units.u3, 'german').bags, false, 'the 88 without sandbags: a scrape, no ring');
   assert.equal(models.pitOf(s.units.u4, 'german'), null);
-  assert.ok(models.has('mortar_pit_81mm_us') && models.has('fighting_position_us') && !models.has('bunker_ger'), 'a bunker has no model: a token');
+  assert.ok(models.has('mortar_pit_81mm_us') && models.has('fighting_position_us') && models.has('bunker_ger'), 'a bunker is drawn as its Tobruk (structure batch 3), with no gun pit');
   assert.deepEqual(crewSlots(art.models.m81, s.units.u1), art.models.m81.crew, 'set up: the gun\'s crew slots, not its packed ones');
   const crew = crewFigures(emplacementCrew(s.units.u1, art.models.m81, 'crew_mortar_us'), data.units, art, 'american', art.models.m81);
   assert.deepEqual(crew.map(f => f.pose), ['gun-layer', 'mortar-loader'], 'the layer and the loader man it, no guards');

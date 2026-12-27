@@ -1,10 +1,11 @@
-// Vehicle and team-weapon class templates (D7-1, D7-2h): a model record (data/art/models.json) built into bake-engine meshes
-// (bake.js; x forward, y left, z up, metres, origin on the ground under the hull's centre). Hull and turret are separate
-// meshes so the turret can be baked in its own direction.
+// Vehicle, team-weapon and structure class templates (D7-1, D7-2h, structure batch 3): a model record
+// (data/art/models.json) built into bake-engine meshes (bake.js; x forward, y left, z up, metres, origin on the ground
+// under the hull's centre). Hull and turret are separate meshes so the turret can be baked in its own direction.
 import { Mesh } from './bake.js';
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { VEHICLES } from './vehicles.js';
 import { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
+import { EMPLACEMENTS } from './emplacements.js';
 
 /** A team weapon (team-weapons.js): { hull: set up, packed: on the move }, in its side's paint, drawn k times its size (a
  *  squad's own gun by its barrel: squad.js gunScale). A gun with `tow` moves with its trails open, lifted by the crew: the
@@ -49,11 +50,12 @@ function middle(pts) {
   return (lo + hi) / 2;
 }
 
-/** A vehicle ported from v214 (vehicles.js) or drawn from blueprints (blueprint-vehicles.js): its builder's mesh in the side's paint, moved so the model's centre `x0`
+/** A vehicle ported from v214 (vehicles.js) or drawn from blueprints (blueprint-vehicles.js), or a unit structure built in
+ *  code (emplacements.js, structure batch 3): its builder's mesh in the side's paint, moved so the model's centre `x0`
  *  (v214's X0) is the origin. With a `pivot` (v214's tp: the turret ring centre, builder frame) the triangles built as
  *  the turret are a mesh of their own around it. → { hull, turret?, pivot? } */
-export function vehicle(m, paint) {
-  const all = (VEHICLES[m.builder] ?? BLUEPRINT_VEHICLES[m.builder])(paletteOf(paint)), x0 = m.x0 ?? 0, hull = new Mesh(), turret = m.pivot && new Mesh();
+function parts(all, m) {
+  const x0 = m.x0 ?? 0, hull = new Mesh(), turret = m.pivot && new Mesh();
   hull.mats = all.mats;
   if (turret) turret.mats = all.mats;
   for (let j = 0; j < all.M.length; j++) {
@@ -63,8 +65,10 @@ export function vehicle(m, paint) {
   }
   return turret ? { hull, turret, pivot: [m.pivot[0] - x0, m.pivot[1], m.pivot[2]] } : { hull };
 }
+export const vehicle = (m, paint) => parts((VEHICLES[m.builder] ?? BLUEPRINT_VEHICLES[m.builder])(paletteOf(paint)), m);
+const structure = (m, paint) => parts(EMPLACEMENTS[m.builder](paletteOf(paint)), m);
 
-const TEMPLATES = { team_weapon: teamWeapon, vehicle };
+const TEMPLATES = { team_weapon: teamWeapon, vehicle, structure };
 
 /** A model record (data/art/models.json) built in a paint (a team weapon k times its size): { hull, turret?, pivot?, packed? }. */
 export const build = (m, paint, k) => TEMPLATES[m.class](m, paint, k);

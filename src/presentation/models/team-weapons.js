@@ -514,8 +514,9 @@ function lafette34(paint, o, body) {
   }
   return M;
 }
-// MG 42: stamped square jacket with its cooling slots, muzzle booster, fishtail stock, bipod folded under the jacket
-function mg42Body(M, L, { gun, wood, grip, K }, BZ) {
+// MG 42: stamped square jacket with its cooling slots, muzzle booster, fishtail stock, bipod folded under the jacket (also on
+// a Tobruk's ring rail: emplacements.js); along +x, its bore at height BZ
+export function mg42Body(M, L, { gun, wood, grip, K }, BZ) {
   L('x', [.562, 0, BZ], [[0, 0], [0, .016], [.008, .016], [.010, .022], [.053, .022], [.055, .012], [.098, .011], [.098, 0]], 14, gun);   // muzzle booster + cap
   for (let k = 0; k < 5; k++) L('x', [.578 + k * .008, 0, BZ], [[0, .0215], [0, .0235], [.003, .0235], [.003, .0215]], 14, K.black);   // booster ribs
   M.hex8([[.54, -.023, BZ - .030], [.562, -.016, BZ - .016], [.562, .016, BZ - .016], [.54, .023, BZ - .030], [.54, -.023, BZ + .016], [.562, -.016, BZ + .012], [.562, .016, BZ + .012], [.54, .023, BZ + .016]], gun);   // jacket nose

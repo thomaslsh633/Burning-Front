@@ -271,7 +271,7 @@ export function bakeSprite(mesh, { yaw, pitch, scale, makeCanvas, shadow = true,
   const view = viewFor(0, (pitch * Math.PI) / 180), L = lightFor(0), c = Math.cos(yaw), s = Math.sin(yaw);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (let i = 0; i < mesh.P.length; i += 3) {   // bounds of the model and of its shadow on the ground
-    const X = mesh.P[i], Y = -mesh.P[i + 1], Z = mesh.P[i + 2], wx = X * c - Y * s, wy = X * s + Y * c, q = Z / L[2];
+    const X = mesh.P[i], Y = -mesh.P[i + 1], Z = mesh.P[i + 2], wx = X * c - Y * s, wy = X * s + Y * c, q = Math.max(0, Z) / L[2];   // under the ground casts nothing (a pit's inside)
     for (let k = 0; k < 2; k++) {
       const ax = k ? wx - L[0] * q : wx, ay = k ? wy - L[1] * q : wy, az = k ? 0 : Z;
       const sx = (view.a1 * ax + view.a2 * ay) * scale, sy = (view.b1 * ax + view.b2 * ay - view.b3 * az) * scale;
@@ -289,7 +289,7 @@ export function bakeSprite(mesh, { yaw, pitch, scale, makeCanvas, shadow = true,
     for (let t = 0; t < nt; t++) {
       if (!mesh.mats[mesh.M[t]].shadow) continue;
       for (let k = 0; k < 3; k++) {
-        const i = t * 9 + k * 3, q = WP[i + 2] / L[2], X = WP[i] - L[0] * q, Y = WP[i + 1] - L[1] * q, o = n * 9 + k * 3;
+        const i = t * 9 + k * 3, q = Math.max(0, WP[i + 2]) / L[2], X = WP[i] - L[0] * q, Y = WP[i + 1] - L[1] * q, o = n * 9 + k * 3;
         SG[o] = (view.a1 * X + view.a2 * Y) * scale + px; SG[o + 1] = (view.b1 * X + view.b2 * Y) * scale + py;
       }
       n++;

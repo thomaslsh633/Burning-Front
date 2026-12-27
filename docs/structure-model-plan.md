@@ -11,7 +11,8 @@ after sheet and the user's approval.
 ## 1. Where they are now
 
 - Drawn (S7 batch 3): 11 gun emplacements as their gun in a pit with its crew, 6 fighting positions as a pit; structure
-  batches 1 and 2 (2026-12-26) added 4 MG nests and the Obice, so 20 structures remain discs.
+  batches 1 and 2 (2026-12-26) added 4 MG nests and the Obice, so 20 structures remain discs; batch 3 (2026-12-27) the
+  8 German bunkers, so 12 remain.
 - On a map today: only the MG 42 bunker (`skirmish`, twice). The rest reach play later:
   - engineer build lists (the build menu, `logic/build`, is not built yet): bunker, command bunker, Luftwaffe relay point
     and Pantherturm (German pioneers); the Tourelle and the partisan tunnel (US engineers, riflemen, scouts);
@@ -41,7 +42,13 @@ after sheet and the user's approval.
    reaches about 7 m from its hex centre: in play it holds one hex until large emplacements (SPEC §6, seven hexes) are
    built.
 3. **A, the German field bunker (8):** after the user picks the bunker reference. First because the MG 42 bunker is
-   the only disc on a map today.
+   the only disc on a map today. Done 2026-12-27 (the Tobruk family, A1): six models built in code
+   (`emplacements.js`, model class `structure`), each a hull drawn on its hex centre: the Vf 58c Ringstand bare (bunker),
+   with an MG 42 on its ring rail and its gunner (MG 42 bunker, German base defence), with a periscope and frame aerial
+   (command bunker), with a 9 m crank mast on guy ropes (Luftwaffe relay point); the mortar Tobruk with a GrW 34 and two
+   crew (mortar bunker, Siege Camp); a PaK 40 behind a concrete parapet with Type 630's embrasure and two crew (anti-tank
+   bunker; no room in one hex for the 58c beside it). The pits are drawn only as deep as the map's 35° view sees past the
+   roof's nearest edge, and the men in them are cut at that floor.
 4. **D2, the 25-pdr and BL 5.5-inch (5):** two new gun models after their references; then their pits. Needed for
    Campaign 1 (Tobruk artillery).
 5. **C, turrets (2):** the Pantherturm, and the Tourelle once its basis is known.
