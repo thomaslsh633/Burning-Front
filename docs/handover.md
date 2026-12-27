@@ -108,12 +108,13 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   `reports/import/american.md`). Add them to the vocab and use them in `terrain.damage*`.
 - **Left out of the import (G-1):** squads whose CoH3 records do not fit a profile — 105 mm howitzers (US, German),
   Nebelwerfer 42, Land Mattress, Anzio Annie, Obice 210 (no sandbags), torch Obice (campaign entity), the British medic
-  (no weapon / sight), plus the goon gun pit weapon. They fire through abilities in CoH3 (placeholder weapons).
+  (no weapon / sight). They fire through abilities in CoH3 (placeholder weapons). The goon gun pit weapon is imported
+  since 2026-12-27 (mortar class).
 - **Imported but cannot fire (2026-12-18):** every vehicle and team weapon outside the logistics role fires a weapon or
   an ability (`tests/data/firing.test.js`; the British Priest barrage was the last, a designer override). Still silent:
-  logistics units (by design), garrison structures (fighting positions, bunkers: their occupants fire), and the built
-  25-pdr howitzer emplacements, goon gun pit and 20 mm AA point fortification, whose barrages CoH3 runs in state trees
-  (no shell count published): they need a hand-written ability like the Priest's.
+  logistics units (by design) and garrison structures (fighting positions, bunkers: their occupants fire). The built
+  25-pdr howitzer pits, goon gun pit and Hardpoint fire since 2026-12-27 (`docs/silent-structures-plan.md`; the
+  25-pdr barrage is a designer override of 8 CoH3 shells; `tests/data/firing.test.js` covers structures).
 - **Korean text:** 1409 of 1528 text keys in use have no Korean text (English: 782 missing after `node tools/i18n/seed.js`).
 - **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades.
 - **Barrages / blind fire / counter-battery:** built (blind fire and counter-battery 2026-12-11, delayed barrages

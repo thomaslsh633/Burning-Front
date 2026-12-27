@@ -39,10 +39,12 @@ export function importFaction(faction, squadIds) {
   }
   const flags = Object.entries(FLAG_TESTS).map(([id, test]) => ({ id, test }));
   const weaponOfItem = ref => last(EXT(ebpsByRef.get(ref)?.rec, 'weapon_ext')?.weapon?.instance_reference) || null;
+  // roster.armed_slot: entities whose first slot is empty but which come armed with a later one (the Hardpoint)
+  const armedSlot = new Map(Object.entries(roster.armed_slot || {}).map(([id, slot]) => [ebps.get(id)?.rec, slot]));
   const weaponIdsOf = rec => {
-    const out = [];
+    const out = [], slot = armedSlot.get(rec) ?? 0;
     // one weapon per hardpoint: later entries of the same hardpoint are alternatives swapped in by upgrades
-    for (const hp of EXT(rec, 'combat_ext')?.hardpoints || []) for (const t of (hp.hardpoint?.weapon_table || []).slice(0, 1)) {
+    for (const hp of EXT(rec, 'combat_ext')?.hardpoints || []) for (const t of (hp.hardpoint?.weapon_table || []).slice(slot, slot + 1)) {
       const item = (JSON.stringify(t).match(/ebps\/races\/[a-z_]+\/weapons\/[a-z0-9_/]+/) || [])[0];
       const w = item && weaponOfItem(item);
       if (w && !out.some(x => x.id === w)) out.push({ id: w, type: t.weapon?.type ?? 'default' });

@@ -74,7 +74,7 @@ Turns: recharge ÷ 10 s rounded up; hexes: metres ÷ 7 (data/balance/scale.json)
 | smoke_howitzer_cannone_105_ger | howitzer_cannone_da_105_ger | 105mm_howitzer_cannone_smoke_ger | 0 | 0 | 6 | 4 | 0 | 45 | 250 | — | heavy | 2 | 2 | 0.65 | 1 | 3–15 | 0 |
 | smoke_rifle_jaeger_ger | jaeger_ger, jaeger_3man_ger | smoke_rifle_grenade_jaeger_ger | 0 | 1 | 0 | 1 | 0 | 180 | 35 | — | — | | | | | | |
 | sturmpioneer_grenade_assault_ger | sturmpioneer_ger | grenade_pioneer_m39_ger | 80 | 25 | 3.5 | — | — | 30 | 17.5 | 25 mun | — | | | | | | |
-| toggle_he_ap_rounds_panzer_iv_ger | panzer_iv_cmd_ger, panzer_iv_command_ak | 75mm_panzer_iv_he_ger | 100 | 35 | 6 | — | — | 5 | 0 | — | — | | | | | | |
+| toggle_he_ap_rounds_panzer_iv_ger | panzer_iv_cmd_ger, panzer_iv_command_ak | 75mm_panzer_iv_he_ger | 100 | 65 | 5 | — | — | 5 | 0 | — | — | | | | | | |
 | toggle_p39_grenade_launcher_rounds_ger | — | grb_39_grenade_launcher_he_ger | 45 | 25 | 2.5 | — | — | 0 | 0 | — | — | | | | | | |
 | vet_stug_point_blank_ger | jagdpanzer_iv_sdkfz_162_ger, stug_iii_ger | 75mm_stug_he_rounds_ger | 120 | 35 | 4 | — | — | 5 | 25 | — | — | | | | | | |
 | wp_smoke_barrage_nebelwerfer_150mm_ger | — | 150mm_wp_smoke_nebelwerfer_ger | 0 | 0 | 7 | 6 | 0 | 70 | 160 | 40 mun | rocket | 2 | 2 | 0.72 | 2 | 5–12 | 0 |
@@ -100,7 +100,7 @@ Turns: recharge ÷ 10 s rounded up; hexes: metres ÷ 7 (data/balance/scale.json)
 | barrage_81mm_mortar_pit_us | mortar_pit_81mm_us | 81mm_mortar_pit_barrage_us | 100 | 20 | 4.5 | 6 (6 / 6) | 600 | 20 | 110 | — | mortar | 1 | 2 | 0.72 | 0 | 2–10 | 200 |
 | barrage_81mm_mortar_us | mortar_81mm_us | 81mm_mortar_barrage_us | 100 | 20 | 4.5 | 6 | 600 | 20 | 90 | — | mortar | 1 | 2 | 0.72 | 0 | 3–10 | 200 |
 | barrage_at_gun_3in_m5_us | at_gun_3in_m5_us | 3in_at_gun_barrage_us | 120 | 120 | 7 | 6 (8 / 0) | 720 | 60 | 120 | 35 mun | — | | | | | | |
-| barrage_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_barrage_us | 120 | 20 | 7 | 6 (6 / 6) | 720 | 20 | 110 | — | — | | | | | | |
+| barrage_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_barrage_us | 120 | 20 | 7 | 6 (6 / 6) | 720 | 20 | 110 | — | mortar | 1 | 2 | 0.76 | 0 | 2–10 | 240 |
 | barrage_halftrack_75mm_suppressing_airburst_us | halftrack_75mm_us, halftrack_75mm_x2_us | 75mm_howitzer_halftrack_suppressing_airburst_us | 120 | 15 | 8.5 | 6 | 720 | 45 | 90 | — | light | 1 | 1 | 0.8 | 0 | 2–10 | 120 |
 | barrage_halftrack_75mm_us | halftrack_75mm_us, halftrack_75mm_x2_us | 75mm_howitzer_halftrack_us | 120 | 30 | 6 | 6 (8 / 8) | 720 | 45 | 90 | — | light | 1 | 1 | 0.8 | 0 | 2–10 | 120 |
 | barrage_howitzer_105mm_us | howitzer_105mm_us | 105mm_howitzer_us | 160 | 1000 | 9 | 6 (6 / 6) | 960 | 60 | 300 | — | heavy | 2 | 2 | 0.66 | 1 | 3–15 | 320 |
@@ -141,17 +141,17 @@ Turns: recharge ÷ 10 s rounded up; hexes: metres ÷ 7 (data/balance/scale.json)
 | satchel_charge_paratrooper_us | fallschirmpioneers_ger, paratrooper_us, canadian_heavy_infantry_uk | satchel_charge_paratrooper_us | 600 | 1000 | 5 | 1 (1 / 1) | 600 | 30 | 10 | 45 mun | — | | | | | | |
 | smoke_81mm_mortar_pit_us | mortar_pit_81mm_us | 81mm_mortar_pit_smoke_us | 0 | 0 | 0 | 6 (6 / 6) | 0 | 20 | 110 | — | mortar | 1 | 2 | 0.79 | 0 | 2–10 | 0 |
 | smoke_81mm_mortar_us | mortar_81mm_us | 81mm_mortar_smoke_us | 0 | 0 | 0 | 4 | 0 | 20 | 90 | — | mortar | 1 | 2 | 0.63 | 0 | 3–10 | 0 |
-| smoke_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_smoke_us | 0 | 0 | 0 | 6 (6 / 6) | 0 | 20 | 110 | — | — | | | | | | |
+| smoke_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_smoke_us | 0 | 0 | 0 | 6 (6 / 6) | 0 | 20 | 110 | — | mortar | 1 | 2 | 0.79 | 0 | 2–10 | 0 |
 | smoke_rifle_grenade_scout_us | artillery_observers_us, pathfinder_us, scout_us | smoke_rifle_grenade_scout_us | 0 | 1 | 0 | 1 | 0 | 180 | 35 | — | — | | | | | | |
 | smoke_shot_chaffee_us | chaffee_us, chaffee_x2_us | chaffee_smoke_shot_us | 0 | 0 | 3 | 1 (1 / 1) | 0 | 120 | 40 | — | — | | | | | | |
 | smoke_shot_greyhound_us | — | chaffee_smoke_shot_us | 0 | 0 | 3 | 1 (1 / 1) | 0 | 120 | 40 | — | — | | | | | | |
 | sticky_bomb_french_us | — | sticky_bomb_rifleman_us | 120 | 1000 | 0.2 | 1 | 120 | 30 | 15 | 25 mun | — | | | | | | |
 | sticky_bomb_riflemen_us | riflemen_us, infantry_assault_riflemen_us | sticky_bomb_rifleman_us | 120 | 1000 | 0.2 | 1 | 120 | 30 | 15 | 25 mun | — | | | | | | |
 | tread_shot_stuart_us | stuart_blade_us | 37mm_treadshot_stuart_uk | 80 | 1000 | 2 | — | — | 60 | 40 | 30 mun | — | | | | | | |
-| veterancy_1a_air_burst_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_airburst_us | 120 | 12 | 8.5 | 6 (6 / 6) | 720 | 20 | 110 | 20 mun | — | | | | | | |
+| veterancy_1a_air_burst_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_airburst_us | 120 | 12 | 8.5 | 6 (6 / 6) | 720 | 20 | 110 | 20 mun | mortar | 1 | 2 | 0.79 | 0 | 2–10 | 240 |
 | veterancy_1a_air_burst_mortar_pit_us | mortar_pit_81mm_us | 81mm_mortar_pit_timed_fuze_us | 100 | 10 | 8.5 | 6 (6 / 6) | 600 | 20 | 110 | 20 mun | mortar | 1 | 2 | 0.79 | 0 | 2–10 | 200 |
 | veterancy_1a_bunker_buster_sherman_bulldozer_us | sherman_bulldozer_us, sherman_bulldozer_x2_us | 105mm_sherman_bulldozer_bunker_buster_us | 600 | 1000 | 5 | 1 (1 / 1) | 600 | 30 | 40 | 30 mun | — | | | | | | |
-| veterancy_1a_delayed_fuze_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_delayed_fuze_us | 192 | 1000 | 5 | 6 (6 / 6) | 1152 | 20 | 110 | 20 mun | — | | | | | | |
+| veterancy_1a_delayed_fuze_goon_gun_pit_us | goon_gun_pit_us | goon_gun_pit_delayed_fuze_us | 192 | 1000 | 5 | 6 (6 / 6) | 1152 | 20 | 110 | 20 mun | mortar | 1 | 2 | 0.61 | 0 | 2–10 | 384 |
 | veterancy_1a_delayed_fuze_mortar_pit_us | mortar_pit_81mm_us | 81mm_mortar_pit_delayed_fuze_us | 160 | 1000 | 5 | 6 (6 / 6) | 960 | 20 | 110 | 20 mun | mortar | 1 | 2 | 0.61 | 0 | 2–10 | 320 |
 | veterancy_1a_suppression_air_burst_mortar_pit_us | mortar_pit_81mm_us | 81mm_mortar_pit_suppressing_air_burst_us | 100 | 10 | 8.5 | 6 (6 / 6) | 600 | 20 | 110 | 20 mun | mortar | 1 | 2 | 0.79 | 0 | 2–10 | 200 |
 | veterancy_1a_suppression_airburst_mortar_81mm_us | mortar_81mm_us | 81mm_mortar_suppressing_airburst_us | 100 | 10 | 8.5 | 6 | 600 | 20 | 95 | 20 mun | mortar | 1 | 2 | 0.79 | 0 | 3–10 | 200 |

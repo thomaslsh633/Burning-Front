@@ -1,5 +1,8 @@
 # Silent structures: plan (2026-12-27)
 
+**Done 2026-12-27** (8 shells for the 25-pdr, approved by the user): all three fixes as planned. A trial import moved no
+other unit's numbers. Three DAK weapon files only list the same records in a new order.
+
 All 42 unit structures now have a model, but four of the gun structures still never fire (`docs/handover.md` §5,
 "Imported but cannot fire"). This plan makes them fire. The numbers come from CoH3 wherever CoH3 publishes them.
 Where it does not, the fix is a designer override, as was done for the Priest.

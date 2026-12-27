@@ -32,6 +32,13 @@
     "hex": 1,
     "detect_hex": 0
    },
+   "weapons": [
+    {
+     "weapon": "20mm_flakvierling_fortification_ak",
+     "mount": "turret",
+     "slot": "main"
+    }
+   ],
    "construction": {
     "build_turns": 2,
     "footprint_hex": 1

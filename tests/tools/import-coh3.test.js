@@ -25,6 +25,12 @@ test('one weapon per hardpoint: upgrade alternatives are not extra guns', () => 
   assert.ok(!ws.includes('76mm_sherman_us'));
 });
 
+test('roster.armed_slot: the Hardpoint comes armed with the quad 20 mm from the second slot of its hardpoint', () => {
+  const { files: ak } = importFaction('afrika_korps', ['point_fortification_20mm_aa_ak']);
+  const e = Object.values(ak.ebps).map(c => c.point_fortification_cache_20mm_aa_ak).find(Boolean);
+  assert.deepEqual(e.weapons.map(w => w.weapon), ['20mm_flakvierling_fortification_ak']);
+});
+
 test('indirect accuracy = chance to land on the hex from the scatter ellipse', () => {
   const m = find('weapon', '81mm_mortar_us').attack.accuracy;
   assert.ok(m.near > 0 && m.near <= 1 && m.far <= m.near);

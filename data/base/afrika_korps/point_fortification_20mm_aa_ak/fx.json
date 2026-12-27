@@ -1,4 +1,12 @@
 {
+ "weapon": {
+  "20mm_flakvierling_fortification_ak": {
+   "name": "weapon.20mm_flakvierling_fortification_ak.name",
+   "sound": {
+    "fire": "cannon_burst"
+   }
+  }
+ },
  "ebps": {
   "point_fortification_cache_20mm_aa_ak": {
    "name": "entity.point_fortification_cache_20mm_aa_ak.name",

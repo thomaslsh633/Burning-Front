@@ -19,7 +19,8 @@
       "patterns": [
         "mortar",
         "grw",
-        "4_2"
+        "4_2",
+        "goon_gun"
       ],
       "delayed": true,
       "usage_turns": 1,

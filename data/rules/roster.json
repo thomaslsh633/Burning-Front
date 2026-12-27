@@ -108,5 +108,8 @@
         "num": 2
       }
     ]
+  },
+  "armed_slot": {
+    "point_fortification_cache_20mm_aa_ak": 1
   }
 }

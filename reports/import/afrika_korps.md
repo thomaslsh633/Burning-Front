@@ -12,8 +12,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | mg34_hmg_bunker_ak | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | bunker_hmg_ak | entity · buildings | — |
 | hmg_bunker_ak | squad · emplacements | role "suppression" guessed from main weapon class hmg |
+| 20mm_flakvierling_fortification_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | point_fortification_cache_20mm_aa_ak | entity · buildings | — |
-| point_fortification_20mm_aa_ak | squad · emplacements | role "logistics" guessed from main weapon class none |
+| point_fortification_20mm_aa_ak | squad · emplacements | role "anti_light_vehicle" guessed from main weapon class cannon_burst |
 | mp40_assault_panzergrenadier_ak | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | assault_panzergrenadier_ak | entity · infantry | — |
 | assault_panzergrenadier_ak | squad · infantry | role "anti_infantry" guessed from main weapon class smg |

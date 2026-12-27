@@ -1,4 +1,30 @@
 {
+ "weapon": {
+  "goon_gun_pit_us": {
+   "name": "weapon.goon_gun_pit_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "goon_gun_pit_barrage_us": {
+   "name": "weapon.goon_gun_pit_barrage_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "goon_gun_pit_airburst_us": {
+   "name": "weapon.goon_gun_pit_airburst_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  },
+  "goon_gun_pit_delayed_fuze_us": {
+   "name": "weapon.goon_gun_pit_delayed_fuze_us.name",
+   "sound": {
+    "fire": "mortar"
+   }
+  }
+ },
  "ebps": {
   "goon_gun_pit_us": {
    "name": "entity.goon_gun_pit_us.name",

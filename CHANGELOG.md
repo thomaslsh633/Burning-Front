@@ -3,6 +3,17 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The silent gun structures fire (2026-12-27)
+- The goon gun pit fires its 4.2-inch mortar and its barrage (2 shells a turn, range 2–10). It was not counted as a mortar,
+  so none of its guns came in. Its veteran airburst and delayed-fuze barrages come with it.
+- The Hardpoint fires its quad 20 mm (range 6). CoH3 keeps that gun in the second slot of the Hardpoint's mount, so it was
+  left out before.
+- The 25-pdr howitzer pits (UK and Africa UK) fire an HE barrage: 2 shells every 2 turns over 7 hexes, range 3–15. CoH3
+  runs this barrage in a state tree, so it is a designer override with 8 CoH3 shells, the count CoH3 gives for the same
+  gun's base barrage. Their airburst, AP and creeping barrages are still to come.
+- Every gun structure now fires. Garrison holds fire through their occupants, and the tunnels and the dead drop are
+  logistics.
+
 ## rewrite — The Hardpoint, the tunnels and the dead drop (2026-12-27)
 - The Hardpoint is the Sd.Kfz. 7/1's 2 cm Flakvierling 38 standing on its own base in a sangar, a ring of dry stone
   with two courses of sandbags on top, open behind, its gunner on the seat and two loaders beside; the guns turn over

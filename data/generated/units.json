@@ -2,6 +2,2015 @@
  "factions": {
   "afrika_korps": {
    "weapon": {
+    "tank_gun": {
+     "20mm_8_rad_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_8_rad_ak",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 16,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 24,
+       "mid": 20,
+       "far": 16
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5,
+        "penetration": 0.5
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.75,
+        "mid": 0.42,
+        "far": 0.36
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 197,
+        "mid": 197,
+        "far": 197
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.3,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 0.67,
+        "far": 0.75
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 3.5,
+       "distance_ratio": 1,
+       "distance_max_m": 3.5,
+       "fow_angle": 1.1,
+       "fow_distance": 1.1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "88mm_elefant_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/88mm_elefant_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 280,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.1,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 313,
+        "mid": 313,
+        "far": 313
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.1,
+        "mid": 0.08,
+        "far": 0.05
+       },
+       "distance_m": {
+        "near": 2,
+        "mid": 3,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": false
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 1,
+       "distance_max_m": 4.3,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "20mm_250_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_250_ak",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 12,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 16,
+       "mid": 14,
+       "far": 13
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5,
+        "penetration": 0.5
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.52,
+        "mid": 0.42,
+        "far": 0.36
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 144,
+        "mid": 144,
+        "far": 144
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.3,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 0.75,
+        "far": 1
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 3.5,
+       "distance_ratio": 1,
+       "distance_max_m": 3.5,
+       "fow_angle": 1.1,
+       "fow_distance": 1.1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "20mm_halftrack_flak_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_halftrack_flak_ak",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 5,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 16,
+       "mid": 14,
+       "far": 12
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5,
+        "penetration": 0.5
+       },
+       "aircraft": {
+        "damage": 4
+       }
+      },
+      "traits": [
+       "anti_air",
+       "anti_air_through_cover",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.68,
+        "mid": 0.62,
+        "far": 0.58
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 230,
+        "mid": 221,
+        "far": 192
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.3,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "suppression": {
+        "near": 0.2,
+        "mid": 0.15,
+        "far": 0.1
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6.5,
+       "distance_ratio": 1,
+       "distance_max_m": 6,
+       "fow_angle": 3,
+       "fow_distance": 2
+      },
+      "suppression": {
+       "amount": 0.04,
+       "nearby_mult": 0.75,
+       "nearby_radius_m": 15
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "20mm_l6_40_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_l6_40_ak",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 16,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 45,
+       "mid": 25,
+       "far": 15
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.18,
+        "mid": 0.15,
+        "far": 0.13
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 205,
+        "mid": 205,
+        "far": 205
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.1,
+        "mid": 0.1,
+        "far": 0.1
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.35,
+        "far": 0.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 1,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 2,
+       "distance_ratio": 1,
+       "distance_max_m": 2,
+       "fow_angle": 1.1,
+       "fow_distance": 1.1
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_marder_iii_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_marder_iii_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 160,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 300,
+       "mid": 250,
+       "far": 220
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.1,
+        "mid": 0.06,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 8
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 203,
+        "mid": 203,
+        "far": 202
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.1,
+        "mid": 0.08,
+        "far": 0.05
+       },
+       "distance_m": {
+        "near": 2,
+        "mid": 3,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": false
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 1,
+       "distance_max_m": 4,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_p26_40_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_p26_40_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 160,
+       "mid": 140,
+       "far": 125
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 131,
+        "mid": 131,
+        "far": 131
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.84,
+        "mid": 0.25,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.38,
+        "mid": 1,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6.5,
+       "distance_ratio": 1,
+       "distance_max_m": 6,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "37mm_panzer_iii_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/37mm_panzer_iii_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 80,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 65,
+       "mid": 55,
+       "far": 50
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.06,
+        "far": 0.05
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 107,
+        "mid": 107,
+        "far": 107
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.3,
+        "far": 0.05
+       },
+       "distance_m": {
+        "near": 0.44,
+        "mid": 0.88,
+        "far": 1.31
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 1,
+       "distance_max_m": 4.4,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "50mm_long_barrel_panzer_iii_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/50mm_long_barrel_panzer_iii_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 130,
+       "mid": 120,
+       "far": 110
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 140,
+        "mid": 140,
+        "far": 140
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.33,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.25,
+        "mid": 0.5,
+        "far": 3
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 1,
+       "distance_max_m": 6,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_panzer_iii_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_panzer_iii_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 80,
+       "mid": 70,
+       "far": 50
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 137,
+        "mid": 137,
+        "far": 137
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.35,
+        "mid": 0.25,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 4,
+        "far": 6
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 4,
+       "distance_ratio": 0.5,
+       "distance_max_m": 6,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_panzer_iv_ger": {
+      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_panzer_iv_ger",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 200,
+       "mid": 170,
+       "far": 140
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.05
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 152,
+        "mid": 152,
+        "far": 152
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.33,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 0.33,
+        "mid": 0.5,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 9.5,
+       "distance_ratio": 1,
+       "distance_max_m": 4,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_panzer_iv_ap_ger": {
+      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_panzer_iv_ap_ger",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 100,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 90,
+       "mid": 85,
+       "far": 75
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 114,
+        "mid": 114,
+        "far": 114
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.15,
+        "far": 0.05
+       },
+       "distance_m": {
+        "near": 0.1,
+        "mid": 0.2,
+        "far": 0.25
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 1,
+       "distance_max_m": 4,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "20mm_flakvierling_fortification_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_flakvierling_fortification_ak",
+      "class": "cannon_burst",
+      "fire_rule": "single_shot",
+      "damage": 5,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 16,
+       "mid": 14,
+       "far": 12
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5,
+        "penetration": 0.5
+       },
+       "aircraft": {
+        "damage": 2
+       }
+      },
+      "traits": [
+       "anti_air",
+       "anti_air_through_cover",
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.55,
+        "mid": 0.5,
+        "far": 0.43
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 240,
+        "mid": 230,
+        "far": 201
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.5,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.9,
+        "mid": 0.45,
+        "far": 0.23
+       },
+       "distance_m": {
+        "near": 0.75,
+        "mid": 1,
+        "far": 1.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 0.1,
+       "distance_max_m": 10,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_semovente_at_ger": {
+      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_semovente_at_ger",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 150,
+       "mid": 150,
+       "far": 150
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 169,
+        "mid": 169,
+        "far": 169
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.14,
+        "mid": 0.1,
+        "far": 0.07
+       },
+       "distance_m": {
+        "near": 2,
+        "mid": 3,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 1,
+       "distance_max_m": 10,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "47mm_cannone_da_47_32_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/47mm_cannone_da_47_32_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 80,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 75,
+       "mid": 73,
+       "far": 70
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 128,
+        "mid": 127,
+        "far": 126
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.25,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 1.5,
+        "far": 2.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 8.5,
+       "distance_ratio": 1,
+       "distance_max_m": 5.5,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.85
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "88mm_tiger_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/88mm_tiger_ak",
+      "class": "cannon_large",
+      "fire_rule": "single_shot",
+      "damage": 240,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 300,
+       "mid": 250,
+       "far": 220
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 230,
+        "mid": 230,
+        "far": 230
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.6,
+        "mid": 0.33,
+        "far": 0.19
+       },
+       "distance_m": {
+        "near": 0.25,
+        "mid": 1.5,
+        "far": 3.5
+       },
+       "suppression": {
+        "near": 0.2,
+        "mid": 0.15,
+        "far": 0.1
+       },
+       "max_members": -1,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7.5,
+       "distance_ratio": 1,
+       "distance_max_m": 4.3,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_stug_iii_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_stug_iii_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 250,
+       "mid": 200,
+       "far": 180
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.1,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 7
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 169,
+        "mid": 169,
+        "far": 169
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.1,
+        "mid": 0.09,
+        "far": 0.05
+       },
+       "distance_m": {
+        "near": 2,
+        "mid": 3,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 2,
+       "friendly_fire": false
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 1,
+       "distance_max_m": 7,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "75mm_stug_iii_short_ak": {
+      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_stug_iii_short_ak",
+      "class": "cannon",
+      "fire_rule": "single_shot",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 100,
+       "mid": 100,
+       "far": 100
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 5
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 125,
+        "mid": 125,
+        "far": 125
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.25,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0.25,
+        "mid": 1,
+        "far": 4
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 4,
+       "distance_ratio": 0.025,
+       "distance_max_m": 4,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "deflection": {
+       "damage_ratio": 0.25
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      }
+     }
+    },
     "light_machine_gun": {
      "mg34_coaxial_8_rad_ak": {
       "coh3_ref": "weapon/afrika_korps/small_arms/machine_gun/light_machine_gun/mg34_coaxial_8_rad_ak",
@@ -1354,1895 +3363,6 @@
       },
       "ammo": {
        "per_shot": 1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      }
-     }
-    },
-    "tank_gun": {
-     "20mm_8_rad_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_8_rad_ak",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 16,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 24,
-       "mid": 20,
-       "far": 16
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5,
-        "penetration": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.75,
-        "mid": 0.42,
-        "far": 0.36
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 197,
-        "mid": 197,
-        "far": 197
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.3,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.67,
-        "far": 0.75
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 3.5,
-       "distance_ratio": 1,
-       "distance_max_m": 3.5,
-       "fow_angle": 1.1,
-       "fow_distance": 1.1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "88mm_elefant_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/88mm_elefant_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 280,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 1000,
-       "mid": 1000,
-       "far": 1000
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.1,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 10
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 313,
-        "mid": 313,
-        "far": 313
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.1,
-        "mid": 0.08,
-        "far": 0.05
-       },
-       "distance_m": {
-        "near": 2,
-        "mid": 3,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 4.3,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "20mm_250_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_250_ak",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 12,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 16,
-       "mid": 14,
-       "far": 13
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5,
-        "penetration": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.52,
-        "mid": 0.42,
-        "far": 0.36
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 144,
-        "mid": 144,
-        "far": 144
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.3,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.75,
-        "far": 1
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 3.5,
-       "distance_ratio": 1,
-       "distance_max_m": 3.5,
-       "fow_angle": 1.1,
-       "fow_distance": 1.1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "20mm_halftrack_flak_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_halftrack_flak_ak",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 5,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 16,
-       "mid": 14,
-       "far": 12
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5,
-        "penetration": 0.5
-       },
-       "aircraft": {
-        "damage": 4
-       }
-      },
-      "traits": [
-       "anti_air",
-       "anti_air_through_cover",
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.68,
-        "mid": 0.62,
-        "far": 0.58
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 230,
-        "mid": 221,
-        "far": 192
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.3,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "suppression": {
-        "near": 0.2,
-        "mid": 0.15,
-        "far": 0.1
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 6.5,
-       "distance_ratio": 1,
-       "distance_max_m": 6,
-       "fow_angle": 3,
-       "fow_distance": 2
-      },
-      "suppression": {
-       "amount": 0.04,
-       "nearby_mult": 0.75,
-       "nearby_radius_m": 15
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "20mm_l6_40_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/20mm_l6_40_ak",
-      "class": "cannon_burst",
-      "fire_rule": "single_shot",
-      "damage": 16,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 45,
-       "mid": 25,
-       "far": 15
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.18,
-        "mid": 0.15,
-        "far": 0.13
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 205,
-        "mid": 205,
-        "far": 205
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.5,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.1,
-        "mid": 0.1,
-        "far": 0.1
-       },
-       "distance_m": {
-        "near": 0,
-        "mid": 0.35,
-        "far": 0.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 2,
-       "distance_ratio": 1,
-       "distance_max_m": 2,
-       "fow_angle": 1.1,
-       "fow_distance": 1.1
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_marder_iii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_marder_iii_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 160,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 300,
-       "mid": 250,
-       "far": 220
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.1,
-        "mid": 0.06,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 8
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 203,
-        "mid": 203,
-        "far": 202
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.1,
-        "mid": 0.08,
-        "far": 0.05
-       },
-       "distance_m": {
-        "near": 2,
-        "mid": 3,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 1,
-       "distance_max_m": 4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_p26_40_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_p26_40_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 160,
-       "mid": 140,
-       "far": 125
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 131,
-        "mid": 131,
-        "far": 131
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.84,
-        "mid": 0.25,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.38,
-        "mid": 1,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 6.5,
-       "distance_ratio": 1,
-       "distance_max_m": 6,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "37mm_panzer_iii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/37mm_panzer_iii_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 80,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 65,
-       "mid": 55,
-       "far": 50
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.06,
-        "far": 0.05
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 107,
-        "mid": 107,
-        "far": 107
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.3,
-        "far": 0.05
-       },
-       "distance_m": {
-        "near": 0.44,
-        "mid": 0.88,
-        "far": 1.31
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 4.4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "50mm_long_barrel_panzer_iii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/50mm_long_barrel_panzer_iii_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 130,
-       "mid": 120,
-       "far": 110
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 140,
-        "mid": 140,
-        "far": 140
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.33,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.25,
-        "mid": 0.5,
-        "far": 3
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 6,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_panzer_iii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_panzer_iii_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 80,
-       "mid": 70,
-       "far": 50
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 137,
-        "mid": 137,
-        "far": 137
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.35,
-        "mid": 0.25,
-        "far": 0.2
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 4,
-        "far": 6
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 4,
-       "distance_ratio": 0.5,
-       "distance_max_m": 6,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_panzer_iv_ger": {
-      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_panzer_iv_ger",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 200,
-       "mid": 170,
-       "far": 140
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.05
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 152,
-        "mid": 152,
-        "far": 152
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.33,
-        "far": 0.25
-       },
-       "distance_m": {
-        "near": 0.33,
-        "mid": 0.5,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 4,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 9.5,
-       "distance_ratio": 1,
-       "distance_max_m": 4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_panzer_iv_ap_ger": {
-      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_panzer_iv_ap_ger",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 100,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 90,
-       "mid": 85,
-       "far": 75
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 114,
-        "mid": 114,
-        "far": 114
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.15,
-        "far": 0.05
-       },
-       "distance_m": {
-        "near": 0.1,
-        "mid": 0.2,
-        "far": 0.25
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 1,
-       "distance_max_m": 4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_semovente_at_ger": {
-      "coh3_ref": "weapon/german/ballistic_weapon/tank_gun/75mm_semovente_at_ger",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 150,
-       "mid": 150,
-       "far": 150
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 169,
-        "mid": 169,
-        "far": 169
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.14,
-        "mid": 0.1,
-        "far": 0.07
-       },
-       "distance_m": {
-        "near": 2,
-        "mid": 3,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 1,
-       "distance_max_m": 10,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "47mm_cannone_da_47_32_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/47mm_cannone_da_47_32_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 80,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 75,
-       "mid": 73,
-       "far": 70
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 128,
-        "mid": 127,
-        "far": 126
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.25,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 1.5,
-        "far": 2.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 8.5,
-       "distance_ratio": 1,
-       "distance_max_m": 5.5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.85
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "88mm_tiger_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/88mm_tiger_ak",
-      "class": "cannon_large",
-      "fire_rule": "single_shot",
-      "damage": 240,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 300,
-       "mid": 250,
-       "far": 220
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 230,
-        "mid": 230,
-        "far": 230
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.6,
-        "mid": 0.33,
-        "far": 0.19
-       },
-       "distance_m": {
-        "near": 0.25,
-        "mid": 1.5,
-        "far": 3.5
-       },
-       "suppression": {
-        "near": 0.2,
-        "mid": 0.15,
-        "far": 0.1
-       },
-       "max_members": -1,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 7.5,
-       "distance_ratio": 1,
-       "distance_max_m": 4.3,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_stug_iii_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_stug_iii_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 250,
-       "mid": 200,
-       "far": 180
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.1,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 7
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 169,
-        "mid": 169,
-        "far": 169
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.1,
-        "mid": 0.09,
-        "far": 0.05
-       },
-       "distance_m": {
-        "near": 2,
-        "mid": 3,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 2,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 1,
-       "distance_max_m": 7,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "75mm_stug_iii_short_ak": {
-      "coh3_ref": "weapon/afrika_korps/ballistic_weapon/tank_gun/75mm_stug_iii_short_ak",
-      "class": "cannon",
-      "fire_rule": "single_shot",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 100,
-       "mid": 100,
-       "far": 100
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "direct_share": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 5
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 125,
-        "mid": 125,
-        "far": 125
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.75,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.25,
-        "far": 0.15
-       },
-       "distance_m": {
-        "near": 0.25,
-        "mid": 1,
-        "far": 4
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 4,
-       "distance_ratio": 0.025,
-       "distance_max_m": 4,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "deflection": {
-       "damage_ratio": 0.25
       },
       "moving": {
        "can_fire": true,
@@ -11039,6 +11159,13 @@
        "hex": 1,
        "detect_hex": 0
       },
+      "weapons": [
+       {
+        "weapon": "20mm_flakvierling_fortification_ak",
+        "mount": "turret",
+        "slot": "main"
+       }
+      ],
       "construction": {
        "build_turns": 2,
        "footprint_hex": 1
@@ -14073,7 +14200,7 @@
      "point_fortification_20mm_aa_ak": {
       "coh3_ref": "sbps/races/afrika_korps/emplacements/point_fortification_20mm_aa_ak",
       "kind": "structure",
-      "role": "logistics",
+      "role": "anti_light_vehicle",
       "members": [
        {
         "entity": "point_fortification_cache_20mm_aa_ak",
@@ -16193,6 +16320,12 @@
       "name": "weapon.grenade_stun_panzerpioneer_ak.name",
       "sound": {
        "fire": "grenade"
+      }
+     },
+     "20mm_flakvierling_fortification_ak": {
+      "name": "weapon.20mm_flakvierling_fortification_ak.name",
+      "sound": {
+       "fire": "cannon_burst"
       }
      },
      "75mm_semovente_at_ger": {
@@ -21281,287 +21414,10 @@
       }
      }
     },
-    "light_artillery": {
-     "75mm_howitzer_halftrack_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_halftrack_us",
-      "class": "artillery_small",
-      "fire_rule": "artillery",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 30,
-       "mid": 30,
-       "far": 30
-      },
-      "vs_target": {
-       "sniper": {
-        "damage": 0.8
-       },
-       "bunker": {
-        "damage": 0.75,
-        "penetration": 2
-       },
-       "emplacement": {
-        "damage": 0.5,
-        "penetration": 2
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "indirect",
-       "accuracy": {
-        "near": 1,
-        "mid": 0.87,
-        "far": 0.64
-       },
-       "direct_share": {
-        "near": 0.8,
-        "mid": 0.63,
-        "far": 0.47
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 10
-       },
-       "shots_per_turn": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "damage_per_shot": {
-        "near": 120,
-        "mid": 120,
-        "far": 120
-       },
-       "accuracy_scale": {
-        "near": 0.6,
-        "mid": 0.6,
-        "far": 0.6
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.35,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.6,
-        "mid": 0.3,
-        "far": 0.2
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 1.5,
-        "far": 6
-       },
-       "suppression": {
-        "near": 1,
-        "mid": 0.75,
-        "far": 0.5
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 6.5,
-       "distance_ratio": 0.125,
-       "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.5
-      },
-      "indirect": {
-       "class": "assault",
-       "usage_turns": 1,
-       "spread_hex": 0,
-       "min_range_hex": 0,
-       "range_hex": 10
-      }
-     },
-     "75mm_howitzer_halftrack_suppressing_airburst_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_halftrack_suppressing_airburst_us",
-      "class": "artillery_small",
-      "fire_rule": "artillery",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 15,
-       "mid": 15,
-       "far": 15
-      },
-      "vs_target": {
-       "sniper": {
-        "damage": 0.8
-       },
-       "bunker": {
-        "damage": 0.75,
-        "penetration": 2
-       },
-       "emplacement": {
-        "damage": 0.5,
-        "penetration": 2
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "indirect",
-       "accuracy": {
-        "near": 1,
-        "mid": 0.83,
-        "far": 0.47
-       },
-       "direct_share": {
-        "near": 0.8,
-        "mid": 0.66,
-        "far": 0.64
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 10
-       },
-       "shots_per_turn": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "damage_per_shot": {
-        "near": 120,
-        "mid": 120,
-        "far": 120
-       },
-       "accuracy_scale": {
-        "near": 0.6,
-        "mid": 0.6,
-        "far": 0.6
-       },
-       "arc_deg": 20,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.35,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.6,
-        "mid": 0.45,
-        "far": 0.25
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 1.5,
-        "far": 6
-       },
-       "suppression": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 8,
-       "distance_ratio": 0.125,
-       "distance_max_m": 8,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "suppression": {
-       "amount": 0.4,
-       "nearby_mult": 0.5,
-       "nearby_radius_m": 10
-      },
-      "deflection": {
-       "damage_ratio": 0
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.5
-      },
-      "indirect": {
-       "class": "assault",
-       "usage_turns": 1,
-       "spread_hex": 0,
-       "min_range_hex": 0,
-       "range_hex": 10
-      }
-     },
-     "75mm_pack_howitzer_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_pack_howitzer_us",
-      "class": "artillery_small",
+    "mortar": {
+     "goon_gun_pit_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/goon_gun_pit_us",
+      "class": "mortar",
       "fire_rule": "artillery",
       "damage": 120,
       "damage_type": "explosive",
@@ -21589,7 +21445,6 @@
       "traits": [
        "ignores_blockers",
        "emplace_required",
-       "emplace_faces_target",
        "friendly_fire",
        "attack_ground",
        "replaceable",
@@ -21599,8 +21454,8 @@
        "fire_mode": "indirect",
        "accuracy": {
         "near": 1,
-        "mid": 0.7,
-        "far": 0.16
+        "mid": 1,
+        "far": 0.31
        },
        "direct_share": {
         "near": 0,
@@ -21622,11 +21477,11 @@
         "far": 120
        },
        "accuracy_scale": {
-        "near": 0.72,
-        "mid": 0.72,
-        "far": 0.72
+        "near": 0.62,
+        "mid": 0.62,
+        "far": 0.62
        },
-       "arc_deg": 60,
+       "arc_deg": 360,
        "vs_cover": {
         "light": {
          "suppression": 0.5
@@ -21676,9 +21531,9 @@
        "friendly_fire": true
       },
       "scatter": {
-       "angle_deg": 7,
-       "distance_ratio": 0.125,
-       "distance_max_m": 10,
+       "angle_deg": 6,
+       "distance_ratio": 0.05,
+       "distance_max_m": 6,
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
@@ -21689,33 +21544,37 @@
        "required": true,
        "setup_turns": 1,
        "teardown_turns": 0,
-       "faces_target": true
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 1
+       "faces_target": false
       },
       "indirect": {
-       "class": "light",
+       "class": "mortar",
        "usage_turns": 1,
        "spread_hex": 0,
        "min_range_hex": 2,
        "range_hex": 10
       }
      },
-     "75mm_howitzer_scott_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_scott_us",
-      "class": "artillery_mobile",
+     "goon_gun_pit_barrage_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/goon_gun_pit_barrage_us",
+      "class": "mortar",
       "fire_rule": "artillery",
       "damage": 120,
       "damage_type": "explosive",
       "penetration": {
-       "near": 30,
-       "mid": 30,
-       "far": 30
+       "near": 20,
+       "mid": 20,
+       "far": 20
       },
       "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
        "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.5,
         "penetration": 2
        },
        "vehicle": {
@@ -21723,18 +21582,19 @@
        }
       },
       "traits": [
+       "ignores_blockers",
+       "emplace_required",
        "friendly_fire",
        "attack_ground",
        "replaceable",
-       "fire_on_move",
        "reveals_on_fire"
       ],
       "attack": {
        "fire_mode": "indirect",
        "accuracy": {
         "near": 1,
-        "mid": 1,
-        "far": 1
+        "mid": 0.78,
+        "far": 0.1
        },
        "direct_share": {
         "near": 0,
@@ -21742,8 +21602,8 @@
         "far": 0
        },
        "range_hex": {
-        "min": 0,
-        "max": 9
+        "min": 2,
+        "max": 10
        },
        "shots_per_turn": {
         "near": 2,
@@ -21756,9 +21616,9 @@
         "far": 120
        },
        "accuracy_scale": {
-        "near": 0.67,
-        "mid": 0.67,
-        "far": 0.67
+        "near": 0.92,
+        "mid": 0.92,
+        "far": 0.92
        },
        "arc_deg": 360,
        "vs_cover": {
@@ -21792,278 +21652,14 @@
       },
       "aoe": {
        "damage": {
-        "near": 0.35,
-        "mid": 0.25,
+        "near": 0.4,
+        "mid": 0.3,
         "far": 0.2
        },
        "distance_m": {
         "near": 0,
-        "mid": 2,
-        "far": 5.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 0.0875,
-       "distance_max_m": 7,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "deflection": {
-       "damage_ratio": 0.15
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.5
-      },
-      "indirect": {
-       "class": "assault",
-       "usage_turns": 1,
-       "spread_hex": 0,
-       "min_range_hex": 0,
-       "range_hex": 9
-      }
-     },
-     "75mm_howitzer_barrage_scott_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_barrage_scott_us",
-      "class": "artillery_mobile",
-      "fire_rule": "artillery",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 30,
-       "mid": 30,
-       "far": 30
-      },
-      "vs_target": {
-       "bunker": {
-        "penetration": 2
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "indirect",
-       "accuracy": {
-        "near": 1,
-        "mid": 1,
-        "far": 0.13
-       },
-       "direct_share": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 10
-       },
-       "shots_per_turn": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "damage_per_shot": {
-        "near": 120,
-        "mid": 120,
-        "far": 120
-       },
-       "accuracy_scale": {
-        "near": 0.8,
-        "mid": 0.8,
-        "far": 0.8
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "suppression": 0.5
-        },
-        "heavy": {
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "damage": 0.75,
-         "suppression": 0
-        },
-        "negative": {
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.35,
-        "mid": 0.25,
-        "far": 0.2
-       },
-       "distance_m": {
-        "near": 0,
-        "mid": 2,
-        "far": 5.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 3,
-       "friendly_fire": true
-      },
-      "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 0.0875,
-       "distance_max_m": 7,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "deflection": {
-       "damage_ratio": 0.15
-      },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
-      },
-      "indirect": {
-       "class": "assault",
-       "usage_turns": 1,
-       "spread_hex": 0,
-       "min_range_hex": 0,
-       "range_hex": 10
-      }
-     },
-     "75mm_howitzer_barrage_bunker_buster_scott_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_barrage_bunker_buster_scott_us",
-      "class": "artillery_mobile",
-      "fire_rule": "artillery",
-      "damage": 120,
-      "damage_type": "explosive",
-      "penetration": {
-       "near": 35,
-       "mid": 35,
-       "far": 35
-      },
-      "vs_target": {
-       "building": {
-        "damage": 1.3334,
-        "penetration": 2
-       },
-       "vehicle": {
-        "damage": 0.75
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "fire_on_move",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "indirect",
-       "accuracy": {
-        "near": 0.7,
-        "mid": 0.58,
-        "far": 0.16
-       },
-       "direct_share": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 10
-       },
-       "shots_per_turn": {
-        "near": 2,
-        "mid": 2,
-        "far": 2
-       },
-       "damage_per_shot": {
-        "near": 120,
-        "mid": 120,
-        "far": 120
-       },
-       "accuracy_scale": {
-        "near": 0.63,
-        "mid": 0.63,
-        "far": 0.63
-       },
-       "arc_deg": 360,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.3,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 1,
-        "mid": 0.25,
-        "far": 0.2
-       },
-       "distance_m": {
-        "near": 1,
-        "mid": 2,
-        "far": 5.5
+        "mid": 0.35,
+        "far": 6
        },
        "suppression": {
         "near": 0,
@@ -22074,53 +21670,62 @@
        "friendly_fire": true
       },
       "scatter": {
-       "angle_deg": 5,
-       "distance_ratio": 0.5,
-       "distance_max_m": 6,
+       "angle_deg": 10,
+       "distance_ratio": 0.1125,
+       "distance_max_m": 11.25,
        "fow_angle": 1.25,
        "fow_distance": 1.25
       },
-      "suppression": {
-       "amount": 0.01,
-       "nearby_mult": 1,
-       "nearby_radius_m": 10
-      },
       "deflection": {
-       "damage_ratio": 0
+       "damage_ratio": 0.15
       },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
       },
       "indirect": {
-       "class": "assault",
+       "class": "mortar",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 0,
+       "min_range_hex": 2,
        "range_hex": 10
       }
      },
-     "75mm_howitzer_wp_shot_scott_us": {
-      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_wp_shot_scott_us",
-      "class": "artillery_mobile",
+     "goon_gun_pit_airburst_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/goon_gun_pit_airburst_us",
+      "class": "mortar",
       "fire_rule": "artillery",
-      "damage": 10,
+      "damage": 120,
       "damage_type": "explosive",
       "penetration": {
-       "near": 1,
-       "mid": 1,
-       "far": 1
+       "near": 12,
+       "mid": 12,
+       "far": 12
       },
       "vs_target": {
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "emplacement": {
+        "damage": 0.75,
+        "penetration": 5
+       },
        "vehicle": {
-        "damage": 0.75
+        "damage": 0.5
+       },
+       "team_weapon": {
+        "penetration": 3
        }
       },
       "traits": [
+       "ignores_blockers",
+       "emplace_required",
        "friendly_fire",
        "attack_ground",
        "replaceable",
-       "fire_on_move",
        "reveals_on_fire"
       ],
       "attack": {
@@ -22128,7 +21733,7 @@
        "accuracy": {
         "near": 1,
         "mid": 1,
-        "far": 1
+        "far": 0.2
        },
        "direct_share": {
         "near": 0,
@@ -22136,7 +21741,7 @@
         "far": 0
        },
        "range_hex": {
-        "min": 0,
+        "min": 2,
         "max": 10
        },
        "shots_per_turn": {
@@ -22145,14 +21750,9 @@
         "far": 2
        },
        "damage_per_shot": {
-        "near": 10,
-        "mid": 10,
-        "far": 10
-       },
-       "accuracy_scale": {
-        "near": 0.8,
-        "mid": 0.8,
-        "far": 0.8
+        "near": 120,
+        "mid": 120,
+        "far": 120
        },
        "arc_deg": 360,
        "vs_cover": {
@@ -22186,428 +21786,111 @@
       },
       "aoe": {
        "damage": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
+        "near": 0.25,
+        "mid": 0.45,
+        "far": 0.25
        },
        "distance_m": {
-        "near": 1,
-        "mid": 2.5,
-        "far": 5
+        "near": 0.25,
+        "mid": 0.5,
+        "far": 9.5
        },
        "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
+        "near": 1,
+        "mid": 1,
+        "far": 0.75
        },
-       "max_members": 3,
+       "max_members": 5,
        "friendly_fire": true
       },
-      "moving": {
-       "can_fire": true,
-       "accuracy": 0.75
+      "scatter": {
+       "angle_deg": 8,
+       "distance_ratio": 0.075,
+       "distance_max_m": 8,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "deflection": {
+       "damage_ratio": 0
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
       },
       "indirect": {
-       "class": "assault",
+       "class": "mortar",
        "usage_turns": 1,
        "spread_hex": 0,
-       "min_range_hex": 0,
+       "min_range_hex": 2,
        "range_hex": 10
-      },
-      "scatter": {
-       "angle_deg": 0,
-       "distance_ratio": 0,
-       "distance_max_m": 0
       }
-     }
-    },
-    "infantry_anti_tank_weapon": {
-     "bazooka_bazooka_team_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/bazooka_bazooka_team_us",
-      "class": "bazooka",
-      "fire_rule": "single_shot",
-      "damage": 60,
-      "damage_type": "ballistic",
+     },
+     "goon_gun_pit_delayed_fuze_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/mortar/goon_gun_pit_delayed_fuze_us",
+      "class": "mortar",
+      "fire_rule": "artillery",
+      "damage": 192,
+      "damage_type": "explosive",
       "penetration": {
-       "near": 200,
-       "mid": 125,
-       "far": 110
+       "near": 1000,
+       "mid": 1000,
+       "far": 1000
       },
       "vs_target": {
-       "building": {
-        "accuracy": 10
-       },
        "bunker": {
-        "accuracy": 10,
-        "penetration": 10
-       },
-       "infantry": {
-        "accuracy": 0.01,
-        "damage": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.07,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 80,
-        "mid": 78,
-        "far": 74
-       },
-       "arc_deg": 120,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.5,
-        "mid": 0.5,
-        "far": 0.5
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.5,
-        "far": 0.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 1,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 8.5,
-       "distance_ratio": 0.55,
-       "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.35
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "bazooka_paratroopers_us": {
-      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/bazooka_paratroopers_us",
-      "class": "bazooka",
-      "fire_rule": "single_shot",
-      "damage": 60,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 200,
-       "mid": 125,
-       "far": 110
-      },
-      "vs_target": {
-       "building": {
-        "accuracy": 10
-       },
-       "bunker": {
-        "accuracy": 10,
-        "penetration": 10
-       },
-       "infantry": {
-        "accuracy": 0.01,
-        "damage": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "replaceable",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.07,
-        "mid": 0.05,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 80,
-        "mid": 78,
-        "far": 74
-       },
-       "arc_deg": 120,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "aoe": {
-       "damage": {
-        "near": 0.5,
-        "mid": 0.5,
-        "far": 0.5
-       },
-       "distance_m": {
-        "near": 0.5,
-        "mid": 0.5,
-        "far": 0.5
-       },
-       "suppression": {
-        "near": 0,
-        "mid": 0,
-        "far": 0
-       },
-       "max_members": 1,
-       "friendly_fire": false
-      },
-      "scatter": {
-       "angle_deg": 8.5,
-       "distance_ratio": 0.55,
-       "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.35
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "panzerschreck_stormtrooper_ger": {
-      "coh3_ref": "weapon/german/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_stormtrooper_ger",
-      "class": "bazooka",
-      "fire_rule": "single_shot",
-      "damage": 160,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 300,
-       "mid": 180,
-       "far": 130
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5
-       },
-       "infantry": {
-        "accuracy": 0.5
-       }
-      },
-      "traits": [
-       "friendly_fire",
-       "attack_ground",
-       "reveals_on_fire"
-      ],
-      "attack": {
-       "fire_mode": "direct",
-       "accuracy": {
-        "near": 0.08,
-        "mid": 0.06,
-        "far": 0.04
-       },
-       "range_hex": {
-        "min": 0,
-        "max": 6
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
-       "damage_per_shot": {
-        "near": 189,
-        "mid": 165,
-        "far": 158
-       },
-       "arc_deg": 120,
-       "vs_cover": {
-        "light": {
-         "accuracy": 0.5,
-         "suppression": 0.5
-        },
-        "heavy": {
-         "accuracy": 0.5,
-         "damage": 0.5,
-         "suppression": 0.1
-        },
-        "garrison": {
-         "accuracy": 0.4,
-         "damage": 0.25,
-         "suppression": 0
-        },
-        "smoke": {
-         "accuracy": 0.25
-        },
-        "negative": {
-         "accuracy": 1.25,
-         "damage": 1.25,
-         "suppression": 1.5
-        }
-       },
-       "vs_suppressed": {
-        "accuracy": 0.5,
-        "suppression": 0.5
-       },
-       "vs_pinned": {
-        "accuracy": 0.25,
-        "suppression": 0.1
-       }
-      },
-      "ammo": {
-       "per_shot": 1
-      },
-      "scatter": {
-       "angle_deg": 20,
-       "distance_ratio": 0.5,
-       "distance_max_m": 5,
-       "fow_angle": 1.25,
-       "fow_distance": 1.25
-      },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.35
-      },
-      "deflection": {
-       "damage_ratio": 0
-      }
-     },
-     "boys_at_rifle_scoped_africa_uk": {
-      "coh3_ref": "weapon/british_africa/ballistic_weapon/infantry_anti_tank_weapon/boys_at_rifle_scoped_africa_uk",
-      "class": "sniper_gib",
-      "fire_rule": "single_shot",
-      "damage": 80,
-      "damage_type": "ballistic",
-      "penetration": {
-       "near": 84,
-       "mid": 72,
-       "far": 60
-      },
-      "vs_target": {
-       "building": {
-        "damage": 0.5
+        "damage": 0.75,
+        "penetration": 5
        },
        "emplacement": {
-        "damage": 0.5
+        "damage": 0.75,
+        "penetration": 5
+       },
+       "team_weapon": {
+        "penetration": 3
        }
       },
       "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "friendly_fire",
+       "attack_ground",
        "replaceable",
        "reveals_on_fire"
       ],
       "attack": {
-       "fire_mode": "direct",
+       "fire_mode": "indirect",
        "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.48
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 2,
+        "max": 10
+       },
+       "shots_per_turn": {
         "near": 2,
         "mid": 2,
         "far": 2
        },
-       "range_hex": {
-        "min": 0,
-        "max": 8
-       },
-       "shots_per_turn": {
-        "near": 1,
-        "mid": 1,
-        "far": 1
-       },
        "damage_per_shot": {
-        "near": 63,
-        "mid": 63,
-        "far": 63
+        "near": 192,
+        "mid": 192,
+        "far": 192
        },
-       "arc_deg": 90,
+       "accuracy_scale": {
+        "near": 0.62,
+        "mid": 0.62,
+        "far": 0.62
+       },
+       "arc_deg": 360,
        "vs_cover": {
         "light": {
          "suppression": 0.5
@@ -22616,39 +21899,69 @@
          "suppression": 0.1
         },
         "garrison": {
+         "damage": 0.25,
          "suppression": 0
         },
-        "smoke": {
-         "accuracy": 0.25,
-         "suppression": 0.05
-        },
         "negative": {
-         "accuracy": 1.25,
          "damage": 1.25,
          "suppression": 1.5
         }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
        }
       },
       "ammo": {
        "per_shot": 1
       },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.25,
+        "far": 0.15
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.5,
+        "far": 5
+       },
+       "suppression": {
+        "near": 0.1,
+        "mid": 0.1,
+        "far": 0.1
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
       "scatter": {
-       "angle_deg": 10,
-       "distance_ratio": 0.8,
-       "distance_max_m": 15,
-       "fow_angle": 1,
-       "fow_distance": 1
+       "angle_deg": 6,
+       "distance_ratio": 0.04,
+       "distance_max_m": 6,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
       },
       "deflection": {
-       "damage_ratio": 0.15
+       "damage_ratio": 0.2
       },
-      "moving": {
-       "can_fire": false,
-       "accuracy": 0.5
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": false
+      },
+      "indirect": {
+       "class": "mortar",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 2,
+       "range_hex": 10
       }
-     }
-    },
-    "mortar": {
+     },
      "81mm_mortar_us": {
       "coh3_ref": "weapon/american/explosive_weapon/mortar/81mm_mortar_us",
       "class": "mortar",
@@ -24029,6 +23342,1373 @@
        "spread_hex": 0,
        "min_range_hex": 2,
        "range_hex": 10
+      }
+     }
+    },
+    "light_artillery": {
+     "75mm_howitzer_halftrack_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_halftrack_us",
+      "class": "artillery_small",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 30,
+       "mid": 30,
+       "far": 30
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.5,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 0.87,
+        "far": 0.64
+       },
+       "direct_share": {
+        "near": 0.8,
+        "mid": 0.63,
+        "far": 0.47
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.6,
+        "mid": 0.6,
+        "far": 0.6
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.35,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.6,
+        "mid": 0.3,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 1.5,
+        "far": 6
+       },
+       "suppression": {
+        "near": 1,
+        "mid": 0.75,
+        "far": 0.5
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 6.5,
+       "distance_ratio": 0.125,
+       "distance_max_m": 5,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.5
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 10
+      }
+     },
+     "75mm_howitzer_halftrack_suppressing_airburst_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_halftrack_suppressing_airburst_us",
+      "class": "artillery_small",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 15,
+       "mid": 15,
+       "far": 15
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.5,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 0.83,
+        "far": 0.47
+       },
+       "direct_share": {
+        "near": 0.8,
+        "mid": 0.66,
+        "far": 0.64
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.6,
+        "mid": 0.6,
+        "far": 0.6
+       },
+       "arc_deg": 20,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.35,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.6,
+        "mid": 0.45,
+        "far": 0.25
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 1.5,
+        "far": 6
+       },
+       "suppression": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 8,
+       "distance_ratio": 0.125,
+       "distance_max_m": 8,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "suppression": {
+       "amount": 0.4,
+       "nearby_mult": 0.5,
+       "nearby_radius_m": 10
+      },
+      "deflection": {
+       "damage_ratio": 0
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.5
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 10
+      }
+     },
+     "75mm_pack_howitzer_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_pack_howitzer_us",
+      "class": "artillery_small",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 20,
+       "mid": 20,
+       "far": 20
+      },
+      "vs_target": {
+       "sniper": {
+        "damage": 0.8
+       },
+       "bunker": {
+        "damage": 0.75,
+        "penetration": 2
+       },
+       "emplacement": {
+        "damage": 0.5,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "ignores_blockers",
+       "emplace_required",
+       "emplace_faces_target",
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 0.7,
+        "far": 0.16
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 2,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.72,
+        "mid": 0.72,
+        "far": 0.72
+       },
+       "arc_deg": 60,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.4,
+        "mid": 0.3,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 0.35,
+        "far": 6
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 7,
+       "distance_ratio": 0.125,
+       "distance_max_m": 10,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "deflection": {
+       "damage_ratio": 0.15
+      },
+      "emplace": {
+       "required": true,
+       "setup_turns": 1,
+       "teardown_turns": 0,
+       "faces_target": true
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 1
+      },
+      "indirect": {
+       "class": "light",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 2,
+       "range_hex": 10
+      }
+     },
+     "75mm_howitzer_scott_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_scott_us",
+      "class": "artillery_mobile",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 30,
+       "mid": 30,
+       "far": 30
+      },
+      "vs_target": {
+       "bunker": {
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 9
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.67,
+        "mid": 0.67,
+        "far": 0.67
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.35,
+        "mid": 0.25,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 2,
+        "far": 5.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 0.0875,
+       "distance_max_m": 7,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "deflection": {
+       "damage_ratio": 0.15
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.5
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 9
+      }
+     },
+     "75mm_howitzer_barrage_scott_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_barrage_scott_us",
+      "class": "artillery_mobile",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 30,
+       "mid": 30,
+       "far": 30
+      },
+      "vs_target": {
+       "bunker": {
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 0.13
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.8,
+        "mid": 0.8,
+        "far": 0.8
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.35,
+        "mid": 0.25,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 0,
+        "mid": 2,
+        "far": 5.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 0.0875,
+       "distance_max_m": 7,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "deflection": {
+       "damage_ratio": 0.15
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 10
+      }
+     },
+     "75mm_howitzer_barrage_bunker_buster_scott_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_barrage_bunker_buster_scott_us",
+      "class": "artillery_mobile",
+      "fire_rule": "artillery",
+      "damage": 120,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 35,
+       "mid": 35,
+       "far": 35
+      },
+      "vs_target": {
+       "building": {
+        "damage": 1.3334,
+        "penetration": 2
+       },
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 0.7,
+        "mid": 0.58,
+        "far": 0.16
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 120,
+        "mid": 120,
+        "far": 120
+       },
+       "accuracy_scale": {
+        "near": 0.63,
+        "mid": 0.63,
+        "far": 0.63
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.3,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 0.25,
+        "far": 0.2
+       },
+       "distance_m": {
+        "near": 1,
+        "mid": 2,
+        "far": 5.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 4,
+       "friendly_fire": true
+      },
+      "scatter": {
+       "angle_deg": 5,
+       "distance_ratio": 0.5,
+       "distance_max_m": 6,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "suppression": {
+       "amount": 0.01,
+       "nearby_mult": 1,
+       "nearby_radius_m": 10
+      },
+      "deflection": {
+       "damage_ratio": 0
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 10
+      }
+     },
+     "75mm_howitzer_wp_shot_scott_us": {
+      "coh3_ref": "weapon/american/explosive_weapon/light_artillery/75mm_howitzer_wp_shot_scott_us",
+      "class": "artillery_mobile",
+      "fire_rule": "artillery",
+      "damage": 10,
+      "damage_type": "explosive",
+      "penetration": {
+       "near": 1,
+       "mid": 1,
+       "far": 1
+      },
+      "vs_target": {
+       "vehicle": {
+        "damage": 0.75
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "fire_on_move",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "indirect",
+       "accuracy": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "direct_share": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 10
+       },
+       "shots_per_turn": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "damage_per_shot": {
+        "near": 10,
+        "mid": 10,
+        "far": 10
+       },
+       "accuracy_scale": {
+        "near": 0.8,
+        "mid": 0.8,
+        "far": 0.8
+       },
+       "arc_deg": 360,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "damage": 0.75,
+         "suppression": 0
+        },
+        "negative": {
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "distance_m": {
+        "near": 1,
+        "mid": 2.5,
+        "far": 5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 3,
+       "friendly_fire": true
+      },
+      "moving": {
+       "can_fire": true,
+       "accuracy": 0.75
+      },
+      "indirect": {
+       "class": "assault",
+       "usage_turns": 1,
+       "spread_hex": 0,
+       "min_range_hex": 0,
+       "range_hex": 10
+      },
+      "scatter": {
+       "angle_deg": 0,
+       "distance_ratio": 0,
+       "distance_max_m": 0
+      }
+     }
+    },
+    "infantry_anti_tank_weapon": {
+     "bazooka_bazooka_team_us": {
+      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/bazooka_bazooka_team_us",
+      "class": "bazooka",
+      "fire_rule": "single_shot",
+      "damage": 60,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 200,
+       "mid": 125,
+       "far": 110
+      },
+      "vs_target": {
+       "building": {
+        "accuracy": 10
+       },
+       "bunker": {
+        "accuracy": 10,
+        "penetration": 10
+       },
+       "infantry": {
+        "accuracy": 0.01,
+        "damage": 0.5
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.07,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 80,
+        "mid": 78,
+        "far": 74
+       },
+       "arc_deg": 120,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.5,
+        "mid": 0.5,
+        "far": 0.5
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 0.5,
+        "far": 0.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 1,
+       "friendly_fire": false
+      },
+      "scatter": {
+       "angle_deg": 8.5,
+       "distance_ratio": 0.55,
+       "distance_max_m": 5,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.35
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "bazooka_paratroopers_us": {
+      "coh3_ref": "weapon/american/ballistic_weapon/infantry_anti_tank_weapon/bazooka_paratroopers_us",
+      "class": "bazooka",
+      "fire_rule": "single_shot",
+      "damage": 60,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 200,
+       "mid": 125,
+       "far": 110
+      },
+      "vs_target": {
+       "building": {
+        "accuracy": 10
+       },
+       "bunker": {
+        "accuracy": 10,
+        "penetration": 10
+       },
+       "infantry": {
+        "accuracy": 0.01,
+        "damage": 0.5
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.07,
+        "mid": 0.05,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 80,
+        "mid": 78,
+        "far": 74
+       },
+       "arc_deg": 120,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "aoe": {
+       "damage": {
+        "near": 0.5,
+        "mid": 0.5,
+        "far": 0.5
+       },
+       "distance_m": {
+        "near": 0.5,
+        "mid": 0.5,
+        "far": 0.5
+       },
+       "suppression": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+       },
+       "max_members": 1,
+       "friendly_fire": false
+      },
+      "scatter": {
+       "angle_deg": 8.5,
+       "distance_ratio": 0.55,
+       "distance_max_m": 5,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.35
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "panzerschreck_stormtrooper_ger": {
+      "coh3_ref": "weapon/german/ballistic_weapon/infantry_anti_tank_weapon/panzerschreck_stormtrooper_ger",
+      "class": "bazooka",
+      "fire_rule": "single_shot",
+      "damage": 160,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 300,
+       "mid": 180,
+       "far": 130
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5
+       },
+       "infantry": {
+        "accuracy": 0.5
+       }
+      },
+      "traits": [
+       "friendly_fire",
+       "attack_ground",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 0.08,
+        "mid": 0.06,
+        "far": 0.04
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 6
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 189,
+        "mid": 165,
+        "far": 158
+       },
+       "arc_deg": 120,
+       "vs_cover": {
+        "light": {
+         "accuracy": 0.5,
+         "suppression": 0.5
+        },
+        "heavy": {
+         "accuracy": 0.5,
+         "damage": 0.5,
+         "suppression": 0.1
+        },
+        "garrison": {
+         "accuracy": 0.4,
+         "damage": 0.25,
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       },
+       "vs_suppressed": {
+        "accuracy": 0.5,
+        "suppression": 0.5
+       },
+       "vs_pinned": {
+        "accuracy": 0.25,
+        "suppression": 0.1
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "scatter": {
+       "angle_deg": 20,
+       "distance_ratio": 0.5,
+       "distance_max_m": 5,
+       "fow_angle": 1.25,
+       "fow_distance": 1.25
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.35
+      },
+      "deflection": {
+       "damage_ratio": 0
+      }
+     },
+     "boys_at_rifle_scoped_africa_uk": {
+      "coh3_ref": "weapon/british_africa/ballistic_weapon/infantry_anti_tank_weapon/boys_at_rifle_scoped_africa_uk",
+      "class": "sniper_gib",
+      "fire_rule": "single_shot",
+      "damage": 80,
+      "damage_type": "ballistic",
+      "penetration": {
+       "near": 84,
+       "mid": 72,
+       "far": 60
+      },
+      "vs_target": {
+       "building": {
+        "damage": 0.5
+       },
+       "emplacement": {
+        "damage": 0.5
+       }
+      },
+      "traits": [
+       "replaceable",
+       "reveals_on_fire"
+      ],
+      "attack": {
+       "fire_mode": "direct",
+       "accuracy": {
+        "near": 2,
+        "mid": 2,
+        "far": 2
+       },
+       "range_hex": {
+        "min": 0,
+        "max": 8
+       },
+       "shots_per_turn": {
+        "near": 1,
+        "mid": 1,
+        "far": 1
+       },
+       "damage_per_shot": {
+        "near": 63,
+        "mid": 63,
+        "far": 63
+       },
+       "arc_deg": 90,
+       "vs_cover": {
+        "light": {
+         "suppression": 0.5
+        },
+        "heavy": {
+         "suppression": 0.1
+        },
+        "garrison": {
+         "suppression": 0
+        },
+        "smoke": {
+         "accuracy": 0.25,
+         "suppression": 0.05
+        },
+        "negative": {
+         "accuracy": 1.25,
+         "damage": 1.25,
+         "suppression": 1.5
+        }
+       }
+      },
+      "ammo": {
+       "per_shot": 1
+      },
+      "scatter": {
+       "angle_deg": 10,
+       "distance_ratio": 0.8,
+       "distance_max_m": 15,
+       "fow_angle": 1,
+       "fow_distance": 1
+      },
+      "deflection": {
+       "damage_ratio": 0.15
+      },
+      "moving": {
+       "can_fire": false,
+       "accuracy": 0.5
       }
      }
     },
@@ -29175,6 +29855,13 @@
        "hex": 1,
        "detect_hex": 0
       },
+      "weapons": [
+       {
+        "weapon": "goon_gun_pit_us",
+        "mount": "turret",
+        "slot": "main"
+       }
+      ],
       "hold": {
        "slots": 1,
        "heavy_weapons": true,
@@ -32732,7 +33419,7 @@
        "set": "goon_gun_pit_us"
       },
       "supply": {
-       "ammo": 45
+       "ammo": 18
       }
      },
      "hmg_50cal_fighting_position_us": {
@@ -33274,10 +33961,10 @@
       "target": "hex",
       "radius_hex": 1,
       "range_hex": {
-       "min": 4,
-       "max": 16
+       "min": 2,
+       "max": 10
       },
-      "cooldown_turns": 2,
+      "cooldown_turns": 1,
       "fog": true
      },
      "smoke_81mm_mortar_us": {
@@ -33391,6 +34078,87 @@
      }
     },
     "weapon": {
+     "barrage_goon_gun_pit_us": {
+      "coh3_ref": "abilities/american/team_weapons/barrage_goon_gun_pit_us",
+      "target": "hex",
+      "weapon": "goon_gun_pit_barrage_us",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.76,
+       "mid": 0.59,
+       "far": 0.08
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 2,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "fog": true
+     },
+     "veterancy_1a_air_burst_goon_gun_pit_us": {
+      "coh3_ref": "abilities/american/veterancy/team_weapons/goon_gun_pit/veterancy_1a_air_burst_goon_gun_pit_us",
+      "target": "hex",
+      "weapon": "goon_gun_pit_airburst_us",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.79,
+       "mid": 0.79,
+       "far": 0.16
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 2,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 20
+      },
+      "fog": true,
+      "requires": {
+       "rank": 1
+      }
+     },
+     "veterancy_1a_delayed_fuze_goon_gun_pit_us": {
+      "coh3_ref": "abilities/american/veterancy/team_weapons/goon_gun_pit/veterancy_1a_delayed_fuze_goon_gun_pit_us",
+      "target": "hex",
+      "weapon": "goon_gun_pit_delayed_fuze_us",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.61,
+       "mid": 0.61,
+       "far": 0.29
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 2,
+       "max": 10
+      },
+      "spread_hex": 0,
+      "cooldown_turns": 1,
+      "cost": {
+       "munition": 20
+      },
+      "fog": true,
+      "requires": {
+       "rank": 1
+      }
+     },
      "barrage_halftrack_75mm_us": {
       "coh3_ref": "abilities/american/vehicles/barrage_halftrack_75mm_us",
       "target": "hex",
@@ -36439,6 +37207,30 @@
       "name": "weapon.grease_gun_engineer_us.name",
       "sound": {
        "fire": "smg"
+      }
+     },
+     "goon_gun_pit_us": {
+      "name": "weapon.goon_gun_pit_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "goon_gun_pit_barrage_us": {
+      "name": "weapon.goon_gun_pit_barrage_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "goon_gun_pit_airburst_us": {
+      "name": "weapon.goon_gun_pit_airburst_us.name",
+      "sound": {
+       "fire": "mortar"
+      }
+     },
+     "goon_gun_pit_delayed_fuze_us": {
+      "name": "weapon.goon_gun_pit_delayed_fuze_us.name",
+      "sound": {
+       "fire": "mortar"
       }
      },
      "37mm_greyhound_us": {
@@ -58912,6 +59704,29 @@
       },
       "spread_hex": 1,
       "cooldown_turns": 1,
+      "fog": true
+     },
+     "barrage_howitzer_25pdr_uk": {
+      "coh3_ref": "abilities/british/team_weapons/barrage_howitzer_25pdr_uk",
+      "target": "hex",
+      "weapon": "25pdr_base_howitzer_uk",
+      "shells": 2,
+      "accuracy": {
+       "near": 0.9,
+       "mid": 0.9,
+       "far": 0.07
+      },
+      "direct_share": {
+       "near": 0,
+       "mid": 0,
+       "far": 0
+      },
+      "range_hex": {
+       "min": 3,
+       "max": 15
+      },
+      "spread_hex": 1,
+      "cooldown_turns": 2,
       "fog": true
      }
     },

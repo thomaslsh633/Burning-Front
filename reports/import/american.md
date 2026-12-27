@@ -9,7 +9,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | 30cal_fighting_position_base_defense_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | base_defense_us | entity · buildings | — |
 | base_defense_us | squad · emplacements | role "suppression" guessed from main weapon class hmg |
-| goon_gun_pit_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
+| goon_gun_pit_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | goon_gun_pit_us | entity · buildings | — |
 | goon_gun_pit_us | squad · emplacements | role "indirect" guessed from main weapon class mortar |
 | goon_gun_pit_us | veterancy | veterancy record not found: undefined; veterancy record not found: undefined; veterancy record not found: undefined |
@@ -336,13 +336,13 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | truck_4x4_us | veterancy | — |
 | truck_4x4_side_skirts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | command_truck_4x4_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| goon_gun_pit_barrage_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
-| barrage_goon_gun_pit_us | ability | requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
+| goon_gun_pit_barrage_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| barrage_goon_gun_pit_us | ability | barrage (mortar): 6 CoH3 shells over 40 s → 2 every 1 turns; requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
 | smoke_goon_gun_pit_us | ability | requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met); requirement required_ability_state not modelled (treated as met) |
-| goon_gun_pit_airburst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
-| veterancy_1a_air_burst_goon_gun_pit_us | ability | requirement required_any_in_list not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
-| goon_gun_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar); missing module indirect |
-| veterancy_1a_delayed_fuze_goon_gun_pit_us | ability | requirement required_any_in_list not modelled (treated as met) |
+| goon_gun_pit_airburst_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| veterancy_1a_air_burst_goon_gun_pit_us | ability | barrage (mortar): 6 CoH3 shells over 38 s → 2 every 1 turns; requirement required_any_in_list not modelled (treated as met); requirement required_player_upgrade not modelled (treated as met) |
+| goon_gun_pit_delayed_fuze_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| veterancy_1a_delayed_fuze_goon_gun_pit_us | ability | barrage (mortar): 6 CoH3 shells over 49 s → 2 every 1 turns; requirement required_any_in_list not modelled (treated as met) |
 | 105mm_howitzer_us | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | barrage_howitzer_105mm_us | ability | barrage (heavy): 6 CoH3 shells over 91 s → 2 every 2 turns; requirement required_player_upgrade not modelled (treated as met) |
 | 81mm_mortar_pit_barrage_us | weapon · mortar | vs_target ambient_building dropped (not in vocab); vs_target barbed_wire dropped (not in vocab); vs_target sandbag dropped (not in vocab); accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
@@ -423,14 +423,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | fighting_position_french_engineering_upgrade_us | squad · emplacements | fortified position: no CoH3 squad; made from its entity (cost, build time, hold) |
 | fighting_position_rifleman_us | entity · buildings | dropped module stealth (not allowed for buildings) |
 | fighting_position_rifleman_us | squad · emplacements | fortified position: no CoH3 squad; made from its entity (cost, build time, hold) |
-| goon_gun_pit_us | weapon left out | missing module "indirect" (must for mortar) |
-| goon_gun_pit_barrage_us | weapon left out | missing module "indirect" (must for mortar) |
-| goon_gun_pit_airburst_us | weapon left out | missing module "indirect" (must for mortar) |
-| goon_gun_pit_delayed_fuze_us | weapon left out | missing module "indirect" (must for mortar) |
 | 3in_at_gun_barrage_us | weapon left out | missing module "indirect" (must for heavy_artillery) |
-| barrage_goon_gun_pit_us | ability left out | weapon goon_gun_pit_barrage_us not imported |
-| veterancy_1a_air_burst_goon_gun_pit_us | ability left out | weapon goon_gun_pit_airburst_us not imported |
-| veterancy_1a_delayed_fuze_goon_gun_pit_us | ability left out | weapon goon_gun_pit_delayed_fuze_us not imported |
 | barrage_at_gun_3in_m5_us | ability left out | weapon 3in_at_gun_barrage_us not imported |
 | howitzer_105mm_us | squad left out | tw_howitzer_105mm_us: missing module "crew" (must for team_weapons) |
 | sandbag_wall_us | entity · buildings | — |

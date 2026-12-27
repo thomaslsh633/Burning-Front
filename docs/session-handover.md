@@ -74,6 +74,8 @@ vehicles) and paused mission making and balance: start those only when they ask.
 1. **Models for the unit structures**: done 2026-12-27 (structure batches 1–6): all 42 have a look, 27 as
    `emplacements` entries in `data/art/models.json`, 15 as models of class `structure` built in code (`emplacements.js`).
    Plan and references: `docs/structure-model-plan.md`, `docs/structure-references.md`.
+   **Silent structures**: done 2026-12-27 (`docs/silent-structures-plan.md`): the goon gun pit, the Hardpoint and both
+   25-pdr pits fire.
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**

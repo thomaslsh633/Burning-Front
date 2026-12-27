@@ -20,7 +20,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   Ranges follow v214 with riflemen at 6 (2026-11-28): 57 of the 59 v214 units match; Stuart 6, Scott 9, Brummbär 6, Stummel 7 are
   designer overrides (`data/units`); Priest and Whizbang fire their artillery by ability (ability ranges).
   The British Priest's 25-pdr barrage is a designer override (CoH3 runs it in a state tree): its item fires the Bishop's
-  25-pdr weapon, 6 CoH3 shells (as the Bishop), converted like any barrage (2026-12-18).
+  25-pdr weapon, 6 CoH3 shells (as the Bishop), converted like any barrage (2026-12-18). The 25-pdr howitzer pits' HE
+  barrage is the same kind of override (2026-12-27, user): the base howitzer's 25-pdr weapon, 8 CoH3 shells (the count
+  CoH3 publishes for that gun's base barrage, same 60 s recharge): 2 shells every 2 turns. The goon gun pit (4.2-inch)
+  is a mortar (`indirect.json` pattern `goon_gun`), and the Hardpoint comes armed with the quad 20 mm in its CoH3
+  hardpoint's second slot (`roster.json` `armed_slot`), so every gun structure fires (2026-12-27).
 - Sight: +1 for every unit (v200). A sight line that runs exactly between two hexes is traced on both sides and the clearer
   one counts; a shot entering a hex at a corner gets the better of the two edges' cover (2026-12-02, D6: one fixed side
   favoured one half of a map turned 180°).
@@ -252,7 +256,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - 105 mm concentrated barrage ability: 6 shells (CoH3 HE barrage), cooldown 4 turns (v214).
 - Rocket volley ability (Whizbang, Nebelwerfer): 5 rockets, radius 2, all land in the turn it is fired (v212).
   Delayed barrages (built 2026-12-18, user; v214 concentrated fire): a barrage ability whose weapon is of a `delayed` indirect
-  class (`data/balance/indirect.json`: mortar, light gun, SPG, heavy howitzer — 38 abilities) is paid, cools down, spends
+  class (`data/balance/indirect.json`: mortar, light gun, SPG, heavy howitzer — 42 abilities) is paid, cools down, spends
   the action and reveals and sound-ranges its gun when ordered, but its shells land at the start of the firing side's next
   own turn (the `strikes` phase), each as the gun fired it, even if the gun has died, moved or packed up since. The area
   (aimed hex + spread) is shown to both sides as red hatched hexes until then. Rocket volleys, assault guns, grenades and

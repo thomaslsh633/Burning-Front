@@ -11,3 +11,12 @@ test('every vehicle and team weapon outside the logistics role can fire', () => 
     .map(([id]) => id);
   assert.deepEqual(silent, []);
 });
+
+test('every structure fires, except logistics ones and garrison holds (their occupants fire); gun pits that hold a garrison still fire', () => {
+  const d = gameData(), weaponAbility = id => d.units.ability[id]?.weapon;
+  const exempt = s => s.role === 'logistics' || (s.role !== 'indirect' && s.members.some(m => d.units.ebps[m.entity]?.hold));
+  const silent = Object.entries(d.units.sbps).filter(([, s]) => s.kind === 'structure' && !exempt(s))
+    .filter(([, s]) => !s.members.some(m => d.units.ebps[m.entity]?.weapons?.length) && !(s.abilities || []).some(weaponAbility))
+    .map(([id]) => id);
+  assert.deepEqual(silent, []);
+});

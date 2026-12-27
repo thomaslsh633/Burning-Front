@@ -1,14 +1,97 @@
 {
+ "weapon": {
+  "barrage_goon_gun_pit_us": {
+   "coh3_ref": "abilities/american/team_weapons/barrage_goon_gun_pit_us",
+   "target": "hex",
+   "weapon": "goon_gun_pit_barrage_us",
+   "shells": 2,
+   "accuracy": {
+    "near": 0.76,
+    "mid": 0.59,
+    "far": 0.08
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 2,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "fog": true
+  },
+  "veterancy_1a_air_burst_goon_gun_pit_us": {
+   "coh3_ref": "abilities/american/veterancy/team_weapons/goon_gun_pit/veterancy_1a_air_burst_goon_gun_pit_us",
+   "target": "hex",
+   "weapon": "goon_gun_pit_airburst_us",
+   "shells": 2,
+   "accuracy": {
+    "near": 0.79,
+    "mid": 0.79,
+    "far": 0.16
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 2,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "cost": {
+    "munition": 20
+   },
+   "fog": true,
+   "requires": {
+    "rank": 1
+   }
+  },
+  "veterancy_1a_delayed_fuze_goon_gun_pit_us": {
+   "coh3_ref": "abilities/american/veterancy/team_weapons/goon_gun_pit/veterancy_1a_delayed_fuze_goon_gun_pit_us",
+   "target": "hex",
+   "weapon": "goon_gun_pit_delayed_fuze_us",
+   "shells": 2,
+   "accuracy": {
+    "near": 0.61,
+    "mid": 0.61,
+    "far": 0.29
+   },
+   "direct_share": {
+    "near": 0,
+    "mid": 0,
+    "far": 0
+   },
+   "range_hex": {
+    "min": 2,
+    "max": 10
+   },
+   "spread_hex": 0,
+   "cooldown_turns": 1,
+   "cost": {
+    "munition": 20
+   },
+   "fog": true,
+   "requires": {
+    "rank": 1
+   }
+  }
+ },
  "smoke": {
   "smoke_goon_gun_pit_us": {
    "coh3_ref": "abilities/american/team_weapons/smoke_goon_gun_pit_us",
    "target": "hex",
    "radius_hex": 1,
    "range_hex": {
-    "min": 4,
-    "max": 16
+    "min": 2,
+    "max": 10
    },
-   "cooldown_turns": 2,
+   "cooldown_turns": 1,
    "fog": true
   }
  }

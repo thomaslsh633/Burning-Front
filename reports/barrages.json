@@ -3627,20 +3627,20 @@
     "item": "w_75mm_panzer_iv_command_he_ger",
     "weapon": "75mm_panzer_iv_he_ger",
     "class": "cannon",
-    "cycle_s": 4.875,
+    "cycle_s": 5.25,
     "damage": 100,
-    "penetration": 35,
-    "aoe_radius_m": 6,
+    "penetration": 65,
+    "aoe_radius_m": 5,
     "aoe_falloff": [
-     0.75,
-     0.35,
-     0.2
+     0.5,
+     0.25,
+     0.25
     ],
     "max_members": 4,
     "scatter": {
-     "angle_deg": 6,
+     "angle_deg": 7,
      "distance_ratio": 1,
-     "distance_max_m": 4.5
+     "distance_max_m": 4
     },
     "suppression": 0,
     "range_max_m": 40
@@ -5664,7 +5664,18 @@
     "range_max_m": 125
    }
   ],
-  "total_damage": 720
+  "total_damage": 720,
+  "game": {
+   "class": "mortar",
+   "usage_turns": 1,
+   "shells": 2,
+   "accuracy_scale": 0.76,
+   "spread_hex": 0,
+   "damage_per_shell": 120,
+   "total_damage": 240,
+   "range_hex": 10,
+   "min_range_hex": 2
+  }
  },
  {
   "race": "american",
@@ -5904,7 +5915,18 @@
     "range_max_m": 300
    }
   ],
-  "total_damage": 0
+  "total_damage": 0,
+  "game": {
+   "class": "mortar",
+   "usage_turns": 1,
+   "shells": 2,
+   "accuracy_scale": 0.79,
+   "spread_hex": 0,
+   "damage_per_shell": 0,
+   "total_damage": 0,
+   "range_hex": 10,
+   "min_range_hex": 2
+  }
  },
  {
   "race": "american",
@@ -6904,7 +6926,18 @@
     "range_max_m": 110
    }
   ],
-  "total_damage": 720
+  "total_damage": 720,
+  "game": {
+   "class": "mortar",
+   "usage_turns": 1,
+   "shells": 2,
+   "accuracy_scale": 0.79,
+   "spread_hex": 0,
+   "damage_per_shell": 120,
+   "total_damage": 240,
+   "range_hex": 10,
+   "min_range_hex": 2
+  }
  },
  {
   "race": "american",
@@ -6953,7 +6986,18 @@
     "range_max_m": 110
    }
   ],
-  "total_damage": 1152
+  "total_damage": 1152,
+  "game": {
+   "class": "mortar",
+   "usage_turns": 1,
+   "shells": 2,
+   "accuracy_scale": 0.61,
+   "spread_hex": 0,
+   "damage_per_shell": 192,
+   "total_damage": 384,
+   "range_hex": 10,
+   "min_range_hex": 2
+  }
  },
  {
   "race": "american",

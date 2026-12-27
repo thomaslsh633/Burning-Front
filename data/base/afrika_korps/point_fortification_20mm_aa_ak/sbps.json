@@ -3,7 +3,7 @@
   "point_fortification_20mm_aa_ak": {
    "coh3_ref": "sbps/races/afrika_korps/emplacements/point_fortification_20mm_aa_ak",
    "kind": "structure",
-   "role": "logistics",
+   "role": "anti_light_vehicle",
    "members": [
     {
      "entity": "point_fortification_cache_20mm_aa_ak",

@@ -157,6 +157,11 @@
         }
       }
     },
+    "armed_slot": {
+      "description": "Entities whose CoH3 weapon hardpoint has an empty first slot but which come armed with a later slot (the Hardpoint's quad 20 mm): the importer reads that slot instead of the first.",
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
     "heroes": {
       "type": "object",
       "required": [
