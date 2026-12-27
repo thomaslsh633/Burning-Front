@@ -139,6 +139,8 @@
       ],
       "squads": []
     },
+    "g25pdr": {"class": "team_weapon", "name": "Ordnance QF 25-pounder", "source": "published data, no drawing traced (docs/structure-references.md, structure batch 4): 4.60 m muzzle to towing eye, 2.13 m over the hubs, trunnion 1.16 m, barrel 2.47 m (28 calibres) with a muzzle brake, the Mk II on Carriage Mk I on its No. 1 firing platform; tyres, box trail, shield and platform sized by eye; four men work it (layer, No. 2, loader, ammunition)", "builder": "g25pdr", "barrel": 2.47, "crew": [{"at": [-0.6, 0.66], "pose": "gun-layer"}, {"at": [-0.6, -0.66], "pose": "gun-layer"}, {"at": [-1.4, 0.5], "pose": "gun-loader-stand", "turn": 12}, {"at": [-1.55, -0.7], "pose": "gun-loader", "turn": -20}], "squads": []},
+    "bl55": {"class": "team_weapon", "name": "BL 5.5-inch Medium Gun", "source": "published data, no drawing traced (docs/structure-references.md, structure batch 4): 7.49 m muzzle to towing eye, 2.54 m over the hubs, trunnion 1.34 m, barrel 4.19 m (L/30), the Mk 3 on Carriage Mk 1/2 fired off its wheels, split trail; tyres, trails, shield and balancing presses sized by eye; four men work it", "builder": "bl55", "barrel": 4.19, "crew": [{"at": [-0.85, 0.85], "pose": "gun-layer-stand"}, {"at": [-0.85, -0.85], "pose": "gun-layer-stand"}, {"at": [-2.05, 0.45], "pose": "gun-loader-stand", "turn": 15}, {"at": [-2.2, -0.5], "pose": "gun-loader", "turn": -15}], "squads": []},
     "g75p": {
       "class": "team_weapon",
       "name": "75 mm Pack Howitzer M1A1 on Carriage M8",
@@ -1425,6 +1427,11 @@
     "at_gun_88mm_emplacement_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak" },
     "at_gun_88mm_no_sandbags_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak", "bags": false },
     "howitzer_obice_210_ger": { "model": "obice210", "crew": "crew_leig_ger" },
+    "howitzer_25pdr_uk": {"model": "g25pdr", "crew": "crew_at_gun_uk"},
+    "howitzer_25pdr_africa_uk": {"model": "g25pdr", "crew": "crew_at_gun_africa_uk"},
+    "howitzer_base_25pdr_africa_uk": {"model": "g25pdr", "crew": "crew_at_gun_africa_uk"},
+    "howitzer_bl_5_5_uk": {"model": "bl55", "crew": "crew_at_gun_uk"},
+    "howitzer_bl_5_5_africa_uk": {"model": "bl55", "crew": "crew_at_gun_africa_uk"},
     "fighting_position_us": { "pit": 2.2 },
     "fighting_position_rifleman_us": { "pit": 2.2 },
     "fighting_position_french_old_guard_us": { "pit": 2.2 },

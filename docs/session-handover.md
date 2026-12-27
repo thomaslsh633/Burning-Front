@@ -71,10 +71,10 @@ Ask the user which to take before starting; none is in progress. The user stoppe
 vehicles) and paused mission making and balance: start those only when they ask.
 
 **Ready for a cloud session**
-1. **Models for the structures still drawn as discs** (12 of 42 unit structures: the Pantherturm and Tourelle, tunnels,
-   the 25-pounder and BL 5.5-inch howitzer pits, the dead drop, the 20 mm point fortification; batches 1–3 done, the
-   German bunkers as Tobruks built in code, `emplacements.js`): an `emplacements` entry in `data/art/models.json` once a
-   model exists, or a model of class `structure`; the howitzers need team weapon models first. Code-built from published
+1. **Models for the structures still drawn as discs** (7 of 42 unit structures: the Pantherturm and Tourelle, tunnels,
+   the dead drop, the 20 mm point fortification; batches 1–4 done, the German bunkers as Tobruks built in code,
+   `emplacements.js`, the 25-pounder and BL 5.5-inch as team weapons): an `emplacements` entry in `data/art/models.json`
+   once a model exists, or a model of class `structure`. Code-built from published
    data, references reviewed by the user first. Plan, groups and batches: `docs/structure-model-plan.md` (draft
    2026-12-26, for the user's review). References for batches 3–6: `docs/structure-references.md` (2026-12-27; the
    user's go-ahead and decisions in its "Decisions" section).

@@ -895,8 +895,91 @@ function obice210(paint, o = {}) {
   elevate(M, t0, th, [-1.72, 0, 1.40]);
   return M;
 }
+// ---------- Ordnance QF 25-pounder Mk II on Carriage Mk I, on its No. 1 firing platform (structure batch 4) — from published
+// data, no drawing traced (docs/structure-references.md): 4.60 m from muzzle to towing eye, 2.13 m over the hubs, trunnion
+// 1.16 m high, barrel 2.47 m with its double-baffle muzzle brake; the 9.00-16 tyres (R .44 on ±.87), the box trail, shield
+// and platform (a steel disc 2.2 m across that the wheels stand on, so the gun turns all the way round) sized by eye.
+// Origin on the ground under the axle; an emplacement's gun only (no packed form: spread is ignored) ----------
+function g25pdr(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const th = o.elev == null ? .22 : o.elev, PT = .05, AZ = PT + .44;
+  L('z', [0, 0, 0], [[0, 0], [0, 1.10], [PT, 1.10], [PT, 0]], 32, K.dark);                                          // the platform: a steel disc,
+  L('z', [0, 0, PT], [[0, 1.02], [0, 1.10], [.03, 1.10], [.03, 1.02], [0, 1.02]], 32, K.dark);                      // its raised rim
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 8; beam(M, [.18 * Math.cos(a), .18 * Math.sin(a), PT + .01], [1.0 * Math.cos(a), 1.0 * Math.sin(a), PT + .01], .02, .02, .05, .05, K.dark); }   // ribs
+  for (const sy of [-1, 1]) tyre(M, 0, sy * .87, AZ, .44, .23, sy, K.tyre, K.wheel, K.dark);
+  L('y', [0, -.80, AZ], [[0, 0], [0, .05], [1.60, .05], [1.60, 0]], 10, K.dark);                                    // axle
+  // box trail: two side plates from the axle to the end on the ground, closed above and below, open in the middle where the breech recoils
+  for (const sy of [-1, 1]) extrudeXZ(M, [[.25, .32], [.25, .78], [-.55, .74], [-2.05, .30], [-2.32, .20], [-2.32, 0], [-1.80, 0]], sy > 0 ? .24 : -.30, sy > 0 ? .30 : -.24, K.hull);
+  beam(M, [.10, 0, .74], [-.55, 0, .72], .06, .06, .60, .60, K.hull);                                               // top plate over the axle
+  beam(M, [-1.35, 0, .52], [-2.30, 0, .21], .06, .06, .58, .52, K.hull);                                            // top plate behind the opening
+  beam(M, [.10, 0, .34], [-1.80, 0, .08], .05, .05, .58, .54, K.hull);                                              // bottom plate
+  slab(M, [[-1.90, -.30, .10], [-1.90, .30, .10], [-1.80, .30, -.18], [-1.80, -.30, -.18]], [-.04, 0, 0], K.hull);   // spade, its blade in the ground
+  rod(M, [-2.32, 0, .14], [-2.46, 0, .18], .04, K.dark, 6); L('y', [-2.52, -.025, .18], [[0, .035], [0, .08], [.05, .08], [.05, .035], [0, .035]], 12, K.dark);   // towing eye
+  for (const sy of [-1, 1]) rod(M, [-2.05, sy * .30, .36], [-2.20, sy * .44, .40], .02, K.dark, 5);                 // handspike brackets
+  // saddle on the trail (4° traverse each side), trunnion cheeks up to 1.16 m
+  M.box(-.55, .30, -.28, .28, .74, .86, K.hull);
+  for (const sy of [-1, 1]) extrudeXZ(M, [[-.45, .86], [.22, .86], [.12, 1.24], [-.30, 1.24]], sy > 0 ? .17 : -.23, sy > 0 ? .23 : -.17, K.hull);
+  // shield: a flat front plate either side of the barrel slot, between the wheels below and over them above, its wings swept back
+  const sx = z => .32 - (z - .50) * .10;
+  for (const sy of [-1, 1]) {
+    slab(M, [[sx(.55), sy * .15, .55], [sx(.55), sy * .62, .55], [sx(.96), sy * .62, .96], [sx(.96), sy * .15, .96]], [-.012, 0, 0], K.hull);
+    slab(M, [[sx(.96), sy * .15, .96], [sx(.96), sy * .95, .96], [sx(1.50), sy * .95, 1.50], [sx(1.62), sy * .85, 1.62], [sx(1.62), sy * .15, 1.62]], [-.012, 0, 0], K.hull);
+    slab(M, [[sx(.96), sy * .95, .96], [sx(.96) - .25, sy * 1.0, .96], [sx(1.45) - .25, sy * 1.0, 1.45], [sx(1.50), sy * .95, 1.50]], [0, -sy * .012, 0], K.hull);
+    M.box(sx(.75) - .30, sx(.75) - .01, sy * .45 - .025, sy * .45 + .025, .74, .80, K.dark);                         // shield stay to the saddle
+  }
+  slab(M, [[sx(.55), -.15, .55], [sx(.55), .15, .55], [sx(.85), .15, .85], [sx(.85), -.15, .85]], [-.012, 0, 0], K.hull);   // under the barrel slot
+  slab(M, [[sx(1.30) + .004, .30, 1.30], [sx(1.30) + .004, .44, 1.30], [sx(1.38) + .004, .44, 1.38], [sx(1.38) + .004, .30, 1.38]], [.004, 0, 0], K.black);   // sight port (left)
+  const t0 = M.M.length;
+  // gun about the trunnion (−.12, 1.16): breech ring, tube 2.47 m, muzzle brake, cradle with the buffer-recuperator under the tube, dial sight, handwheels
+  M.box(-.78, -.46, -.15, .15, -.16, .16, K.gun);
+  L('x', [-.46, 0, 0], [[0, 0], [0, .105], [.55, .10], [.60, .085], [2.47, .068], [2.47, 0]], 18, K.gun);
+  L('x', [2.01, 0, 0], [[0, 0], [0, .085], [.03, .10], [.10, .10], [.11, .07], [.15, .07], [.16, .10], [.24, .10], [.25, .08], [.25, 0]], 18, K.gun); bore(M, K, 2.261, 0, 0, .088);
+  L('x', [-.40, 0, -.20], [[0, 0], [0, .10], [1.55, .10], [1.60, .07], [1.60, 0]], 14, K.gun);                       // buffer-recuperator
+  M.box(-.42, .95, -.13, .13, -.33, -.08, K.hull);                                                                   // cradle
+  M.box(-.30, -.10, .17, .27, .02, .24, K.dark); M.box(-.10, -.09, .19, .25, .12, .20, K.glass);                    // dial sight (left)
+  L('y', [-.38, .25, -.12], [[0, 0], [0, .11], [.02, .11], [.02, 0]], 14, K.dark); L('y', [-.38, -.25, -.12], [[0, 0], [0, .11], [-.02, .11], [-.02, 0]], 14, K.dark);   // handwheels
+  elevate(M, t0, th, [-.12, 0, 1.16]);
+  return M;
+}
+// ---------- BL 5.5-inch Medium Gun Mk 3 on Carriage Mk 1/2 (structure batch 4) — from published data, no drawing traced
+// (docs/structure-references.md): 7.49 m from muzzle to towing eye, 2.54 m over the hubs, trunnion 1.34 m high, barrel
+// 4.19 m (L/30); the 13.50-20 tyres (R .57 on ±1.07), split trail (3.8 m, spades near the ends), shield and the two
+// balancing presses either side of the cradle sized by eye. Fired off its wheels, trails spread; travelling (spread 0) the
+// trails close on the towing eye. Origin on the ground under the axle ----------
+function bl55(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .42 : o.spread, th = o.elev == null ? .30 : o.elev, AZ = .57;
+  for (const sy of [-1, 1]) tyre(M, 0, sy * 1.07, AZ, .57, .34, sy, K.tyre, K.wheel, K.dark, 26);
+  L('y', [0, -1.00, AZ], [[0, 0], [0, .07], [2.00, .07], [2.00, 0]], 12, K.dark);                                   // axle
+  M.box(-.60, .40, -.48, .48, .48, .78, K.hull);                                                                     // axle tree and trail hinges
+  trails(M, K, -.55, .40, .62, 3.80, .30, .30, .20, .20, 3.40, .55, .30, sp, null);   // ends at the towing eye 7.49 m from the muzzle
+  M.box(-.70, .35, -.42, .42, .78, .92, K.hull);                                                                     // saddle (30° traverse each side)
+  for (const sy of [-1, 1]) extrudeXZ(M, [[-.70, .92], [.35, .92], [.10, 1.40], [-.45, 1.40]], sy > 0 ? .30 : -.38, sy > 0 ? .38 : -.30, K.hull);   // trunnion cheeks
+  // shield: two plates either side of the cradle, sloping back above
+  const sx = z => .45 - (z - .70) * .12;
+  for (const sy of [-1, 1]) {
+    slab(M, [[sx(.70), sy * .30, .70], [sx(.70), sy * .85, .70], [sx(1.18), sy * .85, 1.18], [sx(1.18), sy * .30, 1.18]], [-.014, 0, 0], K.hull);   // between the wheels,
+    slab(M, [[sx(1.18), sy * .30, 1.18], [sx(1.18), sy * 1.20, 1.18], [sx(1.85), sy * 1.20, 1.85], [sx(2.00), sy * 1.05, 2.00], [sx(2.00), sy * .30, 2.00]], [-.014, 0, 0], K.hull);   // over them
+    M.box(sx(1.0) - .45, sx(1.0) - .01, sy * .70 - .03, sy * .70 + .03, .78, .92, K.dark);                         // shield stay
+    for (const [y, z] of [[.40, .78], [.95, .78], [.40, 1.92], [.95, 1.80]]) M.box(sx(z) - .002, sx(z) + .012, sy * y - .015, sy * y + .015, z - .015, z + .015, K.dark);   // bolts
+  }
+  slab(M, [[sx(.70), -.30, .70], [sx(.70), .30, .70], [sx(1.05), .30, 1.05], [sx(1.05), -.30, 1.05]], [-.014, 0, 0], K.hull);   // under the cradle slot
+  slab(M, [[sx(1.55) + .004, .45, 1.55], [sx(1.55) + .004, .62, 1.55], [sx(1.64) + .004, .62, 1.64], [sx(1.64) + .004, .45, 1.64]], [.004, 0, 0], K.black);   // sight port (left)
+  const t0 = M.M.length;
+  // gun about the trunnion (−.25, 1.34): breech ring, tube, cradle and recuperators under it, the balancing presses' cylinders beside it, sights, handwheels
+  M.box(-1.20, -.80, -.24, .24, -.24, .26, K.gun);
+  L('x', [-.80, 0, 0], [[0, 0], [0, .17], [1.10, .16], [1.20, .13], [4.00, .10], [4.02, .12], [4.20, .12], [4.20, 0]], 20, K.gun); bore(M, K, 3.401, 0, 0, .14);
+  M.box(-.70, 1.70, -.22, .22, -.46, -.14, K.hull);                                                                  // cradle
+  for (const sy of [-1, 1]) L('x', [-.55, sy * .12, -.30], [[0, 0], [0, .10], [2.10, .10], [2.14, .07], [2.14, 0]], 14, K.gun);   // recuperators
+  for (const sy of [-1, 1]) { L('z', [.55, sy * .40, -.62], [[0, 0], [0, .11], [1.00, .11], [1.04, .08], [1.04, 0]], 14, K.hull);   // balancing presses (their foot on the saddle once elevated)
+    M.box(.45, .65, Math.min(sy * .22, sy * .36), Math.max(sy * .22, sy * .36), -.30, -.18, K.dark); }   // their brackets on the cradle
+  M.box(-.70, -.40, .24, .36, .02, .28, K.dark); M.box(-.40, -.39, .26, .34, .14, .24, K.glass);                    // dial sight (left)
+  L('y', [-.60, .38, -.20], [[0, 0], [0, .14], [.02, .14], [.02, 0]], 14, K.dark); L('y', [-.60, -.38, -.20], [[0, 0], [0, .14], [-.02, .14], [-.02, 0]], 14, K.dark);   // handwheels
+  elevate(M, t0, th, [-.25, 0, 1.34]);
+  return M;
+}
 /** Elevate the part built since triangle t0 by th (radians) about the trunnion T. */
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g2pdr, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18, obice210 };
+export const TEAM_WEAPONS = { g57, g2pdr, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18, obice210, g25pdr, bl55 };

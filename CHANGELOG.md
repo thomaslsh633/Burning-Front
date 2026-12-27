@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The 25-pounder and BL 5.5-inch in their pits (2026-12-27)
+- Two new guns built in code from published data (no drawing traced): the QF 25-pounder Mk II on its round steel firing
+  platform, with its box trail, shield and muzzle brake, and the BL 5.5-inch medium gun with its split trail, big tyres,
+  shield and balancing presses. They draw the five British howitzer emplacements instead of discs, each manned by four
+  Royal Artillery gunners in a sandbag ring (the 5.5-inch's wheels and trails out through it, like the Obice's). 35 of
+  the 42 structures now have a look (structure batch 4). Look only: rules unchanged.
+
 ## rewrite — The German bunkers as Tobruks (2026-12-27)
 - The eight German bunkers are drawn as Tobruks from the 1945 US handbook on German fortifications instead of discs: a
   concrete roof flush with the ground round a neck, entrance steps behind it. The bunker is bare; the MG 42 bunker and

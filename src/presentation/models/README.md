@@ -21,7 +21,8 @@
   3-inch, 105 mm, 75 mm pack howitzer, 81 mm / GrW 34 mortar, M1919, M2HB, MG 42, LG 40, Pak 40, 8.8 cm Flak 36, 2 cm
   Flak 38, 21 cm Obice da 210/22; vertices equal v214's), `TEAM_WEAPONS` by `builder` id, `paletteOf(paint)` the gun
   shades from the side's paint. A gun with `squads` [] (the Obice) is drawn only as an emplacement's: always set up, so
-  it has no `packed` slots (structure batch 2)
+  it has no `packed` slots (structure batch 2). Structure batch 4 adds two built from published data, no drawing traced:
+  the QF 25-pounder on its round No. 1 firing platform (`g25pdr`) and the BL 5.5-inch medium gun (`bl55`)
 - unit structures built in code (`emplacements.js`, structure batch 3, `docs/structure-references.md`): the German Tobruk
   family from TM-E 30-451 (1945) — the Vf 58c Ringstand (`tobruk_58c`: roof flush with the ground, neck with its ring
   rail, entrance steps; `tobruk_58c_mg42` with the MG 42 (`mg42Body`, team-weapons.js) on a rail mount,
@@ -107,13 +108,13 @@
 - `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), pitOf(unit, faction, cap) → { r, reach, bags, open } | null (a set-up team weapon's or an emplacement's gun pit, no more than `cap` m, and muzzle reach in metres on the map, S7 batch 2; a fighting position's `pit`, reach 0; bags false: no sandbag ring, S7 batch 3; open: [turn, half-width] radians from the muzzle where the gun's low parts or its men, an emplacement's shown ones only, pass a pit cut down to `cap`, S7 batch 4), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha, spots, sink, lip }) }` (units = data.units: squads too; S7: a squad in a trench stands on `spots(n)` (canvas points), drawn `sink` metres of a man lower and cut `lip` px below his spot)
 - emplacements (S7 batch 3, `data/art/models.json` `emplacements`): a unit structure drawn as a team weapon's model, always
   set up, manned by its own men (`crew`: the entity that dresses them; they belong to the emplacement as riders to a
-  vehicle), or as a fighting position's pit alone (`pit`, m); `bags` false: no sandbag ring. 22 of the 42 structures:
+  vehicle), or as a fighting position's pit alone (`pit`, m); `bags` false: no sandbag ring. 27 of the 42 structures:
   the mortar pit, MG fighting positions, the US, British and Afrikakorps base defences, the Vickers nest and the
   Afrikakorps HMG nest (structure batch 1, `docs/structure-model-plan.md`), the 17-pounder, Bofors, 20 mm Flak and 88
-  emplacements, the Obice pit (structure batch 2), the four US fighting positions, the German fighting nest and the US
-  gun pit. Eight more are models of class `structure` naming their squads (structure batch 3: the German bunkers, the
-  German base defence among them); turrets, tunnels, the 25-pounder and BL 5.5-inch pits (no model yet), the dead drop
-  and the point fortification stay tokens
+  emplacements, the Obice pit (structure batch 2), the 25-pounder and BL 5.5-inch howitzers (structure batch 4), the four
+  US fighting positions, the German fighting nest and the US gun pit. Eight more are models of class `structure` naming
+  their squads (structure batch 3: the German bunkers, the German base defence among them); turrets, tunnels, the dead
+  drop and the point fortification stay tokens
 - `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewSlots(gun, unit)`, `crewFigures(…)`, `packedNow(unit)` (a team weapon on the move; a unit structure never), `emplacementCrew(unit, gun, entity)` (S7 batch 3: the unit with the men an emplacement shows at its gun's working slots, up to the first armed one, dressed as `entity`), `riderFigures(…)`, `createModels(…).mesh(id, faction)` (a model's parts with its riders), `casualtyFigure(unit, member, art, faction, k, crew)`;
   `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k } / { work: k, sweep: true })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),

@@ -106,3 +106,22 @@ test('bakeSprite: what is under the ground casts no shadow (a pit\'s inside): a 
   bakeSprite(sunk, { yaw: 0.3, pitch: 35, scale: 10, makeCanvas: make }); const [w1] = sizes.at(-1);
   assert.equal(w1, w0, 'no shadow stretched toward the light');
 });
+
+test('the 25-pounder and the BL 5.5-inch (structure batch 4): emplacement guns only, four men on each, nothing in the air; the 25-pounder\'s wheels on its platform, the 5.5\'s wheels and trails out through its ring, the trails onto their spades', () => {
+  const grow = art.infantry.figure_scale, cap = 7 / Math.sqrt(3), em = art.emplacements;
+  for (const [sq, id] of [['howitzer_25pdr_uk', 'g25pdr'], ['howitzer_25pdr_africa_uk', 'g25pdr'], ['howitzer_base_25pdr_africa_uk', 'g25pdr'], ['howitzer_bl_5_5_uk', 'bl55'], ['howitzer_bl_5_5_africa_uk', 'bl55']])
+    assert.ok(em[sq]?.model === id && em[sq].crew === (sq.includes('africa') ? 'crew_at_gun_africa_uk' : 'crew_at_gun_uk'), `${sq}: the ${id}, manned by Royal Artillery gunners`);
+  for (const id of ['g25pdr', 'bl55']) {
+    const m = art.models[id], g = build(m, [90, 90, 90]);
+    assert.ok(m.squads.length === 0 && !m.packed, `${id}: an emplacement's gun only`);
+    assert.ok(g.spots.length === 4 && g.spots.every(([, d]) => d * grow <= cap), `${id}: four men inside the ring`);
+    assert.deepEqual(grounded(g.hull), [], `${id}: no part in the air`);
+  }
+  const P = verts(build(art.models.g25pdr, [90, 90, 90]).hull);
+  assert.ok(P.every(p => p[2] >= -1e-9 || p[0] < -1.7), '25-pounder: only its spade in the ground');
+  for (const y of [0.87, -0.87]) assert.ok(P.some(p => Math.abs(p[2] - 0.05) < 0.01 && Math.abs(p[0]) < 0.05 && Math.abs(p[1] - y) < 0.12), `25-pounder: its wheel at ${y} on the platform`);
+  assert.ok(P.filter(p => Math.abs(p[2]) < 1e-9).every(p => Math.hypot(p[0], p[1]) <= 1.1 + 1e-6 || p[0] < -1.7), '25-pounder: on the ground only its platform and its trail end');
+  const g = build(art.models.bl55, [90, 90, 90]), sector = 360 / g.rim.length, out = g.rim.flatMap((d, i) => (d * grow > cap ? [(i + 0.5) * sector] : []));
+  assert.ok(out.some(a => a < 90) && out.some(a => a > 180) && out.every(a => a < 40 || a > 320 || Math.abs(Math.abs(a - 180) - 50) < 15), `5.5-inch: the ring opens only for its wheels ahead and its trails behind (as the Obice's): ${out}`);
+  assert.ok(verts(g.hull).filter(p => p[2] < -0.05).every(p => p[0] < -3.3), '5.5-inch: in the ground only its spades');
+});
