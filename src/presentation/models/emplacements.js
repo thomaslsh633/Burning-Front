@@ -10,6 +10,7 @@
 // palette (paletteOf).
 import { Mesh } from './bake.js';
 import { TEAM_WEAPONS, mg42Body } from './team-weapons.js';
+import { VEHICLES } from './vehicles.js';
 import { beam } from './props.js';
 
 const SLAB = 0.10, I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -40,6 +41,11 @@ function topWithHole(M, outer, hole, c, z, m) {
     const a0 = as[i], a1 = i + 1 < as.length ? as[i + 1] : as[0] + 2 * Math.PI;
     if (a1 - a0 > 1e-9) M.quad(at(hole, a0), at(hole, a1), at(outer, a1), at(outer, a0), m, [c[0], c[1], z - 1]);
   }
+}
+/** A flat top at height z over a convex outline. */
+function top(M, poly, z, m) {
+  const c = poly.reduce((s, p) => [s[0] + p[0] / poly.length, s[1] + p[1] / poly.length], [0, 0]), up = [0, 0, 1];
+  poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; M.tri([c[0], c[1], z], [p[0], p[1], z], [q[0], q[1], z], up, up, up, m); });
 }
 /** The upright sides of a convex outline from the ground to z (a slab's edge). */
 function sides(M, poly, z, m) {
@@ -129,6 +135,45 @@ function pakParapet(M, K, P) {
   placed(M, TEAM_WEAPONS.pak40(P, { crew: 2 }), [gun, 0, 0]);
 }
 
+// ---------- Pantherturm as the Italian emplacements of the Hitler Line (1944): a Panther's turret, cupola and all (the
+// panther_a model's, v214 builder), on its ring in an octagonal concrete roof flush with the ground, the crew rooms dug
+// out of sight below. The turret is the model's turret part (models.json pivot) and turns on its own ----------
+const PT = { slab: 2.0, collar: [0.98, 1.12, 0.06], ring: [-0.1, 0, 1.88] };   // roof apothem; ring collar inner, outer radius, height; the Panther builder's turret ring centre
+function pantherturm(M, K, P) {
+  const [r0, r1, h] = PT.collar, z = SLAB + h, roof = ring(8, PT.slab / Math.cos(Math.PI / 8), [0, 0], Math.PI / 8);
+  top(M, roof, SLAB, K.con);
+  sides(M, roof, SLAB, K.con);
+  M.lathe('z', [0, 0, SLAB], [[0, r0], [0, r1], [h, r1], [h, r0], [0, r0]], 32, K.con);   // the ring's collar
+  M.lathe('z', [0, 0, SLAB], [[0, 0], [0, r0], [h, r0], [h, 0]], 32, K.steel);            // the ring under the turret floor
+  const all = VEHICLES.panther(P), t = new Mesh(), at = (A, i) => A.slice(i, i + 3);
+  t.mats = all.mats;
+  for (let j = 0; j < all.M.length; j++) if (all.G[j]) {
+    const i = j * 9, c = k => (all.C[i + k] < 0 ? undefined : at(all.C, i + k));
+    t.tri(at(all.P, i), at(all.P, i + 3), at(all.P, i + 6), at(all.N, i), at(all.N, i + 3), at(all.N, i + 6), all.M[j], c(0), c(3), c(6), all.UV[j]);
+  }
+  M.grp = 1; M.add(t, I3, [-PT.ring[0], -PT.ring[1], z - PT.ring[2]]); M.grp = 0;
+}
+
+// ---------- Tourelle de 75 mm R modèle 1905 (the French fortress turret), raised for firing: a round steel cap 2.90 m
+// across rising 1.03 m above its armoured collar (avant-cuirasse), a low domed roof (280 mm), two 75 mm barrels cut down
+// to 1.555 m out of its wall, set in the fort's round concrete roof flush with the ground. The cap and its barrels are
+// the turret part (it turns all the way round) ----------
+const TO = { slab: 2.25, collar: [1.47, 1.95, 0.12], cap: 1.45, rise: 1.03, guns: [0.30, 0.62] };   // the guns ±y apart, their bores over the collar
+function tourelle(M, K) {
+  const [r0, r1, h] = TO.collar, z = SLAB + h, steel = M.mat([92, 96, 90], { spec: .25, noise: .6 });
+  M.lathe('z', [0, 0, 0], [[0, 0], [0, TO.slab], [SLAB, TO.slab], [SLAB, 0]], 40, K.con);
+  M.lathe('z', [0, 0, SLAB], [[0, r0], [0, r1], [h * .6, r1], [h, r1 - .12], [h, r0], [0, r0]], 40, steel);   // the collar, its outer edge bevelled
+  M.grp = 1;
+  M.lathe('z', [0, 0, z], [[0, 0], [0, TO.cap], [TO.rise - .06, TO.cap], [TO.rise, TO.cap - .10], [TO.rise + .05, TO.cap * .5], [TO.rise + .06, 0]], 40, steel);
+  for (const sy of [-1, 1]) {
+    const y = sy * TO.guns[0], bz = z + TO.guns[1];
+    M.lathe('x', [TO.cap - .08, y, bz], [[0, 0], [0, .16], [.11, .16], [.11, 0]], 16, steel);                 // the port's boss on the wall
+    M.lathe('x', [TO.cap, y, bz], [[0, 0], [0, .07], [.45, .06], [.47, .075], [.55, .075], [.55, 0]], 16, steel);   // the barrel's end
+    M.lathe('x', [TO.cap + .551, y, bz], [[0, 0], [0, .0375], [.006, .0375], [.006, 0]], 12, K.black);       // its bore
+  }
+  M.grp = 0;
+}
+
 const build = (...parts) => P => { const M = new Mesh(), K = materials(M); for (const f of parts) f(M, K, P); return M; };
 /** Builders by `builder` id (data/art/models.json, class `structure`): paletteOf(paint) → Mesh. */
 export const EMPLACEMENTS = {
@@ -138,6 +183,8 @@ export const EMPLACEMENTS = {
   tobruk_58c_relay: build(ringstand, crankMast),
   tobruk_mortar: build(mortarTobruk),
   pak40_parapet: build(pakParapet),
+  pantherturm: build(pantherturm),
+  tourelle: build(tourelle),
 };
-/** The model frame's places the riders are set at (data/art/models.json): the 58c's neck, the MG, the mortar and PaK. */
-export const WORKS = { R58, MG, RM, PK };
+/** The model frame's places (data/art/models.json riders and pivots): the 58c's neck, the MG, the mortar, PaK, Pantherturm and Tourelle. */
+export const WORKS = { R58, MG, RM, PK, PT, TO };

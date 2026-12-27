@@ -51,12 +51,13 @@
     },
     "Structure": {
       "type": "object",
-      "description": "a unit structure built in code (src/presentation/models/emplacements.js, structure batch 3), drawn as a hull on its hex centre",
+      "description": "a unit structure built in code (src/presentation/models/emplacements.js, structure batches 3 and 5), drawn as a hull on its hex centre, a turret on its pivot",
       "properties": {
         "class": { "const": "structure" },
         "name": { "type": "string" },
         "source": { "type": "string" },
-        "builder": { "enum": ["tobruk_58c", "tobruk_58c_mg42", "tobruk_58c_command", "tobruk_58c_relay", "tobruk_mortar", "pak40_parapet"] },
+        "builder": { "enum": ["tobruk_58c", "tobruk_58c_mg42", "tobruk_58c_command", "tobruk_58c_relay", "tobruk_mortar", "pak40_parapet", "pantherturm", "tourelle"] },
+        "pivot": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "m: the turret ring centre (a turret on the structure, structure batch 5); the turret part turns on its own" },
         "riders": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/RiderSlot" }, "description": "its men, baked in (they belong to the structure, not to a squad); a man standing in a pit is cut at the model's lowest point, its floor" },
         "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
       },

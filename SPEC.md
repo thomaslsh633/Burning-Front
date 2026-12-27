@@ -408,7 +408,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   aerial, the relay point with a crank mast, and the anti-tank bunker a PaK 40 behind a concrete parapet (structure
   batch 3, look only); the 25-pounder emplacements are the gun on its round firing platform in a gun pit, the BL 5.5-inch
   ones the gun with its wheels and trails out through its pit's ring, four gunners on each (structure batch 4, look
-  only); turrets and tunnels stay tokens until they have models; a dune is ground, not an object on it:
+  only); the Pantherturm is a Panther's turret on its ring in a concrete roof flush with the ground and the Tourelle a
+  French fortress turret, a steel drum with two short 75 mm barrels in its armoured collar, each turning on its own
+  (structure batch 5, look only); tunnels, the dead drop and the Hardpoint stay tokens until they have models; a dune is
+  ground, not an object on it:
   rippled sand risen into a soft ridge about a metre high (a snowdrift in winter; S8, look only: its cover, sight and cost
   stay the object's); soft patches, craters and tyre
   tracks dress the ground (look only, seeded by the map); the hex grid is a faint

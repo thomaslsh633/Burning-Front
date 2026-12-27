@@ -384,7 +384,8 @@ their drawing from each hex and its neighbours:
    ring; structure batches 1–2: base defences as MG nests, v214's Obice da 210/22 in its pit; batch 3: the German bunkers
    as Tobruks from TM-E 30-451, a concrete roof flush with the ground round the neck or the octagonal pit, the men in it
    cut at the floor the view can see, and a PaK 40 behind a concrete parapet; batch 4: the QF 25-pounder on its round
-   firing platform and the BL 5.5-inch, from published data, in gun pits), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
+   firing platform and the BL 5.5-inch, from published data, in gun pits; batch 5: the Pantherturm, the Panther's own
+   turret on a concrete roof, and the Tourelle de 75 mm R mle 1905 in its collar, their turrets turning), stream (shallow water) 30 % of the edge; deep water fills its hexes with a perturbed
    bank. Drawn in v214's layers by the look's `style`: a gravel road has a dirt shoulder, a dark edge, the gravel with a
    generated grain, two wheel ruts and a pale crown; a desert track a soft edge, a thin surface the sand shows through,
    two dark ruts and a lighter hump; a street a kerb and setts with grain.

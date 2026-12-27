@@ -42,7 +42,7 @@ test('unit structures built in code (structure batch 3): each a builder, its squ
 test('the Tobruks: inside their hex at the human scale; under the ground only their pits, hidden behind the roof from every side at the map\'s 35°', () => {
   for (const [id, m] of works) {
     const P = verts(build(m, art.paints.german).hull);
-    if (m.builder === 'pak40_parapet') continue;
+    if (!m.builder.startsWith('tobruk_')) continue;
     assert.ok(P.every(p => inHex(p)), `${id}: inside its hex`);
     const roof = m.builder === 'tobruk_mortar' ? Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + (k * Math.PI) / 4, r = WORKS.RM.slab / Math.cos(Math.PI / 8); return [r * Math.cos(a), r * Math.sin(a)]; }) : WORKS.R58.outline;
     const under = P.filter(p => p[2] < -1e-9);
@@ -124,4 +124,20 @@ test('the 25-pounder and the BL 5.5-inch (structure batch 4): emplacement guns o
   const g = build(art.models.bl55, [90, 90, 90]), sector = 360 / g.rim.length, out = g.rim.flatMap((d, i) => (d * grow > cap ? [(i + 0.5) * sector] : []));
   assert.ok(out.some(a => a < 90) && out.some(a => a > 180) && out.every(a => a < 40 || a > 320 || Math.abs(Math.abs(a - 180) - 50) < 15), `5.5-inch: the ring opens only for its wheels ahead and its trails behind (as the Obice's): ${out}`);
   assert.ok(verts(g.hull).filter(p => p[2] < -0.05).every(p => p[0] < -3.3), '5.5-inch: in the ground only its spades');
+});
+
+test('the Pantherturm and the Tourelle (structure batch 5): a turret on its ring in a concrete roof flush with the ground, turning on its own; the Pantherturm\'s the Panther\'s own turret', () => {
+  const low = P => P.reduce((lo, v, i) => (i % 3 === 2 && v < lo ? v : lo), Infinity);
+  for (const id of ['pantherturm', 'tourelle']) {
+    const m = art.models[id], g = build(m, art.paints[id === 'tourelle' ? 'american' : 'german']), H = verts(g.hull);
+    assert.ok(g.turret && g.pivot.join() === m.pivot.join(), `${id}: a turret part on its pivot`);
+    assert.ok(H.every(p => inHex(p) && p[2] >= -1e-9 && p[2] <= m.pivot[2] + 1e-9), `${id}: the roof and collar inside the hex, flush with the ground, no higher than the ring`);
+    assert.ok(Math.abs(low(g.turret.P)) < 1e-9, `${id}: the turret sits on its ring`);
+    assert.ok(verts(g.turret).filter(p => p[2] < 0.3).every(p => Math.hypot(p[0], p[1]) <= (id === 'tourelle' ? 1.46 : 1.9)), `${id}: the turret's foot fits on its roof`);
+  }
+  const own = build(art.models.panther_a, art.paints.german).turret.P, tt = build(art.models.pantherturm, art.paints.german).turret.P;
+  assert.ok(tt.length === own.length && tt.every((v, i) => Math.abs(v - own[i]) < 1e-9), 'the Pantherturm\'s turret is the Panther\'s, cupola and all');
+  const T = verts(build(art.models.tourelle, art.paints.american).turret), barrel = T.filter(p => p[0] > WORKS.TO.cap + 0.1);
+  assert.ok(barrel.length && barrel.every(p => Math.abs(Math.abs(p[1]) - WORKS.TO.guns[0]) < 0.08 && p[0] <= WORKS.TO.cap + 0.56), 'the Tourelle: its two short barrels out of its wall toward its facing');
+  assert.ok(T.every(p => inHex(p)), 'the Tourelle: inside its hex, barrels and all');
 });

@@ -1408,6 +1408,22 @@
         { "at": [-0.22, -0.6, 0], "pose": "gun-loader", "entity": "crew_at_gun_75mm_ger", "turn": -11 }
       ],
       "squads": ["anti_tank_bunker_ger"]
+    },
+    "pantherturm": {
+      "class": "structure",
+      "name": "Pantherturm (Italian emplacement)",
+      "source": "the Panther's turret, cupola and all (panther_a's v214 builder), as the Hitler Line emplacements of 1944 (docs/structure-references.md, structure batch 5, option b): on its ring in an octagonal concrete roof 4 m across flush with the ground, the crew rooms dug 3.66 m deep below out of sight",
+      "builder": "pantherturm",
+      "pivot": [0, 0, 0.16],
+      "squads": ["pantherturm_emplacement_ger"]
+    },
+    "tourelle": {
+      "class": "structure",
+      "name": "Tourelle de 75 mm R modèle 1905",
+      "source": "published data (docs/structure-references.md, structure batch 5): a round steel cap 2.90 m across rising 1.03 m above its armoured collar when raised, roof 280 mm, two 75 mm barrels cut down to 1.555 m; the collar and the fort's concrete roof sized by eye",
+      "builder": "tourelle",
+      "pivot": [0, 0, 0.22],
+      "squads": ["tourelle_emplacement_us"]
     }
   },
   "emplacements": {

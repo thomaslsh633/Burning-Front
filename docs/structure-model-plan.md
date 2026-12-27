@@ -12,7 +12,7 @@ after sheet and the user's approval.
 
 - Drawn (S7 batch 3): 11 gun emplacements as their gun in a pit with its crew, 6 fighting positions as a pit; structure
   batches 1 and 2 (2026-12-26) added 4 MG nests and the Obice, so 20 structures remain discs; batch 3 (2026-12-27) the
-  8 German bunkers, so 12 remain; batch 4 (2026-12-27) the 5 British howitzer emplacements, so 7 remain.
+  8 German bunkers, so 12 remain; batch 4 (2026-12-27) the 5 British howitzer emplacements, so 7 remain; batch 5 (2026-12-27) the 2 turrets, so 5 remain.
 - On a map today: only the MG 42 bunker (`skirmish`, twice). The rest reach play later:
   - engineer build lists (the build menu, `logic/build`, is not built yet): bunker, command bunker, Luftwaffe relay point
     and Pantherturm (German pioneers); the Tourelle and the partisan tunnel (US engineers, riflemen, scouts);
@@ -53,7 +53,9 @@ after sheet and the user's approval.
    Campaign 1 (Tobruk artillery).
    Done 2026-12-27: two team weapon models built from published data (`g25pdr` on its No. 1 platform, `bl55`), drawn
    by the five emplacements in gun pits, four Royal Artillery gunners on each.
-5. **C, turrets (2):** the Pantherturm, and the Tourelle once its basis is known.
+5. **C, turrets (2):** the Pantherturm, and the Tourelle once its basis is known. Done 2026-12-27: the Pantherturm as
+   option (b), the `panther_a` turret on its ring in an octagonal concrete roof; the Tourelle de 75 mm R mle 1905 raised,
+   in its collar and the fort's round roof; each a model of class `structure` with a `pivot`, its turret turning on its own.
 6. **E, small works (5).**
 
 References for batches 3–6, for the user's review: `docs/structure-references.md` (2026-12-27). It recommends the

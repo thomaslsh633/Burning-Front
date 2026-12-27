@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The Pantherturm and the Tourelle (2026-12-27)
+- The Pantherturm is drawn as the Italian emplacements of the Hitler Line: the Panther's own turret, cupola and all, on
+  its ring in an octagonal concrete roof flush with the ground. The Tourelle is the French fortress turret de 75 mm R
+  modèle 1905, raised for firing: a steel drum 2.9 m across with two short 75 mm barrels, in its armoured collar and the
+  fort's round concrete roof. Their turrets turn on their own, like a tank's. 37 of the 42 structures now have a look
+  (structure batch 5). Look only: rules unchanged.
+
 ## rewrite — The 25-pounder and BL 5.5-inch in their pits (2026-12-27)
 - Two new guns built in code from published data (no drawing traced): the QF 25-pounder Mk II on its round steel firing
   platform, with its box trail, shield and muzzle brake, and the BL 5.5-inch medium gun with its split trail, big tyres,
