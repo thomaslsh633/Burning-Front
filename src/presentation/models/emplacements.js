@@ -10,8 +10,10 @@
 // palette (paletteOf).
 import { Mesh } from './bake.js';
 import { TEAM_WEAPONS, mg42Body } from './team-weapons.js';
-import { VEHICLES } from './vehicles.js';
-import { beam } from './props.js';
+import { VEHICLES, v112Mats } from './vehicles.js';
+import { flakvierling } from './blueprint-vehicles.js';
+import { beam, obox, unit } from './props.js';
+import { bags, net, crate } from './structure-parts.js';
 
 const SLAB = 0.10, I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const materials = M => ({
@@ -19,6 +21,7 @@ const materials = M => ({
   pit: M.mat([36, 35, 32], { noise: .3, shadow: false, dirt: 0 }), steel: M.mat([60, 62, 58], { spec: .3, noise: .5 }), black: M.mat([22, 24, 26], { shadow: false, noise: 0 }),
   glass: M.mat([168, 182, 178], { spec: .9, shadow: false, noise: 0 }), rope: M.mat([150, 138, 108], { spec: .02, noise: .6 }),
 });
+const lcg = s => () => (s = (s * 16807) % 2147483647) / 2147483647;   // a fixed seed: each build the same
 const ring = (n, r, c = [0, 0], a0 = 0) => Array.from({ length: n }, (_, k) => { const a = a0 + (k / n) * 2 * Math.PI; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]; });
 
 /** How far from c along direction d the convex polygon's edge is. */
@@ -46,6 +49,20 @@ function topWithHole(M, outer, hole, c, z, m) {
 function top(M, poly, z, m) {
   const c = poly.reduce((s, p) => [s[0] + p[0] / poly.length, s[1] + p[1] / poly.length], [0, 0]), up = [0, 0, 1];
   poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length]; M.tri([c[0], c[1], z], [p[0], p[1], z], [q[0], q[1], z], up, up, up, m); });
+}
+/** A heap of earth about (cx, cy), rx by ry, h high: a rounded top, a soft foot, its outline uneven (rnd); smooth normals. */
+function mound(M, cx, cy, rx, ry, h, m, rnd) {
+  const R = 7, S = 20, p = [rnd() * 6, rnd() * 6], at = (i, j) => { const t = i / R, a = (j / S) * 2 * Math.PI, k = 1 + .12 * Math.sin(3 * a + p[0]) + .06 * Math.sin(5 * a + p[1]), s = 2.6 * h * t * (1 - t * t) ** .3;   // s: −dz/dt
+    return { p: [cx + rx * k * t * Math.cos(a), cy + ry * k * t * Math.sin(a), h * (1 - t * t) ** 1.3], n: unit([(s * Math.cos(a)) / (rx * k), (s * Math.sin(a)) / (ry * k), 1]) }; };
+  for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1);
+    M.tri(a.p, b.p, c.p, a.n, b.n, c.n, m); if (i) M.tri(a.p, c.p, d.p, a.n, c.n, d.n, m); }   // the middle ring a fan
+}
+/** The earth over a tunnel's gallery: from its upright face at x0 back over len, wy each side, h high at the face (rounded across), falling to the ground behind; smooth normals. */
+function cover(M, x0, len, wy, h, m) {
+  const U = 6, V = 10, at = (i, j) => { const u = i / U, v = -1 + (2 * j) / V, th = ((Math.PI / 2) * Math.max(0, u - .2)) / .8, f = Math.cos(th) ** 2, g = Math.sqrt(1 - v * v), fu = -Math.sin(2 * th) * (Math.PI / 1.6);
+    return { p: [x0 - len * u, wy * v, h * f * g], n: unit([(h * g * fu) / len, (h * f * v) / (Math.max(g, .25) * wy), 1]) }; };
+  for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); M.tri(a.p, b.p, c.p, a.n, b.n, c.n, m); M.tri(a.p, c.p, d.p, a.n, c.n, d.n, m); }
+  for (let j = 0; j < V; j++) { const a = at(0, j).p, b = at(0, j + 1).p; M.quad([a[0], a[1], 0], [b[0], b[1], 0], b, a, m, [x0 - 1, 0, h / 2]); }   // its face
 }
 /** The upright sides of a convex outline from the ground to z (a slab's edge). */
 function sides(M, poly, z, m) {
@@ -174,6 +191,62 @@ function tourelle(M, K) {
   M.grp = 0;
 }
 
+// ---------- Hardpoint: an Afrikakorps desert strongpoint, a sangar (dry stone below, two courses of sandbags on top) where
+// the ground is too hard to dig, open behind, round the Sd.Kfz. 7/1's 2 cm Flakvierling 38 (blueprint-vehicles.js) standing
+// on the ground on its own base and levelling feet; its upper part is the model's turret ----------
+const HP = { ring: [1.38, 1.72], gap: 0.27, top: 1.05 };   // the wall's inner and outer radius (5.2 m across on the map), its top; gap: the entrance's half-angle behind
+function hardpoint(M, K, P) {
+  const rnd = lcg(11), [r0, r1] = HP.ring, mid = (r0 + r1) / 2, w = r1 - r0, a0 = Math.PI + HP.gap, span = 2 * Math.PI - 2 * HP.gap, len = span * mid;
+  const stone = [M.mat([142, 134, 118], { spec: .03, noise: 1.8 }), M.mat([118, 110, 96], { spec: .03, noise: 1.8 })], bag = M.mat([186, 168, 124], { spec: .02, noise: 1.3 });
+  const at = (a, r = mid) => [r * Math.cos(a), r * Math.sin(a)];
+  [[0, 1, .24], [.22, .9, .22], [.42, .8, .2]].forEach(([z0, k, h], c) => {   // uncoursed dry stone as the sangar line's (lines.js), each course narrower
+    for (let s = c % 2 ? .15 : 0; s < len - .1;) {   // s: the way walked round the ring, metres
+      const l = Math.min(.25 + rnd() * .2, len - s), a = a0 + (s + l / 2) / mid, [x, y] = at(a, mid + (rnd() - .5) * .04);
+      s += l + .02;
+      obox(M, x, y, z0 && z0 - .02, a + Math.PI / 2 + (rnd() - .5) * .24, l / 2, (w / 2) * k * (.88 + rnd() * .12), h * (.85 + rnd() * .35), .08, stone[rnd() < .5 ? 0 : 1]);
+    }
+  });
+  const n = Math.round(len / .5), step = span / n, arc = (m, from) => Array.from({ length: m + 1 }, (_, i) => at(a0 + from + i * step));
+  bags(M, rnd, arc(n, 0), 1, bag, .6); bags(M, rnd, arc(n - 1, step / 2), 1, bag, .81);   // two courses of sandbags on top, closer than a bag's length so the ring has no gaps, the upper one half a bag over, its ends stepped back
+  flakvierling(M, v112Mats(M, P), 0, 0);
+}
+
+// ---------- Tunnel entrances (FM 5-15, 1944: a dug entrance in a timber frame): planks round the opening, steps down to
+// the door frame at its back, the gallery going on under the earth heaped over it, the spoil heap beside; the Network's
+// bigger, its two heaps beside it and stores by the door. The opening's inside is shown only as deep as the view sees past
+// the planks ----------
+const TU = {
+  hideout: { hole: [-0.15, 0.85, 0.45], deck: [-0.75, 1.35, 1.05], floor: -0.32, door: 0.7, cover: 1.0, heaps: [[0.3, -1.62, 0.8, 0.5, 0.32]], crates: [] },
+  network: { hole: [-0.25, 1.05, 0.6], deck: [-0.95, 1.6, 1.25], floor: -0.36, door: 0.85, cover: 1.2, heaps: [[-0.3, 1.8, 0.65, 0.45, 0.36], [0.1, -1.75, 0.65, 0.45, 0.34]], crates: [[1.0, 1.55, 0.3], [0.45, 1.65, -0.2]] },
+};
+function tunnel(T) {
+  return (M, K) => {
+    const rnd = lcg(5), [h0, h1, hy] = T.hole, [d0, d1, dy] = T.deck, D = 0.06, plank = M.mat([118, 92, 62], { spec: .03, noise: 1.3 }), earth = M.mat([152, 128, 94], { spec: .02, noise: 1.5 });
+    const hole = [[h0, -hy], [h1, -hy], [h1, hy], [h0, hy]], deck = [[d0, -dy], [d1, -dy], [d1, dy], [d0, dy]];
+    topWithHole(M, deck, hole, [(h0 + h1) / 2, 0], D, plank); sides(M, deck, D, plank);
+    for (let x = d0 + .3; x < d1; x += .3) M.box(x - .006, x + .006, -dy, dy, D, D + .004, K.black);   // the gaps between the planks
+    well(M, K, hole, D, T.floor);
+    for (const [x, zt] of [[h1 - .25, T.floor + .25], [h1 - .5, T.floor + .12]]) M.box(x, x + .25, -hy, hy, T.floor, zt, plank);   // steps down toward the door
+    for (const y of [-hy, hy]) beam(M, [h0, y, D], [h0, y, T.door], .07, plank);   // the door frame at the opening's back: posts and lintel,
+    beam(M, [h0, -hy - .07, T.door], [h0, hy + .07, T.door], .08, plank);
+    M.box(h0 - .05, h0 - .04, -hy + .07, hy - .07, D, T.door - .08, K.black);   // the dark doorway,
+    cover(M, h0 - .08, T.cover, hy + .35, T.door + .2, earth);   // the earth over the gallery behind it
+    for (const [cx, cy, rx, ry, h] of T.heaps) mound(M, cx, cy, rx, ry, h, earth, rnd);
+    for (const [x, y, yaw] of T.crates) obox(M, x, y, 0, yaw, .3, .22, .4, .02, plank);
+  };
+}
+
+// ---------- Dead Drop Rendezvous: a hidden supply cache, crates (the T4 crate), 20 L jerrycans and four-gallon flimsies
+// (18 L), the back half under a camouflage net on four poles (0590's net), the rest in front ----------
+function deadDrop(M, K) {
+  const rnd = lcg(3), m = (c, o) => M.mat(c, { noise: 1.4, ...o }), wood = { wood: m([118, 90, 62], { noise: 1.5 }), woodD: m([84, 64, 46], { noise: 1.5 }) };
+  const can = m([86, 90, 62], { spec: .12, noise: .7 }), tin = m([136, 134, 118], { spec: .15, noise: .7 }), nets = { net1: m([158, 138, 100], { noise: 2.2 }), net2: m([128, 112, 82], { noise: 2.2 }), net3: m([178, 160, 120], { noise: 2.2 }) };
+  for (const [x, y, yaw] of [[-0.6, 0.45, .1], [-0.6, -0.4, -.15], [0.65, -0.8, .3]]) crate(M, x, y, 0, yaw, .32, .24, .42, wood);   // two under the net
+  for (let k = 0; k < 4; k++) { const x = 0.25, y = -0.55 + k * 0.2; obox(M, x, y, 0, 0, .17, .08, .47, .015, can); M.box(x - .06, x + .06, y - .015, y + .015, .47, .52, K.steel); }   // jerrycans in a row, handles up
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) obox(M, 0.75 + i * 0.27, 0.05 + j * 0.27, 0, (rnd() - .5) * .1, .115, .115, .38, .01, tin);   // flimsies, 9 × 9 × 15 in
+  net(M, rnd, -1.25, -0.05, -1.1, 1.1, 1.0, .25, { ...nets, woodD: wood.woodD });   // on its four poles
+}
+
 const build = (...parts) => P => { const M = new Mesh(), K = materials(M); for (const f of parts) f(M, K, P); return M; };
 /** Builders by `builder` id (data/art/models.json, class `structure`): paletteOf(paint) → Mesh. */
 export const EMPLACEMENTS = {
@@ -185,6 +258,10 @@ export const EMPLACEMENTS = {
   pak40_parapet: build(pakParapet),
   pantherturm: build(pantherturm),
   tourelle: build(tourelle),
+  hardpoint: build(hardpoint),
+  tunnel: build(tunnel(TU.hideout)),
+  tunnel_network: build(tunnel(TU.network)),
+  dead_drop: build(deadDrop),
 };
 /** The model frame's places (data/art/models.json riders and pivots): the 58c's neck, the MG, the mortar, PaK, Pantherturm and Tourelle. */
-export const WORKS = { R58, MG, RM, PK, PT, TO };
+export const WORKS = { R58, MG, RM, PK, PT, TO, HP, TU };

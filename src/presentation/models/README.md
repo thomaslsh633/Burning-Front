@@ -31,8 +31,12 @@
   concrete wall with Type 630's ±32°30′ embrasure); structure batch 5: `pantherturm` (the Panther's turret, cupola and
   all, copied from the `panther` vehicle builder's turret part, on its ring in an octagonal concrete roof) and `tourelle`
   (the French 75 mm R mle 1905 fortress turret raised in its collar), each with a turret part (built while `M.grp = 1`)
-  that turns on its own about the model's `pivot`; `EMPLACEMENTS` by `builder` id, `WORKS` their frame's places (neck,
-  MG, mortar, PaK, the turrets' roofs). A pit is its inner wall down to a dark floor only as deep as the map's 35° view sees past the roof's
+  that turns on its own about the model's `pivot`; structure batch 6: `hardpoint` (a sangar of dry stone and sandbags
+  open behind, the sangar line's uncoursed stones and `bags()` rows, round the Sd.Kfz. 7/1's Flakvierling 38,
+  `flakvierling` of blueprint-vehicles.js, on its own base, its upper part the turret), `tunnel` and `tunnel_network` (a plank collar round a dug entrance, steps down to a door frame
+  set into the earth heaped over the gallery, spoil heaps; the Network's bigger) and `dead_drop` (crates, jerrycans and
+  flimsies, the back half under 0590's camouflage net on four poles); `EMPLACEMENTS` by `builder` id, `WORKS` their frame's places (neck, MG,
+  mortar, PaK, the turrets' roofs, the sangar's wall, the tunnels' collars). A pit is its inner wall down to a dark floor only as deep as the map's 35° view sees past the roof's
   nearest edge (deeper, the wall nearest the viewer would show beyond the roof), guns in it cut there; drawn as a hull
   on the hex centre, its men as `riders`
 - soldiers (D7-2b): the imported CC0 man (`data/art/figure/male.json`, from `tools/import-figure.js`; licence beside
@@ -115,9 +119,9 @@
   the mortar pit, MG fighting positions, the US, British and Afrikakorps base defences, the Vickers nest and the
   Afrikakorps HMG nest (structure batch 1, `docs/structure-model-plan.md`), the 17-pounder, Bofors, 20 mm Flak and 88
   emplacements, the Obice pit (structure batch 2), the 25-pounder and BL 5.5-inch howitzers (structure batch 4), the four
-  US fighting positions, the German fighting nest and the US gun pit. Ten more are models of class `structure` naming
-  their squads (structure batch 3: the German bunkers, the German base defence among them; batch 5: the Pantherturm and
-  the Tourelle); tunnels, the dead drop and the point fortification stay tokens
+  US fighting positions, the German fighting nest and the US gun pit. Fifteen more are models of class `structure`
+  naming their squads (structure batch 3: the German bunkers, the German base defence among them; batch 5: the
+  Pantherturm and the Tourelle; batch 6: the Hardpoint, the tunnels and the dead drop), so no structure is a token
 - `formation(n, seed)`, `memberWeapons(unit, units)`, `poseOf(unit, act)`, `squadFigures(unit, units, art, faction, act)`, `crewSlots(gun, unit)`, `crewFigures(…)`, `packedNow(unit)` (a team weapon on the move; a unit structure never), `emplacementCrew(unit, gun, entity)` (S7 batch 3: the unit with the men an emplacement shows at its gun's working slots, up to the first armed one, dressed as `entity`), `riderFigures(…)`, `createModels(…).mesh(id, faction)` (a model's parts with its riders), `casualtyFigure(unit, member, art, faction, k, crew)`;
   `createModels(…).drawFallen(ctx, unit, member, faction, x, y, opts)`; draw opts `act` ({ fire } / { throw: k } / { flinch } / { move: k } / { work: k } / { work: k, sweep: true })
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),

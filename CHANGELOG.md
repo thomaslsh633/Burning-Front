@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The Hardpoint, the tunnels and the dead drop (2026-12-27)
+- The Hardpoint is the Sd.Kfz. 7/1's 2 cm Flakvierling 38 standing on its own base in a sangar, a ring of dry stone
+  with two courses of sandbags on top, open behind, its gunner on the seat and two loaders beside; the guns turn over
+  the wall. The Tunnel Hideout (both forms) is a dug entrance in a plank collar, steps down to a door frame set into
+  the earth heaped over the gallery, the spoil heap beside; the Tunnel Network's is bigger, with two heaps and its
+  stores. The Dead Drop Rendezvous is crates, jerrycans and four-gallon flimsies, the back half under a camouflage net
+  on four poles. All 42 structures now have a look (structure batch 6). Look only: rules unchanged.
+
 ## rewrite — The Pantherturm and the Tourelle (2026-12-27)
 - The Pantherturm is drawn as the Italian emplacements of the Hitler Line: the Panther's own turret, cupola and all, on
   its ring in an octagonal concrete roof flush with the ground. The Tourelle is the French fortress turret de 75 mm R

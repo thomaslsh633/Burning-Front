@@ -71,13 +71,9 @@ Ask the user which to take before starting; none is in progress. The user stoppe
 vehicles) and paused mission making and balance: start those only when they ask.
 
 **Ready for a cloud session**
-1. **Models for the structures still drawn as discs** (5 of 42 unit structures: tunnels, the dead drop, the 20 mm point
-   fortification; batches 1–5 done, the German bunkers and the two turrets built in code, `emplacements.js`, the
-   25-pounder and BL 5.5-inch as team weapons): an `emplacements` entry in `data/art/models.json`
-   once a model exists, or a model of class `structure`. Code-built from published
-   data, references reviewed by the user first. Plan, groups and batches: `docs/structure-model-plan.md` (draft
-   2026-12-26, for the user's review). References for batches 3–6: `docs/structure-references.md` (2026-12-27; the
-   user's go-ahead and decisions in its "Decisions" section).
+1. **Models for the unit structures**: done 2026-12-27 (structure batches 1–6): all 42 have a look, 27 as
+   `emplacements` entries in `data/art/models.json`, 15 as models of class `structure` built in code (`emplacements.js`).
+   Plan and references: `docs/structure-model-plan.md`, `docs/structure-references.md`.
 2. **"No part in the air" on the older models** (about 45 left, `docs/vehicle-model-plan.md`): deferred by the user.
 
 **Paused by the user**

@@ -410,8 +410,11 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   ones the gun with its wheels and trails out through its pit's ring, four gunners on each (structure batch 4, look
   only); the Pantherturm is a Panther's turret on its ring in a concrete roof flush with the ground and the Tourelle a
   French fortress turret, a steel drum with two short 75 mm barrels in its armoured collar, each turning on its own
-  (structure batch 5, look only); tunnels, the dead drop and the Hardpoint stay tokens until they have models; a dune is
-  ground, not an object on it:
+  (structure batch 5, look only); the Hardpoint is a 2 cm Flakvierling 38 turning in a ring of dry stone and sandbags
+  open behind, its gunner on the seat and two loaders beside, the tunnel entrances a plank collar round a dug opening
+  with steps down to a door set into the earth over the gallery and the spoil heap beside (the Network's bigger), and
+  the dead drop crates, jerrycans and flimsies, the back half under a camouflage net (structure batch 6, look only), so
+  no unit structure is a token any more; a dune is ground, not an object on it:
   rippled sand risen into a soft ridge about a metre high (a snowdrift in winter; S8, look only: its cover, sight and cost
   stay the object's); soft patches, craters and tyre
   tracks dress the ground (look only, seeded by the map); the hex grid is a faint

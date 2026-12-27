@@ -133,8 +133,9 @@ function axle(M, K, x, y, R, w, { guard = true, z = R, gy = 0.12 } = {}) {
  *  levelling feet on the deck (hull part, it does not traverse); turret part (grp 1) around [x, 0, z]: turntable and upper
  *  carriage, the trunnion drum, four guns in two stacked pairs 0.48 m apart (receivers, side magazines, barrels) elevated
  *  20° through the gap between the two shield wings (4 cm plates, the upper halves folded back), the ammunition box ahead,
- *  the layer's seat, the sight column and the linkage rod to the cradle behind. */
-function flakvierling(M, K, x, z) {
+ *  the layer's seat, the sight column and the linkage rod to the cradle behind (also on the Hardpoint's ground base:
+ *  emplacements.js). */
+export function flakvierling(M, K, x, z) {
   const dark = K.dark, hull = K.hull;
   M.box(x - 1.31, x + 0.56, -0.06, 0.06, z, z + 0.12, dark); M.box(x + 0.24, x + 0.36, -0.66, 0.66, z, z + 0.12, dark);   // base cross
   for (const [px, py] of [[x + 0.56, 0], [x - 1.31, 0], [x + 0.3, 0.66], [x + 0.3, -0.66]]) lathe(M, 'z', [px, py, z], [[0, 0], [0, 0.1], [0.03, 0.1], [0.03, 0.04], [0.16, 0.04], [0.16, 0]], 10, dark);   // feet

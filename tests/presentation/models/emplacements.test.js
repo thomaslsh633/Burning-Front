@@ -32,6 +32,7 @@ test('unit structures built in code (structure batch 3): each a builder, its squ
     for (const sq of m.squads) assert.equal(data.units.sbps[sq]?.kind, 'structure', `${id}: ${sq}`);
     const { hull } = build(m, art.paints.german), P = verts(hull);
     assert.ok(P.some(p => Math.abs(p[2]) < 1e-9), `${id}: on the ground`);
+    assert.ok(hull.M.every(k => hull.mats[k]), `${id}: every face a material`);
     assert.deepEqual(grounded(hull), [], `${id}: no part in the air`);
   }
   const all = Object.values(art.models).flatMap(m => m.squads);
@@ -39,12 +40,14 @@ test('unit structures built in code (structure batch 3): each a builder, its squ
     assert.equal(all.filter(s => s === sq).length, 1, `${sq}: drawn by one model`);
 });
 
-test('the Tobruks: inside their hex at the human scale; under the ground only their pits, hidden behind the roof from every side at the map\'s 35°', () => {
+test('the Tobruks and the tunnel entrances: inside their hex at the human scale; under the ground only their pits, hidden behind the roof (a tunnel\'s plank collar) from every side at the map\'s 35°', () => {
+  const deck = ([x0, x1, y]) => [[x0, -y], [x1, -y], [x1, y], [x0, y]];
+  const roofs = { tobruk_mortar: Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + (k * Math.PI) / 4, r = WORKS.RM.slab / Math.cos(Math.PI / 8); return [r * Math.cos(a), r * Math.sin(a)]; }),
+    tunnel: deck(WORKS.TU.hideout.deck), tunnel_network: deck(WORKS.TU.network.deck) };
   for (const [id, m] of works) {
-    const P = verts(build(m, art.paints.german).hull);
-    if (!m.builder.startsWith('tobruk_')) continue;
+    if (!m.builder.startsWith('tobruk_') && !roofs[m.builder]) continue;
+    const P = verts(build(m, art.paints.german).hull), roof = roofs[m.builder] ?? WORKS.R58.outline;
     assert.ok(P.every(p => inHex(p)), `${id}: inside its hex`);
-    const roof = m.builder === 'tobruk_mortar' ? Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + (k * Math.PI) / 4, r = WORKS.RM.slab / Math.cos(Math.PI / 8); return [r * Math.cos(a), r * Math.sin(a)]; }) : WORKS.R58.outline;
     const under = P.filter(p => p[2] < -1e-9);
     assert.ok(under.length > 0, `${id}: a pit`);
     for (let k = 0; k < 24; k++) {   // the viewer toward −v (v: the way the map recedes), the roof's ground edge the lowest thing on screen in front
@@ -78,9 +81,11 @@ test('the opening and the gun toward the unit\'s facing (+x); the MG on the 58c\
 test('their men baked in: standing in the pit, cut at its floor; a bunker is its model, the squad garrisoned in it is hidden', () => {
   const models = createModels(art, canvas, data.units), low = P => P.reduce((lo, v, i) => (i % 3 === 2 && v < lo ? v : lo), Infinity);
   for (const [id, m] of works) {
-    const bare = build(m, art.paints.german).hull, hull = models.mesh(id, 'german').hull;
+    const g = build(m, art.paints.german), bare = g.hull, mesh = models.mesh(id, 'german'), hull = mesh.hull;
     if (!m.riders) { assert.equal(hull.M.length, bare.M.length, `${id}: no one`); continue; }
-    assert.ok(hull.M.length > bare.M.length + 1000 * m.riders.length, `${id}: its men in the hull mesh`);
+    const up = m.riders.filter(r => r.part === 'turret').length;
+    assert.ok(hull.M.length > bare.M.length + 1000 * (m.riders.length - up), `${id}: its men in the hull mesh`);
+    if (up) assert.ok(mesh.turret.M.length > g.turret.M.length + 1000 * up, `${id}: its gunner in the turret mesh`);
     assert.ok(Math.abs(low(hull.P) - low(bare.P)) < 1e-9, `${id}: no leg below its floor`);
   }
   const s0 = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american' }, red: { faction: 'german' } },
@@ -140,4 +145,18 @@ test('the Pantherturm and the Tourelle (structure batch 5): a turret on its ring
   const T = verts(build(art.models.tourelle, art.paints.american).turret), barrel = T.filter(p => p[0] > WORKS.TO.cap + 0.1);
   assert.ok(barrel.length && barrel.every(p => Math.abs(Math.abs(p[1]) - WORKS.TO.guns[0]) < 0.08 && p[0] <= WORKS.TO.cap + 0.56), 'the Tourelle: its two short barrels out of its wall toward its facing');
   assert.ok(T.every(p => inHex(p)), 'the Tourelle: inside its hex, barrels and all');
+});
+
+test('the small works (structure batch 6): the Hardpoint\'s Flakvierling, the Sd.Kfz. 7/1\'s, turning in its sangar, open behind; the tunnel entrances and the dead drop on their hex', () => {
+  const em = (sq, id) => assert.ok(art.models[id].squads.includes(sq), `${sq}: the ${id}`);
+  em('point_fortification_20mm_aa_ak', 'hardpoint'); em('partisan_tunnel_us', 'tunnel'); em('partisan_tunnel_constructed_us', 'tunnel'); em('partisan_tunnel_main_us', 'tunnel_network'); em('dead_drop_rendezvous_uk', 'dead_drop');
+  const hp = build(art.models.hardpoint, art.paints.afrika_korps), own = build(art.models.sdkfz_7_1, art.paints.afrika_korps).turret.P, H = verts(hp.hull);
+  assert.ok(hp.turret.P.length === own.length && hp.turret.P.every((v, i) => Math.abs(v - own[i]) < 1e-9), 'the Hardpoint\'s Flakvierling turns as the 7/1\'s');
+  assert.ok(H.every(p => p[2] >= -1e-9 && Math.hypot(p[0], p[1]) <= 1.8), 'the sangar on the ground, at most 5.4 m across on the map');
+  assert.ok(H.every(p => Math.hypot(p[0], p[1]) < 1.45 || Math.abs(Math.atan2(p[1], -p[0])) > WORKS.HP.gap - 0.07), 'open behind');
+  assert.ok(verts(hp.turret).every(p => Math.hypot(p[0], p[1]) < WORKS.HP.ring[0] || p[2] > 1), 'turning, the guns clear the wall (0.95 m high) all round');
+  for (const id of ['tunnel', 'tunnel_network', 'dead_drop']) assert.ok(verts(build(art.models[id], art.paints.american).hull).every(p => inHex(p)), `${id}: inside its hex`);
+  const area = ([x0, x1, y]) => (x1 - x0) * 2 * y;
+  assert.ok(area(WORKS.TU.network.deck) > area(WORKS.TU.hideout.deck) * 1.3 && WORKS.TU.network.door > WORKS.TU.hideout.door, 'the Network\'s entrance bigger');
+  assert.ok(verts(build(art.models.dead_drop, art.paints.british).hull).every(p => p[2] >= -1e-9), 'the dead drop on the ground');
 });

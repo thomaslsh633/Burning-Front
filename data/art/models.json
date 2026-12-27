@@ -1424,6 +1424,40 @@
       "builder": "tourelle",
       "pivot": [0, 0, 0.22],
       "squads": ["tourelle_emplacement_us"]
+    },
+    "hardpoint": {
+      "class": "structure",
+      "name": "Hardpoint (2 cm Flakvierling 38 in a sangar)",
+      "source": "docs/structure-references.md, structure batch 6: an Afrikakorps desert strongpoint, a ring of dry stone with two courses of sandbags on top (a sangar, where the ground is too hard to dig), 3.44 m across, open behind, its stones as the sangar line's; inside it the Sd.Kfz. 7/1's Flakvierling 38 (the user's blueprint) on its own base and levelling feet; its gunner on the seat and two loaders as on the 7/1",
+      "builder": "hardpoint",
+      "pivot": [0, 0, 0],
+      "riders": [
+        { "at": [-0.4, 0, 0.25], "pose": "mg-gunner-sit50", "entity": "crew_vehicle_gunner", "part": "turret" },
+        { "at": [0.7, 0.75, 0], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": 90 },
+        { "at": [0.7, -0.75, 0], "pose": "gun-loader-stand", "entity": "crew_vehicle_loader", "turn": -90 }
+      ],
+      "squads": ["point_fortification_20mm_aa_ak"]
+    },
+    "tunnel": {
+      "class": "structure",
+      "name": "Tunnel Hideout",
+      "source": "FM 5-15 Field Fortifications (1944), dugout entrances (docs/structure-references.md, structure batch 6): a dug entrance in a plank collar 2.1 × 2.1 m, steps down to the door frame at its back, set into the earth heaped over the gallery, the spoil heap beside; sizes by eye",
+      "builder": "tunnel",
+      "squads": ["partisan_tunnel_us", "partisan_tunnel_constructed_us"]
+    },
+    "tunnel_network": {
+      "class": "structure",
+      "name": "Tunnel Network",
+      "source": "as tunnel, bigger: a plank collar 2.55 × 2.5 m, a door 1.25 m high, two spoil heaps behind and two crates of stores by the door; sizes by eye",
+      "builder": "tunnel_network",
+      "squads": ["partisan_tunnel_main_us"]
+    },
+    "dead_drop": {
+      "class": "structure",
+      "name": "Dead Drop Rendezvous",
+      "source": "docs/structure-references.md, structure batch 6: a hidden supply cache, crates and 20 L jerrycans (470 × 340 × 165 mm) and four-gallon flimsies (18 L, about 9 × 9 × 15 in), the back half, two crates among it, under a camouflage net on four poles (0590's net), the rest in front",
+      "builder": "dead_drop",
+      "squads": ["dead_drop_rendezvous_uk"]
     }
   },
   "emplacements": {
