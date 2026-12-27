@@ -26,7 +26,7 @@ export function teamWeapon(m, paint, k = 1) {
     packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
   }
   if (k !== 1) for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i++) g.P[i] *= k;   // uniform: normals unchanged
-  const inPit = m.crew.map(s => [s.at[0] * k, s.at[1] * k, 0.35]), onMove = m.packed.map(s => [s.at[0] * k, s.at[1] * k, 0.25]);
+  const inPit = m.crew.map(s => [s.at[0] * k, s.at[1] * k, 0.35]), onMove = (m.packed ?? []).map(s => [s.at[0] * k, s.at[1] * k, 0.25]);   // no packed slots: an emplacement's gun only
   for (let i = 0; i < hull.P.length; i += 3) if (hull.P[i + 2] < 0.5 * k) inPit.push([hull.P[i], hull.P[i + 1], 0.15]);
   for (let i = 0; i < packed.P.length; i += 3) onMove.push([packed.P[i], packed.P[i + 1], 0]);
   const centre = middle(inPit), packedCentre = middle(onMove);

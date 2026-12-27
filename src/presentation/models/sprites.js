@@ -133,7 +133,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     pitOf(unit, faction, cap = Infinity) {
       const e = EMPLACED[unit.sbps], bags = e?.bags !== false;
       if (e?.pit) return { r: Math.min(cap, e.pit * GROW), reach: 0, bags, open: [] };
-      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.packed && !packedNow(unit) && mesh(id, faction, gunScale(gun, unit.sbps));
+      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.class === 'team_weapon' && !packedNow(unit) && mesh(id, faction, gunScale(gun, unit.sbps));
       if (!m) return null;
       const r = Math.min(cap, m.pit * GROW), sector = (2 * Math.PI) / m.rim.length, men = e ? emplacementCrew(unit, gun, e.crew).members.length : m.spots.length;
       const open = [...m.rim.flatMap((d, i) => (d * GROW > r ? [[(i + 0.5) * sector, sector / 2]] : [])),

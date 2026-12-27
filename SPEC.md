@@ -397,12 +397,13 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   wide with spoil on both lips, the wall facing the light lit, fire bays and traverses; the map's and the ones engineers
   dig alike; a run of sandbags on each fire bay's outer lip), men at rest in a trench hex stand along it sunk to the waist,
   and a set-up team weapon stands in a round gun pit ringed with sandbags, open behind and, for a long barrel, in front
-  (S7 batch 2; look only); so do the gun emplacements, their guns manned by two men (four on the 88), and the fighting
-  positions as a pit alone (S7 batch 3; look only: an emplacement's crew is not a squad); a gun too big for a pit in its
-  hex gets a horseshoe of bags, open where its trails, legs or men pass the ring, and the 88 is set up on its cross with
-  the bogies taken away; a team weapon set up in a trench hex stands in the trench, with no pit (S7 batch 4, look only);
-  a set-up gun stands in the middle of its pit, the 88 on the centre of its cross with all its men inside the ring
-  (2026-12-26, look only); bunkers, turrets, tunnels and howitzer pits stay tokens until they have models; a dune is
+  (S7 batch 2; look only); so do the gun emplacements, their guns manned by two men (four on the 88 and the 210 mm
+  Obice, structure batch 2), and the fighting positions as a pit alone (S7 batch 3; look only: an emplacement's crew is
+  not a squad); a gun too big for a pit in its hex gets a horseshoe of bags, open where its trails, legs or men pass the
+  ring, and the 88 is set up on its cross with the bogies taken away; a team weapon set up in a trench hex stands in the
+  trench, with no pit (S7 batch 4, look only); a set-up gun stands in the middle of its pit, the 88 on the centre of its
+  cross with all its men inside the ring (2026-12-26, look only); the base defences are MG nests (structure batch 1);
+  bunkers, turrets, tunnels and the 25-pounder and BL 5.5-inch pits stay tokens until they have models; a dune is
   ground, not an object on it:
   rippled sand risen into a soft ridge about a metre high (a snowdrift in winter; S8, look only: its cover, sight and cost
   stay the object's); soft patches, craters and tyre

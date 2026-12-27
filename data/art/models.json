@@ -125,6 +125,20 @@
       "tow": { "axle": [0, 0.62], "pitch": 6 },
       "squads": ["howitzer_cannone_da_105_ger", "howitzer_cannone_da_105_ak"]
     },
+    "obice210": {
+      "class": "team_weapon",
+      "name": "Obice da 210/22",
+      "source": "v214 buildObice210: traced on an illustration (v122/v123, legacy/js/0410_17e_models-8-…), ported to src/presentation/models/team-weapons.js; four of v214's six crew spots (four men work a howitzer); barrel L/22 (4.62 m)",
+      "builder": "obice210",
+      "barrel": 4.62,
+      "crew": [
+        { "at": [-1.35, 1.1], "pose": "gun-layer-stand", "turn": 23 },
+        { "at": [-3.2, 0.3], "pose": "gun-loader-stand", "turn": -6 },
+        { "at": [-3.2, -0.4], "pose": "gun-loader-stand", "turn": 6 },
+        { "at": [-2.55, -1.35], "pose": "gun-loader", "turn": -23 }
+      ],
+      "squads": []
+    },
     "g75p": {
       "class": "team_weapon",
       "name": "75 mm Pack Howitzer M1A1 on Carriage M8",
@@ -1357,6 +1371,7 @@
     "aa_gun_20mm_emplacement_ger": { "model": "flak38", "crew": "crew_aa_gun_20mm_ger" },
     "at_gun_88mm_emplacement_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak" },
     "at_gun_88mm_no_sandbags_ger": { "model": "flak36", "crew": "crew_at_gun_88mm_mobile_ak", "bags": false },
+    "howitzer_obice_210_ger": { "model": "obice210", "crew": "crew_leig_ger" },
     "fighting_position_us": { "pit": 2.2 },
     "fighting_position_rifleman_us": { "pit": 2.2 },
     "fighting_position_french_old_guard_us": { "pit": 2.2 },

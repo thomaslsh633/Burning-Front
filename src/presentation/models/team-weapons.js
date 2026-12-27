@@ -843,8 +843,59 @@ function leig18(paint, o = {}) {
   elevate(M, t0, th, [-.05, 0, .72]);
   return M;
 }
+// ---------- 21 cm Obice da 210/22 (Italian, in German service) — v214 buildObice210, traced on an illustration (v122/v123) ----------
+// two tandem wheel pairs R .50 on walking beams (±.80, axles X −.55 and .56) with mudguards; firing base and plate under the
+// top carriage, riveted rear beam, cheeks with the elevating sector; box trails from (−1.40, ±.36) spread .40 rad to end boxes
+// with two rows of tall spades; gun group about the trunnion (−1.72, 1.40) at .35 rad: breech, cradle, L/22 tube, recuperators
+function obice210(paint, o = {}) {
+  const P = paint, M = new Mesh(), K = materials(M, P), L = (ax, oo, prof, seg, m) => M.lathe(ax, oo, prof, seg, m);
+  const sp = o.spread == null ? .40 : o.spread, th = o.elev == null ? .35 : o.elev;
+  for (const sy of [-1, 1]) {
+    for (const x of [-.55, .56]) { discWheel(M, K, x, sy * .80, .50, .50, .28, sy, 8, .06); L('y', [x, sy * .64, .53], [[0, 0], [0, .08], [sy * .05, .08], [sy * .05, 0]], 14, K.dark); }
+    extrudeXZ(M, [[-.62, .45], [.63, .45], [.63, .60], [.12, .86], [-.12, .86], [-.62, .60]], sy > 0 ? .56 : -.64, sy > 0 ? .64 : -.56, K.hull);   // walking beam plate
+    L('y', [0, sy * .64, .72], [[0, 0], [0, .13], [sy * .05, .13], [sy * .05, 0]], 16, K.dark);                               // pivot boss
+    fender(M, .56, sy * .80, .53, .58, .34, -.75, Math.PI * .52, K.hull);                                                    // front mudguard
+    M.box(-.62, .45, sy > 0 ? .66 : -.95, sy > 0 ? .95 : -.66, 1.04, 1.08, K.hull); fender(M, -.55, sy * .80, .53, .55, .29, Math.PI * .5, Math.PI * .78, K.hull);   // guard over the pair, rear lip
+  }
+  M.box(-.15, .15, -.60, .60, .62, .82, K.hull);                                                                             // cross beam at the pivot
+  M.box(-1.05, -.10, -.30, .30, .62, .88, K.hull);                                                                           // beam to the base
+  M.box(-1.86, -1.01, -.45, .45, .03, .94, K.hull); M.box(-2.10, -.90, -.60, .60, 0, .10, K.dark);                          // base block, firing plate
+  M.box(-2.61, -1.22, -.42, .42, .94, 1.31, K.hull);                                                                         // riveted rear beam
+  for (const sy of [-1, 1]) for (let k = 0; k < 12; k++) { const x = -2.55 + k * .11; for (const z of [1.00, 1.25]) M.box(x - .012, x + .012, sy * .425 - .01, sy * .425 + .01, z - .012, z + .012, K.dark); }
+  for (const sy of [-1, 1]) extrudeXZ(M, [[-2.18, .94], [-2.18, 1.31], [-1.91, 1.47], [-1.49, 1.66], [-1.01, 1.70], [-.69, 1.57], [-.48, 1.31], [-.59, .99], [-1.01, .88]], sy > 0 ? .34 : -.42, sy > 0 ? .42 : -.34, K.hull);   // top-carriage cheeks
+  L('y', [-1.65, .43, 1.20], [[0, .38], [0, .43], [.05, .43], [.05, .38], [0, .38]], 40, K.dark);                            // elevating sector rim, teeth, spokes, hubs
+  for (let k = 0; k < 14; k++) { const a = Math.PI * (1.08 + k * .055); M.box(-1.65 + .45 * Math.cos(a) - .02, -1.65 + .45 * Math.cos(a) + .02, .43, .48, 1.20 + .45 * Math.sin(a) - .02, 1.20 + .45 * Math.sin(a) + .02, K.dark); }
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; rod(M, [-1.65, .45, 1.20], [-1.65 + .38 * Math.cos(a), .45, 1.20 + .38 * Math.sin(a)], .02, K.dark, 4); }
+  L('y', [-1.65, .43, 1.20], [[0, 0], [0, .10], [.07, .10], [.07, 0]], 14, K.dark); L('y', [-1.05, .45, 1.10], [[0, 0], [0, .12], [.04, .12], [.04, 0]], 16, K.dark);
+  // box trails, end boxes across them, two tall pointed spades either side of each trail, their blades in the ground
+  for (const sy of [-1, 1]) {
+    const d = [-Math.cos(sp), sy * Math.sin(sp)], n = [-d[1], d[0]], H = [-1.40, sy * .36, .45], Q = (t, a, z) => [H[0] + d[0] * t + n[0] * a, H[1] + d[1] * t + n[1] * a, z];
+    beam(M, H, Q(3.30, 0, .14), .55, .23, .28, .25, K.hull);
+    M.hex8([Q(3.28, -.55, .02), Q(4.18, -.55, .02), Q(4.18, .55, .02), Q(3.28, .55, .02), Q(3.28, -.55, .26), Q(4.18, -.55, .26), Q(4.18, .55, .26), Q(3.28, .55, .26)], K.hull);
+    M.hex8([Q(3.24, -.58, -.02), Q(4.22, -.58, -.02), Q(4.22, .58, -.02), Q(3.24, .58, -.02), Q(3.24, -.58, .03), Q(4.22, -.58, .03), Q(4.22, .58, .03), Q(3.24, .58, .03)], K.dark);
+    for (const a of [-.42, -.28, .28, .42]) { const b = Q(3.8, a, 0); M.box(b[0] - .03, b[0] + .03, b[1] - .03, b[1] + .03, .26, .275, K.black); }   // bolt heads
+    for (const t of [3.50, 3.95]) for (const a of [-.40, -.20, .20, .40]) {
+      const c = Q(t, a, 0), w = .07, tk = .035, S = (da, dt, z) => [c[0] + n[0] * da + d[0] * dt, c[1] + n[1] * da + d[1] * dt, z];
+      M.hex8([S(-w, -tk, .26), S(-w, tk, .26), S(w, tk, .26), S(w, -tk, .26), S(-w * .6, -tk, .76), S(-w * .6, tk, .76), S(w * .6, tk, .76), S(w * .6, -tk, .76)], K.hull);
+      M.hex8([S(-w * .6, -tk, .76), S(-w * .6, tk, .76), S(w * .6, tk, .76), S(w * .6, -tk, .76), S(0, -tk * .5, .86), S(0, tk * .5, .86), S(0, tk * .5, .86), S(0, -tk * .5, .86)], K.hull);   // pointed tip
+      M.hex8([S(-w, -tk, -.16), S(-w, tk, -.16), S(w, tk, -.16), S(w, -tk, -.16), S(-w, -tk, .02), S(-w, tk, .02), S(w, tk, .02), S(w, -tk, .02)], K.dark);   // blade below the box
+    }
+  }
+  // gun group about the trunnion (−1.72, 1.40): breech block, cradle, two cylinders under the barrel, front yoke, tube, recuperators
+  const t0 = M.M.length;
+  M.box(-.59, -.30, -.27, .27, -.14, .39, K.gun);
+  M.box(-.30, 1.72, -.26, .26, -.09, .37, K.hull); L('x', [-.30, 0, .26], [[0, 0], [0, .25], [2.02, .25], [2.02, 0]], 22, K.hull);
+  for (const sy of [-1, 1]) L('x', [.40, sy * .14, -.18], [[0, 0], [0, .11], [1.70, .11], [1.72, .085], [1.80, .085], [1.80, 0]], 16, K.gun);
+  M.box(.30, .62, -.26, .26, -.30, -.06, K.hull);                                                                             // their rear bracket under the cradle
+  M.box(1.72, 1.99, -.28, .28, -.32, .76, K.dark);                                                                           // front yoke
+  L('x', [-.30, 0, .26], [[0, 0], [0, .15], [4.50, .15], [4.51, .172], [4.70, .172], [4.70, 0]], 20, K.gun); bore(M, K, 4.40, 0, .26, .21);   // tube, muzzle ring
+  L('x', [-.46, 0, .66], [[0, 0], [0, .11], [2.21, .11], [2.22, .07], [2.45, .07], [2.45, 0]], 16, K.gun);
+  L('x', [-.46, 0, .47], [[0, 0], [0, .10], [2.18, .10], [2.18, 0]], 16, K.gun);
+  elevate(M, t0, th, [-1.72, 0, 1.40]);
+  return M;
+}
 /** Elevate the part built since triangle t0 by th (radians) about the trunnion T. */
 const elevate = (M, t0, th, T) => transform(M, t0, v7.ry(-th), T);
 
 /** Builder by model id (data/art/models.json `builder`). */
-export const TEAM_WEAPONS = { g57, g2pdr, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18 };
+export const TEAM_WEAPONS = { g57, g2pdr, g3in, g17pdr, c105, g75p, m81, ml3in, ml42, m1919, vickers, m2hb, mg42, mg34, lg40, pak38, pak40, flak36, flak38, bofors, leig18, obice210 };

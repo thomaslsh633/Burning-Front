@@ -9,13 +9,13 @@
         "class": { "const": "team_weapon" },
         "name": { "type": "string" },
         "source": { "type": "string" },
-        "builder": { "enum": ["g57", "g2pdr", "g3in", "g17pdr", "c105", "g75p", "m81", "ml3in", "ml42", "m1919", "vickers", "m2hb", "mg42", "mg34", "lg40", "pak38", "pak40", "flak36", "flak38", "bofors", "leig18"] },
+        "builder": { "enum": ["g57", "g2pdr", "g3in", "g17pdr", "c105", "g75p", "m81", "ml3in", "ml42", "m1919", "vickers", "m2hb", "mg42", "mg34", "lg40", "pak38", "pak40", "flak36", "flak38", "bofors", "leig18", "obice210"] },
         "barrel": { "type": "number", "exclusiveMinimum": 0, "description": "m: the barrel of the weapon the builder draws" },
         "barrels": { "type": "object", "description": "squad id → its weapon's barrel (m); that squad's gun and crew are drawn at barrels ÷ barrel", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
         "de": { "type": "boolean" },
         "stands_in": { "type": "string" },
         "crew": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },
-        "packed": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" } },
+        "packed": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/CrewSlot" }, "description": "its squads' slots on the move; none for an emplacement's gun (always set up)" },
         "carry_turn": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
         "tow": {
           "type": "object",
@@ -27,10 +27,10 @@
           "required": ["axle", "pitch"],
           "additionalProperties": false
         },
-        "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "minItems": 1 }
+        "squads": { "type": "array", "items": { "$ref": "types.schema.json#/$defs/Id" }, "description": "the team-weapon squads drawn with it; [] for a gun drawn only as an emplacement's (models.json emplacements)" }
       },
       "additionalProperties": false,
-      "required": ["class", "name", "source", "builder", "barrel", "crew", "packed", "squads"]
+      "required": ["class", "name", "source", "builder", "barrel", "crew", "squads"]
     },
     "Vehicle": {
       "type": "object",

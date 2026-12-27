@@ -3,6 +3,13 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The Obice da 210/22 in its pit (2026-12-26)
+- v214's 21 cm Obice da 210/22 is ported unchanged as a team weapon model and draws the German Obice emplacement instead
+  of a disc: the gun set up on its firing base, its spade blades dug in, four gunners in Wehrmacht dress at the breech
+  and handwheel, its trails and front wheels out through a sandbag horseshoe. It is an emplacement's gun only (no squad,
+  no packed form; models schema and `pitOf` allow that). 22 of the 42 structures now have a look (structure batch 2).
+  Look only: rules unchanged.
+
 ## rewrite — Base defences as MG nests (2026-12-26)
 - The British and Afrikakorps base defences and the Afrikakorps HMG nest are drawn as their machine gun in a sandbagged
   nest with two gunners (a Vickers, an MG 34), like the US base defence, instead of discs: 21 of the 42 structures now

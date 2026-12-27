@@ -39,7 +39,7 @@ test('team weapons: every team-weapon squad has a model whose crew slots seat al
       assert.equal(data.units.sbps[sq]?.kind, 'team_weapon', `${id}: ${sq}`);
       assert.ok(soldiers(sq) <= m.crew.length, `${id}: a slot for each of ${sq}'s ${soldiers(sq)} men`);
     }
-    for (const s of [...m.crew, ...m.packed]) {
+    for (const s of [...m.crew, ...(m.packed ?? [])]) {
       const p = data.art.poses.poses[s.pose], hold = p?.hold ?? p?.frames?.[0]?.hold;
       assert.ok(p, `${id}: pose ${s.pose}`);
       assert.ok(s.armed ? hold && Object.keys(hold).some(c => c !== 'U') : !hold || 'U' in hold, `${id}: ${s.pose} ${s.armed ? 'holds a weapon' : 'needs no weapon'}`);
@@ -77,17 +77,18 @@ test('crewFigures: packed (MOBILE), a machine gun is carried on the shoulder and
 
 test('team weapons: packed formations seat every man; machine guns and mortars are carried by their first man, towed guns pushed', () => {
   for (const [id, m] of models) {
+    assert.ok(m.squads.length ? m.packed?.length : !m.packed && Object.values(data.art.emplacements).some(e => e.model === id), `${id}: a squad's gun, packed to move, or an emplacement's, always set up`);
     for (const sq of m.squads) assert.ok(soldiers(sq) <= m.packed.length, `${id}: a packed slot for each of ${sq}'s men`);
-    const carry = m.packed.flatMap((s, i) => (s.carry ? [i] : []));
+    const carry = (m.packed ?? []).flatMap((s, i) => (s.carry ? [i] : []));
     assert.deepEqual(carry, ['m81', 'ml3in', 'm1919', 'vickers', 'm2hb', 'mg42', 'mg34'].includes(m.builder) ? [0] : [], `${id}: carried by the first man, or pushed`);
-    for (const s of m.packed) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
+    for (const s of m.packed ?? []) assert.ok(data.art.poses.poses[s.pose], `${id}: pose ${s.pose}`);
   }
 });
 
 test('team weapons (CoH3): two men work the gun, four a howitzer or the 88; the rest guard it with their weapons, facing out from it', () => {
   const out = (s, c) => { const a = Math.atan2(s.at[1], s.at[0] - c), t = (-(s.turn ?? 0) * Math.PI) / 180; return Math.cos(a - t) > 0.5; };   // turn: degrees clockwise
   for (const [id, m] of models) {
-    const n = ['c105', 'g75p', 'leig18', 'flak36'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
+    const n = ['c105', 'g75p', 'leig18', 'flak36', 'obice210'].includes(m.builder) ? 4 : 2, guards = m.crew.slice(n);
     assert.ok(m.crew.slice(0, n).every(s => !s.armed) && guards.every(s => s.armed), `${id}: ${n} on the gun, then guards`);
     for (const s of guards) assert.ok(out(s, -1) && Math.hypot(...s.at) > 1.4, `${id}: guard at ${s.at} faces out`);
   }
@@ -102,7 +103,7 @@ test('team weapons on the move: a towed gun keeps its trails open, pitched about
     const [a, b] = m.packed, trail = s => ['push-trail', 'lift-trail'].includes(s.pose);
     assert.ok(trail(a) && trail(b) && a.at[1] > 0 && b.at[1] < 0, `${id}: the first two hold the trails`);
   }
-  for (const [id, m] of models) if (!m.packed[0].carry) {
+  for (const [id, m] of models) if (m.packed && !m.packed[0].carry) {
     const heavy = ['c105', 'g3in', 'g17pdr', 'flak36'].includes(m.builder), movers = m.packed.filter(s => !s.armed).map(s => (s.pose === 'lift-trail' ? 'push-trail' : s.pose));
     assert.deepEqual(movers, heavy ? ['push-trail', 'push-trail', 'push', 'push'] : ['push-trail', 'push-trail'], `${id}: ${heavy ? 'four' : 'two'} move it`);
   }
@@ -143,7 +144,7 @@ function toMesh(P, p) {
 test('team weapons on the move: the men moving a gun grip it — palms on the trail end, towbar or wheel, not in the air', () => {
   const movers = ['push', 'push-trail', 'lift-trail'], art = data.art, X0 = n => art.figure.bones.findIndex(b => b.name === n);
   for (const [id, m] of models) {
-    if (m.packed[0].carry) continue;
+    if (!m.packed || m.packed[0].carry) continue;   // an emplacement's gun never moves
     for (const sq of new Set([m.squads[0], ...Object.keys(m.barrels ?? {})])) {   // each gun size the model is drawn at
     const P = build(m, [90, 90, 90], gunScale(m, sq)).packed.P, xmin = Math.min(...P.filter((_, i) => i % 3 === 0));
     const u0 = createUnit({ id: 'u1', team: 'blue', sbps: sq, pos: { q: 0, r: 0 } }, data), u = { ...u0, fsm: { ...u0.fsm, stance: 'MOBILE' }, members: u0.members.map(x => ({ ...x, hp: 1 })) };
@@ -181,6 +182,7 @@ test('team weapons set up: a crew slot with a grip (the Vickers gunner on the sp
   const art = data.art;
   let n = 0;
   for (const [id, m] of models) {
+    if (!m.squads.length) continue;   // an emplacement's gun: no squad of its own
     const P = build(m, [90, 90, 90]).hull.P, u0 = createUnit({ id: 'u1', team: 'blue', sbps: m.squads[0], pos: { q: 0, r: 0 } }, data);
     const u = { ...u0, fsm: { ...u0.fsm, stance: 'EMPLACED' }, members: u0.members.map(x => ({ ...x, hp: 1 })) }, figs = crewFigures(u, data.units, art, 'german', m);
     for (const [k, s] of m.crew.entries()) {
@@ -197,13 +199,23 @@ test('team weapons set up: a crew slot with a grip (the Vickers gunner on the sp
 test('team weapons: each form sits on its hex by its own middle: set up, the spot on its axis nearest its pit\'s contents (low parts, crew spots); packed, nearest its whole footprint', () => {
   const nearest = (pts, cx) => { const far = c => Math.max(...pts.map(([x, y, r]) => Math.hypot(x - c, y) + r)); return far(cx) <= Math.min(far(0), far(cx - 0.05), far(cx + 0.05)) + 1e-6; };
   for (const [id, m] of models) {
-    const g = build(m, [90, 90, 90]), inPit = m.crew.map(s => [s.at[0], s.at[1], 0.35]), onMove = m.packed.map(s => [s.at[0], s.at[1], 0.25]);
+    const g = build(m, [90, 90, 90]), inPit = m.crew.map(s => [s.at[0], s.at[1], 0.35]), onMove = (m.packed ?? []).map(s => [s.at[0], s.at[1], 0.25]);
     for (let i = 0; i < g.hull.P.length; i += 3) if (g.hull.P[i + 2] < 0.5) inPit.push([g.hull.P[i], g.hull.P[i + 1], 0.15]);
     for (let i = 0; i < g.packed.P.length; i += 3) onMove.push([g.packed.P[i], g.packed.P[i + 1], 0]);
     assert.ok(nearest(inPit, g.centre), `${id}: set up, in the middle of its pit (nearer than the axle or a step either way)`);
     assert.ok(nearest(onMove, g.packedCentre), `${id}: packed, in the middle of its footprint`);
   }
   assert.ok(build(data.art.models.g17pdr, [90, 90, 90]).centre < -1, '17-pdr: well behind the axle (a 3.9 m trail)');
+});
+
+test('the Obice (structure batch 2): v214\'s gun set up on its firing base, only its spade blades in the ground; its four men inside a ring cut down to its hex, opened for its wheels and trails', () => {
+  const g = build(data.art.models.obice210, [90, 90, 90]), grow = data.art.infantry.figure_scale, cap = 7 / Math.sqrt(3);
+  const pts = Array.from({ length: g.hull.P.length / 3 }, (_, i) => [g.hull.P[i * 3], g.hull.P[i * 3 + 1], g.hull.P[i * 3 + 2]]);
+  assert.ok(pts.every(p => p[2] >= -0.161 && (p[2] >= -1e-9 || p[0] < -4.1)), 'nothing under the ground but the spade blades at the trail ends');
+  for (const [x, y] of [[-0.55, 0.8], [-0.55, -0.8], [0.56, 0.8], [0.56, -0.8], [-2.1, 0.6], [-0.9, -0.6]]) assert.ok(pts.some(p => Math.abs(p[2]) < 0.01 && Math.hypot(p[0] - x, p[1] - y) < 0.2), `on the ground at ${x}, ${y} (wheels, firing plate)`);
+  assert.ok(g.spots.length === 4 && g.spots.every(([, d]) => d * grow <= cap), 'its four men inside the ring');
+  const sector = 360 / g.rim.length, open = g.rim.flatMap((d, i) => (d * grow > cap ? [(i + 0.5) * sector] : []));
+  assert.ok(open.length && open.every(a => a < 25 || a > 335 || Math.abs(a - 138) < 20 || Math.abs(a - 222) < 20), `the ring opens only for its wheels ahead and its trails behind: ${open}`);
 });
 
 test('the 88 in its pit: set up, it stands on its cross\'s centre with its men inside a ring cut down to its hex; only the arms\' ends pass it, ahead and behind', () => {

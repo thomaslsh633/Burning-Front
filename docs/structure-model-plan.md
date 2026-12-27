@@ -11,7 +11,7 @@ after sheet and the user's approval.
 ## 1. Where they are now
 
 - Drawn (S7 batch 3): 11 gun emplacements as their gun in a pit with its crew, 6 fighting positions as a pit; structure
-  batch 1 (2026-12-26) added 4 MG nests, so 21 structures remain discs.
+  batches 1 and 2 (2026-12-26) added 4 MG nests and the Obice, so 20 structures remain discs.
 - On a map today: only the MG 42 bunker (`skirmish`, twice). The rest reach play later:
   - engineer build lists (the build menu, `logic/build`, is not built yet): bunker, command bunker, Luftwaffe relay point
     and Pantherturm (German pioneers); the Tourelle and the partisan tunnel (US engineers, riflemen, scouts);
@@ -35,7 +35,11 @@ after sheet and the user's approval.
    new model, no reference. (B2 stone sangars can come later.) Done 2026-12-26: the British base defences man a Vickers
    (`crew_hmg_uk`, `crew_hmg_africa_uk`), the Afrikakorps base defence and HMG nest an MG 34 (`crew_hmg_mg34_ak`).
 2. **D1, the Obice (1):** port v214's Obice da 210/22 as a team weapon model, its emplacement in a pit. No reference:
-   the v214 model is reused.
+   the v214 model is reused. Done 2026-12-26: ported unchanged (`obice210`, vertices equal v214's), manned by four of
+   v214's six crew spots (four men work a howitzer), dressed as the leIG crew; an emplacement's gun only (`squads` [],
+   no `packed` slots). Its spade blades are dug in; its trails and front wheels leave the ring, and its barrel, at 20°,
+   reaches about 7 m from its hex centre: in play it holds one hex until large emplacements (SPEC §6, seven hexes) are
+   built.
 3. **A, the German field bunker (8):** after the user picks the bunker reference. First because the MG 42 bunker is
    the only disc on a map today.
 4. **D2, the 25-pdr and BL 5.5-inch (5):** two new gun models after their references; then their pits. Needed for
