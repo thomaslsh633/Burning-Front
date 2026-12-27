@@ -90,8 +90,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | at_gun_88mm_mobile_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | mg34_hmg_ak | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
+| w_mg34_hmg_ak | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_mg34_ak | entity · infantry | — |
-| hmg_mg34_ak | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
+| hmg_mg34_ak | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_mg34_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 105mm_howitzer_cannone_auto_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
@@ -108,8 +109,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | leig_75mm_ak | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 81mm_mortar_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| w_81mm_mortar_ak | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_mortar_ak | entity · infantry | — |
-| mortar_team_ak | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
+| mortar_team_ak | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_team_ak | veterancy | veterancy record not found: custom_property_container/veterancy/german/team_weapon/mortar_81mm_ger/mortar_81mm_veterancy_3_ger |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 20mm_8_rad_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |

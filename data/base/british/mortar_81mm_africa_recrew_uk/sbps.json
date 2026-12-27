@@ -50,7 +50,8 @@
    },
    "team_weapon": {
     "weapon": "81mm_mortar_uk",
-    "crew_entity": "crew_mortar_africa_uk"
+    "crew_entity": "crew_mortar_africa_uk",
+    "carried_entity": "w_81mm_mortar_uk"
    },
    "supply": {
     "ammo": 18

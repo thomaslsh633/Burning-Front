@@ -41,5 +41,53 @@
     }
    ]
   }
+ },
+ "weapons": {
+  "w_81mm_mortar_us": {
+   "coh3_ref": "ebps/races/american/weapons/explosive_weapons/mortar/w_81mm_mortar_us",
+   "tags": [
+    "team_weapon",
+    "rapid_response"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 60
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "crew": {
+    "min": 2,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "mortar_81mm_us",
+     "german": "mortar_81mm_us",
+     "british": "mortar_81mm_us",
+     "afrika_korps": "mortar_81mm_us"
+    },
+    "min_crew": 2,
+    "max_squad": 4,
+    "manual_abandon": true,
+    "abandoned_on_spawn": false
+   }
+  }
  }
 }

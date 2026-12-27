@@ -32,6 +32,13 @@
   }
  },
  "ebps": {
+  "w_81mm_mortar_us": {
+   "name": "entity.w_81mm_mortar_us.name",
+   "model": {
+    "id": "w_81mm_mortar_us",
+    "anim_class": "static"
+   }
+  },
   "crew_mortar_us": {
    "name": "entity.crew_mortar_us.name",
    "model": {

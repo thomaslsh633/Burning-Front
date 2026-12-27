@@ -127,8 +127,10 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Crews without guns (D2-7):** a crew whose towed gun is destroyed or abandoned stays a `team_weapon` unit of the same
   blueprint with only crew members; it fires its own small arms, cannot emplace and may recrew. A separate infantry
   blueprint was not introduced.
-- **Carried team weapons** (HMG, mortar): removed when the crew dies. The design says they should be left `DECREWED`, which
-  needs a gun HP for carried weapons. Plan: `docs/carried-weapons-plan.md` (proposed 2026-12-27, waiting for approval).
+- **Carried team weapons** (HMG, mortar): left `DECREWED` on the hex when the crew dies on the map, as their CoH3 weapon
+  entity (`team_weapon.carried_entity`, 180 HP, armour 60, no wreck), for any side to recrew or destroy (done 2026-12-27,
+  `docs/carried-weapons-plan.md`). Left out: abandoning one by order; its damage on the ground is forgotten once carried;
+  a recrewed weapon (towed or carried) keeps only the men who took it and cannot reinforce back to full.
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning

@@ -1,0 +1,56 @@
+{
+ "weapons": {
+  "w_50cal_hmg_us": {
+   "coh3_ref": "ebps/races/american/weapons/small_arms/machine_guns/heavy_machine_gun/w_50cal_hmg_us",
+   "tags": [
+    "team_weapon",
+    "rapid_response",
+    "burst_weapon"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 40
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "stealth": {
+    "detected_hex": 1,
+    "first_strike_shots": 1,
+    "recloak_turns": 1
+   },
+   "crew": {
+    "min": 1,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "hmg_50cal_us",
+     "german": "hmg_50cal_us",
+     "british": "hmg_50cal_us",
+     "afrika_korps": "hmg_50cal_us"
+    },
+    "min_crew": 1,
+    "max_squad": 4,
+    "manual_abandon": true,
+    "abandoned_on_spawn": false
+   }
+  }
+ }
+}

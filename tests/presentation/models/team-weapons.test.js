@@ -240,3 +240,30 @@ test('team weapons (S7 batch 2): a gun pit holds the set-up gun\'s low parts and
   assert.ok(pit('grw34').pit < pit('pak40').pit, 'a mortar\'s pit is smaller than an AT gun\'s');
   assert.ok(pit('g17pdr').reach > pit('g17pdr').pit, 'the 17-pdr\'s muzzle reaches past its pit');
 });
+
+/** Parts of a mesh (triangles joined by shared corners) that neither reach the ground nor touch, within 2 cm, a part that does. */
+function floating(P) {
+  const T = P.length / 9, par = [...Array(T).keys()], f = x => (par[x] === x ? x : (par[x] = f(par[x]))), seen = new Map(), box = {};
+  for (let t = 0; t < T; t++) for (let o = t * 9; o < t * 9 + 9; o += 3) {
+    const k = [0, 1, 2].map(j => Math.round(P[o + j] * 1000)).join();
+    if (seen.has(k)) par[f(t)] = f(seen.get(k)); else seen.set(k, t);
+  }
+  for (let t = 0; t < T; t++) for (let o = t * 9; o < t * 9 + 9; o += 3) {
+    const b = (box[f(t)] ??= [[Infinity, -Infinity], [Infinity, -Infinity], [Infinity, -Infinity]]);
+    for (let j = 0; j < 3; j++) b[j] = [Math.min(b[j][0], P[o + j]), Math.max(b[j][1], P[o + j])];
+  }
+  const parts = Object.values(box), near = (a, b) => a.every((r, j) => r[0] <= b[j][1] + 0.02 && b[j][0] <= r[1] + 0.02);
+  const held = new Set(parts.filter(b => b[2][0] <= 0.02));
+  for (let grew = true; grew;) { grew = false; for (const b of parts) if (!held.has(b) && [...held].some(a => near(a, b))) { held.add(b); grew = true; } }
+  return parts.length - held.size;
+}
+
+test('a carried weapon its crew left stands set up on the ground, nothing in the air; towed guns have no such form', () => {
+  const paint = data.art.paints.default;
+  for (const [id, m] of Object.entries(data.art.models).filter(([, m]) => m.class === 'team_weapon')) {
+    const { left } = build(m, paint);
+    if (m.packed?.some(s => s.carry)) assert.equal(floating(left.P), 0, `${id}: parts in the air`);
+    else assert.equal(left, null, id);
+  }
+  assert.equal(floating(build(data.art.models.m81, paint).hull.P), 1, 'manned, the bomb the loader holds over the muzzle');
+});

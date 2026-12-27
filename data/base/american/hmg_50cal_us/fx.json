@@ -7,6 +7,15 @@
    }
   }
  },
+ "ebps": {
+  "w_50cal_hmg_us": {
+   "name": "entity.w_50cal_hmg_us.name",
+   "model": {
+    "id": "w_50cal_hmg_us",
+    "anim_class": "static"
+   }
+  }
+ },
  "sbps": {
   "hmg_50cal_us": {
    "name": "unit.hmg_50cal_us.name",

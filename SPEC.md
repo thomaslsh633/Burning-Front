@@ -545,7 +545,8 @@ Confirmed 2026-11-25 (rewrite):
 - Status flags (`data/rules/status-flags.json`): stored or derived from the six state axes; e.g. reloading, low / out of ammo,
   repairing / being repaired, emplaced / setting up / packed, overwatch, engaged, criticals, decrewed, hero.
 - Recrew and capture (approved 2026-11-25, `docs/unit-state.md` §6): a team weapon whose crew dies stays on its hex,
-  decrewed, and any side may attack and destroy it (CoH3); an infantry squad with enough men spends its action to recrew
+  decrewed, and any side may attack and destroy it (CoH3); a carried HMG or mortar leaves its CoH3 weapon entity (180 HP, armour 60,
+  no wreck; lost with a crew killed inside a building or vehicle; 2026-12-27); an infantry squad with enough men spends its action to recrew
   own or enemy team weapons; destroyed vehicles leave wrecks (cover, obstacle, cleared by engineers).
   Vehicles are always standalone: never abandoned, bailed out or captured (2026-11-26).
   Dropped weapon pickups (later): only upgrade / slot weapons, never team weapons or base armament (2026-11-26).
@@ -641,7 +642,7 @@ Confirmed 2026-11-25 (rewrite):
   stops on that hex, keeps the rest of its move points and waits for the next order; such a move cannot be undone.
 - Abandon and crews without guns (D2-7): a towed-gun crew may abandon its gun (CoH3 `can_manual_abandon`): the crew steps
   onto a free neighbouring hex as its own unit, the gun stays decrewed. A crew whose gun is gone fights with its small arms
-  and may recrew. Recrew: an infantry squad on or next to the gun gives the gun's CoH3 `min_crew` men (2–3, its last ones; fewer: all, and the
+  and may recrew. Recrew: an infantry squad on or next to the gun gives the gun's CoH3 `min_crew` men (1–3: an HMG 1, a mortar 2; its last ones; fewer: all, and the
   squad is gone) and keeps the rest, who can reinforce the men who left; a crew on foot gives all its men (user 2026-12-06).
   The gun becomes the capturing faction's blueprint from CoH3 `recrew.by_faction` (17-pdr → Pheasant for the British).
 - Garrisons and transports (2026-11-28, `logic/transport`): capacity counts squads, an infantry squad takes 1 slot, a carried

@@ -54,7 +54,8 @@
    },
    "team_weapon": {
     "weapon": "30cal_hmg_us",
-    "crew_entity": "crew_hmg_us"
+    "crew_entity": "crew_hmg_us",
+    "carried_entity": "w_30cal_hmg_us"
    },
    "supply": {
     "ammo": 18

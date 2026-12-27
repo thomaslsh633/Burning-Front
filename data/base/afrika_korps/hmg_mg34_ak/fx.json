@@ -8,6 +8,13 @@
   }
  },
  "ebps": {
+  "w_mg34_hmg_ak": {
+   "name": "entity.w_mg34_hmg_ak.name",
+   "model": {
+    "id": "w_mg34_hmg_ak",
+    "anim_class": "static"
+   }
+  },
   "crew_hmg_mg34_ak": {
    "name": "entity.crew_hmg_mg34_ak.name",
    "model": {

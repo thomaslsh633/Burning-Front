@@ -11349,6 +11349,104 @@
        "footprint_hex": 1
       }
      }
+    },
+    "weapons": {
+     "w_mg34_hmg_ak": {
+      "coh3_ref": "ebps/races/afrika_korps/weapons/small_arms/machine_gun/heavy_machine_gun/w_mg34_hmg_ak",
+      "tags": [
+       "team_weapon"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_mg34_ak",
+        "german": "hmg_mg34_ak",
+        "british": "hmg_mg34_ak",
+        "afrika_korps": "hmg_mg34_ak"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": false,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_81mm_mortar_ak": {
+      "coh3_ref": "ebps/races/afrika_korps/weapons/explosive_weapons/mortar/w_81mm_mortar_ak",
+      "tags": [
+       "team_weapon",
+       "artillery"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 80
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "crew": {
+       "min": 2,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "mortar_81mm_ger",
+        "german": "mortar_81mm_ger",
+        "british": "mortar_81mm_ger",
+        "afrika_korps": "mortar_81mm_ger"
+       },
+       "min_crew": 2,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     }
     }
    },
    "sbps": {
@@ -14046,7 +14144,8 @@
       },
       "team_weapon": {
        "weapon": "mg34_hmg_ak",
-       "crew_entity": "crew_hmg_mg34_ak"
+       "crew_entity": "crew_hmg_mg34_ak",
+       "carried_entity": "w_mg34_hmg_ak"
       },
       "supply": {
        "ammo": 18
@@ -14223,7 +14322,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_ger",
-       "crew_entity": "crew_mortar_ak"
+       "crew_entity": "crew_mortar_ak",
+       "carried_entity": "w_81mm_mortar_ak"
       },
       "supply": {
        "ammo": 18
@@ -16716,6 +16816,13 @@
        "anim_class": "static"
       }
      },
+     "w_mg34_hmg_ak": {
+      "name": "entity.w_mg34_hmg_ak.name",
+      "model": {
+       "id": "w_mg34_hmg_ak",
+       "anim_class": "static"
+      }
+     },
      "crew_hmg_mg34_ak": {
       "name": "entity.crew_hmg_mg34_ak.name",
       "model": {
@@ -16798,6 +16905,13 @@
       "model": {
        "id": "marder_iii_ak",
        "anim_class": "tank_medium"
+      }
+     },
+     "w_81mm_mortar_ak": {
+      "name": "entity.w_81mm_mortar_ak.name",
+      "model": {
+       "id": "w_81mm_mortar_ak",
+       "anim_class": "static"
       }
      },
      "crew_mortar_ak": {
@@ -30460,6 +30574,157 @@
       }
      }
     },
+    "weapons": {
+     "w_50cal_hmg_us": {
+      "coh3_ref": "ebps/races/american/weapons/small_arms/machine_guns/heavy_machine_gun/w_50cal_hmg_us",
+      "tags": [
+       "team_weapon",
+       "rapid_response",
+       "burst_weapon"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_50cal_us",
+        "german": "hmg_50cal_us",
+        "british": "hmg_50cal_us",
+        "afrika_korps": "hmg_50cal_us"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_81mm_mortar_us": {
+      "coh3_ref": "ebps/races/american/weapons/explosive_weapons/mortar/w_81mm_mortar_us",
+      "tags": [
+       "team_weapon",
+       "rapid_response"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 60
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "crew": {
+       "min": 2,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "mortar_81mm_us",
+        "german": "mortar_81mm_us",
+        "british": "mortar_81mm_us",
+        "afrika_korps": "mortar_81mm_us"
+       },
+       "min_crew": 2,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_30cal_hmg_us": {
+      "coh3_ref": "ebps/races/american/weapons/small_arms/machine_guns/heavy_machine_gun/w_30cal_hmg_us",
+      "tags": [
+       "team_weapon",
+       "rapid_response"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_30cal_us",
+        "german": "hmg_30cal_us",
+        "british": "hmg_30cal_us",
+        "afrika_korps": "hmg_30cal_us"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     }
+    },
     "emplacements": {
      "tourelle_emplacement_us": {
       "coh3_ref": "ebps/races/american/emplacements/tourelle_emplacement_us",
@@ -33239,7 +33504,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_us",
-       "crew_entity": "crew_hmg_us"
+       "crew_entity": "crew_hmg_us",
+       "carried_entity": "w_30cal_hmg_us"
       },
       "supply": {
        "ammo": 18
@@ -33302,7 +33568,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_us",
-       "crew_entity": "crew_hmg_us"
+       "crew_entity": "crew_hmg_us",
+       "carried_entity": "w_30cal_hmg_us"
       },
       "supply": {
        "ammo": 18
@@ -33364,7 +33631,8 @@
       },
       "team_weapon": {
        "weapon": "50cal_hmg_us",
-       "crew_entity": "crew_hmg_us"
+       "crew_entity": "crew_hmg_us",
+       "carried_entity": "w_50cal_hmg_us"
       },
       "supply": {
        "ammo": 18
@@ -33420,7 +33688,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_us",
-       "crew_entity": "crew_mortar_us"
+       "crew_entity": "crew_mortar_us",
+       "carried_entity": "w_81mm_mortar_us"
       },
       "supply": {
        "ammo": 18
@@ -36432,6 +36701,13 @@
        "anim_class": "static"
       }
      },
+     "w_50cal_hmg_us": {
+      "name": "entity.w_50cal_hmg_us.name",
+      "model": {
+       "id": "w_50cal_hmg_us",
+       "anim_class": "static"
+      }
+     },
      "hmg_fighting_position_us": {
       "name": "entity.hmg_fighting_position_us.name",
       "model": {
@@ -36472,6 +36748,13 @@
       "model": {
        "id": "m29_weasal_us",
        "anim_class": "tank_medium"
+      }
+     },
+     "w_81mm_mortar_us": {
+      "name": "entity.w_81mm_mortar_us.name",
+      "model": {
+       "id": "w_81mm_mortar_us",
+       "anim_class": "static"
       }
      },
      "crew_mortar_us": {
@@ -36647,6 +36930,13 @@
       "model": {
        "id": "crew_at_gun_57mm_us",
        "anim_class": "infantry"
+      }
+     },
+     "w_30cal_hmg_us": {
+      "name": "entity.w_30cal_hmg_us.name",
+      "model": {
+       "id": "w_30cal_hmg_us",
+       "anim_class": "static"
       }
      },
      "crew_hmg_us": {
@@ -54566,6 +54856,156 @@
        "footprint_hex": 1
       }
      }
+    },
+    "weapons": {
+     "w_vickers_hmg_africa_uk": {
+      "coh3_ref": "ebps/races/british_africa/weapons/small_arms/machine_guns/heavy_machine_gun/w_vickers_hmg_africa_uk",
+      "tags": [
+       "team_weapon",
+       "burst_weapon"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_vickers_africa_recrew_uk",
+        "german": "hmg_vickers_africa_recrew_uk",
+        "british": "hmg_vickers_africa_uk",
+        "afrika_korps": "hmg_vickers_africa_recrew_uk"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_81mm_mortar_uk": {
+      "coh3_ref": "ebps/races/british/weapons/explosive_weapons/mortar/w_81mm_mortar_uk",
+      "tags": [
+       "team_weapon",
+       "artillery"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 60
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "crew": {
+       "min": 2,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "mortar_81mm_recrew_uk",
+        "german": "mortar_81mm_recrew_uk",
+        "british": "mortar_81mm_africa_uk",
+        "afrika_korps": "mortar_81mm_recrew_uk"
+       },
+       "min_crew": 2,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_vickers_hmg_uk": {
+      "coh3_ref": "ebps/races/british/weapons/small_arms/machine_guns/heavy_machine_gun/w_vickers_hmg_uk",
+      "tags": [
+       "team_weapon",
+       "burst_weapon"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_vickers_recrew_uk",
+        "german": "hmg_vickers_recrew_uk",
+        "british": "hmg_vickers_africa_uk",
+        "afrika_korps": "hmg_vickers_recrew_uk"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     }
     }
    },
    "sbps": {
@@ -56931,7 +57371,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_africa_uk",
-       "crew_entity": "crew_hmg_africa_uk"
+       "crew_entity": "crew_hmg_africa_uk",
+       "carried_entity": "w_vickers_hmg_africa_uk"
       },
       "supply": {
        "ammo": 18
@@ -56986,7 +57427,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_africa_uk",
-       "crew_entity": "crew_hmg_africa_uk"
+       "crew_entity": "crew_hmg_africa_uk",
+       "carried_entity": "w_vickers_hmg_africa_uk"
       },
       "supply": {
        "ammo": 18
@@ -57032,7 +57474,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_uk",
-       "crew_entity": "crew_hmg_uk"
+       "crew_entity": "crew_hmg_uk",
+       "carried_entity": "w_vickers_hmg_uk"
       },
       "supply": {
        "ammo": 18
@@ -57085,7 +57528,8 @@
       },
       "team_weapon": {
        "weapon": "30cal_hmg_uk",
-       "crew_entity": "crew_hmg_uk"
+       "crew_entity": "crew_hmg_uk",
+       "carried_entity": "w_vickers_hmg_uk"
       },
       "supply": {
        "ammo": 18
@@ -57141,7 +57585,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_uk",
-       "crew_entity": "crew_mortar_africa_uk"
+       "crew_entity": "crew_mortar_africa_uk",
+       "carried_entity": "w_81mm_mortar_uk"
       },
       "supply": {
        "ammo": 18
@@ -57198,7 +57643,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_uk",
-       "crew_entity": "crew_mortar_africa_uk"
+       "crew_entity": "crew_mortar_africa_uk",
+       "carried_entity": "w_81mm_mortar_uk"
       },
       "supply": {
        "ammo": 18
@@ -57253,7 +57699,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_uk",
-       "crew_entity": "crew_mortar_indian_uk"
+       "crew_entity": "crew_mortar_indian_uk",
+       "carried_entity": "w_81mm_mortar_uk"
       },
       "supply": {
        "ammo": 18
@@ -57308,7 +57755,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_uk",
-       "crew_entity": "crew_mortar_indian_uk"
+       "crew_entity": "crew_mortar_indian_uk",
+       "carried_entity": "w_81mm_mortar_uk"
       },
       "supply": {
        "ammo": 18
@@ -62425,11 +62873,25 @@
        "anim_class": "infantry"
       }
      },
+     "w_vickers_hmg_africa_uk": {
+      "name": "entity.w_vickers_hmg_africa_uk.name",
+      "model": {
+       "id": "w_vickers_hmg_africa_uk",
+       "anim_class": "static"
+      }
+     },
      "crew_hmg_africa_uk": {
       "name": "entity.crew_hmg_africa_uk.name",
       "model": {
        "id": "crew_hmg_africa_uk",
        "anim_class": "infantry"
+      }
+     },
+     "w_81mm_mortar_uk": {
+      "name": "entity.w_81mm_mortar_uk.name",
+      "model": {
+       "id": "w_81mm_mortar_uk",
+       "anim_class": "static"
       }
      },
      "crew_mortar_africa_uk": {
@@ -62444,6 +62906,13 @@
       "model": {
        "id": "crew_at_gun_uk",
        "anim_class": "infantry"
+      }
+     },
+     "w_vickers_hmg_uk": {
+      "name": "entity.w_vickers_hmg_uk.name",
+      "model": {
+       "id": "w_vickers_hmg_uk",
+       "anim_class": "static"
       }
      },
      "crew_hmg_uk": {
@@ -77105,6 +77574,104 @@
        "blocks_vehicles": true
       }
      }
+    },
+    "weapons": {
+     "w_mg42_hmg_ger": {
+      "coh3_ref": "ebps/races/german/weapons/small_arms/machine_gun/heavy_machine_gun/w_mg42_hmg_ger",
+      "tags": [
+       "team_weapon"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 40
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "stealth": {
+       "detected_hex": 1,
+       "first_strike_shots": 1,
+       "recloak_turns": 1
+      },
+      "crew": {
+       "min": 1,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "hmg_mg42_ger",
+        "german": "hmg_mg42_ger",
+        "british": "hmg_mg42_ger",
+        "afrika_korps": "hmg_mg42_ger"
+       },
+       "min_crew": 1,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     },
+     "w_81mm_mortar_ger": {
+      "coh3_ref": "ebps/races/german/weapons/explosive_weapons/mortar/w_81mm_mortar_ger",
+      "tags": [
+       "team_weapon",
+       "artillery"
+      ],
+      "hp": 180,
+      "target_size": 20,
+      "armor": {
+       "front": 60,
+       "side": 60,
+       "rear": 60
+      },
+      "resist": {
+       "ballistic": 1,
+       "explosive": 1,
+       "flame": 1,
+       "true": 1
+      },
+      "cost": {
+       "manpower": 60
+      },
+      "traits": [
+       "repairable",
+       "recrewable"
+      ],
+      "crew": {
+       "min": 2,
+       "roles": [
+        "gunner",
+        "loader"
+       ]
+      },
+      "recrew": {
+       "by_faction": {
+        "american": "mortar_81mm_ger",
+        "german": "mortar_81mm_ger",
+        "british": "mortar_81mm_ger",
+        "afrika_korps": "mortar_81mm_ger"
+       },
+       "min_crew": 2,
+       "max_squad": 4,
+       "manual_abandon": true,
+       "abandoned_on_spawn": false
+      }
+     }
     }
    },
    "sbps": {
@@ -77820,7 +78387,8 @@
       },
       "team_weapon": {
        "weapon": "mg42_hmg_ger",
-       "crew_entity": "crew_hmg_ger"
+       "crew_entity": "crew_hmg_ger",
+       "carried_entity": "w_mg42_hmg_ger"
       },
       "supply": {
        "ammo": 18
@@ -77992,7 +78560,8 @@
       },
       "team_weapon": {
        "weapon": "81mm_mortar_ger",
-       "crew_entity": "crew_mortar_ger"
+       "crew_entity": "crew_mortar_ger",
+       "carried_entity": "w_81mm_mortar_ger"
       },
       "supply": {
        "ammo": 18
@@ -83251,6 +83820,13 @@
        "anim_class": "static"
       }
      },
+     "w_mg42_hmg_ger": {
+      "name": "entity.w_mg42_hmg_ger.name",
+      "model": {
+       "id": "w_mg42_hmg_ger",
+       "anim_class": "static"
+      }
+     },
      "crew_hmg_ger": {
       "name": "entity.crew_hmg_ger.name",
       "model": {
@@ -83347,6 +83923,13 @@
       "model": {
        "id": "marder_iii_ger",
        "anim_class": "tank_medium"
+      }
+     },
+     "w_81mm_mortar_ger": {
+      "name": "entity.w_81mm_mortar_ger.name",
+      "model": {
+       "id": "w_81mm_mortar_ger",
+       "anim_class": "static"
       }
      },
      "crew_mortar_ger": {

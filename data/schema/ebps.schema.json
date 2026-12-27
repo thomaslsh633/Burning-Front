@@ -1,5 +1,5 @@
 {
-  "about": "ebps.json per faction: { <unit_category>: { <id>: entity } }.",
+  "about": "ebps.json per faction: { <entity_category>: { <id>: entity } }: the squad categories plus weapons (a carried team weapon's own entity, 2026-12-27).",
   "$defs": {
     "entity": {
       "type": "object",
@@ -328,7 +328,7 @@
     }
   },
   "type": "object",
-  "propertyVocab": "unit_category",
+  "propertyVocab": "entity_category",
   "properties": {
     "about": {
       "type": "string"

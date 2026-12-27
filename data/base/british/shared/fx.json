@@ -364,11 +364,25 @@
     "anim_class": "infantry"
    }
   },
+  "w_vickers_hmg_africa_uk": {
+   "name": "entity.w_vickers_hmg_africa_uk.name",
+   "model": {
+    "id": "w_vickers_hmg_africa_uk",
+    "anim_class": "static"
+   }
+  },
   "crew_hmg_africa_uk": {
    "name": "entity.crew_hmg_africa_uk.name",
    "model": {
     "id": "crew_hmg_africa_uk",
     "anim_class": "infantry"
+   }
+  },
+  "w_81mm_mortar_uk": {
+   "name": "entity.w_81mm_mortar_uk.name",
+   "model": {
+    "id": "w_81mm_mortar_uk",
+    "anim_class": "static"
    }
   },
   "crew_mortar_africa_uk": {
@@ -383,6 +397,13 @@
    "model": {
     "id": "crew_at_gun_uk",
     "anim_class": "infantry"
+   }
+  },
+  "w_vickers_hmg_uk": {
+   "name": "entity.w_vickers_hmg_uk.name",
+   "model": {
+    "id": "w_vickers_hmg_uk",
+    "anim_class": "static"
    }
   },
   "crew_hmg_uk": {

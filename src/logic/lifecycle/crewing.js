@@ -12,13 +12,18 @@ import { maxHp } from '../status/index.js';
 const alive = m => m.hp > 0;
 const teamWeapon = (u, data) => data.units.sbps[u.sbps]?.team_weapon ?? null;
 
-/** The towed gun of a unit with its CoH3 recrew block, or null. Vehicles are never recrewed (2026-11-26). */
+/**
+ * The towed gun of a unit, or the carried weapon its dead crew left (`carried_entity`), with its CoH3 recrew block, or null.
+ * Vehicles are never recrewed (2026-11-26).
+ */
 function recrewable(u, data) {
-  const tw = teamWeapon(u, data);
-  const member = tw?.weapon_entity ? u.members.find(m => m.ebps === tw.weapon_entity) : null;
-  const recrew = member && data.units.ebps[member.ebps]?.recrew;
+  const gun = gunOf(u, data), member = gun ? u.members.find(m => m.ebps === gun) : null;
+  const recrew = member && data.units.ebps[gun]?.recrew;
   return recrew ? { member, recrew } : null;
 }
+
+/** A unit's gun or carried weapon entity, from its blueprint (whatever its members are now), or undefined. */
+const gunOf = (u, data) => { const tw = teamWeapon(u, data); return tw?.weapon_entity ?? tw?.carried_entity; };
 
 /** Men on foot: an infantry squad, or a gun crew without a living gun. */
 function onFoot(u, data) {
@@ -44,20 +49,27 @@ export function validateRecrew(state, cmd, data) {
  * Members after a recrew → { gun, squad }. An infantry squad gives the gun's CoH3 min_crew men (its last ones: the leader
  * stays), a crew on foot all its men (user 2026-12-06); they become crewmen of the new blueprint (HP kept, capped). The
  * squad keeps its other men; the men who left count as lost (hp 0), so it can reinforce them. The gun becomes the new
- * blueprint's gun (CoH3 captures some guns as the capturer's own variant), HP kept, capped.
+ * blueprint's gun (CoH3 captures some guns as the capturer's own variant), HP kept, capped. A carried weapon (HMG, mortar)
+ * is no member: the new crew carries it again, as its blueprint has it.
+ * shortcut: a carried weapon's damage on the ground is not kept once carried; store it on the unit if that ever matters.
  */
 export function recrewMembers(state, gunId, squadId, data) {
   const gun = state.units[gunId], squad = state.units[squadId], r = recrewable(gun, data);
   const tw = teamWeapon({ sbps: r.recrew.by_faction[state.teams[squad.team].faction] }, data), cap = e => data.units.ebps[e].hp;
   const living = squad.members.filter(alive), going = new Set(squad.kind === 'squad' ? living.slice(-r.recrew.min_crew) : living);
-  return { gun: [{ ebps: tw.weapon_entity, hp: Math.min(r.member.hp, cap(tw.weapon_entity)) }, ...[...going].map(m => ({ ebps: tw.crew_entity, hp: Math.min(m.hp, cap(tw.crew_entity)) }))],
+  const weapon = tw.weapon_entity ? [{ ebps: tw.weapon_entity, hp: Math.min(r.member.hp, cap(tw.weapon_entity)) }] : [];
+  return { gun: [...weapon, ...[...going].map(m => ({ ebps: tw.crew_entity, hp: Math.min(m.hp, cap(tw.crew_entity)) }))],
     squad: squad.members.map(m => (going.has(m) ? { ...m, hp: 0 } : m)) };
 }
 
-/** The men take over: the gun turns ACTIVE under the squad's side as its faction's blueprint; a squad with no man left is gone. */
+/**
+ * The men take over: the gun turns ACTIVE under the squad's side as its faction's blueprint; a squad with no man left is gone.
+ * The route has already given the gun its new members (a variant's gun, or a carried weapon's crew alone), so the blueprint
+ * comes from the old one's recrew block, not from a member.
+ */
 export function recrew(state, gunId, squadId, data) {
   const gun = state.units[gunId], squad = state.units[squadId];
-  const sbps = recrewable(gun, data).recrew.by_faction[state.teams[squad.team].faction];
+  const sbps = data.units.ebps[gunOf(gun, data)].recrew.by_faction[state.teams[squad.team].faction];
   const t = transition(LIFE, { ...gun, team: squad.team, sbps }, 'ACTIVE'), done = putUnit(state, t.unit), events = [ev('Recrewed', { unit: gunId, by: squadId, team: squad.team, sbps }), ...t.events];
   if (squad.members.some(alive)) return { state: done, events };
   const { [squadId]: gone, ...units } = done.units;

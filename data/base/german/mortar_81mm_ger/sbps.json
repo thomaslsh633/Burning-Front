@@ -53,7 +53,8 @@
    },
    "team_weapon": {
     "weapon": "81mm_mortar_ger",
-    "crew_entity": "crew_mortar_ger"
+    "crew_entity": "crew_mortar_ger",
+    "carried_entity": "w_81mm_mortar_ger"
    },
    "supply": {
     "ammo": 18

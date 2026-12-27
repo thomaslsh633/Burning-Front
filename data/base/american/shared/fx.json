@@ -235,6 +235,13 @@
     "anim_class": "infantry"
    }
   },
+  "w_30cal_hmg_us": {
+   "name": "entity.w_30cal_hmg_us.name",
+   "model": {
+    "id": "w_30cal_hmg_us",
+    "anim_class": "static"
+   }
+  },
   "crew_hmg_us": {
    "name": "entity.crew_hmg_us.name",
    "model": {

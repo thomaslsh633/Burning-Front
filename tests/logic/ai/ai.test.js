@@ -178,6 +178,12 @@ test('machine guns: set up facing an enemy before it is in range; one set up fac
   assert.deepEqual(unitCommand(hurt, 'blue', hq.data, 'u1'), { type: 'Reinforce', side: 'blue', unit: 'u1' });
 });
 
+test('a squad next to a dropped MG 42 picks it up', () => {
+  const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(4, 4) }, { team: 'red', sbps: 'hmg_mg42_ger', pos: H(5, 4) }], { mode: 'annihilation' });
+  const s1 = checkDeaths(tweak(s0, 'u2', { members: s0.units.u2.members.map(m => ({ ...m, hp: 0 })) }), 'u2', data).state;
+  assert.deepEqual(unitCommand(s1, 'blue', data, 'u1'), { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' });
+});
+
 test('a squad walks to a crewless gun it sees close by and captures it', () => {
   const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 4) }, { team: 'red', sbps: 'at_gun_75mm_ger', pos: H(5, 4) }], { mode: 'annihilation' });
   const s1 = checkDeaths(tweak(s0, 'u2', { members: s0.units.u2.members.map(m => (m.ebps.startsWith('crew_') ? { ...m, hp: 0 } : m)) }), 'u2', data).state;

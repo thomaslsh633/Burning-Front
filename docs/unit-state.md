@@ -169,9 +169,9 @@ Top level of the hierarchy: the other axes only run while `ACTIVE`.
 
 | State | Applies to | Meaning | Transitions |
 | --- | --- | --- | --- |
-| `ACTIVE` | all | normal; may carry **critical conditions** (below) | last crew member dies or the crew abandons it (towed gun) → `DECREWED`; HP 0 → `WRECKED` (vehicles, guns, structures) or removed (infantry) |
+| `ACTIVE` | all | normal; may carry **critical conditions** (below) | last crew member dies (on the map, for a carried HMG or mortar) or the crew abandons it (towed gun) → `DECREWED`; HP 0 → `WRECKED` (vehicles, guns, structures) or removed (infantry) |
 | `CONSTRUCTING` | built structures | a site placed by a builder: keeps its team, can be shot, does nothing; `timers.build` turns of work left (owner `logic/build`) | work done → `ACTIVE` at full HP; HP 0 → removed, no wreck |
-| `DECREWED` | towed team weapons | gun left on its hex without a crew, owner `null`; keeps HP, ammo, facing, stance; any side may attack it (CoH3) | an infantry squad recrews → `ACTIVE` under the squad's side; destroyed → `WRECKED` |
+| `DECREWED` | team weapons: towed and carried | gun left on its hex without a crew, owner `null`; keeps HP, ammo, facing, stance; any side may attack it (CoH3). A carried HMG or mortar is its CoH3 weapon entity (`team_weapon.carried_entity`, 180 HP, armour 60), added to the members when the crew dies (2026-12-27) | an infantry squad recrews → `ACTIVE` under the squad's side; destroyed → `WRECKED` (a carried weapon: removed, no wreck) |
 
 Vehicles are always standalone units: they are never abandoned, bailed out or captured (decided 2026-11-26).
 | `WRECKED` | vehicles, guns, structures | the unit is removed and a **wreck object** is placed on its hex in the map change overlay (`logic/terrain`): heavy cover for infantry, obstacle for vehicles | cleared by engineers → wreck removed |
@@ -199,12 +199,12 @@ per capturing faction, the squad blueprint it becomes, `min_capture_crew_size` (
 
 | Rule | Proposal |
 | --- | --- |
-| Decrew (team weapon) | when the crew's last member dies, the gun stays on its hex as `DECREWED`, owner none, HP / ammo / stance kept. If the gun itself is destroyed first, surviving crew become a small infantry squad |
+| Decrew (team weapon) | when the crew's last member dies, the gun stays on its hex as `DECREWED`, owner none, HP / ammo / stance kept. If the gun itself is destroyed first, surviving crew become a small infantry squad. A carried HMG or mortar leaves its weapon entity at full HP (2026-12-27); inside a building or vehicle it is lost with the crew |
 | Manual abandon | a crew may abandon its gun (action) where the data allows it (`can_manual_abandon`): the gun becomes `DECREWED`, the crew a small infantry squad |
 | Recrew / capture | an infantry squad, `IDLE` with its action left, not PINNED or RETREATING, on or next to the hex, spends its action; any squad size (2026-11-28: capacity counts squads, not men). It gives CoH3 `min_capture_crew_size` men (user 2026-12-06; `recrew_max_squad_size` not used). Own or enemy equipment alike: capturing is recrewing |
 | Result: team weapon | an infantry squad gives `min_capture_crew_size` men (its last ones) and keeps the rest; a crew on foot gives all its men (user 2026-12-06); the gun turns `ACTIVE` under the squad's side as that faction's capture blueprint; stance `MOBILE` (must set up again); veterancy reset; ammo kept |
 | Wrecks | `WRECKED` vehicles become terrain: heavy cover (green) for infantry, as a wreck object in the map change overlay (2026-11-26), block vehicle movement, infantry may pass; engineers clear them (action, `clear_turns` from data); a recovery vehicle may tow them |
-| Denial | as in CoH3, a `DECREWED` gun is an ownerless target: any side (its old owner too) may attack it; at 0 HP it is removed and leaves a wreck |
+| Denial | as in CoH3, a `DECREWED` gun is an ownerless target: any side (its old owner too) may attack it; at 0 HP it is removed and leaves a wreck (a carried weapon leaves none) |
 | Upkeep and population | captured equipment counts for its new owner from the next turn |
 | Later (optional) | dropped weapons picked up by squads, CoH3 `unequip_weapons_on_death` + `entity_inventory_ext`: only weapons from upgrades / weapon slots (LMGs, launchers), never team weapons or a unit's base armament (decided 2026-11-26) |
 

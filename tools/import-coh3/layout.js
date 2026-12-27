@@ -11,7 +11,7 @@ const find = (files, kind, id) => Object.values(files[kind] || {}).map(g => g[id
 export function reachOf(files, squadId) {
   const squad = find(files, 'sbps', squadId);
   const ebps = [...new Set([...(squad.members || []).map(m => m.entity),
-    squad.team_weapon?.weapon_entity, squad.team_weapon?.crew_entity].filter(Boolean))];
+    squad.team_weapon?.weapon_entity, squad.team_weapon?.crew_entity, squad.team_weapon?.carried_entity].filter(Boolean))];
   const upgrade = (squad.upgrades?.list || []).filter(u => find(files, 'upgrade', u));
   const weapon = new Set([squad.team_weapon?.weapon].filter(Boolean));
   for (const e of ebps) for (const w of find(files, 'ebps', e)?.weapons || []) weapon.add(w.weapon);

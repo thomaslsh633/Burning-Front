@@ -1,5 +1,12 @@
 # Machine guns and mortars left on the ground: plan (2026-12-27)
 
+**Done 2026-12-27:** as planned, with four changes found while building it. There are 10 weapon entities, not 13 (several
+squads share one, e.g. both MG 42 teams). The entity category `weapons` has its own word list (`entity_category`): squads
+keep `unit_category`. A dropped weapon is drawn set up, not packed: the packed form is a shoulder load that floats 9–20 cm
+or more above the ground, and the mortar's bomb hangs over the muzzle; mesh.js builds a `left` form without what the
+crew holds. `recrew` reads the capture blueprint from the old blueprint, not from the members, which also fixes a crash
+when a gun is captured as another faction's version through the command (a US pack howitzer taken by the British).
+
 SPEC §10 says a team weapon whose crew dies stays on its hex, decrewed, for any side to recrew or destroy (CoH3). Towed
 guns do this already. Machine guns and mortars do not: they vanish with their crew (`docs/handover.md` §5). The reason is
 in the importer. It keeps no entity for a carried weapon: the crew "carries" it, so nothing is left when the crew dies.
@@ -8,7 +15,7 @@ CoH3 does have that entity. Each machine-gun and mortar squad's loadout lists on
 (`w_mg42_hmg_ger` for the MG 42), with its own HP and recrew table. This plan imports it and leaves it on the hex when
 the crew dies.
 
-**What CoH3 says** (16 squads, 13 weapon entities, `data/source/coh3`):
+**What CoH3 says** (16 squads, 10 weapon entities, `data/source/coh3`):
 
 | | |
 | --- | --- |
@@ -53,7 +60,7 @@ the crew dies.
   - a US rifle squad recrews the MG 42 and gets a one-man team on the US side that fires;
   - a mortar takes 2 men, and a Vickers captured by the Germans becomes `hmg_vickers_recrew_uk`;
   - the AI's crewless-gun list includes a dropped weapon.
-- Data: 13 new entity records and 16 squads with `carried_entity`, and no other change in `data/base`.
+- Data: 10 new entity records and 16 squads with `carried_entity`, and no other change in `data/base`.
 - `npm run check` and `npm test`.
 - The sheet: an MG 42 team and a mortar team before and after their crews die (the weapon on the ground, the fallen
   men around it), then the MG 42 recrewed by a US squad, rendered.

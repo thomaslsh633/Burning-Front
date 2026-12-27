@@ -1,10 +1,11 @@
 // Lifecycle axis (docs/unit-state.md §5.5): the top of the hierarchy. Owns fsm.life, criticals, crew, team.
 // Deaths and criticals; recrew, abandon and wreck clearing are in crewing.js.
 import { defineMachine, transition } from '../fsm/index.js';
-import { putUnit } from '../state/index.js';
+import { putUnit, isOnMap } from '../state/index.js';
 import { ev } from '../events/index.js';
 import { exhaust } from '../turn/index.js';
 import { placeWreck } from '../terrain/index.js';
+import { setMembers } from '../combat/index.js';
 
 const NOTHING = reason => ({ allows: [], denies: Object.fromEntries(['Move', 'Turn', 'Attack', 'AttackFeature', 'AttackHex', 'Emplace', 'Pack', 'Hold', 'UseSkill', 'Build', 'Fortify', 'Sweep', 'RepairStructure', 'Repair', 'Board', 'Recrew', 'Abandon', 'ClearWreck', 'Convert', 'Rebuild', 'Upgrade', 'Garrison', 'Exit', 'Unload', 'Retreat', 'Counter'].map(c => [c, reason])) });
 
@@ -31,17 +32,29 @@ export function remove(state, data, unitId, wreck) {
   return { state: s, events };
 }
 
-const wreckKind = u => (u.kind === 'vehicle' ? 'vehicle' : u.kind === 'structure' || u.kind === 'team_weapon' ? 'emplacement' : null);
+const carriedOf = (u, data) => data.units.sbps[u.sbps].team_weapon?.carried_entity ?? null;
+const wreckKind = (u, data) => (u.kind === 'vehicle' ? 'vehicle' : u.kind === 'structure' || (u.kind === 'team_weapon' && !carriedOf(u, data)) ? 'emplacement' : null);   // a carried HMG / mortar leaves none (CoH3)
 
 /**
- * After damage: an infantry squad with no men is removed; a team weapon whose crew died while the gun stands is DECREWED;
+ * A carried weapon's crew is dead on the map: the weapon (its CoH3 entity, `team_weapon.carried_entity`, at full HP) joins
+ * the members through their owner (combat) and the unit is DECREWED on its hex, as a towed gun is (SPEC §10).
+ */
+function drop(state, unitId, data) {
+  const u = state.units[unitId], e = carriedOf(u, data);
+  const s = setMembers(state, unitId, [...u.members, { ebps: e, hp: data.units.ebps[e].hp }]).state;
+  return retire(s, unitId, 'DECREWED', [ev('CrewWiped', { unit: unitId, team: u.team })]);
+}
+
+/**
+ * After damage: an infantry squad with no men is removed; a team weapon whose crew died while the gun stands is DECREWED,
+ * and so is a carried HMG or mortar whose crew died on the map (inside a building or vehicle it is lost with them);
  * a vehicle, structure or gun with no HP is removed and leaves a wreck. A towed gun destroyed under a living crew leaves
  * the crew as the unit: a small infantry squad with its own small arms (logic/combat firingWeapons) that can recrew.
  */
 export function checkDeaths(state, unitId, data) {
   const u = state.units[unitId];
   if (!u) return { state, events: [] };
-  if (u.fsm.life === 'DECREWED') return u.members.some(alive) ? { state, events: [] } : remove(state, data, unitId, wreckKind(u));   // a crewless gun shot to pieces (CoH3)
+  if (u.fsm.life === 'DECREWED') return u.members.some(alive) ? { state, events: [] } : remove(state, data, unitId, wreckKind(u, data));   // a crewless gun shot to pieces (CoH3)
   if (u.fsm.life === 'CONSTRUCTING') return u.members.some(alive) ? { state, events: [] } : remove(state, data, unitId, null);   // an unfinished site leaves nothing
   if (u.fsm.life !== 'ACTIVE') return { state, events: [] };
   const tw = data.units.sbps[u.sbps].team_weapon;
@@ -49,11 +62,12 @@ export function checkDeaths(state, unitId, data) {
   if (tw?.weapon_entity) {
     const gun = u.members.find(m => m.ebps === tw.weapon_entity), crew = u.members.filter(m => m.ebps === tw.crew_entity);
     if (gun && alive(gun) && !crew.some(alive)) return retire(state, unitId, 'DECREWED', [ev('CrewWiped', { unit: unitId, team: u.team })]);
-    if (!living.length) return remove(state, data, unitId, gun ? wreckKind(u) : null);   // a crew without its gun leaves no wreck
+    if (!living.length) return remove(state, data, unitId, gun ? wreckKind(u, data) : null);   // a crew without its gun leaves no wreck
     return { state, events: [] };
   }
   if (living.length) return { state, events: [] };
-  return remove(state, data, unitId, wreckKind(u));
+  if (carriedOf(u, data) && isOnMap(u)) return drop(state, unitId, data);
+  return remove(state, data, unitId, wreckKind(u, data));
 }
 
 /** A building collapsed: every unit inside dies — infantry men and team weapons alike, no wreck (SPEC §10). */

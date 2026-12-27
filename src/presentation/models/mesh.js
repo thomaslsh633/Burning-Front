@@ -16,17 +16,20 @@ import { EMPLACEMENTS } from './emplacements.js';
  *  of the round gun pit holding those contents (S7 batch 2); reach: how far the set-up gun reaches ahead of centre (its muzzle).
  *  rim: how far those low parts reach (the same measure) in each of RIM sectors of the map's turn from the muzzle (model y is
  *  left: sector i covers i·360/RIM … (i+1)·360/RIM degrees); spots: each set-up crew slot's [turn, reach] alike (S7 batch 4: a
- *  ring cut down to its hex opens where they pass it). */
+ *  ring cut down to its hex opens where they pass it). left (a carried weapon: its packed slots have a carrier): the set-up
+ *  weapon its dead crew left on the ground, built without what the crew holds (a mortar's bomb over the muzzle, ammo boxes);
+ *  its packed form is a shoulder load that would float. */
 const RIM = 72;   // a team weapon's rim sectors (5° each)
 export function teamWeapon(m, paint, k = 1) {
   const make = TEAM_WEAPONS[m.builder], P = paletteOf(paint), hull = make(P, { de: m.de });
   let packed = make(P, { de: m.de, spread: 0 });
+  const left = m.packed?.some(s => s.carry) ? make(P, { de: m.de, crew: 0 }) : null;
   if (m.tow) {
     const a = (m.tow.pitch * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), [ax, az] = m.tow.axle;
     packed = new Mesh();
     packed.add(hull, [c, 0, s, 0, 1, 0, -s, 0, c], [ax - c * ax - s * az, 0, az + s * ax - c * az]);   // about the axle: rear up
   }
-  if (k !== 1) for (const g of [hull, packed]) for (let i = 0; i < g.P.length; i++) g.P[i] *= k;   // uniform: normals unchanged
+  if (k !== 1) for (const g of [hull, packed, left]) for (let i = 0; i < (g?.P.length ?? 0); i++) g.P[i] *= k;   // uniform: normals unchanged
   const inPit = m.crew.map(s => [s.at[0] * k, s.at[1] * k, 0.35]), onMove = (m.packed ?? []).map(s => [s.at[0] * k, s.at[1] * k, 0.25]);   // no packed slots: an emplacement's gun only
   for (let i = 0; i < hull.P.length; i += 3) if (hull.P[i + 2] < 0.5 * k) inPit.push([hull.P[i], hull.P[i + 1], 0.15]);
   for (let i = 0; i < packed.P.length; i += 3) onMove.push([packed.P[i], packed.P[i + 1], 0]);
@@ -39,7 +42,7 @@ export function teamWeapon(m, paint, k = 1) {
     reach = Math.max(reach, x - centre);
     if (hull.P[i + 2] < 0.5 * k) rim[b] = Math.max(rim[b], Math.hypot(x - centre, y) + 0.15);
   }
-  return { hull, packed, centre, packedCentre, pit: Math.max(...rim, ...spots.map(s => s[1])), reach, rim, spots };
+  return { hull, packed, left, centre, packedCentre, pit: Math.max(...rim, ...spots.map(s => s[1])), reach, rim, spots };
 }
 
 /** The x on the axis nearest to all of `pts` ([x, y, room]: the farthest reach, room added, is least there). */

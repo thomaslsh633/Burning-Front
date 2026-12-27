@@ -1,5 +1,5 @@
 {
-  "about": "Category profiles: modules a record must / may have; every other module is not allowed (docs/data-form-roadmap.md, census in data/source/coh3/CENSUS.md). Veterancy is optional for squads: CoH3 gives some (trucks, Goliath, battlegroup partisans) none (2026-11-28).",
+  "about": "Category profiles: modules a record must / may have; every other module is not allowed (docs/data-form-roadmap.md, census in data/source/coh3/CENSUS.md). Veterancy is optional for squads: CoH3 gives some (trucks, Goliath, battlegroup partisans) none (2026-11-28). Entity category `weapons` (2026-12-27): a carried team weapon's own entity (CoH3 `w_…`, the HMG or mortar), what its crew leaves on the ground; it neither moves, sees nor fires.",
   "weapon": {
     "modules": [
       "attack",
@@ -563,6 +563,28 @@
           "produces",
           "aura",
           "construction",
+          "regen"
+        ]
+      },
+      "weapons": {
+        "must": [
+          "recrew"
+        ],
+        "may": [
+          "crew",
+          "stealth"
+        ],
+        "must_not": [
+          "move",
+          "sight",
+          "weapons",
+          "hold",
+          "wreck",
+          "tow",
+          "produces",
+          "aura",
+          "construction",
+          "flight",
           "regen"
         ]
       }

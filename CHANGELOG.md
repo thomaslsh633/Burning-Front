@@ -3,6 +3,17 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Machine guns and mortars left on the ground (2026-12-27)
+- When the last man of an HMG or mortar team dies, its weapon stays on the hex, owned by nobody, as towed guns already
+  did. It has CoH3's 180 HP and armour 60: rifles barely scratch it, an anti-tank gun destroys it. It leaves no wreck.
+  A crew killed inside a building or a vehicle loses its weapon with it.
+- Any side's infantry squad on or next to it picks it up with its action: an HMG takes 1 man, a mortar 2, as in CoH3,
+  and it becomes the CoH3 capture version for that faction. The computer player picks up the ones it sees close by.
+- The importer keeps the 10 CoH3 weapon entities of the 16 HMG and mortar teams (new entity category `weapons`).
+- A dropped weapon is drawn set up where its crew fell, without the bomb or ammunition boxes the crew held.
+- Fixed: a captured gun that becomes another faction's version (a US pack howitzer taken by the British) failed when
+  recrewed through the command.
+
 ## rewrite — Craters from heavy shells (2026-12-27)
 - Every shell of a heavy gun, a self-propelled gun or a rocket launcher digs a crater on the bare hex it lands on: light
   cover, and vehicles pay 2 to enter. Never on roads, water, soft sand, snow or mud. Mortars, light guns, assault guns

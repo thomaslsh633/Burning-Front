@@ -87,7 +87,7 @@ export function importFaction(faction, squadIds) {
     const e = ebps.get(id);
     if (!e) { report.push({ id, kind: 'entity', notes: ['entity not found'] }); return; }
     let category = e.path[0];
-    if (category === 'weapons') { report.push({ id, kind: 'entity', notes: ['weapon item (carried weapon), not an entity record'] }); return; }
+    if (category === 'weapons' && !EXT(e.rec, 'team_weapon_ext')) { report.push({ id, kind: 'entity', notes: ['weapon item, not an entity record'] }); return; }   // a carried team weapon's entity is kept: what its crew leaves
     if (!profiles.ebps.categories[category]) category = 'vehicles';
     const { record, notes } = convertEntity(e.rec, { ref: e.ref, category, vocab, profiles, weaponIdsOf, scale });
     put('ebps', category, id, record);
@@ -102,10 +102,12 @@ export function importFaction(faction, squadIds) {
     const category = s.path[0];
     const members = (EXT(s.rec, 'squad_loadout_ext')?.unit_list || []).map(u => u.loadout_data.type.instance_reference);
     const memberCategory = entityId => ebps.get(entityId)?.path[0];
-    // carried team weapon (HMG / mortar): the "member" is a weapon item; the crew entity carries the weapon
+    // carried team weapon (HMG / mortar): the "member" is a weapon item; the crew entity carries the weapon, and the item's
+    // own entity (category weapons) is what the crew leaves on its hex when it dies
     for (const m of members) {
       const e = ebpsByRef.get(m);
-      if (e?.path[0] === 'weapons') { const w = weaponOfItem(m); if (w) addWeapon(w); } else addEntity(last(m));
+      if (e?.path[0] === 'weapons') { const w = weaponOfItem(m); if (w) addWeapon(w); }
+      addEntity(last(m));
     }
     const mainWeapon = members.map(m => ebpsByRef.get(m)).map(e => (e?.path[0] === 'weapons' ? weaponOfItem(e.ref) : weaponIdsOf(e?.rec)[0]?.id)).find(Boolean);
     const mainBag = weapons.get(mainWeapon)?.rec?.weapon_bag;
@@ -219,14 +221,15 @@ function dropBroken(files, profiles, report) {
         const ecat = Object.keys(files.ebps).find(k => m.entity in files.ebps[k]);
         return ecat ? checkProfile(profiles, 'ebps', ecat, files.ebps[ecat][m.entity]).map(x => `${m.entity}: ${x}`) : [`member ${m.entity} not imported`];
       })];
-      const w = sq.team_weapon?.weapon;
+      const w = sq.team_weapon?.weapon, ce = sq.team_weapon?.carried_entity;
       if (w) { const wcat = Object.keys(files.weapon).find(k => w in files.weapon[k]); why.push(...(wcat ? checkProfile(profiles, 'weapon', wcat, files.weapon[wcat][w]).map(x => `${w}: ${x}`) : [`weapon ${w} not imported`])); }
+      if (ce) { const ecat = Object.keys(files.ebps).find(k => ce in files.ebps[k]); why.push(...(ecat ? checkProfile(profiles, 'ebps', ecat, files.ebps[ecat][ce]).map(x => `${ce}: ${x}`) : [`carried entity ${ce} not imported`])); }
       if (why.length) { bad.push({ cat, id }); report.push({ id, kind: 'squad left out', notes: why }); }
     }
   }
   for (const { cat, id } of bad) { delete files.sbps[cat][id]; delete files.veterancy[id]; delete files.fx.sbps[id]; }
   // entities only a left-out squad used go too (defensive structures are added after this)
-  const used = new Set(Object.values(files.sbps).flatMap(c => Object.values(c).flatMap(sq => sq.members.map(m => m.entity))));
+  const used = new Set(Object.values(files.sbps).flatMap(c => Object.values(c).flatMap(sq => [...sq.members.map(m => m.entity), sq.team_weapon?.carried_entity].filter(Boolean))));
   for (const c of Object.values(files.ebps)) for (const id of Object.keys(c)) if (!used.has(id)) { delete c[id]; delete files.fx.ebps[id]; }
 }
 

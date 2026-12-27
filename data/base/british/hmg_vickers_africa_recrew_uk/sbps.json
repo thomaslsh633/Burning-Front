@@ -48,7 +48,8 @@
    },
    "team_weapon": {
     "weapon": "30cal_hmg_africa_uk",
-    "crew_entity": "crew_hmg_africa_uk"
+    "crew_entity": "crew_hmg_africa_uk",
+    "carried_entity": "w_vickers_hmg_africa_uk"
    },
    "supply": {
     "ammo": 18

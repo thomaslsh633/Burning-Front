@@ -23,8 +23,8 @@ test('every category has a profile and a sample', () => {
   const vocab = ctx.vocab.lists;
   assert.deepEqual(Object.keys(profiles.weapon.categories).sort(), [...vocab.weapon_category].sort());
   assert.deepEqual(Object.keys(sample('weapon')).sort(), [...vocab.weapon_category].sort());
-  assert.deepEqual(Object.keys(profiles.ebps.categories).sort(), [...vocab.unit_category].sort());
-  assert.deepEqual(Object.keys(sample('ebps')).sort(), [...vocab.unit_category].sort());
+  assert.deepEqual(Object.keys(profiles.ebps.categories).sort(), [...vocab.entity_category].sort());   // squads' categories plus weapons
+  assert.deepEqual(Object.keys(sample('ebps')).sort(), [...vocab.entity_category].sort());
   assert.deepEqual(Object.keys(sample('sbps')).sort(), [...vocab.unit_category].sort());
 });
 

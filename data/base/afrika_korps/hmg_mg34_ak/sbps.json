@@ -51,7 +51,8 @@
    },
    "team_weapon": {
     "weapon": "mg34_hmg_ak",
-    "crew_entity": "crew_hmg_mg34_ak"
+    "crew_entity": "crew_hmg_mg34_ak",
+    "carried_entity": "w_mg34_hmg_ak"
    },
    "supply": {
     "ammo": 18

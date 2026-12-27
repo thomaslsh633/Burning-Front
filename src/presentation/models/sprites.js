@@ -111,11 +111,13 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
-        const part = packedNow(unit) ? 'packed' : 'hull', gun = art.models[id], carried = part === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
-        const size = gunScale(gun, unit.sbps), crew = EMPLACED[unit.sbps] ? emplacementCrew(unit, gun, EMPLACED[unit.sbps].crew) : unit;
-        [x, y] = centred(mesh(id, faction, size)[part === 'packed' ? 'packedCentre' : 'centre'], x, y, angle, scale, pitch);
+        const part = packedNow(unit) ? 'packed' : 'hull', gun = art.models[id];
+        const size = gunScale(gun, unit.sbps), crew = EMPLACED[unit.sbps] ? emplacementCrew(unit, gun, EMPLACED[unit.sbps].crew) : unit, g = mesh(id, faction, size);
+        const shape = unit.fsm.life === 'DECREWED' && g.left ? 'left' : part;   // a carried weapon its crew left stands set up on the ground
+        const carried = shape === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
+        [x, y] = centred(g[shape === 'packed' ? 'packedCentre' : 'centre'], x, y, angle, scale, pitch);
         return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(crew, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
-          carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, part, a, pitch, size), x, y); });
+          carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, shape, a, pitch, size), x, y); });
       }
       ctx.globalAlpha = alpha;
       blit(frame(id, faction, 'hull', a, pitch), x, y);

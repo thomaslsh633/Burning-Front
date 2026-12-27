@@ -44,6 +44,15 @@
       "buildings",
       "aircraft"
     ],
+    "entity_category": [
+      "infantry",
+      "team_weapons",
+      "vehicles",
+      "emplacements",
+      "buildings",
+      "aircraft",
+      "weapons"
+    ],
     "weapon_category": [
       "anti_tank_gun",
       "infantry_anti_tank_weapon",

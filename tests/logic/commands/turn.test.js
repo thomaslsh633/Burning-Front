@@ -5,6 +5,7 @@ import { UNIT_TURN_START, UNIT_TURN_END, SIDE_TURN_START } from '../../../src/lo
 import { MACHINES } from '../../../src/logic/commands/steps.js';
 import { permits } from '../../../src/logic/fsm/index.js';
 import * as combat from '../../../src/logic/combat/index.js';
+import { checkDeaths } from '../../../src/logic/lifecycle/index.js';
 import { AXES, checkUnit } from '../../../src/logic/state/index.js';
 import { createRng } from '../../../src/services/rng/index.js';
 import { testMatch, tweak } from '../../helpers/match.js';
@@ -194,6 +195,28 @@ test('Recrew: two men of a five-man squad take over an enemy gun; it is ours, pa
   assert.equal(gun.members.filter(m => m.hp > 0).length, 3, 'gun + two crew');
   const next = endTurn(endTurn(r.state, data).state, data);
   assert.equal(next.state.units.u2.fsm.action, 'IDLE', 'it acts from the next own turn');
+});
+
+test('Recrew a dropped MG 42: one rifleman takes it, packed; it fires for its new side; a Vickers taken by Germans is its recrew blueprint', () => {
+  const { state: s0, data } = testMatch([blue('riflemen_us', H(3, 4)), red('hmg_mg42_ger', H(4, 4))]);
+  const state = checkDeaths(tweak(s0, 'u2', { members: s0.units.u2.members.map(m => ({ ...m, hp: 0 })) }), 'u2', data).state;
+  const r = run(state, data, { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' });
+  const team = r.state.units.u2;
+  assert.deepEqual([team.team, team.sbps, team.fsm.life, team.fsm.stance, team.members.map(m => m.ebps)], ['blue', 'hmg_mg42_ger', 'ACTIVE', 'MOBILE', ['crew_hmg_ger']]);
+  assert.ok(team.members[0].hp > 0);
+  assert.deepEqual(combat.firingWeapons(team, data).map(w => w.id), ['mg42_hmg_ger']);
+  const { state: v0 } = testMatch([blue('grenadier_ger', H(3, 4)), red('hmg_vickers_uk', H(4, 4))]);
+  const german = { ...v0, teams: { ...v0.teams, blue: { ...v0.teams.blue, faction: 'german' } } };
+  const v = checkDeaths(tweak(german, 'u2', { members: german.units.u2.members.map(m => ({ ...m, hp: 0 })) }), 'u2', data).state;
+  assert.equal(run(v, data, { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' }).state.units.u2.sbps, 'hmg_vickers_recrew_uk');
+});
+
+test('Recrew as the capturer\'s variant goes through the route: the British take a US pack howitzer as their own', () => {
+  const { state: s0, data } = testMatch([blue('riflemen_us', H(3, 4)), red('pack_howitzer_75mm_us', H(4, 4))]);
+  const brit = { ...s0, teams: { ...s0.teams, blue: { ...s0.teams.blue, faction: 'british' } } };
+  const state = checkDeaths(tweak(brit, 'u2', { members: brit.units.u2.members.map(m => (m.ebps.startsWith('crew_') ? { ...m, hp: 0 } : m)) }), 'u2', data).state;
+  const gun = run(state, data, { type: 'Recrew', side: 'blue', unit: 'u1', target: 'u2' }).state.units.u2;
+  assert.deepEqual([gun.sbps, gun.members[0].ebps], ['pack_howitzer_75mm_africa_uk', 'tw_pack_howitzer_75mm_africa_uk']);
 });
 
 test('Abandon: the crew steps beside its gun as its own unit; the gun is left decrewed; the crew can take it back', () => {

@@ -221,7 +221,7 @@ export function convertSquad(rec, ctx) {
   const notes = [];
   const kind = KIND[ctx.category];
   const loadout = (EXT(rec, 'squad_loadout_ext')?.unit_list || []).map(u => ({ entity: last(u.loadout_data.type.instance_reference), count: u.loadout_data.num }));
-  // a weapon item in the loadout (HMG, mortar) is carried by the crew, not a member on the map
+  // a weapon item in the loadout (HMG, mortar) is carried by the crew, not a member on the map (its entity: team_weapon.carried_entity)
   const carried = loadout.find(m => ctx.memberCategory(m.entity) === 'weapons');
   const members = loadout.filter(m => m !== carried);
   const tags = (EXT(rec, 'squad_type_ext')?.squad_type_list || []).map(t => t.squad_type).filter(Boolean);
@@ -250,7 +250,7 @@ export function convertSquad(rec, ctx) {
     const gun = members.find(m => ctx.memberCategory(m.entity) !== 'infantry'), crew = members.find(m => ctx.memberCategory(m.entity) === 'infantry');
     const weapon = carried && ctx.carriedWeapon(carried.entity);
     if (gun && crew) out.team_weapon = { weapon_entity: gun.entity, crew_entity: crew.entity };
-    else if (weapon && crew) { out.team_weapon = { weapon, crew_entity: crew.entity }; notes.push('carried team weapon: crew carries the weapon'); }
+    else if (weapon && crew) { out.team_weapon = { weapon, crew_entity: crew.entity, carried_entity: carried.entity }; notes.push('carried team weapon: crew carries the weapon; its entity is left when the crew dies'); }
   }
   const a = ctx.ammo;
   out.supply = { ammo: a.by_indirect_class[ctx.indirectClass] ?? a.by_role[role] ?? a.by_kind[kind] };

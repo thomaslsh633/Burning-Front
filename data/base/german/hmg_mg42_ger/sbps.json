@@ -52,7 +52,8 @@
    },
    "team_weapon": {
     "weapon": "mg42_hmg_ger",
-    "crew_entity": "crew_hmg_ger"
+    "crew_entity": "crew_hmg_ger",
+    "carried_entity": "w_mg42_hmg_ger"
    },
    "supply": {
     "ammo": 18

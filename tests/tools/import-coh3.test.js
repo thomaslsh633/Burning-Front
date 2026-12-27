@@ -80,11 +80,14 @@ test('veterancy: additive CoH3 modifiers get their own _add keys; range addition
   assert.equal(r3.weapon_range, undefined, 'the multiplier key holds only multipliers');
 });
 
-test('carried team weapon: crew members only, the crew carries the weapon', () => {
+test('carried team weapon: crew members only, the crew carries the weapon; its own entity is what the crew leaves', () => {
   const hmg = find('sbps', 'hmg_30cal_us');
   assert.deepEqual(hmg.members, [{ entity: 'crew_hmg_us', count: 4 }]);
-  assert.deepEqual(hmg.team_weapon, { weapon: '30cal_hmg_us', crew_entity: 'crew_hmg_us' });
+  assert.deepEqual(hmg.team_weapon, { weapon: '30cal_hmg_us', crew_entity: 'crew_hmg_us', carried_entity: 'w_30cal_hmg_us' });
   assert.ok(find('weapon', '30cal_hmg_us'), 'the carried weapon is imported');
+  const left = find('ebps', 'w_30cal_hmg_us');   // CoH3: 180 HP, armour 60, recrewed by one man; it does not move, see or fire
+  assert.deepEqual([left.hp, left.armor.front, left.recrew.min_crew, left.recrew.by_faction.german], [180, 60, 1, 'hmg_30cal_us']);
+  assert.ok(!left.move && !left.sight && !left.weapons);
   // towed gun: the gun is an entity with its own HP
   assert.deepEqual(find('sbps', 'at_gun_57mm_us').team_weapon, { weapon_entity: 'tw_at_gun_57mm_us', crew_entity: 'crew_at_gun_57mm_us' });
 });

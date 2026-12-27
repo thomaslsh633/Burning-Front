@@ -13,6 +13,7 @@ export const LINKS = [
   { kind: 'sbps', path: 'members[].entity', to: 'ebps', level: 'error' },
   { kind: 'sbps', path: 'team_weapon.weapon_entity', to: 'ebps', level: 'error' },
   { kind: 'sbps', path: 'team_weapon.crew_entity', to: 'ebps', level: 'error' },
+  { kind: 'sbps', path: 'team_weapon.carried_entity', to: 'ebps', level: 'error' },
   { kind: 'sbps', path: 'team_weapon.weapon', to: 'weapon', level: 'error' },
   { kind: 'sbps', path: 'veterancy.set', to: 'veterancy', level: 'error' },
   { kind: 'sbps', path: 'upgrades.list[]', to: 'upgrade', level: 'error' },

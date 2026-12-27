@@ -109,6 +109,30 @@ test('convert writes the blueprint only', () => {
   assertOwnsOnly('lifecycle', state, r.state);
 });
 
+/** A red carried weapon whose crew died at (4, 4) (the weapon left there), a blue squad beside it. */
+function dropped(sbps = 'hmg_mg42_ger', squad = {}) {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 4), ...squad }, { team: 'red', sbps, pos: H(4, 4) }]);
+  return { state: life.checkDeaths(killCrew(state, 'u2'), 'u2', data).state, data };
+}
+
+test('a dropped MG 42: a squad beside it gives one man (CoH3) and keeps five; the man carries it, no weapon member', () => {
+  const { state, data } = dropped();
+  assert.equal(life.validateRecrew(state, { unit: 'u1', target: 'u2' }, data), null);
+  const men = life.recrewMembers(state, 'u2', 'u1', data);
+  assert.deepEqual(men.gun.map(m => m.ebps), ['crew_hmg_ger']);
+  assert.equal(men.squad.filter(m => m.hp > 0).length, 5);
+  const after = life.recrew(state, 'u2', 'u1', data).state.units.u2;
+  assert.deepEqual([after.team, after.sbps, after.fsm.life], ['blue', 'hmg_mg42_ger', 'ACTIVE']);
+});
+
+test('a dropped mortar takes two men; an HMG team cannot pick up another weapon; a carried weapon is not abandoned by order', () => {
+  const mortar = dropped('mortar_81mm_ger');
+  assert.deepEqual(life.recrewMembers(mortar.state, 'u2', 'u1', mortar.data).gun.map(m => m.ebps), ['crew_mortar_ger', 'crew_mortar_ger']);
+  const hmg = dropped('hmg_mg42_ger', { sbps: 'hmg_30cal_us' });
+  assert.equal(life.validateRecrew(hmg.state, { unit: 'u1', target: 'u2' }, hmg.data), 'cannot_recrew');
+  assert.equal(life.validateAbandon(hmg.state, { unit: 'u1' }, hmg.data), 'cannot_abandon', 'left out (CoH3 allows it)');
+});
+
 test('captured as the capturer\'s variant: the gun becomes that blueprint\'s gun', () => {
   const { state: s0, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(3, 4) }, { team: 'red', sbps: 'at_gun_17pdr_pheasant_uk', pos: H(4, 4) }]);
   const s = life.checkDeaths(killCrew(s0, 'u2'), 'u2', data).state;

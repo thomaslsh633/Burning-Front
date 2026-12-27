@@ -399,5 +399,155 @@
     "by": []
    }
   }
+ },
+ "weapons": {
+  "w_vickers_hmg_africa_uk": {
+   "coh3_ref": "ebps/races/british_africa/weapons/small_arms/machine_guns/heavy_machine_gun/w_vickers_hmg_africa_uk",
+   "tags": [
+    "team_weapon",
+    "burst_weapon"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 40
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "stealth": {
+    "detected_hex": 1,
+    "first_strike_shots": 1,
+    "recloak_turns": 1
+   },
+   "crew": {
+    "min": 1,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "hmg_vickers_africa_recrew_uk",
+     "german": "hmg_vickers_africa_recrew_uk",
+     "british": "hmg_vickers_africa_uk",
+     "afrika_korps": "hmg_vickers_africa_recrew_uk"
+    },
+    "min_crew": 1,
+    "max_squad": 4,
+    "manual_abandon": true,
+    "abandoned_on_spawn": false
+   }
+  },
+  "w_81mm_mortar_uk": {
+   "coh3_ref": "ebps/races/british/weapons/explosive_weapons/mortar/w_81mm_mortar_uk",
+   "tags": [
+    "team_weapon",
+    "artillery"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 60
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "crew": {
+    "min": 2,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "mortar_81mm_recrew_uk",
+     "german": "mortar_81mm_recrew_uk",
+     "british": "mortar_81mm_africa_uk",
+     "afrika_korps": "mortar_81mm_recrew_uk"
+    },
+    "min_crew": 2,
+    "max_squad": 4,
+    "manual_abandon": true,
+    "abandoned_on_spawn": false
+   }
+  },
+  "w_vickers_hmg_uk": {
+   "coh3_ref": "ebps/races/british/weapons/small_arms/machine_guns/heavy_machine_gun/w_vickers_hmg_uk",
+   "tags": [
+    "team_weapon",
+    "burst_weapon"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 40
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "stealth": {
+    "detected_hex": 1,
+    "first_strike_shots": 1,
+    "recloak_turns": 1
+   },
+   "crew": {
+    "min": 1,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "hmg_vickers_recrew_uk",
+     "german": "hmg_vickers_recrew_uk",
+     "british": "hmg_vickers_africa_uk",
+     "afrika_korps": "hmg_vickers_recrew_uk"
+    },
+    "min_crew": 1,
+    "max_squad": 4,
+    "manual_abandon": true,
+    "abandoned_on_spawn": false
+   }
+  }
  }
 }

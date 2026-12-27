@@ -40,5 +40,57 @@
     }
    ]
   }
+ },
+ "weapons": {
+  "w_mg34_hmg_ak": {
+   "coh3_ref": "ebps/races/afrika_korps/weapons/small_arms/machine_gun/heavy_machine_gun/w_mg34_hmg_ak",
+   "tags": [
+    "team_weapon"
+   ],
+   "hp": 180,
+   "target_size": 20,
+   "armor": {
+    "front": 60,
+    "side": 60,
+    "rear": 60
+   },
+   "resist": {
+    "ballistic": 1,
+    "explosive": 1,
+    "flame": 1,
+    "true": 1
+   },
+   "cost": {
+    "manpower": 40
+   },
+   "traits": [
+    "repairable",
+    "recrewable"
+   ],
+   "stealth": {
+    "detected_hex": 1,
+    "first_strike_shots": 1,
+    "recloak_turns": 1
+   },
+   "crew": {
+    "min": 1,
+    "roles": [
+     "gunner",
+     "loader"
+    ]
+   },
+   "recrew": {
+    "by_faction": {
+     "american": "hmg_mg34_ak",
+     "german": "hmg_mg34_ak",
+     "british": "hmg_mg34_ak",
+     "afrika_korps": "hmg_mg34_ak"
+    },
+    "min_crew": 1,
+    "max_squad": 4,
+    "manual_abandon": false,
+    "abandoned_on_spawn": false
+   }
+  }
  }
 }

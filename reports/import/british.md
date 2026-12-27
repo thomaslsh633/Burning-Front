@@ -133,11 +133,12 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | bofors_towed_africa_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 30cal_hmg_africa_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
+| w_vickers_hmg_africa_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_africa_uk | entity · infantry | — |
-| hmg_vickers_africa_recrew_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
+| hmg_vickers_africa_recrew_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_africa_recrew_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| hmg_vickers_africa_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
+| hmg_vickers_africa_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_africa_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | rocket_dummy_land_mattress_africa_uk | weapon | CoH3 placeholder weapon; skipped |
@@ -147,11 +148,12 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | land_mattress_africa_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 81mm_mortar_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
+| w_81mm_mortar_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_mortar_africa_uk | entity · infantry | — |
-| mortar_81mm_africa_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
+| mortar_81mm_africa_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_africa_recrew_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| mortar_81mm_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
+| mortar_81mm_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_africa_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 4_2_inch_heavy_mortar_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
@@ -368,17 +370,18 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | bofors_towed_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 30cal_hmg_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
+| w_vickers_hmg_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_uk | entity · infantry | — |
-| hmg_vickers_recrew_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
+| hmg_vickers_recrew_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_recrew_uk | veterancy | veterancy record not found: undefined; veterancy record not found: undefined; veterancy record not found: undefined |
-| hmg_vickers_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon |
+| hmg_vickers_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | crew_mortar_indian_uk | entity · infantry | — |
-| mortar_81mm_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
+| mortar_81mm_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_recrew_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| mortar_81mm_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon |
+| mortar_81mm_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_uk | veterancy | — |
 | elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
 | tw_4_2_heavy_mortar_uk | entity · team_weapons | — |

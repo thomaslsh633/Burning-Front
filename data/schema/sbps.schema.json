@@ -245,12 +245,17 @@
                 },
                 "crew_entity": {
                   "$ref": "types.schema.json#/$defs/Id"
+                },
+                "carried_entity": {
+                  "$ref": "types.schema.json#/$defs/Id",
+                  "description": "The carried weapon's own entity (CoH3 w_…, entity category weapons): what the crew leaves on its hex when the last man dies (SPEC §10)."
                 }
               },
               "additionalProperties": false,
               "required": [
                 "weapon",
-                "crew_entity"
+                "crew_entity",
+                "carried_entity"
               ]
             }
           ]

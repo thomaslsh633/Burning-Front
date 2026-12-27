@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { build, createModels, Mesh, renderMesh, viewFor, lightFor, VEHICLES, BLUEPRINT_VEHICLES, crewFigures, crewSlots, emplacementCrew, soldierFor } from '../../../src/presentation/models/index.js';
 import { createRenderer } from '../../../src/presentation/render/index.js';
 import { createMatch } from '../../../src/logic/state/index.js';
+import { checkDeaths } from '../../../src/logic/lifecycle/index.js';
 import { gameData } from '../../helpers/game-data.js';
 
 const data = gameData(), art = data.art, sherman = art.models.m4_sherman, OLIVE = art.paints.american;
@@ -73,6 +74,23 @@ test('figures: a packed machine-gun team draws its carrier with the gun on his s
   const models = createModels(art, canvas, data.units, { budget: Infinity });
   assert.equal(s.units.u1.fsm.stance, 'MOBILE');
   assert.doesNotThrow(() => models.draw(ctx, s.units.u1, 'afrika_korps', 0, 0, { angle: 0, scale: 5, pitch: 35 }));
+});
+
+test('figures: a packed machine gun its crew left lies on the ground: the gun itself is drawn, no man, in the ownerless paint', () => {
+  const s0 = createMatch({ map: { id: 'greybox' }, mode: 'capture', order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'afrika_korps' }, red: { faction: 'german' } },
+    units: [{ team: 'blue', sbps: 'hmg_mg34_ak', pos: { c: 5, r: 5 } }] }, data);
+  const dead = { ...s0, units: { ...s0.units, u1: { ...s0.units.u1, members: s0.units.u1.members.map(m => ({ ...m, hp: 0 })) } } };
+  const left = checkDeaths(dead, 'u1', data).state.units.u1;
+  assert.deepEqual([left.fsm.life, left.fsm.stance, left.team], ['DECREWED', 'MOBILE', null]);
+  const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
+  globalThis.ImageData ??= class { constructor(d, width, height) { Object.assign(this, { data: d, width, height }); } };
+  const blits = (unit, faction) => {
+    let n = 0;
+    const ctx = new Proxy({ drawImage: () => n++ }, { get: (o, k) => (k in o ? o[k] : () => ({ addColorStop() {} })), set: (o, k, v) => ((o[k] = v), true) });
+    createModels(art, canvas, data.units, { budget: Infinity }).draw(ctx, unit, faction, 0, 0, { angle: 0, scale: 5, pitch: 35 });
+    return n;
+  };
+  assert.equal(blits(left, undefined), 1, 'the packed gun, nobody carrying it');
 });
 
 test('vehicles (ported from v214): every builder builds in its side\'s paint, of a vehicle\'s size, the turret on its pivot inside the hull', () => {
