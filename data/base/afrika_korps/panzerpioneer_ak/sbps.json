@@ -35,11 +35,11 @@
     "slots": -1,
     "list": [
      "flamethrower_panzerpioneer_ak",
-     "grb39_grenade_launcher_panzerpioneer_ak"
+     "grb39_grenade_launcher_panzerpioneer_ak",
+     "elite_forces_medical_supplements_squad_upgrade_ak"
     ],
     "pending": [
-     "fieldcraft_panzerpioneer_ak",
-     "elite_forces_medical_supplements_squad_upgrade_ak"
+     "fieldcraft_panzerpioneer_ak"
     ]
    },
    "abilities": [

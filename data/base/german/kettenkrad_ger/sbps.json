@@ -28,8 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "communication_cables_kettenkrad_ger"
     ]
    },

@@ -1,0 +1,41 @@
+{
+ "vehicle": {
+  "spotting_scope_l6_40_ger": {
+   "coh3_ref": "upgrade/german/vehicle/spotting_scope_l6_40_ger",
+   "scope": "unit",
+   "cost": {
+    "munition": 30
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "sight",
+     "add": 1.43
+    }
+   ]
+  },
+  "flamethrower_l640_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/flamethrower_l640_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 60
+   },
+   "build_turns": 5,
+   "requires": {
+    "any_upgrades": [
+     "t1_unit_unlock_ak"
+    ]
+   },
+   "limit": 1,
+   "effects": [
+    {
+     "type": "replace_weapon",
+     "from": "20mm_l6_40_ak",
+     "to": "flamethrower_l6_40_ak"
+    }
+   ]
+  }
+ }
+}

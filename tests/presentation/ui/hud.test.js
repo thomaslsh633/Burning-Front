@@ -8,7 +8,7 @@ import { createI18n } from '../../../src/services/i18n/index.js';
 import { testMatch } from '../../helpers/match.js';
 
 const H = (c, r) => ({ c, r });
-const { t } = createI18n({ en: { 'ui.turn': 'Turn {n}', 'ui.side.blue': 'Blue', 'ui.res.manpower': 'MP', 'ui.res.munition': 'MUN', 'ui.res.fuel': 'FUEL', 'ui.vp': 'VP', 'unit.riflemen_us.name': 'Riflemen' } }, 'en');
+const { t } = createI18n({ en: { 'ui.turn': 'Turn {n}', 'ui.tray.fx.hp': '+{v} HP', 'ui.side.blue': 'Blue', 'ui.res.manpower': 'MP', 'ui.res.munition': 'MUN', 'ui.res.fuel': 'FUEL', 'ui.vp': 'VP', 'unit.riflemen_us.name': 'Riflemen' } }, 'en');
 
 test('HUD model: top bar with resources and net income, the selected unit card, units that can still act, the toast', () => {
   const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'blue', sbps: 'riflemen_us', pos: H(2, 7) }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 5) }]);
@@ -119,6 +119,15 @@ test('unit tray: attack and abilities in the primary tray; weapons, construction
   ctl.onIntent({ type: 'pickButton', id: 'turn' });
   ctl.onIntent({ type: 'dragHex', ...H(3, 3) });
   assert.ok(ctl.ui().mode.facing % 1 !== 0, 'aimed straight at the hex, not snapped to 60° steps');
+  const { state: s2 } = testMatch([{ team: 'blue', sbps: 'greyhound_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(8, 3) }]);
+  const ctl2 = createController({ store: createStore(s2, data, { rngFrom: s => createRng({ state: s }) }), data });
+  ctl2.onIntent({ type: 'tapHex', ...H(2, 5) });
+  assert.deepEqual(trayModel(ctl2.ui(), data, t, ctl2.actions()).groups.flat().filter(x => x.id.startsWith('cat:')).map(x => x.id), ['cat:weapons', 'cat:upgrades'],
+    'a Greyhound: its .50 cal under Weapons, its side skirts under Upgrades');
+  ctl2.onIntent({ type: 'pickButton', id: 'cat:upgrades' });
+  ctl2.onIntent({ type: 'pickButton', id: 'upgrade:greyhound_side_skirt_us' });
+  const skirts = trayModel(ctl2.ui(), data, t, ctl2.actions()).detail;
+  assert.deepEqual([skirts.icon, skirts.lines], ['⚙', ['+80 HP']], 'the detail names what the upgrade does');
   const rif = unitSummary('riflemen_us', data), at = unitSummary('at_gun_57mm_us', data);
   assert.deepEqual([rif.role, rif.infantry, rif.armour], ['anti_infantry', 'strong', 'none']);
   assert.deepEqual([at.role, at.armour], ['anti_tank', 'strong']);

@@ -28,8 +28,7 @@
    "source": "coh3stats",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "mg42_panzer_ger",
      "elite_forces_long_war_veterans_squad_upgrade_ak",
      "elite_forces_field_modifications_side_skirts_ak"

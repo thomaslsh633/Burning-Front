@@ -28,10 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "cwt_lrdg_2pdr_uk"
-    ]
+    "list": []
    },
    "abilities": [
     "special_services_scarper_retreat_uk",

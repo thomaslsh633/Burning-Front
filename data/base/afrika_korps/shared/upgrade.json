@@ -1,0 +1,92 @@
+{
+ "infantry": {
+  "elite_forces_medical_supplements_squad_upgrade_ak": {
+   "coh3_ref": "upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 35
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "heal",
+     "hp": 32
+    }
+   ]
+  },
+  "elite_forces_long_war_veterans_squad_upgrade_ak": {
+   "coh3_ref": "upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_long_war_veterans_squad_upgrade_ak",
+   "scope": "unit",
+   "cost": {
+    "manpower": 100
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "xp_gain",
+     "mult": 1.25
+    },
+    {
+     "type": "add_xp",
+     "light": 1300,
+     "medium": 1800,
+     "heavy": 3500
+    }
+   ]
+  }
+ },
+ "vehicle": {
+  "elite_forces_field_modifications_side_skirts_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/elite_forces_field_modifications_side_skirts_ak",
+   "scope": "unit",
+   "cost": {
+    "manpower": 100,
+    "fuel": 15
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "hp",
+     "add": 80
+    }
+   ]
+  },
+  "mg42_stug_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/mg42_stug_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "mg42_stug_iii_ger",
+     "mount": "fixed"
+    }
+   ]
+  },
+  "mg42_tiger_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/mg42_tiger_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "mg34_tiger_ger",
+     "mount": "turret"
+    }
+   ]
+  }
+ }
+}

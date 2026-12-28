@@ -19,5 +19,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "royal_engineers_vehicle_retrofits_humber_uk": {
+   "name": "upgrade.royal_engineers_vehicle_retrofits_humber_uk.name",
+   "icon": "royal_engineers_vehicle_retrofits_humber_uk"
+  }
  }
 }

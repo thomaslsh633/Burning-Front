@@ -1,5 +1,5 @@
 {
-  "about": "upgrade.json per faction: { <upgrade_category>: { <id>: upgrade } }.",
+  "about": "upgrade.json per faction: { <upgrade_category>: { <id>: upgrade } }. Effects (SPEC §7 Upgrades): add_weapon — a squad's `members` models (default 1) carry it instead of their main weapon, a vehicle mounts it as `members` more weapons (default 1); replace_weapon — `from` becomes `to` (on a squad, `members` models keep it, default all); stat — while fitted, the unit's `stat` is multiplied by `mult` or raised by `add` (hp in HP, sight / detection in hexes; read with veterancy, logic/status unitMods); heal — HP per turn start out of combat (`stationary`: only if it did not move); add_members — men join at full HP; add_xp — XP by weight class (light / medium / heavy, CoH3 move class); add_ability — the ability it opens (abilities name it in their requirements); add_trait, unlock — a trait, or (research) the squad or upgrade it unlocks.",
   "$defs": {
     "upgrade": {
       "type": "object",
@@ -54,125 +54,7 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "add_weapon"
-                  },
-                  "weapon": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  },
-                  "members": {
-                    "type": "integer",
-                    "minimum": 0
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "weapon"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "replace_weapon"
-                  },
-                  "from": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  },
-                  "to": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "from",
-                  "to"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "stat"
-                  },
-                  "target": {
-                    "type": "string"
-                  },
-                  "stat": {
-                    "type": "string"
-                  },
-                  "mult": {
-                    "type": "number"
-                  },
-                  "add": {
-                    "type": "number"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "target",
-                  "stat"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "add_ability"
-                  },
-                  "ability": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "ability"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "add_trait"
-                  },
-                  "trait": {
-                    "type": "string",
-                    "vocab": "unit_trait"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type",
-                  "trait"
-                ]
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "type": {
-                    "const": "unlock"
-                  },
-                  "sbps": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  },
-                  "upgrade": {
-                    "$ref": "types.schema.json#/$defs/Id"
-                  }
-                },
-                "additionalProperties": false,
-                "required": [
-                  "type"
-                ]
-              }
-            ]
+            "$ref": "#/$defs/effect"
           }
         }
       },
@@ -182,6 +64,207 @@
         "scope",
         "cost",
         "effects"
+      ]
+    },
+    "effect": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "add_weapon"
+            },
+            "weapon": {
+              "$ref": "types.schema.json#/$defs/Id"
+            },
+            "members": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mount": {
+              "enum": [
+                "turret",
+                "hull",
+                "fixed"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "weapon"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "replace_weapon"
+            },
+            "from": {
+              "$ref": "types.schema.json#/$defs/Id"
+            },
+            "to": {
+              "$ref": "types.schema.json#/$defs/Id"
+            },
+            "members": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "from",
+            "to"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "stat"
+            },
+            "stat": {
+              "enum": [
+                "hp",
+                "sight",
+                "detection",
+                "capture_rate",
+                "weapon_penetration",
+                "ability_range",
+                "xp_gain"
+              ]
+            },
+            "mult": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "add": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "stat"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "heal"
+            },
+            "hp": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "stationary": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "hp"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "add_members"
+            },
+            "num": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "num"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "add_xp"
+            },
+            "light": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "medium": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "heavy": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "light",
+            "medium",
+            "heavy"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "add_ability"
+            },
+            "ability": {
+              "$ref": "types.schema.json#/$defs/Id"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "ability"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "add_trait"
+            },
+            "trait": {
+              "type": "string",
+              "vocab": "unit_trait"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "trait"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "unlock"
+            },
+            "sbps": {
+              "$ref": "types.schema.json#/$defs/Id"
+            },
+            "upgrade": {
+              "$ref": "types.schema.json#/$defs/Id"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ]
+        }
       ]
     }
   },

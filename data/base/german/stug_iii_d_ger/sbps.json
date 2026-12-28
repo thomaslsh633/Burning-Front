@@ -28,8 +28,7 @@
    "source": "coh3stats",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "spotting_scopes_ger",
      "mg42_stug_ger"
     ]

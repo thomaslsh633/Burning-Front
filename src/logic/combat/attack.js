@@ -5,7 +5,7 @@ import { distance, disk, inside, key } from '../hex/index.js';
 import { unitAt, putUnit, isOnMap } from '../state/index.js';
 import { canSee, coverAgainst, sightLine, eyeHeight, coverEntry, visibleHexes } from '../vision/index.js';
 import { ev } from '../events/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 import { band, armorFace, penChance, splashFactor, targetMods, hitChance, wholeDamage } from './formulas.js';
 import { firingWeapons, weaponReach } from './weapons.js';
 
@@ -37,7 +37,7 @@ export function volleyModel(state, data, att, w, tgt) {
   const moraleMods = tgt.fsm.morale === 'SUPPRESSED' ? a.vs_suppressed || {} : tgt.fsm.morale === 'PINNED' ? a.vs_pinned || {} : {};
   const n = data.units.sbps[tgt.sbps].members.reduce((s, m) => s + m.count, 0), lost = tgt.members.filter(m => !alive(m)).length;
   const obscured = a.fire_mode !== 'indirect' && sightLine(state, data, att.pos, tgt.pos, eyeHeight(att, data)).obscured;
-  const am = rankMods(att, data), tm = rankMods(tgt, data);
+  const am = unitMods(att, data), tm = unitMods(tgt, data);
   const factors = [
     a.accuracy[b], a.accuracy_scale?.[b] ?? 1,
     coverMods.accuracy ?? 1, moraleMods.accuracy ?? 1,
@@ -187,7 +187,7 @@ export function resolveAttack(state, data, attackerId, targetId, rng, use = null
     const a = w.weapon.attack, b = m?.band ?? band(distance(att.pos, aim), a.range_hex.max), indirect = m ? m.indirect : true;
     const shots = m?.shots ?? a.shots_per_turn[b];
     let hits = 0, pens = 0, misses = 0;
-    const pen = w.weapon.penetration[b] * (rankMods(att, data).weapon_penetration ?? 1);
+    const pen = w.weapon.penetration[b] * (unitMods(att, data).weapon_penetration ?? 1);
     const shotEvents = [];
     if (!use || use.own) perShotAmmo = Math.max(perShotAmmo, (w.weapon.ammo?.per_shot ?? 1) * (indirect ? shots : 1));
     for (let shot = 0; shot < shots; shot++) {
@@ -268,7 +268,7 @@ export function resolveFeatureAttack(state, data, attackerId, target, rng) {
     let hits = 0;
     for (let i = 0; i < shots; i++) if (rng.next() < Math.min(1, a.accuracy[b] * (a.accuracy_scale?.[b] ?? 1) * data.balance.combat.feature_target_size)) hits++;
     spent = Math.max(spent, (w.weapon.ammo?.per_shot ?? 1) * (a.fire_mode === 'indirect' ? shots : 1));
-    const hit = { amount: hits * a.damage_per_shot[b] * (rankMods(att, data).weapon_damage ?? 1), pen: w.weapon.penetration[b], weapon: w.weapon };
+    const hit = { amount: hits * a.damage_per_shot[b] * (unitMods(att, data).weapon_damage ?? 1), pen: w.weapon.penetration[b], weapon: w.weapon };
     featureHits.push(target.from ? { ...hit, edge: [target.from, target.hex] } : { ...hit, hex: target.hex });
     events.push(ev('Fired', { unit: attackerId, target: null, at: target.hex, weapon: w.id, band: b, shots, hits, penetrations: hits }));
   }

@@ -28,8 +28,7 @@
    "source": "coh3stats",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "hmg_sherman_us",
      "hmg_sherman_us"
     ]

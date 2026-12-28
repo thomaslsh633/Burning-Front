@@ -19,5 +19,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "utility_kit_stuart_uk": {
+   "name": "upgrade.utility_kit_stuart_uk.name",
+   "icon": "utility_kit_stuart_uk"
+  }
  }
 }

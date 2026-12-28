@@ -27,5 +27,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "20mm_panzerbuchse_armored_car_ger": {
+   "name": "upgrade.20mm_panzerbuchse_armored_car_ger.name",
+   "icon": "20mm_panzerbuchse_armored_car_ger"
+  }
  }
 }

@@ -6,6 +6,12 @@
     "fire": "rifle"
    }
   },
+  "mp44_stormtrooper_ger": {
+   "name": "weapon.mp44_stormtrooper_ger.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "grenade_white_phosphorus_stormtrooper_ger": {
    "name": "weapon.grenade_white_phosphorus_stormtrooper_ger.name",
    "sound": {
@@ -38,6 +44,12 @@
     "tab": "infantry",
     "order": 0
    }
+  }
+ },
+ "upgrade": {
+  "stg_44_stormtrooper_ger": {
+   "name": "upgrade.stg_44_stormtrooper_ger.name",
+   "icon": "stg_44_stormtrooper_ger"
   }
  }
 }

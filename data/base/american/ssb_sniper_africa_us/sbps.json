@@ -27,8 +27,7 @@
    "source": "coh3stats",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "special_services_sniper_spotter_bolster_uk"
     ]
    },

@@ -19,5 +19,15 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "m13_40_hull_mg_ak": {
+   "name": "upgrade.m13_40_hull_mg_ak.name",
+   "icon": "m13_40_hull_mg_ak"
+  },
+  "m13_40_he_rounds_ak": {
+   "name": "upgrade.m13_40_he_rounds_ak.name",
+   "icon": "m13_40_he_rounds_ak"
+  }
  }
 }

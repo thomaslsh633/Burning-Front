@@ -78,6 +78,12 @@
     "fire": "smoke"
    }
   },
+  "20mm_panzerbuchse_armored_car_ger": {
+   "name": "weapon.20mm_panzerbuchse_armored_car_ger.name",
+   "sound": {
+    "fire": "cannon"
+   }
+  },
   "25mm_tank_mortar_smoke_ger": {
    "name": "weapon.25mm_tank_mortar_smoke_ger.name",
    "sound": {
@@ -88,6 +94,12 @@
    "name": "weapon.grenade_vehicle_crew_ger.name",
    "sound": {
     "fire": "grenade"
+   }
+  },
+  "mg42_stug_iii_ger": {
+   "name": "weapon.mg42_stug_iii_ger.name",
+   "sound": {
+    "fire": "hmg"
    }
   },
   "mg42_panzer_iv_ger": {
@@ -219,6 +231,14 @@
   "flamethrower_grenadier_ger": {
    "name": "upgrade.flamethrower_grenadier_ger.name",
    "icon": "flamethrower_grenadier_ger"
+  },
+  "spotting_scopes_ger": {
+   "name": "upgrade.spotting_scopes_ger.name",
+   "icon": "spotting_scopes_ger"
+  },
+  "mg42_stug_ger": {
+   "name": "upgrade.mg42_stug_ger.name",
+   "icon": "mg42_stug_ger"
   }
  }
 }

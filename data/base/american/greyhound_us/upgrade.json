@@ -1,0 +1,36 @@
+{
+ "vehicle": {
+  "hmg_greyhound_us": {
+   "coh3_ref": "upgrade/american/vehicle/hmg_greyhound_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 2,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "50cal_greyhound_us",
+     "mount": "turret"
+    }
+   ]
+  },
+  "greyhound_side_skirt_us": {
+   "coh3_ref": "upgrade/american/vehicle/greyhound_side_skirt_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 2,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "hp",
+     "add": 80
+    }
+   ]
+  }
+ }
+}

@@ -29,9 +29,7 @@
    "upgrades": {
     "slots": -1,
     "list": [
-     "piat_package_canadian_heavy_infantry_africa_uk"
-    ],
-    "pending": [
+     "piat_package_canadian_heavy_infantry_africa_uk",
      "mortar_package_canadian_heavy_infantry_africa_uk"
     ]
    },

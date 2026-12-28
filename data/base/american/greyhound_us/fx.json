@@ -11,6 +11,12 @@
    "sound": {
     "fire": "hmg"
    }
+  },
+  "50cal_greyhound_us": {
+   "name": "weapon.50cal_greyhound_us.name",
+   "sound": {
+    "fire": "hmg"
+   }
   }
  },
  "ebps": {
@@ -32,6 +38,16 @@
     "tab": "vehicles",
     "order": 0
    }
+  }
+ },
+ "upgrade": {
+  "hmg_greyhound_us": {
+   "name": "upgrade.hmg_greyhound_us.name",
+   "icon": "hmg_greyhound_us"
+  },
+  "greyhound_side_skirt_us": {
+   "name": "upgrade.greyhound_side_skirt_us.name",
+   "icon": "greyhound_side_skirt_us"
   }
  }
 }

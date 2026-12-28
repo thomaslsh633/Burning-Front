@@ -12,7 +12,10 @@
 
 ## Public API (exported from `index.js`)
 - `band`, `armorFace`, `penChance`, `splashFactor`, `targetMods`, `hitChance`, `wholeDamage` — done
-- `firingWeapons(unit, data)`, `weaponReach(state, data, unit, weapon, hex)`, `weaponRange(unit, weapon, data)` (veteran range) — done
+- `firingWeapons(unit, data)`, `weaponReach(state, data, unit, weapon, hex)`, `weaponRange(unit, weapon, data)` (veteran range) — done;
+  upgrades (2026-12-28): kits arm `members` men, a vehicle mounts an upgrade's weapon as one more weapon, `replace_weapon` swaps one
+- `addUpgrade(state, unitId, upgradeId, data)` — fits a bought upgrade: writes `upgrades`, raises living men's HP by the HP it adds,
+  adds the men it adds (`add_members`) at full HP
 - `canAttack`, `volleyModel`, `previewAttack`, `resolveAttack` (direct and indirect fire) — done; counter fire and overwatch fire use `resolveAttack` (who may react: `logic/turn`); barrages and blind fire follow with `skills`
 - `blindWeapons`, `canAttackHex`, `blindTargets` (route `AttackHex`: indirect fire at an unseen hex, `resolveAttack` with `use { hex, own, blind }`: ammo spent, accuracy ÷ fog multipliers, spread + 1; SPEC §5) — done 2026-12-11
 - `setMembers` (crew changes: abandon, recrew) — done (D2-7); a crew without its towed gun fires its own small arms

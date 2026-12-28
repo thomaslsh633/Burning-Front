@@ -151,9 +151,40 @@ test('loadout weapons: a bazooka team\'s first two models fire bazookas, the res
 });
 
 test('addUpgrade writes only the unit\'s upgrades', () => {
-  const { state } = testMatch([blue('riflemen_us', H(2, 2))]);
-  const r = combat.addUpgrade(state, 'u1', 'bar_rifleman_squad_us');
+  const { state, data } = testMatch([blue('riflemen_us', H(2, 2))]);
+  const r = combat.addUpgrade(state, 'u1', 'bar_rifleman_squad_us', data);
   assert.deepEqual(r.state.units.u1.upgrades, ['bar_rifleman_squad_us']);
+  assert.deepEqual(r.state.units.u1.members, state.units.u1.members, 'a weapon kit changes no man');
   assert.equal(r.events[0].type, 'UpgradeFitted');
   assertOwnsOnly('combat', state, r.state);
+});
+
+test('addUpgrade: HP it adds raises the living men\'s HP (Greyhound skirts +80); men it adds join at full HP (Commando bolster +2)', () => {
+  const { state, data } = testMatch([blue('greyhound_us', H(2, 2)), blue('ssb_africa_uk', H(4, 4))]);
+  const hurt = tweak(state, 'u1', { members: [{ ...state.units.u1.members[0], hp: 100 }] });
+  const r = combat.addUpgrade(hurt, 'u1', 'greyhound_side_skirt_us', data);
+  assert.equal(r.state.units.u1.members[0].hp, 180);
+  assert.equal(combat.addUpgrade(state, 'u1', 'greyhound_side_skirt_us', data).state.units.u1.members[0].hp, 440, 'full stays full: 360 + 80');
+  assertOwnsOnly('combat', hurt, r.state);
+  const b = combat.addUpgrade(state, 'u2', 'special_services_commando_firepower_bolster_uk', data);
+  assert.equal(b.state.units.u2.members.length, 5);
+  assert.deepEqual(b.state.units.u2.members.slice(3), [{ ebps: 'ssb_africa_uk', hp: 115 }, { ebps: 'ssb_africa_uk', hp: 115 }]);
+  assertOwnsOnly('combat', state, b.state);
+});
+
+test('upgrade weapons: kits by `members`, a vehicle mounts its pintle / hull guns, replace_weapon swaps one', () => {
+  const { state, data } = testMatch([blue('assault_engineer_us', H(2, 2)), blue('sherman_us', H(3, 3)), blue('m13_40_ak', H(4, 4)),
+    blue('armored_car_ger', H(5, 5)), blue('panzerjaeger_inf_ak', H(6, 6))]);
+  const fit = (id, up) => combat.firingWeapons({ ...state.units[id], upgrades: [up] }, data);
+  assert.deepEqual(fit('u1', 'thompson_assault_engineers_us').map(w => w.id), Array(5).fill('thompson_assault_engineers_us'), 'the whole squad');
+  const plain = combat.firingWeapons(state.units.u2, data), sherman = fit('u2', 'hmg_sherman_us');
+  assert.deepEqual(sherman.slice(0, plain.length), plain, 'the Sherman keeps its own weapons');
+  assert.deepEqual(sherman.slice(plain.length).map(w => [w.id, w.mount]), [['50cal_sherman_us', 'turret']]);
+  assert.deepEqual(fit('u3', 'm13_40_hull_mg_ak').filter(w => w.id === 'breda_38_hull_m13_40_ak').map(w => w.mount), ['fixed', 'fixed'], 'two hull guns');
+  const car = fit('u4', '20mm_panzerbuchse_armored_car_ger');
+  assert.deepEqual(car.map(w => [w.id, w.mount]), [['20mm_panzerbuchse_armored_car_ger', 'turret']], 'the 221: MG 34 → Panzerbüchse 41, same mount');
+  const pj = fit('u5', 'tank_buster_package_panzerjager_ak').map(w => w.id);
+  assert.equal(pj.filter(w => w === 'panzerschreck_panzerjager_ak').length, 1);
+  assert.ok(!pj.includes('panzerbuchse39_at_rifle_ak'), 'two Panzerbüchse → one Panzerschreck; the other man takes his rifle');
+  assert.equal(pj.length, 4);
 });

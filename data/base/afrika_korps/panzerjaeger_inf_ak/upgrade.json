@@ -1,0 +1,21 @@
+{
+ "infantry": {
+  "tank_buster_package_panzerjager_ak": {
+   "coh3_ref": "upgrade/afrika_korps/infantry/tank_buster_package_panzerjager_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 90
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "replace_weapon",
+     "from": "panzerbuchse39_at_rifle_ak",
+     "to": "panzerschreck_panzerjager_ak",
+     "members": 1
+    }
+   ]
+  }
+ }
+}

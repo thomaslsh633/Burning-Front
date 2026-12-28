@@ -1,0 +1,20 @@
+{
+ "vehicle": {
+  "20mm_panzerbuchse_armored_car_ger": {
+   "coh3_ref": "upgrade/german/vehicle/20mm_panzerbuchse_armored_car_ger",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "replace_weapon",
+     "from": "mg34_armored_car_ger",
+     "to": "20mm_panzerbuchse_armored_car_ger"
+    }
+   ]
+  }
+ }
+}

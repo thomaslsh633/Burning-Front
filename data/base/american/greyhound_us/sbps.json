@@ -28,8 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "hmg_greyhound_us",
      "greyhound_side_skirt_us"
     ]

@@ -83,9 +83,11 @@ and more 3D model work; the phone alpha check needs a real phone. The whole rema
 Full status (changes since D2-7, decisions pending, items to revise): `docs/reviews/status-2026-11-26.md`.
 
 
-- **Weapon upgrades on the same blueprint** (221 Panzerbüchse 41 and radio antenna, Demo Sappers, Panzer III / StuG gun
-  swap, and every CoH3 squad upgrade kit): no upgrade system yet; CoH3 upgrade effects are in state trees (only weapon kits
-  are readable, `docs/data-labels.md`).
+- **Squad upgrades** (2026-12-28, `docs/upgrades-plan.md`): CoH3 upgrade effects are in state trees (only weapon kits are
+  readable, `docs/data-labels.md`), so the rest are written by hand in `data/rules/upgrades.json` (effect types:
+  `data/schema/upgrade.schema.json`). Weapons: `combat` firingWeapons; stats: `status` unitMods (veterancy and upgrades);
+  men: `combat` addUpgrade; XP grant: `status` upgradeXp; heal: `lifecycle` healAmount. Pending: the 221 radio, Wehrmacht
+  and 4×4 side skirts and the 4×4 Scout Commander (no published number), Demo Sappers, packages with abilities not imported.
 - **Abilities** (`logic/skills`, 2026-11-28): weapon abilities built (125); many need CoH3 research, so they wait for the research system (`?unlock=all` to test).
 - **Research** (2026-11-28): built (`data/rules/research.json`, regenerate with `node tools/coh3/research.js` after `npm run build:data`).
 - **Doctrines** (2026-11-28): built (`data/rules/doctrines.json`, regenerate with `node tools/coh3/doctrines.js` after `tools/coh3/production.js`). Production buildings are rebuilt by engineers (2026-11-28).
@@ -117,7 +119,7 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   25-pdr howitzer pits, goon gun pit and Hardpoint fire since 2026-12-27 (`docs/silent-structures-plan.md`; the
   25-pdr barrage is a designer override of 8 CoH3 shells; `tests/data/firing.test.js` covers structures).
 - **Korean text:** 1409 of 1528 text keys in use have no Korean text (English: 782 missing after `node tools/i18n/seed.js`).
-- **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades.
+- **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades (global: a later plan).
 - **Barrages / blind fire / counter-battery:** built (blind fire and counter-battery 2026-12-11, delayed barrages
   2026-12-18, SPEC §5; the AI discounts a delayed barrage at a target that can walk away, `ai.json` `attack.delayed_factor`).
   Forward-observer calls are not built.

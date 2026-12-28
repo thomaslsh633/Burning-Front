@@ -1,0 +1,378 @@
+{
+  "about": "Effects of CoH3 squad upgrades that the published CoH3 data leaves in state trees (docs/upgrades-plan.md, SPEC §7 Upgrades). Written by hand from coh3stats' description and the upgrade's own UI text arguments; `source` quotes it, `note` says what is read into it or left out. The importer takes cost, limit, requirements and build time from CoH3 and the effects from here (CoH3 units: sight / detection in metres, heal per second). Not here, so still pending: upgrades that are conversions (data/rules/conversions.json coh3_upgrade), the pintle guns the base loadout already has (mg34_panzer_ak, mg42_tiger_ger, mg42_king_tiger_ger: CoH3 hardpoint slot 0), upgrades with no published number (side_skirts_mechanized_ger, truck_4x4_side_skirts_us, radio_armored_car_ger, command_truck_4x4_us), packages and barrages whose abilities are not imported (utility_scout_us, semovente_improved_barrages_ak), and the Torch hero picks, camouflage and Marking Fire.",
+  "upgrades": {
+    "hmg_sherman_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "50cal_sherman_us",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: M2HB .50cal Heavy Machine Gun — Upgrades the unit with a pintle-mounted heavy machine gun."
+    },
+    "hmg_sherman_easy8_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "50cal_sherman_us",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: M2HB .50cal Heavy Machine Gun — Upgrades the unit with a pintle-mounted heavy machine gun."
+    },
+    "hmg_sherman_uk": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "50cal_sherman_us",
+          "mount": "turret"
+        }
+      ],
+      "source": "CoH3 upgrade hmg_sherman_uk (coh3stats has no entry): the Sherman pintle .50 cal, as hmg_sherman_us"
+    },
+    "hmg_greyhound_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "50cal_greyhound_us",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: M2HB .50cal Heavy Machine Gun — Upgrades the unit with a pintle-mounted heavy machine gun."
+    },
+    "hmg_hellcat_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "50cal_hellcat_us",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: M2HB .50cal Heavy Machine Gun — Upgrades the unit with a pintle-mounted heavy machine gun."
+    },
+    "30cal_weasal_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "30cal_weasal_us",
+          "mount": "fixed"
+        }
+      ],
+      "source": "coh3stats: Pintle-Mounted .30cal Machine Gun — Upgrades the M29 with a fixed .30cal machine gun."
+    },
+    "mg42_panzer_ger": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mg42_panzer_iv_ger",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: MG 42 Machine Gun — Upgrades the unit with a pintle-mounted machine gun."
+    },
+    "mg42_stug_ak": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mg42_stug_iii_ger",
+          "mount": "fixed"
+        }
+      ],
+      "source": "coh3stats: MG 42 Machine Gun — Upgrades the unit with a fixed machine gun.",
+      "note": "Afrikakorps StuG: CoH3 has no own weapon for it; the Wehrmacht StuG MG 42"
+    },
+    "mg42_stug_ger": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mg42_stug_iii_ger",
+          "mount": "fixed"
+        }
+      ],
+      "source": "coh3stats: MG 42 Machine Gun — Upgrades the unit with a fixed machine gun."
+    },
+    "mg42_tiger_ak": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mg34_tiger_ger",
+          "mount": "turret"
+        }
+      ],
+      "source": "coh3stats: MG 34 Machine Gun — Upgrades the unit with a pintle-mounted machine gun."
+    },
+    "m13_40_hull_mg_ak": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "breda_38_hull_m13_40_ak",
+          "members": 2,
+          "mount": "fixed"
+        }
+      ],
+      "source": "coh3stats: Hull Mounted Breda 38 Machine Guns — dual front mounted machine guns; the front of the vehicle must face the enemy to fire."
+    },
+    "20mm_panzerbuchse_armored_car_ger": {
+      "effects": [
+        {
+          "type": "replace_weapon",
+          "from": "mg34_armored_car_ger",
+          "to": "20mm_panzerbuchse_armored_car_ger"
+        }
+      ],
+      "source": "coh3stats: Panzerbüchse 41 Anti-tank Gun — Replaces the machine gun with a fixed anti-vehicle cannon."
+    },
+    "weapon_75mm_churchill_uk": {
+      "effects": [
+        {
+          "type": "replace_weapon",
+          "from": "40mm_churchill_uk",
+          "to": "75mm_churchill_uk"
+        }
+      ],
+      "source": "coh3stats: NA 75mm Main Gun Conversion — Replaces the main gun with an NA 75mm main gun.",
+      "note": "Our Churchill imports 40mm_churchill_uk as its main gun (CoH3 hardpoint slot 0)"
+    },
+    "royal_engineers_vehicle_retrofits_humber_uk": {
+      "effects": [
+        {
+          "type": "replace_weapon",
+          "from": "besa_hmg_humber_uk",
+          "to": "37mm_humber_uk"
+        },
+        {
+          "type": "stat",
+          "stat": "hp",
+          "add": 80
+        }
+      ],
+      "source": "coh3stats: 37mm Gun — Replaces the main gun with a 37mm upgrade and grants +80 max health (UI argument 80)."
+    },
+    "flamethrower_l640_ak": {
+      "effects": [
+        {
+          "type": "replace_weapon",
+          "from": "20mm_l6_40_ak",
+          "to": "flamethrower_l6_40_ak"
+        }
+      ],
+      "source": "coh3stats: L6 Lanciafiamme Conversion — Replaces the autocannon with a flamethrower."
+    },
+    "tank_buster_package_panzerjager_ak": {
+      "effects": [
+        {
+          "type": "replace_weapon",
+          "from": "panzerbuchse39_at_rifle_ak",
+          "to": "panzerschreck_panzerjager_ak",
+          "members": 1
+        }
+      ],
+      "source": "coh3stats: Tank Buster Package — Replaces the squad's two Panzerbüchse anti-vehicle rifles with a single Panzerschreck.",
+      "note": "The tear gas ability swap is not modelled"
+    },
+    "thompson_assault_engineers_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "thompson_assault_engineers_us",
+          "members": 5
+        }
+      ],
+      "source": "coh3stats: Thompson Submachine Gun Package — Upgrades the entire squad with Thompson Submachine Guns."
+    },
+    "royal_engineers_assault_engineers_thompson_africa_uk": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "thompson_sappers_africa_uk",
+          "members": 2
+        }
+      ],
+      "source": "coh3stats: Thompson Submachine Gun Package — Upgrades the squad with 2 Thompson Submachine Guns."
+    },
+    "stg_44_stormtrooper_ger": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mp44_stormtrooper_ger",
+          "members": 4
+        }
+      ],
+      "source": "coh3stats: Ambush Package — Upgrades the entire squad with assault rifles and camouflage.",
+      "note": "Camouflage is not modelled (no stealth system)"
+    },
+    "elite_forces_skirmisher_g43_panzergrenadier_ak": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "kar98k_scoped_zf41_panzergrenadier_ak",
+          "members": 3
+        }
+      ],
+      "source": "coh3stats: Skirmisher Package — Equips the squad with 3 Kar98Ks with ZF-41 optics.",
+      "note": "XP from capturing is not modelled"
+    },
+    "bazooka_paratrooper_us": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "bazooka_paratroopers_us",
+          "members": 3
+        }
+      ],
+      "source": "coh3stats: M9 Bazooka Package — Upgrades the squad with 3 M9 Bazookas."
+    },
+    "greyhound_side_skirt_us": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "hp",
+          "add": 80
+        }
+      ],
+      "source": "coh3stats: Armored Skirts — increasing durability (UI argument 80).",
+      "note": "Read as +80 HP, like the Humber retrofit whose text gives +80 max health with the same argument"
+    },
+    "elite_forces_field_modifications_side_skirts_ak": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "hp",
+          "add": 80
+        }
+      ],
+      "source": "coh3stats: Side Skirts — increasing its survivability (UI arguments 80, 25).",
+      "note": "Read as +80 HP; the second argument (25) is not published and not modelled"
+    },
+    "spotting_scope_l6_40_ger": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "sight",
+          "add": 10
+        }
+      ],
+      "source": "coh3stats: Spotting Scopes — Upgrades the unit with a spotting scope (UI argument 10 m)."
+    },
+    "spotting_scopes_ger": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "sight",
+          "add": 10
+        }
+      ],
+      "source": "coh3stats: Spotting Scopes — Upgrades the unit with a spotting scope (UI argument 10 m)."
+    },
+    "communication_cables_kettenkrad_ger": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "capture_rate",
+          "mult": 1.33
+        }
+      ],
+      "source": "coh3stats: Communication Cables — Increases capture and decapture speed (UI arguments 33, 20, 12).",
+      "note": "Vision from captured points (20, 12) is not modelled"
+    },
+    "elite_forces_long_war_veterans_squad_upgrade_ak": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "xp_gain",
+          "mult": 1.25
+        },
+        {
+          "type": "add_xp",
+          "light": 1300,
+          "medium": 1800,
+          "heavy": 3500
+        }
+      ],
+      "source": "coh3stats: Long War Veterans — +25% Experience Gain, plus +1300 experience for light, +1800 for medium, +3500 for heavy vehicles."
+    },
+    "special_services_commando_firepower_bolster_uk": {
+      "effects": [
+        {
+          "type": "add_members",
+          "num": 2
+        }
+      ],
+      "source": "coh3stats: Firepower Bolster — Permanently increases the squad size by 2.",
+      "note": "The two men join at once at full HP"
+    },
+    "special_services_sniper_spotter_bolster_uk": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "sight",
+          "add": 7.5
+        },
+        {
+          "type": "stat",
+          "stat": "detection",
+          "add": 7.5
+        }
+      ],
+      "source": "coh3stats: Advanced Spotting Gear — +7.5 vision and detection range.",
+      "note": "Auto-penetration and the forward observer barrage changes are not modelled"
+    },
+    "elite_forces_medical_supplements_squad_upgrade_ak": {
+      "effects": [
+        {
+          "type": "heal",
+          "per_second": 3.2
+        }
+      ],
+      "source": "coh3stats: Medical Supplements — Enables the squad to slowly heal when out of combat (UI argument 3.2 HP/s)."
+    },
+    "m13_40_he_rounds_ak": {
+      "effects": [
+        {
+          "type": "stat",
+          "stat": "weapon_penetration",
+          "mult": 1.2
+        }
+      ],
+      "source": "coh3stats: Advanced Munitions — Increases the unit's weapon penetration by 20%.",
+      "note": "The HE ammunition switch is not modelled"
+    },
+    "utility_kit_stuart_uk": {
+      "effects": [
+        {
+          "type": "add_ability",
+          "ability": "smoke_stuart_uk"
+        },
+        {
+          "type": "heal",
+          "per_second": 9.2,
+          "stationary": true
+        }
+      ],
+      "source": "coh3stats: Survival Package — Unlocks Smoke Canisters. Automatically repairs when stationary and out of combat (UI argument 9.2 HP/s)."
+    },
+    "mortar_package_canadian_heavy_infantry_africa_uk": {
+      "effects": [
+        {
+          "type": "add_ability",
+          "ability": "hand_mortar_he_canadian_uk"
+        }
+      ],
+      "source": "coh3stats: 2-inch Mortar Package — Unlocks the 2-Inch Mortar HE Barrage ability."
+    },
+    "vehicle_tulips_africa_uk": {
+      "effects": [
+        {
+          "type": "add_ability",
+          "ability": "polish_cavalry_tulip_rocket_strike_humber_africa_uk"
+        },
+        {
+          "type": "add_ability",
+          "ability": "polish_cavalry_tulip_rocket_strike_stuart_africa_uk"
+        }
+      ],
+      "source": "coh3stats: Tulip Rocket Launcher — Unlocks the ability to fire a powerful rocket."
+    }
+  }
+}

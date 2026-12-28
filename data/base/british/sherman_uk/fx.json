@@ -19,5 +19,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "hmg_sherman_uk": {
+   "name": "upgrade.hmg_sherman_uk.name",
+   "icon": "hmg_sherman_uk"
+  }
  }
 }

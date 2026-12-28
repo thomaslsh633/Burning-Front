@@ -6,12 +6,6 @@
     "fire": "smg"
    }
   },
-  "bazooka_paratroopers_us": {
-   "name": "weapon.bazooka_paratroopers_us.name",
-   "sound": {
-    "fire": "bazooka"
-   }
-  },
   "m1919a6_riflemen_us": {
    "name": "weapon.m1919a6_riflemen_us.name",
    "sound": {

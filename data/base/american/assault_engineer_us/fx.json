@@ -5,6 +5,12 @@
    "sound": {
     "fire": "smg"
    }
+  },
+  "thompson_assault_engineers_us": {
+   "name": "weapon.thompson_assault_engineers_us.name",
+   "sound": {
+    "fire": "smg"
+   }
   }
  },
  "ebps": {
@@ -26,6 +32,12 @@
     "tab": "infantry",
     "order": 0
    }
+  }
+ },
+ "upgrade": {
+  "thompson_assault_engineers_us": {
+   "name": "upgrade.thompson_assault_engineers_us.name",
+   "icon": "thompson_assault_engineers_us"
   }
  }
 }

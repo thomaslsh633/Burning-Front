@@ -29,12 +29,8 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "stummel_halftrack_ger",
-     "medical_halftrack_ger",
-     "spotting_scopes_ger",
-     "flame_halftrack_ger"
+    "list": [
+     "spotting_scopes_ger"
     ]
    },
    "abilities": [

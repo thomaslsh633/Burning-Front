@@ -28,11 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "20mm_halftrack_250_ak",
-     "81mm_mortar_halftrack_250_ak",
-     "vampire_halftrack_250_ak",
+    "list": [
      "elite_forces_long_war_veterans_squad_upgrade_ak"
     ]
    },

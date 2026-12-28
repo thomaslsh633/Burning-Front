@@ -1,0 +1,40 @@
+{
+  "about": "data/rules/upgrades.json: effects of CoH3 squad upgrades whose effect lives in CoH3 state trees, not in the published data (written by hand from coh3stats and the upgrade's own UI text arguments). The importer (tools/import-coh3) takes cost, limit, requirements and build time from CoH3 and the effects from here. Values in CoH3 units: stat sight / detection `add` in metres, heal `per_second` in HP per second; the importer converts them with data/balance/scale.json.",
+  "type": "object",
+  "properties": {
+    "about": { "type": "string" },
+    "upgrades": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "effects": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "anyOf": [
+                { "$ref": "upgrade.schema.json#/$defs/effect" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": { "const": "heal" },
+                    "per_second": { "type": "number", "exclusiveMinimum": 0 },
+                    "stationary": { "type": "boolean" }
+                  },
+                  "additionalProperties": false,
+                  "required": ["type", "per_second"]
+                }
+              ]
+            }
+          },
+          "source": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false,
+        "required": ["effects", "source"]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["upgrades"]
+}

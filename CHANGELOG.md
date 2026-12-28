@@ -3,6 +3,22 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Upgrades beyond weapon kits (2026-12-28)
+- 34 more CoH3 squad upgrades can be bought (85 in all, from 51). Their effects are written from coh3stats in
+  `data/rules/upgrades.json`, since CoH3's published data leaves them out.
+- Mounted guns: Shermans, the Greyhound, the Hellcat, Panzer IVs, StuGs, the Tiger, the Weasel and the M13/40 get their
+  pintle or hull machine guns as one more weapon.
+- Swaps: the 221 trades its MG 34 for the Panzerbüchse 41, the Churchill its 40 mm for a 75 mm, the Humber its BESA for
+  a 37 mm, the L6/40 its 20 mm for a flamethrower; Panzerjäger trade two Panzerbüchse for one Panzerschreck.
+- Whole-squad kits: Thompsons for assault engineers and sappers, StG 44s for Stormtroopers, scoped rifles for
+  Panzergrenadiers, three bazookas for paratroopers.
+- Stats: side skirts (+80 HP), spotting scopes (+10 m sight), communication cables (faster capture), Long War Veterans
+  (more XP), Commando bolster (+2 men), Medical Supplements (heals out of combat), the Stuart survival package (repairs
+  when it stays put), Tulip rockets and the Canadian hand mortar.
+- The Panzer III and StuG gun swaps and the US halftrack exchangeable parts are conversions at CoH3's cost.
+- In the menu, weapon upgrades stay under Weapons; the rest are under a new Upgrades row (⚙). Before you buy, the
+  detail says what the upgrade does (e.g. "+80 HP", "MG 34 → Panzerbüchse 41", "gives 3 men M9 Bazooka").
+
 ## rewrite — Map presentation: cover bands, cover shields, movement by weight (2026-12-28)
 - While a squad or crew is selected, the walls, hedges and sandbag rows around it show their cover on the ground: green
   for heavy, yellow for light. Fences and wire give none and show none.

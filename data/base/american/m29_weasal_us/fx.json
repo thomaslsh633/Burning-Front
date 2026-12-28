@@ -1,4 +1,12 @@
 {
+ "weapon": {
+  "30cal_weasal_us": {
+   "name": "weapon.30cal_weasal_us.name",
+   "sound": {
+    "fire": "hmg"
+   }
+  }
+ },
  "ebps": {
   "m29_weasal_us": {
    "name": "entity.m29_weasal_us.name",
@@ -18,6 +26,12 @@
     "tab": "vehicles",
     "order": 0
    }
+  }
+ },
+ "upgrade": {
+  "30cal_weasal_us": {
+   "name": "upgrade.30cal_weasal_us.name",
+   "icon": "30cal_weasal_us"
   }
  }
 }

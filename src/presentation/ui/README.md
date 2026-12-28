@@ -17,9 +17,9 @@
   card hides budget, ammo, cooldowns), building card (name, research under way), top-bar sheets (income sources, upkeep,
   net; points and tickets).
 - `trayModel`, `itemName` (tray.js) — D3-3c done: one tile tray as in legacy v214 in two levels: direct orders and
-  abilities in the primary tray, categories (weapons, build, rotate, emplace, production, research) behind a button with a
+  abilities in the primary tray, categories (weapons, upgrades, build, rotate, emplace, production, research) behind a button with a
   back tile; groups with a coloured bottom edge, cost badge, cooldown / turns line, lock or dim when refused; two-tap
-  (rotation tiles one tap). Glyph icons until the SVG set (D7).
+  (rotation tiles one tap). Glyph icons until the SVG set (D7). An upgrade's detail has one line per effect (2026-12-28).
 - `previewModel` (preview.js), `curtainModel` (curtain.js), `resultModel` (result.js), `mountMenu` (menu.js),
   `DEFAULT_SETTINGS` / `withDefaults` / `mountSettings` (settings.js) — D3-3e to D3-5
 - `setupRows` (menu.js): the skirmish setup's rule rows from `data/balance` (starting resources, tickets, round limit, fog,

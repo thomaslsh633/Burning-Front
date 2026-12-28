@@ -33,8 +33,7 @@
    "source": "built",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "elite_forces_medical_supplements_squad_upgrade_ak"
     ]
    },

@@ -6,6 +6,12 @@
     "fire": "rifle"
    }
   },
+  "kar98k_scoped_zf41_panzergrenadier_ak": {
+   "name": "weapon.kar98k_scoped_zf41_panzergrenadier_ak.name",
+   "sound": {
+    "fire": "rifle"
+   }
+  },
   "anti_tank_grenade_panzergrenadier_ak": {
    "name": "weapon.anti_tank_grenade_panzergrenadier_ak.name",
    "sound": {
@@ -50,6 +56,10 @@
   "lmg_panzergrenadier_ak": {
    "name": "upgrade.lmg_panzergrenadier_ak.name",
    "icon": "lmg_panzergrenadier_ak"
+  },
+  "elite_forces_skirmisher_g43_panzergrenadier_ak": {
+   "name": "upgrade.elite_forces_skirmisher_g43_panzergrenadier_ak.name",
+   "icon": "elite_forces_skirmisher_g43_panzergrenadier_ak"
   }
  }
 }

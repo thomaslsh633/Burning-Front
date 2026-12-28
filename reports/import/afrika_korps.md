@@ -19,7 +19,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | assault_panzergrenadier_ak | entity · infantry | — |
 | assault_panzergrenadier_ak | squad · infantry | role "anti_infantry" guessed from main weapon class smg |
 | assault_panzergrenadier_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | carcano_carbine_bersaglieri_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | bersaglieri_ak | entity · infantry | — |
 | bersaglieri_ak | squad · infantry | role "anti_infantry" guessed from main weapon class rifle |
@@ -56,15 +56,17 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | panzergrenadier_ak | squad · infantry | role "anti_infantry" guessed from main weapon class rifle |
 | panzergrenadier_ak | veterancy | — |
 | lmg_panzergrenadier_ak | upgrade | — |
-| elite_forces_skirmisher_g43_panzergrenadier_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_skirmisher_g43_panzergrenadier_ak | upgrade | effects from data/rules/upgrades.json |
+| kar98k_scoped_zf41_panzergrenadier_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | kar98k_panzerjaeger_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | panzerjaeger_inf_ak | entity · infantry | — |
 | panzerbuchse39_at_rifle_ak | weapon · infantry_anti_tank_weapon | vs_target destructible_object dropped (not in vocab); vs_target tank_trap dropped (not in vocab) |
 | panzerjaeger_inf_ak | squad · infantry | role "anti_tank" guessed from CoH3 squad type; loadout weapons from coh3stats: panzerbuchse39_at_rifle_ak ×2 |
 | panzerjaeger_inf_ak | veterancy | — |
-| tank_buster_package_panzerjager_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| tank_buster_package_panzerjager_ak | upgrade | effects from data/rules/upgrades.json |
+| panzerschreck_panzerjager_ak | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | kar98k_panzerpioneer_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | panzerpioneer_support_ak | entity · infantry | — |
 | panzerpioneer_ak | entity · infantry | — |
@@ -75,61 +77,61 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | flamethrower_panzerpioneer_ak | weapon · flame_throwers | vs_target folliage dropped (not in vocab); vs_target destructible_object dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module scatter (not allowed for flame_throwers) |
 | grb39_grenade_launcher_panzerpioneer_ak | upgrade | — |
 | grb_39_grenade_launcher_he_ak | weapon · grenade | dropped module moving (not allowed for grenade) |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | pak_38_50mm_at_gun_ak | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_pak_38_ak | entity · team_weapons | — |
 | mp40_crew_ak | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | crew_pak_38_ak | entity · infantry | — |
 | at_gun_50mm_pak_38_ak | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_50mm_pak_38_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 88mm_at_gun_ak | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_at_gun_88mm_flak_36_mobile_ak | entity · team_weapons | — |
 | crew_at_gun_88mm_mobile_ak | entity · infantry | — |
 | at_gun_88mm_mobile_ak | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_88mm_mobile_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | mg34_hmg_ak | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | w_mg34_hmg_ak | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_mg34_ak | entity · infantry | — |
 | hmg_mg34_ak | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_mg34_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 105mm_howitzer_cannone_auto_ak | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_howitzer_cannone_da_105_ak | entity · team_weapons | — |
 | carcano_bersaglieri_ak | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | crew_bersaglieri_ak | entity · infantry | — |
 | howitzer_cannone_da_105_ak | squad · team_weapons | role "indirect" guessed from main weapon class artillery_medium |
 | howitzer_cannone_da_105_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_leig_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_howitzer_75mm_leig_ak | entity · team_weapons | — |
 | crew_leig_base_ak | entity · infantry | — |
 | leig_75mm_ak | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | leig_75mm_ak | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 81mm_mortar_ger | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | w_81mm_mortar_ak | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_mortar_ak | entity · infantry | — |
 | mortar_team_ak | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_team_ak | veterancy | veterancy record not found: custom_property_container/veterancy/german/team_weapon/mortar_81mm_ger/mortar_81mm_veterancy_3_ger |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 20mm_8_rad_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | mg34_coaxial_8_rad_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | tank_smoke_ak | weapon · smoke | dropped module moving (not allowed for smoke) |
 | armored_car_8_rad_ak | entity · vehicles | — |
 | armored_car_8_rad_ak | squad · vehicles | role "anti_light_vehicle" guessed from main weapon class cannon_burst; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | armored_car_8_rad_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | mg34_armored_car_8_rad_command_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | armored_car_8_rad_command_ak | entity · vehicles | — |
 | armored_car_8_rad_command_ak | squad · vehicles | role "suppression" guessed from main weapon class hmg; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | armored_car_8_rad_command_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | armored_tractor_254_ak | entity · vehicles | — |
 | armored_tractor_254_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | armored_tractor_254_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 88mm_elefant_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | mg34_hull_panzer_iii_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | 25mm_tank_mortar_smoke_ak | weapon · smoke | dropped module moving (not allowed for smoke) |
@@ -137,88 +139,85 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | elefant_tank_destroyer_ak | entity · vehicles | — |
 | elefant_tank_destroyer_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | elefant_tank_destroyer_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 20mm_250_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | mg34_coaxial_250_222_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | halftrack_250_20mm_ak | entity · vehicles | — |
 | halftrack_250_20mm_ak | squad · vehicles | role "anti_light_vehicle" guessed from main weapon class cannon_burst; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_20mm_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | mg34_halftrack_250_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | halftrack_250_ak | entity · vehicles | — |
 | halftrack_250_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_ak | veterancy | — |
-| 20mm_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 81mm_mortar_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| vampire_halftrack_250_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 81mm_mortar_halftrack_ak | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | halftrack_250_mortar_ak | entity · vehicles | — |
 | halftrack_250_mortar_ak | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_mortar_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | halftrack_250_vampire_ak | entity · vehicles | — |
 | halftrack_250_vampire_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_250_vampire_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 150mm_dummy_stuka_ak | weapon | CoH3 placeholder weapon; skipped |
 | halftrack_251_stuka_ak | entity · vehicles | — |
 | halftrack_251_stuka_ak | squad · vehicles | role "anti_infantry" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_251_stuka_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 20mm_halftrack_flak_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | halftrack_7_flak_ak | entity · vehicles | — |
 | halftrack_7_flak_ak | squad · vehicles | role "anti_light_vehicle" guessed from main weapon class cannon_burst; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_7_flak_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | crane_recovery_vehicle_ger | weapon | weapon not found |
 | recovery_halftrack_ak | entity · vehicles | — |
 | halftrack_recovery_ak | squad · vehicles | role "logistics" guessed from main weapon class none; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_recovery_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | truck_2_5_towed_88_ak | entity · vehicles | — |
 | halftrack_towed_88mm_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_towed_88mm_ak | veterancy | — |
 | medical_truck_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | mg34_kradschutzen_motorcycle_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | kradschutzen_motorcycle_ak | entity · vehicles | — |
 | kradschutzen_motorcycle_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | kradschutzen_motorcycle_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 20mm_l6_40_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | 8mm_coaxial_l6_40_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | 25mm_tank_mortar_smoke_ger | weapon · smoke | dropped module moving (not allowed for smoke) |
 | l6_40_ak | entity · vehicles | — |
 | l6_40_ak | squad · vehicles | role "anti_light_vehicle" guessed from main weapon class cannon_burst; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | l6_40_ak | veterancy | — |
-| spotting_scope_l6_40_ger | upgrade | effect not in CoH3 data (state tree): write by hand |
-| flamethrower_l640_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| spotting_scope_l6_40_ger | upgrade | effects from data/rules/upgrades.json |
+| flamethrower_l640_ak | upgrade | effects from data/rules/upgrades.json |
 | flamethrower_l6_40_ak | weapon · flame_throwers | vs_target folliage dropped (not in vocab); vs_target destructible_object dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module scatter (not allowed for flame_throwers) |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | l6_40_flame_ak | entity · vehicles | — |
 | l6_40_flame_ak | squad · vehicles | role "anti_infantry" guessed from main weapon class flame; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | l6_40_flame_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 47mm_cannone_da_47_32_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | breda_38_coaxial_m13_40_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | m13_40_ak | entity · vehicles | — |
 | m13_40_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | m13_40_ak | veterancy | — |
-| m13_40_hull_mg_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| m13_40_he_rounds_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| m13_40_hull_mg_ak | upgrade | effects from data/rules/upgrades.json |
 | breda_38_hull_m13_40_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
+| m13_40_he_rounds_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | mg34_coaxial_panzer_iii_ak | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | m13_40_command_ak | entity · vehicles | — |
 | m13_40_command_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | m13_40_command_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_marder_iii_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | marder_iii_ak | entity · vehicles | — |
 | marder_iii_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | marder_iii_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_p26_40_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | p26_40_ak | entity · vehicles | — |
 | p26_40_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -228,90 +227,90 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | panzer_iii_37mm_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iii_37mm_ak | veterancy | — |
 | mg34_panzer_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 50mm_long_barrel_panzer_iii_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | panzer_iii_50mm_long_ak | entity · vehicles | — |
 | panzer_iii_50mm_long_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iii_50mm_long_ak | veterancy | — |
 | mg34_panzer_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_field_modifications_side_skirts_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_panzer_iii_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | panzer_iii_75mm_ak | entity · vehicles | — |
 | panzer_iii_75mm_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iii_75mm_ak | veterancy | — |
 | mg34_panzer_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_field_modifications_side_skirts_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | flamethrower_panzer_iii_ak | weapon · flame_throwers | vs_target folliage dropped (not in vocab); vs_target destructible_object dropped (not in vocab); vs_target mine dropped (not in vocab); dropped module scatter (not allowed for flame_throwers) |
 | panzer_iii_flame_ak | entity · vehicles | — |
 | panzer_iii_flame_ak | squad · vehicles | role "anti_infantry" guessed from main weapon class flame; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iii_flame_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_panzer_iv_ger | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | mg34_coaxial_panzer_iv_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | mg34_hull_panzer_iv_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | panzer_iv_ak | entity · vehicles | — |
 | panzer_iv_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iv_ak | veterancy | — |
-| mg42_panzer_ger | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_panzer_ger | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_field_modifications_side_skirts_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_panzer_iv_ap_ger | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | dummy_tank_commander_weapon | weapon | weapon not found |
 | panzer_iv_command_stubby_ak | entity · vehicles | — |
 | panzer_iv_command_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | panzer_iv_command_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_semovente_at_ger | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | grenade_vehicle_crew_ger | weapon · grenade | dropped module moving (not allowed for grenade) |
 | semovente_75_18_ak | entity · vehicles | — |
 | semovente_75_18_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | semovente_75_18_ak | veterancy | — |
 | semovente_improved_barrages_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_stug_iii_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | stug_iii_ak | entity · vehicles | — |
 | stug_iii_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stug_iii_ak | veterancy | — |
-| mg42_stug_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_stug_ak | upgrade | effects from data/rules/upgrades.json |
+| mg42_stug_iii_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
+| elite_forces_field_modifications_side_skirts_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 75mm_stug_iii_short_ak | weapon · tank_gun | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | stug_iii_d_ak | entity · vehicles | — |
 | stug_iii_d_ak | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stug_iii_d_ak | veterancy | — |
-| mg42_stug_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_field_modifications_side_skirts_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_stug_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_field_modifications_side_skirts_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | 88mm_tiger_ak | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | mg34_coaxial_tiger_i_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | tiger_ace_ak | entity · vehicles | — |
 | tiger_ace_ak | squad · vehicles | role "anti_tank" guessed from main weapon class cannon_large; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | tiger_ace_ak | veterancy | — |
-| mg42_tiger_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_tiger_ak | upgrade | effects from data/rules/upgrades.json |
+| mg34_tiger_ger | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | tiger_ace_torch | squad · vehicles | role "anti_tank" guessed from main weapon class cannon_large; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | tiger_ace_torch | veterancy | — |
-| mg42_tiger_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| mg42_tiger_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_tiger_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
+| mg42_tiger_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | tiger_ak | entity · vehicles | — |
 | tiger_ak | squad · vehicles | role "anti_tank" guessed from main weapon class cannon_large; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | tiger_ak | veterancy | — |
-| mg42_tiger_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_tiger_ace_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mg42_tiger_ak | upgrade | effects from data/rules/upgrades.json |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | truck_2_5_ak | entity · vehicles | — |
 | truck_2_5_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | truck_2_5_ak | veterancy | — |
-| medical_truck_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | truck_2_5_medical_ak | entity · vehicles | — |
 | truck_2_5_medical_ak | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | truck_2_5_medical_ak | veterancy | — |
-| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_long_war_veterans_squad_upgrade_ak | upgrade | effects from data/rules/upgrades.json |
 | grenade_smoke_panzergrenadier_ak | ability | — |
 | grenade_assault_assault_grenadier_ak | weapon · grenade | vs_target mine dropped (not in vocab); dropped module moving (not allowed for grenade) |
 | assault_grenades_assault_grenadier_ak | ability | — |

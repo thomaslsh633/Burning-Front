@@ -28,11 +28,12 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "radio_armored_car_ger",
+    "list": [
      "20mm_panzerbuchse_armored_car_ger",
      "spotting_scopes_ger"
+    ],
+    "pending": [
+     "radio_armored_car_ger"
     ]
    },
    "abilities": [

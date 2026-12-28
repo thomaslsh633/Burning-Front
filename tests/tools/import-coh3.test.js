@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { importFaction } from '../../tools/import-coh3/import.js';
-import { hexHitChance, scatterAccuracy, directShare } from '../../tools/import-coh3/convert.js';
+import { hexHitChance, scatterAccuracy, directShare, effectInGameUnits } from '../../tools/import-coh3/convert.js';
 
 const { files, report } = importFaction('american', ['riflemen_us', 'sherman_us', 'at_gun_57mm_us', 'mortar_81mm_us', 'hmg_30cal_us', 'halftrack_75mm_us']);
 const find = (k, id) => Object.values(files[k]).map(c => c[id]).find(Boolean);
@@ -96,6 +96,20 @@ test('squad upgrades: imported ones in list, the rest pending', () => {
   const riflemen = find('sbps', 'riflemen_us'), hmg = find('sbps', 'hmg_30cal_us');
   assert.ok(riflemen.upgrades.list.includes('bar_rifleman_squad_us'));
   for (const u of riflemen.upgrades.list) assert.ok(find('upgrade', u), `${u} is imported`);
-  assert.deepEqual(hmg.upgrades.list, []);
-  assert.ok(hmg.upgrades.pending.includes('50cal_hmg_us'));
+  assert.ok(!hmg.upgrades.list.includes('50cal_hmg_us'));
+  assert.ok(!(hmg.upgrades.pending || []).includes('50cal_hmg_us'), 'M1919 → M2HB is a conversion (conversions.json coh3_upgrade)');
+  // effects written by hand (data/rules/upgrades.json) are imported; an upgrade with no published number stays pending
+  const ger = importFaction('german', ['armored_car_ger']).files, findGer = (k, id) => Object.values(ger[k]).map(c => c[id]).find(Boolean);
+  const car = findGer('sbps', 'armored_car_ger');
+  assert.ok(car.upgrades.list.includes('20mm_panzerbuchse_armored_car_ger'));
+  assert.ok(car.upgrades.pending.includes('radio_armored_car_ger'));
+  assert.ok(findGer('weapon', '20mm_panzerbuchse_armored_car_ger'), 'the swapped-in weapon is imported');
+  assert.deepEqual(findGer('upgrade', '20mm_panzerbuchse_armored_car_ger').effects, [{ type: 'replace_weapon', from: 'mg34_armored_car_ger', to: '20mm_panzerbuchse_armored_car_ger' }]);
+});
+
+test('hand-written upgrade effects in game units: sight metres → hexes, heal per second → HP per turn', () => {
+  const scale = { metres_per_hex: 7, seconds_per_turn: 10 };
+  assert.deepEqual(effectInGameUnits({ type: 'stat', stat: 'sight', add: 10 }, scale), { type: 'stat', stat: 'sight', add: 1.43 });
+  assert.deepEqual(effectInGameUnits({ type: 'stat', stat: 'hp', add: 80 }, scale), { type: 'stat', stat: 'hp', add: 80 });
+  assert.deepEqual(effectInGameUnits({ type: 'heal', per_second: 3.2, stationary: true }, scale), { type: 'heal', stationary: true, hp: 32 });
 });

@@ -28,9 +28,7 @@
    "source": "built",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "medical_truck_ak",
+    "list": [
      "elite_forces_long_war_veterans_squad_upgrade_ak"
     ]
    },

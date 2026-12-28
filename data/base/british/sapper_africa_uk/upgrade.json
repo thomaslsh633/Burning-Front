@@ -29,6 +29,21 @@
      "weapon": "sapper_piat_uk"
     }
    ]
+  },
+  "royal_engineers_assault_engineers_thompson_africa_uk": {
+   "coh3_ref": "upgrade/british_africa/infantry/royal_engineers_assault_engineers_thompson_africa_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "thompson_sappers_africa_uk",
+     "members": 2
+    }
+   ]
   }
  }
 }

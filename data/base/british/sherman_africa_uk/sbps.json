@@ -27,8 +27,7 @@
    "source": "restored",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "hmg_sherman_us"
     ]
    },

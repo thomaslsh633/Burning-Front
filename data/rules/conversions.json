@@ -1,19 +1,21 @@
 {
-  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (`doctrine` names the CoH3 battlegroup; none since 2026-12-11), research (e.g. the global Tank Depot upgrade). upgrade_only: the target is reached only by this conversion, never produced (2026-12-11, user: what enhances or transforms a unit is base, not a doctrine — Assault Engineers, Pathfinders, Artillery Observers, assault half-track, M2HB, Sturmpioneers, flame half-track, Vampire, Tiger Ace, LRDG 2-pounder). Riflemen → Rangers is gone: Rangers are produced only with the US Infantry doctrine (2026-12-11, user). global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II \u2192 III: 45 munitions as in the CoH3 data (2026-11-28). Weapon upgrades on the same blueprint (221 Panzerb\u00fcchse 41, 221 radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.",
+  "about": "Unit conversions (CoH3 field upgrades that change the squad blueprint): the unit pays `cost` and its action, out of combat, and becomes `to` in place (id, hex, facing, veterancy and HP share kept). unlock: base (default), doctrine (`doctrine` names the CoH3 battlegroup; none since 2026-12-11), research (e.g. the global Tank Depot upgrade). upgrade_only: the target is reached only by this conversion, never produced (2026-12-11, user: what enhances or transforms a unit is base, not a doctrine — Assault Engineers, Pathfinders, Artillery Observers, assault half-track, M2HB, Sturmpioneers, flame half-track, Vampire, Tiger Ace, LRDG 2-pounder). Riflemen → Rangers is gone: Rangers are produced only with the US Infantry doctrine (2026-12-11, user). global: CoH3 upgrades every unit of the type at once. Costs from the design list of 2026-11-26, except Crusader II → III: 45 munitions as in the CoH3 data (2026-11-28). coh3_upgrade: the CoH3 upgrade that makes the conversion (the importer leaves it out of the squad's pending upgrades). The Panzer III and StuG gun swaps are conversions between the squads CoH3 keeps for each gun, at the CoH3 upgrade's cost (2026-12-28, docs/upgrades-plan.md: Panzer III 37 mm → 50 mm L → 75 mm, StuG short ↔ long, free); the US half-track exchangeable parts turn one variant into another (12 rows). Weapon upgrades on the same blueprint (221 Panzerbüchse 41 and radio antenna, Demo Sappers) are upgrades (data/rules/upgrades.json).",
   "conversions": [
     {
       "from": "halftrack_ger",
       "to": "halftrack_stummel_ger",
       "cost": {
         "munition": 60
-      }
+      },
+      "coh3_upgrade": "stummel_halftrack_ger"
     },
     {
       "from": "halftrack_ger",
       "to": "halftrack_medical_ger",
       "cost": {
         "munition": 60
-      }
+      },
+      "coh3_upgrade": "medical_halftrack_ger"
     },
     {
       "from": "halftrack_ger",
@@ -21,7 +23,8 @@
       "cost": {
         "munition": 75
       },
-      "upgrade_only": true
+      "upgrade_only": true,
+      "coh3_upgrade": "flame_halftrack_ger"
     },
     {
       "from": "pioneer_ger",
@@ -36,27 +39,31 @@
       "to": "halftrack_quad_us",
       "cost": {
         "munition": 75
-      }
+      },
+      "coh3_upgrade": "hmg_quadmount_halftrack_us"
     },
     {
       "from": "halftrack_us",
       "to": "halftrack_75mm_us",
       "cost": {
         "munition": 75
-      }
+      },
+      "coh3_upgrade": "75mm_halftrack_us"
     },
     {
       "from": "halftrack_us",
       "to": "halftrack_medical_us",
       "cost": {
         "munition": 50
-      }
+      },
+      "coh3_upgrade": "medical_halftrack_us"
     },
     {
       "from": "halftrack_us",
       "to": "halftrack_assault_us",
       "cost": {},
-      "upgrade_only": true
+      "upgrade_only": true,
+      "coh3_upgrade": "assault_halftrack_us"
     },
     {
       "from": "hmg_30cal_us",
@@ -64,7 +71,8 @@
       "cost": {
         "munition": 60
       },
-      "upgrade_only": true
+      "upgrade_only": true,
+      "coh3_upgrade": "50cal_hmg_us"
     },
     {
       "from": "engineer_us",
@@ -103,54 +111,62 @@
       "to": "halftrack_250_20mm_ak",
       "cost": {
         "fuel": 15
-      }
+      },
+      "coh3_upgrade": "20mm_halftrack_250_ak"
     },
     {
       "from": "halftrack_250_ak",
       "to": "halftrack_250_mortar_ak",
       "cost": {
         "munition": 60
-      }
+      },
+      "coh3_upgrade": "81mm_mortar_halftrack_250_ak"
     },
     {
       "from": "halftrack_250_ak",
       "to": "halftrack_250_vampire_ak",
       "cost": {},
-      "upgrade_only": true
+      "upgrade_only": true,
+      "coh3_upgrade": "vampire_halftrack_250_ak"
     },
     {
       "from": "truck_2_5_ak",
       "to": "truck_2_5_medical_ak",
       "cost": {
         "munition": 50
-      }
+      },
+      "coh3_upgrade": "medical_truck_ak"
     },
     {
       "from": "tiger_ak",
       "to": "tiger_ace_ak",
       "cost": {},
-      "upgrade_only": true
+      "upgrade_only": true,
+      "coh3_upgrade": "elite_forces_tiger_ace_upgrade_ak"
     },
     {
       "from": "crusader_africa_uk",
       "to": "crusader_57mm_africa_uk",
       "cost": {
         "munition": 45
-      }
+      },
+      "coh3_upgrade": "weapon_57mm_crusader_africa_uk"
     },
     {
       "from": "cwt_15_truck_africa_uk",
       "to": "cwt_15_quad_mount_africa_uk",
       "cost": {
         "munition": 60
-      }
+      },
+      "coh3_upgrade": "weapon_flak_mount_cwt_truck_uk"
     },
     {
       "from": "cwt_15_truck_africa_uk",
       "to": "cwt_15_truck_medical_africa_uk",
       "cost": {
         "munition": 60
-      }
+      },
+      "coh3_upgrade": "medical_truck_uk"
     },
     {
       "from": "cwt_lrdg_truck_africa_uk_uk",
@@ -158,7 +174,131 @@
       "cost": {
         "munition": 30
       },
+      "upgrade_only": true,
+      "coh3_upgrade": "cwt_lrdg_2pdr_uk"
+    },
+    {
+      "from": "halftrack_quad_us",
+      "to": "halftrack_75mm_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "75mm_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_quad_us",
+      "to": "halftrack_medical_us",
+      "cost": {
+        "munition": 50
+      },
+      "coh3_upgrade": "medical_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_quad_us",
+      "to": "halftrack_assault_us",
+      "cost": {},
+      "coh3_upgrade": "assault_halftrack_exchangeable_parts_us",
       "upgrade_only": true
+    },
+    {
+      "from": "halftrack_75mm_us",
+      "to": "halftrack_quad_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "hmg_quadmount_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_75mm_us",
+      "to": "halftrack_medical_us",
+      "cost": {
+        "munition": 50
+      },
+      "coh3_upgrade": "medical_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_75mm_us",
+      "to": "halftrack_assault_us",
+      "cost": {},
+      "coh3_upgrade": "assault_halftrack_exchangeable_parts_us",
+      "upgrade_only": true
+    },
+    {
+      "from": "halftrack_medical_us",
+      "to": "halftrack_quad_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "hmg_quadmount_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_medical_us",
+      "to": "halftrack_75mm_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "75mm_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_medical_us",
+      "to": "halftrack_assault_us",
+      "cost": {},
+      "coh3_upgrade": "assault_halftrack_exchangeable_parts_us",
+      "upgrade_only": true
+    },
+    {
+      "from": "halftrack_assault_us",
+      "to": "halftrack_quad_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "hmg_quadmount_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_assault_us",
+      "to": "halftrack_75mm_us",
+      "cost": {
+        "munition": 75
+      },
+      "coh3_upgrade": "75mm_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "halftrack_assault_us",
+      "to": "halftrack_medical_us",
+      "cost": {
+        "munition": 50
+      },
+      "coh3_upgrade": "medical_halftrack_exchangeable_parts_us"
+    },
+    {
+      "from": "panzer_iii_37mm_ak",
+      "to": "panzer_iii_50mm_long_ak",
+      "cost": {
+        "munition": 60
+      },
+      "coh3_upgrade": "50mm_long_barrel_panzer_iii_ak"
+    },
+    {
+      "from": "panzer_iii_50mm_long_ak",
+      "to": "panzer_iii_75mm_ak",
+      "cost": {
+        "manpower": 125,
+        "fuel": 40
+      },
+      "global": true,
+      "coh3_upgrade": "75mm_panzer_iii_ak"
+    },
+    {
+      "from": "stug_iii_d_ak",
+      "to": "stug_iii_ak",
+      "cost": {},
+      "coh3_upgrade": "elite_forces_stug_long_barrel_ak"
+    },
+    {
+      "from": "stug_iii_ak",
+      "to": "stug_iii_d_ak",
+      "cost": {},
+      "coh3_upgrade": "elite_forces_stug_short_barrel_ak"
     }
   ]
 }

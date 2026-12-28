@@ -28,8 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "m13_40_hull_mg_ak",
      "m13_40_he_rounds_ak",
      "elite_forces_long_war_veterans_squad_upgrade_ak"

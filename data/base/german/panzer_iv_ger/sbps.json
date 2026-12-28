@@ -30,13 +30,14 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "mg42_panzer_ger",
+     "spotting_scopes_ger"
+    ],
+    "pending": [
      "camouflage_special_ops_ger",
      "side_skirts_mechanized_ger",
-     "hulldown_ger",
-     "spotting_scopes_ger"
+     "hulldown_ger"
     ]
    },
    "abilities": [

@@ -1,0 +1,25 @@
+{
+ "infantry": {
+  "thompson_assault_engineers_us": {
+   "coh3_ref": "upgrade/american/infantry/thompson_assault_engineers_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 75
+   },
+   "build_turns": 3,
+   "requires": {
+    "upgrades": [
+     "c_armoured_improved_assault_package_passive_us"
+    ]
+   },
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "thompson_assault_engineers_us",
+     "members": 5
+    }
+   ]
+  }
+ }
+}

@@ -29,10 +29,11 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "semovente_improved_barrages_ak",
+    "list": [
      "elite_forces_long_war_veterans_squad_upgrade_ak"
+    ],
+    "pending": [
+     "semovente_improved_barrages_ak"
     ]
    },
    "abilities": [

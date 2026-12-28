@@ -27,5 +27,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "mg42_panzer_ger": {
+   "name": "upgrade.mg42_panzer_ger.name",
+   "icon": "mg42_panzer_ger"
+  }
  }
 }

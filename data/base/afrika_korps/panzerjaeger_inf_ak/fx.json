@@ -33,5 +33,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "tank_buster_package_panzerjager_ak": {
+   "name": "upgrade.tank_buster_package_panzerjager_ak.name",
+   "icon": "tank_buster_package_panzerjager_ak"
+  }
  }
 }

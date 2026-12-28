@@ -1,5 +1,21 @@
 {
  "infantry": {
+  "bazooka_paratrooper_us": {
+   "coh3_ref": "upgrade/american/infantry/bazooka_paratrooper_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 100
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "bazooka_paratroopers_us",
+     "members": 3
+    }
+   ]
+  },
   "m1919a6_paratrooper_us": {
    "coh3_ref": "upgrade/american/infantry/m1919a6_paratrooper_us",
    "scope": "unit",

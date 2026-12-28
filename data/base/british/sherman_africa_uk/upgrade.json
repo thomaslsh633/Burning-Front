@@ -1,0 +1,20 @@
+{
+ "vehicle": {
+  "hmg_sherman_us": {
+   "coh3_ref": "upgrade/american/vehicle/hmg_sherman_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "50cal_sherman_us",
+     "mount": "turret"
+    }
+   ]
+  }
+ }
+}

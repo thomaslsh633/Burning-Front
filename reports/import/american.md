@@ -52,7 +52,8 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | utility_engineer_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | m1941_lmg_special_operations_us | upgrade | — |
 | m1941_lmg_devils_brigade_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
-| thompson_assault_engineers_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| thompson_assault_engineers_us | upgrade | effects from data/rules/upgrades.json |
+| thompson_assault_engineers_us | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | carbine_bazooka_team_us | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | bazooka_team_us | entity · infantry | — |
 | bazooka_bazooka_team_us | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
@@ -99,7 +100,8 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | paratrooper_us | entity · infantry | — |
 | paratrooper_us | squad · infantry | role "anti_infantry" guessed from main weapon class rifle |
 | paratrooper_us | veterancy | — |
-| bazooka_paratrooper_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| bazooka_paratrooper_us | upgrade | effects from data/rules/upgrades.json |
+| bazooka_paratroopers_us | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
 | m1919a6_paratrooper_us | upgrade | — |
 | pathfinder_leader_radio_us | entity · infantry | — |
 | pathfinder_us | entity · infantry | — |
@@ -111,7 +113,6 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | ranger_us | squad · infantry | role "anti_infantry" guessed from main weapon class smg |
 | ranger_us | veterancy | — |
 | bazooka_ranger_us | upgrade | — |
-| bazooka_paratroopers_us | weapon · infantry_anti_tank_weapon | deflection defaulted to 0 (CoH3: no deflection damage) |
 | m1919a6_ranger_us | upgrade | — |
 | m1919a6_riflemen_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | bar_ranger_us | upgrade | — |
@@ -140,7 +141,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | ssb_sniper_africa_uk | entity · infantry | — |
 | ssb_sniper_africa_us | squad · infantry | role "anti_tank" guessed from CoH3 squad type |
 | ssb_sniper_africa_us | veterancy | — |
-| special_services_sniper_spotter_bolster_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| special_services_sniper_spotter_bolster_uk | upgrade | effects from data/rules/upgrades.json |
 | garand_devils_brigade_us | weapon · rifle | dropped module scatter (not allowed for rifle) |
 | ssf_commandos_us | entity · infantry | — |
 | ssf_commandos_us | squad · infantry | role "anti_infantry" guessed from main weapon class rifle; loadout weapons from coh3stats: m1941_lmg_devils_brigade_us ×2 |
@@ -155,43 +156,42 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | crew_at_gun_heavy_us | entity · infantry | — |
 | at_gun_3in_m5_us | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_3in_m5_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 57mm_at_gun_us | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_at_gun_57mm_us | entity · team_weapons | — |
 | crew_at_gun_57mm_us | entity · infantry | — |
 | at_gun_57mm_paradrop_us | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_57mm_paradrop_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | at_gun_57mm_us | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_57mm_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | w_30cal_hmg_us | entity · weapons | dropped module move (not allowed for weapons); dropped module weapons (not allowed for weapons) |
 | crew_hmg_us | entity · infantry | — |
 | hmg_30cal_paradrop_us | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_30cal_paradrop_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 50cal_hmg_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | hmg_30cal_us | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_30cal_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 50cal_hmg_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 50cal_hmg_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | w_50cal_hmg_us | entity · weapons | dropped module weapons (not allowed for weapons) |
 | hmg_50cal_us | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_50cal_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 81mm_mortar_us | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | w_81mm_mortar_us | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_mortar_us | entity · infantry | — |
 | mortar_81mm_us | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 75mm_pack_howitzer_us | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_pack_howitzer_75mm_us | entity · team_weapons | — |
 | crew_howitzer_us | entity · infantry | — |
 | pack_howitzer_75mm_us | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | pack_howitzer_75mm_us | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | ambulance_us | entity · vehicles | — |
 | ambulance_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | ambulance_us | veterancy | — |
@@ -208,16 +208,14 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | greyhound_us | entity · vehicles | — |
 | greyhound_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | greyhound_us | veterancy | — |
-| hmg_greyhound_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| greyhound_side_skirt_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_greyhound_us | upgrade | effects from data/rules/upgrades.json |
+| 50cal_greyhound_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
+| greyhound_side_skirt_us | upgrade | effects from data/rules/upgrades.json |
 | 75mm_halftrack_75mm_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | halftrack_75mm_us | entity · vehicles | — |
 | halftrack_75mm_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_75mm_us | veterancy | — |
-| hmg_quadmount_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| medical_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 75mm_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| assault_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 50cal_halftrack_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | halftrack_assault_us | entity · vehicles | — |
 | halftrack_assault_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -225,41 +223,30 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | hmg_quadmount_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | medical_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 75mm_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| hmg_quadmount_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| medical_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | assault_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | halftrack_medical_us | entity · vehicles | — |
 | halftrack_medical_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_medical_us | veterancy | — |
-| hmg_quadmount_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | medical_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| assault_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 50cal_quadmount_halftrack_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | halftrack_quad_us | entity · vehicles | — |
 | halftrack_quad_us | squad · vehicles | role "suppression" guessed from main weapon class hmg; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_quad_us | veterancy | — |
 | hmg_quadmount_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| medical_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| assault_halftrack_exchangeable_parts_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | halftrack_us | entity · vehicles | — |
 | halftrack_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | halftrack_us | veterancy | — |
-| hmg_quadmount_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| medical_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| 75mm_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| assault_halftrack_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 76mm_hellcat_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | hellcat_us | entity · vehicles | — |
 | hellcat_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | hellcat_us | veterancy | — |
-| hmg_hellcat_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_hellcat_us | upgrade | effects from data/rules/upgrades.json |
+| 50cal_hellcat_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | m29_weasal_us | entity · vehicles | — |
 | m29_weasal_us | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | m29_weasal_us | veterancy | — |
-| 30cal_weasal_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| 30cal_weasal_us | upgrade | effects from data/rules/upgrades.json |
+| 30cal_weasal_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | 90mm_pershing_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | 30cal_coaxial_sherman_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | 30cal_hull_sherman_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
@@ -285,33 +272,34 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | sherman_76mm_us | entity · vehicles | — |
 | sherman_76mm_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_76mm_us | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
+| 50cal_sherman_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | sherman_76mm_whizbang_jettisoned_us | entity · vehicles | — |
 | sherman_76mm_whizbang_jettisoned_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_76mm_whizbang_jettisoned_us | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
 | 105mm_sherman_bulldozer_us | weapon · tank_gun | — |
 | sherman_bulldozer_us | entity · vehicles | — |
 | sherman_bulldozer_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_bulldozer_us | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
 | 76mm_sherman_easy_8_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | 30cal_coaxial_sherman_e8_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | 30cal_hull_sherman_e8_us | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | sherman_easy_8_us | entity · vehicles | — |
 | sherman_easy_8_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_easy_8_us | veterancy | — |
-| hmg_sherman_easy8_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_easy8_us | upgrade | effects from data/rules/upgrades.json |
 | 75mm_sherman_us | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | sherman_us | entity · vehicles | — |
 | sherman_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_us | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
 | sherman_whizbang_jettisoned_us | entity · vehicles | — |
 | sherman_whizbang_jettisoned_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_whizbang_jettisoned_us | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
 | 75mm_dummy_whizbang_us | weapon | CoH3 placeholder weapon; skipped |
 | 180mm_dummy_whizbang_us | weapon | CoH3 placeholder weapon; skipped |
 | sherman_whizbang_us | entity · vehicles | — |
@@ -331,7 +319,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | stuart_us | entity · vehicles | — |
 | stuart_us | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stuart_us | veterancy | — |
-| utility_kit_stuart_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| utility_kit_stuart_uk | upgrade | effects from data/rules/upgrades.json |
 | commander_stuart_us | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 30cal_truck_4x4_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | truck_4x4_us | entity · vehicles | — |

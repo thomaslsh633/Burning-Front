@@ -58,8 +58,24 @@ test('veterancy: XP from damage dealt × victim price, ranks at the CoH3 thresho
   const r = status.gainXp(state, 'u1', 1000, data);
   assert.equal(r.state.units.u1.rank, 1);
   assert.deepEqual(r.events, [{ type: 'RankGained', unit: 'u1', rank: 1 }]);
-  assert.deepEqual(status.rankMods(r.state.units.u1, data), { received_accuracy: 0.9 });
+  assert.deepEqual(status.unitMods(r.state.units.u1, data), { received_accuracy: 0.9 });
   assert.equal(status.gainXp(state, 'u1', 6000, data).state.units.u1.rank, 3);
+});
+
+test('upgrades in unitMods and XP: stat effects join the rank\'s; xp_gain scales combat XP; add_xp by weight class', () => {
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'armored_car_ger', pos: { c: 2, r: 2 } }, { team: 'blue', sbps: 'tiger_ak', pos: { c: 4, r: 4 } },
+    { team: 'blue', sbps: 'armored_car_8_rad_ak', pos: { c: 6, r: 6 } }]);
+  const car = { ...state.units.u1, upgrades: ['spotting_scopes_ger'] };
+  assert.deepEqual(status.unitMods(car, data), { sight_add: 1.43 }, '+10 m sight = 1.43 hexes');
+  const ranked = status.unitMods({ ...car, rank: 3 }, data), rankOnly = status.unitMods({ ...state.units.u1, rank: 3 }, data);
+  assert.equal(ranked.sight_add, (rankOnly.sight_add ?? 0) + 1.43, 'added to the rank\'s');
+  const lwv = 'elite_forces_long_war_veterans_squad_upgrade_ak', vets = tweak(state, 'u3', { upgrades: [lwv] });
+  assert.equal(status.gainXp(vets, 'u3', 1000, data).state.units.u3.xp, 1250, 'Long War Veterans: +25 % XP gain');
+  const light = status.upgradeXp(vets, 'u3', lwv, data), heavy = status.upgradeXp(tweak(state, 'u2', { upgrades: [lwv] }), 'u2', lwv, data);
+  assert.equal(light.state.units.u3.xp, 1300, 'a light vehicle: +1300, not scaled');
+  assert.equal(heavy.state.units.u2.xp, 3500, 'a heavy tank: +3500');
+  assert.equal(status.upgradeXp(state, 'u1', 'spotting_scopes_ger', data).state, state, 'no add_xp: nothing');
+  assertOwnsOnly('status', vets, light.state);
 });
 
 test('ammo state', () => {

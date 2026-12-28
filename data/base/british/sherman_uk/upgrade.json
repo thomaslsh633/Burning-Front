@@ -1,0 +1,20 @@
+{
+ "vehicle": {
+  "hmg_sherman_uk": {
+   "coh3_ref": "upgrade/british/vehicle/hmg_sherman_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "50cal_sherman_us",
+     "mount": "turret"
+    }
+   ]
+  }
+ }
+}

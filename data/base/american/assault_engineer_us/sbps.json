@@ -30,11 +30,11 @@
     "slots": -1,
     "list": [
      "flamethrower_engineer_us",
-     "m1941_lmg_special_operations_us"
+     "m1941_lmg_special_operations_us",
+     "thompson_assault_engineers_us"
     ],
     "pending": [
-     "utility_engineer_us",
-     "thompson_assault_engineers_us"
+     "utility_engineer_us"
     ]
    },
    "abilities": [

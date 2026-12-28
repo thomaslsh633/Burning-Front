@@ -10,7 +10,7 @@ import { inside, key, disk, distance } from '../hex/index.js';
 import { canAttack, weaponReach } from '../combat/index.js';
 import { visibleHexes } from '../vision/index.js';
 import { canAfford, requirementsMet } from '../economy/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 import { ev } from '../events/index.js';
 
 /** Ability ids the unit has that the rules can play (an ability record exists). */
@@ -19,7 +19,7 @@ export const abilitiesOf = (unit, data) => (data.units.sbps[unit.sbps].abilities
 /** The ability's weapon as combat fires it: the CoH3 weapon with the ability's shells, accuracy, range and spread. */
 /** An ability's maximum range in hexes with the unit's veterancy (CoH3 ability range ×, + metres stored as hexes), rounded. */
 export function abilityRange(unit, ab, data) {
-  const m = rankMods(unit, data);
+  const m = unitMods(unit, data);
   return Math.round(ab.range_hex.max * (m.ability_range ?? 1) + (m.ability_range_add ?? 0));
 }
 
@@ -81,14 +81,14 @@ export function skillReady(state, u, abilityId, data) {
 
 /** An ability's price for this unit: its cost × the unit's veterancy ability cost, rounded. */
 export function abilityCost(unit, ab, data) {
-  const m = rankMods(unit, data).ability_cost ?? 1;
+  const m = unitMods(unit, data).ability_cost ?? 1;
   return Object.fromEntries(Object.entries(ab.cost ?? {}).map(([r, v]) => [r, Math.round(v * m)]));
 }
 
 /** After a use: the ability waits its cooldown (own turns) × the unit's veterancy cooldown, rounded, at least 1 turn. */
 export function startCooldown(state, unitId, abilityId, data) {
   const u = state.units[unitId], t = data.units.ability[abilityId].cooldown_turns;
-  const turns = t ? Math.max(1, Math.round(t * (rankMods(u, data).ability_cooldown ?? 1))) : t;
+  const turns = t ? Math.max(1, Math.round(t * (unitMods(u, data).ability_cooldown ?? 1))) : t;
   return { state: putUnit(state, { ...u, cooldowns: { ...u.cooldowns, [abilityId]: turns } }), events: [] };
 }
 

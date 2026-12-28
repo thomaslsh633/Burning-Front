@@ -1,0 +1,25 @@
+{
+ "vehicle": {
+  "royal_engineers_vehicle_retrofits_humber_uk": {
+   "coh3_ref": "upgrade/british/vehicle/royal_engineers_vehicle_retrofits_humber_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 60
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "replace_weapon",
+     "from": "besa_hmg_humber_uk",
+     "to": "37mm_humber_uk"
+    },
+    {
+     "type": "stat",
+     "stat": "hp",
+     "add": 80
+    }
+   ]
+  }
+ }
+}

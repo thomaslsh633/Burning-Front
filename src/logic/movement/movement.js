@@ -3,7 +3,7 @@
 import { key, fromKey, equals, neighbours, neighbour, direction, turnSteps, angle, distance } from '../hex/index.js';
 import { unitAt, putUnit, enemyOf } from '../state/index.js';
 import { ev } from '../events/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 import { stepCost } from './terrain.js';
 import { crushEdge } from '../terrain/index.js';
 
@@ -20,7 +20,7 @@ export function movePoints(unit, data) {
   const list = membersWithMove(unit, data);
   if (!list.length || unit.criticals.includes('immobilised')) return 0;
   const m = data.balance.movement.multipliers;
-  let pts = Math.min(...list.map(mv => mv.hex)) * (rankMods(unit, data).move ?? 1);   // veterancy speed
+  let pts = Math.min(...list.map(mv => mv.hex)) * (unitMods(unit, data).move ?? 1);   // veterancy speed
   if (unit.fsm.morale === 'SUPPRESSED') pts *= m.suppressed;
   if (unit.fsm.morale === 'RETREATING') pts *= m.retreating;
   if (unit.criticals.includes('engine_damaged')) pts *= m.engine_damaged;

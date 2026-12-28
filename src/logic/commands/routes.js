@@ -207,13 +207,14 @@ export const ROUTES = {
       x => turn.spend(x, c.unit, { action: 1 }),
     ]),
   },
-  /** { unit, upgrade }: buy a weapon kit (CoH3 squad upgrade); spends the action. */
+  /** { unit, upgrade }: buy a CoH3 squad upgrade (weapon kit, mounted gun, weapon swap, stats …); its XP grant; spends the action. */
   Upgrade: {
     unit: true,
     validate: (s, c, d) => economy.validateUpgrade(s, c, d) ?? turn.budgetCheck(s.units[c.unit], 'Upgrade'),
     apply: (s, c, d) => chain(s, [
       x => economy.pay(x, x.units[c.unit].team, d.units.upgrade[c.upgrade].cost ?? {}),
-      x => combat.addUpgrade(x, c.unit, c.upgrade),
+      x => combat.addUpgrade(x, c.unit, c.upgrade, d),
+      x => status.upgradeXp(x, c.unit, c.upgrade, d),
       x => turn.spend(x, c.unit, { action: 1 }),
     ]),
   },

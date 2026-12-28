@@ -30,11 +30,12 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
+    "list": [
+     "spotting_scopes_ger"
+    ],
     "pending": [
      "camouflage_special_ops_ger",
-     "hulldown_ger",
-     "spotting_scopes_ger"
+     "hulldown_ger"
     ]
    },
    "abilities": [

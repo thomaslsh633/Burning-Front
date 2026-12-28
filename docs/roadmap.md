@@ -28,7 +28,7 @@ I can build these in a cloud session, each after a plan you approve. They are in
 | 4 | ~~Messages for refused orders~~ | Done 2026-12-28 (`docs/refusal-messages-plan.md`) |
 | 5 | ~~Field manual, restart mission, copy battle log~~ | Done 2026-12-28 (`docs/field-manual-plan.md`) |
 | 6 | ~~Map presentation~~ | Done 2026-12-28 (`docs/map-presentation-plan.md`) |
-| 7 | Upgrades beyond weapon kits | The Panzerbüchse and radio on the 221, the Panzer III / StuG gun swap, CoH3 squad upgrades, global and doctrine upgrades. Needs an upgrade-effects system |
+| 7 | ~~Upgrades beyond weapon kits~~ | Done 2026-12-28 (`docs/upgrades-plan.md`); global upgrades get their own plan |
 | 8 | Medic squads and aid stations | Healing from the HQ and medical vehicles is built; medics are not (C1) |
 | 9 | Smaller rules | Weapon pickups (upgrade weapons only), Captured vs Recrewed, firing from high ground (C5), recon reveal (B6), dismantling own structures (L9), produced units all face east, `timers.smoke` and `marks` have no owner |
 | 10 | Multi-hex emplacements and towing guns | L10 |

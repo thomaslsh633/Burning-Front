@@ -31,12 +31,12 @@
     "slots": -1,
     "list": [
      "flamethrower_sapper_africa_uk",
-     "piat_sapper_africa_uk"
+     "piat_sapper_africa_uk",
+     "royal_engineers_assault_engineers_thompson_africa_uk"
     ],
     "pending": [
      "utility_sapper_africa_uk",
-     "demolition_package_sapper_africa_uk",
-     "royal_engineers_assault_engineers_thompson_africa_uk"
+     "demolition_package_sapper_africa_uk"
     ]
    },
    "abilities": [

@@ -26,8 +26,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "weapon_75mm_churchill_uk"
     ]
    },

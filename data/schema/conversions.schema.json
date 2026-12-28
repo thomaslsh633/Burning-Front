@@ -14,7 +14,8 @@
           "unlock": { "enum": ["base", "doctrine", "research"] },
           "doctrine": { "type": "string" },
           "upgrade_only": { "type": "boolean" },
-          "global": { "type": "boolean" }
+          "global": { "type": "boolean" },
+          "coh3_upgrade": { "$ref": "types.schema.json#/$defs/Id" }
         },
         "additionalProperties": false,
         "required": ["from", "to", "cost"]

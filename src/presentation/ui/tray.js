@@ -1,7 +1,7 @@
 // The action tray (D3-3c, legacy v214 tile tray, docs/ui-ux-plan.md §4.4): one strip of square tiles, each with an icon, a
 // cost badge, a small line (cooldown, turns) and a lock / dim when refused. Two levels (2026-11-28): the primary tray holds
 // what a unit does directly (attack, abilities, retreat, overwatch, board / exit …) and a button per category with many
-// items — Fortifications (structures, sandbags, mines), Buildings (tier sites, rebuilds), Weapons, Set up / rotate (heavy weapons), Production, Research; Rotate opens the turn stage (drag,
+// items — Fortifications (structures, sandbags, mines), Buildings (tier sites, rebuilds), Weapons, Upgrades, Set up / rotate (heavy weapons), Production, Research; Rotate opens the turn stage (drag,
 // then confirm: the tray shows only confirm and cancel); a category button switches
 // the tray to its items, with a back tile. The picked tile's detail (a unit: a short summary) shows above the tray.
 // Input: the controller's actions() items; output: plain data. Text from i18n.
@@ -10,12 +10,12 @@ import { unitSummary, summaryLines } from './summary.js';
 
 /** shortcut: glyphs until the SVG icon set (art direction §6.2, D7). */
 const ICON = { attack: '⚔', emplace: '⛺', pack: '🎒', hold: '👁', retreat: '🏳', reinforce: '➕', garrison: '🏠', board: '🚚', repair: '🔧', exit: '⬆', unload: '⬇', build: '🔨',
-  doctrine: '★', research: '⚗', upgrade: '🔫', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
+  doctrine: '★', research: '⚗', upgrade: '🔫', upgrade_kit: '⚙', convert: '⇪', skill: '💥', skill_unit: '🎯', smoke: '🌫', structure: '🏗',
   sandbag_row: '▦', wire: '〰', tank_trap: '✠', mine: '✸', sweep: '⌖',
   squad: '👥', team_weapon: '⚙', vehicle: '🚙', turn: '⟳', confirm: '✔', cancel: '✖', back: '↩' };
 const GROUPS = ['act', 'tgl', 'mun', 'wpn', 'bld', 'rec', 'res', 'cat'];
 /** Category buttons: order and icon. */
-const CATS = { weapons: '🔫', build: '🏗', buildings: '🏭', emplace: '⛺', production: '👥', research: '⚗' };
+const CATS = { weapons: '🔫', upgrades: '⚙', build: '🏗', buildings: '🏭', emplace: '⛺', production: '👥', research: '⚗' };
 const LOCKS = ['needs_unlock', 'needs_research', 'needs_doctrine', 'needs_rank'];
 
 /** An item's display name. */
@@ -43,12 +43,25 @@ function detailOf(item, data, t) {
     lines.push(ab.category === 'smoke' ? t('ui.tray.smoke', { n: ab.radius_hex }) : t('ui.tray.shells', { n: ab.shells, weapon: nameOf(t, `weapon.${ab.weapon}.name`, ab.weapon) }));
     if (ab.target !== 'self') lines.push(t('ui.tray.range', { min: ab.range_hex.min, max: ab.range_hex.max }));
   }
-  if (ref.type === 'upgrade' && data.units.upgrade[ref.id]) {
-    for (const e of data.units.upgrade[ref.id].effects || []) if (e.weapon) lines.push(t('ui.tray.gives', { weapon: nameOf(t, `weapon.${e.weapon}.name`, e.weapon) }));
-  }
+  if (ref.type === 'upgrade' && data.units.upgrade[ref.id]) lines.push(...(data.units.upgrade[ref.id].effects || []).map(e => effectLine(e, t)).filter(Boolean));
   const sub = subText(t, item.sub);
   if (sub) lines.push(sub);
   return lines;
+}
+
+/** One detail line for an upgrade effect (the effect types: data/schema/upgrade.schema.json); null for one with no line. */
+function effectLine(e, t) {
+  const wpn = id => nameOf(t, `weapon.${id}.name`, id);
+  switch (e.type) {
+    case 'add_weapon': return (e.members ?? 1) > 1 ? t('ui.tray.gives_n', { n: e.members, weapon: wpn(e.weapon) }) : t('ui.tray.gives', { weapon: wpn(e.weapon) });
+    case 'replace_weapon': return t('ui.tray.swaps', { from: wpn(e.from), to: wpn(e.to) });
+    case 'stat': return t(`ui.tray.fx.${e.stat}`, { v: e.add ?? e.mult });
+    case 'heal': return t(e.stationary ? 'ui.tray.fx.heal_stationary' : 'ui.tray.fx.heal', { v: e.hp });
+    case 'add_members': return t('ui.tray.fx.add_members', { v: e.num });
+    case 'add_xp': return t('ui.tray.fx.add_xp', { v: [e.light, e.medium, e.heavy].join('/') });
+    case 'add_ability': return t('ui.tray.fx.add_ability', { v: nameOf(t, `ability.${e.ability}.name`, e.ability) });
+    default: return null;
+  }
 }
 
 /** → { groups: [[tile]], detail: { icon, name, cost, lines, why } | null, cat }. tile: { id, group, icon, name, badge, sub, why,

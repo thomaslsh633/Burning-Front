@@ -1,0 +1,20 @@
+{
+ "vehicle": {
+  "30cal_weasal_us": {
+   "coh3_ref": "upgrade/american/vehicle/30cal_weasal_us",
+   "scope": "unit",
+   "cost": {
+    "munition": 40
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "30cal_weasal_us",
+     "mount": "fixed"
+    }
+   ]
+  }
+ }
+}

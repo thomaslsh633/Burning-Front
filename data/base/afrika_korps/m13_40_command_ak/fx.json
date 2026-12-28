@@ -1,12 +1,4 @@
 {
- "weapon": {
-  "breda_38_hull_m13_40_ak": {
-   "name": "weapon.breda_38_hull_m13_40_ak.name",
-   "sound": {
-    "fire": "lmg"
-   }
-  }
- },
  "ebps": {
   "m13_40_command_ak": {
    "name": "entity.m13_40_command_ak.name",

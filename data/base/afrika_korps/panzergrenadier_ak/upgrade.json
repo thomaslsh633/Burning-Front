@@ -20,6 +20,22 @@
      "weapon": "lmg_panzergrenadier_ak"
     }
    ]
+  },
+  "elite_forces_skirmisher_g43_panzergrenadier_ak": {
+   "coh3_ref": "upgrade/afrika_korps/infantry/elite_forces_skirmisher_g43_panzergrenadier_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 75
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "kar98k_scoped_zf41_panzergrenadier_ak",
+     "members": 3
+    }
+   ]
   }
  }
 }

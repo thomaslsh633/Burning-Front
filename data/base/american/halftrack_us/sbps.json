@@ -28,13 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "hmg_quadmount_halftrack_us",
-     "medical_halftrack_us",
-     "75mm_halftrack_us",
-     "assault_halftrack_us"
-    ]
+    "list": []
    },
    "abilities": [
     "self_repair_passive_halftrack_us",

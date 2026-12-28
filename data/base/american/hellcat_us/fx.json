@@ -5,6 +5,12 @@
    "sound": {
     "fire": "cannon"
    }
+  },
+  "50cal_hellcat_us": {
+   "name": "weapon.50cal_hellcat_us.name",
+   "sound": {
+    "fire": "hmg"
+   }
   }
  },
  "ebps": {
@@ -26,6 +32,12 @@
     "tab": "vehicles",
     "order": 0
    }
+  }
+ },
+ "upgrade": {
+  "hmg_hellcat_us": {
+   "name": "upgrade.hmg_hellcat_us.name",
+   "icon": "hmg_hellcat_us"
   }
  }
 }

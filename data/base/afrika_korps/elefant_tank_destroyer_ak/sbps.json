@@ -30,8 +30,7 @@
    "source": "built",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "elite_forces_long_war_veterans_squad_upgrade_ak"
     ]
    },

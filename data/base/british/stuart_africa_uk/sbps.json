@@ -28,11 +28,12 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "utility_kit_stuart_uk",
-     "commander_stuart_uk",
      "vehicle_tulips_africa_uk"
+    ],
+    "pending": [
+     "commander_stuart_uk"
     ]
    },
    "abilities": [

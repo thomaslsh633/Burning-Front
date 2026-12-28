@@ -30,5 +30,39 @@
     }
    ]
   }
+ },
+ "vehicle": {
+  "spotting_scopes_ger": {
+   "coh3_ref": "upgrade/german/vehicle/spotting_scopes_ger",
+   "scope": "unit",
+   "cost": {
+    "munition": 30
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "sight",
+     "add": 1.43
+    }
+   ]
+  },
+  "mg42_stug_ger": {
+   "coh3_ref": "upgrade/german/vehicle/mg42_stug_ger",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "mg42_stug_iii_ger",
+     "mount": "fixed"
+    }
+   ]
+  }
  }
 }

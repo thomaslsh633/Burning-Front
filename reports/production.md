@@ -80,6 +80,18 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | Scout Squad ✓ (`scout_us`) | Pathfinder Squad ✓ (`pathfinder_us`) | free | Base, global |
 | Scout Squad ✓ (`scout_us`) | Artillery Observer Squad ✓ (`artillery_observers_us`) | free | Base, global |
 | M4A1 Sherman Medium Tank ✓ (`sherman_us`) | M4A1(76) Sherman Medium Tank ✓ (`sherman_76mm_us`) | 150 MP + 30 fuel | Research, global |
+| M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | 75 mun | Base |
+| M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | 50 mun | Base |
+| M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Base |
+| M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | 75 mun | Base |
+| M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | 50 mun | Base |
+| M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Base |
+| M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | 75 mun | Base |
+| M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | 75 mun | Base |
+| M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | M3 Assault Carrier ✓ (`halftrack_assault_us`) | free | Base |
+| M3 Assault Carrier ✓ (`halftrack_assault_us`) | M16 Multiple Gun Motor Carriage ✓ (`halftrack_quad_us`) | 75 mun | Base |
+| M3 Assault Carrier ✓ (`halftrack_assault_us`) | M3 75 mm Gun Motor Carriage ✓ (`halftrack_75mm_us`) | 75 mun | Base |
+| M3 Assault Carrier ✓ (`halftrack_assault_us`) | M3 Armored Medical Half-track ✓ (`halftrack_medical_us`) | 50 mun | Base |
 
 ## german
 
@@ -230,6 +242,10 @@ Base = produced from the start; Doctrine = unlocked by a doctrine; Research = un
 | 250 Light Carrier ✓ (`halftrack_250_ak`) | 250/3 Funkpanzerwagen ✓ (`halftrack_250_vampire_ak`) | free | Base |
 | 2.5-tonne Utility Truck ✓ (`truck_2_5_ak`) | 2.5-tonne Medical Truck ✓ (`truck_2_5_medical_ak`) | 50 mun | Base |
 | Tiger Heavy Tank ✓ (`tiger_ak`) | Tiger Ace Heavy Tank ✓ (`tiger_ace_ak`) | free | Base |
+| — ✓ (`panzer_iii_37mm_ak`) | Panzer III L Medium Tank ✓ (`panzer_iii_50mm_long_ak`) | 60 mun | Base |
+| Panzer III L Medium Tank ✓ (`panzer_iii_50mm_long_ak`) | Panzer III N Medium Tank ✓ (`panzer_iii_75mm_ak`) | 125 MP + 40 fuel | Base, global |
+| StuG III D Assault Gun ✓ (`stug_iii_d_ak`) | StuG III G Assault Gun ✓ (`stug_iii_ak`) | free | Base |
+| StuG III G Assault Gun ✓ (`stug_iii_ak`) | StuG III D Assault Gun ✓ (`stug_iii_d_ak`) | free | Base |
 
 ## british
 

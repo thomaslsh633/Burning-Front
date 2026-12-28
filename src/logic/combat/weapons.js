@@ -1,13 +1,14 @@
 // Which weapons a unit fires and whether one can reach a target.
 import { distance, arcContains } from '../hex/index.js';
 import { hasLineOfSight } from '../vision/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 
 const SLOTS = ['main', 'secondary'];
 const alive = m => m.hp > 0;
 
 /**
- * Weapons that fire in an attack: [{ weapon (record), id }]. Squads: every living member's main / secondary weapon.
+ * Weapons that fire in an attack: [{ weapon (record), id }]. Squads: every living member's main / secondary weapon, kits
+ * instead of main weapons; vehicles: their entity's weapons and the weapons their upgrades mount; replace_weapon swaps one.
  * Carried team weapons (HMG, mortar): the crew's weapon once, while any crew lives (crew carbines stay quiet).
  * Towed guns: the gun entity's weapons while it and a crewman live; a crew whose gun is gone (destroyed or abandoned)
  * fights as a small infantry squad with its own small arms. A damaged main gun does not fire.
@@ -18,10 +19,12 @@ export function firingWeapons(unit, data) {
     const w = data.units.weapon[id];
     return w && !c.no_fire_rules.includes(w.fire_rule) && !c.no_fire_categories.includes(w.category) ? { id, weapon: w } : null;
   };
-  const fromEntity = (ebpsId, count = 1) => (data.units.ebps[ebpsId]?.weapons || [])
-    .filter(w => SLOTS.includes(w.slot) && !(w.slot === 'main' && unit.criticals.includes('main_gun_damaged')))
-    .flatMap(w => Array.from({ length: count }, () => usable(w.weapon))).filter(Boolean)
-    .map(x => ({ ...x, mount: data.units.ebps[ebpsId].weapons.find(w => w.weapon === x.id)?.mount ?? 'hull' }));
+  // upgrades: replace_weapon swaps a weapon wherever it is carried (the 221's MG 34 → Panzerbüchse 41)
+  const fx = (unit.upgrades || []).flatMap(id => data.units.upgrade[id]?.effects || []);
+  const swap = id => fx.find(e => e.type === 'replace_weapon' && e.from === id);
+  const fromEntity = (ebpsId, count = 1, noMain = false) => (data.units.ebps[ebpsId]?.weapons || [])
+    .filter(w => SLOTS.includes(w.slot) && !(w.slot === 'main' && (noMain || unit.criticals.includes('main_gun_damaged'))))
+    .flatMap(w => Array.from({ length: count }, () => usable(swap(w.weapon)?.to ?? w.weapon)).filter(Boolean).map(x => ({ ...x, mount: w.mount ?? 'hull' })));
   if (tw) {
     const crewAlive = unit.members.some(m => m.ebps === tw.crew_entity && alive(m));
     if (!crewAlive) return [];
@@ -29,16 +32,24 @@ export function firingWeapons(unit, data) {
     if (unit.members.some(m => m.ebps === tw.weapon_entity && alive(m))) return fromEntity(tw.weapon_entity);
     return unit.members.filter(m => m.ebps === tw.crew_entity && alive(m)).flatMap(m => fromEntity(m.ebps));
   }
-  // loadout weapons (CoH3 spawn-granted, e.g. a bazooka team's bazookas): the first `num` living models fire them instead of
-  // their entity's main weapon, keeping their secondary
   const living = unit.members.filter(alive), out = [];
+  // a vehicle mounts an upgrade's weapon as more weapons (pintle and hull machine guns), while the vehicle lives
+  if (unit.kind === 'vehicle') {
+    const mounts = living.length ? fx.filter(e => e.type === 'add_weapon').flatMap(e => Array.from({ length: e.members ?? 1 }, () => usable(e.weapon)).filter(Boolean)
+      .map(x => ({ ...x, mount: e.mount ?? 'hull' }))) : [];
+    return [...living.flatMap(m => fromEntity(m.ebps)), ...mounts];
+  }
+  // loadout weapons (CoH3 spawn-granted, e.g. a bazooka team's bazookas) and kits (add_weapon, `members` models, default 1):
+  // the first living models fire them instead of their entity's main weapon, keeping their secondary. A replace_weapon of a
+  // loadout weapon gives it to `members` models (the Panzerjäger tank buster: two Panzerbüchse → one Panzerschreck).
   let i = 0;
-  const kits = (unit.upgrades || []).flatMap(id => (data.units.upgrade[id]?.effects || []).filter(e => e.type === 'add_weapon').map(e => ({ weapon: e.weapon, num: 1 })));
-  for (const lw of [...kits, ...(sq.loadout_weapons || [])]) {   // a kit's weapon goes to one model, instead of its main weapon
+  const kits = fx.filter(e => e.type === 'add_weapon').map(e => ({ weapon: e.weapon, num: e.members ?? 1 }));
+  const loadout = (sq.loadout_weapons || []).map(lw => (swap(lw.weapon) ? { weapon: swap(lw.weapon).to, num: swap(lw.weapon).members ?? lw.num } : lw));
+  for (const lw of [...kits, ...loadout]) {
     for (let k = 0; k < lw.num && i < living.length; k++, i++) {
       const x = usable(lw.weapon);
       if (x) out.push({ ...x, mount: 'hull' });
-      out.push(...fromEntity(living[i].ebps).filter(w => data.units.ebps[living[i].ebps].weapons?.find(e => e.weapon === w.id)?.slot !== 'main'));
+      out.push(...fromEntity(living[i].ebps, 1, true));
     }
   }
   return [...out, ...living.slice(i).flatMap(m => fromEntity(m.ebps))];
@@ -60,7 +71,7 @@ export function arcOf(unit, w, data) {
  * weapon brings its own (`reach`, logic/skills). */
 export function weaponRange(unit, w, data) {
   if (w.reach != null) return w.reach;
-  const m = rankMods(unit, data);
+  const m = unitMods(unit, data);
   return Math.round(w.weapon.attack.range_hex.max * (m.weapon_range ?? 1) + (m.weapon_range_add ?? 0));
 }
 

@@ -30,6 +30,14 @@ test('memberWeapons: a kit goes to the first living member, the rest carry their
   assert.deepEqual(memberWeapons(bar, data.units), [null, 'bar_riflemen_us', ...Array(4).fill('garand_rifleman_us')]);
 });
 
+test('memberWeapons follows upgrades as firingWeapons does: a kit for `members` men, replace_weapon on a loadout weapon', () => {
+  const make = (sbps, up) => ({ ...createUnit({ id: 'u1', team: 'blue', sbps, pos: { q: 0, r: 0 } }, data), upgrades: [up] });
+  assert.deepEqual(memberWeapons(make('paratrooper_us', 'bazooka_paratrooper_us'), data.units),
+    [...Array(3).fill('bazooka_paratroopers_us'), ...Array(3).fill('carbine_paratrooper_us')]);
+  assert.deepEqual(memberWeapons(make('panzerjaeger_inf_ak', 'tank_buster_package_panzerjager_ak'), data.units),
+    ['panzerschreck_panzerjager_ak', ...Array(3).fill('kar98k_panzerjaeger_ak')]);
+});
+
 test('poseOf: firing men aim, moving men walk, pinned lie in cover, suppressed crouch, otherwise ready', () => {
   const u = rifles(), as = morale => ({ ...u, fsm: { ...u.fsm, morale } });
   assert.deepEqual(poseOf(u), ['ready']);

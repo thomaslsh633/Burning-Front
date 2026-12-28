@@ -1,4 +1,4 @@
-// Imports CoH3 squads into the Burning Front data forms: sbps → member ebps → weapons, plus weapon-kit upgrades,
+// Imports CoH3 squads into the Burning Front data forms: sbps → member ebps → weapons, plus upgrades (weapon kits and data/rules/upgrades.json),
 // veterancy and fx stubs. Writes data/base/<faction>/<squad id or shared>/{weapon,ebps,sbps,veterancy,upgrade,fx}.json (generated base, never
 // edited by hand: designer changes go in data/units/<faction>/ as overrides) and
 // reports/import/<faction>.md (every guessed / defaulted / dropped value, and v214 differences for reference).
@@ -28,6 +28,7 @@ export function importFaction(faction, squadIds) {
   const src = loadSource(root), dir = src.dir;
   const conf = loadConfig(root);
   const { vocab, profiles, roster, ammo, scale } = conf, cfg = conf.fire;
+  const handEffects = read('data/rules/upgrades.json').upgrades, conversions = read('data/rules/conversions.json').conversions;
   const races = Object.values(roster.factions[faction].sources);
   const ebps = byId(src.ebps), sbps = byId(src.sbps), weapons = byId(src.weapons), upgrades = byId(src.upgrades);
   const ebpsByRef = new Map([...ebps.values()].map(v => [v.ref, v]));
@@ -131,19 +132,25 @@ export function importFaction(faction, squadIds) {
       files.veterancy[id] = v.record;
       report.push({ id, kind: 'veterancy', notes: v.notes });
     }
-    // squad upgrades: `list` keeps the ones imported (weapon kits so far), `pending` the ones not imported yet
+    // squad upgrades: `list` keeps the ones imported (weapon kits, and the effects written by hand in data/rules/upgrades.json),
+    // `pending` the ones not imported yet; an upgrade that makes one of this squad's conversions is neither (conversions.json)
     const imported = [], pending = [];
     for (const u of record.upgrades?.list || []) {
+      if (conversions.some(c => c.from === id && c.coh3_upgrade === u)) continue;
       const up = upgrades.get(u);
       if (!up) { report.push({ id: u, kind: 'upgrade', notes: ['upgrade not found'] }); pending.push(u); continue; }
-      const { record: ur, notes: un } = convertUpgrade(up.rec.upgrade_bag, { ref: up.ref, weaponOfItem, scale });
+      // another faction's battlegroup upgrade (CoH3 lists the Afrikakorps Medical Supplements on US squads, kept to the
+      // Afrikakorps by the battlegroup requirement that we drop): not this faction's. Shared upgrades (the German MG 42 on the
+      // Afrikakorps Panzer IV) are kept.
+      if (/\/battlegroups\//.test(up.ref) && ![...races, 'common'].includes(up.ref.split('/')[1])) { report.push({ id: u, kind: 'upgrade', notes: [`another faction's upgrade (${up.ref})`] }); pending.push(u); continue; }
+      const { record: ur, notes: un } = convertUpgrade(up.rec.upgrade_bag, { ref: up.ref, weaponOfItem, scale, effects: handEffects[u]?.effects });
       report.push({ id: u, kind: 'upgrade', notes: un });
       if (!ur) { pending.push(u); continue; }
       imported.push(u);
       const ucat = vocab.lists.upgrade_category.includes(up.path[0]) ? up.path[0] : 'infantry';
       put('upgrade', ucat, u, ur);
       files.fx.upgrade[u] = { name: `upgrade.${u}.name`, icon: u };
-      for (const e of ur.effects) if (e.weapon) addWeapon(e.weapon);
+      for (const e of ur.effects) for (const w of [e.weapon, e.to]) if (w) addWeapon(w);
     }
     if (record.upgrades) {
       record.upgrades.list = imported;

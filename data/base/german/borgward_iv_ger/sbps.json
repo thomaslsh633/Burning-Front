@@ -27,9 +27,10 @@
    "source": "called_in",
    "upgrades": {
     "slots": -1,
-    "list": [],
+    "list": [
+     "spotting_scopes_ger"
+    ],
     "pending": [
-     "spotting_scopes_ger",
      "last_stand_borgward_iv_reload_charge_ger"
     ]
    },

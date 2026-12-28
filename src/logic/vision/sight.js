@@ -3,7 +3,7 @@
 import { key, line, distance, disk, inside, equals } from '../hex/index.js';
 import { hexAt, edgeAt, elevation, isSmoked } from '../terrain/index.js';
 import { allUnits } from '../state/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 
 const elevOf = (state, h, data) => elevation(state, data, h);
 
@@ -51,7 +51,7 @@ export const eyeHeight = (unit, data) => data.balance.vision.eye_height[unit.kin
 /** Hexes a unit sees: best member sight + veterancy sight + its hex's elevation, minus the morale penalty. */
 export function sightRange(unit, state, data) {
   const base = Math.max(0, ...unit.members.map(m => data.units.ebps[m.ebps]?.sight?.hex ?? 0));
-  return Math.max(1, base + (rankMods(unit, data).sight_add ?? 0) + elevOf(state, unit.pos, data) - (data.balance.vision.sight_penalty[unit.fsm.morale] ?? 0));
+  return Math.max(1, base + (unitMods(unit, data).sight_add ?? 0) + elevOf(state, unit.pos, data) - (data.balance.vision.sight_penalty[unit.fsm.morale] ?? 0));
 }
 
 export function hasLineOfSight(state, data, unit, h) {
@@ -111,4 +111,4 @@ export function unitSees(state, data, viewer, target) {
 }
 
 /** How close a viewer must be to see a concealed unit: its detection range, longer by the viewer's veterancy detection. */
-const detects = (viewer, k, data) => k + (rankMods(viewer, data).detection_add ?? 0);
+const detects = (viewer, k, data) => k + (unitMods(viewer, data).detection_add ?? 0);

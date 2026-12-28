@@ -1,0 +1,18 @@
+{
+ "infantry": {
+  "stg_44_stormtrooper_ger": {
+   "coh3_ref": "upgrade/german/infantry/stg_44_stormtrooper_ger",
+   "scope": "unit",
+   "cost": {},
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "mp44_stormtrooper_ger",
+     "members": 4
+    }
+   ]
+  }
+ }
+}

@@ -50,6 +50,10 @@
   "piat_package_canadian_heavy_infantry_africa_uk": {
    "name": "upgrade.piat_package_canadian_heavy_infantry_africa_uk.name",
    "icon": "piat_package_canadian_heavy_infantry_africa_uk"
+  },
+  "mortar_package_canadian_heavy_infantry_africa_uk": {
+   "name": "upgrade.mortar_package_canadian_heavy_infantry_africa_uk.name",
+   "icon": "mortar_package_canadian_heavy_infantry_africa_uk"
   }
  }
 }

@@ -33,5 +33,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "special_services_commando_firepower_bolster_uk": {
+   "name": "upgrade.special_services_commando_firepower_bolster_uk.name",
+   "icon": "special_services_commando_firepower_bolster_uk"
+  }
  }
 }

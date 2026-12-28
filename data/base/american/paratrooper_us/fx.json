@@ -29,6 +29,10 @@
   }
  },
  "upgrade": {
+  "bazooka_paratrooper_us": {
+   "name": "upgrade.bazooka_paratrooper_us.name",
+   "icon": "bazooka_paratrooper_us"
+  },
   "m1919a6_paratrooper_us": {
    "name": "upgrade.m1919a6_paratrooper_us.name",
    "icon": "m1919a6_paratrooper_us"

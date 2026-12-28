@@ -19,5 +19,11 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "communication_cables_kettenkrad_ger": {
+   "name": "upgrade.communication_cables_kettenkrad_ger.name",
+   "icon": "communication_cables_kettenkrad_ger"
+  }
  }
 }

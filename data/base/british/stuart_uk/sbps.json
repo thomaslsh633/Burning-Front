@@ -27,9 +27,10 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
+    "list": [
+     "utility_kit_stuart_uk"
+    ],
     "pending": [
-     "utility_kit_stuart_uk",
      "commander_stuart_uk"
     ]
    },

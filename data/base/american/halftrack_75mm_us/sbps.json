@@ -30,10 +30,7 @@
     "slots": -1,
     "list": [],
     "pending": [
-     "hmg_quadmount_halftrack_exchangeable_parts_us",
-     "medical_halftrack_exchangeable_parts_us",
-     "75mm_halftrack_exchangeable_parts_us",
-     "assault_halftrack_exchangeable_parts_us"
+     "75mm_halftrack_exchangeable_parts_us"
     ]
    },
    "abilities": [

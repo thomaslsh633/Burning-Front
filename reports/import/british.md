@@ -44,7 +44,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | canadian_heavy_infantry_africa_uk | veterancy | — |
 | piat_package_canadian_heavy_infantry_africa_uk | upgrade | — |
 | piat_grenade_launcher_canadian_heavy_infantry_africa_uk | weapon · infantry_anti_tank_weapon | vs_target destructible_object dropped (not in vocab); deflection defaulted to 0 (CoH3: no deflection damage) |
-| mortar_package_canadian_heavy_infantry_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| mortar_package_canadian_heavy_infantry_africa_uk | upgrade | effects from data/rules/upgrades.json |
 | sten_commando_uk | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | commando_africa_uk | entity · infantry | — |
 | commando_africa_uk | squad · infantry | role "anti_infantry" guessed from main weapon class smg |
@@ -83,18 +83,19 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | piat_sapper_africa_uk | upgrade | — |
 | sapper_piat_uk | weapon · infantry_anti_tank_weapon | vs_target destructible_object dropped (not in vocab); deflection defaulted to 0 (CoH3: no deflection damage) |
 | demolition_package_sapper_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
-| royal_engineers_assault_engineers_thompson_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| royal_engineers_assault_engineers_thompson_africa_uk | upgrade | effects from data/rules/upgrades.json |
+| thompson_sappers_africa_uk | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | thompson_ssb_africa_uk | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | ssb_africa_uk | entity · infantry | — |
 | vickers_k_lmg_ssb_uk | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | ssb_africa_uk | squad · infantry | role "anti_infantry" guessed from main weapon class smg; loadout weapons from coh3stats: vickers_k_lmg_ssb_uk ×1 |
 | ssb_africa_uk | veterancy | — |
-| special_services_commando_firepower_bolster_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| special_services_commando_firepower_bolster_uk | upgrade | effects from data/rules/upgrades.json |
 | boys_at_rifle_scoped_africa_uk | weapon · infantry_anti_tank_weapon | — |
 | ssb_sniper_africa_uk | entity · infantry | — |
 | ssb_sniper_africa_uk | squad · infantry | role "anti_tank" guessed from CoH3 squad type |
 | ssb_sniper_africa_uk | veterancy | — |
-| special_services_sniper_spotter_bolster_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| special_services_sniper_spotter_bolster_uk | upgrade | effects from data/rules/upgrades.json |
 | webley_revolver_uk | weapon · sidearm | dropped module scatter (not allowed for sidearm) |
 | officer_tommy_africa_uk | entity · infantry | — |
 | tommy_africa_uk | entity · infantry | — |
@@ -110,64 +111,64 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | crew_pheasant_at_gun_africa_uk | entity · infantry | — |
 | at_gun_17pdr_mobile_africa_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_17pdr_mobile_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 2pdr_at_gun_360_uk | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_at_gun_2pdr_africa_uk | entity · team_weapons | — |
 | crew_at_gun_aussie_africa_uk | entity · infantry | — |
 | at_gun_2pdr_africa_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_2pdr_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 6pdr_at_gun_uk | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_at_gun_6pdr_africa_uk | entity · team_weapons | — |
 | crew_at_gun_6pdr_africa_uk | entity · infantry | — |
 | at_gun_6pdr_africa_recrew_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_6pdr_africa_recrew_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | at_gun_6pdr_africa_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_6pdr_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 40mm_bofors_uk | weapon · anti_air_gun | — |
 | tw_bofors_towed_africa_uk | entity · team_weapons | — |
 | crew_at_gun_africa_uk | entity · infantry | — |
 | bofors_towed_africa_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg |
 | bofors_towed_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 30cal_hmg_africa_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | w_vickers_hmg_africa_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_africa_uk | entity · infantry | — |
 | hmg_vickers_africa_recrew_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_africa_recrew_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | hmg_vickers_africa_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | rocket_dummy_land_mattress_africa_uk | weapon | CoH3 placeholder weapon; skipped |
 | tw_land_mattress_africa_uk | entity · team_weapons | — |
 | crew_polish_africa_uk | entity · infantry | — |
 | land_mattress_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class nebelwerfer |
 | land_mattress_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 81mm_mortar_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | w_81mm_mortar_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_mortar_africa_uk | entity · infantry | — |
 | mortar_81mm_africa_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_africa_recrew_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | mortar_81mm_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 4_2_inch_heavy_mortar_uk | weapon · mortar | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex); dropped module moving (not allowed for mortar) |
 | tw_4_2_heavy_mortar_africa_uk | entity · team_weapons | — |
 | crew_mortar_indian_africa_uk | entity · infantry | — |
 | mortar_heavy_4_2_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar |
 | mortar_heavy_4_2_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 75mm_pack_howitzer_uk | weapon · light_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |
 | tw_pack_howitzer_75mm_africa_uk | entity · team_weapons | — |
 | crew_hmg_commando_africa_uk | entity · infantry | — |
 | pack_howitzer_75mm_africa_uk | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | pack_howitzer_75mm_africa_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | archer_17pdr_uk | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | archer_africa_uk | entity · vehicles | — |
 | archer_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -193,7 +194,7 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | churchill_africa_uk | entity · vehicles | — |
 | churchill_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | churchill_africa_uk | veterancy | — |
-| weapon_75mm_churchill_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| weapon_75mm_churchill_uk | upgrade | effects from data/rules/upgrades.json |
 | crane_recovery_vehicle_us | weapon | weapon not found |
 | churchill_arv_africa_uk | entity · vehicles | — |
 | churchill_arv_africa_uk | squad · vehicles | role "logistics" guessed from main weapon class none; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -232,7 +233,6 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | crusader_africa_uk | entity · vehicles | — |
 | crusader_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | crusader_africa_uk | veterancy | — |
-| weapon_57mm_crusader_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 20mm_oerlikon_mount_cwt_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | cwt_15_quad_mount_africa_uk | entity · vehicles | — |
 | cwt_15_quad_mount_africa_uk | squad · vehicles | role "suppression" guessed from main weapon class hmg; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -240,8 +240,6 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | cwt_15_africa_uk | entity · vehicles | — |
 | cwt_15_truck_africa_uk | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | cwt_15_truck_africa_uk | veterancy | — |
-| weapon_flak_mount_cwt_truck_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
-| medical_truck_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
 | cwt_15_medical_africa_uk | entity · vehicles | — |
 | cwt_15_truck_medical_africa_uk | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | cwt_15_truck_medical_africa_uk | veterancy | — |
@@ -258,7 +256,6 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | cwt_lrdg_truck_africa_uk | entity · vehicles | — |
 | cwt_lrdg_truck_africa_uk_uk | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | cwt_lrdg_truck_africa_uk_uk | veterancy | — |
-| cwt_lrdg_2pdr_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
 | 30cal_dingo_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | dingo_africa_uk | entity · vehicles | — |
 | dingo_africa_uk | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -275,8 +272,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | humber_africa_uk | entity · vehicles | — |
 | humber_africa_uk | squad · vehicles | role "anti_light_vehicle" guessed from main weapon class cannon_burst; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | humber_africa_uk | veterancy | — |
-| vehicle_tulips_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
-| royal_engineers_vehicle_retrofits_humber_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| vehicle_tulips_africa_uk | upgrade | effects from data/rules/upgrades.json |
+| royal_engineers_vehicle_retrofits_humber_uk | upgrade | effects from data/rules/upgrades.json |
+| 37mm_humber_uk | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | 40mm_matilda_uk | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | matilda_africa_uk | entity · vehicles | — |
 | matilda_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
@@ -294,7 +292,8 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | sherman_africa_uk | entity · vehicles | — |
 | sherman_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_africa_uk | veterancy | — |
-| hmg_sherman_us | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_us | upgrade | effects from data/rules/upgrades.json |
+| 50cal_sherman_us | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | 17pdr_firefly_uk | weapon · tank_gun | deflection defaulted to 0 (CoH3: no deflection damage) |
 | 30cal_coaxial_stuart_uk | weapon · light_machine_gun | dropped module scatter (not allowed for light_machine_gun) |
 | sherman_firefly_africa_uk | entity · vehicles | — |
@@ -307,9 +306,9 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | stuart_africa_uk | entity · vehicles | — |
 | stuart_africa_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stuart_africa_uk | veterancy | — |
-| utility_kit_stuart_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| utility_kit_stuart_uk | upgrade | effects from data/rules/upgrades.json |
 | commander_stuart_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
-| vehicle_tulips_africa_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| vehicle_tulips_africa_uk | upgrade | effects from data/rules/upgrades.json |
 | base_defense_uk | entity · buildings | — |
 | base_defense_uk | squad · emplacements | role "suppression" guessed from main weapon class hmg |
 | tw_bofors_emplacement_uk | entity · emplacements | — |
@@ -351,24 +350,24 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | crew_at_gun_uk | entity · infantry | — |
 | at_gun_17pdr_mobile_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_17pdr_mobile_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 17pdr_at_gun_ph_uk | weapon · anti_tank_gun | dropped module moving (not allowed for anti_tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_at_gun_17pdr_pheasant_uk | entity · team_weapons | — |
 | at_gun_17pdr_pheasant_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun; capture defaulted (rate 1) |
 | at_gun_17pdr_pheasant_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | tw_at_gun_2pdr_uk | entity · team_weapons | — |
 | at_gun_2pdr_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_2pdr_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | tw_at_gun_6pdr_uk | entity · team_weapons | — |
 | at_gun_6pdr_uk | squad · team_weapons | role "anti_tank" guessed from main weapon class at_gun |
 | at_gun_6pdr_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | tw_bofors_towed_uk | entity · team_weapons | — |
 | bofors_towed_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg |
 | bofors_towed_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | 30cal_hmg_uk | weapon · heavy_machine_gun | dropped module scatter (not allowed for heavy_machine_gun) |
 | w_vickers_hmg_uk | entity · weapons | dropped module weapons (not allowed for weapons) |
 | crew_hmg_uk | entity · infantry | — |
@@ -376,23 +375,23 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | hmg_vickers_recrew_uk | veterancy | veterancy record not found: undefined; veterancy record not found: undefined; veterancy record not found: undefined |
 | hmg_vickers_uk | squad · team_weapons | role "suppression" guessed from main weapon class hmg; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | hmg_vickers_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | crew_mortar_indian_uk | entity · infantry | — |
 | mortar_81mm_recrew_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_recrew_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | mortar_81mm_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar; carried team weapon: crew carries the weapon; its entity is left when the crew dies |
 | mortar_81mm_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | tw_4_2_heavy_mortar_uk | entity · team_weapons | — |
 | mortar_heavy_4_2_uk | squad · team_weapons | role "indirect" guessed from main weapon class mortar |
 | mortar_heavy_4_2_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | tw_pack_howitzer_75mm_uk | entity · team_weapons | — |
 | crew_howitzer_commando_uk | entity · infantry | — |
 | pack_howitzer_75mm_uk | squad · team_weapons | role "indirect" guessed from main weapon class artillery_small |
 | pack_howitzer_75mm_uk | veterancy | — |
-| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | effect not in CoH3 data (state tree): write by hand |
+| elite_forces_medical_supplements_squad_upgrade_ak | upgrade | another faction's upgrade (upgrade/afrika_korps/battlegroups/elite_forces/buffs/elite_forces_medical_supplements_squad_upgrade_ak) |
 | archer_uk | entity · vehicles | — |
 | archer_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | archer_uk | veterancy | — |
@@ -410,11 +409,11 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | churchill_crocodile_uk | entity · vehicles | — |
 | churchill_crocodile_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | churchill_crocodile_uk | veterancy | — |
-| weapon_75mm_churchill_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| weapon_75mm_churchill_uk | upgrade | effects from data/rules/upgrades.json |
 | churchill_uk | entity · vehicles | — |
 | churchill_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | churchill_uk | veterancy | — |
-| weapon_75mm_churchill_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| weapon_75mm_churchill_uk | upgrade | effects from data/rules/upgrades.json |
 | cwt_15_uk | entity · vehicles | — |
 | cwt_15_truck_uk | squad · vehicles | role "logistics" guessed from CoH3 squad type; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | cwt_15_truck_uk | veterancy | — |
@@ -429,11 +428,11 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | sherman_uk | entity · vehicles | — |
 | sherman_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | sherman_uk | veterancy | — |
-| hmg_sherman_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| hmg_sherman_uk | upgrade | effects from data/rules/upgrades.json |
 | stuart_uk | entity · vehicles | — |
 | stuart_uk | squad · vehicles | role "all_round" guessed from main weapon class cannon; dropped module capture (not allowed for vehicles); dropped module reinforce (not allowed for vehicles) |
 | stuart_uk | veterancy | — |
-| utility_kit_stuart_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
+| utility_kit_stuart_uk | upgrade | effects from data/rules/upgrades.json |
 | commander_stuart_uk | upgrade | effect not in CoH3 data (state tree): write by hand |
 | barrage_howitzer_creeping_smoke_uk | ability | requirement required_any_in_list not modelled (treated as met); requirement required_constructionstate not modelled (treated as met) |
 | 25pdr_base_howitzer_uk | weapon · heavy_artillery | accuracy from scatter (a CoH3 hit, or a miss that lands on the hex) |

@@ -88,7 +88,7 @@ export function bannerModel(u, state, data, own) {
     cover: u.kind === 'vehicle' ? null : u.fsm.location === 'GARRISONED' ? 'garrison' : hexCover(state, data, u.pos),
     action: { RETREATING: 'retreat', PINNED: 'pinned', SUPPRESSED: 'suppressed' }[u.fsm.morale] ?? (u.timers.reload > 0 ? 'reload' : u.budget.fired ? 'fired' : u.fsm.action === 'OVERWATCH' ? 'overwatch' : null),
     deploy: u.kind === 'team_weapon' ? { EMPLACED: 'set', SETTING_UP: 'setting', PACKING_UP: 'setting' }[u.fsm.stance] ?? 'packed' : null,
-    status, kits: u.upgrades.filter(id => (data.units.upgrade[id]?.effects || []).some(e => e.type === 'add_weapon')).length,
+    status, kits: u.upgrades.filter(id => (data.units.upgrade[id]?.effects || []).some(e => ['add_weapon', 'replace_weapon'].includes(e.type))).length,
     dim: u.fsm.action === 'EXHAUSTED' || u.fsm.life === 'CONSTRUCTING',
   };
 }

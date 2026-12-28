@@ -30,10 +30,8 @@
    "upgrades": {
     "slots": -1,
     "list": [
+     "bazooka_paratrooper_us",
      "m1919a6_paratrooper_us"
-    ],
-    "pending": [
-     "bazooka_paratrooper_us"
     ]
    },
    "abilities": [

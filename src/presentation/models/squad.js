@@ -54,13 +54,17 @@ export function formation(n, seed, { spacing = 1.2, jitter = 0.3, gap = 0.8, rea
   return p.map(([x, y]) => [(x - cx) * k, (y - cy) * k]);
 }
 
-/** Weapon id each member carries (null when dead): kits and loadout weapons go to the first living members, the rest their entity's main weapon. */
+/** Weapon id each member carries (null when dead): kits (`members` men each) and loadout weapons go to the first living
+ *  members, the rest their entity's main weapon; an upgrade's replace_weapon swaps one (as logic/combat firingWeapons). */
 export function memberWeapons(unit, units) {
-  const sq = units.sbps[unit.sbps];
-  const kits = (unit.upgrades || []).flatMap(id => (units.upgrade[id]?.effects || []).filter(e => e.type === 'add_weapon').map(e => ({ weapon: e.weapon, num: 1 })));
-  const given = [...kits, ...(sq.loadout_weapons || [])].flatMap(l => Array(l.num).fill(l.weapon));
+  const sq = units.sbps[unit.sbps], fx = (unit.upgrades || []).flatMap(id => units.upgrade[id]?.effects || []);
+  const swap = id => fx.find(e => e.type === 'replace_weapon' && e.from === id);
+  const kits = fx.filter(e => e.type === 'add_weapon').map(e => ({ weapon: e.weapon, num: e.members ?? 1 }));
+  const loadout = (sq.loadout_weapons || []).map(l => (swap(l.weapon) ? { weapon: swap(l.weapon).to, num: swap(l.weapon).members ?? l.num } : l));
+  const given = [...kits, ...loadout].flatMap(l => Array(l.num).fill(l.weapon));
+  const main = m => { const w = units.ebps[m.ebps]?.weapons?.find(x => x.slot === 'main')?.weapon; return swap(w)?.to ?? w ?? null; };
   let i = 0;
-  return unit.members.map(m => (alive(m) ? given[i++] ?? units.ebps[m.ebps]?.weapons?.find(w => w.slot === 'main')?.weapon ?? null : null));
+  return unit.members.map(m => (alive(m) ? given[i++] ?? main(m) : null));
 }
 
 /**

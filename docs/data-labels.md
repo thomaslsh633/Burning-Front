@@ -232,10 +232,11 @@ burst rate (folded into attack speed), reinforce radius, capture revert rate, ch
 | `build_turns` | int | `time_cost.time_seconds` → turns | C |
 | `requires` | {upgrades, buildings} | `requirements[]` (`required_player_upgrade`, …) | K |
 | `limit` | int | `local_max_limit` | K |
-| `effects` | [{type, …}] | weapon kits: `requirements_to_complete[].ebps_name` → weapon; others: — | K (kits) / A |
+| `effects` | [{type, …}] | weapon kits: `requirements_to_complete[].ebps_name` → weapon; others: by hand in `data/rules/upgrades.json` (coh3stats, 2026-12-28) | K (kits) / A |
 
-Effect types (closed list): `add_weapon {weapon, members}`, `replace_weapon {from, to}`, `stat {target, stat, mult|add}`,
-`add_ability {ability}`, `add_trait {trait}`, `unlock {sbps|upgrade}`. Not imported: `battlegroups`, `veterancy`,
+Effect types (closed list, `data/schema/upgrade.schema.json`): `add_weapon {weapon, members, mount}`, `replace_weapon {from, to, members}`,
+`stat {stat, mult|add}`, `heal {hp, stationary}`, `add_members {num}`, `add_xp {light, medium, heavy}`, `add_ability {ability}`,
+`add_trait {trait}`, `unlock {sbps|upgrade}`. Not imported: `battlegroups`, `veterancy`,
 `halftrack_deployment`, `items`, `ability`, `specialists` categories.
 
 ---

@@ -1,0 +1,19 @@
+{
+ "infantry": {
+  "special_services_commando_firepower_bolster_uk": {
+   "coh3_ref": "upgrade/british_africa/infantry/special_services_commando_firepower_bolster_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 90
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_members",
+     "num": 2
+    }
+   ]
+  }
+ }
+}

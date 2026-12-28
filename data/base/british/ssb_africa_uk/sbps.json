@@ -26,8 +26,7 @@
    "source": "called_in",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "special_services_commando_firepower_bolster_uk"
     ]
    },

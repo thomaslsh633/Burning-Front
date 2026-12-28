@@ -28,11 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "weapon_flak_mount_cwt_truck_uk",
-     "medical_truck_uk"
-    ]
+    "list": []
    },
    "abilities": [
     "towing_pickup",

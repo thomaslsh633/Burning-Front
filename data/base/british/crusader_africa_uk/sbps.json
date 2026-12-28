@@ -28,10 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "weapon_57mm_crusader_africa_uk"
-    ]
+    "list": []
    },
    "abilities": [
     "prioritize_vehicles",

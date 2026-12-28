@@ -319,18 +319,31 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   or crew that is not engaged (and not riding in a transport) gains 20 HP from its standing HQ within 3 hexes and 15 from each
   own unit with the CoH3 `healer` tag (medical trucks, ambulances, medical half-tracks) within 3; at most max(36, 20 % of its
   full HP) per turn (legacy v127 cap). The weakest living man takes it first; dead men stay dead (reinforce brings them
-  back); a crew's gun is not healed (vehicles are repaired, §7 Repair).
+  back); a crew's gun is not healed (vehicles are repaired, §7 Repair). A unit's own upgrades heal it too (2026-12-28, item 7):
+  Medical Supplements 32 HP a turn out of combat; the Stuart survival package repairs its vehicle 92 HP a turn (within the
+  cap) on a turn after it did not move.
 - Conversion (2026-11-26, replaces v208): CoH3 field conversions to another blueprint (`data/rules/conversions.json`), anywhere,
   out of combat (not engaged), for the listed cost and the unit's action; in place, keeping id, hex, facing and veterancy;
   each member keeps its HP share (dead men stay dead, new members start at the unit's share). CoH3's battlegroup-tied
   conversions (M1919 → M2HB, Scouts → Pathfinders …) are base and their targets upgrade-only (2026-12-11, user); the global
-  M4A1 → M4A1(76) is research-unlocked. Weapon upgrades on the
-  same blueprint (221 Panzerbüchse 41 and radio antenna, Demo Sappers, Panzer III / StuG gun swap) are not conversions.
-  Squads reached only by conversion are not produced by buildings.
+  M4A1 → M4A1(76) is research-unlocked. The Panzer III gun swap (37 mm → 50 mm L → 75 mm), the StuG III short ↔ long gun
+  and the US halftrack exchangeable parts (Quad / 75 mm / Medical / Assault) are conversions at CoH3's upgrade cost
+  (2026-12-28, user: `coh3_upgrade` names the upgrade). Weapon upgrades on the same blueprint (221 Panzerbüchse 41, Demo
+  Sappers) are upgrades, not conversions. Squads reached only by conversion are not produced by buildings.
 - Weapon kits (2026-11-28): a squad buys an upgrade from its CoH3 upgrade list (cost, limit per squad, its action; also
   while engaged, 2026-12-11, user); each kit's weapon replaces one model's main weapon (e.g. riflemen BAR: one Garand becomes a BAR). Requirements
   are CoH3's (research / battlegroup unlocks, or a building of a type): held in `teams[t].unlocks`, which research and
   doctrines will fill (not built; `?unlock=all` in the greybox for testing). Build time not modelled yet.
+- Upgrades beyond kits (2026-12-28, item 7, docs/upgrades-plan.md): CoH3 squad upgrades whose effects the published data
+  leaves out get them by hand in `data/rules/upgrades.json` (each quoting coh3stats); bought like a kit. A kit may arm
+  several men (Thompsons, StG 44, bazookas: `members`); on a vehicle an upgrade's weapon is one more mount (pintle and hull
+  MGs); `replace_weapon` swaps a weapon (221: MG 34 → Panzerbüchse 41; Panzerjäger: two Panzerbüchse → one Panzerschreck);
+  `stat` adds to or multiplies the stats veterancy uses (side skirts +80 HP, spotting scopes +10 m sight, communication
+  cables capture ×1.33, Long War Veterans XP gain ×1.25 and an XP grant by weight class); `add_members` adds men at full HP
+  (Commando bolster); `heal` (§7 Healing). Upgrades made only of weapons are under Weapons in the menu, the rest under
+  Upgrades (⚙). Still pending: upgrades with no published number (Wehrmacht and 4×4 side skirts, 221 radio, 4×4 Scout
+  Commander), packages whose ability is not imported. Doctrine passives stay out (a doctrine brings units only). Not drawn
+  on the vehicle models (3D work paused); the AI does not buy them.
 
 ## 8. UI conventions
 - Tile colours: green = move (selected path a little darker, blinking), red = attack range (smoke and grenades too), yellow = buff / heal only,

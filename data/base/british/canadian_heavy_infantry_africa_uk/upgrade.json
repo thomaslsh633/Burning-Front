@@ -14,6 +14,21 @@
      "weapon": "piat_grenade_launcher_canadian_heavy_infantry_africa_uk"
     }
    ]
+  },
+  "mortar_package_canadian_heavy_infantry_africa_uk": {
+   "coh3_ref": "upgrade/british_africa/infantry/mortar_package_canadian_heavy_infantry_africa_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 35
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_ability",
+     "ability": "hand_mortar_he_canadian_uk"
+    }
+   ]
   }
  }
 }

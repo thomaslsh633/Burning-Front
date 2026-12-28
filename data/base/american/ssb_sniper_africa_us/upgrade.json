@@ -1,0 +1,25 @@
+{
+ "infantry": {
+  "special_services_sniper_spotter_bolster_uk": {
+   "coh3_ref": "upgrade/british_africa/infantry/special_services_sniper_spotter_bolster_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "sight",
+     "add": 1.07
+    },
+    {
+     "type": "stat",
+     "stat": "detection",
+     "add": 1.07
+    }
+   ]
+  }
+ }
+}

@@ -18,6 +18,12 @@
     "fire": "panzerbuchse"
    }
   },
+  "panzerschreck_panzerjager_ak": {
+   "name": "weapon.panzerschreck_panzerjager_ak.name",
+   "sound": {
+    "fire": "bazooka"
+   }
+  },
   "mp40_crew_ak": {
    "name": "weapon.mp40_crew_ak.name",
    "sound": {
@@ -72,6 +78,12 @@
     "fire": "hmg"
    }
   },
+  "breda_38_hull_m13_40_ak": {
+   "name": "weapon.breda_38_hull_m13_40_ak.name",
+   "sound": {
+    "fire": "lmg"
+   }
+  },
   "mg34_coaxial_panzer_iii_ak": {
    "name": "weapon.mg34_coaxial_panzer_iii_ak.name",
    "sound": {
@@ -96,6 +108,12 @@
     "fire": "grenade"
    }
   },
+  "mg42_stug_iii_ger": {
+   "name": "weapon.mg42_stug_iii_ger.name",
+   "sound": {
+    "fire": "hmg"
+   }
+  },
   "88mm_tiger_ak": {
    "name": "weapon.88mm_tiger_ak.name",
    "sound": {
@@ -104,6 +122,12 @@
   },
   "mg34_coaxial_tiger_i_ger": {
    "name": "weapon.mg34_coaxial_tiger_i_ger.name",
+   "sound": {
+    "fire": "hmg"
+   }
+  },
+  "mg34_tiger_ger": {
+   "name": "weapon.mg34_tiger_ger.name",
    "sound": {
     "fire": "hmg"
    }
@@ -149,6 +173,28 @@
     "id": "tank_trap_ak",
     "anim_class": "static"
    }
+  }
+ },
+ "upgrade": {
+  "elite_forces_medical_supplements_squad_upgrade_ak": {
+   "name": "upgrade.elite_forces_medical_supplements_squad_upgrade_ak.name",
+   "icon": "elite_forces_medical_supplements_squad_upgrade_ak"
+  },
+  "elite_forces_long_war_veterans_squad_upgrade_ak": {
+   "name": "upgrade.elite_forces_long_war_veterans_squad_upgrade_ak.name",
+   "icon": "elite_forces_long_war_veterans_squad_upgrade_ak"
+  },
+  "elite_forces_field_modifications_side_skirts_ak": {
+   "name": "upgrade.elite_forces_field_modifications_side_skirts_ak.name",
+   "icon": "elite_forces_field_modifications_side_skirts_ak"
+  },
+  "mg42_stug_ak": {
+   "name": "upgrade.mg42_stug_ak.name",
+   "icon": "mg42_stug_ak"
+  },
+  "mg42_tiger_ak": {
+   "name": "upgrade.mg42_tiger_ak.name",
+   "icon": "mg42_tiger_ak"
   }
  }
 }

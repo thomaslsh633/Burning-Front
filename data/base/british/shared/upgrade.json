@@ -1,0 +1,59 @@
+{
+ "vehicle": {
+  "weapon_75mm_churchill_uk": {
+   "coh3_ref": "upgrade/british/vehicle/weapon_75mm_churchill_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 100
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "replace_weapon",
+     "from": "40mm_churchill_uk",
+     "to": "75mm_churchill_uk"
+    }
+   ]
+  },
+  "vehicle_tulips_africa_uk": {
+   "coh3_ref": "upgrade/british_africa/vehicle/vehicle_tulips_africa_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 70
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_ability",
+     "ability": "polish_cavalry_tulip_rocket_strike_humber_africa_uk"
+    },
+    {
+     "type": "add_ability",
+     "ability": "polish_cavalry_tulip_rocket_strike_stuart_africa_uk"
+    }
+   ]
+  },
+  "utility_kit_stuart_uk": {
+   "coh3_ref": "upgrade/british/vehicle/utility_kit_stuart_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 40
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_ability",
+     "ability": "smoke_stuart_uk"
+    },
+    {
+     "type": "heal",
+     "stationary": true,
+     "hp": 92
+    }
+   ]
+  }
+ }
+}

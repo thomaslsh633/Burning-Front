@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gameData } from '../helpers/game-data.js';
-import { vetClass, rankMods } from '../../src/logic/status/index.js';
+import { vetClass, unitMods } from '../../src/logic/status/index.js';
 
 const d = gameData(), v = d.balance.veterancy;
 const json = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
@@ -20,10 +20,10 @@ test('classes: first match wins, a hand placement beats the match, the last clas
   for (const [id, c] of Object.entries(v.squads)) assert.ok(d.units.sbps[id] && v.classes.some(x => x.id === c), `${id} → ${c}`);
 });
 
-test('rankMods: the class ranks up to the unit\'s rank, *_add summed, the rest multiplied; rank 0 has none', () => {
+test('unitMods: the class ranks up to the unit\'s rank, *_add summed, the rest multiplied; rank 0 has none', () => {
   const r = vetClass('riflemen_us', d).ranks, u = { sbps: 'riflemen_us' };
-  assert.deepEqual(rankMods({ ...u, rank: 0 }, d), {});
-  const m = rankMods({ ...u, rank: 3 }, d);
+  assert.deepEqual(unitMods({ ...u, rank: 0 }, d), {});
+  const m = unitMods({ ...u, rank: 3 }, d);
   for (const k of new Set(r.flatMap(Object.keys))) {
     const vals = r.map(x => x[k]).filter(x => x != null);
     assert.ok(Math.abs(m[k] - (k.endsWith('_add') ? vals.reduce((a, b) => a + b, 0) : vals.reduce((a, b) => a * b, 1))) < 1e-9, k);

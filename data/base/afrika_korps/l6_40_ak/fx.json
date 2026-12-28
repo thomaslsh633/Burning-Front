@@ -27,5 +27,15 @@
     "order": 0
    }
   }
+ },
+ "upgrade": {
+  "spotting_scope_l6_40_ger": {
+   "name": "upgrade.spotting_scope_l6_40_ger.name",
+   "icon": "spotting_scope_l6_40_ger"
+  },
+  "flamethrower_l640_ak": {
+   "name": "upgrade.flamethrower_l640_ak.name",
+   "icon": "flamethrower_l640_ak"
+  }
  }
 }

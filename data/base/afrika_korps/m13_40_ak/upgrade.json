@@ -1,0 +1,37 @@
+{
+ "vehicle": {
+  "m13_40_hull_mg_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/m13_40_hull_mg_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 50
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_weapon",
+     "weapon": "breda_38_hull_m13_40_ak",
+     "members": 2,
+     "mount": "fixed"
+    }
+   ]
+  },
+  "m13_40_he_rounds_ak": {
+   "coh3_ref": "upgrade/afrika_korps/vehicle/m13_40_he_rounds_ak",
+   "scope": "unit",
+   "cost": {
+    "munition": 60
+   },
+   "build_turns": 5,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "weapon_penetration",
+     "mult": 1.2
+    }
+   ]
+  }
+ }
+}

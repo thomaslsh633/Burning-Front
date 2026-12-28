@@ -5,7 +5,7 @@ import { distance, fromKey, inside } from '../hex/index.js';
 import { unitAt, putUnit } from '../state/index.js';
 import { mapOf, isCollapsed, isUnbuilt, hexAt, structureAt } from '../terrain/index.js';
 import { canAfford, priceOf, slotBuilding } from '../economy/index.js';
-import { rankMods } from '../status/index.js';
+import { unitMods } from '../status/index.js';
 import { canRepair } from '../lifecycle/index.js';
 
 /**
@@ -104,7 +104,7 @@ export const hasBuilder = (state, siteId, data) => builders(state, state.units[s
 
 /** One more turn of work on a site: the fastest builder by it does 1 turn × its veterancy build speed (CoH3 BUILD_RATE). */
 export function work(state, siteId, data) {
-  const u = state.units[siteId], speed = Math.max(1, ...builders(state, u, data).map(b => rankMods(b, data).build_speed ?? 1));
+  const u = state.units[siteId], speed = Math.max(1, ...builders(state, u, data).map(b => unitMods(b, data).build_speed ?? 1));
   return { state: putUnit(state, { ...u, timers: { ...u.timers, build: Math.max(0, u.timers.build - speed) } }), events: [] };
 }
 

@@ -1,0 +1,24 @@
+{
+ "vehicle": {
+  "utility_kit_stuart_uk": {
+   "coh3_ref": "upgrade/british/vehicle/utility_kit_stuart_uk",
+   "scope": "unit",
+   "cost": {
+    "munition": 40
+   },
+   "build_turns": 3,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "add_ability",
+     "ability": "smoke_stuart_uk"
+    },
+    {
+     "type": "heal",
+     "stationary": true,
+     "hp": 92
+    }
+   ]
+  }
+ }
+}

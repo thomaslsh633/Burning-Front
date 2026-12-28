@@ -28,8 +28,7 @@
    "source": "produced",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "vehicle_tulips_africa_uk",
      "royal_engineers_vehicle_retrofits_humber_uk"
     ]

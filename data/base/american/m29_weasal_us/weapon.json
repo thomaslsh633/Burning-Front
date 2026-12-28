@@ -1,42 +1,49 @@
 {
- "light_machine_gun": {
-  "breda_38_hull_m13_40_ak": {
-   "coh3_ref": "weapon/afrika_korps/small_arms/machine_gun/light_machine_gun/breda_38_hull_m13_40_ak",
-   "class": "lmg",
+ "heavy_machine_gun": {
+  "30cal_weasal_us": {
+   "coh3_ref": "weapon/american/small_arms/machine_gun/heavy_machine_gun/30cal_weasal_us",
+   "class": "hmg",
    "fire_rule": "volley",
    "damage": 4,
    "damage_type": "True Damage",
    "penetration": {
-    "near": 1,
-    "mid": 1,
+    "near": 2,
+    "mid": 2,
     "far": 1
    },
+   "vs_target": {
+    "sniper": {
+     "accuracy": 2
+    }
+   },
    "traits": [
+    "anti_air_through_cover",
+    "targets_garrison",
     "fire_on_move",
     "reveals_on_fire"
    ],
    "attack": {
     "fire_mode": "direct",
     "accuracy": {
-     "near": 0.5,
-     "mid": 0.45,
-     "far": 0.4
+     "near": 0.73,
+     "mid": 0.66,
+     "far": 0.6
     },
     "range_hex": {
      "min": 0,
-     "max": 7
+     "max": 6
     },
     "shots_per_turn": {
-     "near": 43,
-     "mid": 38,
-     "far": 34
+     "near": 34,
+     "mid": 24,
+     "far": 22
     },
     "damage_per_shot": {
      "near": 4,
      "mid": 4,
      "far": 4
     },
-    "arc_deg": 20,
+    "arc_deg": 30,
     "vs_cover": {
      "light": {
       "accuracy": 0.5,

@@ -1,5 +1,17 @@
 # Upgrades beyond weapon kits: plan (2026-12-28)
 
+**Done 2026-12-28.** Built with your four recommended answers, with these changes:
+- 34 upgrades, not 42. Held back: the 3 pintles the base loadout already has (CoH3 hardpoint slot 0), 4 with no published
+  number (Wehrmacht and 4×4 side skirts, 221 radio, 4×4 Scout Commander: so no `reveal` effect yet), and 2 whose ability
+  is not imported (the Scout package, the Semovente's Improved Artillery Rounds).
+- Effect names follow the existing schema: `stat` instead of `modify`, `members` instead of `num`. Side skirts are `hp`
+  (+80, as coh3stats gives), not a new `armor` key; no `barrage_range`. `heal` is per second in the file (CoH3 units)
+  and HP per turn in the game; `stationary` covers the Stuart's repair. Long War Veterans also grant XP (`add_xp`).
+- The importer now skips a battlegroup upgrade from another faction's tree: the Afrikakorps Medical Supplements had been
+  listed on 40 US and British squads.
+- A new ⚙ Upgrades row in the menu, and one detail line per effect before buying. Weapon names for the new upgrades are
+  in `data/i18n`; older kits still show some weapon ids.
+
 Roadmap item 7 (`docs/roadmap.md`). It covers:
 - the Panzerbüchse 41 and radio antenna on the 221;
 - the Panzer III / StuG gun swap;

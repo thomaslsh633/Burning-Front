@@ -1,0 +1,20 @@
+{
+ "vehicle": {
+  "communication_cables_kettenkrad_ger": {
+   "coh3_ref": "upgrade/german/vehicle/communication_cables_kettenkrad_ger",
+   "scope": "unit",
+   "cost": {
+    "munition": 40
+   },
+   "build_turns": 2,
+   "limit": 1,
+   "effects": [
+    {
+     "type": "stat",
+     "stat": "capture_rate",
+     "mult": 1.33
+    }
+   ]
+  }
+ }
+}

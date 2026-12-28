@@ -32,6 +32,7 @@ import { turn } from './turn.js';
 
 const MODES = { move, attack, skill, place, exit, turn };
 const BUTTONS = { emplace: 'Emplace', pack: 'Pack', hold: 'Hold', retreat: 'Retreat', reinforce: 'Reinforce', exit: 'Exit', unload: 'Unload' };
+const WEAPON_EFFECTS = ['add_weapon', 'replace_weapon'];   // an upgrade made only of these is listed under Weapons
 
 /** { store, data, onUiChange(ui), zoom } → { ui(), actions(), highlights(), canUndo(), onIntent(intent) }. zoom: the starting zoom (phones: larger hexes). */
 export function createController({ store, data, onUiChange = () => {}, zoom: startZoom = 1 }) {
@@ -294,8 +295,12 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
         { cost: ab.cost, sub: { cooldown: u.cooldowns[id] ?? 0 }, targeted: ab.target !== 'self', why: skillReady(s, u, id, data) });
     });
     const wpn = [
-      ...(data.units.sbps[u.sbps].upgrades?.list || []).map(id => item(`upgrade:${id}`, 'wpn', 'upgrade', { type: 'upgrade', id },
-        { cat: 'weapons', cost: data.units.upgrade[id]?.cost, why: why({ type: 'Upgrade', unit: u.id, upgrade: id }) })),
+      // weapon kits, mounted guns and swaps under Weapons; every other upgrade (stats, healing, packages) under Upgrades
+      ...(data.units.sbps[u.sbps].upgrades?.list || []).map(id => {
+        const gun = (data.units.upgrade[id]?.effects || []).every(e => WEAPON_EFFECTS.includes(e.type));
+        return item(`upgrade:${id}`, 'wpn', gun ? 'upgrade' : 'upgrade_kit', { type: 'upgrade', id },
+          { cat: gun ? 'weapons' : 'upgrades', cost: data.units.upgrade[id]?.cost, why: why({ type: 'Upgrade', unit: u.id, upgrade: id }) });
+      }),
       ...data.rules.conversions.conversions.filter(c => c.from === u.sbps).map(c => item(`convert:${c.to}`, 'wpn', 'convert', { type: 'unit', id: c.to },
         { cat: 'weapons', cost: c.cost, why: why({ type: 'Convert', unit: u.id, to: c.to }) })),
     ];

@@ -29,9 +29,7 @@
    "upgrades": {
     "slots": -1,
     "list": [
-     "lmg_panzergrenadier_ak"
-    ],
-    "pending": [
+     "lmg_panzergrenadier_ak",
      "elite_forces_skirmisher_g43_panzergrenadier_ak",
      "elite_forces_medical_supplements_squad_upgrade_ak"
     ]

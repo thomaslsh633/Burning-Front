@@ -29,11 +29,12 @@
    "source": "upgrade",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
-     "mg34_panzer_ak",
+    "list": [
      "elite_forces_field_modifications_side_skirts_ak",
      "elite_forces_long_war_veterans_squad_upgrade_ak"
+    ],
+    "pending": [
+     "mg34_panzer_ak"
     ]
    },
    "abilities": [

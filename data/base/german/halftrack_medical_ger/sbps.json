@@ -30,8 +30,7 @@
    "source": "restored",
    "upgrades": {
     "slots": -1,
-    "list": [],
-    "pending": [
+    "list": [
      "spotting_scopes_ger"
     ]
    },

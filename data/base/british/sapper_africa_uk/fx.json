@@ -12,6 +12,12 @@
     "fire": "flame"
    }
   },
+  "thompson_sappers_africa_uk": {
+   "name": "weapon.thompson_sappers_africa_uk.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "grenade_no69_africa_uk": {
    "name": "weapon.grenade_no69_africa_uk.name",
    "sound": {
@@ -48,6 +54,10 @@
   "piat_sapper_africa_uk": {
    "name": "upgrade.piat_sapper_africa_uk.name",
    "icon": "piat_sapper_africa_uk"
+  },
+  "royal_engineers_assault_engineers_thompson_africa_uk": {
+   "name": "upgrade.royal_engineers_assault_engineers_thompson_africa_uk.name",
+   "icon": "royal_engineers_assault_engineers_thompson_africa_uk"
   }
  }
 }

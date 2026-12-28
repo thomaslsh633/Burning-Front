@@ -281,7 +281,7 @@ export function convertVeterancy(rec, { vetIndex, vocab, scale }) {
     const mods = {};
     for (const f of vrec?.custom_property_bag?.custom_float_properties || []) {
       const { id, value } = f.custom_float_property;
-      // *_MULT_ADD is a change to the multiplier (-0.1 = ×0.9); rankMods multiplies, so store the multiplier.
+      // *_MULT_ADD is a change to the multiplier (-0.1 = ×0.9); unitMods multiplies, so store the multiplier.
       // range, sight and detection additions are CoH3 metres, stored in hexes (data/balance/scale.json)
       const ours = inv[id], v = id.endsWith('_MULT_ADD') ? r2(1 + value) : /range_add|sight_add|detection_add/.test(ours) ? r2(value / scale.metres_per_hex) : value;
       if (ours) { if (ours in mods) notes.push(`${id} folded into ${ours}`); else mods[ours] = v; }
@@ -298,12 +298,22 @@ export function convertVeterancy(rec, { vetIndex, vocab, scale }) {
 // doctrine brings units only.
 const fromBattlegroup = ref => /\/battlegroups\//.test(ref ?? '');
 
-/** upgrade_bag → upgrade record; null when its effect is not in the data (written by hand later). */
-export function convertUpgrade(bag, { ref, weaponOfItem, scale }) {
+/** A hand-written effect (data/rules/upgrades.json, CoH3 units) in game units: sight / detection metres → hexes, heal per
+ * second → HP per turn (data/balance/scale.json). */
+export function effectInGameUnits(e, scale) {
+  if (e.type === 'heal' && e.per_second != null) { const { per_second, ...rest } = e; return { ...rest, hp: Math.round(per_second * scale.seconds_per_turn) }; }
+  if (e.type === 'stat' && e.add != null && ['sight', 'detection'].includes(e.stat)) return { ...e, add: r2(e.add / scale.metres_per_hex) };
+  return e;
+}
+
+/** upgrade_bag → upgrade record; null when its effect is neither in the data nor written by hand (`effects`, from
+ * data/rules/upgrades.json, in CoH3 units). */
+export function convertUpgrade(bag, { ref, weaponOfItem, scale, effects = null }) {
   const notes = [];
   const item = (JSON.stringify(bag.requirements_to_complete || []).match(/ebps\/races\/[a-z_]+\/weapons\/[a-z0-9_/]+/) || [])[0];
   const weapon = item ? weaponOfItem(item) : null;
-  if (!weapon) return { record: null, notes: ['effect not in CoH3 data (state tree): write by hand'] };
+  if (!weapon && !effects) return { record: null, notes: ['effect not in CoH3 data (state tree): write by hand'] };
+  if (effects) notes.push('effects from data/rules/upgrades.json');
   const cost = Object.fromEntries(['manpower', 'munition', 'fuel'].map(k => [k, Math.round(bag.time_cost?.cost?.[k] || 0)]).filter(([, v]) => v));
   // only "must be present" player-upgrade conditions (mutually exclusive squad upgrades are is_present = False)
   // inside a required_any_in_list group the conditions are alternatives (any one is enough)
@@ -325,7 +335,7 @@ export function convertUpgrade(bag, { ref, weaponOfItem, scale }) {
   for (const l of [reqs, anyReqs]) l.splice(0, l.length, ...new Set(l));
   return { record: { coh3_ref: ref, scope: bag.owner_type === 'player' ? 'player' : 'unit', cost, build_turns: turnsOf(bag.time_cost?.time_seconds, scale),
     ...(reqs.length || anyReqs.length ? { requires: { ...(reqs.length ? { upgrades: reqs } : {}), ...(anyReqs.length ? { any_upgrades: anyReqs } : {}) } } : {}), ...(bag.local_max_limit ? { limit: Math.round(bag.local_max_limit) } : {}),
-    effects: [{ type: 'add_weapon', weapon }] }, notes };
+    effects: effects ? effects.map(e => effectInGameUnits(e, scale)) : [{ type: 'add_weapon', weapon }] }, notes };
 }
 
 const TARGET = { tp_position: 'hex' };   // every other CoH3 target type (entity, squad, any) aims at a unit
