@@ -144,6 +144,13 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Refused-order messages:** every reason code has text in `data/i18n` (en, ko); `tests/presentation/ui/reasons.test.js`
   fails when a new one has none (state machine refusals exactly, `validate…` / `can…` / `…Check` returns by a source scan)
   (done 2026-12-28, `docs/refusal-messages-plan.md`). Left out: toast icons, messages with numbers.
+- **Field manual, restart, battle log:** the pause menu (two columns) has Battle log (`presentation/ui/log.js`, Copy to the
+  clipboard), Field manual (`manual.js`, numbers from data) and Restart battle (two taps; the start address is the save
+  meta's `setup`, so a save from before 2026-12-28 shows no Restart) (done 2026-12-28, `docs/field-manual-plan.md`).
+  The log is session-only: a continued game's log starts at the continue. Found while testing, not fixed (both older):
+  vs the computer on test32 a match can hang in the AI's turn on a page error, "no small-arms model grenade" (the throw
+  pose's `tool: grenade` has no model in `data/art/small-arms.json`) and "no outfit for undefined" (a unit whose faction
+  is missing reaches `models/infantry.js` soldierFor).
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning

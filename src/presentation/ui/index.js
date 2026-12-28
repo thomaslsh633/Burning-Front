@@ -9,4 +9,6 @@ export { resultModel } from './result.js';
 export { DEFAULT_SETTINGS, withDefaults, mountSettings } from './settings.js';
 export { mountMenu, mapGroups, setupRows } from './menu.js';
 export { rosterModel } from './roster.js';
+export { logModel } from './log.js';
+export { manualModel } from './manual.js';
 export { objectiveLines, briefingModel, objectivesModel } from './mission.js';

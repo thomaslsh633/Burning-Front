@@ -29,6 +29,11 @@
 - `rosterModel` (roster.js): the roster drawer — the side's own units in the order made (map banner, name, men, state tags)
   and its standing production buildings; `hudModel` gives none while the computer plays (`computer`) or events play;
   `mountHud` draws the tab and drawer (rows rebuilt only when they change) — 2026-12-27
+- `logModel` (log.js): the battle log — this session's events as lines the reading side may see (the curtain's fog
+  rules), grouped by turn, newest first, and the same as plain text oldest first for Copy; `manualModel` (manual.js): the
+  field manual's five tabs as blocks (heading, paragraph, list, table), numbers from `data/balance`, `data/rules/terrain`
+  and the PC keys (`presentation/input` KEYS); `mountHud` draws both over the pause menu (`pause.sheet`) and the
+  Restart button (`pause.restart`, `pause.armed`) — 2026-12-28
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

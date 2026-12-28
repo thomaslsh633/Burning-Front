@@ -47,8 +47,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   skirmish setup (map, mode, starting resources, victory tickets or round limit, fog of war, each side's faction, who
   plays red, the second side's bonus, seed; 2026-12-27) → battle → result with the after-action report (per side: units
   produced, lost, enemy destroyed, points held, most experienced unit; turns) → main menu. The battle autosaves after
-  every command and drops the autosave when the match ends; the pause menu (≡ or Esc) resumes, saves, changes settings
-  and quits to the menu. Settings: language, animation speed, reduce motion, each faction's colour. Installable as an
+  every command and drops the autosave when the match ends; the pause menu (≡ or Esc) resumes, saves, opens the battle
+  log and the field manual, restarts the battle (two taps; it loads the battle's start address again, also from a
+  continued save made since 2026-12-28), changes settings and quits to the menu (2026-12-28). Battle log: this session's
+  events by turn, newest first, under the curtain's fog rules (own losses, gains, production, ranks, points taken and
+  lost; enemy units only once destroyed), Copy puts it on the clipboard as text; not saved. Field manual: victory, terrain
+  and cover, combat, orders and controls, its numbers read from the rules data when it opens. Settings: language, animation speed, reduce motion, each faction's colour. Installable as an
   app that plays offline (PWA).
 - Missions (2026-11-30, D4; `logic/mission`, data `data/missions/<id>/mission.json`): a map, both sides' factions, budgets
   and placed units (named ones keep their ids), named areas, objectives (destroy, capture, escort, reach, hold, survive,
@@ -391,7 +395,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   unit ready, rank, point captured, turn start) and a tick on taps; at most three a batch; volume in Settings (Off / 30 / 60 / 100 %).
   Full screen: the ⛶ button in the top bar (landscape lock where the browser allows; hidden where full screen is not offered).
 - Angular UI: border-radius ≤ 2 px; frame order cream edge > matte grey shade > blue-grey plate; unit card, tray buttons and combat previews use the same plate (v204).
-- Turn-end button: icon only; no idle-unit popup; briefing / log reachable from the settings menu (v205).
+- Turn-end button: icon only; no idle-unit popup; briefing / log reachable from the settings menu (v205; the rewrite's log is in the pause menu, §2).
 - Theme presets taken from CoH3 UI colours only (v205).
 
 ## 9. Visual direction

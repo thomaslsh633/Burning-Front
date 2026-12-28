@@ -108,6 +108,15 @@ html, body { margin: 0; height: 100%; background: var(--backdrop); color: var(--
 .menu-plate { width: min(520px, 92vw); max-height: 92vh; overflow: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
 .menu-title { margin: 4px 0 8px; font: 800 30px var(--font); text-align: center; } .menu-head { margin: 4px 0; font: 700 18px var(--font); }
 .menu-btn { width: 100%; background: var(--plate-sel); } .menu-btn:disabled { opacity: .45; }
+.page-plate { max-height: 88vh; text-align: left; } .page-plate .ro-head { margin: -16px -20px 0; }
+.log-list { overflow: auto; display: flex; flex-direction: column; gap: 2px; } .log-line { padding: 2px 4px; font: 500 14px var(--font); }
+.man-tabs { display: flex; gap: 4px; flex-wrap: wrap; } .man-tab { flex: 1 1 0; min-height: 40px; padding: 0 6px; background: var(--plate-deep); font: 600 14px var(--font); }
+.man-tab.sel { background: var(--plate-sel); border-color: var(--pick); }
+.man-p { margin: 2px 0; font: 500 14px/1.4 var(--font); } .man-list { margin: 2px 0; padding-left: 18px; font: 500 14px/1.4 var(--font); } .man-list li { margin: 2px 0; }
+.man-table { border-collapse: collapse; font: 500 13px var(--font); margin: 4px 0; } .man-table th, .man-table td { padding: 3px 8px; border-bottom: 1px solid var(--plate-shade); text-align: left; }
+.man-table th { color: var(--plate-edge); font-weight: 700; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.menu-btn.armed { background: #5A2A22; border-color: var(--warn); }   /* Restart armed: the next tap loses this battle's progress */
 .menu-note { color: var(--warn); text-align: center; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: var(--touch); }
 .set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); color: var(--ink); background: var(--plate-deep);

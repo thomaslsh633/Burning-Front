@@ -1,5 +1,11 @@
 # Field manual, restart, battle log: plan (2026-12-28)
 
+**Done 2026-12-28.** Built as planned, with these changes: the copy result shows on the Copy button (Copied / This
+browser does not allow copying) instead of a toast; the log on screen is newest first and the copied text oldest first;
+point lines name the point's kind (Taken: Fuel point); the six pause choices sit in two columns (one column ran off a
+390 px tall screen); any other pause choice disarms an armed Restart. The SPEC line is §2 Screens (where the pause menu
+is), not §8.
+
 Roadmap item 5 (`docs/feature-gap.md` L13). The pause menu (≡, or Back with nothing left to step back from) today has
 Resume, Save, Quit and the settings. v214's pause menu also had a field manual (a sheet of rule pages), a two-tap
 "restart operation" and a battle log tab. This plan adds the three to the pause menu, built from the rewrite's own data

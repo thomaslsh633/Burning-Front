@@ -38,7 +38,7 @@ Launch ─▶ Title ─▶ Main menu ─┬─▶ Skirmish setup ─▶ Battle �
                               ├─▶ Load game
                               ├─▶ Settings
                               └─▶ Credits / licences
-Battle ─▶ Pause menu: resume · save · load · settings · briefing · battle log · surrender · quit to menu
+Battle ─▶ Pause menu: resume · save · battle log · field manual · restart · quit to menu · settings (built 2026-12-28; load, briefing, surrender later)
 ```
 
 | Screen | Content | Phase |
@@ -84,8 +84,11 @@ Battle ─▶ Pause menu: resume · save · load · settings · briefing · batt
   (banner, name, men, state) and production building; a row selects and brings it into view (2026-12-27, v214's drawer).
 - **Combat preview**, top-centre under the bar, only while previewing an attack or skill.
 - **Messages**: refusals as a short toast above the tray (icon + 2–4 words from i18n `reason.<code>`), 2 s, never on the map.
-- **Battle log**: collapsed into the pause menu (SPEC §8 v205), last 3 events as fading lines at the top-left during
-  playback only.
+- **Battle log**: in the pause menu (built 2026-12-28, `docs/field-manual-plan.md`): this session's events by turn,
+  newest first, fog as the turn curtain, Copy to the clipboard. Later: the last 3 events as fading lines at the top-left
+  during playback only.
+- **Field manual**: in the pause menu (built 2026-12-28): five tabs (victory, terrain, combat, orders, controls), numbers
+  from the rules data. The pause choices sit in two columns so they fit a landscape phone.
 - **Left-handed setting** mirrors card and tray.
 
 ### 4.2 Map layer

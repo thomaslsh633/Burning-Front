@@ -28,7 +28,7 @@ How this was checked:
 | L10 | Large emplacements: 7-hex howitzer / 88 mm pits | missing | `build` + `terrain` | P3 | `build/README`: multi-hex footprints later |
 | L11 | Counter-battery sound ranging | done 2026-12-11 | `combat` / `status` | P3 | `logic/vision` sound.js; the AI fires back at the marks |
 | L12 | Move animation by weight class (v207) | missing | `presentation/animation` | P3 | |
-| L13 | In-game field manual; restart mission; copy battle log | missing | `presentation/ui` | P3 | |
+| L13 | In-game field manual; restart mission; copy battle log | done 2026-12-28 | `presentation/ui`, `app/game.js` | P3 | `docs/field-manual-plan.md` |
 | — | CP milestones (CP2 −15 % build, CP5 heavy tanks), CP point bonus | dropped | — | — | SPEC §10: no command points; doctrines and research replace them |
 | — | Bail-out, abandoned vehicles | dropped | — | — | SPEC §10: vehicles are never abandoned |
 | — | Watch fire for every emplaced crew | dropped | — | — | SPEC §10: overwatch is for MG teams only (`Hold`) |

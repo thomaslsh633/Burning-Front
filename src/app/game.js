@@ -2,7 +2,7 @@
 // playback and the hot-seat curtain (D3-4); computer sides (D5). Wiring only, no rules. URL options: see boot.js, plus ?lang=ko|en (default: the browser's language).
 import { startMatch, mountBoard, fetchJson, appStorage, appSaves } from './boot.js';
 import { createController } from '../presentation/controller/index.js';
-import { hudModel, mountHud, curtainModel, resultModel, withDefaults } from '../presentation/ui/index.js';
+import { hudModel, mountHud, curtainModel, resultModel, withDefaults, logModel, manualModel } from '../presentation/ui/index.js';
 import { setFactionColour, teamColour } from '../presentation/render/index.js';
 import { createI18n } from '../services/i18n/index.js';
 import { attachKeys } from '../presentation/input/index.js';
@@ -29,16 +29,33 @@ export async function bootGame(doc, root = '.') {
   const clock = createClock(win), animator = createAnimator(), audio = createAudio(win, settings.volume);   // sound follows playback
   let prev = store.getState(), curtain = null, stop = null, pause = null, result = null, notice = null;
   const since = Object.fromEntries(Object.keys(prev.teams).map(k => [k, []]));   // events since each side's last TurnEnded
-  const log = [];   // every event this session, for the after-action report (a resumed game counts from the resume)
+  const log = [], begun = { turn: prev.match.turn, side: prev.match.side };   // every event this session, for the after-action report and the battle log (a resumed game counts from the resume)
   const apply = s => { settings = s; animator.speed(s.speed); audio.volume(s.volume); for (const [f, c] of Object.entries(s.colours)) setFactionColour(f, c); };
-  const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, ai: [...ai].join(','), at: Date.now() });
-  const toMenu = () => { win.location.href = `game.html${opt('lang') ? `?lang=${opt('lang')}` : ''}`; };
+  // the address this battle started from, without lang or resume: a restart loads it again (a save made before 2026-12-28 has none)
+  const start = new URLSearchParams(win.location.search); start.delete('lang'); start.delete('resume');
+  const setup = opt('resume') ? savedMeta?.setup ?? null : start.toString();
+  const meta = s => ({ turn: s.match.turn, map: s.map.id, mission: s.mission?.id ?? null, blue: s.teams.blue?.faction, red: s.teams.red?.faction, ai: [...ai].join(','), setup, at: Date.now() });
+  const withLang = q => { const p = [q, opt('lang') && `lang=${opt('lang')}`].filter(Boolean).join('&'); return `game.html${p ? `?${p}` : ''}`; };
+  const toMenu = () => { win.location.href = withLang(''); };
   // D3-5: the pause menu (≡, or Esc with nothing left to step back from), saving, settings, the result screen
   const pageIntent = i => {
-    if (i.id === 'pause') pause = { settings };
+    if (pause?.armed && i.id !== 'restart') pause = { ...pause, armed: false };   // Restart disarms on any other choice
+    if (i.id === 'pause') pause = { settings, restart: setup != null };
     if (i.id === 'resume') pause = null;
     if (i.id === 'save') { notice = t(saves.save('manual', store.getState(), meta(store.getState())) ? 'ui.menu.saved' : 'ui.menu.save_failed'); pause = null; }
-    if (i.id === 'settings') { apply(withDefaults(i.settings)); storage.set('settings', settings); pause = { settings }; }
+    if (i.id === 'settings') { apply(withDefaults(i.settings)); storage.set('settings', settings); pause = { ...pause, settings }; }
+    if (i.id === 'log') { const s = store.getState(); pause = { ...pause, sheet: 'log', copied: null, log: logModel(log, reader(s), t, { mission: s.mission && data.missions[s.mission.id], start: begun, kinds: Object.fromEntries(data.maps[s.map.id].points.map(p => [p.id, p.kind])) }) }; }
+    if (i.id === 'copy_log') {   // the browser's clipboard; the button says whether it worked
+      const done = copied => { if (pause?.sheet === 'log') { pause = { ...pause, copied }; redraw(); } };
+      if (win.navigator.clipboard?.writeText) win.navigator.clipboard.writeText(pause.log.text).then(() => done('ok'), () => done('failed')); else done('failed');
+    }
+    if (i.id === 'manual') pause = { ...pause, sheet: 'manual', tab: 0, manual: manualModel(store.getState(), data, t) };
+    if (i.id === 'manual_tab') pause = { ...pause, tab: i.tab };
+    if (i.id === 'sheet_close') pause = { ...pause, sheet: null };
+    if (i.id === 'restart' && setup != null) {   // two taps: the first arms it, the second loads the battle's start address again
+      if (pause?.armed) { win.location.href = withLang(setup); return undefined; }
+      pause = { ...pause, armed: true };
+    }
     if (i.id === 'quit') return toMenu();
     if (i.id === 'fullscreen') {   // landscape lock where the browser allows it (Android, fullscreen only)
       if (doc.fullscreenElement) doc.exitFullscreen?.();
@@ -50,6 +67,7 @@ export async function bootGame(doc, root = '.') {
   // one at a time, each played out before the next, and the player's input waits meanwhile (camera and playback work).
   const ai = new Set(store.getState().mission ? Object.keys(store.getState().teams).filter(k => k !== data.missions[store.getState().mission.id].player)
     : (opt('ai') ?? savedMeta?.ai ?? '').split(',').filter(k => k in store.getState().teams));
+  const reader = s => (ai.size ? Object.keys(s.teams).find(k => !ai.has(k)) : null) ?? s.match.side;   // whose log: the human side, or in hot-seat the side playing
   let aiRunning = false;
   async function runAi(side) {
     aiRunning = true;
@@ -72,7 +90,7 @@ export async function bootGame(doc, root = '.') {
       if (i.id === 'curtain') { curtain = null; lookAtOwn(); }
       return redraw();
     }
-    if (pause && i.type === 'back') return pageIntent({ id: 'resume' });
+    if (pause && i.type === 'back') return pageIntent({ id: pause.sheet ? 'sheet_close' : 'resume' });   // a sheet over the pause menu closes first
     if (curtain || pause || result || (animator.busy() && !['zoom', 'rotate'].includes(i.type))) return undefined;
     const before = controller.ui(), r = controller.onIntent(i), now = controller.ui();
     if (i.type === 'back' && now === before) return pageIntent({ id: 'pause' });   // nothing left to step back from
@@ -107,7 +125,9 @@ export async function bootGame(doc, root = '.') {
     });
   };
   store.subscribe((state, events) => {
-    const named = events.map(e => (e.type === 'UnitDestroyed' ? { ...e, sbps: prev.units[e.unit]?.sbps } : e));
+    const unitOf = id => state.units[id] ?? prev.units[id];   // names for the curtain, the result and the battle log
+    const named = events.map(e => (e.type === 'UnitDestroyed' ? { ...e, sbps: prev.units[e.unit]?.sbps }
+      : ['RankGained', 'CrewWiped'].includes(e.type) ? { ...e, sbps: unitOf(e.unit)?.sbps, team: e.team ?? unitOf(e.unit)?.team } : e));
     let handover = null;
     for (const e of named) {
       for (const k in since) since[k].push(e);

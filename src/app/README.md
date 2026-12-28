@@ -11,7 +11,9 @@
 
 Done (D3-5): `menu.js` `bootMenu(document)` — title, menus, setup, load, settings; `game.js` `bootGame(document)` — the
 battle with playback, curtain, autosave, pause and result; game.html runs the battle when the URL has `?map=` or
-`?resume=`, else the menus. `boot.js`: `startMatch`, `mountBoard`, `appStorage`, `appSaves`.
+`?resume=`, else the menus. The pause menu's battle log, field manual and Restart (2026-12-28): `game.js` keeps the
+session's events, the battle's start address (saved as `setup` in the save's meta; a restart loads it again) and the
+clipboard copy; the models are `presentation/ui` logModel / manualModel. `boot.js`: `startMatch`, `mountBoard`, `appStorage`, `appSaves`.
 
 Done: `greybox.js` `bootGreybox(document)` — the greybox (dev plan G-2): fetch data, start a 1v1, wire input → controller →
 store → view. URL options `?map=&blue=&red=&mode=&seed=`.

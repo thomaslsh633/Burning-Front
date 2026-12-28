@@ -62,14 +62,16 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
   const menu = el(doc, 'button', 'btn btn-menu', { onclick: page('pause'), ariaLabel: t('ui.menu'), title: t('ui.menu'), textContent: '≡' });
   const full = doc.fullscreenEnabled ? el(doc, 'button', 'btn btn-menu', { onclick: page('fullscreen'), ariaLabel: t('ui.fullscreen'), title: t('ui.fullscreen'), textContent: '⛶' }) : null;   // none on iPhone Safari
   const pause = el(doc, 'div', 'hud-curtain hud-pause'), result = el(doc, 'div', 'hud-curtain hud-result');
-  let pauseOpen = false;
+  const pageSheet = el(doc, 'div', 'hud-curtain hud-page-sheet');   // the battle log or field manual, over the pause menu
+  let sheetSig = '';
+  let pauseOpen = false, restart = null;   // restart: the pause menu's Restart button, relabelled when armed
   const goals = el(doc, 'div', 'hud-objectives plate', { onclick: () => goals.classList.toggle('closed') });   // a tap folds it to its head
   const end = el(doc, 'button', 'btn btn-end', { onclick: tap('end'), ariaLabel: t('ui.end_turn'), textContent: '⏭' });
   corner.append(speed, skip, undo, next, end);
   const rosterTab = el(doc, 'button', 'btn hud-roster-tab', { onclick: tap('roster'), ariaLabel: t('ui.roster.title') });
   const roster = el(doc, 'div', 'hud-roster plate', { role: 'dialog', ariaLabel: t('ui.roster.title') });
   let rosterSig = null;   // the rows are rebuilt only when what they show changes (the list keeps its scroll)
-  root.append(top, goals, preview, sheet, card, detail, tray, corner, rosterTab, roster, toast, curtain, pause, result, rotate);
+  root.append(top, goals, preview, sheet, card, detail, tray, corner, rosterTab, roster, toast, curtain, pause, pageSheet, result, rotate);
   const row = (label, value, cls = '') => {
     const d = el(doc, 'div', `row ${cls}`);
     d.append(el(doc, 'span', 'k', { textContent: label }), el(doc, 'span', 'v', { textContent: value }));
@@ -107,6 +109,38 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
     return c;
   }
   /** The drawer: a head with ✕, then a row per unit and per building; a tap on a row selects it. */
+  /** A field manual block: { h } heading, { p } paragraph, { list }, { table: { head, rows } }. */
+  function manualBlock(b) {
+    if (b.h) return el(doc, 'div', 'ro-sec', { textContent: b.h });
+    if (b.p) return el(doc, 'p', 'man-p', { textContent: b.p });
+    if (b.list) { const ul = el(doc, 'ul', 'man-list'); ul.append(...b.list.map(x => el(doc, 'li', '', { textContent: x }))); return ul; }
+    const table = el(doc, 'table', 'man-table'), tr = (cells, tag) => { const r = el(doc, 'tr', ''); r.append(...cells.map(c => el(doc, tag, '', { textContent: c }))); return r; };
+    table.append(tr(b.table.head, 'th'), ...b.table.rows.map(r => tr(r, 'td')));
+    return table;
+  }
+
+  /** The battle log or field manual sheet: a head with ✕; the log: Copy (its label says whether copying worked) and the
+   * turns newest first; the manual: its tabs and the open tab's blocks. */
+  function pagePlate(ps) {
+    const plate = el(doc, 'div', 'menu-plate plate page-plate'), head = el(doc, 'div', 'ro-head');
+    head.append(el(doc, 'span', '', { textContent: t(ps.sheet === 'manual' ? 'manual.title' : 'ui.log.title') }),
+      el(doc, 'button', 'btn', { onclick: page('sheet_close'), ariaLabel: t('ui.roster.close'), title: t('ui.roster.close'), textContent: '✕' }));
+    if (ps.sheet === 'manual') {
+      const tabs = el(doc, 'div', 'man-tabs', { role: 'tablist' }), body = el(doc, 'div', 'log-list man-body');
+      tabs.append(...ps.manual.tabs.map((x, i) => el(doc, 'button', `btn man-tab${i === ps.tab ? ' sel' : ''}`, { role: 'tab', textContent: x.title, onclick: page('manual_tab', { tab: i }) })));
+      body.append(...ps.manual.tabs[ps.tab].blocks.map(manualBlock));
+      plate.append(head, tabs, body);
+      return plate;
+    }
+    const copy = el(doc, 'button', `btn menu-btn${ps.copied === 'failed' ? ' lack' : ''}`, { onclick: page('copy_log'),
+      textContent: t(ps.copied === 'ok' ? 'ui.log.copied' : ps.copied === 'failed' ? 'ui.log.copy_failed' : 'ui.log.copy') });
+    const list = el(doc, 'div', 'log-list');
+    list.append(...(ps.log.groups.length ? ps.log.groups.flatMap(g => [...(g.head ? [el(doc, 'div', 'ro-sec', { textContent: g.head })] : []),
+      ...g.lines.map(l => el(doc, 'div', 'log-line', { textContent: l }))]) : [el(doc, 'div', 'ro-empty', { textContent: t('ui.log.empty') })]));
+    plate.append(head, copy, list);
+    return plate;
+  }
+
   function rosterRows(r) {
     const headRow = el(doc, 'div', 'ro-head');
     headRow.append(el(doc, 'span', '', { textContent: t('ui.roster.title') }), el(doc, 'button', 'btn btn-icon', { onclick: tap('roster'), ariaLabel: t('ui.roster.close'), title: t('ui.roster.close'), textContent: '✕' }));
@@ -160,12 +194,18 @@ export function mountHud(root, { onIntent, t, portrait = () => null }) {
         const box = el(doc, 'div', 'set-box');
         mountSettings(box, { t, settings: m.pause.settings, onChange: s => onIntent({ type: 'page', id: 'settings', settings: s }) });
         const plate = el(doc, 'div', 'menu-plate plate');
-        plate.append(el(doc, 'h2', 'menu-head', { textContent: t('ui.menu') }),
-          ...[['resume', 'ui.menu.resume'], ['save', 'ui.menu.save'], ['quit', 'ui.menu.quit']].map(([id, key]) => el(doc, 'button', 'btn menu-btn', { textContent: t(key), onclick: page(id) })),
-          el(doc, 'h2', 'menu-head', { textContent: t('ui.settings') }), box);
+        const grid = el(doc, 'div', 'menu-grid');   // two columns, so the six choices fit a landscape phone
+        restart = m.pause.restart ? el(doc, 'button', 'btn menu-btn', { onclick: page('restart') }) : null;
+        grid.append(...[['resume', 'ui.menu.resume'], ['save', 'ui.menu.save'], ['log', 'ui.menu.log'], ['manual', 'ui.menu.manual']].map(([id, key]) => el(doc, 'button', 'btn menu-btn', { textContent: t(key), onclick: page(id) })),
+          ...(restart ? [restart] : []), el(doc, 'button', 'btn menu-btn', { textContent: t('ui.menu.quit'), onclick: page('quit') }));
+        plate.append(el(doc, 'h2', 'menu-head', { textContent: t('ui.menu') }), grid, el(doc, 'h2', 'menu-head', { textContent: t('ui.settings') }), box);
         pause.replaceChildren(plate);
       }
       pauseOpen = !!m.pause;
+      const ps = m.pause?.sheet ? m.pause : null, psSig = ps ? JSON.stringify([ps.sheet, ps.copied, ps.log?.text, ps.tab]) : '';
+      pageSheet.hidden = !ps;
+      if (psSig !== sheetSig) { sheetSig = psSig; if (ps) pageSheet.replaceChildren(pagePlate(ps)); }
+      if (m.pause && restart) { restart.textContent = t(m.pause.armed ? 'ui.menu.restart_confirm' : 'ui.menu.restart'); restart.classList.toggle('armed', !!m.pause.armed); }
       result.hidden = !m.result;
       if (m.result) {
         const plate = el(doc, 'div', 'menu-plate plate'), r = m.result;

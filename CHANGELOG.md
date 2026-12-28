@@ -3,6 +3,16 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Field manual, restart, battle log (2026-12-28)
+- The pause menu has three new choices, in two columns so all fit a landscape phone: Battle log, Field manual and
+  Restart battle.
+- Battle log: what your side saw this session, by turn and newest first (own losses, units produced, ranks, guns manned
+  again, points taken and lost, enemy units destroyed, mission news, the end); Copy puts it on the clipboard.
+- Field manual: five tabs (Victory, Terrain, Combat, Orders, Controls); the numbers (ticket loss per victory point lead,
+  move costs, cover, suppression thresholds, keys) come from the game's rules, so the manual changes when they do.
+- Restart battle: two taps start the same battle again from turn 1, also from a continued save (saves made before
+  this change have no Restart).
+
 ## rewrite — Charcoal UI (2026-12-28)
 - Panels, buttons, menus and the page behind them are charcoal grey instead of navy slate; the setup screen's dropdowns
   and number boxes are charcoal too (they were the browser's white). Side colours, tray group colours, the cream edges
