@@ -6,6 +6,12 @@
     "fire": "rifle"
    }
   },
+  "mp44_ir_sturmpioneer_ger": {
+   "name": "weapon.mp44_ir_sturmpioneer_ger.name",
+   "sound": {
+    "fire": "smg"
+   }
+  },
   "grenade_pioneer_m39_ger": {
    "name": "weapon.grenade_pioneer_m39_ger.name",
    "sound": {

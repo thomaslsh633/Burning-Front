@@ -120,7 +120,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   logistics units (by design) and garrison structures (fighting positions, bunkers: their occupants fire). The built
   25-pdr howitzer pits, goon gun pit and Hardpoint fire since 2026-12-27 (`docs/silent-structures-plan.md`; the
   25-pdr barrage is a designer override of 8 CoH3 shells; `tests/data/firing.test.js` covers structures).
-- **Korean text:** 1409 of 1528 text keys in use have no Korean text (English: 782 missing after `node tools/i18n/seed.js`).
+- **Korean text:** every key the game shows has Korean and English text (2026-12-28; `tools/data-links.js` `shownKeys`).
+  Not shown yet, so not written: unit descriptions and short names, crew entity names, vehicle weapon names.
 - **Not imported yet:** abilities (link warnings in `reports/data-links.md`), global and doctrine upgrades (global: a later plan).
 - **Barrages / blind fire / counter-battery:** built (blind fire and counter-battery 2026-12-11, delayed barrages
   2026-12-18, SPEC §5; the AI discounts a delayed barrage at a target that can walk away, `ai.json` `attack.delayed_factor`).

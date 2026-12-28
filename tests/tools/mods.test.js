@@ -97,7 +97,7 @@ test('without its text the new squad is reported as missing text', () => {
   const root = withMods([EXAMPLE]);
   const before = missing(buildData(root).warnings);
   fs.rmSync(path.join(root, 'mods', EXAMPLE, 'i18n'), { recursive: true });
-  assert.equal(missing(buildData(root).warnings), before + 3, 'name, short and desc of the new squad');
+  assert.equal(missing(buildData(root).warnings), before + 1, 'the new squad\'s name (the game shows no short name or description)');
 });
 
 test('a text file must be named by a language code and hold strings', () => {

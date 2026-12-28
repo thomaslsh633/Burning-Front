@@ -1845,7 +1845,7 @@
    "upgrades": {
     "sturmpioneer_leader_ir_mp44_ger": {
      "fire": {
-      "infantry": 45.84,
+      "infantry": 64.56,
       "armour": 15.42
      },
      "life": {

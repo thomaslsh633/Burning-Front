@@ -1,6 +1,16 @@
 {
   "about": "Effects of CoH3 squad upgrades that the published CoH3 data leaves in state trees (docs/upgrades-plan.md, SPEC §7 Upgrades). Written by hand from coh3stats' description and the upgrade's own UI text arguments; `source` quotes it, `note` says what is read into it or left out. The importer takes cost, limit, requirements and build time from CoH3 and the effects from here (CoH3 units: sight / detection in metres, heal per second). Not here, so still pending: upgrades that are conversions (data/rules/conversions.json coh3_upgrade), the pintle guns the base loadout already has (mg34_panzer_ak, mg42_tiger_ger, mg42_king_tiger_ger: CoH3 hardpoint slot 0), upgrades with no published number (side_skirts_mechanized_ger, truck_4x4_side_skirts_us, radio_armored_car_ger, command_truck_4x4_us), packages and barrages whose abilities are not imported (utility_scout_us, semovente_improved_barrages_ak), and the Torch hero picks, camouflage and Marking Fire.",
   "upgrades": {
+    "sturmpioneer_leader_ir_mp44_ger": {
+      "effects": [
+        {
+          "type": "add_weapon",
+          "weapon": "mp44_ir_sturmpioneer_ger"
+        }
+      ],
+      "source": "CoH3 upgrade data: ir_mp44_upgrade gives the squad leader w_mp44_ir_sturmpioneer_ger (the importer read the flamethrower its inventory requirement names instead).",
+      "note": "The weapon only; anything else the kit does is not read."
+    },
     "hmg_sherman_us": {
       "effects": [
         {

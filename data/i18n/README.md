@@ -9,8 +9,9 @@ Every player-visible string: unit, weapon and terrain names, UI labels, log temp
   keys in use that `en.json` lacks (from coh3stats) and never overwrites. CoH3 leaves crew members and many vehicle
   weapons unnamed; those are written by hand.
 - `npm run build:data` merges these files with each enabled mod's `i18n/<lang>.json` into `data/generated/i18n.json`
-  and lists, per language, the keys in use that have no text (`reports/data-links.md`). The game falls back to English,
-  then to the key itself.
+  and lists, per language, the keys the game shows that have no text (`reports/data-links.md`): squad, upgrade and
+  ability names, the weapons an ability fires or an upgrade gives, and map and mission text. The game falls back to
+  English, then to the id.
 - Edited by: You. Data files hold numbers, ids and keys only — never display text (that goes here).
 
 ## Korean translation rules
@@ -45,5 +46,28 @@ Every player-visible string: unit, weapon and terrain names, UI labels, log temp
 | tank trap (AT obstacle) | 대전차 장애물 | 1 |
 | wreck | 잔해 | 1 |
 | collapse (building) | 붕괴 | 1 |
+| squad / section / team (a unit) | 분대 | 1 |
+| tank destroyer | 구축전차 | 1 |
+| assault gun (StuG) | 돌격포 | 1 |
+| self-propelled artillery, SPG, gun motor carriage | 자주포 | 1 |
+| half-track | 반궤도 차량 | 1 |
+| recovery vehicle | 구난 차량 | 1 |
+| pack howitzer | 산포 | 1 |
+| emplacement, fighting position, pit | 진지 | 1 |
+| MG nest | 기관총좌 | 1 |
+| Panzer III / Panzer IV | 3호 전차 / 4호 전차 | 1 |
+| Panzergrenadier | 기갑척탄병 | 1 |
+| Fallschirmjäger / Jäger | 강하엽병 / 엽병 | 1 |
+| Pioneer / Sturmpioneer / Fallschirmpioneer | 공병 / 돌격공병 / 강하공병 | 1 |
+| Stoßtruppen | 돌격대 | 1 |
+| Tiger / Panther | 티거 / 판터 | 4 |
+| Bersaglieri / Guastatori / Folgore | 베르살리에리 / 과스타토리 / 폴고레 | 4 |
+| Lee-Enfield / Vickers | 리-엔필드 / 빅커스 | 4 |
+| smoke barrage | 연막 사격 | 1 |
+| airburst | 공중폭발 | 1 |
+| rifle grenade | 소총 유탄 | 1 |
+| satchel charge | 휴대 폭약 | 1 |
+| sticky bomb | 점착 폭탄 | 1 |
+| white phosphorus | 백린 | 1 |
 
 Add a row when a new term first appears in `ko.json`, so the same word is always used.

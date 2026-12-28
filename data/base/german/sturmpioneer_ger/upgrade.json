@@ -16,7 +16,7 @@
    "effects": [
     {
      "type": "add_weapon",
-     "weapon": "flamethrower_pioneer_us"
+     "weapon": "mp44_ir_sturmpioneer_ger"
     }
    ]
   },

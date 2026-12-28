@@ -128,7 +128,8 @@ Every value that was guessed, defaulted or dropped. Conversion rules: docs/data-
 | sturmpioneer_ger | entity · infantry | — |
 | sturmpioneer_ger | squad · infantry | role "engineer" guessed from engineer tag |
 | sturmpioneer_ger | veterancy | — |
-| sturmpioneer_leader_ir_mp44_ger | upgrade | — |
+| sturmpioneer_leader_ir_mp44_ger | upgrade | effects from data/rules/upgrades.json |
+| mp44_ir_sturmpioneer_ger | weapon · sub_machine_gun | dropped module scatter (not allowed for sub_machine_gun) |
 | sturmpioneer_leader_urban_assault_ger | upgrade | — |
 | 20mm_aa_gun_ger | weapon · tank_gun | dropped module emplace (not allowed for tank_gun); deflection defaulted to 0 (CoH3: no deflection damage) |
 | tw_aa_gun_20mm_ger | entity · team_weapons | — |

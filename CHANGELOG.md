@@ -3,6 +3,22 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Korean names for everything the game shows (2026-12-28)
+- Every squad, upgrade and ability name, and every weapon an ability fires or an upgrade gives, now has Korean text
+  (604 names) and English text (380 written where CoH3 has none, e.g. the European British units and all abilities).
+- Korean follows the rules and glossary in `data/i18n/README.md`, with new rows for the recurring words (분대, 구축전차,
+  자주포, 반궤도 차량, 산포, 진지, 강하엽병, 휴대 폭약 …).
+- The Retreat button reads 후퇴, the glossary word the rest of the game uses (it read 퇴각).
+- Two English fixes: the Folgore "Carbine Grenade Upgrade Name" placeholder is now Carbine Grenade Launcher, and the
+  Jagdpanzer IV is no longer called a StuG III G.
+- `npm run build:data` now counts the keys the game shows (`tools/data-links.js` `shownKeys`), not every text field the
+  data has: none are missing in either language.
+
+## rewrite — Sturmpioneer infrared kit fix (2026-12-28)
+- The Sturmpioneer leader's Infrared Detection Kit gives the IR StG 44, as in CoH3, instead of a flamethrower (the
+  importer read the flamethrower its requirement names). Written in `data/rules/upgrades.json`; its upgrade power was
+  measured again (fire against infantry 46 → 65; no other row changed).
+
 ## rewrite — The computer player buys upgrades and conversions (2026-12-28)
 - After buying units, each quiet unit (no seen enemy within 8 hexes) buys the upgrade or conversion that adds the most
   combat power for its cost: a Sherman takes its .50 cal, paratroopers take bazookas only when the enemy fields armour.

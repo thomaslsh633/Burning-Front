@@ -6,7 +6,7 @@
 // warning  a link to something not imported yet (requirements, abilities, build menu, pending upgrades) or a record with
 //          no fx entry. Grouped per rule, so the report stays short. The target kinds that do not exist yet
 //          (abilities) are named in the message.
-// i18n     checkI18n: text keys the fx entries use with no text in a language (warning: the game shows the key).
+// i18n     checkI18n: text keys the game shows (shownKeys) with no text in a language (warning: the game shows the id).
 
 /** One rule per link: records of `kind`, the ids at `path` (`[]` walks an array), must exist in `to`. */
 export const LINKS = [
@@ -90,9 +90,22 @@ export function textKeys(merged) {
     .flatMap(rec => TEXT_FIELDS.map(f => rec?.[f]).filter(k => typeof k === 'string'));
 }
 
+/** The text keys the game shows for one faction (presentation/ui card, tray, roster): squad, upgrade and ability names, and
+ * the names of the weapons a non-smoke ability fires or an upgrade gives or swaps. */
+export function shownKeys(merged) {
+  const ids = kind => recordsOf(merged, kind).map(([id]) => id);
+  const abilityWeapons = Object.entries(merged.ability || {}).filter(([group]) => group !== 'smoke')
+    .flatMap(([, g]) => Object.values(g || {}).map(a => a.weapon));
+  const upgradeWeapons = recordsOf(merged, 'upgrade').flatMap(([, u]) => (u.effects || [])
+    .flatMap(e => (e.type === 'add_weapon' ? [e.weapon] : e.type === 'replace_weapon' ? [e.from, e.to] : [])));
+  return [...ids('sbps').map(id => `unit.${id}.name`), ...ids('upgrade').map(id => `upgrade.${id}.name`),
+    ...ids('ability').map(id => `ability.${id}.name`),
+    ...[...abilityWeapons, ...upgradeWeapons].filter(Boolean).map(id => `weapon.${id}.name`)];
+}
+
 /** factions: { faction: merged data }; i18n: { lang: { key: text } }; extra: other keys in use (maps) → { warnings } per language. */
 export function checkI18n(factions, i18n, extra = []) {
-  const used = [...new Set([...Object.values(factions).flatMap(textKeys), ...extra])].sort();
+  const used = [...new Set([...Object.values(factions).flatMap(shownKeys), ...extra])].sort();
   const warnings = [];
   for (const [lang, strings] of Object.entries(i18n)) {
     const missing = used.filter(k => !(k in strings));
