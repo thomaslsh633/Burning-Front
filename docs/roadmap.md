@@ -1,96 +1,34 @@
-# Burning Front: remaining roadmap (2026-12-27)
+# Burning Front: roadmap (2026-12-28)
 
-What is left to build, in the stage order of `docs/dev-plan.ko.md` §4. The open-issue details are in `docs/handover.md` §5,
-and the mission list is in `docs/game-plan.ko.md` §4. Forest fire is excluded (your decision, 2026-12-27).
+Only what public release 1 needs: Campaign 1 (North Africa) and three 1 vs 1 maps, on itch.io and GitHub Pages, with no
+fatal bugs, checked on three phones. Stages: `docs/dev-plan.ko.md` §4; open issues: `docs/handover.md` §5; gaps:
+`docs/feature-gap.md`. Done: D0–D5 (engine, greybox, screens, missions, AI), most of D7 art, and gameplay items 1–7
+(`CHANGELOG.md`).
 
-## Where each stage stands
+## Essential for release 1
 
-| Stage | Status |
-| --- | --- |
-| D0–D5: data, rules engine, greybox, first screen, missions, AI | Done (the phone check is still to do, §6) |
-| D6 balance | Its checks were closed 2026-12-10; further tuning is paused by you (§3) |
-| Closed alpha | Not run yet: needs a real phone and 5–10 testers (§6) |
-| D7 art and sound | Mostly done: every fielded vehicle, team weapon and structure has a model, and the terrain art is done. Infantry kit is paused. Sound is synthesised only |
-| D8 Campaign 1 (North Africa) | 3 of 18 missions built (1-1-1 to 1-1-3). Paused until your resources are ready |
-| Public release 1 | After D8: Campaign 1 plus three 1 vs 1 maps |
-| D9 Campaign 2 (Italy) | Not started: 18 missions, one 1 vs 1 map |
-| D10 polish, then release 2 (1.0) | Not started |
+1. **The AI buys upgrades and conversions.** It never does today, so it fights with less than the player. I can build
+   this (a plan first).
+2. **Korean text** for the text keys in use; most have none yet. I can write it.
+3. **Campaign 1** (paused by you): your review of 1-1-2, then the 15 missions left (1-2-1 to 1-6-3), each with its
+   briefing, radio text and portraits.
+4. **Three 1 vs 1 maps** (paused by you): desert ridge, coastal road, hill town.
+5. **Balance** (paused by you): the Wehrmacht is weakest (24 % of AI-vs-AI wins, 2026-12-08), then per-squad tuning
+   (`docs/balance-analysis.md`).
+6. **Release steps (need you):**
+   - one match on a real phone at 60 fps (`docs/d3-gate.md`);
+   - a closed alpha: 5–10 players; it passes if 4 of 5 new players can select, move, attack and end a turn within 15
+     minutes without help;
+   - licensed swatches for the three smock patterns, your review of the portraits, a check that the name "Burning
+     Front" is free, `assets/LICENSES.md` and the credits.
 
-## 1. Gameplay still to build
+## Later (after release 1)
 
-I can build these in a cloud session, each after a plan you approve. They are in my suggested order.
-
-| # | Item | Notes |
-| --- | --- | --- |
-| 1 | ~~HMGs and mortars left on the ground when their crew dies~~ | Done 2026-12-27 (`docs/carried-weapons-plan.md`) |
-| 2 | ~~Skirmish setup screen~~ | Done 2026-12-27 (`docs/skirmish-setup-plan.md`) |
-| 3 | ~~Roster panel~~ | Done 2026-12-27 (`docs/roster-panel-plan.md`) |
-| 4 | ~~Messages for refused orders~~ | Done 2026-12-28 (`docs/refusal-messages-plan.md`) |
-| 5 | ~~Field manual, restart mission, copy battle log~~ | Done 2026-12-28 (`docs/field-manual-plan.md`) |
-| 6 | ~~Map presentation~~ | Done 2026-12-28 (`docs/map-presentation-plan.md`) |
-| 7 | ~~Upgrades beyond weapon kits~~ | Done 2026-12-28 (`docs/upgrades-plan.md`); global upgrades get their own plan |
-| 8 | Medic squads and aid stations | Healing from the HQ and medical vehicles is built; medics are not (C1) |
-| 9 | Smaller rules | Weapon pickups (upgrade weapons only), Captured vs Recrewed, firing from high ground (C5), recon reveal (B6), dismantling own structures (L9), produced units all face east, `timers.smoke` and `marks` have no owner |
-| 10 | Multi-hex emplacements and towing guns | L10 |
-| 11 | Mod maps | Merging `mods/<id>/maps/` |
-
-These need numbers or a decision from you first:
-
-| Item | What is missing |
-| --- | --- |
-| Forward-observer calls, off-map artillery and air strikes (L8, C3, B4) | CoH3 publishes no shells for off-map strikes |
-| Research command (cost and turns) | Numbers |
-| Artillery squads left out of the import (105 mm howitzers, Nebelwerfer 42, Land Mattress, Anzio Annie, Obice 210 without sandbags, the British medic) | CoH3 fires them through abilities; they also need models (3D work is paused) |
-
-## 2. Content (paused by you)
-
-- **Campaign 1, North Africa (D8):** first your review of 1-1-2 (check its line points), then 15 missions:
-  - Operation Crusader: 1-2-1 to 1-2-3;
-  - Gazala: 1-3-1 to 1-3-3;
-  - El Alamein: 1-4-1 to 1-4-3;
-  - the retreat to Tunisia: 1-5-1 to 1-5-3;
-  - Kasserine: 1-6-1 to 1-6-3.
-  - Each mission also needs its briefing and radio text, and portraits.
-- **1 vs 1 maps:** desert ridge and coastal road (North Africa), hill town (Italy). The skirmish field exists.
-- **Campaign 2, Italy (D9):** 18 missions, from Salerno (2-1-1) to crossing the Po (2-6-3). The Italy theatre (ground,
-  slopes, bridges, ruined buildings) is already drawn; its maps and missions are not made.
-
-## 3. Balance, D6 (paused by you)
-
-D6's checks were closed on 2026-12-10 (`docs/balance-log.md`): unit classes, kits, doctrines, ammo and time-to-kill.
-Still open:
-- The Wehrmacht is weakest in the last AI-vs-AI run (192 matches, 2026-12-08): British 68 %, Afrikakorps 67 %, US 42 %,
-  Wehrmacht 24 %.
-- From `docs/balance-analysis.md`: three victory points on balanced maps (your map decision), a report of each faction
-  without each unit, the second-side bonus re-tuned, then per-squad tuning.
-
-## 4. Art and sound, D7 (partly paused)
-
-- **Paused by you:** more headgear and kit, and the three stand-in models (Dodge WC54 ambulance, German fuel truck,
-  M4A1(76)).
-- **Deferred by you:** "no part in the air" on about 45 older vehicle models.
-- **Sound:** cues are synthesised with Web Audio. Still to do: real sound effects, a choice of free music,
-  `assets/LICENSES.md` and the credits screen.
-- **Only on your computer:** the local base bodies, the German winter greatcoat, more German heads, face tuning.
-
-## 5. Text
-
-- Korean: 1409 of the 1528 text keys in use have no Korean text.
-- English: 782 keys are missing.
-
-## 6. Release steps (these need you)
-
-1. **Phone check:** one match on a real phone at 60 fps (`docs/d3-gate.md`).
-2. **Closed alpha:** 5–10 friends play 1 vs 1, the test missions and the AI. It passes if 4 of 5 new players can select,
-   move, attack and end a turn within 15 minutes without help.
-3. **Before public release:** licensed swatches for the three smock patterns, your review of the portraits, a check
-   that the name "Burning Front" is free, `assets/LICENSES.md` and the credits.
-4. **Public release 1:** Campaign 1 and three 1 vs 1 maps on itch.io and GitHub Pages, with no fatal bugs, checked on
-   three phones.
-5. **D10, then release 2 (1.0):** Campaign 2, the remaining items, performance, accessibility.
-
-## Excluded
-
-- Forest fire (you, 2026-12-27).
-- Excluded earlier (SPEC §10, `docs/feature-gap.md`): command points, bailing out of vehicles, watch fire for every
-  crew, naval guns and beach landings, Faymonville in the release.
+- Gameplay: medics and aid stations (C1), off-map artillery and air strikes (C3, B4, L8; CoH3 publishes no shells),
+  multi-hex emplacements and towing (L10), global upgrades, mod maps, smaller rules (`docs/feature-gap.md`).
+- Data: 4 upgrades with no published number (Wehrmacht and 4×4 side skirts, 221 radio, 4×4 Scout Commander), abilities
+  not imported (Scout package, Semovente barrages, artillery squads), the research command's numbers.
+- Art and sound: the three stand-in models, parts floating on older vehicles, more infantry kit, real sound and music.
+- Campaign 2 (Italy, 18 missions), then release 2 (1.0).
+- Excluded: forest fire, command points, bailing out, watch fire for every crew, naval guns and beach landings,
+  Faymonville in the release (SPEC §10).
