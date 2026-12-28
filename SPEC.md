@@ -84,6 +84,12 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   squads (infantry that captures, not engineers) until it has `opening_line` of them (2026-12-08). Each buy's score is
   raised by up to `randomness` (0.1) by a value the match's dice state, the turn and the unit fix, so another match seed
   plays another opening (2026-12-08, D6).
+  Refits (2026-12-28, `docs/ai-upgrades-plan.md`): after production, best first, a unit with its action left and no seen
+  enemy within `refit.quiet_range` (8) buys the upgrade or conversion that adds the most combat power per resource
+  (upgrades from simulated duels, `data/generated/upgrade-power.json`; conversions from power.json; the same armour mix),
+  if it adds at least 10 % and is worth as much per resource as more of that unit, keeping a reserve (50 munitions,
+  200 manpower, 50 fuel); one a unit a turn. Upgrades a duel cannot show (sight, capture, XP, healing, abilities),
+  conversions into unarmed units and research it never does stay out.
   Guns (2026-12-06): a squad walks to a crewless gun it sees within `capture_range` hexes and captures it; a heavy gun
   packs up only when an own vehicle can take it aboard, that vehicle fetches it and unloads it near its goal or an enemy.
   Goals: capture mode the nearest point it does not own; a mission's player side its primary objectives (an escorted unit
@@ -343,7 +349,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   (Commando bolster); `heal` (§7 Healing). Upgrades made only of weapons are under Weapons in the menu, the rest under
   Upgrades (⚙). Still pending: upgrades with no published number (Wehrmacht and 4×4 side skirts, 221 radio, 4×4 Scout
   Commander), packages whose ability is not imported. Doctrine passives stay out (a doctrine brings units only). Not drawn
-  on the vehicle models (3D work paused); the AI does not buy them.
+  on the vehicle models (3D work paused); the AI buys those a duel can measure (§2 Computer player, Refits).
 
 ## 8. UI conventions
 - Tile colours: green = move (selected path a little darker, blinking), red = attack range (smoke and grenades too), yellow = buff / heal only,

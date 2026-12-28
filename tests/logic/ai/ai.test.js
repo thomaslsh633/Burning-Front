@@ -271,3 +271,52 @@ test('delayed barrages (2026-12-18): the AI discounts a target that can walk awa
   assert.deepEqual(unitCommand(state, 'blue', withFactor(1), 'u1')?.hex, H(5, 1), 'undiscounted: the Riflemen are worth more');
   assert.deepEqual(unitCommand(state, 'blue', d0, 'u1')?.hex, H(5, 7), 'discounted: the set-up gun will still be there');
 });
+
+// Refits (docs/ai-upgrades-plan.md): fixed power rows, so the tests check the rule, not the generated numbers
+const row = (inf, arm = inf) => ({ fire: { infantry: inf, armour: arm }, life: { infantry: inf, armour: arm } });   // power √(fire × life) = the number given
+const withPower = (data, upgradePower = {}, power = {}, refit = {}) => ({ ...data, upgradePower: { ...data.upgradePower, ...upgradePower },
+  power: { ...data.power, ...power }, balance: { ...data.balance, ai: { ...data.balance.ai, refit: { ...data.balance.ai.refit, ...refit } } } });
+const refitsOf = (state, data, side = 'blue') => {
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), out = [];
+  for (const cmd of aiTurn(store.getState, side, data)) {
+    if (['Upgrade', 'Convert'].includes(cmd.type)) out.push(cmd.upgrade ?? cmd.to);
+    assert.equal(store.dispatch(cmd).error, undefined, `${cmd.type}`);
+  }
+  return out;
+};
+const munitions = (state, n) => ({ ...state, teams: { ...state.teams, blue: { ...state.teams.blue, resources: { ...state.teams.blue.resources, munition: n } } } });
+
+test('refits: a quiet Sherman takes the .50 cal; with an enemy close by it keeps its shot; the munition reserve holds', () => {
+  const sherman = { sherman_us: { base: row(100), upgrades: { hmg_sherman_us: row(130) } } };
+  const far = testMatch([{ team: 'blue', sbps: 'sherman_us', pos: H(1, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(28, 5) }], { cols: 30, mode: 'annihilation' });
+  const data = withPower(far.data, sherman);
+  assert.deepEqual(refitsOf(munitions(far.state, 100), data), ['hmg_sherman_us']);
+  assert.deepEqual(refitsOf(munitions(far.state, 90), data), [], '90 − 50 leaves less than the reserve of 50');
+  const near = testMatch([{ team: 'blue', sbps: 'sherman_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(6, 5), facing: 3 }], { mode: 'annihilation' });
+  assert.deepEqual(refitsOf(munitions(near.state, 300), withPower(near.data, sherman)), [], 'an enemy within quiet_range: no refit');
+  assert.deepEqual(refitsOf(munitions(far.state, 300), withPower(far.data, { sherman_us: { base: row(100), upgrades: { hmg_sherman_us: row(105) } } })), [],
+    'less than min_gain (10 %) more power: not worth it');
+});
+
+test('refits: bazookas only against armour; the best gain per cost first; one refit a unit a turn', () => {
+  const para = { paratrooper_us: { base: row(100, 30), upgrades: { bazooka_paratrooper_us: row(80, 100), m1919a6_paratrooper_us: row(140, 30) } } };
+  const m = testMatch([{ team: 'blue', sbps: 'paratrooper_us', pos: H(1, 5) }, { team: 'blue', sbps: 'scout_us', pos: H(8, 5) },
+    { team: 'red', sbps: 'grenadier_ger', pos: H(11, 5), facing: 3 }], { cols: 14, mode: 'annihilation' });
+  const tank = testMatch([{ team: 'blue', sbps: 'paratrooper_us', pos: H(1, 5) }, { team: 'blue', sbps: 'scout_us', pos: H(8, 5) },
+    { team: 'red', sbps: 'panzer_iv_ger', pos: H(11, 5), facing: 3 }], { cols: 14, mode: 'annihilation' });
+  const quiet = { quiet_range: 6 };   // the scout sees the enemy; the paratroopers stand back
+  assert.deepEqual(refitsOf(munitions(m.state, 500), withPower(m.data, para, {}, quiet)), ['m1919a6_paratrooper_us'], 'against infantry: the machine gun, not the bazookas');
+  assert.deepEqual(refitsOf(munitions(tank.state, 500), withPower(tank.data, para, {}, quiet)), ['bazooka_paratrooper_us'], 'against a tank: the bazookas, once');
+});
+
+test('refits: a conversion when it adds enough power; a free swap does not flip back; never into an unarmed unit', () => {
+  const swap = testMatch([{ team: 'blue', sbps: 'stug_iii_d_ak', pos: H(1, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(28, 5) }], { cols: 30, mode: 'annihilation' });
+  const blueAk = s => ({ ...s, teams: { ...s.teams, blue: { ...s.teams.blue, faction: 'afrika_korps' } } });
+  assert.deepEqual(refitsOf(blueAk(swap.state), withPower(swap.data, {}, { stug_iii_d_ak: row(100), stug_iii_ak: row(120) })), ['stug_iii_ak']);
+  assert.deepEqual(refitsOf(blueAk(swap.state), withPower(swap.data, {}, { stug_iii_d_ak: row(100), stug_iii_ak: row(105) })), [], 'a 5 % gain: it keeps its gun');
+  const back = tweak(blueAk(swap.state), 'u1', { sbps: 'stug_iii_ak' });
+  assert.deepEqual(refitsOf(back, withPower(swap.data, {}, { stug_iii_d_ak: row(100), stug_iii_ak: row(105) })), [], 'nor back again');
+  const ht = testMatch([{ team: 'blue', sbps: 'halftrack_us', pos: H(1, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(28, 5) }], { cols: 30, mode: 'annihilation' });
+  const only = withPower(ht.data, {}, { halftrack_us: row(100), halftrack_quad_us: undefined, halftrack_75mm_us: undefined, halftrack_assault_us: undefined });
+  assert.deepEqual(refitsOf(munitions(ht.state, 500), only), [], 'the medical half-track has no power: never');
+});

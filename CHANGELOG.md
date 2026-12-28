@@ -3,6 +3,18 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — The computer player buys upgrades and conversions (2026-12-28)
+- After buying units, each quiet unit (no seen enemy within 8 hexes) buys the upgrade or conversion that adds the most
+  combat power for its cost: a Sherman takes its .50 cal, paratroopers take bazookas only when the enemy fields armour.
+- It buys only what adds at least 10 % and is worth as much per resource as more of that unit, keeps 50 munitions,
+  200 manpower and 50 fuel in hand, and does one a unit a turn. Numbers in `data/balance/ai.json` `refit`.
+- Upgrade power comes from duels of each squad bare and with each upgrade: `tools/greybox/upgrades.js` writes
+  `data/generated/upgrade-power.json`. Duels now fit upgrades as bought, so the HP and men they add count.
+- Upgrades a duel cannot show (sight, capture, XP, healing, abilities) and conversions into unarmed units stay out.
+- AI vs AI (192 matches, greybox and test32): American 28 → 81 %, British 67 → 51 %, German 58 → 30 %, Afrika Korps
+  47 → 39 %. Mostly the free Scouts → Pathfinders / Artillery Observers (3 men → 4, capture rate 0.95 → 1.5); nothing tuned
+  (balance paused).
+
 ## rewrite — Upgrades beyond weapon kits (2026-12-28)
 - 34 more CoH3 squad upgrades can be bought (85 in all, from 51). Their effects are written from coh3stats in
   `data/rules/upgrades.json`, since CoH3's published data leaves them out.

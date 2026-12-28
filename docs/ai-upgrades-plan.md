@@ -1,5 +1,7 @@
 # The AI buys upgrades and conversions: plan (2026-12-28)
 
+**Done (2026-12-28):** built as planned: `refits` in `src/logic/ai/ai.js`, `ai.json` `refit`, `tools/greybox/upgrades.js`.
+
 Roadmap essential 1 (`docs/roadmap.md`). Today the computer player (`src/logic/ai`) buys units, reinforces, repairs and
 fortifies, but never sends an Upgrade or Convert command. So its Shermans never get the .50 cal, its paratroopers never
 get bazookas, and its Panzer III never gets the long 50 mm gun.

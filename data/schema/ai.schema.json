@@ -121,6 +121,17 @@
       "additionalProperties": false,
       "required": ["point_range", "max_mines", "munition_reserve", "sandbags_per_point"]
     },
+    "refit": {
+      "type": "object",
+      "properties": {
+        "quiet_range": { "type": "integer", "minimum": 0 },
+        "min_gain": { "type": "number", "minimum": 0 },
+        "ratio": { "type": "number", "minimum": 0 },
+        "reserve": { "$ref": "types.schema.json#/$defs/Resources" }
+      },
+      "additionalProperties": false,
+      "required": ["quiet_range", "min_gain", "ratio", "reserve"]
+    },
     "retreat": {
       "type": "object",
       "properties": {
@@ -228,6 +239,7 @@
     "retreat",
     "hold_range",
     "production",
+    "refit",
     "team_weapon"
   ]
 }

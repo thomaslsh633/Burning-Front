@@ -350,6 +350,10 @@ function jitter(state, id) {
 /** Share of vehicles among the enemies the team sees (0 when it sees none: it expects infantry). */
 const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, data, team); return seen.length ? seen.filter(e => e.kind === 'vehicle').length / seen.length : 0; };
 
+/** Combat power √(fire × life) of a power row ({ fire, life } vs infantry and vs armour), mixed by the enemy's vehicle share; 0 without a row. */
+const powerOf = (row, armour) => { const mix = x => (1 - armour) * x.infantry + armour * x.armour; return row ? Math.sqrt(mix(row.fire) * mix(row.life)) : 0; };
+const priceValue = cost => Object.values(cost).reduce((a, c) => a + c, 0);
+
 /**
  * Production (D6-3): a doctrine on the first turn, then, best first across all own buildings (one unit each a turn), the
  * fighting unit with the most combat power for its price against the enemy it sees — √(fire × life) / price, from the
@@ -367,7 +371,7 @@ const enemyArmour = (state, data, team) => { const seen = seenEnemies(state, dat
 function* production(getState, team, data) {
   const s = getState(), ids = Object.keys(doctrinesOf(s, data, team)), p = data.balance.ai.production;
   if (!s.teams[team].doctrine && ids.length) yield { type: 'ChooseDoctrine', side: team, doctrine: ids[0] };
-  const value = id => Object.values(priceOf(id, data)).reduce((a, c) => a + c, 0), used = new Set();
+  const value = id => priceValue(priceOf(id, data)), used = new Set();
   for (;;) {
     const st = getState(), armour = enemyArmour(st, data, team), own = unitsOf(st, team), have = st.teams[team].resources, income = grossIncome(st, data, team);
     const reachable = id => Object.entries(priceOf(id, data)).every(([r, v]) => (have[r] ?? 0) >= v || income[r] > 0);
@@ -378,7 +382,7 @@ function* production(getState, team, data) {
     const repeat = id => p.repeat ** own.filter(u => u.sbps === id).length;
     const support = own.filter(u => u.kind === 'team_weapon').length >= own.length * p.team_weapon_share;   // enough guns: line units next
     const kindOk = id => (support && data.units.sbps[id].kind === 'team_weapon' ? p.repeat : 1);
-    const power = id => { const { fire, life } = data.power[id], mix = x => (1 - armour) * x.infantry + armour * x.armour; return Math.sqrt(mix(fire) * mix(life)) / value(id); };
+    const power = id => powerOf(data.power[id], armour) / value(id);
     // tier sites (D6): no builder → a builder first; with one, the next site's price is kept back so the side techs up —
     // only while its income pays for it within p.build_saving_turns (no hoarding manpower while fuel is far off) and a
     // builder is within build_hold_hexes of building range (no hoarding while it walks there)
@@ -406,11 +410,51 @@ function* production(getState, team, data) {
 }
 
 /**
+ * Refits (docs/ai-upgrades-plan.md, after production): best first, an own unit with its action left and no seen enemy within
+ * refit.quiet_range (it keeps its shot for a fight) buys the upgrade or conversion that adds the most combat power per
+ * resource spent: an upgrade's power from data.upgradePower (the squad bare and with it, one duel run), a conversion's from
+ * data.power (the unit it becomes against the one it is), mixed by the seen enemy's vehicle share as production is. It must
+ * add min_gain of the unit's power (no near-free swaps back and forth) and at least ratio × the unit's own power per price
+ * per resource (as good as buying more of that unit), and leave the side refit.reserve of each resource. Upgrades a duel
+ * cannot show have no row and are skipped; so are conversions into an unarmed unit or one that can no longer repair.
+ * One refit a unit a turn; the rules validate each as they do the player's.
+ */
+function* refits(getState, team, data) {
+  const r = data.balance.ai.refit, used = new Set();
+  for (;;) {
+    const st = getState(), armour = enemyArmour(st, data, team), enemies = seenEnemies(st, data, team), have = st.teams[team].resources;
+    let best = null;
+    for (const u of unitsOf(st, team)) {
+      if (used.has(u.id) || u.kind === 'structure' || u.fsm.location === 'LOADED' || enemies.some(e => distance(e.pos, u.pos) <= r.quiet_range)) continue;
+      const own = data.upgradePower[u.sbps];
+      const options = [
+        ...(data.units.sbps[u.sbps].upgrades?.list || []).map(id => ({ cmd: { type: 'Upgrade', side: team, unit: u.id, upgrade: id },
+          before: own?.base, after: own?.upgrades[id], cost: data.units.upgrade[id]?.cost ?? {} })),
+        ...data.rules.conversions.conversions.filter(c => c.from === u.sbps && (!canRepair(u, data) || canRepair({ sbps: c.to }, data)))
+          .map(c => ({ cmd: { type: 'Convert', side: team, unit: u.id, to: c.to }, before: data.power[u.sbps], after: data.power[c.to], cost: c.cost ?? {} })),
+      ];
+      for (const o of options) {
+        const before = powerOf(o.before, armour), after = powerOf(o.after, armour), spend = priceValue(o.cost);
+        if (!before || after < before * (1 + r.min_gain)) continue;
+        if (spend && (after - before) / spend < r.ratio * before / priceValue(priceOf(u.sbps, data))) continue;
+        if (Object.entries(o.cost).some(([k, v]) => (have[k] ?? 0) - v < (r.reserve[k] ?? 0)) || validate(st, o.cmd, data)) continue;
+        const score = (after - before) / Math.max(1, spend);
+        if (!best || score > best.score) best = { cmd: o.cmd, score };
+      }
+    }
+    if (!best) return;
+    used.add(best.cmd.unit);
+    yield best.cmd;
+  }
+}
+
+/**
  * The AI's turn for `team`, one command at a time: getState() is read before each decision, so every command sees the
- * result of the last one. Production first (new units act at once), then each unit, front line first, then EndTurn.
+ * result of the last one. Production first (new units act at once), then refits, then each unit, front line first, then EndTurn.
  */
 export function* aiTurn(getState, team, data) {
   yield* production(getState, team, data);
+  yield* refits(getState, team, data);
   const s = getState(), enemies = seenEnemies(s, data, team), front = u => (enemies.length ? Math.min(...enemies.map(e => distance(e.pos, u.pos))) : 0);
   const last = u => (mustReach(s, data, team, u.id) ? 1 : 0);   // the escorted unit moves after its escorts have engaged
   for (const u of unitsOf(s, team).sort((a, b) => last(a) - last(b) || front(a) - front(b))) {

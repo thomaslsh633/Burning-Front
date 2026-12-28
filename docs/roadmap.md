@@ -7,8 +7,7 @@ fatal bugs, checked on three phones. Stages: `docs/dev-plan.ko.md` §4; open iss
 
 ## Essential for release 1
 
-1. **The AI buys upgrades and conversions.** It never does today, so it fights with less than the player. I can build
-   this (a plan first).
+1. ~~**The AI buys upgrades and conversions.**~~ Done (2026-12-28, `docs/ai-upgrades-plan.md`): those a duel can measure.
 2. **Korean text** for the text keys in use; most have none yet. I can write it.
 3. **Campaign 1** (paused by you): your review of 1-1-2, then the 15 missions left (1-2-1 to 1-6-3), each with its
    briefing, radio text and portraits.

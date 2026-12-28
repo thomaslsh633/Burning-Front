@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { loadGameData } from '../lib/game-data.js';
 import { compileMap } from '../../src/logic/terrain/index.js';
 import { createMatch, putUnit } from '../../src/logic/state/index.js';
-import { firingWeapons, resolveAttack, previewAttack, raiseRankHp, weaponRange } from '../../src/logic/combat/index.js';
+import { firingWeapons, resolveAttack, previewAttack, raiseRankHp, weaponRange, addUpgrade } from '../../src/logic/combat/index.js';
 import { abilitiesOf, isSmoke, useOf, validateUseSkill, startCooldown, tickCooldowns } from '../../src/logic/skills/index.js';
 import { applySuppression, unitValue } from '../../src/logic/status/index.js';
 import { createRng } from '../../src/services/rng/index.js';
@@ -74,7 +74,7 @@ function bestSkill(s, d) {
 
 /**
  * One duel series: attacker vs target, `seeds` runs of at most `maxTurns` own turns. ranks: { a, t } veterancy ranks (full
- * HP at that rank; the duel distance stays on the base range); upgrades: { a, t } weapon kits fitted.
+ * HP at that rank; the duel distance stays on the base range); upgrades: { a, t } upgrades fitted (combat.addUpgrade).
  * → { distance, turns: [turns to kill or null], pins: [turns until the target is first pinned or null], outOfAmmo }
  */
 export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 20, band = 'mid', skills = false, ranks = {}, upgrades = {} } = {}) {
@@ -87,7 +87,7 @@ export function duel(data, attackerSbps, targetSbps, { seeds = 100, maxTurns = 2
   let start = createMatch({ map: { id: 'duel' }, order: ['blue', 'red'], rng: 1, teams: { blue: { faction: 'american', resources: { munition: 1e6 } }, red: { faction: 'german' } },
     units: [{ id: 'a', team: 'blue', sbps: attackerSbps, pos: { c: 0, r: 1 }, facing: 0, stance: 'EMPLACED' },
       { id: 't', team: 'red', sbps: targetSbps, pos: { c: dist, r: 1 }, facing: 3, stance: 'EMPLACED' }] }, d2);
-  for (const [id, ups] of Object.entries(upgrades)) start = putUnit(start, { ...start.units[id], upgrades: ups });
+  for (const [id, ups] of Object.entries(upgrades)) for (const up of ups) start = addUpgrade(start, id, up, d2).state;   // fitted as bought: HP and men it adds count
   for (const [id, rank] of Object.entries(ranks)) if (rank) start = raiseRankHp(putUnit(start, { ...start.units[id], rank }), id, 0, d2).state;
   const reload = Math.max(0, ...firingWeapons(start.units.a, d2).map(w => (w.weapon.indirect?.usage_turns ?? 1) - 1));
   const turns = [], pins = [];

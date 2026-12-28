@@ -1,0 +1,1869 @@
+{
+ "about": "Combat power of armed squads bare and with each upgrade a duel shows, from one run (tools/greybox/upgrades.js 100; never hand-edited): fire and life as in power.json. The computer player buys upgrades by the power they add per cost (logic/ai refit).",
+ "squads": {
+  "l6_40_ak": {
+   "base": {
+    "fire": {
+     "infantry": 27.87,
+     "armour": 19.19
+    },
+    "life": {
+     "infantry": 6.2,
+     "armour": 2.91
+    }
+   },
+   "upgrades": {
+    "flamethrower_l640_ak": {
+     "fire": {
+      "infantry": 58.09,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.18,
+      "armour": 2.73
+     }
+    }
+   }
+  },
+  "m13_40_ak": {
+   "base": {
+    "fire": {
+     "infantry": 20.11,
+     "armour": 39.71
+    },
+    "life": {
+     "infantry": 8.95,
+     "armour": 4.49
+    }
+   },
+   "upgrades": {
+    "m13_40_hull_mg_ak": {
+     "fire": {
+      "infantry": 79.22,
+      "armour": 36.42
+     },
+     "life": {
+      "infantry": 8.95,
+      "armour": 4.49
+     }
+    },
+    "m13_40_he_rounds_ak": {
+     "fire": {
+      "infantry": 20.11,
+      "armour": 46.51
+     },
+     "life": {
+      "infantry": 8.95,
+      "armour": 4.49
+     }
+    }
+   }
+  },
+  "panzer_iii_50mm_long_ak": {
+   "base": {
+    "fire": {
+     "infantry": 83.16,
+     "armour": 56.26
+    },
+    "life": {
+     "infantry": 12.36,
+     "armour": 7.47
+    }
+   },
+   "upgrades": {
+    "elite_forces_field_modifications_side_skirts_ak": {
+     "fire": {
+      "infantry": 83.16,
+      "armour": 56.26
+     },
+     "life": {
+      "infantry": 12.38,
+      "armour": 8.22
+     }
+    }
+   }
+  },
+  "panzer_iii_75mm_ak": {
+   "base": {
+    "fire": {
+     "infantry": 105,
+     "armour": 30.95
+    },
+    "life": {
+     "infantry": 12.36,
+     "armour": 7.47
+    }
+   },
+   "upgrades": {
+    "elite_forces_field_modifications_side_skirts_ak": {
+     "fire": {
+      "infantry": 105,
+      "armour": 30.95
+     },
+     "life": {
+      "infantry": 12.38,
+      "armour": 8.22
+     }
+    }
+   }
+  },
+  "panzer_iv_ak": {
+   "base": {
+    "fire": {
+     "infantry": 74.6,
+     "armour": 80.29
+    },
+    "life": {
+     "infantry": 12.41,
+     "armour": 8.8
+    }
+   },
+   "upgrades": {
+    "mg42_panzer_ger": {
+     "fire": {
+      "infantry": 101.33,
+      "armour": 82.68
+     },
+     "life": {
+      "infantry": 12.41,
+      "armour": 8.8
+     }
+    },
+    "elite_forces_field_modifications_side_skirts_ak": {
+     "fire": {
+      "infantry": 74.6,
+      "armour": 80.29
+     },
+     "life": {
+      "infantry": 14.35,
+      "armour": 10.34
+     }
+    }
+   }
+  },
+  "stug_iii_ak": {
+   "base": {
+    "fire": {
+     "infantry": 4.54,
+     "armour": 85.54
+    },
+    "life": {
+     "infantry": 13.86,
+     "armour": 10.27
+    }
+   },
+   "upgrades": {
+    "mg42_stug_ak": {
+     "fire": {
+      "infantry": 51.12,
+      "armour": 87.13
+     },
+     "life": {
+      "infantry": 13.86,
+      "armour": 10.27
+     }
+    },
+    "elite_forces_field_modifications_side_skirts_ak": {
+     "fire": {
+      "infantry": 4.54,
+      "armour": 85.54
+     },
+     "life": {
+      "infantry": 14.93,
+      "armour": 13.01
+     }
+    }
+   }
+  },
+  "stug_iii_d_ak": {
+   "base": {
+    "fire": {
+     "infantry": 27.73,
+     "armour": 49.36
+    },
+    "life": {
+     "infantry": 13.79,
+     "armour": 10.25
+    }
+   },
+   "upgrades": {
+    "mg42_stug_ak": {
+     "fire": {
+      "infantry": 72.74,
+      "armour": 57.16
+     },
+     "life": {
+      "infantry": 13.79,
+      "armour": 10.25
+     }
+    },
+    "elite_forces_field_modifications_side_skirts_ak": {
+     "fire": {
+      "infantry": 27.73,
+      "armour": 49.36
+     },
+     "life": {
+      "infantry": 14.85,
+      "armour": 12.99
+     }
+    }
+   }
+  },
+  "tiger_ace_ak": {
+   "base": {
+    "fire": {
+     "infantry": 96.43,
+     "armour": 99.96
+    },
+    "life": {
+     "infantry": 32.85,
+     "armour": 44.3
+    }
+   },
+   "upgrades": {
+    "mg42_tiger_ak": {
+     "fire": {
+      "infantry": 116.25,
+      "armour": 103.46
+     },
+     "life": {
+      "infantry": 32.85,
+      "armour": 44.3
+     }
+    }
+   }
+  },
+  "tiger_ace_torch": {
+   "base": {
+    "fire": {
+     "infantry": 96.43,
+     "armour": 99.96
+    },
+    "life": {
+     "infantry": 32.85,
+     "armour": 44.3
+    }
+   },
+   "upgrades": {
+    "mg42_tiger_ak": {
+     "fire": {
+      "infantry": 116.25,
+      "armour": 103.46
+     },
+     "life": {
+      "infantry": 32.85,
+      "armour": 44.3
+     }
+    }
+   }
+  },
+  "tiger_ak": {
+   "base": {
+    "fire": {
+     "infantry": 96.43,
+     "armour": 99.96
+    },
+    "life": {
+     "infantry": 32.85,
+     "armour": 44.3
+    }
+   },
+   "upgrades": {
+    "mg42_tiger_ak": {
+     "fire": {
+      "infantry": 116.25,
+      "armour": 103.46
+     },
+     "life": {
+      "infantry": 32.85,
+      "armour": 44.3
+     }
+    }
+   }
+  },
+  "bersaglieri_ak": {
+   "base": {
+    "fire": {
+     "infantry": 57.41,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.66,
+     "armour": 4.15
+    }
+   },
+   "upgrades": {
+    "lmg_breda_m30_bersaglieri_ak": {
+     "fire": {
+      "infantry": 61.54,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.66,
+      "armour": 4.15
+     }
+    }
+   }
+  },
+  "folgore_paratroopers_ak": {
+   "base": {
+    "fire": {
+     "infantry": 86.59,
+     "armour": 9.39
+    },
+    "life": {
+     "infantry": 6.97,
+     "armour": 5.58
+    }
+   },
+   "upgrades": {
+    "folgore_carbinegrenade_ak": {
+     "fire": {
+      "infantry": 74.85,
+      "armour": 9.39
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    },
+    "folgore_lmg_ak": {
+     "fire": {
+      "infantry": 86.38,
+      "armour": 9.39
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    },
+    "folgore_smg_ak": {
+     "fire": {
+      "infantry": 77.91,
+      "armour": 9.39
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    }
+   }
+  },
+  "guastatori_ak": {
+   "base": {
+    "fire": {
+     "infantry": 11.64,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 6.97,
+     "armour": 5.58
+    }
+   },
+   "upgrades": {
+    "flamethrower_guastatori_ak": {
+     "fire": {
+      "infantry": 11.67,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    }
+   }
+  },
+  "kriegsmarine_infantry_ak": {
+   "base": {
+    "fire": {
+     "infantry": 50.89,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.7
+    }
+   },
+   "upgrades": {
+    "lmg_kriegsmarine_ak": {
+     "fire": {
+      "infantry": 62.42,
+      "armour": 6.66
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    },
+    "mp44_kriegsmarine_ak": {
+     "fire": {
+      "infantry": 52.63,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    }
+   }
+  },
+  "panzergrenadier_ak": {
+   "base": {
+    "fire": {
+     "infantry": 48.64,
+     "armour": 8.88
+    },
+    "life": {
+     "infantry": 6.07,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "lmg_panzergrenadier_ak": {
+     "fire": {
+      "infantry": 61.78,
+      "armour": 8.88
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    },
+    "elite_forces_skirmisher_g43_panzergrenadier_ak": {
+     "fire": {
+      "infantry": 55.56,
+      "armour": 10.29
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "panzerjaeger_inf_ak": {
+   "base": {
+    "fire": {
+     "infantry": 38.94,
+     "armour": 52.57
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.39
+    }
+   },
+   "upgrades": {
+    "tank_buster_package_panzerjager_ak": {
+     "fire": {
+      "infantry": 29.82,
+      "armour": 72.11
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    }
+   }
+  },
+  "panzerpioneer_ak": {
+   "base": {
+    "fire": {
+     "infantry": 37.98,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 4.82,
+     "armour": 3.03
+    }
+   },
+   "upgrades": {
+    "flamethrower_panzerpioneer_ak": {
+     "fire": {
+      "infantry": 36.59,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 4.82,
+      "armour": 3.03
+     }
+    },
+    "grb39_grenade_launcher_panzerpioneer_ak": {
+     "fire": {
+      "infantry": 30.16,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 4.82,
+      "armour": 3.03
+     }
+    }
+   }
+  },
+  "greyhound_us": {
+   "base": {
+    "fire": {
+     "infantry": 19.17,
+     "armour": 16.65
+    },
+    "life": {
+     "infantry": 6.19,
+     "armour": 3.47
+    }
+   },
+   "upgrades": {
+    "hmg_greyhound_us": {
+     "fire": {
+      "infantry": 49.38,
+      "armour": 19.57
+     },
+     "life": {
+      "infantry": 6.19,
+      "armour": 3.47
+     }
+    },
+    "greyhound_side_skirt_us": {
+     "fire": {
+      "infantry": 19.17,
+      "armour": 16.65
+     },
+     "life": {
+      "infantry": 8.86,
+      "armour": 3.99
+     }
+    }
+   }
+  },
+  "hellcat_us": {
+   "base": {
+    "fire": {
+     "infantry": 5.94,
+     "armour": 85.58
+    },
+    "life": {
+     "infantry": 10.64,
+     "armour": 5.47
+    }
+   },
+   "upgrades": {
+    "hmg_hellcat_us": {
+     "fire": {
+      "infantry": 46.11,
+      "armour": 90.83
+     },
+     "life": {
+      "infantry": 10.64,
+      "armour": 5.47
+     }
+    }
+   }
+  },
+  "sherman_76mm_us": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 65.98
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 64.48
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "sherman_76mm_whizbang_jettisoned_us": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 65.98
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 64.48
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "sherman_bulldozer_us": {
+   "base": {
+    "fire": {
+     "infantry": 80.71,
+     "armour": 12.02
+    },
+    "life": {
+     "infantry": 18.81,
+     "armour": 18.04
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 106.36,
+      "armour": 14.14
+     },
+     "life": {
+      "infantry": 18.81,
+      "armour": 18.04
+     }
+    }
+   }
+  },
+  "sherman_easy_8_us": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 65.98
+    },
+    "life": {
+     "infantry": 16.1,
+     "armour": 11.45
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_easy8_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 64.48
+     },
+     "life": {
+      "infantry": 16.1,
+      "armour": 11.45
+     }
+    }
+   }
+  },
+  "sherman_us": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 55.02
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 52.37
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "sherman_whizbang_jettisoned_us": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 55.02
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 52.37
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "assault_engineer_us": {
+   "base": {
+    "fire": {
+     "infantry": 15.01,
+     "armour": 9.61
+    },
+    "life": {
+     "infantry": 6.07,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "flamethrower_engineer_us": {
+     "fire": {
+      "infantry": 12.39,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    },
+    "m1941_lmg_special_operations_us": {
+     "fire": {
+      "infantry": 39.58,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    },
+    "thompson_assault_engineers_us": {
+     "fire": {
+      "infantry": 12.36,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "bazooka_team_us": {
+   "base": {
+    "fire": {
+     "infantry": 10.43,
+     "armour": 62.79
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.39
+    }
+   },
+   "upgrades": {
+    "panzerschrek_special_operations_bazooka_team_us": {
+     "fire": {
+      "infantry": 7.95,
+      "armour": 108.57
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    }
+   }
+  },
+  "captain_us": {
+   "base": {
+    "fire": {
+     "infantry": 14,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 4.31,
+     "armour": 2.85
+    }
+   },
+   "upgrades": {
+    "m1941_lmg_special_operations_us": {
+     "fire": {
+      "infantry": 32.77,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 4.31,
+      "armour": 2.85
+     }
+    },
+    "bar_captain_us": {
+     "fire": {
+      "infantry": 36.73,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 4.31,
+      "armour": 2.85
+     }
+    }
+   }
+  },
+  "engineer_us": {
+   "base": {
+    "fire": {
+     "infantry": 11.19,
+     "armour": 9.61
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.7
+    }
+   },
+   "upgrades": {
+    "flamethrower_engineer_us": {
+     "fire": {
+      "infantry": 11.47,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    },
+    "m1941_lmg_special_operations_us": {
+     "fire": {
+      "infantry": 31.6,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    }
+   }
+  },
+  "infantry_assault_bazooka_team_us": {
+   "base": {
+    "fire": {
+     "infantry": 10.43,
+     "armour": 62.79
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.39
+    }
+   },
+   "upgrades": {
+    "panzerschrek_special_operations_bazooka_team_us": {
+     "fire": {
+      "infantry": 12.31,
+      "armour": 95
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    }
+   }
+  },
+  "infantry_assault_riflemen_us": {
+   "base": {
+    "fire": {
+     "infantry": 42.34,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 6.82,
+     "armour": 5.26
+    }
+   },
+   "upgrades": {
+    "bar_rifleman_squad_us": {
+     "fire": {
+      "infantry": 53.53,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.82,
+      "armour": 5.26
+     }
+    },
+    "m1941_lmg_rifleman_us": {
+     "fire": {
+      "infantry": 51.85,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.82,
+      "armour": 5.26
+     }
+    },
+    "m1919a6_rifleman_squad_us": {
+     "fire": {
+      "infantry": 55.43,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.82,
+      "armour": 5.26
+     }
+    }
+   }
+  },
+  "paratrooper_us": {
+   "base": {
+    "fire": {
+     "infantry": 71.56,
+     "armour": 9.61
+    },
+    "life": {
+     "infantry": 7.09,
+     "armour": 5.75
+    }
+   },
+   "upgrades": {
+    "bazooka_paratrooper_us": {
+     "fire": {
+      "infantry": 47.83,
+      "armour": 91.73
+     },
+     "life": {
+      "infantry": 7.09,
+      "armour": 5.75
+     }
+    },
+    "m1919a6_paratrooper_us": {
+     "fire": {
+      "infantry": 80.49,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 7.09,
+      "armour": 5.75
+     }
+    }
+   }
+  },
+  "ranger_us": {
+   "base": {
+    "fire": {
+     "infantry": 15.97,
+     "armour": 6.74
+    },
+    "life": {
+     "infantry": 7.35,
+     "armour": 5.96
+    }
+   },
+   "upgrades": {
+    "bazooka_ranger_us": {
+     "fire": {
+      "infantry": 15.3,
+      "armour": 30.01
+     },
+     "life": {
+      "infantry": 7.35,
+      "armour": 5.96
+     }
+    },
+    "m1919a6_ranger_us": {
+     "fire": {
+      "infantry": 51.3,
+      "armour": 6.8
+     },
+     "life": {
+      "infantry": 7.35,
+      "armour": 5.96
+     }
+    },
+    "bar_ranger_us": {
+     "fire": {
+      "infantry": 48.17,
+      "armour": 6.76
+     },
+     "life": {
+      "infantry": 7.35,
+      "armour": 5.96
+     }
+    },
+    "flamethrower_ranger_us": {
+     "fire": {
+      "infantry": 15.35,
+      "armour": 6.69
+     },
+     "life": {
+      "infantry": 7.35,
+      "armour": 5.96
+     }
+    }
+   }
+  },
+  "riflemen_us": {
+   "base": {
+    "fire": {
+     "infantry": 42.34,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 6.72,
+     "armour": 4.95
+    }
+   },
+   "upgrades": {
+    "bar_rifleman_squad_us": {
+     "fire": {
+      "infantry": 53.53,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    },
+    "m1941_lmg_rifleman_us": {
+     "fire": {
+      "infantry": 51.85,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    },
+    "m1919a6_rifleman_squad_us": {
+     "fire": {
+      "infantry": 55.43,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    },
+    "french_old_guard_lmg_m1919a6s_rifleman_us": {
+     "fire": {
+      "infantry": 55.43,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    },
+    "lmg_m24_29_chatellerault_riflemen_us": {
+     "fire": {
+      "infantry": 55.05,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.72,
+      "armour": 4.95
+     }
+    }
+   }
+  },
+  "churchill_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 59.11,
+     "armour": 56.26
+    },
+    "life": {
+     "infantry": 27.8,
+     "armour": 30.53
+    }
+   },
+   "upgrades": {
+    "weapon_75mm_churchill_uk": {
+     "fire": {
+      "infantry": 58.47,
+      "armour": 59.04
+     },
+     "life": {
+      "infantry": 27.8,
+      "armour": 30.53
+     }
+    }
+   }
+  },
+  "churchill_crocodile_uk": {
+   "base": {
+    "fire": {
+     "infantry": 56.94,
+     "armour": 56.26
+    },
+    "life": {
+     "infantry": 43.93,
+     "armour": 54.56
+    }
+   },
+   "upgrades": {
+    "weapon_75mm_churchill_uk": {
+     "fire": {
+      "infantry": 53.94,
+      "armour": 58.21
+     },
+     "life": {
+      "infantry": 43.93,
+      "armour": 54.56
+     }
+    }
+   }
+  },
+  "churchill_uk": {
+   "base": {
+    "fire": {
+     "infantry": 59.11,
+     "armour": 56.26
+    },
+    "life": {
+     "infantry": 26.47,
+     "armour": 28.71
+    }
+   },
+   "upgrades": {
+    "weapon_75mm_churchill_uk": {
+     "fire": {
+      "infantry": 58.47,
+      "armour": 59.04
+     },
+     "life": {
+      "infantry": 26.47,
+      "armour": 28.71
+     }
+    }
+   }
+  },
+  "humber_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 54.01,
+     "armour": 13.46
+    },
+    "life": {
+     "infantry": 5.74,
+     "armour": 2.44
+    }
+   },
+   "upgrades": {
+    "royal_engineers_vehicle_retrofits_humber_uk": {
+     "fire": {
+      "infantry": 33.3,
+      "armour": 29.59
+     },
+     "life": {
+      "infantry": 5.89,
+      "armour": 3.31
+     }
+    }
+   }
+  },
+  "sherman_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 55.02
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_us": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 52.37
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "sherman_uk": {
+   "base": {
+    "fire": {
+     "infantry": 67.3,
+     "armour": 55.02
+    },
+    "life": {
+     "infantry": 13.13,
+     "armour": 9.63
+    }
+   },
+   "upgrades": {
+    "hmg_sherman_uk": {
+     "fire": {
+      "infantry": 96.64,
+      "armour": 52.37
+     },
+     "life": {
+      "infantry": 13.13,
+      "armour": 9.63
+     }
+    }
+   }
+  },
+  "australian_light_infantry_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 58.15,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 6.07,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "scoped_rifles_australian_uk": {
+     "fire": {
+      "infantry": 58.27,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.07,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "canadian_heavy_infantry_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 46.77,
+     "armour": 6.7
+    },
+    "life": {
+     "infantry": 6.97,
+     "armour": 5.58
+    }
+   },
+   "upgrades": {
+    "piat_package_canadian_heavy_infantry_africa_uk": {
+     "fire": {
+      "infantry": 43.81,
+      "armour": 68.8
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    }
+   }
+  },
+  "gurkhas_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 70.82,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 7.09,
+     "armour": 5.75
+    }
+   },
+   "upgrades": {
+    "lmg_bren_gurkhas_uk": {
+     "fire": {
+      "infantry": 86,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 7.09,
+      "armour": 5.75
+     }
+    },
+    "smg_thompson_gurkhas_uk": {
+     "fire": {
+      "infantry": 71.48,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 7.09,
+      "armour": 5.75
+     }
+    }
+   }
+  },
+  "sapper_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 13.34,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.39
+    }
+   },
+   "upgrades": {
+    "flamethrower_sapper_africa_uk": {
+     "fire": {
+      "infantry": 11.08,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    },
+    "piat_sapper_africa_uk": {
+     "fire": {
+      "infantry": 12.5,
+      "armour": 63.84
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    },
+    "royal_engineers_assault_engineers_thompson_africa_uk": {
+     "fire": {
+      "infantry": 15.01,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    }
+   }
+  },
+  "sapper_uk": {
+   "base": {
+    "fire": {
+     "infantry": 12.27,
+     "armour": 9.61
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.39
+    }
+   },
+   "upgrades": {
+    "flamethrower_sapper_uk": {
+     "fire": {
+      "infantry": 11.79,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    },
+    "piat_sapper_uk": {
+     "fire": {
+      "infantry": 11.64,
+      "armour": 79.69
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.39
+     }
+    }
+   }
+  },
+  "ssb_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 67.65,
+     "armour": 9.59
+    },
+    "life": {
+     "infantry": 4.91,
+     "armour": 3.3
+    }
+   },
+   "upgrades": {
+    "special_services_commando_firepower_bolster_uk": {
+     "fire": {
+      "infantry": 80.73,
+      "armour": 9.59
+     },
+     "life": {
+      "infantry": 6.53,
+      "armour": 4.8
+     }
+    }
+   }
+  },
+  "tommy_africa_uk": {
+   "base": {
+    "fire": {
+     "infantry": 55.47,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.92,
+     "armour": 4.19
+    }
+   },
+   "upgrades": {
+    "boys_anti_tank_rifles_tommy_africa_uk": {
+     "fire": {
+      "infantry": 50.73,
+      "armour": 17.65
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "lmg_bren_tommy_africa_uk": {
+     "fire": {
+      "infantry": 70.36,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "recon_package_tommy_africa_uk": {
+     "fire": {
+      "infantry": 55.34,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    }
+   }
+  },
+  "tommy_uk": {
+   "base": {
+    "fire": {
+     "infantry": 44.24,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.92,
+     "armour": 4.19
+    }
+   },
+   "upgrades": {
+    "boys_anti_tank_rifles_tommy_uk": {
+     "fire": {
+      "infantry": 38.44,
+      "armour": 16.53
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "lmg_bren_tommy_uk": {
+     "fire": {
+      "infantry": 53.24,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    },
+    "recon_package_tommy_uk": {
+     "fire": {
+      "infantry": 42.56,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 5.92,
+      "armour": 4.19
+     }
+    }
+   }
+  },
+  "armored_car_ger": {
+   "base": {
+    "fire": {
+     "infantry": 68.43,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 5.02,
+     "armour": 2.21
+    }
+   },
+   "upgrades": {
+    "20mm_panzerbuchse_armored_car_ger": {
+     "fire": {
+      "infantry": 4.36,
+      "armour": 56.55
+     },
+     "life": {
+      "infantry": 5.18,
+      "armour": 2.44
+     }
+    }
+   }
+  },
+  "jagdpanzer_iv_sdkfz_162_ger": {
+   "base": {
+    "fire": {
+     "infantry": 4.54,
+     "armour": 82.45
+    },
+    "life": {
+     "infantry": 13.86,
+     "armour": 10.27
+    }
+   },
+   "upgrades": {
+    "mg42_stug_ger": {
+     "fire": {
+      "infantry": 51.12,
+      "armour": 83.85
+     },
+     "life": {
+      "infantry": 13.86,
+      "armour": 10.27
+     }
+    }
+   }
+  },
+  "panzer_iv_ger": {
+   "base": {
+    "fire": {
+     "infantry": 74.6,
+     "armour": 80.29
+    },
+    "life": {
+     "infantry": 12.41,
+     "armour": 8.8
+    }
+   },
+   "upgrades": {
+    "mg42_panzer_ger": {
+     "fire": {
+      "infantry": 101.33,
+      "armour": 82.68
+     },
+     "life": {
+      "infantry": 12.41,
+      "armour": 8.8
+     }
+    }
+   }
+  },
+  "stug_iii_d_ger": {
+   "base": {
+    "fire": {
+     "infantry": 27.73,
+     "armour": 49.36
+    },
+    "life": {
+     "infantry": 13.79,
+     "armour": 10.25
+    }
+   },
+   "upgrades": {
+    "mg42_stug_ger": {
+     "fire": {
+      "infantry": 72.74,
+      "armour": 57.16
+     },
+     "life": {
+      "infantry": 13.79,
+      "armour": 10.25
+     }
+    }
+   }
+  },
+  "stug_iii_ger": {
+   "base": {
+    "fire": {
+     "infantry": 4.54,
+     "armour": 85.54
+    },
+    "life": {
+     "infantry": 13.12,
+     "armour": 8.66
+    }
+   },
+   "upgrades": {
+    "mg42_stug_ger": {
+     "fire": {
+      "infantry": 51.12,
+      "armour": 87.13
+     },
+     "life": {
+      "infantry": 13.12,
+      "armour": 8.66
+     }
+    }
+   }
+  },
+  "assault_grenadier_ger": {
+   "base": {
+    "fire": {
+     "infantry": 51.69,
+     "armour": 13.63
+    },
+    "life": {
+     "infantry": 6.04,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "assault_package_grenadiers_ger": {
+     "fire": {
+      "infantry": 54.7,
+      "armour": 13.63
+     },
+     "life": {
+      "infantry": 6.04,
+      "armour": 4.33
+     }
+    },
+    "flamethrower_grenadier_ger": {
+     "fire": {
+      "infantry": 50.27,
+      "armour": 13.63
+     },
+     "life": {
+      "infantry": 6.04,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "fallschirmpioneers_ger": {
+   "base": {
+    "fire": {
+     "infantry": 61.73,
+     "armour": 9.61
+    },
+    "life": {
+     "infantry": 5.34,
+     "armour": 3.7
+    }
+   },
+   "upgrades": {
+    "mg15_jaeger_ger": {
+     "fire": {
+      "infantry": 85.5,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    },
+    "grb_39_grenade_launcher_fallschirmpioneer_ger": {
+     "fire": {
+      "infantry": 49.52,
+      "armour": 9.61
+     },
+     "life": {
+      "infantry": 5.34,
+      "armour": 3.7
+     }
+    }
+   }
+  },
+  "grenadier_ger": {
+   "base": {
+    "fire": {
+     "infantry": 51.69,
+     "armour": 13.63
+    },
+    "life": {
+     "infantry": 6.04,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "assault_package_grenadiers_ger": {
+     "fire": {
+      "infantry": 54.7,
+      "armour": 13.63
+     },
+     "life": {
+      "infantry": 6.04,
+      "armour": 4.33
+     }
+    },
+    "flamethrower_grenadier_ger": {
+     "fire": {
+      "infantry": 50.27,
+      "armour": 13.63
+     },
+     "life": {
+      "infantry": 6.04,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "guastatori_ger": {
+   "base": {
+    "fire": {
+     "infantry": 11.64,
+     "armour": 6.61
+    },
+    "life": {
+     "infantry": 6.97,
+     "armour": 5.58
+    }
+   },
+   "upgrades": {
+    "grb_39_grenade_launcher_pioneer_ger": {
+     "fire": {
+      "infantry": 11.59,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    },
+    "flamethrower_guastatori_ger": {
+     "fire": {
+      "infantry": 11.67,
+      "armour": 6.61
+     },
+     "life": {
+      "infantry": 6.97,
+      "armour": 5.58
+     }
+    }
+   }
+  },
+  "jaeger_ger": {
+   "base": {
+    "fire": {
+     "infantry": 68.95,
+     "armour": 13.71
+    },
+    "life": {
+     "infantry": 6.35,
+     "armour": 4.8
+    }
+   },
+   "upgrades": {
+    "panzerschrek_jaeger_ger": {
+     "fire": {
+      "infantry": 56.29,
+      "armour": 72.11
+     },
+     "life": {
+      "infantry": 6.35,
+      "armour": 4.8
+     }
+    },
+    "g43_jaeger_ger": {
+     "fire": {
+      "infantry": 73.23,
+      "armour": 13.56
+     },
+     "life": {
+      "infantry": 6.35,
+      "armour": 4.8
+     }
+    },
+    "panzerschrek_jaeger_second_ger": {
+     "fire": {
+      "infantry": 56.29,
+      "armour": 72.11
+     },
+     "life": {
+      "infantry": 6.35,
+      "armour": 4.8
+     }
+    }
+   }
+  },
+  "pioneer_ger": {
+   "base": {
+    "fire": {
+     "infantry": 10.7,
+     "armour": 15.42
+    },
+    "life": {
+     "infantry": 4.31,
+     "armour": 2.85
+    }
+   },
+   "upgrades": {
+    "flamethrower_pioneer_ger": {
+     "fire": {
+      "infantry": 11.04,
+      "armour": 15.42
+     },
+     "life": {
+      "infantry": 4.31,
+      "armour": 2.85
+     }
+    },
+    "panzerjager_package_ger": {
+     "fire": {
+      "infantry": 10.6,
+      "armour": 83.19
+     },
+     "life": {
+      "infantry": 4.31,
+      "armour": 2.85
+     }
+    }
+   }
+  },
+  "stormtrooper_ger": {
+   "base": {
+    "fire": {
+     "infantry": 85.27,
+     "armour": 13.31
+    },
+    "life": {
+     "infantry": 5.82,
+     "armour": 4.33
+    }
+   },
+   "upgrades": {
+    "stg_44_stormtrooper_ger": {
+     "fire": {
+      "infantry": 51.3,
+      "armour": 13.31
+     },
+     "life": {
+      "infantry": 5.82,
+      "armour": 4.33
+     }
+    }
+   }
+  },
+  "sturmpioneer_ger": {
+   "base": {
+    "fire": {
+     "infantry": 57.87,
+     "armour": 15.42
+    },
+    "life": {
+     "infantry": 4.62,
+     "armour": 3.16
+    }
+   },
+   "upgrades": {
+    "sturmpioneer_leader_ir_mp44_ger": {
+     "fire": {
+      "infantry": 45.84,
+      "armour": 15.42
+     },
+     "life": {
+      "infantry": 4.62,
+      "armour": 3.16
+     }
+    },
+    "sturmpioneer_leader_urban_assault_ger": {
+     "fire": {
+      "infantry": 45.84,
+      "armour": 15.42
+     },
+     "life": {
+      "infantry": 4.62,
+      "armour": 3.16
+     }
+    }
+   }
+  }
+ }
+}

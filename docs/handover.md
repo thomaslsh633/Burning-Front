@@ -88,6 +88,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   `data/schema/upgrade.schema.json`). Weapons: `combat` firingWeapons; stats: `status` unitMods (veterancy and upgrades);
   men: `combat` addUpgrade; XP grant: `status` upgradeXp; heal: `lifecycle` healAmount. Pending: the 221 radio, Wehrmacht
   and 4×4 side skirts and the 4×4 Scout Commander (no published number), Demo Sappers, packages with abilities not imported.
+  The AI buys them (2026-12-28, `docs/ai-upgrades-plan.md`) by the power they add in duels: rerun
+  `node tools/greybox/upgrades.js` (about 15 min) after changing upgrades or weapons → `data/generated/upgrade-power.json`.
 - **Abilities** (`logic/skills`, 2026-11-28): weapon abilities built (125); many need CoH3 research, so they wait for the research system (`?unlock=all` to test).
 - **Research** (2026-11-28): built (`data/rules/research.json`, regenerate with `node tools/coh3/research.js` after `npm run build:data`).
 - **Doctrines** (2026-11-28): built (`data/rules/doctrines.json`, regenerate with `node tools/coh3/doctrines.js` after `tools/coh3/production.js`). Production buildings are rebuilt by engineers (2026-11-28).

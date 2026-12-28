@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { duel, ttkTable, markdown, powerTable, armedSquads, reachOf, approachTurns } from '../../tools/greybox/report.js';
+import { measurablePairs } from '../../tools/greybox/upgrades.js';
 import { gameData } from '../helpers/game-data.js';
 
 const data = gameData();
@@ -40,4 +41,15 @@ test('reach: the outranged side walks the gap first; a structure never closes', 
 
 test('data/generated/power.json covers every armed squad (rerun tools/greybox/report.js after adding units)', () => {
   assert.deepEqual(armedSquads(data).filter(id => !data.power[id]), []);
+});
+
+test('data/generated/upgrade-power.json covers every upgrade a duel shows (rerun tools/greybox/upgrades.js after adding upgrades)', () => {
+  const pairs = measurablePairs(data);
+  assert.ok(pairs.some(p => p.upgrade === 'hmg_sherman_us') && !pairs.some(p => p.upgrade === 'spotting_scopes_ger'), 'a mounted gun counts; sight does not');
+  assert.deepEqual(pairs.filter(p => !data.upgradePower[p.sbps]?.upgrades[p.upgrade]).map(p => `${p.sbps}:${p.upgrade}`), []);
+});
+
+test('duel: an upgrade is fitted as bought, so the HP it adds counts (Greyhound side skirts outlast the bare car)', () => {
+  const kill = ups => duel(data, 'at_gun_50mm_pak_38_ak', 'greyhound_us', { seeds: 20, maxTurns: 20, upgrades: { t: ups } }).turns.reduce((a, t) => a + (t ?? 20), 0);
+  assert.ok(kill(['greyhound_side_skirt_us']) > kill([]));
 });
