@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Two freezes in battles against the computer fixed (2026-12-28)
+- A soldier throwing a grenade froze the game: the grenade he holds had no model. He now holds a Mk 2 grenade through
+  the throw.
+- A gun crew killed by a shot froze the game while the shot was still flying (the crew is drawn standing until it
+  lands, and the left gun belongs to nobody). The crew is now drawn in its side's uniform until it falls.
+
 ## rewrite — Field manual, restart, battle log (2026-12-28)
 - The pause menu has three new choices, in two columns so all fit a landscape phone: Battle log, Field manual and
   Restart battle.

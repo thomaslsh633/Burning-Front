@@ -421,11 +421,11 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           // men killed by a shot still in flight stand until it lands; a squad aims while its shot flies (throws a grenade),
           // flinches as a hit lands on it, walks along a step, kneels at work while it builds or clears and sweeps for a mine it clears
           const standing = fx?.standing?.[u.id], step = fx?.pos[u.id], shot = fx?.shot, grenade = data.units.weapon[shot?.weapon]?.category === 'grenade';
-          const shown = standing ? { ...u, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;
+          const shown = standing ? { ...u, team: fx.owner?.[u.id] ?? u.team, members: u.members.map((m, i) => (standing.includes(i) ? { ...m, hp: Math.max(m.hp, 1) } : m)) } : u;   // as before the shot, its side too
           const act = shot?.unit === u.id ? (grenade ? { throw: shot.k } : { fire: true }) : shot?.target === u.id && shot.hit && shot.k > 0.75 ? { flinch: true }
             : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k, sweep: fx.work.sweep } : undefined;
           const inTrench = dug ? { spots: n => trenchSpots(dug, n).map(([wu, wv]) => { const q = project(wu * size, wv * size, surface ? surface.at(wu, wv) : at.elev); return [q.x, q.y]; }), sink: trenchLook.depth ?? 1, lip: (trenchLook.width / 2) * size * squash } : {};
-          models.draw(ctx, shown, state.teams[u.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
+          models.draw(ctx, shown, state.teams[shown.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1), ...inTrench });
           ctx.globalAlpha = alpha;
           runs([...(dug ? lipsBy.get(`${u.pos.c},${u.pos.r}`) ?? [] : []), ...bags.filter(toViewer)], at.elev);   // the bags in front hide the men's and the gun's lower parts

@@ -43,10 +43,11 @@ test('one volley (a Fired per weapon) is one shot', () => {
 
 test('a killed man stands until his ModelKilled plays, then lies where he fell; a destroyed squad\'s ghost loses him too', () => {
   const a = createAnimator(), m = hp => ({ ebps: 'e', hp });
-  const before = { units: { u2: { id: 'u2', pos: H(5, 5), facing: 2, members: [m(80), m(80)] }, u3: { id: 'u3', pos: H(1, 1), facing: 0, members: [m(80)] } } };
+  const before = { units: { u2: { id: 'u2', team: 'blue', pos: H(5, 5), facing: 2, members: [m(80), m(80)] }, u3: { id: 'u3', team: 'red', pos: H(1, 1), facing: 0, members: [m(80)] } } };
   a.push([{ type: 'Fired', unit: 'u1', target: 'u2', hits: 1 }, { type: 'ModelKilled', unit: 'u2', member: 1 },
     { type: 'Moved', unit: 'u3', from: H(1, 1), to: H(2, 1), facing: 1 }, { type: 'ModelKilled', unit: 'u3', member: 0 }, { type: 'UnitDestroyed', unit: 'u3' }], before);
   assert.deepEqual(a.frame().standing, { u2: [1], u3: [0] });
+  assert.deepEqual(a.frame().owner, { u2: 'blue', u3: 'red' }, 'their side as the shot found them (a gun it decrews has no team in the state)');
   assert.deepEqual(a.frame().fallen, []);
   a.step(380);   // the shot lands: u2's man falls on u2's hex
   assert.deepEqual(a.frame().standing, { u3: [0] });

@@ -11,7 +11,7 @@
 ## Public API (exported from `index.js`)
 - `createAnimator()` → `{ push(events, before), step(ms), frame(), busy(), skip(), speed(n?) }` — done (D3-4): Moved
   (hex by hex), Fired (shot from shooter to target, burst on a hit), UnitDestroyed (fades); time comes in through `step`;
-  Fired's `weapon` rides on `frame().shot` (a grenade is thrown); ModelKilled (D7-2h): the man stands (`frame().standing`) until it plays, then falls (`k` 0–1 over 300 ms, alongside the next events; `busy()` until every fall ends) and lies where he fell (`frame().fallen`, last 60);
+  Fired's `weapon` rides on `frame().shot` (a grenade is thrown); ModelKilled (D7-2h): the man stands (`frame().standing`, drawn in his side's uniform by `frame().owner`: the team his unit had when he was killed, as a gun whose crew the shot killed has none in the state, 2026-12-28) until it plays, then falls (`k` 0–1 over 300 ms, alongside the next events; `busy()` until every fall ends) and lies where he fell (`frame().fallen`, last 60);
   build / repair / clearing events (ConstructionStarted, StructureRebuilding / Rebuilt, WreckClearing / Cleared) play 600 ms as `frame().work` `{ unit (their `by`), k }`
 - effects (T7) on their own clock beside the queue: `frame().impacts` (each shot that landed: shooter, target, `hex` where
   it lands, weapon, shots, hits, seed, `ms` since; one per weapon of a volley; the last 40 kept so their scorch stays) and

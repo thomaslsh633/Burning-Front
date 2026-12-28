@@ -79,14 +79,15 @@ export function createAnimator() {
     /**
      * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
      * shot { unit, target (id) | at (hex), k, hit, weapon? (id) } or null, standing { unit: [member index] } (killed, shown alive until
-     * their ModelKilled plays), fallen [{ unit, member, hex, facing, k }] (casualties where they fell; k < 1 while falling),
+     * their ModelKilled plays), owner { unit: team } (the team such a unit had when they were killed: a gun whose crew the shot
+     * killed has none in the state, its crew still shows in its side's uniform), fallen [{ unit, member, hex, facing, k }] (casualties where they fell; k < 1 while falling),
      * work { unit, k, sweep? } or null (the squad working now; sweep while it clears a mine), focus { hex } | { unit }: where the current event happens
      * (the camera follows it), or null; impacts [{ unit, target, hex, weapon, shots, hits, seed, ms }] (shots landed, ms since,
      * LIVE once over; the renderer draws the burst and any scorch it leaves), trails [{ unit, from, to, dur, ms }] (steps, ms since each began).
      */
     frame() {
-      const e = queue[0], k = e ? (MS[e.type] ? Math.min(1, at / MS[e.type]) : 1) : 0, pos = {}, standing = {};
-      for (const q of queue) if (q.type === 'ModelKilled') (standing[q.unit] ??= []).push(q.member);
+      const e = queue[0], k = e ? (MS[e.type] ? Math.min(1, at / MS[e.type]) : 1) : 0, pos = {}, standing = {}, owner = {};
+      for (const q of queue) if (q.type === 'ModelKilled') { (standing[q.unit] ??= []).push(q.member); if (q.body) owner[q.unit] = q.body.team; }
       for (const [id, h] of Object.entries(held)) pos[id] = { from: h, to: h, k: 0 };
       if (e?.type === 'Moved') pos[e.unit] = { from: e.from, to: e.to, k, facing: e.facing };
       const ghostList = Object.values(ghosts).map(u => ({ unit: u, alpha: e?.type === 'UnitDestroyed' && e.unit === u.id ? 1 - k : 1 }));
@@ -94,7 +95,7 @@ export function createAnimator() {
       if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0, ...(e.weapon ? { weapon: e.weapon } : {}) };
       const work = WORK.includes(e?.type) ? { unit: e.by ?? e.unit, k, ...(e.type === 'MineCleared' ? { sweep: true } : {}) } : null;
       const focus = !e ? null : e.type === 'Moved' ? { hex: e.to } : e.type === 'Fired' ? (e.target ? { unit: e.target } : { hex: e.at ?? e.hex }) : { unit: work?.unit ?? e.unit };
-      return { pos, ghosts: ghostList, shot, standing, fallen, work, focus, impacts: impacts.map(x => ({ ...x })), trails: trails.map(x => ({ ...x })) };
+      return { pos, ghosts: ghostList, shot, standing, owner, fallen, work, focus, impacts: impacts.map(x => ({ ...x })), trails: trails.map(x => ({ ...x })) };
     },
     busy: () => queue.length > 0 || fallen.some(f => f.k < 1),
     live() { return this.busy() || impacts.some(x => x.ms < LIVE) || trails.length > 0; },

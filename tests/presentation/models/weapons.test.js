@@ -30,6 +30,14 @@ test('every weapon any squad\'s soldier carries, is given at spawn or by an upgr
   for (const id of seen) assert.ok(arms.models[weaponFor(arms, id)], id);
 });
 
+test('every tool a pose holds (binoculars, detector, the thrown grenade) has a model of class U (sprites build it in the man\'s hand)', () => {
+  const poses = read('art/poses.json'), tools = new Set();
+  for (const def of Object.values(poses.poses)) for (const h of [def.hold, ...(def.frames ?? []).map(f => f.hold)]) for (const c of Object.values(h ?? {})) if (c.tool) tools.add(c.tool);
+  assert.ok(tools.has('grenade') && tools.size >= 3, [...tools].join(' '));
+  tools.delete('load');   // carry-heavy's frame: the carried gun's own mesh is drawn on it (sprites.js), never a small-arms model
+  for (const id of tools) assert.equal(arms.models[id]?.class, 'U', id);
+});
+
 test('every model builds, its length is the real weapon\'s (±1 cm) and it has the anchors its class\'s poses use', () => {
   for (const [id, m] of Object.entries(arms.models)) {
     const M = new Mesh();
