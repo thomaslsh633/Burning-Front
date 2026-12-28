@@ -27,7 +27,7 @@ I can build these in a cloud session, each after a plan you approve. They are in
 | 3 | ~~Roster panel~~ | Done 2026-12-27 (`docs/roster-panel-plan.md`) |
 | 4 | ~~Messages for refused orders~~ | Done 2026-12-28 (`docs/refusal-messages-plan.md`) |
 | 5 | ~~Field manual, restart mission, copy battle log~~ | Done 2026-12-28 (`docs/field-manual-plan.md`) |
-| 6 | Map presentation | Cover tint near the selected unit, shield icons in move previews, three-tone line strokes, move animation by weight class (L12) |
+| 6 | ~~Map presentation~~ | Done 2026-12-28 (`docs/map-presentation-plan.md`) |
 | 7 | Upgrades beyond weapon kits | The Panzerbüchse and radio on the 221, the Panzer III / StuG gun swap, CoH3 squad upgrades, global and doctrine upgrades. Needs an upgrade-effects system |
 | 8 | Medic squads and aid stations | Healing from the HQ and medical vehicles is built; medics are not (C1) |
 | 9 | Smaller rules | Weapon pickups (upgrade weapons only), Captured vs Recrewed, firing from high ground (C5), recon reveal (B6), dismantling own structures (L9), produced units all face east, `timers.smoke` and `marks` have no owner |

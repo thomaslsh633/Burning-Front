@@ -177,8 +177,8 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Decided 2026-11-28 (my values):** defences show an HP bar on select; fire does not damage wrecks; neutral buildings
   625 / 1000 / 1375 / 2000 HP, armour 35; explosives ignore armour on map features; Crusader III 45 munitions; M29 Weasel
   in the US Tier 2 building.
-- **Presentation not built:** cover tint near the selected unit, XCOM-style shield icons in move previews,
-  three-tone line strokes. (The unit banner has its HP bar, `render/banner.js`.)
+- **Map presentation built (2026-12-28, `docs/map-presentation-plan.md`):** cover edges as three-tone bands while
+  ordering, shields in the move preview, movement by weight class. Left out: turret turning, a band for fence / wire.
 
 ## 6. Precautions (rules that bite)
 

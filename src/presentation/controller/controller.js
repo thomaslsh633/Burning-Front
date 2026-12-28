@@ -18,10 +18,11 @@ import { producers, offers, priceOf, researchOffers, researchOf, doctrinesOf, ca
 import { passengers } from '../../logic/transport/index.js';
 import { buildable, rebuildOf, rebuildCost, fortifyKinds, canSweep, detectedMines } from '../../logic/build/index.js';
 import { abilitiesOf, skillReady, strikeHexes } from '../../logic/skills/index.js';
-import { mapOf, mineKeys } from '../../logic/terrain/index.js';
+import { mapOf, mineKeys, edgeAt, asCover } from '../../logic/terrain/index.js';
 import { deploying } from '../../logic/mission/index.js';
-import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst, soundHexes } from '../../logic/vision/index.js';
-import { disk, inside, key, fromKey, distance, arcContains } from '../../logic/hex/index.js';
+import { visibleHexes, canSee, sightLine, eyeHeight, coverAgainst, coverEntry, receivesCover, soundHexes } from '../../logic/vision/index.js';
+import { maxRange } from '../../logic/ai/index.js';
+import { disk, inside, key, fromKey, distance, arcContains, neighbours, equals } from '../../logic/hex/index.js';
 import { occupant, allHexes } from './shared.js';
 import { move } from './move.js';
 import { attack } from './attack.js';
@@ -59,7 +60,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   }
 
   // The state is immutable: vision and reach are worked out once per state (and unit), not on every redraw.
-  let fogMemo = { state: null }, reachMemo = { state: null }, targetMemo = { state: null };
+  let fogMemo = { state: null }, reachMemo = { state: null }, targetMemo = { state: null }, bandMemo = { state: null }, shieldMemo = { state: null };
   /** Hex keys of the units the selected one can attack now (red outlines; attack mode and plain selection alike). */
   function targetsOf(s, id) {
     if (targetMemo.state !== s || targetMemo.id !== id) targetMemo = { state: s, id, keys: Object.values(s.units).filter(u => u.team && u.team !== s.units[id].team && ok(s, { type: 'Attack', side: s.match.side, unit: id, target: u.id })).map(u => key(u.pos)) };
@@ -73,6 +74,35 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     }
     return fogMemo;
   }
+  const edgeCover = (s, h, n) => { const k = asCover(edgeAt(s, data, h, n)?.def?.cover); return k === 'light' || k === 'heavy' ? k : null; };
+  /** Cover-giving edges of the unit's own hex and its move tiles, each once: [{ hex, d, kind }] (map-presentation-plan §1). */
+  function bandsOf(s, sel, moveKeys) {
+    if (bandMemo.state !== s || bandMemo.id !== sel.id || bandMemo.n !== moveKeys.length) {
+      const edges = [], done = new Set();
+      for (const k of [key(sel.pos), ...moveKeys]) {
+        const h = fromKey(k);
+        neighbours(h).forEach((n, d) => {
+          const kind = edgeCover(s, h, n), id = [k, key(n)].sort().join('|');
+          if (kind && !done.has(id)) { done.add(id); edges.push({ hex: h, d, kind }); }
+        });
+      }
+      bandMemo = { state: s, id: sel.id, n: moveKeys.length, edges };
+    }
+    return bandMemo.edges;
+  }
+  /** The move preview's shields (§2): the destination's ground cover (centre) and its cover-giving edges, lit where a seen
+   *  enemy that reaches the destination (else the nearest seen enemy) would shoot through. */
+  function shieldsOf(s, sel, to, hidden) {
+    if (shieldMemo.state !== s || shieldMemo.id !== sel.id || !equals(shieldMemo.to, to)) {
+      const enemies = Object.values(s.units).filter(u => u.team && u.team !== s.match.side && !hidden.includes(u.id) && u.fsm.location !== 'LOADED');
+      const inRange = enemies.filter(u => distance(u.pos, to) <= maxRange(u, data));
+      const facing = inRange.length ? inRange : enemies.sort((a, b) => distance(a.pos, to) - distance(b.pos, to)).slice(0, 1);
+      const around = neighbours(to), lit = new Set(facing.map(u => around.findIndex(n => equals(n, coverEntry(s, data, u.pos, to)))));
+      const edges = around.map((n, d) => ({ d, kind: edgeCover(s, to, n), lit: lit.has(d) })).filter(e => e.kind);
+      shieldMemo = { state: s, id: sel.id, to, cover: { hex: to, centre: coverAgainst(s, data, { ...sel, pos: to }, null), edges } };
+    }
+    return shieldMemo.cover;
+  }
   function reachOf(s, id) {
     if (reachMemo.state !== s || reachMemo.id !== id) {
       const reach = reachable(s, data, id), first = [...reach.keys()].find(k => k !== key(s.units[id].pos) && reach.get(k).stop);
@@ -85,14 +115,16 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
   /** Tiles and icons to draw: { move, blue, target, aoe: [hex keys], icons: [{ unit, icon }], arc, fog, hidden, path, los, cover }
    * (move … icons: the mode's own, see its file). fog: hex keys the side does not see; hidden: enemy unit ids it cannot see (not drawn); path: the move
    * preview's hexes with the cost so far; los: the attack preview's sight line ('clear' | 'obscured' | 'blocked'); cover: the
-   * cover the destination gives against the nearest seen enemy; mines: the side's own mines (hex keys); found: enemy mines its detectors show; sound: hexes enemy indirect fire came from last turn;
+   * move preview's shields { hex, centre (its ground cover: coverAgainst kind), edges: [{ d, kind (light | heavy), lit }] } (lit: a
+   * seen enemy that reaches it, else the nearest, would shoot through that edge; none for vehicles); bands: [{ hex, d, kind }]
+   * the cover-giving edges around a selected own unit that takes cover (its hex and move tiles, plain move mode); mines: the side's own mines (hex keys); found: enemy mines its detectors show; sound: hexes enemy indirect fire came from last turn;
    * strikes: [{ team, hex }] where delayed barrages will land at their side's next turn start (both sides see them).
    * arc: the selected unit's firing arc (combat.arcOf: MG teams, anti-tank teams, fixed vehicle guns), or a long-pressed unit's range
    *   with its longest weapon (any arc) — { pos, facing, deg, range, hexes (in range and arc) };
  * in the turn stage it follows the facing being chosen. */
   function highlights() {
     const s = store.getState(), side = s.match.side, sel = s.units[ui.selected], m = ui.mode;
-    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, mines: [], found: [], sound: [], strikes: strikeHexes(s, data) }, keys = list => list.map(key);
+    const out = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, cover: null, bands: [], mines: [], found: [], sound: [], strikes: strikeHexes(s, data) }, keys = list => list.map(key);
     if (side) {   // fog of war for the side to move (hot-seat: the curtain hides the switch, D3-4)
       const f = fogOf(s, side);
       out.fog = f.fog; out.hidden = f.hidden;
@@ -104,9 +136,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
     if (sel && pv?.type === 'Move') {
       const reach = reachOf(s, sel.id).reach;
       for (let k = key(pv.to); k; k = reach.get(k)?.prev) out.path.unshift({ key: k, cost: reach.get(k)?.cost ?? 0 });
-      const enemies = Object.values(s.units).filter(u => u.team && u.team !== side && !out.hidden.includes(u.id) && u.fsm.location !== 'LOADED');
-      const near = enemies.sort((a, b) => distance(a.pos, pv.to) - distance(b.pos, pv.to))[0];
-      if (near) out.cover = { hex: pv.to, kind: coverAgainst(s, data, { ...sel, pos: pv.to }, near.pos) };
+      if (receivesCover(sel, data)) out.cover = shieldsOf(s, sel, pv.to, out.hidden);   // vehicles take no cover: no shields
     }
     if (sel && pv?.type === 'Attack' && s.units[pv.target]) {
       const tgt = s.units[pv.target], line = sightLine(s, data, sel.pos, tgt.pos, eyeHeight(sel, data));
@@ -121,6 +151,7 @@ export function createController({ store, data, onUiChange = () => {}, zoom: sta
       out.arc = { pos: who.pos, facing, deg, range, hexes };
     } else if (sel && m?.kind === 'turn') out.arc = { pos: sel.pos, facing: m.facing, deg: 60, range: 2, hexes: [] };   // no arc: a short wedge shows the hull's new facing
     mode().tiles(ctl, s, sel, out);   // the mode's own tiles
+    if (sel && !m && sel.team === side && !sel.container && receivesCover(sel, data)) out.bands = bandsOf(s, sel, out.move);   // while ordering
     if (ui.pick?.startsWith('mend:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(5)]?.hexes ?? []));
     if (ui.pick?.startsWith('rebuild:')) out.blue.push(...(mapOf(s, data).structures[ui.pick.slice(8)]?.hexes ?? []));   // the picked site
     if (ui.pick?.startsWith('repair:') && s.units[ui.pick.slice(7)]) out.blue.push(key(s.units[ui.pick.slice(7)].pos));   // the vehicle to repair

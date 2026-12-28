@@ -26,7 +26,7 @@ export async function bootGame(doc, root = '.') {
   const touch = doc.defaultView.matchMedia('(pointer: coarse)').matches, win = doc.defaultView;
   // Event playback (D3-4): commands apply at once; the animator shows their events and input waits meanwhile (camera
   // moves and the playback buttons still work). Hot-seat: a curtain hides the map between the two players' turns.
-  const clock = createClock(win), animator = createAnimator(), audio = createAudio(win, settings.volume);   // sound follows playback
+  const clock = createClock(win), animator = createAnimator({ data }), audio = createAudio(win, settings.volume);   // sound follows playback; movers at their weight class
   let prev = store.getState(), curtain = null, stop = null, pause = null, result = null, notice = null;
   const since = Object.fromEntries(Object.keys(prev.teams).map(k => [k, []]));   // events since each side's last TurnEnded
   const log = [], begun = { turn: prev.match.turn, side: prev.match.side };   // every event this session, for the after-action report and the battle log (a resumed game counts from the resume)

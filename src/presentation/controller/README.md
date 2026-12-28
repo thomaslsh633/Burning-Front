@@ -13,7 +13,7 @@
 
 ## Public API (exported from `index.js`)
 - `createController({ store, data, onUiChange })` → `{ ui(), actions(), highlights(), canUndo(), onIntent(intent) }` (intents: tapHex, dragHex, longPress, back, rotate, zoom, tapButton, pickButton) — done for the greybox;
-  `ui.mode` (attack / skill / place / exit) and `highlights()` (move / blue / target / aoe tiles, board and supply icons) follow
+  `ui.mode` (attack / skill / place / exit) and `highlights()` (move / blue / target / aoe tiles, board and supply icons; `bands`: cover edges near a selected own unit that takes cover; `cover`: the move preview's shields, centre and edges lit toward seen enemies, worked out once per state and preview) follow
   SPEC §8 interaction phases; select, two-tap
   move and attack, buttons end / emplace / pack / hold / retreat, camera (`ui.camera`: yaw in 60° steps, zoom 0.5–3, angle fixed), production (tap an own HQ / tier building → `actions()` lists its base units → tap a free hex beside it) and conversions (`actions()` for the selected unit, locked ones with the reason)
 - Roster (2026-12-27, `docs/roster-panel-plan.md`): `ui.roster` (drawer open); tapButton `roster` toggles it, `select:<id>` an

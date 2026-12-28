@@ -3,6 +3,14 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Map presentation: cover bands, cover shields, movement by weight (2026-12-28)
+- While a squad or crew is selected, the walls, hedges and sandbag rows around it show their cover on the ground: green
+  for heavy, yellow for light. Fences and wire give none and show none.
+- Choosing where to move shows the destination's cover as the banner's shields: one on each covering edge, bright where
+  an enemy you can see would shoot through it, and the ground's own cover in the middle.
+- Units move at their weight: jeeps dart, trucks and half-tracks drive, medium tanks roll, heavy tanks grind; infantry
+  walks; vehicles turn before they drive instead of snapping round. A long move never takes more than a few seconds.
+
 ## rewrite — Two freezes in battles against the computer fixed (2026-12-28)
 - A soldier throwing a grenade froze the game: the grenade he holds had no model. He now holds a Mk 2 grenade through
   the throw.

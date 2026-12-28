@@ -3,16 +3,16 @@
 // changes (a building falls, a wreck is placed) or the camera does; each frame then blits it and draws the hex grid while
 // an order is being chosen (S5: only then, so the ground shows no hex outline otherwise), smoke, the
 // controller's highlights with their shapes (move green solid, deploy / board / exit / supply blue dashed, targets red with
-// corner chevrons, area orange hatch), fog of war, sector borders (borders.js: straight lines through the midpoints between
+// corner chevrons, area orange hatch; while ordering a unit that takes cover, its nearby cover edges as three-tone bands), fog of war, sector borders (borders.js: straight lines through the midpoints between
 // tile centres; a side's territory outlined just inside it in its blue / red), structures' owners, points (side-coloured rings), the move path with pips, the sight line,
 // units (enemies the side cannot see are not drawn) with banners (banner.js; faction colours from colours.js)
-// and B / S icons, the destination's cover; the player's effects (effects.js, T7): scorch and vehicle dust under the units,
+// and B / S icons, the move preview's cover shields (the banner's icons); the player's effects (effects.js, T7): scorch and vehicle dust under the units,
 // the bursts of landed shots over them. Reads state; never changes it.
 import { hexAt, mapOf, isCollapsed, isUnbuilt, isSmoked, edgeAt } from '../../logic/terrain/index.js';
 import { fromKey, neighbour } from '../../logic/hex/index.js';
 import { sectorOwners } from '../../logic/capture/index.js';
 import { moveClass } from '../../logic/movement/index.js';
-import { bannerModel, drawBanner } from './banner.js';
+import { bannerModel, drawBanner, drawCover, coverColour } from './banner.js';
 import { sectorBorders } from './borders.js';
 import { hexOfPoint, hexRgb, rgbCss, drawTrenches, trenchSpots, pitRing, drawPit } from '../terrain/index.js';
 import { teamColour, sideColour } from './colours.js';
@@ -21,10 +21,8 @@ import { liftGround } from './relief.js';
 
 const ROOT3 = Math.sqrt(3), FOG = [28, 36, 54, 0.38];   // fog of war: cool, desaturated
 const PLAIN_FX = { kind: 'dust', earth: '#5E4C38', dust: '#B8AA8C' };   // without a ground: dry earth
-/** Cover shown at a move destination: glyph and colour (art direction §3.1: half shield, full shield, house, broken). */
 // hex-edge lines (map and placed): earth and stone tones, wire dashed (BS 381C-like, no neon)
 const LINE = { hedge: '#5E6342', fence: '#8A7350', stone_wall: '#9A958C', low_wall: '#8F8A80', balustrade: '#A8A39A', rubble_wall: '#7D776E', sandbag_row: '#C2A878', wire: '#5B5B58' };
-const COVER = { light: ['◐', '#F2F2EE'], heavy: ['●', '#F2F2EE'], garrison: ['⌂', '#F2F2EE'], trench: ['◐', '#F2F2EE'], negative: ['✖', '#FF8A65'] };
 
 /**
  * Quarter view (2026-11-28): the map turned `yaw` degrees and seen from `pitch` degrees above the ground, so ground depth
@@ -325,6 +323,14 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
         for (let d = -2 * size; d <= 2 * size; d += size / 3) { ctx.moveTo(x + d - size, y + size); ctx.lineTo(x + d + size, y - size); }
         ctx.strokeStyle = 'rgba(255,140,60,0.75)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
       }
+      if (hl.bands?.length) {   // cover edges while ordering (map-presentation-plan §1): three tones, under the line meshes
+        ctx.save(); ctx.lineCap = 'round';
+        for (const [w, tone] of [[0.32, 'rgba(14,18,24,0.72)'], [0.2, null], [0.05, 'rgba(242,242,238,0.9)']]) for (const b of hl.bands) {
+          const p = corners(b.hex), a = p[b.d], z = p[(b.d + 1) % 6];
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(z.x, z.y); ctx.lineWidth = Math.max(1, size * w); ctx.strokeStyle = tone ?? coverColour(b.kind); ctx.stroke();
+        }
+        ctx.restore();
+      }
       for (const k of tiles.move) { hexPath(ctx, fromKey(k), size * 0.8); ctx.lineWidth = 2; ctx.strokeStyle = '#7fd07f'; ctx.stroke(); }   // move: thin solid
       ctx.setLineDash([size * 0.3, size * 0.2]);   // deploy / board / exit / supply: dashed
       for (const k of tiles.blue) { hexPath(ctx, fromKey(k), size * 0.8); ctx.lineWidth = 2; ctx.strokeStyle = '#4aa8ff'; ctx.stroke(); }
@@ -425,7 +431,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           const act = shot?.unit === u.id ? (grenade ? { throw: shot.k } : { fire: true }) : shot?.target === u.id && shot.hit && shot.k > 0.75 ? { flinch: true }
             : step?.k > 0 ? { move: step.k } : fx?.work?.unit === u.id ? { work: fx.work.k, sweep: fx.work.sweep } : undefined;
           const inTrench = dug ? { spots: n => trenchSpots(dug, n).map(([wu, wv]) => { const q = project(wu * size, wv * size, surface ? surface.at(wu, wv) : at.elev); return [q.x, q.y]; }), sink: trenchLook.depth ?? 1, lip: (trenchLook.width / 2) * size * squash } : {};
-          models.draw(ctx, shown, state.teams[shown.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing ?? at.facing) * 60 + yaw, scale: W / 7, pitch,
+          models.draw(ctx, shown, state.teams[shown.team]?.faction, ground.x, ground.y, { act, angle: at.facing * 60 + yaw, turret: (u.turretFacing == null || u.turretFacing === u.facing ? at.facing : u.turretFacing) * 60 + yaw, scale: W / 7, pitch,
             alpha: alpha * (u.fsm.life === 'CONSTRUCTING' ? 0.3 : u.fsm.action === 'EXHAUSTED' ? 0.7 : 1), ...inTrench });
           ctx.globalAlpha = alpha;
           runs([...(dug ? lipsBy.get(`${u.pos.c},${u.pos.r}`) ?? [] : []), ...bags.filter(toViewer)], at.elev);   // the bags in front hide the men's and the gun's lower parts
@@ -460,9 +466,13 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       }
       drawImpacts(ctx, fx?.impacts ?? [], fxEnv);
       if (ui.preview?.cmd?.type === 'Move') { hexPath(ctx, ui.preview.cmd.to, size * 0.8); ctx.lineWidth = 3; ctx.strokeStyle = '#b8ffb8'; ctx.stroke(); }
-      if (hl.cover && COVER[hl.cover.kind]) {   // cover the destination gives against the nearest seen enemy
-        const c = centre(hl.cover.hex, elevAt(hl.cover.hex));
-        ctx.font = `bold ${size * 0.6}px sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = COVER[hl.cover.kind][1]; ctx.fillText(COVER[hl.cover.kind][0], c.x, c.y + size * 0.2);
+      if (hl.cover) {   // move preview shields (§2): the ground's own cover at the centre, a shield inside each covering edge, lit toward the enemy
+        const h = hl.cover.hex, c = centre(h, elevAt(h)), p = corners(h), px = bannerPx * 0.62;
+        drawCover(ctx, hl.cover.centre, c.x, c.y - px * 0.2, px);
+        for (const e of hl.cover.edges) {
+          const a = p[e.d], z = p[(e.d + 1) % 6], mx = (a.x + z.x) / 2, my = (a.y + z.y) / 2;
+          drawCover(ctx, e.kind, mx + (c.x - mx) * 0.3, my + (c.y - my) * 0.3 - px * 0.2, e.lit ? px * 1.15 : px, e.lit ? 1 : 0.45);
+        }
       }
     },
   };

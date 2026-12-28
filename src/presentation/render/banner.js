@@ -100,6 +100,14 @@ function icon(ctx, key, x, y, size, colour, edge = false) {
   if (edge) { ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(path(key)); }
   ctx.fillStyle = colour; ctx.fill(path(key), 'evenodd'); ctx.restore();
 }
+/** The colour of a cover kind (the banner's), or undefined for none. */
+export const coverColour = kind => COVER[kind]?.[1];
+/** The banner's cover icon for a kind standing on the map at x, y (size px; alpha: a faint one). → false when the kind has none. */
+export function drawCover(ctx, kind, x, y, size, alpha = 1) {
+  if (!COVER[kind]) return false;
+  ctx.save(); ctx.globalAlpha *= alpha; icon(ctx, COVER[kind][0], x, y, size, COVER[kind][1], true); ctx.restore();
+  return true;
+}
 /** A morale sign: a coloured shape with a black rim and an exclamation mark. */
 function sign(ctx, [shape, fill, mark], x, y, size) {
   ctx.save(); ctx.translate(x - size / 2, y - size / 2); ctx.scale(size / 24, size / 24);

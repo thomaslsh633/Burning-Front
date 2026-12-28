@@ -62,6 +62,23 @@ test('the hex grid shows only while an order is being chosen (tiles on the board
   assert.equal(edges.length, 6 * cols * rows - pairs / 2, 'no edge missing, the rim included');
 });
 
+test('cover bands (three tones, in the cover colour) and the move preview\'s shields (the banner\'s icons, faint when facing no one)', () => {
+  globalThis.Path2D ??= class {};   // the banners' icons
+  const { state, data } = testMatch([]);
+  const view = createRenderer(22), { w, h } = view.fit(state.map.cols, state.map.rows);
+  const hl = { move: [], blue: [], target: [], aoe: [], icons: [], arc: null, fog: [], hidden: [], path: [], los: null, mines: [], found: [], sound: [], strikes: [],
+    bands: [{ hex: { c: 3, r: 5 }, d: 0, kind: 'heavy' }, { hex: { c: 3, r: 5 }, d: 3, kind: 'light' }],
+    cover: { hex: { c: 3, r: 5 }, centre: 'light', edges: [{ d: 0, kind: 'heavy', lit: true }, { d: 3, kind: 'light', lit: false }] } };
+  const strokes = [], fills = [];
+  view.draw(new Proxy({ canvas: { width: w, height: h }, globalAlpha: 1 }, { get: (o, k) => (k in o ? o[k] : k === 'stroke' ? () => strokes.push([o.strokeStyle, o.lineWidth])
+    : k === 'fill' ? () => fills.push([o.fillStyle, o.globalAlpha]) : () => ({})), set: (o, k, v) => { o[k] = v; return true; } }), state, { selected: null }, data, hl);
+  const bandWidths = c => strokes.filter(([s]) => s === c).map(([, lw]) => lw);
+  assert.deepEqual(bandWidths('#5FD068'), [22 * 0.2], 'the heavy edge: green core');
+  assert.deepEqual(bandWidths('#F2C94C'), [22 * 0.2], 'the light edge: yellow core');
+  assert.equal(bandWidths('rgba(14,18,24,0.72)').length, 2, 'each with a dark outline');
+  assert.deepEqual(fills.filter(([c]) => ['#5FD068', '#F2C94C'].includes(c)), [['#F2C94C', 1], ['#5FD068', 1], ['#F2C94C', 0.45]], 'centre shield, the lit wall, the faint hedge');
+});
+
 test('props: an object with a prop look stands as its props in the terrain pass, else as a flat mark', async () => {
   const { propsOf } = await import('../../../src/presentation/terrain/index.js');
   const { state, data } = testMatch([], { terrain: { '4,3': { object: 'forest' } } });

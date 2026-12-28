@@ -247,9 +247,36 @@ test('map UI: fog and hidden enemies; a move preview has its path and the cover 
   ctl.onIntent({ type: 'tapHex', ...H(3, 6) });
   h = ctl.highlights();
   assert.deepEqual([h.path[0].key, h.path.at(-1).key], ['2,5', '3,6'], 'path from the unit to the destination');
-  assert.equal(h.cover.kind, 'light', 'the (light-cover) forest protects against the nearest seen enemy');
+  assert.equal(h.cover.centre, 'light', 'the (light-cover) forest is the destination\'s own cover');
   ctl.onIntent({ type: 'tapHex', ...H(6, 5) });
   assert.deepEqual([ctl.highlights().los.from, ctl.highlights().los.to, typeof ctl.highlights().los.kind], [H(2, 5), H(6, 5), 'string']);
+});
+
+test('cover bands while ordering, and the move preview\'s shields (map-presentation-plan §1, §2)', async () => {
+  const { edgeKey, neighbours, equals } = await import('../../src/logic/hex/index.js');
+  const { coverAgainst, coverEntry } = await import('../../src/logic/vision/index.js');
+  const wall = edgeKey(H(3, 5), 0), hedge = edgeKey(H(3, 5), 3), fence = edgeKey(H(3, 5), 1);
+  const { state, data } = testMatch([{ team: 'blue', sbps: 'riflemen_us', pos: H(2, 5) }, { team: 'red', sbps: 'grenadier_ger', pos: H(6, 5) },
+    { team: 'blue', sbps: 'sherman_us', pos: H(2, 8) }], { edges: { [wall]: 'stone_wall', [hedge]: 'hedge', [fence]: 'fence' } });
+  const store = createStore(state, data, { rngFrom: s => createRng({ state: s }) }), ctl = createController({ store, data });
+  assert.deepEqual(ctl.highlights().bands, [], 'nothing selected: no bands');
+  ctl.onIntent({ type: 'tapHex', ...H(2, 5) });
+  let h = ctl.highlights();
+  const bands = h.bands.map(b => [edgeKey(b.hex, b.d), b.kind]);
+  assert.deepEqual(bands.sort(), [[wall, 'heavy'], [hedge, 'light']].sort(), 'the wall and the hedge near it, each once; the fence gives no cover');
+  assert.equal(ctl.highlights().bands, h.bands, 'worked out once per state and selection');
+  ctl.onIntent({ type: 'tapHex', ...H(3, 5) });   // the move preview
+  h = ctl.highlights();
+  assert.deepEqual(h.cover.edges.map(e => [e.d, e.kind]), [[0, 'heavy'], [3, 'light']]);
+  const entry = neighbours(H(3, 5)).findIndex(n => equals(n, coverEntry(state, data, H(6, 5), H(3, 5))));
+  assert.deepEqual([entry, h.cover.edges.filter(e => e.lit).map(e => e.d)], [0, [0]], 'the wall faces the enemy: lit; the hedge behind is faint');
+  const rank = { none: 0, light: 1, heavy: 2 }, best = [h.cover.centre, ...h.cover.edges.filter(e => e.lit).map(e => e.kind)].sort((a, b) => rank[b] - rank[a])[0];
+  assert.equal(best, coverAgainst(state, data, { ...state.units.u1, pos: H(3, 5) }, H(6, 5)), 'centre and lit edge: what the shot would use');
+  ctl.onIntent({ type: 'tapHex', ...H(2, 8) });   // a tank: no cover, no bands, no shields
+  ctl.onIntent({ type: 'tapHex', ...H(3, 8) });
+  h = ctl.highlights();
+  assert.equal(h.path.length > 1, true);
+  assert.deepEqual([h.bands, h.cover], [[], null]);
 });
 
 test('D3-3e: undo takes back a move; back steps out mode → selection; rotate turns the map', () => {

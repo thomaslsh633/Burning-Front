@@ -8,18 +8,27 @@
 // true while any is young (LIVE ms), so the page keeps drawing after the queue empties without holding up input.
 // It keeps a view of its own (where a moving unit is shown, units already removed from the state) and never decides an
 // outcome: every result comes from the event. Time comes in through step(ms); the page drives it with services/clock.
+// With game data a mover plays at its weight class (motion.js, v207): its time per hex, its turns animated at its turning
+// speed (a step that changes the facing turns first, a Turned event plays as a turn), a long move sped up to fit its cap.
+// Without data a step plays MS.Moved and a turn snaps.
+import { MOTION, motionClass } from './motion.js';
+
 const WORK = ['ConstructionStarted', 'StructureRebuilding', 'StructureRebuilt', 'WreckClearing', 'WreckCleared', 'Repaired', 'MineCleared'];
 const MS = { Moved: 170, Fired: 380, UnitDestroyed: 450, ModelKilled: 0, ...Object.fromEntries(WORK.map(t => [t, 600])) }, FALLEN = 60, FALL = 300;
 export const LIVE = 1400;   // ms an effect is drawn for (the renderer's bursts, up to 300 ms apart and 1000 ms long, and trails end within it)
 const IMPACTS = 40;
+const turnBy = (a, b) => { const d = ((((b - a) % 6) + 9) % 6) - 3; return d === -3 ? 3 : d; };   // the shorter way round, in 60° steps
+const around = (a, d, k) => (((a + d * k) % 6) + 6) % 6;   // facing k of the way through a turn of d steps
+const durOf = e => e.dur ?? MS[e.type];
+const timed = e => e.type in MS || e.dur > 0;   // played in the queue (else it takes effect at once)
 
-/** → { push(events, before) → started, step(ms) → started, frame(), busy(), live(), skip() → not started, speed(n?) } */
-export function createAnimator() {
+/** { data } (optional: movers play at their weight class) → { push(events, before) → started, step(ms) → started, frame(), busy(), live(), skip() → not started, speed(n?) } */
+export function createAnimator({ data = null } = {}) {
   let queue = [], at = 0, speed = 1;
-  let held = {};     // unit id → hex it is shown on until its queued moves play
+  let held = {};     // unit id → { hex, facing } it is shown at until its queued moves and turns play
   let ghosts = {};   // unit id → the unit as it was, shown until its UnitDestroyed plays
   let fallen = [];   // [{ unit (as it was), member, hex, facing, k (0–1 through his fall) }], oldest first
-  const movesLeft = id => queue.some(e => e.type === 'Moved' && e.unit === id);
+  const movesLeft = id => queue.some(e => (e.type === 'Moved' || e.type === 'Turned') && e.unit === id);
   let impacts = [];   // [{ unit, target, hex, weapon, shots, hits, seed, ms }]: shots landed, newest last (the last IMPACTS)
   let trails = [];    // [{ unit, from, to, dur, ms }]: steps walked or driven in the last LIVE ms
   let seed = 0;
@@ -27,12 +36,15 @@ export function createAnimator() {
   const started = () => {
     const e = queue[0]; if (!e || e === told) return [];
     told = e;
-    if (e.type === 'Moved') trails.push({ unit: e.unit, from: e.from, to: e.to, dur: MS.Moved, ms: Math.min(LIVE, at) });   // it began `at` ago
+    if (e.type === 'Moved') trails.push({ unit: e.unit, from: e.from, to: e.to, dur: durOf(e) - (e.turnMs ?? 0), ms: Math.min(LIVE, at) - (e.turnMs ?? 0) });   // it began `at` ago, driving once it has turned
     return [e];
   };
 
   function finish(e) {   // the event's lasting effect on the view
-    if (e.type === 'Moved') { held[e.unit] = e.to; if (!movesLeft(e.unit)) delete held[e.unit]; }
+    if (e.type === 'Moved' || e.type === 'Turned') {
+      held[e.unit] = e.type === 'Moved' ? { hex: e.to, facing: e.facing ?? held[e.unit]?.facing } : { hex: held[e.unit].hex, facing: e.to };
+      if (!movesLeft(e.unit)) delete held[e.unit];
+    }
     if (e.type === 'UnitDestroyed') delete ghosts[e.unit];
     if (e.type === 'ModelKilled' && ghosts[e.unit]) ghosts[e.unit] = { ...ghosts[e.unit], members: ghosts[e.unit].members.map((m, i) => (i === e.member ? { ...m, hp: 0 } : m)) };
     if (e.type === 'ModelKilled' && e.body) fallen = [...fallen, { unit: e.body, member: e.member, hex: e.hex, facing: e.facing, k: 0 }].slice(-FALLEN);
@@ -52,17 +64,33 @@ export function createAnimator() {
         if (e.type !== 'ModelKilled' || !u) return e;
         return { ...e, body: u, hex: where[e.unit]?.hex ?? u.pos, facing: where[e.unit]?.facing ?? u.facing };
       });
+      const faced = {}, total = {};   // unit id → facing as the events so far leave it; → the ms its moves and turns take
+      events = events.map(e => {   // weight class: each step's and turn's time (turning first), before the cap
+        if (e.type !== 'Moved' && e.type !== 'Turned') return e;
+        const u = before?.units[e.unit], c = data && u ? MOTION[motionClass(u, data)] : null;
+        const was = e.type === 'Turned' ? e.from : faced[e.unit] ?? u?.facing, now = e.type === 'Turned' ? e.to : e.facing ?? was;
+        faced[e.unit] = now;
+        if (!c) return e;
+        const turn = was == null || now == null ? 0 : turnBy(was, now), turnMs = (Math.abs(turn) * 60 * 1000) / c.dps;
+        const dur = turnMs + (e.type === 'Moved' ? c.ms : 0);
+        total[e.unit] = (total[e.unit] ?? 0) + dur;
+        return { ...e, face0: was, turn, turnMs, dur, cap: c.cap };
+      });
+      events = events.map(e => (e.dur > 0 && total[e.unit] > e.cap ? { ...e, dur: (e.dur * e.cap) / total[e.unit], turnMs: (e.turnMs * e.cap) / total[e.unit] } : e));   // a long move fits its cap
       for (const e of events) {
-        if (e.type === 'Moved' && !(e.unit in held)) held[e.unit] = e.from;
+        if ((e.type === 'Moved' || (e.type === 'Turned' && timed(e))) && !(e.unit in held)) {
+          const u = before?.units[e.unit];
+          held[e.unit] = { hex: e.type === 'Moved' ? e.from : u.pos, facing: e.face0 ?? u?.facing };
+        }
         if (e.type === 'UnitDestroyed' && before?.units[e.unit]) ghosts[e.unit] = before.units[e.unit];
       }
-      for (const e of events.filter(x => x.type in MS)) {   // a volley (one Fired per weapon) flies as one shot
+      for (const e of events.filter(timed)) {   // a volley (one Fired per weapon) flies as one shot
         const last = queue.at(-1);
         const part = x => ({ weapon: x.weapon, shots: x.shots, hits: x.hits });
         if (e.type === 'Fired' && last?.type === 'Fired' && last.unit === e.unit && last.target === e.target && !e.at && !last.at) queue[queue.length - 1] = { ...last, hits: last.hits + e.hits, volley: [...(last.volley ?? [part(last)]), part(e)] };
         else queue.push(e);
       }
-      return [...events.filter(x => !(x.type in MS)), ...started()];
+      return [...events.filter(x => !timed(x)), ...started()];
     },
     /** Advance playback by ms. → the events that started playing meanwhile. */
     step(ms) {
@@ -72,12 +100,13 @@ export function createAnimator() {
       for (const x of [...impacts, ...trails]) x.ms = Math.min(LIVE, x.ms + ms * speed);
       trails = trails.filter(t => t.ms < LIVE);
       const out = [];
-      while (queue.length && at >= MS[queue[0].type]) { at -= MS[queue[0].type]; finish(queue.shift()); out.push(...started()); }
+      while (queue.length && at >= durOf(queue[0])) { at -= durOf(queue[0]); finish(queue.shift()); out.push(...started()); }
       if (!queue.length) at = 0;
       return out;
     },
     /**
-     * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step), ghosts [{ unit, alpha }],
+     * What to draw now: pos { unit: { from, to, k, facing? } } (k 0–1 along the step; facing between two directions while
+     * it turns, 0–6), ghosts [{ unit, alpha }],
      * shot { unit, target (id) | at (hex), k, hit, weapon? (id) } or null, standing { unit: [member index] } (killed, shown alive until
      * their ModelKilled plays), owner { unit: team } (the team such a unit had when they were killed: a gun whose crew the shot
      * killed has none in the state, its crew still shows in its side's uniform), fallen [{ unit, member, hex, facing, k }] (casualties where they fell; k < 1 while falling),
@@ -86,10 +115,14 @@ export function createAnimator() {
      * LIVE once over; the renderer draws the burst and any scorch it leaves), trails [{ unit, from, to, dur, ms }] (steps, ms since each began).
      */
     frame() {
-      const e = queue[0], k = e ? (MS[e.type] ? Math.min(1, at / MS[e.type]) : 1) : 0, pos = {}, standing = {}, owner = {};
+      const e = queue[0], k = e ? (durOf(e) ? Math.min(1, at / durOf(e)) : 1) : 0, pos = {}, standing = {}, owner = {};
       for (const q of queue) if (q.type === 'ModelKilled') { (standing[q.unit] ??= []).push(q.member); if (q.body) owner[q.unit] = q.body.team; }
-      for (const [id, h] of Object.entries(held)) pos[id] = { from: h, to: h, k: 0 };
-      if (e?.type === 'Moved') pos[e.unit] = { from: e.from, to: e.to, k, facing: e.facing };
+      for (const [id, h] of Object.entries(held)) pos[id] = { from: h.hex, to: h.hex, k: 0, ...(h.facing == null ? {} : { facing: h.facing }) };
+      if (e?.type === 'Moved') {
+        const t = e.turnMs ?? 0, turning = at < t;
+        pos[e.unit] = { from: e.from, to: e.to, k: turning ? 0 : Math.min(1, (at - t) / (durOf(e) - t)), facing: turning ? around(e.face0, e.turn, at / t) : e.facing };
+      }
+      if (e?.type === 'Turned') pos[e.unit] = { from: held[e.unit].hex, to: held[e.unit].hex, k: 0, facing: around(e.from, e.turn, k) };
       const ghostList = Object.values(ghosts).map(u => ({ unit: u, alpha: e?.type === 'UnitDestroyed' && e.unit === u.id ? 1 - k : 1 }));
       let shot = null;
       if (e?.type === 'Fired') shot = { unit: e.unit, target: e.target ?? null, at: e.at ?? e.hex ?? null, k, hit: e.hits > 0, ...(e.weapon ? { weapon: e.weapon } : {}) };

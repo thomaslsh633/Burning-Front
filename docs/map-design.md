@@ -106,7 +106,7 @@ rules match what is drawn: the line is always between the two hex centres it sep
 - Natural lines on the map, and rules that stay as simple as today.
 - Previews stay exact, because they read the same derived edges.
 - The visibility fixes (cover tint near the selected unit, shield icons in the move preview, three-tone strokes) apply
-  whichever candidate is chosen. They belong to `presentation/render` and `presentation/ui`; logic already provides
+  whichever candidate is chosen (built 2026-12-28 on today's edges: `docs/map-presentation-plan.md`). They belong to `presentation/render` and `presentation/ui`; logic already provides
   `coverAgainst(state, data, target, fromHex)` for every edge.
 
 ## 3. Map architecture and data structures

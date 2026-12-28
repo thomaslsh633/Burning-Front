@@ -1,5 +1,9 @@
 # Map presentation: plan (2026-12-28)
 
+**Done 2026-12-28.** Built as planned, with these changes: no house in the move preview (going into a building is one tap,
+with no preview); a turret aligned with the hull turns with it while the hull turns; the Faymonville check used its low
+walls and fences (no stone walls there).
+
 Roadmap item 6 (`docs/roadmap.md`; `docs/feature-gap.md` L12; the "Presentation not built" line of `docs/handover.md`).
 Four things, none of them a rule change: the logic already answers every question asked here (`coverAgainst`,
 `coverEntry`, `edgeAt`, `maxRange`), so the work is in `presentation/controller`, `presentation/render` and

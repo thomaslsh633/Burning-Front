@@ -294,7 +294,9 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Artillery has no firing arc (v188).
 - Reverse ("후진" toggle, every vehicle): move tiles inside ±60° behind the hull at +1 move per hex; the hull keeps its facing;
   the toggle switches off after one move (v196, v197).
-- Movement animation by weight class (infantry / crew weapon size / wheeled / tank medium / heavy) (v207).
+- Movement animation by weight class (v207; 2026-12-28): infantry, crew-carried and pushed crew weapons, and ultra light /
+  light / medium / heavy vehicles by their CoH3 move class; each has its time per hex and turning speed (a turn is
+  animated, not snapped), and a whole move plays within its class's cap (`presentation/animation/motion.js`).
 
 ## 7. Support actions
 - Repair: every engineer-type unit and recovery vehicles; full amount even when engaged (v140, v158).
@@ -387,8 +389,10 @@ move a line up when it ships. Section 11 lists places where the code differs fro
   inverted triangle with an exclamation mark, retreating a red down arrow with a white one), move points left at the bottom (own units), kit weapons below the banner, outside it; a banner keeps its size and every mark at every zoom (2026-11-28, user). Each faction has its own colour, changeable at any time (`presentation/render/colours.js`); when both sides
   share a colour they fall back to blue / red. Capture and territory colours (points, sector borders) are never the
   faction's: blue for the side that moves first, red for the other (2026-12-11, user; CoH3-like); fog of war tints hexes the
-  side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the cover
-  the destination gives against the nearest seen enemy; the attack preview draws the sight line (solid clear, dotted
+  side does not see and hides enemy units it cannot see; the move preview draws its path with a pip per hex and the destination's cover as the banner's icons: its
+  ground cover at the centre and a shield inside each covering edge, lit where a seen enemy that reaches it (else the
+  nearest) would shoot through, faint otherwise; while an own unit that takes cover is selected, the cover-giving edges
+  around it are drawn on the ground as three-tone bands in the cover colours (2026-12-28, `docs/map-presentation-plan.md`); the attack preview draws the sight line (solid clear, dotted
   obscured, cross blocked).
 - No instructional text on the map or in prompts ("tap again to …", landing labels) (v31, v188).
 - Sound (2026-12-11, `presentation/audio`): short synthesised cues as events play (shot, unit destroyed, enemy spotted,

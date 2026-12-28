@@ -120,3 +120,46 @@ test('effects: a step leaves a trail from when it starts; skip ends every burst 
   assert.deepEqual([a.frame().trails, a.live()], [[], false]);
   assert.deepEqual(a.frame().impacts.map(i => [i.hex, i.ms]), [[H(6, 6), 1400]], 'the shot still lands: its scorch stays');
 });
+
+test('weight classes (with game data): a heavy tank steps slower than a jeep, turns first at its rate, a long move fits its cap', async () => {
+  const { gameData } = await import('../../helpers/game-data.js');
+  const { createUnit } = await import('../../../src/logic/state/index.js');
+  const { MOTION } = await import('../../../src/presentation/animation/index.js');
+  const data = gameData(), mk = (id, sbps) => ({ ...createUnit({ id, team: 'blue', sbps, pos: H(1, 1) }, data), facing: 0 });
+  const before = { units: { t: mk('t', 'tiger_ak'), j: mk('j', 'truck_4x4_us'), r: mk('r', 'riflemen_us') } };
+  const step = (u, facing = 0, from = H(1, 1), to = H(2, 1)) => ({ type: 'Moved', unit: u, from, to, facing });
+  const a = createAnimator({ data });
+  a.push([step('j')], before);
+  a.step(MOTION.ultra_light.ms - 1);
+  assert.ok(a.busy(), 'the jeep is still driving');
+  a.step(1);
+  assert.equal(a.busy(), false);
+  a.push([step('t', 1)], before);   // the Tiger turns 60° first, then drives
+  const turn = (60 * 1000) / MOTION.heavy.dps;
+  assert.deepEqual(a.frame().pos.t, { from: H(1, 1), to: H(2, 1), k: 0, facing: 0 });
+  a.step(turn / 2);
+  assert.deepEqual([a.frame().pos.t.k, a.frame().pos.t.facing], [0, 0.5], 'half way round, not moved yet');
+  a.step(turn / 2 + MOTION.heavy.ms / 2);
+  assert.deepEqual([a.frame().pos.t.k, a.frame().pos.t.facing], [0.5, 1]);
+  assert.equal(a.frame().trails.at(-1).dur, MOTION.heavy.ms, 'the dust follows the driving part');
+  a.step(MOTION.heavy.ms / 2);
+  assert.equal(a.busy(), false, 'turn and step: one heavy step later');
+  a.push([{ type: 'Turned', unit: 't', from: 0, to: 4 }], before);   // the short way: two steps back round
+  assert.deepEqual(a.frame().pos.t, { from: H(1, 1), to: H(1, 1), k: 0, facing: 0 });
+  a.step(turn);
+  assert.equal(a.frame().pos.t.facing, 5);
+  a.step(turn);
+  assert.equal(a.busy(), false);
+  const long = Array.from({ length: 12 }, (_, i) => step('r', i % 2 ? 1 : 0, H(1 + i, 1), H(2 + i, 1)));   // zig-zags: a turn every step
+  a.push(long, before);
+  assert.deepEqual(a.frame().pos.r.facing, 0);
+  a.step(MOTION.infantry.cap - 1);
+  assert.ok(a.busy());
+  a.step(1);
+  assert.equal(a.busy(), false, 'twelve steps and eleven turns within the infantry cap');
+  const b = createAnimator({ data });
+  b.push([{ type: 'Turned', unit: 'r', from: 0, to: 0 }, step('r', 0)], before);
+  assert.deepEqual(b.frame().pos.r.k, 0);
+  b.step(MOTION.infantry.ms);
+  assert.equal(b.busy(), false, 'a turn to where it already faces takes no time');
+});

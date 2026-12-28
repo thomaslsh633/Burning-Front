@@ -99,7 +99,7 @@ Battle ─▶ Pause menu: resume · save · battle log · field manual · restar
 | Banner | CoH3 style: class icon, one continuous HP line, corner badges, status circles, stars (SPEC §8 "Map UI"); the same size at every zoom |
 | Overlays | move / target / area / blue tiles with their shapes (art direction §3.1), one step at a time |
 | Path preview | line along the path, destination ring, move cost as pips, not numbers |
-| Cover preview | while choosing a move destination: shield icons (half / full / house) on the destination's covered edges against the nearest seen enemies (map-design §2) |
+| Cover preview | while choosing a move destination: the banner's cover icons, the ground's cover at the centre and a shield on each covering edge, lit toward seen enemies that reach it (map-design §2); while ordering, cover edges near the unit as three-tone bands (done 2026-12-28) |
 | Line of sight | on attack preview: shooter → target line, solid clear / dotted obscured / cross blocked |
 | Fog of war | hexes the side does not see: cool desaturated tint; last-known enemy position as a hollow silhouette until seen again |
 | Icons over units | B board, S supply (SPEC §8); later heal, repair |
