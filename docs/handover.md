@@ -141,6 +141,9 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   (`mountBoard` `show`); PC key L (done 2026-12-27, `docs/roster-panel-plan.md`). Left out: portraits, sorting and
   filtering, enemy units, a left-handed layout. Some units still show their id as a name (e.g. `stuart us`): their
   English text is missing in `data/i18n`.
+- **Refused-order messages:** every reason code has text in `data/i18n` (en, ko); `tests/presentation/ui/reasons.test.js`
+  fails when a new one has none (state machine refusals exactly, `validate…` / `can…` / `…Check` returns by a source scan)
+  (done 2026-12-28, `docs/refusal-messages-plan.md`). Left out: toast icons, messages with numbers.
 - **Suppression thresholds and combat tuning** are design values (CoH3 does not publish them):
   `data/balance/status.json`, `combat.json` (including `criticals`, `feature_target_size`).
 - **D2-7 choices, decided 2026-11-28:** suppressed units counter, pinned do not; overwatch stops a mover only by pinning
@@ -160,7 +163,7 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
 - **Decided 2026-11-26 and done:** vehicles are never abandoned or captured (ABANDONED state removed); crewless guns are
   ownerless targets any side may destroy (CoH3); reloading units do not counter fire (`timers.reload`).
 - **Not built:** dropped weapon pickups (decided: upgrade / slot weapons only), `Captured` vs `Recrewed` (the previous
-  owner of a decrewed gun is not stored), reason-code text in `data/i18n`.
+  owner of a decrewed gun is not stored).
 - **Decided 2026-11-28 (my values):** defences show an HP bar on select; fire does not damage wrecks; neutral buildings
   625 / 1000 / 1375 / 2000 HP, armour 35; explosives ignore armour on map features; Crusader III 45 munitions; M29 Weasel
   in the US Tier 2 building.

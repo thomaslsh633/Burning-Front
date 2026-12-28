@@ -181,7 +181,8 @@ Hover = preview; click = execute. Keys: `Space` end turn, `Tab` next unit, `A` a
   language.
 - One glossary for the whole UI (squad, team weapon, vehicle, suppressed, pinned, retreating, overwatch, emplaced …),
   kept in `data/i18n` keys `term.*`, used in cards, previews and help.
-- Refusal reasons: every `validate` reason code has `reason.<code>` text and an icon; no raw codes on screen.
+- Refusal reasons: every `validate` reason code has `reason.<code>` text and an icon; no raw codes on screen. The text is
+  kept complete by `tests/presentation/ui/reasons.test.js` (2026-12-28); the icons are not made yet.
 
 ## 8. Errors and edge states
 

@@ -1,5 +1,9 @@
 # Refused-order messages: plan (2026-12-27)
 
+**Done 2026-12-28:** as planned. The count was wrong: 18 codes had no text, not 19 (`action_moving` and
+`action_attacking` share a row). Checked in the game page: a squad aboard a half-track told to attack showed "loaded"
+before and now "Aboard: get out first" / "탑승 중: 먼저 하차", in the message and under the greyed Retreat button.
+
 When the game refuses an order, the logic returns a reason code (`validate` → `'held_by_enemy'`) and the HUD shows its
 text from `data/i18n` (`reason.<code>`) as the toast, or under a greyed tray button. A code with no text is shown as the
 code with spaces ("held by enemy"), in English even when the game is in Korean. `docs/ui-ux-plan.md` §7 asks for "no raw
@@ -9,7 +13,7 @@ thing, and adds a test so a new reason code cannot reach the screen without text
 ## What is missing today
 
 93 reason texts exist in both languages. Searching every order check in `src/logic` (the `validate…` / `can…` /
-`…Check` functions the command routes call, and the refusals of the six unit state machines) finds 19 codes without text:
+`…Check` functions the command routes call, and the refusals of the six unit state machines) finds 18 codes without text:
 
 | Code | Where it comes from | English | Korean |
 | --- | --- | --- | --- |
@@ -62,7 +66,7 @@ It covers every code found today.
 
 ## Steps
 
-1. The 19 texts and 5 fixes in `data/i18n/en.json` and `ko.json`, the test, `npm run build:data`.
+1. The 18 texts and 5 fixes in `data/i18n/en.json` and `ko.json`, the test, `npm run build:data`.
 2. Check in the browser: a few refusals as toasts in English and Korean (e.g. Unload an empty half-track, Resupply a
    full unit, an order to a decrewed gun), and a before / after sheet (today's raw code against the new text).
 

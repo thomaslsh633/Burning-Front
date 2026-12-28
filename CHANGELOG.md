@@ -3,6 +3,12 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Refused-order messages (2026-12-28)
+- Every reason the game refuses an order now has a short text in English and Korean; 18 showed the raw code before
+  (e.g. "loaded" for an order to a squad aboard a vehicle, now "Aboard: get out first"), in English even in Korean.
+- Five texts that said the wrong thing are fixed ("No room inside" when there is nothing to enter, three "Not possible").
+- A test fails when a new refusal reason has no text.
+
 ## rewrite — Roster panel (2026-12-27)
 - A tab on the left edge shows how many units the side has; it opens a list of every own unit (its map banner, name, men
   and state: ready, move left, moved, fired, done, overwatch, aboard, in building, suppressed / pinned / retreating) and
