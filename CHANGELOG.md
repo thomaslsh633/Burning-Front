@@ -3,6 +3,11 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Charcoal UI (2026-12-28)
+- Panels, buttons, menus and the page behind them are charcoal grey instead of navy slate; the setup screen's dropdowns
+  and number boxes are charcoal too (they were the browser's white). Side colours, tray group colours, the cream edges
+  and the toast are unchanged.
+
 ## rewrite — Refused-order messages (2026-12-28)
 - Every reason the game refuses an order now has a short text in English and Korean; 18 showed the raw code before
   (e.g. "loaded" for an order to a squad aboard a vehicle, now "Aboard: get out first"), in English even in Korean.

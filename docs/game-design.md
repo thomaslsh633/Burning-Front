@@ -273,7 +273,7 @@ The campaign needs an AI; today there is none (SPEC §2). Two layers, both in `l
 
 - **Look:** realistic, muted, isometric; baked 3D vehicle sprites (TankBaker) and illustrated 2D icons; each theatre
   has its own palette (desert ochre, Italian stone, Normandy green, Ardennes snow-grey).
-- **UI:** gunmetal and navy, angular plates (SPEC §8–9); faction marks only.
+- **UI:** charcoal, angular plates (SPEC §8–9); faction marks only.
 - **Effects:** short and readable: muzzle flash, tracer, impact, ricochet, smoke; nothing that hides the board.
 - **Audio** (new system `presentation/audio`): weapon classes (rifle, MG, tank gun, mortar, artillery), impacts,
   engines, UI clicks, short radio barks, one music theme per theatre. All sounds from licensed or self-made sources.

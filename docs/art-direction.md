@@ -230,8 +230,10 @@ Checked by the gate (§9).
 
 ### 6.1 Frame style (SPEC §8–9, kept)
 
-Gunmetal and navy UI; angular plates (border radius ≤ 2 px); frame order cream edge > matte grey shade > blue-grey
-plate; the unit card, tray buttons and combat previews share one plate. Text sits on dark plates only.
+Charcoal UI (2026-12-28; it was gunmetal and navy): page #1E1F21, plate #343638, deep plate #26282A, shade #505254
+(`--backdrop`, `--plate`, `--plate-deep`, `--plate-shade` in `hud.css`); angular plates (border radius ≤ 2 px); frame
+order cream edge > matte grey shade > charcoal plate; the unit card, tray buttons, menus and combat previews share one
+plate. Text sits on dark plates only. Side colours (blue, red) and tray group colours stay as they were.
 
 ### 6.2 Icons: historical essence, modern silhouette
 

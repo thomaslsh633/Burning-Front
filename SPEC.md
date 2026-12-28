@@ -399,7 +399,7 @@ move a line up when it ships. Section 11 lists places where the code differs fro
 - Art direction (2026-11-28): `docs/art-direction.md` — stylized authenticity (CoH3 mood, Into the Breach readability):
   readability wins over historical accuracy (by light, value, colour and markings; models stay true to scale: every squad
   member drawn, vehicles at blueprint dimensions); ground low contrast, cover medium, units highest; sides by plates (blue side
-  steel blue, red side rust, neutral bone), factions by uniform, silhouette and mark; gunmetal + navy UI; illustrated 2D
+  steel blue, red side rust, neutral bone), factions by uniform, silhouette and mark; charcoal UI (2026-12-28, was gunmetal + navy); illustrated 2D
   icons on NATO map-symbol shapes.
 - No flags or antennas drawn on vehicles (v181, v183).
 - Camera (2026-11-28): quarter view — the map turned 45° and seen from 35° above the ground (ground depth × sin 35°); raised

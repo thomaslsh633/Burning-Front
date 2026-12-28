@@ -2,14 +2,14 @@
    art direction §2.4 side colours, §6 type and touch sizes. Every value the HUD uses is a token here. */
 :root {
   --side-blue: #3F86D1; --side-red: #C8553D; --neutral: #E6D8A8;
-  --plate: #2E3A46; --plate-shade: #4A4F55; --plate-edge: #E8DFC4; --ink: #F2F2EE; --ink-dim: #B8BEC4;
-  --gunmetal: #23272B; --navy: #1B2433; --toast: #3A2E1E;
+  --plate: #343638; --plate-shade: #505254; --plate-edge: #E8DFC4; --ink: #F2F2EE; --ink-dim: #BDBCB8;   /* charcoal UI (2026-12-28) */
+  --backdrop: #1E1F21; --plate-deep: #26282A; --toast: #3A2E1E;
   --touch: 48px; --end: 64px; --tile: 60px; --bar: 40px; --radius: 2px; --gap: 8px;
   --g-act: #5BBF6A; --g-mun: #4FC3D9; --g-wpn: #8FA3B8; --g-bld: #E0A040; --g-rec: #C9B27A; --g-res: #A98BD9; --g-tgl: #9B7FD1;   /* tray groups (legacy v214) */
   --res: #F2C94C; --pick: #F2C94C; --plate-sel: #3A3424; --warn: #FF8A65;
   --font: 'Noto Sans KR', system-ui, sans-serif; --font-num: 'Barlow Condensed', 'Noto Sans KR', system-ui, sans-serif;
 }
-html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--ink); font: 14px/1.3 var(--font); overflow: hidden; }
+html, body { margin: 0; height: 100%; background: var(--backdrop); color: var(--ink); font: 14px/1.3 var(--font); overflow: hidden; }
 #board { position: fixed; inset: 0; overflow: auto; }
 #board canvas { display: block; touch-action: none; }   /* a drag pans through the input (pan intents), not the browser */
 #hud { position: fixed; inset: 0; pointer-events: none;
@@ -17,7 +17,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 #hud > * { pointer-events: auto; }
 .plate { background: var(--plate); border: 1px solid var(--plate-edge); box-shadow: inset 0 0 0 2px var(--plate-shade); border-radius: var(--radius); }
 .btn { min-width: var(--touch); min-height: var(--touch); padding: 0 12px; font: 600 15px var(--font); color: var(--ink);
-  background: var(--navy); border: 1px solid var(--plate-edge); border-radius: var(--radius); }
+  background: var(--plate-deep); border: 1px solid var(--plate-edge); border-radius: var(--radius); }
 .btn:disabled { color: var(--ink-dim); opacity: .6; }
 .btn-icon { padding: 0; font-size: 22px; background: transparent; border: 0; }
 .hud-top { position: absolute; top: env(safe-area-inset-top); left: 50%; transform: translateX(-50%); height: var(--bar);
@@ -55,7 +55,7 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .tile.lack { opacity: .5; } .tile.locked { opacity: .55; } .tile.sel { border-color: var(--pick); background: var(--plate-sel); opacity: 1; }
 .tile.g-act { border-bottom-color: var(--g-act); } .tile.g-mun { border-bottom-color: var(--g-mun); } .tile.g-wpn { border-bottom-color: var(--g-wpn); }
 .tile.g-bld { border-bottom-color: var(--g-bld); } .tile.g-rec { border-bottom-color: var(--g-rec); } .tile.g-res { border-bottom-color: var(--g-res); }
-.tile.g-tgl { border-bottom-color: var(--g-tgl); } .tile.g-cat { border-bottom-color: var(--plate-edge); background: var(--navy); }
+.tile.g-tgl { border-bottom-color: var(--g-tgl); } .tile.g-cat { border-bottom-color: var(--plate-edge); background: var(--plate-deep); }
 .tile-sep { flex: 0 0 1px; margin: 6px 2px; background: var(--plate-shade); }
 .hud-detail { position: absolute; right: calc(env(safe-area-inset-right) + var(--end) + 2 * var(--gap)); bottom: calc(env(safe-area-inset-bottom) + var(--tile) + 2 * var(--gap));
   width: min(300px, 40vw); padding: 6px 10px; }
@@ -94,13 +94,13 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .ro-row:active { filter: brightness(.8); }
 .ro-row.done { opacity: .55; }
 .ro-banner { width: 44px; height: 52px; }
-.ro-slot { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--navy); border-radius: var(--radius); font: 700 14px var(--font-num); }
+.ro-slot { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--plate-deep); border-radius: var(--radius); font: 700 14px var(--font-num); }
 .ro-mid { display: flex; flex-direction: column; min-width: 0; }
 .ro-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ro-sub { color: var(--ink-dim); font: 600 13px var(--font-num); }
 .ro-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: var(--ink-dim); font: 600 12px var(--font); white-space: nowrap; }
 .hud-curtain { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  padding: 24px; background: var(--gunmetal); text-align: center; }
+  padding: 24px; background: var(--backdrop); text-align: center; }
 .curtain-title { font: 800 34px var(--font); } .curtain-turn { font: 700 18px var(--font-num); color: var(--ink-dim); margin-bottom: 12px; }
 .hud-curtain .line { font: 600 16px var(--font); } .curtain-tap { margin-top: 18px; color: var(--ink-dim); font: 600 14px var(--font); }
 .btn-menu { min-height: var(--bar); font-size: 22px; background: none; border: 0; color: inherit; }
@@ -110,13 +110,14 @@ html, body { margin: 0; height: 100%; background: var(--gunmetal); color: var(--
 .menu-btn { width: 100%; background: var(--plate-sel); } .menu-btn:disabled { opacity: .45; }
 .menu-note { color: var(--warn); text-align: center; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: var(--touch); }
-.set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); }
+.set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); color: var(--ink); background: var(--plate-deep);
+  border: 1px solid var(--plate-shade); border-radius: var(--radius); color-scheme: dark; }   /* charcoal, not the browser's white */
 .set-steps { display: flex; gap: 8px; } .set-steps label { display: flex; align-items: center; gap: 4px; } .set-steps input[type=number] { width: 4.2em; }
 .aar { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .aar-side { padding: 4px 0; border-top: 1px solid var(--plate-shade); }
-.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--gunmetal); }
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--backdrop); }
 .hud-rotate { display: none; }
 @media (orientation: portrait) {   /* battle is landscape only (docs/ui-ux-plan.md §14) */
   .hud-rotate { display: flex; position: fixed; inset: 0; align-items: center; justify-content: center; padding: 24px; text-align: center;
-    background: var(--gunmetal); font-size: 20px; z-index: 10; }
+    background: var(--backdrop); font-size: 20px; z-index: 10; }
 }
 [hidden] { display: none !important; }

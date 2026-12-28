@@ -184,7 +184,7 @@ all units lost, or HQ captured (when the mission says so).
 - No numbers on the map; odds appear on the first tap, and the preview uses the same formula as the result.
 - Colours: green = move, red = attack, yellow = buff, blue = deploy. Each also has a pattern for colour-blind players.
 - Buildings in front of the selected unit fade; buttons are at least 44 pt; everything works with one thumb.
-- Angular UI plates in gunmetal and navy; theme presets.
+- Angular UI plates in charcoal; theme presets.
 - Autosave every turn and on leaving the app; undo for a move that revealed nothing.
 
 ---
@@ -362,7 +362,7 @@ combined-arms battles with tighter budgets and stronger AI.
   → buildings. Terrain is cached so only units and effects redraw each frame.
 - States: hedges crushed, buildings damaged → ruins, craters, scorched ground, snow tracks.
 - Time and weather as palettes: day, dusk, fog, snow, dust storm.
-- UI art: gunmetal and navy plates, cream edges, angular corners; illustrated 2D icons for units, abilities and statuses.
+- UI art: charcoal plates, cream edges, angular corners; illustrated 2D icons for units, abilities and statuses.
 
 ### 5.3 Effect design
 
