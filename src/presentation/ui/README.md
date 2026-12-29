@@ -5,7 +5,7 @@
 ## Owns
 - HUD: resource bar, unit card, attack / counter preview, skill tray, turn tray, VP meter, battle log
 - menus: production, build, research, doctrine
-- screens: lobby, setup, briefing, turn curtain, AAR, settings
+- screens: lobby, setup, briefing, turn curtain, AAR, settings, credits (`credits.js`: works by others, `assets/LICENSES.md`)
 - theme tokens (CSS variables)
 
 ## Public API (exported from `index.js`)
@@ -34,6 +34,9 @@
   field manual's five tabs as blocks (heading, paragraph, list, table), numbers from `data/balance`, `data/rules/terrain`
   and the PC keys (`presentation/input` KEYS); `mountHud` draws both over the pause menu (`pause.sheet`) and the
   Restart button (`pause.restart`, `pause.armed`) — 2026-12-28
+- `creditsModel` (credits.js): the Credits screen (main menu) — the soldier figure and unit data from
+  `data/art/credits.json`, the licensed camouflage prints from `data/art/patterns.json` (own and unknown-source prints
+  left out), by part; names and licences as written, headings from `data/i18n` — 2026-12-28
 
 ## May import
 - `presentation/*`, `logic/<system>/index.js`, `services/<system>/index.js`

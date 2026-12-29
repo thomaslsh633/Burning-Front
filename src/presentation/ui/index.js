@@ -11,4 +11,5 @@ export { mountMenu, mapGroups, setupRows } from './menu.js';
 export { rosterModel } from './roster.js';
 export { logModel } from './log.js';
 export { manualModel } from './manual.js';
+export { creditsModel } from './credits.js';
 export { objectiveLines, briefingModel, objectivesModel } from './mission.js';

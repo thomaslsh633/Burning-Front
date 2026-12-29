@@ -1,12 +1,13 @@
 // Menu screens (D3-5, docs/ui-ux-plan.md §3): Title (tap to start; Continue when an autosave exists) → Main menu
-// (Missions, Skirmish, Load, Settings; Campaign locked until D8) → Missions (list) → Briefing (D4-4: map, text,
+// (Missions, Skirmish, Load, Settings, Credits; Campaign locked until D8) → Missions (list) → Briefing (D4-4: map, text,
 // objectives, budget, turns) / Skirmish setup (map, mode, starting resources, tickets or round limit, fog of war, each
 // side's faction, who plays red, the second side's bonus, seed; SPEC §2) / Load (saved games with turn and sides) /
-// Settings (settings.js). The page starts or loads a battle from what this reports.
+// Settings (settings.js) / Credits (credits.js: works by others and their licences). The page starts or loads a battle from what this reports.
 // DOM with textContent only; holds no game state.
 import { mountSettings } from './settings.js';
 import { nameOf } from './card.js';
 import { briefingModel } from './mission.js';
+import { creditsModel } from './credits.js';
 
 const FACTIONS = ['american', 'british', 'german', 'afrika_korps'], MODES = ['capture', 'annihilation'], MAP_KINDS = ['balanced', 'historical'];
 
@@ -37,11 +38,12 @@ export function setupRows({ economy: e, victory: v }, t) {
 
 /**
  * root: the screen layer. maps: [{ id, kind, name, cols, rows }] (kind: balanced | historical, shown as groups); missions: [{ id, name, map }]; loadMission(id) → Promise<mission>;
+ * loadCredits() → Promise<{ credits, patterns }> (creditsModel);
  * balance: { economy, victory } (data/balance: the setup's choices, setupRows); saves: [{ slot, meta }]; storageOk: false shows
  * that saving is off. onStart({ map, mode, blue, red, ai, seed, funds, tickets, cap, fog, bonus_<resource> } | { mission }),
  * onLoad(slot), onSettings(settings). → { show(screen, arg?) }
  */
-export function mountMenu(root, { t, maps, missions = [], loadMission, balance, saves, settings, storageOk, onStart, onLoad, onSettings }) {
+export function mountMenu(root, { t, maps, missions = [], loadMission, loadCredits, balance, saves, settings, storageOk, onStart, onLoad, onSettings }) {
   const doc = root.ownerDocument, el = (tag, cls, attrs = {}) => Object.assign(doc.createElement(tag), { className: cls }, attrs);
   const button = (text, onclick, extra = {}) => el('button', 'btn menu-btn', { textContent: text, onclick, ...extra });
   const savedLine = s => `${t(`ui.menu.slot.${s.slot}`)} · ${t('ui.turn', { n: s.meta.turn ?? 0 })} · ${[s.meta.blue, s.meta.red].map(f => t(`ui.faction.${f}`)).join(' vs ')}`;
@@ -56,7 +58,8 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, balance, 
       button(t('ui.menu.missions'), () => show('missions'), { disabled: !missions.length }),
       button(t('ui.menu.skirmish'), () => show('skirmish')),
       button(t('ui.menu.load'), () => show('load'), { disabled: !saves.length }),
-      button(t('ui.settings'), () => show('settings'))],
+      button(t('ui.settings'), () => show('settings')),
+      button(t('ui.menu.credits'), () => show('credits'), { disabled: !loadCredits })],
     skirmish() {
       const rules = setupRows(balance, t);
       const pick = { map: maps.find(m => m.id === 'test32')?.id ?? maps.find(m => m.kind === 'balanced')?.id ?? maps[0]?.id, mode: 'capture', blue: 'american', red: 'german', ai: 'red', seed: 1, ...rules.pick };
@@ -97,6 +100,13 @@ export function mountMenu(root, { t, maps, missions = [], loadMission, balance, 
         el('h2', 'menu-head', { textContent: t('ui.mission.objectives') }), ...b.objectives.map(o => line(`${o.mark} ${o.text}`)),
         line(`${t('ui.mission.budget')}: ${b.budget}`), ...(b.turns ? [line(b.turns)] : []),
         button(b.start, () => onStart({ mission: b.id })), button(t('ui.menu.back'), () => show('missions'))];
+    },
+    async credits() {
+      const c = creditsModel(await loadCredits(), t), line = (text, cls) => el('div', cls, { textContent: text });
+      return [el('h2', 'menu-head', { textContent: t('ui.menu.credits') }), line(c.intro, 'briefing-text'),
+        ...c.parts.flatMap(p => [el('h2', 'menu-head', { textContent: p.head }),
+          ...p.lines.map(l => line([`${l.title} — ${l.by}`, [l.licence, l.changed].filter(Boolean).join(' · '), l.source].join('\n'), 'credit-line'))]),
+        back()];
     },
     load: () => [el('h2', 'menu-head', { textContent: t('ui.menu.load') }), ...saves.map(s => button(savedLine(s), () => onLoad(s.slot))), back()],
     settings() {

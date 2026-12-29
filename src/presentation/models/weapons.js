@@ -30,8 +30,9 @@ export function addWeapon(M, table, model, { R, h }, k = 1) {
       const mat = (mats[sh.paint] ??= M.mat([128, 128, 128], { spec: sh.paint === 'metal' ? 0.35 : 0.1, noise: 0.15, dirt: 0.1 }));
       for (const y of sh.mirror ? [1, -1] : [1]) {
         const fl = v => [v[0], v[1] * y, v[2]];
-        const P = i => mul(R, fl(mul(PR, mul(SR, g.P.slice(i * 3, i * 3 + 3)).map((x, e) => x + (sh.at?.[e] ?? 0))).map((x, e) => x + at[e]))).map((x, e) => (x + h[e]) * k);
-        const N = i => mul(R, fl(mul(PR, mul(SR, g.N.slice(i * 3, i * 3 + 3)))));
+        const Pv = [], Nv = [];   // each vertex once: a corner is shared by several triangles
+        const P = i => (Pv[i] ??= mul(R, fl(mul(PR, mul(SR, g.P.slice(i * 3, i * 3 + 3)).map((x, e) => x + (sh.at?.[e] ?? 0))).map((x, e) => x + at[e]))).map((x, e) => (x + h[e]) * k));
+        const N = i => (Nv[i] ??= mul(R, fl(mul(PR, mul(SR, g.N.slice(i * 3, i * 3 + 3))))));
         for (let t = 0; t < g.I.length; t += 3) { const [a, b, c] = [g.I[t], g.I[t + 1], g.I[t + 2]]; M.tri(P(a), P(b), P(c), N(a), N(b), N(c), mat, col, col, col); }
       }
     }

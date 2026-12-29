@@ -1,0 +1,41 @@
+{
+  "about": "Works by others the game uses, other than the camouflage prints (data/art/patterns.json carries their source, author and licence): the credits screen (src/presentation/ui/credits.js) lists both; assets/LICENSES.md is the full record. part: where the credits screen lists it (figure | data). changes: what this game changed, empty if nothing.",
+  "works": [
+    {
+      "id": "figure_body",
+      "part": "figure",
+      "title": "Universal Base Characters (Superhero male, Buzzed hairstyle)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com",
+      "licence": "CC0 1.0",
+      "changes": "converted to geometry, bone weights and vertex colours sampled from its texture (tools/import-figure.js); no texture shipped"
+    },
+    {
+      "id": "figure_boots",
+      "part": "figure",
+      "title": "Modular Character Outfits - Fantasy (Male_Peasant_Feet)",
+      "author": "Quaternius",
+      "source": "https://quaternius.com",
+      "licence": "CC0 1.0",
+      "changes": "fitted to the body as the boots; vertex colours only"
+    },
+    {
+      "id": "figure_uniform",
+      "part": "figure",
+      "title": "Rigged Lowpoly WW2 Soldier",
+      "author": "3dmodelscc0",
+      "source": "https://opengameart.org/content/rigged-lowpoly-ww2-soldier",
+      "licence": "CC0 1.0",
+      "changes": "the static mesh fitted over the body as the uniform and split into colour zones; vertex colours only"
+    },
+    {
+      "id": "unit_data",
+      "part": "data",
+      "title": "Company of Heroes 3 game data (unit, weapon and upgrade numbers)",
+      "author": "Relic Entertainment; extracted by the cohstats project",
+      "source": "https://github.com/cohstats/coh3-data",
+      "licence": "no licence stated",
+      "changes": "numbers converted to the hex game by tools/import-coh3; no models, textures or sounds"
+    }
+  ]
+}

@@ -69,5 +69,7 @@ Every player-visible string: unit, weapon and terrain names, UI labels, log temp
 | satchel charge | 휴대 폭약 | 1 |
 | sticky bomb | 점착 폭탄 | 1 |
 | white phosphorus | 백린 | 1 |
+| credits (screen) | 크레딧 | 2 |
+| licence | 라이선스 | 2 |
 
 Add a row when a new term first appears in `ko.json`, so the same word is always used.

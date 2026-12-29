@@ -3,6 +3,23 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Release checks, faster soldier dressing, licences and Credits screen (2026-12-28)
+- Phone rehearsal rerun (`reports/greybox/phone.md`): the battle now loads far slower than the 5 s target on the
+  emulated phone, and frames spike when a soldier gets a new look. `docs/performance-plan.md` has the profile and the
+  next steps for your choice (load 29.0 → 25.6 s after the speed-ups below; spikes unchanged).
+- Soldier dressing does the same work once instead of per triangle corner: kit, small arms and helmets move each vertex
+  once, and a kit shape's geometry is built once per shape. The ground painter's decal lookup keys on a number. The
+  output is the same to the last bit (192 meshes, 1.7 million triangles, 8.9 million decal samples compared); dressing
+  takes about half the time.
+- Soak: the computer played both sides for 6 turns in the real page (Korean) on every map, and every mission to its end.
+  No page errors, no stalls.
+- `assets/LICENSES.md` records every asset with its source, author and licence, plus what is still open before a public
+  release: three camouflage prints of unknown source, the CoH3 unit data, the game's own licence and the name check.
+- A Credits screen in the main menu (크레딧) lists the works by others: the CC0 soldier figure, the two CC BY-SA
+  camouflage prints (their licences require credit) and the unit data source (`data/art/credits.json`,
+  `presentation/ui/credits.js`).
+- The web build ships an empty local-figure index, so the page no longer logs a 404 looking for local figures.
+
 ## rewrite — Korean names for everything the game shows (2026-12-28)
 - Every squad, upgrade and ability name, and every weapon an ability fires or an upgrade gives, now has Korean text
   (604 names) and English text (380 written where CoH3 has none, e.g. the European British units and all abilities).

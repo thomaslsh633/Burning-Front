@@ -118,6 +118,7 @@ html, body { margin: 0; height: 100%; background: var(--backdrop); color: var(--
 .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .menu-btn.armed { background: #5A2A22; border-color: var(--warn); }   /* Restart armed: the next tap loses this battle's progress */
 .menu-note { color: var(--warn); text-align: center; }
+.credit-line { white-space: pre-line; overflow-wrap: anywhere; font-size: 13px; opacity: .92; }   /* title — author, licence, source URL: three lines */
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: var(--touch); }
 .set-row select, .set-row input[type=number] { min-height: 36px; font: 600 15px var(--font); color: var(--ink); background: var(--plate-deep);
   border: 1px solid var(--plate-shade); border-radius: var(--radius); color-scheme: dark; }   /* charcoal, not the browser's white */

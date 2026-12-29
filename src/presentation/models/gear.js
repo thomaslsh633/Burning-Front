@@ -124,7 +124,11 @@ export function prism(outline, width, bevel = 0.002) {
 }
 
 /** The solid of a shape { box, round }, { lathe, squash } or { prism, width, bevel }, in its own frame → { P, N, I }, or null for a strap. */
-export const solid = sh => sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : sh.prism ? prism(sh.prism, sh.width, sh.bevel) : null;
+const solids = new WeakMap();   // per shape record: every look of every man reuses it (callers only read it)
+export const solid = sh => {
+  if (!solids.has(sh)) solids.set(sh, sh.box ? roundBox(sh.box, sh.round ?? 0.01) : sh.lathe ? lathe(sh.lathe, sh.squash) : sh.prism ? prism(sh.prism, sh.width, sh.bevel) : null);
+  return solids.get(sh);
+};
 
 /**
  * A strap `width` m wide lying on the uniform (bind space): the polyline `path` resampled every 2 cm, each sample
@@ -192,8 +196,9 @@ export function addGear(M, fig, wardrobe, outfit, id, G, k) {
         const toBind = v => fl(mul(PR, mul(SR, v).map((x, e) => x + (sh.at?.[e] ?? 0))).map((x, e) => x + at[e]));
         const g = solid(sh);
         const geo = g ?? strapOn(cloth, sh.strap.map(p => toBind(p).map((x, e) => x + head[e])), sh);
-        const P = i => { const v = [geo.P[i * 3], geo.P[i * 3 + 1], geo.P[i * 3 + 2]]; return mul(R, g ? toBind(v) : sub(v, head)).map((d, e) => (h[e] + d) * k); };
-        const Nn = i => { const n = [geo.N[i * 3], geo.N[i * 3 + 1], geo.N[i * 3 + 2]]; return mul(R, g ? fl(mul(PR, mul(SR, n))) : n); };
+        const Pv = [], Nv = [];   // each vertex once: a corner is shared by several triangles
+        const P = i => (Pv[i] ??= mul(R, g ? toBind([geo.P[i * 3], geo.P[i * 3 + 1], geo.P[i * 3 + 2]]) : sub([geo.P[i * 3], geo.P[i * 3 + 1], geo.P[i * 3 + 2]], head)).map((d, e) => (h[e] + d) * k));
+        const Nn = i => (Nv[i] ??= (n => mul(R, g ? fl(mul(PR, mul(SR, n))) : n))([geo.N[i * 3], geo.N[i * 3 + 1], geo.N[i * 3 + 2]]));
         for (let t = 0; t < geo.I.length; t += 3) { const [a, bb, c] = [geo.I[t], geo.I[t + 1], geo.I[t + 2]]; M.tri(P(a), P(bb), P(c), Nn(a), Nn(bb), Nn(c), mat, col, col, col); }
       }
     }

@@ -16,6 +16,7 @@ export async function bootMenu(doc, root = '.') {
   const list = saves.list().map(slot => { try { return { slot, meta: saves.load(slot).meta }; } catch { return null; } }).filter(Boolean);   // unreadable saves are left out
   const go = params => { win.location.href = `game.html?${new URLSearchParams({ ...params, ...(q.get('lang') ? { lang: q.get('lang') } : {}) })}`; };
   const storageOk = storage.set('probe', 1) && storage.remove('probe');
-  return mountMenu(doc.getElementById('hud'), { t, maps, missions, loadMission: id => get(`data/generated/missions/${id}.json`), balance: { economy, victory }, saves: list, settings, storageOk,
+  return mountMenu(doc.getElementById('hud'), { t, maps, missions, loadMission: id => get(`data/generated/missions/${id}.json`),
+    loadCredits: async () => ({ credits: await get('data/art/credits.json'), patterns: (await get('data/art/patterns.json')).patterns }), balance: { economy, victory }, saves: list, settings, storageOk,
     onStart: s => go(s), onLoad: slot => go({ resume: slot }), onSettings: s => storage.set('settings', s) });
 }

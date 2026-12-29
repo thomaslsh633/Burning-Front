@@ -1,0 +1,56 @@
+{
+  "about": "data/art/credits.json: works by others the game uses, besides the camouflage prints (src/presentation/ui/credits.js, assets/LICENSES.md).",
+  "type": "object",
+  "required": [
+    "about",
+    "works"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "about": {
+      "type": "string"
+    },
+    "works": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "part",
+          "title",
+          "author",
+          "source",
+          "licence",
+          "changes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "part": {
+            "enum": [
+              "figure",
+              "data"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

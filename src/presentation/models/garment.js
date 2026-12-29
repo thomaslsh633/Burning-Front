@@ -105,8 +105,9 @@ function addHeadgear(M, fig, wardrobe, { shape, colour }, G, k, mark, netTex) {
   const mat = M.mat([128, 128, 128], { spec: hg.spec ?? 0.3, noise: hg.noise ?? 0.1, dirt: 0 }), netted = netTex && M.mat([128, 128, 128], { spec: 0.05, noise: 0.3, dirt: 0, tex: netTex });
   const t = -(hg.pitch ?? 0), T = [Math.cos(t), 0, Math.sin(t), 0, 1, 0, -Math.sin(t), 0, Math.cos(t)];   // pitch > 0: visor up, back down
   const [sc, at] = headFit(fig.girth?.Head, wardrobe.fit_girth?.Head, hg.scale ?? 1, hg.at);
-  const v = i => rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x * sc[e] + at[e])).map((d, e) => (h[e] + d) * k);
-  const nv = i => rot(R, rot(T, sh.N.slice(i * 3, i * 3 + 3)));
+  const Pv = [], Nv = [];   // each vertex once: a corner is shared by several triangles
+  const v = i => (Pv[i] ??= rot(R, rot(T, sh.P.slice(i * 3, i * 3 + 3)).map((x, e) => x * sc[e] + at[e])).map((d, e) => (h[e] + d) * k));
+  const nv = i => (Nv[i] ??= rot(R, rot(T, sh.N.slice(i * 3, i * 3 + 3))));
   for (let t = 0; t < sh.I.length; t += 3) {
     const [a, bb, cc] = [sh.I[t], sh.I[t + 1], sh.I[t + 2]], base = marked(t) ? mc : c, col = i => base.map(x => x * sh.shade[i]);
     if (netted && sh.seg[t / 3] >= 0) M.tri(v(a), v(bb), v(cc), nv(a), nv(bb), nv(cc), netted, col(a), col(bb), col(cc), planeUV(sh.P, a, bb, cc));

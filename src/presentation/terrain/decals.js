@@ -85,15 +85,15 @@ export function trackLine(path) {
  * slightly lighter rim. Looked up through a 2-radius grid, so each pixel tests only the decals near it.
  */
 export function decalPainter({ patches, craters }, seed = 1) {
-  const CELL = 2, grid = new Map(), noise = valueNoise(seed + 5);
+  const CELL = 2, grid = new Map(), noise = valueNoise(seed + 5), cell = (i, j) => i * 65536 + j;   // a number, not a string: looked up every pixel (|j| < 32768 cells)
   const add = (item, reach) => {
     for (let i = Math.floor((item.u - reach) / CELL); i <= Math.floor((item.u + reach) / CELL); i++)
-      for (let j = Math.floor((item.v - reach) / CELL); j <= Math.floor((item.v + reach) / CELL); j++) { const k = `${i},${j}`; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(item); }
+      for (let j = Math.floor((item.v - reach) / CELL); j <= Math.floor((item.v + reach) / CELL); j++) { const k = cell(i, j); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(item); }
   };
   for (const p of patches) add({ ...p, kind: 'patch' }, p.rad * 1.3);
   for (const c of craters) add({ ...c, kind: 'crater' }, c.rad * 1.25);
   return (u, v, base) => {
-    const here = grid.get(`${Math.floor(u / CELL)},${Math.floor(v / CELL)}`);
+    const here = grid.get(cell(Math.floor(u / CELL), Math.floor(v / CELL)));
     if (!here) return base;
     let [r, g, b] = base;
     for (const it of here) {
