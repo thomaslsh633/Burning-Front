@@ -41,7 +41,7 @@
 - frame composition order
 
 ## Public API (exported from `index.js`)
-- `createRenderer(size, { yaw, pitch, makeCanvas, cull, models, ground, props, lines, structures })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done
+- `createRenderer(size, { yaw, pitch, makeCanvas, cull, models, ground, props, lines, structures, bakes })` → `{ size, centre, toHex, fit, draw(ctx, state, ui, data, highlights) }` — done (bakes: the sprite makers' shared bake budget or worker queue; each draw opens and ends its frame; the terrain cache is drawn again while a prop, building or line piece is still to bake (with the worker, when one came back), over a kept copy of the ground bed so the ground is not painted again)
   (D3-2, Canvas 2D; the terrain pass is cached offscreen and redrawn only when the map or camera changes). Sprites, banners,
   HP bars and effects come with art (D7); PixiJS only if a phone misses 60 fps (`node tools/greybox/fps.js`).
   D3-3d: overlay shapes, fog (own cached layer), banners (HP segments, marks, rank; decluttered by zoom), path pips, sight

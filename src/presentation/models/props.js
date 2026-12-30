@@ -6,6 +6,7 @@
 // scree stones, stone and brick rubble (the dunes became ground, S8). A builder's main material takes the look's colour (the theatre palette;
 // foliage is tinted 20 % toward it); a look's snow whitens the faces that look up (winter).
 import { Mesh, bakeSprite } from './bake.js';
+import { createBakeBudget } from './budget.js';
 
 // ---------- v214 helpers (0770 sph / cyl / cone, 0710 blob, 0590 obox / cylZ, 0800 beam) ----------
 const cyl = (M, x, y, z, h, r, m, seg = 6) => M.lathe('z', [x, y, z], [[0, 0], [0, r], [h, r * .8], [h, 0]], seg, m);
@@ -358,24 +359,30 @@ const STEP = 15, FRAMES = 1500;
  * (bakeScale), once, then scaled to the zoom. → { draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) → false when there is no builder }
  * (angle: degrees on screen, the prop's own turn plus the view's yaw; scale: px per metre; (x, y): the prop's foot; snow: the look's snow cover;
  * bake false: bake nothing, draw the nearest step already baked at any bake scale, or nothing — a gliding camera must not
- * stall).
+ * stall). bakes: how sprites get baked (budget.js, shared with the other sprites); a refused bake draws as bake false.
+ * jobs.prop(job): a sprite from a bake job, what the bake worker runs.
  */
-export function createPropSprites(makeCanvas, { grow = 1, grown = [] } = {}) {   // grow: the human scale, for the man-made props in grown (terrain.json human_scale)
+export function createPropSprites(makeCanvas, { grow = 1, grown = [], bakes = createBakeBudget({ ms: Infinity }) } = {}) {   // grow: the human scale, for the man-made props in grown (terrain.json human_scale)
   const meshes = new Map(), frames = new Map(), big = new Set(grown);
+  const run = ({ id, colour, v, snow, step, pitch, scale }) => {
+    const mk = `${id}|${colour}|${v}|${snow}`;
+    if (!meshes.has(mk)) meshes.set(mk, propMesh(id, colour, v, snow));
+    return Object.assign(bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale, makeCanvas }), { scale });
+  };
   return {
+    jobs: { prop: run },
     draw(ctx, id, colour, v, x, y, { angle, scale, pitch, snow = 0, bake = true }) {
       if (!PROPS[id]) return false;
       if (big.has(id)) scale *= grow;
       const mk = `${id}|${colour}|${v}|${snow}`, step = ((Math.round(angle / STEP) % 24) + 24) % 24, want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
       let f = frames.get(fk(want, step));
-      for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 12; d++) f = frames.get(fk(b, (step + d) % 24)) ?? frames.get(fk(b, (step + 24 - d) % 24));
-      if (!f && !bake) return true;
-      if (!f) {
-        if (!meshes.has(mk)) meshes.set(mk, propMesh(id, colour, v, snow));
-        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (step * STEP * Math.PI) / 180, pitch, scale: want, makeCanvas }), { scale: want });
-        if (frames.size >= FRAMES) frames.delete(frames.keys().next().value);
-        frames.set(fk(want, step), f);
+      if (!f && bake) {
+        const job = { kind: 'prop', key: fk(want, step), id, colour, v, snow, step, pitch, scale: want };
+        f = bakes.bake(() => run(job), job);
+        if (f) { if (frames.size >= FRAMES) frames.delete(frames.keys().next().value); frames.set(job.key, f); }
       }
+      for (const b of f ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 12; d++) f = frames.get(fk(b, (step + d) % 24)) ?? frames.get(fk(b, (step + 24 - d) % 24));
+      if (!f) return true;
       const k = scale / f.scale;
       ctx.drawImage(f.canvas, x - f.ox * k, y - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       return true;

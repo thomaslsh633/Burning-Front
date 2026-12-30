@@ -38,12 +38,15 @@ const LINE = { hedge: '#5E6342', fence: '#8A7350', stone_wall: '#9A958C', low_wa
  * line meshes (T5), else as flat strokes on the hex edges.
  * structures: presentation/models createStructureSprites(); with it (and ground) buildings stand as their meshes, intact,
  * damaged or in ruins, and capture points carry their masts (T6), else as flat footprint marks.
+ * bakes: presentation/models createBakeBudget() or createBakeQueue(), the one the sprite makers share; each draw opens and
+ * ends its frame, and a terrain cache drawn while a bake was refused (missed()) is drawn again (with the worker's queue
+ * only when terrainNews() says it could change) (performance-plan steps 1–2).
  * → { size, centre(h, elev?), toHex(x, y), toGround(x, y), fromGround(p), fit(cols, rows) → { w, h }, draw(ctx, state, ui, data, highlights) }
  */
-export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null, structures = null } = {}) {
+export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size * 0.6, makeCanvas = null, bannerPx = 29, cull = null, models = null, ground = null, props = null, lines = null, structures = null, bakes = null } = {}) {
   const W = ROOT3 * size, cy = Math.cos((yaw * Math.PI) / 180), sy = Math.sin((yaw * Math.PI) / 180);
   const squash = Math.sin((pitch * Math.PI) / 180), lift = Math.cos((pitch * Math.PI) / 180) * elevPx;
-  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, surface = null, cache = null, fogCache = null, borders = { m: null }, meshed = new Set();
+  let off = { x: 0, y: 0 }, dims = { cols: 0, rows: 0 }, elevAt = () => 0, surface = null, cache = null, bed = null, fogCache = null, borders = { m: null }, meshed = new Set();
   const world = h => ({ x: W * (h.c + (h.r & 1) / 2), y: 1.5 * size * h.r });
   const project = (x, y, elev = 0) => ({ x: x * cy - y * sy + off.x, y: (x * sy + y * cy) * squash - elev * lift + off.y });
   const centre = (h, elev = 0) => { const w = world(h); return project(w.x, w.y, elev); };
@@ -95,8 +98,9 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
    *  continuous height surface (relief.js, S4: slopes and hillshade, no cliff faces), then every hex back
    *  to front: what stands on it, on the surface: its props (T4, seeded by the hex), else a flat stand-in mark in its
    *  look's colour (a look whose model has no mesh yet). Props are part of the cached terrain: units are drawn over them.
-   *  While the camera glides (cull given) props use the frames already baked and only the box on screen is lifted. */
-  function drawGround(ctx, state, data, hexes, depth, box) {
+   *  While the camera glides (cull given) props use the frames already baked and only the box on screen is lifted.
+   *  parts: the bed (the painted ground lifted onto its surface, its trenches) and what stands on it, either alone. */
+  function drawGround(ctx, state, data, hexes, depth, box, { bed = true, standing = true } = {}) {
     const img = ground.imageFor(state, data), s = size / img.k, m = mapOf(state, data);
     const paint = elev => {
       const o = project(img.u0 * size, img.v0 * size, elev);
@@ -166,16 +170,18 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       for (const it of items.sort((a, b) => a.q.y - b.q.y)) if (!off(it.q)) drawn = it.draw(it.q) && drawn;
       if (stand || !drawn) mark(h, t, look);
     };
-    paint(0);
-    if (surface) liftGround(ctx, box ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height }, (x, y) => { const g = toGround(x, y); return surface.at(g.u, g.v); }, { lift, elevPx, squash, peak: surface.max });
-    const trenchLook = ground.trenchesOf && ground.lookAt(state, data, 'trench');   // trenches: cuts on the lifted ground, lit by the view (S7)
-    if (trenchLook) drawTrenches(ctx, ground.trenchesOf(state, data), { at: (u, v) => project(u * size, v * size, lev(u, v)), px: size, squash, turn: [cy, sy] }, trenchLook, hexRgb);
-    for (const [h, t] of hexes.map(h => [h, hexAt(state, data, h)]).sort((a, b) => depth(a[0]) - depth(b[0]))) standOn(h, t);
+    if (bed) {
+      paint(0);
+      if (surface) liftGround(ctx, box ?? { x: 0, y: 0, w: ctx.canvas.width, h: ctx.canvas.height }, (x, y) => { const g = toGround(x, y); return surface.at(g.u, g.v); }, { lift, elevPx, squash, peak: surface.max });
+      const trenchLook = ground.trenchesOf && ground.lookAt(state, data, 'trench');   // trenches: cuts on the lifted ground, lit by the view (S7)
+      if (trenchLook) drawTrenches(ctx, ground.trenchesOf(state, data), { at: (u, v) => project(u * size, v * size, lev(u, v)), px: size, squash, turn: [cy, sy] }, trenchLook, hexRgb);
+    }
+    if (standing) for (const [h, t] of hexes.map(h => [h, hexAt(state, data, h)]).sort((a, b) => depth(a[0]) - depth(b[0]))) standOn(h, t);
   }
-  /** Terrain pass: the painted ground when there is one, else grey steps: every hex back to front, raised faces first. */
-  function drawTerrain(ctx, state, data, hexes, depth) {
+  /** Terrain pass: the painted ground when there is one (parts: drawGround's), else grey steps: every hex back to front, raised faces first. */
+  function drawTerrain(ctx, state, data, hexes, depth, parts) {
     const box = cull?.(), m = 2 * size, seen = h => { const p = centre(h); return p.x > box.x - m && p.x < box.x + box.w + m && p.y > box.y - m && p.y < box.y + box.h + m; };
-    if (ground) drawGround(ctx, state, data, box ? hexes.filter(seen) : hexes, depth, box);
+    if (ground) drawGround(ctx, state, data, box ? hexes.filter(seen) : hexes, depth, box, parts);
     else for (const { c, r } of [...(box ? hexes.filter(seen) : hexes)].sort((a, b) => depth(a) - depth(b))) {
       const t = hexAt(state, data, { c, r });
       const cost = t.feature?.cost?.infantry ?? t.ground.cost.infantry, cover = t.feature?.cover;
@@ -237,6 +243,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const surf = ground?.surfaceOf?.(state, data);
       surface = surf && !surf.flat ? surf : null;   // with a ground: hexes stand on its surface (S4), else on their terrace
       elevAt = surface ? h => { const w = world(h); return surface.at(w.x / size, w.y / size); } : h => hexAt(state, data, h).elev;
+      bakes?.startFrame();
       ctx.fillStyle = '#202326'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       const tiles = Object.fromEntries(['move', 'blue', 'target', 'aoe'].map(k => [k, new Set(hl[k])])), icons = Object.fromEntries(hl.icons.map(i => [i.unit, i.icon]));
       const hexes = [];
@@ -245,12 +252,18 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const changes = state.map.changes, stamp = [changes.hexes, changes.segments, changes.structures, state.map.id];
       if (!makeCanvas) drawTerrain(ctx, state, data, hexes, depth);
       else {
-        if (!cache || cache.stamp.some((x, i) => x !== stamp[i]) || cache.canvas.width !== ctx.canvas.width || cache.canvas.height !== ctx.canvas.height) {
-          const canvas = cache?.canvas.width === ctx.canvas.width && cache.canvas.height === ctx.canvas.height ? cache.canvas : makeCanvas(ctx.canvas.width, ctx.canvas.height);
-          const c2 = canvas.getContext('2d');
+        const fits = c => c?.width === ctx.canvas.width && c.height === ctx.canvas.height, stale = !cache || cache.stamp.some((x, i) => x !== stamp[i]) || !fits(cache.canvas);
+        if (stale || (!cache.done && (!bakes?.terrainNews || bakes.terrainNews()))) {   // not done: props or buildings were still to bake; the ground bed kept meanwhile, so only they are drawn again
+          const canvas = fits(cache?.canvas) ? cache.canvas : makeCanvas(ctx.canvas.width, ctx.canvas.height), c2 = canvas.getContext('2d');
+          if (ground && (stale || !bed)) {
+            bed = fits(bed) ? bed : makeCanvas(ctx.canvas.width, ctx.canvas.height);
+            const b = bed.getContext('2d'); b.clearRect(0, 0, bed.width, bed.height); drawTerrain(b, state, data, hexes, depth, { standing: false });
+          }
+          const missed = bakes?.missed();
           c2.clearRect(0, 0, canvas.width, canvas.height);
-          drawTerrain(c2, state, data, hexes, depth);
-          cache = { canvas, stamp };
+          if (ground) { c2.drawImage(bed, 0, 0); drawTerrain(c2, state, data, hexes, depth, { bed: false }); } else drawTerrain(c2, state, data, hexes, depth);
+          cache = { canvas, stamp, done: bakes?.missed() === missed };
+          if (cache.done) bed = null;   // a full map's canvas: kept only while needed
         }
         ctx.drawImage(cache.canvas, 0, 0);
       }
@@ -396,7 +409,6 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
       const ghostUnits = (fx?.ghosts ?? []).map(g => g.unit).filter(g => !state.units[g.id]);
       const units = [...Object.values(state.units), ...ghostUnits].filter(u => u.fsm.location !== 'LOADED' && !hidden.has(u.id))
         .map(u => ({ u, at: place(u) })).sort((a, b) => a.at.ground.y - b.at.ground.y);
-      models?.startFrame();   // soldier looks are baked within a budget per frame (D7-2h)
       const fxEnv = { at: h => centre(h, elevAt(h)), px: W / 7, up: (W / 7) * Math.cos((pitch * Math.PI) / 180), squash, budget: { left: 200 },
         effectAt: h => ground?.effectAt?.(state, data, h) ?? PLAIN_FX, weaponOf: id => data.units.weapon[id] };
       drawScorches(ctx, fx?.impacts ?? [], fxEnv);
@@ -474,6 +486,7 @@ export function createRenderer(size = 22, { yaw = 45, pitch = 35, elevPx = size 
           drawCover(ctx, e.kind, mx + (c.x - mx) * 0.3, my + (c.y - my) * 0.3 - px * 0.2, e.lit ? px * 1.15 : px, e.lit ? 1 : 0.45);
         }
       }
+      bakes?.endFrame?.();   // the worker's queue posts what this frame still missed
     },
   };
 }

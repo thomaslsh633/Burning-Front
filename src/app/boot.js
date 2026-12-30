@@ -12,7 +12,7 @@ import { createMatch, skirmishChoices } from '../logic/state/index.js';
 import { startMission } from '../logic/mission/index.js';
 import { createRenderer } from '../presentation/render/index.js';
 import { createGround } from '../presentation/terrain/index.js';
-import { createModels, createPropSprites, createLineSprites, createStructureSprites } from '../presentation/models/index.js';
+import { createModels, createPropSprites, createLineSprites, createStructureSprites, createBakeBudget, createBakeQueue } from '../presentation/models/index.js';
 import { attach } from '../presentation/input/index.js';
 
 export const fetchJson = root => p => fetch(`${root}/${p}`).then(r => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
@@ -51,11 +51,24 @@ export async function startMatch(doc, root = '.', defaultMap = 'greybox') {
  * getController: the controller (made after the board, because its onUiChange redraws the board); fx: the event player's
  * frame now (presentation/animation), or null. → { draw(), centreOn(hex), follow(hex), restore() }
  */
+/** The bake worker's queue, when this browser runs module workers with OffscreenCanvas (performance-plan step 2); else null. */
+function bakeWorker(win, art, wake) {
+  if (typeof win.Worker !== 'function' || typeof win.OffscreenCanvas !== 'function') return null;
+  let worker;
+  try { worker = new win.Worker(new URL('../presentation/models/bake-worker.js', import.meta.url), { type: 'module' }); } catch { return null; }
+  const queue = createBakeQueue({ post: job => worker.postMessage(job), wake });
+  worker.onmessage = e => queue.receive(e.data);
+  worker.onerror = () => { worker.terminate(); queue.lost(); };   // it could not start: the page bakes everything itself
+  worker.postMessage({ init: { art } });
+  return queue;
+}
+
 export function mountBoard(doc, canvas, store, data, getController, { fx = () => null } = {}) {
   const ctx = canvas.getContext('2d'), state = store.getState(), win = doc.defaultView, EASE = 0.3;
   let view = null, shown = null, frame = 0, saved = null;
-  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), models = createModels(data.art, makeCanvas, data.units), ground = createGround(data.art.terrain, makeCanvas), grow = data.art.infantry?.figure_scale ?? 1,
-    props = createPropSprites(makeCanvas, { grow, grown: data.art.terrain.human_scale }), lines = createLineSprites(makeCanvas, { grow }), structures = createStructureSprites(makeCanvas, { grow });   // one sprite cache, one ground image, one prop, line and structure cache for every camera
+  const again = () => { if (!frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); }); };   // one more frame, once
+  const makeCanvas = (width, height) => Object.assign(doc.createElement('canvas'), { width, height }), bakes = bakeWorker(win, data.art, () => again()) ?? createBakeBudget(), models = createModels(data.art, makeCanvas, data.units, { bakes }), ground = createGround(data.art.terrain, makeCanvas), grow = data.art.infantry?.figure_scale ?? 1,
+    props = createPropSprites(makeCanvas, { grow, grown: data.art.terrain.human_scale, bakes }), lines = createLineSprites(makeCanvas, { grow, bakes }), structures = createStructureSprites(makeCanvas, { grow, bakes });   // one sprite cache, one ground image, one prop, line and structure cache for every camera, one bake budget a frame
   const pan = ({ dx, dy }) => { if (getController().ui().mode?.kind !== 'turn') canvas.parentElement.scrollBy(-dx, -dy); };   // the turn stage: a drag aims, the map stays
   attach(canvas, (x, y) => view?.toHex(x, y) ?? null, intent => (intent.type === 'pan' ? pan(intent) : getController().onIntent(intent)));
   const scale = () => canvas.getBoundingClientRect().width / canvas.width || 1;   // canvas px → CSS px
@@ -64,7 +77,7 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
     const box = canvas.parentElement, k = scale();
     const mid = view?.toGround((box.scrollLeft + box.clientWidth / 2) / k, (box.scrollTop + box.clientHeight / 2) / k);
     const cull = () => { const s = scale(); return { x: box.scrollLeft / s, y: box.scrollTop / s, w: box.clientWidth / s, h: box.clientHeight / s }; };
-    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull, models, ground, props, lines, structures } : { yaw: cam.yaw, makeCanvas, models, ground, props, lines, structures });
+    view = createRenderer(22 * cam.zoom, gliding ? { yaw: cam.yaw, cull, models, ground, props, lines, structures, bakes } : { yaw: cam.yaw, makeCanvas, models, ground, props, lines, structures, bakes });
     const { w, h } = view.fit(state.map.cols, state.map.rows);
     // a resized canvas makes its next frame slow: while gliding it only grows; it takes its exact size once settled
     if (!gliding || w > canvas.width || h > canvas.height) Object.assign(canvas, gliding ? { width: Math.max(w, canvas.width), height: Math.max(h, canvas.height) } : { width: w, height: h });
@@ -77,10 +90,10 @@ export function mountBoard(doc, canvas, store, data, getController, { fx = () =>
       const dYaw = ((want.yaw - shown.yaw + 540) % 360) - 180, dZoom = Math.log(want.zoom / shown.zoom);
       const done = Math.abs(dYaw) < 0.5 && Math.abs(dZoom) < 0.005;
       rebuild(shown = done ? { ...want } : { yaw: (shown.yaw + dYaw * EASE + 360) % 360, zoom: shown.zoom * Math.exp(dZoom * EASE) }, !done);
-      if (!done && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });
+      if (!done) again();
     }
     view.draw(ctx, store.getState(), c.ui(), data, c.highlights(), fx());
-    if (models.pending() && !frame) frame = win.requestAnimationFrame(() => { frame = 0; draw(); });   // soldier looks still to bake
+    if (bakes.pending()) again();   // sprites still to bake here (with the worker, each sprite it sends back asks for a frame)
   }
   /** Bring a hex into view (smoothly) when it is outside the middle of the screen. → whether it scrolled. */
   function show(h) {

@@ -8,6 +8,7 @@
 // are in bases.js, the capture point masts in masts.js, the Italy and Ardennes houses and the church in houses.js, the
 // shared helpers and palette in structure-parts.js.
 import { Mesh, bakeSprite } from './bake.js';
+import { createBakeBudget } from './budget.js';
 import { obox, beam, cylZ, snowOn, propMesh, palette, BAKES, bakeScale } from './props.js';
 import { LINES } from './lines.js';
 
@@ -345,28 +346,34 @@ const FRAMES = 600;
  * the zoom's bake scale (props.js bakeScale), once, then scaled to the zoom. → { has(id), draw(ctx, id, colour, x, y,
  * { angle, cells, state, v, snow, scale, pitch, bake = true }) → false when there is no builder } (angle: degrees on screen,
  * the footprint's axis plus the view's yaw; (x, y): the footprint's middle on the ground; bake false: the nearest angle
- * already baked within 30° at any bake scale, or nothing).
+ * already baked within 30° at any bake scale, or nothing; bakes: how sprites get baked, budget.js — a refused bake draws as bake false;
+ * jobs.structure(job): a sprite from a bake job, what the bake worker runs).
  */
 // decks that meet the banks or the water keep their heights; every other building grows upward with the men (storeys, doors, roofs)
 const LEVEL = new Set(['bridge', 'bridge_wadi', 'bailey', 'jetty']);
 
-export function createStructureSprites(makeCanvas, { grow = 1 } = {}) {   // grow: the human scale (infantry.json figure_scale)
+export function createStructureSprites(makeCanvas, { grow = 1, bakes = createBakeBudget({ ms: Infinity }) } = {}) {   // grow: the human scale (infantry.json figure_scale)
   const meshes = new Map(), frames = new Map();
+  const run = ({ id, colour, cells, state, v, snow, a, pitch, scale }) => {
+    const mk = `${id}|${colour}|${cells.flat().join(',')}|${state}|${v}|${snow}`;
+    if (!meshes.has(mk)) { const m = structureMesh(id, colour, { cells, state, v, snow }); meshes.set(mk, LEVEL.has(id) ? m : m.taller(grow)); }
+    return Object.assign(bakeSprite(meshes.get(mk), { yaw: (a * Math.PI) / 180, pitch, scale, makeCanvas }), { scale });
+  };
   return {
+    jobs: { structure: run },
     has: id => !!STRUCTURES[id],
     draw(ctx, id, colour, x, y, { angle, cells = [[0, 0]], state = 'intact', v = 0, snow = 0, scale, pitch, bake = true }) {
       if (!STRUCTURES[id]) return false;
       const mk = `${id}|${colour}|${cells.flat().join(',')}|${state}|${v}|${snow}`, a = ((Math.round(angle) % 360) + 360) % 360;
       const want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
       let f = frames.get(fk(want, a));
-      for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 30; d++) f = frames.get(fk(b, (a + d) % 360)) ?? frames.get(fk(b, (a + 360 - d) % 360));
-      if (!f && !bake) return true;
-      if (!f) {
-        if (!meshes.has(mk)) { const m = structureMesh(id, colour, { cells, state, v, snow }); meshes.set(mk, LEVEL.has(id) ? m : m.taller(grow)); }
-        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (a * Math.PI) / 180, pitch, scale: want, makeCanvas }), { scale: want });
-        if (frames.size >= FRAMES) frames.delete(frames.keys().next().value);
-        frames.set(fk(want, a), f);
+      if (!f && bake) {
+        const job = { kind: 'structure', key: fk(want, a), id, colour, cells, state, v, snow, a, pitch, scale: want };
+        f = bakes.bake(() => run(job), job);
+        if (f) { if (frames.size >= FRAMES) frames.delete(frames.keys().next().value); frames.set(job.key, f); }
       }
+      for (const b of f ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 30; d++) f = frames.get(fk(b, (a + d) % 360)) ?? frames.get(fk(b, (a + 360 - d) % 360));
+      if (!f) return true;
       const k = scale / f.scale;
       ctx.drawImage(f.canvas, x - f.ox * k, y - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       return true;

@@ -88,7 +88,7 @@
   slumped; a bridge's parapet run blown off; scorched ground) and `ruin` (wall stumps, floor, rubble heaps and beams below
   3.3 m; tents burnt to frames; a toppled tower; a bridge's spans in the water). `structureMesh(id, colour, { cells, state,
   v, snow })` (null for a model with no builder);
-  `createStructureSprites(makeCanvas, { grow })` (every building but the bridges and the jetty stretched `grow` times upward on its footprint, `Mesh.taller`) → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
+  `createStructureSprites(makeCanvas, { grow, bakes })` (every building but the bridges and the jetty stretched `grow` times upward on its footprint, `Mesh.taller`) → `{ has, draw(ctx, id, colour, x, y, { angle, cells, state, v, snow, scale,
   pitch, bake }) }`, a frame per degree, footprint, stage and zoom bucket; `inFootprint(cells, x, y, margin)`
   (structure-parts.js) for the tests
 - terrain props (`props.js`, T4, docs/terrain-asset-plan.md §2): `PROPS` builders by model id, v214's (boulder, hay,
@@ -112,7 +112,17 @@
   `gunScale(gun, sbps)` how much bigger than its builder's gun a squad's gun is drawn (`barrels[sbps]` ÷ `barrel`; `build(m, paint, k)` scales the mesh), `crewSlots(gun, unit)` a team weapon's slots now (`packed` while MOBILE, else `crew`; spots and grips scaled by gunScale), `riderFigures(model, art, faction, id)` a vehicle model's riders (slot pose, the faction's dress by the slot's `entity`, hands on its `grip` points by IK; not squad members), `crewFigures(unit, units, art, faction, gun, act)` its living soldiers at those slots in order (slot pose, own weapon if `armed`; walking along a step (guards then face ahead instead of their slot's `turn`), the push and carry cycles keep their pose; the `carry` slot shoulders the packed gun, `carry_turn`; a slot's `grip` puts the hands of a man moving the gun on its trail end, towbar or wheel by IK, given to `poseFor` as `reach`)
 
 ## Public API (`index.js`)
-- `createModels(art, makeCanvas, units, { budget = 8, now })` → `{ startFrame(), pending(), … }` (soldier looks bake within `budget` ms a frame, at least one; a man shows his last look until his new one is baked; the board redraws while `pending()`) and `{ has(sbps), pitOf(unit, faction, cap) → { r, reach, bags, open } | null (a set-up team weapon's or an emplacement's gun pit, no more than `cap` m, and muzzle reach in metres on the map, S7 batch 2; a fighting position's `pit`, reach 0; bags false: no sandbag ring, S7 batch 3; open: [turn, half-width] radians from the muzzle where the gun's low parts or its men, an emplacement's shown ones only, pass a pit cut down to `cap`, S7 batch 4), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha, spots, sink, lip }) }` (units = data.units: squads too; S7: a squad in a trench stands on `spots(n)` (canvas points), drawn `sink` metres of a man lower and cut `lip` px below his spot)
+- how sprites get baked (`budget.js`, docs/performance-plan.md steps 1–2): every sprite maker takes `bakes` and asks it
+  `bake(make, job)`. `createBakeBudget({ ms = 8, now })` bakes on the page within `ms` a frame (at least one bake a frame);
+  `createBakeQueue({ post, wake, local })` collects a frame's misses as jobs (plain data: `{ kind, key, … }`) and at
+  `endFrame()` posts them to the bake worker (`bake-worker.js`: the same sprite makers on OffscreenCanvas, each sprite sent
+  back as an ImageBitmap), a few at a time: two unit slots (units first, in the order asked) and one for props, buildings
+  and line pieces, so a look no longer shown is never baked; it hands a sprite over when its maker asks again, and
+  `terrainNews()` says whether drawing the ground's things again could change them. A job the worker fails, or every job
+  once the worker is `lost()`, bakes on the page. Both: `startFrame()`, `pending()` (a bake was refused this frame),
+  `missed()` (refusals so far: a cache drawn while one was refused draws again). A refused sprite draws the nearest angle already baked, a man his
+  last look, else nothing. Each maker's `jobs` (`shape`, `part`, `figure`; `prop`; `structure`; `line`) are what the worker runs
+- `createModels(art, makeCanvas, units, { budget = 8, now, bakes })` → `{ startFrame(), pending(), jobs, … }` (without `bakes` a page budget of `budget` ms; a man shows his last look until his new one is baked; a vehicle or gun waits for its shape, the page keeping only its parts' placing data, and shows the nearest step already baked) and `{ has(sbps), pitOf(unit, faction, cap) → { r, reach, bags, open } | null (a set-up team weapon's or an emplacement's gun pit, no more than `cap` m, and muzzle reach in metres on the map, S7 batch 2; a fighting position's `pit`, reach 0; bags false: no sandbag ring, S7 batch 3; open: [turn, half-width] radians from the muzzle where the gun's low parts or its men, an emplacement's shown ones only, pass a pit cut down to `cap`, S7 batch 4), draw(ctx, unit, faction, x, y, { angle, turret, scale, pitch, alpha, spots, sink, lip }) }` (units = data.units: squads too; S7: a squad in a trench stands on `spots(n)` (canvas points), drawn `sink` metres of a man lower and cut `lip` px below his spot)
 - emplacements (S7 batch 3, `data/art/models.json` `emplacements`): a unit structure drawn as a team weapon's model, always
   set up, manned by its own men (`crew`: the entity that dresses them; they belong to the emplacement as riders to a
   vehicle), or as a fighting position's pit alone (`pit`, m); `bags` false: no sandbag ring. 27 of the 42 structures:
@@ -127,12 +137,12 @@
 - portraits (D7-2i, character-design §5): `leaderFigure(unit, units, art, faction)` (first soldier member at full strength, ready),
   `BUST`, `bustFrame(head, o)` (camera from the Head bone: a raised weapon never moves the frame), `bakeBust(mesh, head, makeCanvas)`;
   `createModels(…).portrait(unit, faction)` → a transparent 320 × 400 canvas, baked once per look, null for vehicles
-- `createPropSprites(makeCanvas, { grow, grown })` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (the props in `grown`, terrain.json `human_scale`, drawn `grow` times: the human scale; false when
+- `createPropSprites(makeCanvas, { grow, grown, bakes })` → `{ draw(ctx, id, colour, v, x, y, { angle, scale, pitch, bake = true }) }` (the props in `grown`, terrain.json `human_scale`, drawn `grow` times: the human scale; false when
   the model has no builder): each prop baked at the zoom's bake scale at the nearest 15° step, once (oldest dropped past 1500
   frames); `bake: false` draws the nearest step already baked at any bake scale, or nothing (a gliding camera). `PROPS`, `propMesh`;
   `BAKES` [8, 12, 16] px per metre and `bakeScale(scale)` → the smallest at least 1.4× the zoom's px per metre (the art rule's
   "baked at 1.5× display", 2026-12-19: zoom 1 bakes at 8, a third of the time of 16), shared with the line sprites
-- `createLineSprites(makeCanvas, { grow })` → `{ draw(ctx, id, colour, x, y, { angle, length, broken, v, snow, scale, pitch, bake = true }) }`
+- `createLineSprites(makeCanvas, { grow, bakes })` → `{ draw(ctx, id, colour, x, y, { angle, length, broken, v, snow, scale, pitch, bake = true }) }`
   (a piece built length / grow long and drawn grow times: it keeps its length, its stones, bags and posts grow with the men)
   (false when the model has no builder): a line piece baked at its angle to 1° (a run turned 180° is the same frame), its
   length to 0.1 m and the zoom's bake scale, once; `bake: false` as for props within 30°. `LINES`, `lineMesh`

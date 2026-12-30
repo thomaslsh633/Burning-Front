@@ -9,7 +9,7 @@ Read this first in a new session, then `CLAUDE.md`, `docs/ARCHITECTURE.md` and `
 | Repository | `thomaslsh633/Burning-Front` |
 | Working branch | `claude/epic-heisenberg-4ei6si` (continues `claude/serene-fermat-1ih1m8` and earlier); each approved step is committed and pushed there |
 | Pull request | none (create one only when the user asks) |
-| Checks | `npm run check` passes (4 factions, 265 squads, 8 maps, 6 missions, 16 link warnings); `npm test` passes (787 tests, 2026-12-28) |
+| Checks | `npm run check` passes (4 factions, 265 squads, 8 maps, 6 missions, 16 link warnings); `npm test` passes (794 tests, 2026-12-29) |
 | Phase | D0–D5 done, D6 (balance) paused, D7 (art) far along, D8 (Campaign 1) started: missions 1-1-1, 1-1-2 (saved as built, the user's review still to come) and 1-1-3 built, mission making paused until the user's resources are ready. The current slice, its open work and the cloud-session rules: `docs/session-handover.md` |
 | Data imported | all four factions (G-1, 2026-11-28; `node tools/import-coh3/import.js <faction> --all`); 265 squads in the merged data after duplicates were cut (2026-12-11); 9 squads left out of the import (see `reports/import/`) |
 | Maps | `skirmish` (22 × 14) and `faymonville` (48 × 48, dressed as Italy), converted from v214; `greybox`, `river`, `test32` (test maps); `tobruk_perimeter`, `ras_el_medauar`, `tobruk_salient` (Campaign 1) |
@@ -122,8 +122,10 @@ Full status (changes since D2-7, decisions pending, items to revise): `docs/revi
   25-pdr barrage is a designer override of 8 CoH3 shells; `tests/data/firing.test.js` covers structures).
 - **Korean text:** every key the game shows has Korean and English text (2026-12-28; `tools/data-links.js` `shownKeys`).
   Not shown yet, so not written: unit descriptions and short names, crew entity names, vehicle weapon names.
-- **Performance (2026-12-28):** the emulated phone fails the D3 gate's load time (far over 5 s) and stutters on new soldier
-  looks; profile and next steps in `docs/performance-plan.md` (step 0, the same pixels with less work, is done).
+- **Performance (2026-12-29):** sprites bake in a Web Worker (`presentation/models/bake-worker.js`, steps 1–2 of
+  `docs/performance-plan.md`); the emulated phone loads in 7.9 s (gate: 5 s) and draws a frame in 14–16 ms. What is left
+  is the ground paint (step 4); measure on a real phone first. Sprite makers ask `bakes.bake(make, job)`: a new sprite
+  maker needs a `jobs` entry and its kind in `bake-worker.js`, or it bakes on the page.
 - **Licences:** `assets/LICENSES.md` is the record; the Credits screen (`presentation/ui/credits.js`) reads
   `data/art/credits.json` and `data/art/patterns.json`. A new third-party work goes in both files and the doc
   (`tests/presentation/ui/credits.test.js`). Open before a public release: three prints of unknown source, the CoH3 unit

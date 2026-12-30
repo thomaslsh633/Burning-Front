@@ -1,7 +1,7 @@
 // Baked unit sprites (D7, docs/art-direction.md §5.2): each model part is baked once per 15° direction at BAKE px per
 // metre through the bake engine and cached; the renderer scales it to the zoom when it draws, so zooming never re-bakes.
 import { build } from './mesh.js';
-import { bakeSprite, bakeBust } from './bake.js';
+import { Mesh, bakeSprite, bakeBust } from './bake.js';
 import { dressedMesh, wornFigure } from './garment.js';
 import { poseFor } from './poses.js';
 import { addWeapon } from './weapons.js';
@@ -9,6 +9,7 @@ import { squadFigures, crewFigures, crewSlots, emplacementCrew, packedNow, rider
 import { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 import { euler } from './gear.js';
 import { poseBones } from './skin.js';
+import { createBakeBudget } from './budget.js';
 
 const BAKE = 32, STEP = 15;   // px per metre (2× the closest phone zoom), degrees per frame (24 frames)
 const FIGURE_FRAMES = 600, FIGURE_MESHES = 96;   // figure cache caps (~10 KB a frame → ~6 MB), oldest dropped first
@@ -31,11 +32,13 @@ const cached = (map, cap, k, make) => {
  * opts: { angle, turret (deg on screen), scale (px per metre on screen), pitch, alpha, act (a squad's poseOf act) }
  * drawFallen(ctx, unit, member, faction, x, y, opts): that member's casualty figure at his slot of a unit on (x, y)
  * (opts.fall: 0–1 through his fall, 1 lying).
- * Soldier looks are baked within a time budget per frame (`budget` ms by `now()`, at least one look a frame): startFrame()
- * opens a frame; a man whose new look is not baked yet keeps his last one (or waits, the first time), and pending() says
- * another frame is needed to finish them.
+ * Everything is baked through `bakes` (budget.js, shared with the other sprites: here within a budget, or in the bake
+ * worker; without it a budget of `budget` ms by `now()`): startFrame() opens a frame; a man whose new look is not baked yet
+ * keeps his last one (or waits, the first time), a vehicle or gun shows the nearest angle already baked (or waits, the
+ * first time), and pending() says another frame is needed to finish them. jobs: { shape, part, figure }(job), what the
+ * bake worker runs (a vehicle's shape: its parts' placing data without the meshes, all the page needs to draw them).
  */
-export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now() } = {}) {
+export function createModels(art, makeCanvas, units, { budget = 8, now = () => performance.now(), bakes = createBakeBudget({ ms: budget, now }) } = {}) {
   // one human scale (data/art/infantry.json figure_scale): squad soldiers' images grow in their formation spots; team weapons
   // and vehicles grow whole, with their crews, riders and crew spots, so a man is the same size wherever he is
   const bySquad = {}, GROW = art.infantry?.figure_scale ?? 1, EMPLACED = art.emplacements ?? {};
@@ -56,11 +59,25 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     }
     return meshes.get(k);
   };
-  /** One part baked at a 15° step: { canvas, ox, oy } (the model origin inside the canvas). */
+  /** What drawing a model needs: its parts' placing data (pivot, centre, pit …), each mesh only as `true`. */
+  const shapeJob = ({ id, faction, size }) => Object.fromEntries(Object.entries(mesh(id, faction, size)).map(([k, v]) => [k, v instanceof Mesh ? true : v]));
+  const partJob = ({ id, faction, size, part, step, pitch }) => bakeSprite(mesh(id, faction, size)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part !== 'turret' });
+  const shapes = new Map();
+  /** A model's shape once built (building its parts, a vehicle's riders dressed soldiers, is a bake). → shape, or undefined when refused */
+  const built = (id, faction, size = 1) => {
+    const key = `${id}|${faction}|${size}`;
+    if (!shapes.has(key)) { const job = { kind: 'shape', key, id, faction, size }, s = bakes.bake(() => shapeJob(job), job); if (!s) return undefined; shapes.set(key, s); }
+    return shapes.get(key);
+  };
+  /** One part baked at a 15° step: { canvas, ox, oy } (the model origin inside the canvas); refused: the nearest step already baked, or null. */
   const frame = (id, faction, part, step, pitch, size = 1) => {
-    const k = `${id}|${faction}|${size}|${part}|${step}|${pitch}`;
-    if (!frames.has(k)) frames.set(k, bakeSprite(mesh(id, faction, size)[part], { yaw: (step * STEP * Math.PI) / 180, pitch, scale: BAKE, makeCanvas, shadow: part !== 'turret' }));
-    return frames.get(k);
+    const at = s => `${id}|${faction}|${size}|${part}|${s}|${pitch}`;
+    if (!frames.has(at(step))) {
+      const job = { kind: 'part', key: at(step), id, faction, size, part, step, pitch }, f = bakes.bake(() => partJob(job), job);
+      if (!f) { for (let d = 1; d <= 12; d++) { const n = frames.get(at((step + d) % 24)) ?? frames.get(at((step + 24 - d) % 24)); if (n) return n; } return null; }
+      frames.set(at(step), f);
+    }
+    return frames.get(at(step));
   };
   const step = deg => ((Math.round(deg / STEP) % 24) + 24) % 24;
   const figMeshes = new Map(), figFrames = new Map(), last = new Map(), busts = new Map(), worn = new Map();
@@ -81,14 +98,13 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     }
     return { M, head: poseBones(fig, p.pose, art.look.build)[fig.bones.findIndex(b => b.name === 'Head')].h };
   };
-  let spent = 0, baked = 0, deferred = false;
   /** One soldier figure baked at one of 8 directions: { canvas, ox, oy }; over the frame's budget his last shown look, or null. */
+  const figureJob = ({ f, dir, pitch }) => bakeSprite(cached(figMeshes, FIGURE_MESHES, lookKey(f), () => figureMesh(f).M), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas });
   const figure = (f, dir, pitch, who) => {
-    const mk = lookKey(f), fk = `${mk}|${dir}|${pitch}`;
-    if (!figFrames.has(fk) && baked && spent >= budget) { deferred = true; return last.get(who) ?? null; }
-    const t0 = now(), had = figFrames.has(fk);
-    const fr = cached(figFrames, FIGURE_FRAMES, fk, () => bakeSprite(cached(figMeshes, FIGURE_MESHES, mk, () => figureMesh(f).M), { yaw: (dir * 45 * Math.PI) / 180, pitch, scale: BAKE, makeCanvas }));
-    if (!had) { baked++; spent += now() - t0; }
+    const fk = `${lookKey(f)}|${dir}|${pitch}`;
+    let fr = figFrames.has(fk) ? cached(figFrames, FIGURE_FRAMES, fk) : undefined;
+    if (!fr) { const job = { kind: 'figure', key: fk, f, dir, pitch }, made = bakes.bake(() => figureJob(job), job); if (made) fr = cached(figFrames, FIGURE_FRAMES, fk, () => made); }
+    if (!fr) return last.get(who) ?? null;
     last.delete(who); last.set(who, fr);   // per man: what he showed last (most recent last, capped like the frames)
     if (last.size > FIGURE_FRAMES) last.delete(last.keys().next().value);
     return fr;
@@ -96,8 +112,9 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
   const isSquad = sbps => !!units && !!art.figure && ['squad', 'team_weapon'].includes(units.sbps[sbps]?.kind);
 
   return {
-    startFrame() { spent = 0; baked = 0; deferred = false; },
-    pending: () => deferred,
+    startFrame: bakes.startFrame,
+    pending: bakes.pending,
+    jobs: { shape: shapeJob, part: partJob, figure: figureJob },
     /** A model's baked parts ({ hull, turret?, pivot? …}; a vehicle's riders in its hull) in a faction's paint. */
     mesh: (id, faction) => mesh(id, faction),
     has: sbps => sbps in bySquad || sbps in EMPLACED || isSquad(sbps),
@@ -108,19 +125,23 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
       if (EMPLACED[unit.sbps]?.pit) return;   // a fighting position: its pit is all there is (pitOf)
       if (!(unit.sbps in bySquad)) return drawFigures(ctx, unit.id, squadFigures(unit, units, art, faction, act), x, y, { angle, scale, pitch, alpha, grow: GROW, spots, sink, lip });
       scale *= GROW;
-      const id = bySquad[unit.sbps], k = scale / BAKE, m = mesh(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
-      const blit = (f, px, py) => ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
+      const id = bySquad[unit.sbps], k = scale / BAKE, m = built(id, faction), a = step(angle), r = (a * STEP * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+      if (!m) return;   // not built yet: a later frame
+      const blit = (f, px, py) => f && ctx.drawImage(f.canvas, px - f.ox * k, py - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       if (m.packed) {   // a team weapon: the crew in front of the gun's centre drawn over it, the rest under it
         const part = packedNow(unit) ? 'packed' : 'hull', gun = art.models[id];
-        const size = gunScale(gun, unit.sbps), crew = EMPLACED[unit.sbps] ? emplacementCrew(unit, gun, EMPLACED[unit.sbps].crew) : unit, g = mesh(id, faction, size);
+        const size = gunScale(gun, unit.sbps), crew = EMPLACED[unit.sbps] ? emplacementCrew(unit, gun, EMPLACED[unit.sbps].crew) : unit, g = built(id, faction, size);
+        if (!g) return;
         const shape = unit.fsm.life === 'DECREWED' && g.left ? 'left' : part;   // a carried weapon its crew left stands set up on the ground
         const carried = shape === 'packed' && gun.packed.some(s => s.carry);   // a carried gun is on a man's shoulder
         [x, y] = centred(g[shape === 'packed' ? 'packedCentre' : 'centre'], x, y, angle, scale, pitch);
         return drawFigures(ctx, unit.id, units && art.figure ? crewFigures(crew, units, art, faction, gun, act) : [], x, y, { angle, scale, pitch, alpha },
           carried ? undefined : () => { ctx.globalAlpha = alpha; blit(frame(id, faction, shape, a, pitch, size), x, y); });
       }
+      const hull = frame(id, faction, 'hull', a, pitch);
+      if (!hull) return;   // no step of it baked yet: a later frame (a turret alone would float)
       ctx.globalAlpha = alpha;
-      blit(frame(id, faction, 'hull', a, pitch), x, y);
+      blit(hull, x, y);
       if (m.turret) {   // the pivot turned with the hull (model y is left: the map's y is its negative)
         const [px, py, pz] = m.pivot, X = px, Y = -py, sp = Math.sin((pitch * Math.PI) / 180), cp = Math.cos((pitch * Math.PI) / 180);
         blit(frame(id, faction, 'turret', step(turret), pitch), x + (X * c - Y * s) * scale, y + ((X * s + Y * c) * sp - pz * cp) * scale);
@@ -135,7 +156,7 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     pitOf(unit, faction, cap = Infinity) {
       const e = EMPLACED[unit.sbps], bags = e?.bags !== false;
       if (e?.pit) return { r: Math.min(cap, e.pit * GROW), reach: 0, bags, open: [] };
-      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.class === 'team_weapon' && !packedNow(unit) && mesh(id, faction, gunScale(gun, unit.sbps));
+      const id = bySquad[unit.sbps], gun = id && art.models[id], m = gun?.class === 'team_weapon' && !packedNow(unit) && built(id, faction, gunScale(gun, unit.sbps));
       if (!m) return null;
       const r = Math.min(cap, m.pit * GROW), sector = (2 * Math.PI) / m.rim.length, men = e ? emplacementCrew(unit, gun, e.crew).members.length : m.spots.length;
       const open = [...m.rim.flatMap((d, i) => (d * GROW > r ? [[(i + 0.5) * sector, sector / 2]] : [])),
@@ -153,7 +174,11 @@ export function createModels(art, makeCanvas, units, { budget = 8, now = () => p
     drawFallen(ctx, unit, member, faction, x, y, { angle, scale, pitch, alpha = 1, fall = 1 }) {
       const gun = art.models[bySquad[unit.sbps]]?.crew && art.models[bySquad[unit.sbps]];
       const f = isSquad(unit.sbps) && casualtyFigure(unit, member, art, faction, fall, gun && crewSlots(gun, unit));
-      if (gun) { scale *= GROW; [x, y] = centred(mesh(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps))[packedNow(unit) ? 'packedCentre' : 'centre'], x, y, angle, scale, pitch); }
+      if (gun) {
+        const g = built(bySquad[unit.sbps], faction, gunScale(gun, unit.sbps));
+        if (!g) return;   // the gun not built yet: a later frame
+        scale *= GROW; [x, y] = centred(g[packedNow(unit) ? 'packedCentre' : 'centre'], x, y, angle, scale, pitch);
+      }
       if (f) drawFigures(ctx, `${unit.id}|fallen`, [f], x, y, { angle, scale, pitch, alpha, grow: gun ? 1 : GROW });
     },
   };

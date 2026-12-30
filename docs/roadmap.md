@@ -15,9 +15,9 @@ fatal bugs, checked on three phones. Stages: `docs/dev-plan.ko.md` §4; open iss
 5. **Balance** (paused by you): the Wehrmacht is weakest (24 % of AI-vs-AI wins, 2026-12-08), then per-squad tuning
    (`docs/balance-analysis.md`).
 6. **Release steps (need you):**
-   - one match on a real phone at 60 fps (`docs/d3-gate.md`). The emulated phone (2026-12-28,
-     `reports/greybox/phone.md`) takes far longer than 5 s to load and stutters when a soldier gets a new look; see
-     `docs/performance-plan.md` before the phone match;
+   - one match on a real phone at 60 fps (`docs/d3-gate.md`). The emulated phone (2026-12-29,
+     `reports/greybox/phone.md`) loads in 7.9 s (target 5 s) and draws a frame in 14–16 ms since sprites bake in a
+     worker; the ground paint is what is left (`docs/performance-plan.md` step 4);
    - a closed alpha: 5–10 players; it passes if 4 of 5 new players can select, move, attack and end a turn within 15
      minutes without help;
    - licensed swatches for the three smock patterns, your review of the portraits, a check that the name "Burning

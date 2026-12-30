@@ -5,6 +5,7 @@
 // pillar (0820) and sandbag rows (0590). New: a trench or gun pit lip (S7), sangar, mud-brick wall, wall rubble, dry-stone terrace wall, log wall,
 // palm-frond fence, wooden fence, hedge, tamarisk windbreak, concertina wire.
 import { Mesh, bakeSprite } from './bake.js';
+import { createBakeBudget } from './budget.js';
 import { palette, snowOn, obox, beam, cylZ, tint, sunlit, clump, limb, unit, ball, around, ellipsoidNormal, BAKES, bakeScale } from './props.js';
 
 const LEAF = [[40, 56, 30], [64, 86, 44], [102, 124, 60]];
@@ -191,25 +192,31 @@ const FRAMES = 1500;
  * is the same run —, the view's pitch and the zoom's bake scale, once, then scaled to the zoom. → { draw(ctx, id, colour, x, y, { angle, length,
  * broken, v, snow, scale, pitch, bake = true }) → false when there is no builder } (angle: degrees on screen, the run's
  * direction plus the view's yaw; (x, y): the piece's middle on the ground; bake false: the nearest angle already baked
- * within 30° at any bake scale, or nothing).
+ * within 30° at any bake scale, or nothing; bakes: how sprites get baked, budget.js — a refused bake draws as bake false;
+ * jobs.line(job): a sprite from a bake job, what the bake worker runs).
  */
-export function createLineSprites(makeCanvas, { grow = 1 } = {}) {   // grow: the human scale (infantry.json figure_scale)
+export function createLineSprites(makeCanvas, { grow = 1, bakes = createBakeBudget({ ms: Infinity }) } = {}) {   // grow: the human scale (infantry.json figure_scale)
   const meshes = new Map(), frames = new Map();
+  const run = ({ id, colour, len, broken, v, snow, a, pitch, scale }) => {
+    const mk = `${id}|${colour}|${len}|${broken ? 1 : 0}|${v}|${snow}`;
+    if (!meshes.has(mk)) meshes.set(mk, lineMesh(id, colour, { length: len, broken, v, snow }));
+    return Object.assign(bakeSprite(meshes.get(mk), { yaw: (a * Math.PI) / 180, pitch, scale, makeCanvas }), { scale });
+  };
   return {
+    jobs: { line: run },
     draw(ctx, id, colour, x, y, { angle, length = 0, broken = false, v = 0, snow = 0, scale, pitch, bake = true }) {
       if (!LINES[id]) return false;
       scale *= grow;   // built 1/grow as long and drawn grow times: the run keeps its length, its stones, bags and posts grow with the men
       const len = Math.round((length / grow) * 10) / 10, mk = `${id}|${colour}|${len}|${broken ? 1 : 0}|${v}|${snow}`, a = ((Math.round(angle) % 180) + 180) % 180;
       const want = bakeScale(scale), fk = (b, s) => `${mk}|${s}|${pitch}|${b}`;
       let f = frames.get(fk(want, a));
-      for (const b of bake ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 30; d++) f = frames.get(fk(b, (a + d) % 180)) ?? frames.get(fk(b, (a + 180 - d) % 180));
-      if (!f && !bake) return true;
-      if (!f) {
-        if (!meshes.has(mk)) meshes.set(mk, lineMesh(id, colour, { length: len, broken, v, snow }));
-        f = Object.assign(bakeSprite(meshes.get(mk), { yaw: (a * Math.PI) / 180, pitch, scale: want, makeCanvas }), { scale: want });
-        if (frames.size >= FRAMES) frames.delete(frames.keys().next().value);
-        frames.set(fk(want, a), f);
+      if (!f && bake) {
+        const job = { kind: 'line', key: fk(want, a), id, colour, len, broken, v, snow, a, pitch, scale: want };
+        f = bakes.bake(() => run(job), job);
+        if (f) { if (frames.size >= FRAMES) frames.delete(frames.keys().next().value); frames.set(job.key, f); }
       }
+      for (const b of f ? [] : [want, ...BAKES]) for (let d = 0; !f && d <= 30; d++) f = frames.get(fk(b, (a + d) % 180)) ?? frames.get(fk(b, (a + 180 - d) % 180));
+      if (!f) return true;
       const k = scale / f.scale;
       ctx.drawImage(f.canvas, x - f.ox * k, y - f.oy * k, f.canvas.width * k, f.canvas.height * k);
       return true;

@@ -71,10 +71,11 @@ async function rehearse(maxTurns, port) {
       }
     } catch (e) { error = e.message; }
     on = false;
-    // the frame's own work (JS): a drawn frame with events playing, timed directly
+    // the frame's own work (JS): a drawn frame with events playing, timed directly; a frame shown between two, so the
+    // canvas rasterises each one then (back to back, one draw paid for the twenty before it)
     const s0 = g.store.getState(), u = Object.values(s0.units).find(x => x.team), draw = [];
     if (u) g.animator.push([{ type: 'Moved', unit: u.id, from: u.pos, to: u.pos, facing: u.facing }], s0);
-    for (let i = 0; i < 30; i++) { const a = performance.now(); g.drawMap(); draw.push(performance.now() - a); g.animator.step(1); }
+    for (let i = 0; i < 30; i++) { const a = performance.now(); g.drawMap(); draw.push(performance.now() - a); g.animator.step(1); await new Promise(r => requestAnimationFrame(r)); }
     g.animator.skip();
     const s = g.store.getState();
     return { frames, draw, stats, error, turn: s.match.turn, over: s.match.over, result: !document.querySelector('.hud-result').hidden,

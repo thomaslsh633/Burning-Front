@@ -6,6 +6,7 @@ export { BLUEPRINT_VEHICLES } from './blueprint-vehicles.js';
 export { TEAM_WEAPONS, paletteOf } from './team-weapons.js';
 export { EMPLACEMENTS, WORKS } from './emplacements.js';
 export { createModels } from './sprites.js';
+export { createBakeBudget, createBakeQueue } from './budget.js';
 export { PROPS, propMesh, createPropSprites } from './props.js';
 export { LINES, lineMesh, createLineSprites } from './lines.js';
 export { STRUCTURES, structureMesh, createStructureSprites } from './structures.js';

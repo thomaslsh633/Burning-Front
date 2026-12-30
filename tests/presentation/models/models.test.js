@@ -58,7 +58,7 @@ test('renderer: a unit with a model is drawn as it, facing and turret on screen;
   let baked = 0;
   const canvas = () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => ((o[k] = v), true) }) });
   globalThis.ImageData ??= class { constructor(data, width, height) { Object.assign(this, { data, width, height }); } };
-  const real = createModels(art, (w, h) => { baked++; return { ...canvas(), width: w, height: h }; });
+  const real = createModels(art, (w, h) => { baked++; return { ...canvas(), width: w, height: h }; }, undefined, { budget: Infinity });
   real.draw(ctx, s.units.u1, 'american', 0, 0, { angle: 105, turret: 165, scale: 5, pitch: 35 });
   const bakedAfterFirst = baked;
   for (let i = 0; i < 3; i++) real.draw(ctx, s.units.u1, 'american', 0, 0, { angle: 105, turret: 165, scale: 5, pitch: 35 });
@@ -162,7 +162,7 @@ test('pitOf (S7 batch 4): a pit cut down to its hex opens where the gun\'s low p
     units: [{ team: 'blue', sbps: 'at_gun_75mm_ger', pos: { c: 3, r: 5 }, stance: 'EMPLACED' }, { team: 'blue', sbps: 'mortar_81mm_ger', pos: { c: 5, r: 5 }, stance: 'EMPLACED' },
       { team: 'red', sbps: 'at_gun_88mm_emplacement_ger', pos: { c: 7, r: 5 } }] }, data);
   const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
-  const models = createModels(art, canvas, data.units), cap = 7 / Math.sqrt(3), deg = a => (a * 180) / Math.PI;
+  const models = createModels(art, canvas, data.units, { budget: Infinity }), cap = 7 / Math.sqrt(3), deg = a => (a * 180) / Math.PI;
   const pak = models.pitOf(s.units.u1, 'german', cap), mortar = models.pitOf(s.units.u2, 'german', cap), flak = models.pitOf(s.units.u3, 'german', cap);
   assert.ok(pak.r === cap && models.pitOf(s.units.u1, 'german').r > cap, 'the PaK 40 needs more than its hex: cut down');
   const near = (o, t) => o.some(([a, w]) => Math.abs(deg(a) - t) <= deg(w) + 8);
@@ -195,7 +195,7 @@ test('emplacements: always set up in a pit, the gun\'s working slots manned; a f
     units: [{ team: 'blue', sbps: 'mortar_pit_81mm_us', pos: { c: 3, r: 3 } }, { team: 'blue', sbps: 'fighting_position_us', pos: { c: 5, r: 3 } },
       { team: 'red', sbps: 'at_gun_88mm_no_sandbags_ger', pos: { c: 7, r: 3 } }, { team: 'red', sbps: 'bunker_ger', pos: { c: 9, r: 3 } }] }, data);
   const canvas = (w, h) => ({ width: w, height: h, getContext: () => new Proxy({}, { get: (o, k) => (k in o ? o[k] : () => ({ data: new Uint8ClampedArray(4) })), set: (o, k, v) => ((o[k] = v), true) }) });
-  const models = createModels(art, canvas, data.units), grow = art.infantry.figure_scale, m81 = build(art.models.m81, art.paints.american);
+  const models = createModels(art, canvas, data.units, { budget: Infinity }), grow = art.infantry.figure_scale, m81 = build(art.models.m81, art.paints.american);
   assert.equal(s.units.u1.fsm.stance, 'MOBILE', 'the rules keep a structure\'s stance at MOBILE');
   const mortar = models.pitOf(s.units.u1, 'american');
   assert.ok(Math.abs(mortar.r - m81.pit * grow) < 1e-9 && Math.abs(mortar.reach - m81.reach * grow) < 1e-9 && mortar.bags, 'the mortar pit: its gun\'s pit, ringed');

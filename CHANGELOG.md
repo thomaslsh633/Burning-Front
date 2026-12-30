@@ -3,6 +3,19 @@
 Gameplay history before v209 lives in the section headers of the source files (`[vNNN] …`) and in FILES.md.
 New entries go on top, one short block per delivered version.
 
+## rewrite — Sprites baked off the page: one bake budget and a bake worker (2026-12-29)
+- Performance step 1 (`docs/performance-plan.md`): soldiers, vehicles, guns, props, buildings and line pieces share one
+  bake budget a frame (`presentation/models/budget.js`). A sprite not baked yet shows the nearest angle already baked,
+  a man his last look, else nothing for a moment. The terrain cache keeps a copy of the painted ground while things on
+  it are still to bake, so the ground is not painted again for each of them.
+- Step 2: every sprite is built and rasterised in a Web Worker (`presentation/models/bake-worker.js`, the same sprite
+  makers on OffscreenCanvas, ImageBitmaps back). The page posts a few jobs at a time, units first, with a slot kept for
+  the ground's things, and only what a frame still shows. Browsers without module workers or OffscreenCanvas bake on the
+  page within the budget; a job the worker fails is baked on the page.
+- Emulated phone (test32, CPU ×4): load 25.6 → 7.9 s; frame work 14.2 / 16.0 ms (median / 95th percentile); frame
+  interval 95th percentile 533 → 117 ms. The picture once filled in is the same to the pixel as before.
+- `tools/greybox/phone.js` shows a frame between its 30 timed draws (back to back, one draw paid for the twenty before it).
+
 ## rewrite — Release checks, faster soldier dressing, licences and Credits screen (2026-12-28)
 - Phone rehearsal rerun (`reports/greybox/phone.md`): the battle now loads far slower than the 5 s target on the
   emulated phone, and frames spike when a soldier gets a new look. `docs/performance-plan.md` has the profile and the
